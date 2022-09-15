@@ -1,0 +1,15 @@
+** open config file
+
+** insert your Merchant ID that is supported by CB bank.
+
+** insert your API key that is (Admin/integration setting/password 1).
+
+** insert your base url that is supported by CB bank
+
+** you can run sample code such as (hosted checkout,payment and tokenization)
+
+Base Url    :      https://cbbank.gateway.mastercard.com 
+
+MPGS (mastercard payment Gateway Service) Integration Guide Link     :
+             
+        https://ap-gateway.mastercard.com/api/documentation/integrationGuidelines/index.html?locale=en_US
