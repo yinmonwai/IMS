@@ -34,7 +34,7 @@
     </div>
   @endif
     <div id="headers-section" class="mx-auto" style="width: 95%;">
-        <h4 class="text-secondary"><span class="eng">Home</span><span class="mm">မူလစာမျက်နှာ</span></h4>
+        <h4 class="text-secondary"><span class="eng">Home Page</span><span class="mm">မူလစာမျက်နှာ</span></h4>
     </div>
 
     {{-- Search Filters --}}
