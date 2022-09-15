@@ -1,0 +1,38 @@
+/* Custom css color classes */
+
+.bg-green {
+    background-color: #00ab46;
+}
+
+.bg-dark-green {
+    background-color: #0b7135;
+}
+
+.text-green {
+    color: #00ab46;
+}
+
+.text-gold {
+    color: #b69746;
+}
+
+.btn-green {
+    background-color: #00ab46;
+    color: white;
+}
+
+.btn-green:hover {
+    background-color: #0b7135;
+    color: white;
+}
+
+.btn-outline-green {
+    color: #00ab46;
+    border: 1px solid #00ab46;
+    background-color: transparent;
+}
+
+.btn-outline-green:hover {
+    color: white;
+    background-color: #00ab46;
+}

@@ -1,0 +1,99 @@
+$(document).ready(function () {
+    const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+    
+    fetchBuildingInfo();
+    $('.addBuildingInfo').click(function (e) { 
+        e.preventDefault();
+        var data = {
+            'qty':$('.buildingInfoQty').val(),
+            'unit':$('.buildingUnit').val(),
+            'area':$('.buildingArea').val(),
+            'floor':$('.buildingInfoFloor').val(),
+        };
+        console.log(data);
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        $.ajax({
+            type: "post",
+            url: buildingInfoAdd,
+            data: data,
+            dataType: "json",
+            success: function (response) {
+
+                if(response.status == 400){
+                    $('#errorBuilding').html("");
+                    $('#errorBuilding').addClass("alert alert-danger");
+                    $.each(response.errors, function (key, err_values) { 
+                        $("#errorBuilding").append('<li>' +err_values+'</li>');
+                    });
+                }
+                else{
+                    $('#errorBuilding').html("");
+                    alert(response.message);
+                    $('#building_info').modal("hide");
+                    $('#building_info').find("input").val("");
+                    fetchBuildingInfo();
+                    
+                }
+            },
+            error: function(response){
+                console.log(response);
+            }
+        });
+        
+    });
+
+	function fetchBuildingInfo(){
+		$.ajax({
+			type: "get",
+			url: buildingInfoGet,
+			dataType: "json",
+			success: function (response) {  
+
+                $('#buildingInfo').html(""); 
+               
+                if(response.buildingInfo.length !== 0){
+                    $.each(response.buildingInfo, function (key, item) {
+                        console.log(item.floor)
+                        $('#buildingInfo').append('<tr>\
+                               <td>'+item.qty+'</td>\
+                               <td>'+item.unit+'</td>\
+                               <td>'+item.area+'</td>\
+                               <td>'+item.floor+'</td>\
+                               <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                           </tr>');
+                   });
+                }else{
+                    $('#buildingInfo').append(noDataHTML);
+                }                
+			}
+		});
+	}
+    $(document).on('click','.delete_buldingInfo', function (e) {
+        e.preventDefault();
+        var buildingInfo=$(this).val();
+        if(confirm("Are you sure you want to delete")==true){
+            $.ajaxSetup({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            }
+                        });
+            $.ajax({
+                type: "delete",
+                url: buildingInfoDel,
+                data:{buildingInfo :buildingInfo},
+                success: function (response) {
+                    alert(response.message);
+                    fetchBuildingInfo();
+                }
+            });
+        }
+        
+        
+    });
+});
+
+       

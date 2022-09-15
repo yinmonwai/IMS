@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ApplicationDetailLabour extends Model
+{
+    use HasFactory;
+
+     protected $fillable=['applicationHead_id','status_id','LabourName','PassportNo','phone','email','nationality_id','DateOfBirth','gender','MaritalStatus','CurrentSalary','currency_id', 'country_id', 'PassportIssueDate','PassportExpireDate','ArrivalDate','StayExpireDate','StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate','EndWorkingDate','position_id', 'workInMyanmar', 'PreviousCompanyName', 'previous_position_id', 'PermitNo', 'PermitDate', 'salary','WorkDuration', 'Graduated', 'ResignStatus','CompanyResignDate','SystemResignDate','MICPermitAttach','MICPermitFileSize', 'CompanyResignAttach','CompanyResignFileSize', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize','SystemResignFileSize','SystemResignAttach','MICPermitResign','MICResignFileSize','CompanyAgreementAttach','CompanyAgreementFileSize', 'PledgeAllegianceAttach', 'PledgeAllegianceFileSize'];
+
+    public function nationality()
+    {
+        return $this->belongsTo(Nationality::class);
+    }
+
+    public function position()
+    {
+        return $this->belongsTo(Position::class);
+    }
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class);
+    }
+    
+    public function education()
+    {
+        return $this->hasMany(Education::class, "labourDetail_id", "id");
+    }
+
+    public function application_head()
+    {
+        return $this->belongsTo(ApplicationHead::class,"applicationHead_id",'');
+    }
+}

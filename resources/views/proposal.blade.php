@@ -1,0 +1,4815 @@
+@extends('layouts.customLayout')
+
+@section('navbar')
+<x-navbar />
+
+@endsection
+
+@section('content')
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.css" />
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/js/bootstrap-select.min.js"></script>
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css" rel="stylesheet"/>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+		<!-- Styles -->
+
+		<script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
+		<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
+		<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
+<style>
+	.selectpicker{
+		width:300px !important ;
+	}
+	/* Style the tab */
+	.tab {
+		overflow: hidden;
+		/*border: 1px solid #ccc;*/
+		/*background-color: #f1f1f1;*/
+	}
+
+	/* Style the buttons inside the tab */
+	.tabButton {
+		background-color: #9894e5;
+		color: white;
+		float: left;
+		border: none;
+		outline: none;
+		cursor: pointer;
+		padding: 14px 16px;
+		transition: 0.3s;
+		font-size: 15px;
+	}
+
+	/* Change background color of buttons on hover */
+	.tab button:hover {
+		background-color: #7a7acf;
+	}
+
+	/* Create an active/current tablink class */
+	.tab button.active {
+		background-color: #524bef;
+	}
+
+	/* Style the tab content */
+	.tabcontent {
+		display: none;
+	  
+		-webkit-animation: fadeEffect 1s;
+		animation: fadeEffect 1s;
+	}
+	.tabcontentHead {
+		display: none;
+	  
+		-webkit-animation: fadeEffect 1s;
+		animation: fadeEffect 1s;
+	}
+
+	.bordercontent {
+		
+		padding: 6px 12px;
+		border: 1px solid green;
+		-webkit-animation: fadeEffect 1s;
+		animation: fadeEffect 1s;
+	}
+
+	/* Fade in tabs */
+	@-webkit-keyframes fadeEffect {
+		from {
+			opacity: 0;
+		}
+
+		to {
+			opacity: 1;
+		}
+	}
+
+	@keyframes fadeEffect {
+		from {
+			opacity: 0;
+		}
+
+		to {
+			opacity: 1;
+		}
+	}
+
+	.mybutton {
+		/* background-color: #4CAF50 !important; */
+		background-color: #4CAF50;
+		/* Green */
+		border: none;
+		color: white;
+
+		text-align: center;
+		text-decoration: none;
+		display: inline-block;
+		font-size: 16px;
+	}
+
+	.modal-dialog {
+		max-width: 1000px;
+		/* New width for default modal */
+	}
+
+	.data-table { 
+	  width: 100%; 
+	  border-collapse: collapse; 
+	}
+	/* Zebra striping */
+	.tr:nth-of-type(odd) { 
+	  background: #eee; 
+	}
+	th { 
+	  color: black; 
+	  font-weight: bold; 
+	}
+	.data-table.dataTable thead th {
+	  padding: 10px 18px;
+	  border-bottom: 1px solid #222528;
+	  border-top: 1px solid #222528;
+	}
+	.data-table.dataTable thead tr {
+	  border-top: 1px solid #222528;
+	}
+	.data-table.dataTable tfoot td {
+	  padding: 10px 18px 6px 18px;
+	  border-top: 1px solid #222528;
+	}
+	.modal-header {
+	  display: flex;
+	  flex-shrink: 0;
+	  align-items: center;
+	  justify-content: space-between;
+	  padding: 6px 6px;
+	  border-bottom: 1px solid #00ab46;
+	  border-top-left-radius: calc(.3rem - 1px);
+	  border-top-right-radius: calc(.3rem - 1px);
+	}
+
+	/* ---------------------------------------------------------------------------------------------- */
+	.button {
+  position: relative;
+  padding: 8px 16px;
+  background: #009579;
+  border: none;
+  outline: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.button:active {
+  background: #007a63;
+}
+
+.button__text {
+  transition: all 0.2s;
+}
+
+.button--loading .button__text {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.button--loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  border: 4px solid transparent;
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: button-loading-spinner 1s ease infinite;
+}
+.tabcontent {
+		display: none;
+	  
+		-webkit-animation: fadeEffect 1s;
+		animation: fadeEffect 1s;
+	}
+
+	.tabcontentHead {
+		display: none;
+	  
+		-webkit-animation: fadeEffect 1s;
+		animation: fadeEffect 1s;
+	}
+
+@keyframes button-loading-spinner {
+  from {
+    transform: rotate(0turn);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
+</style>
+<script>
+	function validateFileSize(input) {
+		const fileSize = input.files[0].size
+		if (fileSize > 3145728) {
+			alert('Attach File Size Must Be Lower Than 3 MB');
+			input.value = '';
+		}
+	}
+	</script>
+
+<div class="container">
+	@if($profile->status == 1)
+	<div  style="margin-top: 100px;!important">
+		<h4 class="text-center mt-4 text-danger">Company Profile အားကော်မရှင်သို့တင်ပြထားဆဲဖြစ်ပါသည်။ကော်မရှင်ခွင့်ပြုချက်ကိုစောင့်ဆိုင်းပါ။</h4>
+	</div>
+	@else
+	<div class="tab">
+		<button class="tablinksHead companyProfile btn btn-primary active" onclick="openCityTag(event, 'companyProfile')" id="defaultOpen" style="opacity: 0.8; border-radius:0;">
+			<span class="eng">Company Profile</span>
+			<span class="mm">ကုမ္ပဏီ အချက်အလက်</span>
+		</button>
+		<button class="tablinksHead remark btn btn-primary {{$profile->remark == null ? 'd-none': ''}}" onclick="openCityTag(event, 'remark')" style="opacity: 0.8; border-radius:0; margin-left:-6px;">
+			<span class="eng">Remark</span>
+			<span class="mm">မှတ်ချက်</span>
+		</button>
+	</div>
+	<div class="mb-5 bordercontent tabcontentHead"  id="companyProfile">
+		@if(session()->has('error'))
+			<div class="alert alert-danger m-2">
+				{{ session()->get('error') }}
+			</div>
+		@endif
+
+		<h3 class="text-center mt-4"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="eng">COMPANY PROFILE‌</span></h3>
+		<hr>             
+		<form class="form-inline " method="POST" id="myForm" action="{{route('profile.store')}}" enctype="multipart/form-data">
+		@csrf
+		 <!-- --------------------------Profile Start------------------------------------------ -->
+			<div class="row">
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span><span class="eng">Company Name</span></label>
+						<input type="text" class="form-control" value="{{$profile->CompanyName}}" name="CompanyName" {{$profile->status == 2 ? 'disabled':''}}>
+					</fieldset>
+				</div>
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span><span class="eng"> Registeration No</span></label>
+						<input type="text" class="form-control" value="{{$profile->CompanyRegistrationNo}}"  name="comRegisterNo" {{$profile->status == 2 ? 'disabled':''}}>
+					</fieldset>
+				</div>
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span class="eng"> Registered Date</span></label>
+						<input type="date" class="form-control" value="{{$profile->CompanyRegistrationDate}}"   name="comRegisterDate" {{$profile->status == 2 ? 'disabled':''}}>
+					</fieldset>
+				</div>	
+			</div>
+			<div class="row mt-3">
+				<div class="col-6">
+					<fieldset class="form-group">
+						<label ><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span><span class="eng">Commercial Date</span></label>
+						<input type="date" class="form-control"  value="{{$profile->CommercialDate}}"  name="comCommercialdate" {{$profile->status == 2 ? 'disabled':''}}>
+					</fieldset>
+				</div>
+				<div class="col-6">
+					<fieldset class="form-group">
+						<label ><span class="mm">ကုမ္ပဏီအမျိုးအစား</span><span class="eng">Company Type</span></label>
+						<select name="comType" class="form-control" {{$profile->status == 2 ? 'disabled':''}}>
+								<option value="">Select</option>
+							@foreach ($companyType as $result)
+								<option value="{{$result->id}}" {{$result->id == $profile->companyType_id ? 'selected':'' }}>{{$result->name}}</option>
+							@endforeach
+						</select>
+					</fieldset>
+				</div>
+			</div>	
+			<div class="row mt-3">
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">ကုမ္ပဏီအခြေအနေ</span><span class="eng">Company Status</span></label>
+						<select name="comStatus" class="form-control" {{$profile->status == 2 ? 'disabled':''}}>
+								<option value="">Select</option>
+							@foreach ($companyStatus as $result)
+								<option value="{{$result->id}}" {{$result->id == $profile->companyStatus_id ? 'selected':'' }}>{{$result->name}}</option>
+							@endforeach
+						</select>
+					</fieldset>
+				</div>
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">နိုင်ငံခြားကုမ္ပဏီ</span><span class="eng">Foregin Company</span></label>
+						<select name="comForeign" class="form-control" {{$profile->status == 2 ? 'disabled':''}}>
+								<option value="No" {{'No' == $profile->ForeginCompany ? 'selected':'' }}>No</option>
+								<option value="Yes" {{'Yes' == $profile->ForeginCompany ? 'selected':'' }}>Yes</option>
+							
+						</select>
+					</fieldset>
+				</div>
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label>
+							<span class="mm">ကုမ္ပဏီ အသေးစား</span>
+							<span class="eng">Small Company</span>
+						</label>
+						<select name="comSmall" class="form-control" {{$profile->status == 2 ? 'disabled':''}}>
+								<option value="No" {{'No' == $profile->SmallCompany ? 'selected':'' }}>No</option>
+								<option value="Yes" {{'Yes' == $profile->SmallCompany ? 'selected':'' }}>Yes</option>
+						</select>
+					</fieldset>
+				</div>
+			</div>
+			<div class="row mt-3">
+				{{-- <div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">ပြည်နယ်/ တိုင်းဒေသကြီး</span><span class="eng">Region/State</span></label>
+						<select name="officeRegion" class="form-control abc" id="office-region" data-val="1" disabled>
+							<option value="" >Select</option>
+							@foreach($region as $result)
+							<option value="{{$result->id}}" {{$profile->office_region_id == $result->id ? 'selected':''}} >{{$result->RegionName}}</option>
+							@endforeach
+						</select>
+					</fieldset>
+				</div>
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">ခရိုင် </span><span class="eng">District </span></label>
+						<select disabled name="officeDistrict" class="form-control" id="office-district" disabled >
+							<option value="">Select</option>
+							@foreach($district as $result)
+							<option value="{{$result->id}}" {{$profile->office_district_id == $result->id ? 'selected':''}}>{{$result->DistrictName}}</option>
+							@endforeach
+						</select>
+					</fieldset>
+				</div>
+				<div class="col-4">
+					<fieldset class="form-group">
+						<label ><span class="mm">မြို့နယ်</span><span class="eng">Township</span></label>
+						<select disabled name="officeTownship" class="form-control" id="office-township" disabled>
+							<option value="">Select</option>
+							@foreach($township as $result)
+							<option value="{{$result->id}}" {{$profile->office_township_id == $result->id ? 'selected':''}}>{{$result->TownshipName}}</option>
+							@endforeach
+						</select>
+					</fieldset>
+				</div> --}}
+				<div class="col-12 mt-3">
+					<fieldset class="form-group">
+						<label ><span class="mm">ရုံးခန်းလိပ်စာ</span><span class="eng">Office Address</span></label> <b class="text-danger">*</b>
+						<br/>
+						<textarea class="form-control" name="comOffAddress" {{$profile->status == 2 ? 'disabled':''}}>{{$profile->OfficeAddress}}</textarea>
+					</fieldset>
+				</div>
+			</div>
+			<div class="row mt-3">
+				<h5><span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာအချက်အလက်များ <span class="eng"> Investment Information</span></h5>
+			</div>
+			<div class="row mt-3">
+				<div class="col-6">
+					<fieldset class="form-group">
+						<label ><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</span><span class="eng">Permit / Endorsement No.</span></label>
+						<input type="text" class="form-control"  value="{{$profile->PermitNo}}" name="comPermitno" {{$profile->status == 2 ? 'disabled':''}}>
+					</fieldset>
+				</div>
+				<div class="col-6">
+					<fieldset class="form-group">
+						<label ><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ</span><span class="eng">Permit / Endorsement Date</span></label>
+						<input type="date" class="form-control"  value="{{$profile->PermitDate}}" name="comPermitdate" {{$profile->status == 2 ? 'disabled':''}}>
+					</fieldset>
+				</div>
+			</div>
+			<div class="row mt-3">
+				<div class="col-6">
+					<fieldset class="form-group">
+						<label ><span class="mm">ခွင့်ပြုမိန့် /အတည်ပြုမိန့် </span><span class="eng"> Permit/Endorsement Type</span></label>
+						<select name="comInvestmentType" class="form-control " {{$profile->status == 2 ? 'disabled':''}}>
+							<option value="">Select</option>
+							@foreach ($permitType as $result)
+							<option class="" value="{{$result->id}}" {{ $result->id == $profile->formOfInvestment ? 'selected':'' }}>{{$result->nameENG}}</option>
+							@endforeach
+						</select>
+					</fieldset>
+				</div>
+				<div class="col-6">
+					<fieldset class="form-group">
+						<label ><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ</span><span class="eng">Form of Investment</span></label>
+						<select name="comFormOfInvest" class="form-control comFormOfInvest" {{$profile->status == 2 ? 'disabled':''}}>
+							<option value="">Select</option>
+							@foreach ($formOfInvest as $result)
+								<option value="{{$result->id}}" {{$result->id == $profile->InvestmentType ? 'selected':'' }}> {{$result->descriptionNameMM}} ( {{$result->descriptionNameENG}}) </option>
+							@endforeach
+						</select>
+					</fieldset>
+				</div>
+			</div>	
+	 <!-- ---------------------------Profile End----------------------------------------------------- -->
+		<hr>
+	<!-- Tabs Start------------------------------------------------------------------------------------- -->
+			<div class="tab row">
+				<div class="col-md-12 col-sm-6" style="padding-left: 0px;">
+				<button class="tablinks active profile tabButton" type="button" id="Mytab0" onclick="openCity(event, 'profile')">
+					<span class="eng">Investor Info</span>
+					<span class="mm">ရင်းနှီးမြှုပ်နှံသူ အချက်အလက်</span>
+				</button>
+				<button class="tablinks businessData tabButton" type="button" id="Mytab3" onclick="openCity(event, 'businessData')">
+					<span class="eng">Business Data</span>
+					<span class="mm">စီးပွားရေး အချက်အလက်</span>
+				</button>
+				<button class="tablinks land tabButton" type="button" id="Mytab3" onclick="openCity(event, 'land')">
+					<span class="eng">Investment Location</span>
+					<span class="mm">ရင်းနှီးမြှုပ်နှံသည့် အရပ်ဒေသ</span>
+				</button>
+				<button class="tablinks capital tabButton" type="button" id="Mytab3" onclick="openCity(event, 'capital')">
+					<span class="eng">Capital</span>
+					<span class="mm">ငွေကြေးအရင်းအနှီး</span>
+				</button>
+				<button class="tablinks Labour tabButton" type="button" id="Mytab1" onclick="openCity(event, 'Labour')">
+					<span class="eng">Labour</span>
+					<span class="mm">အလုပ်သမား</span>
+				</button>
+				<button class="tablinks machine tabButton" type="button" id="Mytab2" onclick="openCity(event, 'machine')">
+					<span class="eng">Machine</span>
+					<span class="mm">စက်ပစ္စည်း</span>
+				</button>
+				<button class="tablinks raw tabButton" type="button" id="Mytab2" onclick="openCity(event, 'raw')">
+					<span class="eng">Raw</span>
+					<span class="mm">ကုန်ကြမ်း</span>
+				</button>
+				<button class="tablinks production tabButton" type="button" id="Mytab2" onclick="openCity(event, 'production')">
+					<span class="eng">Production</span>
+					<span class="mm">ထုတ်ကုန်</span>
+				</button>
+				<button class="tablinks attachment tabButton" type="button" id="Mytab2" onclick="openCity(event, 'attachment')">
+					<span class="eng">Attachment</span>
+					<span class="mm">ဖိုင်တွဲများ</span>
+				</button>
+				</div>
+			</div>
+	<!-- Tabs End --------------------------------------------------------------------------------------------------- -->
+		<hr>
+			<!-- Profile Tab Info Start ---------------------------------------------------------------------------------- -->
+			<div id="profile" class="tabcontent" style="display: block;">
+				<div class="container">
+					<div class="mt-3 ">
+							<h5 class="eng">Investor Information</h5> <h5 class="mm">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</h5> 
+							<div class="form-check form-check-inline">
+								<input class="form-check-input" type="radio" name="investorRadio" id="investorLocal" value="1" checked  @if($profile->investorType == 'local') checked  @endif {{$profile->status == 2 ? 'disabled':''}}>
+								<label class="form-check-label" for="inlineRadio1" class="eng"> <span class="eng">Myanmar Citizen</span> <span class="mm">မြန်မာနိုင်ငံသား</span> </label>
+
+							</div>
+							<div class="form-check form-check-inline">
+								<input class="form-check-input" type="radio" name="investorRadio" id="investorForeign" value="0"  @if($profile->investorType == 'foreign') checked @endif {{$profile->status == 2 ? 'disabled':''}}>
+								<label class="form-check-label" for="inlineRadio2" ><span class="eng">Foreign</span> <span class="mm">နိုင်ငံခြားသား</span></label>
+							
+							</div>
+							<div class="row mt-3">
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span><span class="eng">Investor Name</span></label>
+										<input type="text" class="form-control" name="comInvestorName" value="{{$profile->InvestorName}}" {{$profile->status == 2 ? 'disabled':''}}>
+									</fieldset>
+								</div>
+								<div class="col-6 ">
+									<fieldset class="form-group ">
+										<label ><span class="mm">နိုင်ငံသား</span><span class="eng">Nationality</span></label>
+										<select name="investorNationality" class="form-control search" {{$profile->status == 2 ? 'disabled':''}}>
+											<option value="">Select</option>
+											@foreach ($nationality as $result)
+												<option value="{{$result->id}}" {{$result->id == $profile->InvestorNationality_id ? 'selected':''}}>{{$result->NationalityName}}</option>
+											@endforeach
+										</select>
+									</fieldset>
+								</div>
+								<div class="col-6 localInvestor mt-2 @if($profile->investorType == 'foreign') d-none @endif" >
+									<fieldset class="form-group">
+										<label ><span class="mm">မှတ်ပုံတင်နံပတ်</span><span class="eng">NRC No</span></label>
+										<input type="text" class="form-control" name="localInvestorNRC" value="{{$profile->NRC}}" {{$profile->status == 2 ? 'disabled':''}}>
+									</fieldset>
+								</div>
+								<div class="col-6 localInvestor mt-2  @if($profile->investorType == 'foreign') d-none @endif">
+									<fieldset class="form-group">
+										<label ><span class="mm">ဖုန်းနံပါတ်</span><span class="eng">Phone No</span></label>
+										<input type="text" class="form-control" name="phoneNoLocal" value="{{$profile->phoneNo}}" {{$profile->status == 2 ? 'disabled':''}}>
+									</fieldset>
+								</div>
+							</div>
+							<div class="foreignInvestor  @if($profile->investorType == 'local' || $profile->investorType == null) d-none @endif" >
+								<div class="row ">
+									<div class="col-6 mt-3">
+										<fieldset class="form-group">
+											<label ><span class="mm">ပါ့စပိုစ်နံပတ်</span><span class="eng">Passport No</span></label>
+											<input type="text" class="form-control" name="investorPassport" value="{{$profile->InvestorPassport}}" {{$profile->status == 2 ? 'disabled':''}}>
+										</fieldset>
+									</div>
+									<div class="col-6 mt-3">
+										<fieldset class="form-group">
+											<label ><span class="mm">ဖုန်းနံပါတ်</span><span class="eng">Phone No</span></label>
+											<input type="text" class="form-control" name="phoneNoForeign" value="{{$profile->phoneNo}}" {{$profile->status == 2 ? 'disabled':''}}>
+										</fieldset>
+									</div>
+								</div>
+								<div class="col-12 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">ပြည်ပလိပ်စာ</span><span class="eng"> Address in Foreign</span></label> <b class="text-danger">*</b>
+										<br/>
+										<textarea class="form-control" name="comIncorporateAddress" {{$profile->status == 2 ? 'disabled':''}}>{{$profile->ForeignAddress}}</textarea>
+									</fieldset>
+								</div>
+							</div>
+					</div>
+					<div class="row mt-3">
+							{{-- <div class="col-4">
+								<fieldset class="form-group">
+									<label ><span class="mm">ပြည်နယ်/ တိုင်းဒေသကြီး</span><span class="eng">Region/State</span></label>
+									<select  class="form-control"  disabled>
+										<option value="">Select</option>
+										@foreach($region as $result)
+										<option value="{{$result->id}}" @if($result->id ==$profile->region_id ) selected @endif>{{$result->RegionName}}</option>
+										@endforeach
+									</select>
+								</fieldset>
+							</div>
+							<div class="col-4">
+								<fieldset class="form-group">
+									<label ><span class="mm">ခရိုင် </span><span class="eng">District </span></label>
+									<select disabled class="form-control"  disabled >
+										<option value="">Select</option>
+										@foreach($district as $result)
+										<option value="{{$result->id}}" @if($result->id ==$profile->district_id ) selected @endif>{{$result->DistrictName}}</option>
+										@endforeach
+									</select>
+								</fieldset>
+							</div>
+							<div class="col-4">
+								<fieldset class="form-group">
+									<label ><span class="mm">မြို့နယ်</span><span class="eng">Township</span></label>
+									<select disabled  class="form-control"  disabled>
+										<option value="">Select</option>
+										@foreach($township as $result)
+										<option value="{{$result->id}}" @if($result->id ==$profile->township_id ) selected @endif>{{$result->TownshipName}}</option>
+										@endforeach
+									</select>
+								</fieldset>
+							</div> --}}
+							<div class="col-12 mt-3">
+								<fieldset class="form-group">
+									<label ><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="eng"> Address in Local</span></label> <b class="text-danger">*</b>
+									<br/>
+									<textarea class="form-control"  name="comLocalAddress" {{$profile->status == 2 ? 'disabled':''}}>{{$profile->LocalAddress}}</textarea>
+								</fieldset>
+							</div>
+					</div>
+					<div class="mt-3">
+						<h5><span class="mm">ပင်မအဖွဲ့အစည်း
+							</span>
+							<span class="eng">Priciple Organization
+							</span>
+						</h5>
+						
+						<div class="form-check form-check-inline">
+							<input class="form-check-input" type="radio" name="parentRadio" id="parentYes" value="1"  {{$profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked':''}} {{$profile->status == 2 ? 'disabled':''}}>
+							<label class="form-check-label" for="inlineRadio1" >Yes</label>
+						</div>
+						<div class="form-check form-check-inline">
+							<input class="form-check-input" type="radio" name="parentRadio" id="parentNo" value="0" {{$profile->ParentOrganizationType == 0  ? 'checked':''}} {{$profile->status == 2 ? 'disabled':''}}>
+							<label class="form-check-label" for="inlineRadio2">No</label>
+						</div>
+						<div class="parentInfo {{$profile->ParentOrganizationType == 0 ? 'd-none':'' }}">
+							<div class="row">
+								<div class="col parentTypeSelect">
+									<fieldset class="form-group">
+										<label ><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span><span class="eng">Organization Type</span></label>
+										<select class="form-control parentType" name="parentType" {{$profile->status == 2 ? 'disabled':''}}>	
+											<option value="Company" {{$profile->ParentOrganizationType == 'Company' ? 'selected':''}}>Company</option>
+											<option value="Government" {{$profile->ParentOrganizationType == 'Government' ? 'selected':''}}>Govermment</option>
+										</select>
+										
+									</fieldset>
+								</div>
+								<div class="col parentCom {{$profile->ParentOrganizationType == 'Government'  ? 'd-none':'' }}">
+									<fieldset class="form-group">
+										<label ><span class="mm">ကုမ္ပဏီအမည်</span><span class="eng">Company Name</span></label>
+										<input type="text" class="form-control" name="parentCompanyName" value="{{$profile->ParentCompanyName}}" {{$profile->status == 2 ? 'disabled':''}}>
+									</fieldset>
+								</div>
+								<div class="col parentGov {{$profile->ParentOrganizationType == 'Company'  || $profile->ParentOrganizationType == null || $profile->ParentOrganizationType == 0 ? 'd-none':'' }}">
+									<fieldset class="form-group">
+										<label ><span class="mm">အစိုးရဌာနအမည်</span><span class="eng">Ministry Name</span></label>
+										<input type="text"   class="form-control parentGovName" name="parentGovName" value="{{$profile->ParentGovName}}" {{$profile->status == 2 ? 'disabled':''}}>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row mt-3 parentCom  {{$profile->ParentOrganizationType == 'Government'  ? 'd-none':'' }}">
+								<div class="col">
+									<fieldset class="form-group">
+										<label ><span class="mm">မှတ်ပုံတင်လက်မှတ်အမှတ်</span><span class="eng">Company Registration No</span></label>
+										<input type="text" class="form-control" name="ParentRegistrationNo" value="{{$profile->ParentRegistrationNo}}" {{$profile->status == 2 ? 'disabled':''}}>
+									</fieldset>
+								</div>
+								<div class="col">
+									<fieldset class="form-group">
+										<label ><span class="mm">ဖွဲ့စည်းရာအရပ်</span><span class="eng">Place of Incorporation</span></label>
+										<select name="parentCountry" class="form-control parentCountry search" {{$profile->status == 2 ? 'disabled':''}}>
+											<option value="">Select</option>
+											@foreach($countries as $result)
+											<option value="{{$result->id}}" {{$result->id == $profile->parentEstablishCountry ? 'selected':''}}>{{$result->CountryName}}</option>
+											@endforeach
+										</select>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row ">
+								<div class="col-12 mt-3">
+									<fieldset class="form-group">
+										<label class=""><span class="mm">လိပ်စာ</span><span class="eng"> Address </span></label> <b class="text-danger">*</b>
+										<br/>
+											<textarea class="form-control" name="parentAddress"  {{$profile->status == 2 ? 'disabled':''}}>{{$profile->parentAddress}}</textarea>
+									</fieldset>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row mt-3">
+						<div class="col-md-12 mt-3">
+							<span class="mm">အဆိုပြု ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းဆောင်ရွက်ရာတွင် တိုက်ရိုက်ပါဝင်သည့် လက်အောက်ခံကုမ္ပဏီများရှိလျှင် အဆိုပါ ကုမ္ပဏီများ၏ အမည်ကိုဖော်ပြရန် -
+							</span><span class="eng">(Fellow/ Affiliate Investing company’s)
+							</span>
+							<br>
+							<a  class="btn btn-sm btn-success mt-3 {{$profile->status == 2 ? 'd-none' : ''}}"  data-bs-toggle="modal" data-bs-target="#fellowInvestCom"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+							<div class="form-group">
+								<div class="col-md-12">
+									<div id="DirectorTbl_wrapper" class="dataTables_wrapper form-inline dt-bootstrap no-footer">
+										<div class="row">
+											<div class="col-sm-12">
+												<table class="table table-bordered nowrap " id="DirectorTbl" style="width: 100%; overflow-x: scroll;">
+													<thead>
+														<tr>
+															<th width="10%" class="sorting sorting_asc" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1"  aria-sort="ascending" style="width: 48px;">
+															<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+															</th>
+															<th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1"  style="width: 133px;">
+															<span class="mm">ကုမ္ပဏီအမည်</span> <span class="eng">Company Name</span>
+															</th>
+															<th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1"  style="width: 133px;">
+																<span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span> <span class="eng">Incorporated Country</span>
+															</th>
+															
+														</tr>
+													</thead>
+													<tbody class="affiliateComList">
+														
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div> 
+				</div>
+			</div>		
+			<div id="businessData" class="tabcontent" >
+				<div class="container mb-5">
+					<h3 class="text-center mt-4"><span class="mm">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</span><span class="eng">Business Data</span></h3>
+					<div class="row">
+						
+						<div class="col-12 mt-3">
+							<fieldset class="form-group">
+								<label ><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား*</span><span class="eng">Type of Business</span></label> <br>
+								<select name="comBusinessType" class="form-select search" {{$profile->status == 2 ? 'disabled':''}}>
+									<option value="">Select</option>
+									@foreach ($businessType as $result)
+										<option value="{{$result->id}}" @if($result->id ==$profile->businessActivity_id ) selected @endif>{{$result->code}}-{{$result->name}}</option>
+									@endforeach
+								</select>
+								<label for="" class="modallabel col-md-12 mt-3"><span class="eng">Business System</span><span class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></label>
+									<select name="businessSystem" class="form-select mt-1" {{$profile->status == 2 ? 'disabled':''}}>
+										<option value="">Select</option>
+										@foreach($businessSystem as $val)
+											<option value="{{$val->id}}" {{$val->id == $profile->BusinessSystem ? 'selected':''}}>{{$val->name}}</option>
+										@endforeach
+									</select>
+	           
+								<label class="modallabel col-md-12 mt-3" style="padding:0px;"><span class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span><span class="eng"> Bushiness Type (Detail)  </span></label>
+								<input type="text" name="businessTypeDes" class="form-control mt-2"  value="{{$profile->BusinessTypeDes}}" {{$profile->status == 2 ? 'disabled':''}}>
+							</fieldset>
+						</div>
+						<div class="col-6 mt-3">
+							<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ပြည်တွင်းရောင်းချမှုအချိုး</span><span class="eng"> Domestic market sales / Total sales (%)  </span></label>
+							<input type="number"  class="form-control mt-2 localBusinessRatio" name="localBusinessRatio"  value="{{$profile->local_sale_ratio}}"  {{$profile->status == 2 ? 'disabled':''}}>
+						</div>
+						<div class="col-6 mt-3">
+							<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ပြည်ပရောင်းချမှုအချိုး</span><span class="eng"> Export market sales / Total sales (%) </span></label>
+							<input type="number" name="foreignBusinessRatio" class="form-control mt-2 foreignBusinessRatio"   value="{{$profile->foreign_sale_ratio}}"  {{$profile->status == 2 ? 'disabled':''}}>
+						</div>
+					
+							{{-- <div class="col-6 mt-3">
+								<fieldset class="form-group">
+									<label ><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကဏ္ဍ
+										</span><span class="eng">Investment Sector</span>
+									</label>
+									
+									<select name="isicSector" id="isicSector" class="form-control mt-2" disabled>
+										@if($profile)<option value="" selected> {{$profile->capital->business_sector->sector->name}}</option> @endif
+									</select>
+								</fieldset>
+							</div> --}}
+							<div class="col-md-12 mt-3">
+								<span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း <span class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>						
+								</span>
+								<span class="eng">Investment Period<span class="text-danger">(*Including previous investment period)</span>
+								</span>
+								<br>
+								<a  class="btn btn-sm btn-success mt-1 {{$profile->status == 2 ? 'd-none' : ''}}"  data-bs-toggle="modal" data-bs-target="#invPeriod_info"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+								<div class="form-group">
+									<div class="row">
+										<div class="col-sm-12">
+											<table class="table table-bordered text-center"  >
+												<thead>
+													<tr>		
+														<th>
+															<span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)</span><span class="eng">Investment Start Date</span>
+														</th>
+														<th>
+															<span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)</span><span class="eng">Investment End Date</span>
+														</th>
+														<th>
+															<span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span class="eng">Validity of Permit/Endorsement</span>
+														</th>
+														<th>
+															<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+														</th>													
+													</tr>
+												</thead>
+												<tbody id="invPeriodTable">
+													
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+							
+							<div class="col-md-12 mt-3">
+								<span class="mm">တည်ဆောက်ရေးကာလ <span class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>						
+								</span>
+								<span class="eng">Construction Period<span class="text-danger">(*Including previous construction extend)</span>
+								</span>
+								<br>
+								<a  class="btn btn-sm btn-success {{$profile->status == 2 ? 'd-none' : ''}}"  data-bs-toggle="modal" data-bs-target="#construction_info"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+								<div class="form-group">
+									<div class="row">
+										<div class="col-sm-12">
+											<table class="table table-bordered text-center"  >
+												<thead>
+													<tr>													
+														<th>
+															<span class="mm">အကြောင်းအရာ</span> <span class="eng">Information</span>
+														</th>
+														<th>
+															<span class="mm">တည်ဆောက်ရေးကာလ(မှ)</span> <span class="eng">Construction Period Date(From)</span>
+														</th>
+														<th>
+															<span class="mm">တည်ဆောက်ရေးကာလ(အထိ)</span> <span class="eng">Construction Period Date(To)</span>
+														</th>
+														<th>
+															<span class="mm">တည်ဆောက်ရေးကာလသက်တမ်း	</span> <span class="eng">Construction Period</span>
+														</th>
+														<th>
+															<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+														</th>													
+													</tr>
+												</thead>
+												<tbody id="constructionTable">
+													
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>							
+						<div class="col-md-12 mt-3">
+								<b><span class="mm">ဒါရိုက်တာစာရင်း</span><span class="eng"> Director List</span></b>
+								<br>
+								<button type="button" class="btn btn-sm btn-success {{$profile->status == 2 ? 'd-none' : ''}}" data-bs-toggle="modal" data-bs-target="#director_list"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></button>
+							<div class="form-group">
+								<div class="row">
+										<div class="col-sm-12">
+												<table class="table table-bordered" id="DirectorTbl" >
+														<thead>
+															<tr>
+															
+																<th class="sorting" >
+																	<span class="mm">အမည်</span> <span class="eng">Name</span>
+																</th>                            
+																<th class="sorting" >
+																	<span class="mm">ဖုန်းနံပါတ်</span> <span class="eng">Phone number</span>
+																</th>
+																<th class="sorting" >
+																	<span class="mm">အီးမေးလ်လိပ်စာ</span> <span class="eng">Email</span>
+																</th>
+																<th class="sorting" >
+																	<span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာ</span> <span class="eng">Local/Foreign Address In Details</span>
+																</th>
+															
+																<th >
+																	<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+																</th>
+															</tr>
+														</thead>
+														<tbody id="directorList">
+														</tbody>
+													</table>
+											</div>
+									</div>
+							</div>
+						</div>
+						<div class="col-md-12 mt-3">
+							<b><span class="mm">အစုရှယ်ယာရှင်
+							</span><span class="eng">Shareholder
+							</span></b>
+							<br>
+							<a  class="btn btn-sm btn-success {{$profile->status == 2 ? 'd-none' : ''}}"  data-bs-toggle="modal" data-bs-target="#shareholder_info"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+							<div class="form-group">
+								<div class="row">
+									<div class="col-sm-12">
+										<table class="table table-bordered text-center"  >
+											<thead>
+												<tr>													
+													<th>
+														<span class="mm">ရင်းနှီးမြှုပ်နံသူအမျိုးအစား:</span>
+														<span class="eng">Shareholder Type</span>
+													</th>
+													<th>
+														<span class="mm">ရှယ်ယာရှင်အမည်</span>
+														<span class="eng">Shareholder Name</span>
+													</th>
+													<th>
+														<span class="mm">အရေအတွက်</span>
+														<span class="eng">Quantity</span>
+													</th>
+													<th>
+														<span class="mm">တစ်စုနှုန်းထား</span>
+														<span class="eng">Share issued price</span>
+													</th>
+													<th>
+														<span class="mm">ရှယ်ယာအချိုး</span>
+														<span class="eng">Share Ratio </span>
+													</th>
+													<th>
+														<span class="mm">စုစုပေါင်းတန်ဖိုး</span>
+														<span class="eng">Total Amount  </span>
+													</th>
+													<th>
+														<span class="mm">ငွေကြေးပုံစံ</span>
+														<span class="eng">Currency </span>
+													</th>
+													<th>
+														<span class="mm">လုပ်ဆောင်ချက်</span>
+														<span class="eng">Action</span>
+													</th>													
+												</tr>
+											</thead>
+											<tbody class="shareHolderTable">
+												
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="capital" class="tabcontent" >
+				<div class="container mb-5">
+					<h3 class="text-center "><span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span><span class="eng">Capital</span></h3>		
+					<div class="row mt-3">
+						<h5 > <span class="mm">ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှု</span> <span class="eng">Capital Contribution</span> </h5>
+						<div class="col-4 ">
+							<fieldset class="form-group">
+								<label ><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ(ဒေါ်လာသန်း)						
+									</span><span class="eng">Total Approved Investment Amount <br> (USD in million)</span>
+								</label>
+								<input type="text" class="form-control mt-2" id="contributionUSD" min="0" name="contributionUSD"   value="{{ $profile->capital->ApproveInvestAmountUSD}}" {{$profile->status == 2 ? 'disabled':''}}>
+							</fieldset>
+						</div>
+						<div class="col-4 ">
+							<fieldset class="form-group">
+								<label ><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ (ကျပ်သန်း)						
+									</span><span class="eng">Total Approved Investment Amount <br>(MMK in million)</span>
+								</label>
+								<input type="text" class="form-control mt-2" id="contributionMMK" min="0" name="contributionMMK"   value="{{ $profile->capital->ApproveInvestAmountMMK }}" {{$profile->status == 2 ? 'disabled':''}}>
+							</fieldset>
+						</div>	
+						<div class="col-4 ">
+							<fieldset class="form-group">
+								<label ><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (ဒေါ်လာသန်း)				
+									</span><span class="eng">Foreign Capital Amount <br>(USD in million)</span>
+								</label>
+								<input type="text" class="form-control mt-2" id="" min="0" name="ForeignCapitalAmount"   value="{{ $profile->capital->ForeignCapitalAmount }}" {{$profile->status == 2 ? 'disabled':''}}>
+							</fieldset>
+						</div>
+					</div>
+					<div class="row mt-2">
+						<div class="col-6 ">
+							<fieldset class="form-group">
+								<label ><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ													
+									</span><span class="eng">Total Investment Amount</span>
+								</label>
+								
+								<input type="text" class="form-control mt-2" min="0" name="approveAmount" value="{{$profile->capital->TotalApproveAmount}}" {{$profile->status == 2 ? 'disabled':''}}>
+							</fieldset>
+						</div>
+						<div class="col-6">
+							<label ><span class="mm">ငွေကြေးပုံစံ													
+								</span><span class="eng">Currency</span>
+							</label>
+							
+							<select class="form-control mt-2 capitalCurrency" name="currencyCapital" {{$profile->status == 2 ? 'disabled':''}} >
+								@foreach ($currencies as $currency)
+									<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+								@endforeach
+							</select>
+						</div>
+					</div>
+					<div class="row mt-3">
+						<div class="col-md-12">
+							<h6> <b> <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယားများ </span> <span class="eng">Detail list of Capital to be contributed (Cash) </span> </b> </h6>
+							<table class="table table-bordered text-center mt-3"  >
+								<thead>
+									<tr>													
+										<th rowspan="2" style="width: 20%">
+										
+										</th>
+										<th rowspan="1" colspan="1"  style="width: 40%">
+											<span class="mm">ပြည်တွင်း ငွေကြေးထည့်ဝင်မှု</span> <span class="eng">Local Capital	</span>
+										</th>
+										<th rowspan="1" colspan="1"  style="width: 40%">
+											<span class="mm">ပြည်ပ ငွေကြေးထည့်ဝင်မှု</span> <span class="eng">Foreign Capital</span>
+										</th>	
+																					   
+									</tr>
+									<tr>
+										<th colspan="1" >
+											<span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="eng">Amount (In Millions)</span>
+										</th>
+										<th colspan="1">
+											<span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="eng">Amount (In Millions)</span>
+										</th>	
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td> <span class="mm">ငွေသား </span> <span class="eng">Cash</span> </td>
+										<td class="d-flex" >
+											<input type="number" name="cashLocal" class="form-control me-2" step="any" min="0"   value="{{ $profile->capital->cashLocal }}" {{$profile->status == 2 ? 'disabled':''}}>
+											<select class="form-control " style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+													@foreach ($currencies as $currency)
+														<option value="{{$currency->id}}" {{2 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+													@endforeach
+												</select>
+										</td>
+										<td  >
+											<div class="d-flex">
+												<input type="number" name="cashForeign" class="form-control me-2" step="any" min="0"   value="{{ $profile->capital->cashForeign }}" {{$profile->status == 2 ? 'disabled':''}}>
+												<select class="form-control " style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+														@foreach ($currencies as $currency)
+															<option value="{{$currency->id}}" {{1 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+														@endforeach
+												</select>
+											</div>
+										</td>
+									</tr>
+									<tr>
+										<td> <span class="mm">ချေးငွေ</span> <span class="eng">Loan</span></td>
+										<td class="d-flex" >
+											<input type="number" name="loanLocal" class="form-control me-2" step="any" min="0" value="{{ $profile->capital->loanLocal }}" {{$profile->status == 2 ? 'disabled':''}}>
+											<select class="form-control " style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+													@foreach ($currencies as $currency)
+														<option value="{{$currency->id}}" {{2 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+													@endforeach
+												</select>
+										</td>
+										<td  >
+											<div class="d-flex">
+												<input type="number" name="loanForeign" class="form-control me-2" step="any" min="0"  value="{{ $profile->capital->loanForeign }}" {{$profile->status == 2 ? 'disabled':''}}>
+												<select class="form-control" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+														@foreach ($currencies as $currency)
+															<option value="{{$currency->id}}" {{1 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+														@endforeach
+												</select>
+											</div>
+										</td>
+									</tr>
+							
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="row mt-3">
+						<div class="col-md-12">
+							<h6> <b> <span class="mm">ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</span> <span class="eng">Investment Amount as approved by MIC </span> </b> </h6>
+							<table class="table table-bordered text-center mt-3"  >
+								<thead>
+									<tr>													
+										<th style="width: 25%">
+											<span class="mm">အမျိုးအစား</span> <span class="eng">Categories</span>
+										</th>
+										<th style="width: 25%">
+											<span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း)	</span> <span class="eng">Total Amount in Myanmar Kyat</span>
+										</th>
+										<th style="width: 25%">
+											<span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span class="eng">Total USD Amount</span>
+										</th>	
+										<th style="width: 25%">
+											<span class="mm">စုစုပေါင်းပမာဏ</span> <span class="eng">Total Amount</span>
+										</th>												
+									</tr>
+								</thead>
+								<tbody id="otherCapital">
+									<tr>
+										<td> <span class="mm">ငွေသား </span> <span class="eng">Cash and Equivalents</span> </td>
+										<td><input type="number" class="form-control " min="0" name="cashMMK"  value="{{ $profile->capital->cashMMK}}"  {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="cashUSD"  value="{{ $profile->capital->cashUSD }}"  {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class="d-flex">
+											<input type="number"  class="form-control " min="0" name="cashTotal"  value="{{ $profile->capital->cashTotal }}"  {{$profile->status == 2 ? 'disabled':''}}>
+										    <select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}}  disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select>
+										</td>
+									</tr>
+									<tr>
+										<td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span class="eng"> Machinery and Equipment</span></td>
+										<td><input type="number" class="form-control " min="0" name="machineMMK"  value="{{ $profile->capital->machineMMK }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="machineUSD"  value="{{ $profile->capital->machineUSD }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class="d-flex"><input type="number" class="form-control " min="0" name="machineTotal"  value="{{ $profile->capital->machineTotal }}" {{$profile->status == 2 ? 'disabled':''}}>
+											<select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select></td>
+									</tr>
+									<tr>
+										<td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="eng"> Raw Materials</span></td>
+										<td><input type="number" class="form-control " min="0" name="rawMMK"  value="{{ $profile->capital->rawMMK }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="rawUSD"  value="{{ $profile->capital->rawUSD }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class='d-flex'><input type="number" class="form-control " min="0" name="rawTotal"  value="{{ $profile->capital->rawTotal }}" {{$profile->status == 2 ? 'disabled':''}}>
+										 <select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select>
+										</td>
+									</tr>
+									<tr>
+										<td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span class="eng">Construction Materials</span> </td>
+										<td><input type="number" class="form-control " min="0" name="constructionMMK" value="{{ $profile->capital->constructionMMK }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="constructionUSD"  value="{{ $profile->capital->constructionUSD }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class='d-flex'><input type="number" class="form-control " min="0" name="constructionTotal"  value="{{ $profile->capital->constructionTotal }}" {{$profile->status == 2 ? 'disabled':''}}>
+										 <select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select></td>
+									</tr>
+									<tr>
+										<td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="eng">Vehicles</span> </td>
+										<td><input type="number" class="form-control " min="0" name="vehicleMMK" value="{{ $profile->capital->vehicleMMK }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="vehicleUSD"  value="{{ $profile->capital->vehicleUSD }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class='d-flex'><input type="number" class="form-control " min="0" name="vehicleTotal"  value="{{ $profile->capital->vehicleTotal }}" {{$profile->status == 2 ? 'disabled':''}}>
+										 <select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select></td>
+									</tr>
+									<tr>
+										<td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span> <span class="eng">Land and Building</span></td>
+										<td><input type="number" class="form-control " min="0" name="buildingMMK" value="{{ $profile->capital->buildingMMK }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="buildingUSD"  value="{{ $profile->capital->buildingUSD }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class='d-flex'><input type="number" class="form-control " min="0" name="buildingTotal"  value="{{ $profile->capital->buildingTotal }}" {{$profile->status == 2 ? 'disabled':''}}>
+										 <select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select></td>
+									</tr>
+									<tr>
+										<td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span class="eng">Furniture and Fixtures</span> </td>
+										<td><input type="number" class="form-control " min="0" name="furnitureMMK"  value="{{ $profile->capital->furnitureMMK }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="furnitureUSD"  value="{{ $profile->capital->furnitureUSD }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class='d-flex'><input type="number" class="form-control " min="0" name="furnitureTotal"  value="{{ $profile->capital->furnitureTotal }}" {{$profile->status == 2 ? 'disabled':''}}>
+										 <select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select></td>
+									</tr>
+									<tr>
+										<td> <span class="mm">တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့်  စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span class="eng">Itellectual property rights under any laws</span> </td>
+										<td><input type="number" class="form-control " min="0" name="intellectualUSD"  value="{{ $profile->capital->intellectualUSD }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td><input type="number" class="form-control " min="0" name="intellectualMMK"  value="{{ $profile->capital->intellectualMMK }}" {{$profile->status == 2 ? 'disabled':''}}></td>
+										<td class='d-flex'><input type="number" class="form-control " min="0" name="intellectualTotal"  value="{{ $profile->capital->intellectualTotal }}" {{$profile->status == 2 ? 'disabled':''}}>
+										 <select class="form-control currencyCapital" style="width: 30%" {{$profile->status == 2 ? 'disabled':''}} disabled>
+												@foreach ($currencies as $currency)
+													<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+												@endforeach
+											</select></td>
+									</tr>
+									<tr>
+										<td>
+											<span class="mm">အခြား</span> <span class="eng">Other items</span>
+											<button  type="button" class="btn btn-sm btn-success ms-3 {{$profile->status == 2 ? 'd-none' : ''}}"  onclick="addCapitalOther()" ><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></button>
+										</td>
+										<td colspan="2">
+
+										</td>
+									</tr>
+									@if($profile->other_capital !=null)
+										@foreach ($profile->other_capital as $result)
+										<tr>
+											<td>{{$result->description}} </td>
+											<td><input type="number" class="form-control " min="0"  value="{{$result->otherMMK}}"  name="otherCapitalMMK{{$result->id}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+											<td><input type="number" class="form-control " min="0"  value="{{$result->otherUSD}}" name="otherCapitalUSD{{$result->id}}" {{$profile->status == 2 ? 'disabled':''}}>
+											</td>
+											<td class="d-flex">
+												<input type="number" class="form-control " min="0"  value="{{$result->otherTotal}}" name="otherCapitalTotal{{$result->id}}" {{$profile->status == 2 ? 'disabled':''}}>
+												<select class="form-control currencyCapital" style="width: 70px;" {{$profile->status == 2 ? 'disabled':''}} disabled>
+													@foreach ($currencies as $currency)
+														<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+													@endforeach
+												</select>
+												<a href="{{route('otherCapitalDelete',$result->id)}}" onclick="return confirm('Are you sure you want to delete?')" class="ms-2 btn btn-sm btn-danger {{$profile->status == 2 ? 'd-none':''}}">Delete</a>
+											</td>
+										</tr>
+										@endforeach
+									@endif
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12 mt-3">
+							<span class="mm">ချေးငွေဆိုင်ရာအချက်အလက်<span class="text-danger">(*ချေးငွေများယူထားခြင်းများရှိပါကဖြည့်သွင်းရန်လိုပါသည်)</span>						
+							</span><span class="eng">Loan Information<span class="text-danger">(*Must fill if you get loan)</span>
+							</span>
+							<br>
+							<a  class="btn btn-sm btn-success {{$profile->status == 2 ? 'd-none' : ''}}"  data-bs-toggle="modal" data-bs-target="#loan_info"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+							<div class="form-group">
+								<div class="row">
+									<div class="col-sm-12">
+										<table class="table table-bordered text-center"  >
+											<thead>
+												<tr>													
+													<th>
+														<span class="mm">ချေးငွေအမျိုးအစား</span> <span class="eng">Loan Type</span>
+													</th>
+													<th>
+														<span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span class="eng">Foreign /Local Loan</span>
+													</th>
+													<th>
+														<span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="eng">Name of Lender</span>
+													</th>
+													<th>
+														<span class="mm">ချေးငွေပမာဏ</span> <span class="eng">Loan Amount</span>
+													</th>
+													<th>
+														<span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate per annum</span>
+													</th>
+													<th>
+														<span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ်</span> <span class="eng">Loan Agreement including Repayment schedule</span>
+													</th>
+													<th>
+														<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+													</th>													
+												</tr>
+											</thead>
+											<tbody id="loanInfoTable">
+												
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12 mt-3">
+							 <b><span class="mm"> နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ</span>
+							<span class="eng">Period for foreign capital to be brought in</span></b>
+							<br>
+							<a  class="btn btn-sm btn-success  mt-2 {{$profile->status == 2 ? 'd-none':''}}"  data-bs-toggle="modal" data-bs-target="#foreignCapital_info"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+							<div class="form-group">
+								<div class="row">
+									<div class="col-sm-12">
+										<table class="table table-bordered text-center"  >
+											<thead>
+												<tr>
+													<th>
+														<span class="mm">အကြောင်းအရာ</span><span class="eng">Information</span>
+													</th>													
+													<th>
+														<span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)						
+														</span><span class="eng">Foreign capital to be brought(From)</span>
+													</th>
+													<th>
+														<span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)									
+														</span><span class="eng">Foreign capital to be brought(To)</span>
+													</th>
+													<th>
+														<span class="mm"><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း									
+														</span>
+														<span class="eng">Foreign capital to be brought period</span></span> 
+													</th>
+													<th>
+														<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+													</th>													
+												</tr>
+											</thead>
+											<tbody id="foreignCapitalTable">
+												
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				
+					<div class="row">
+						<div class="col-md-12 mt-3">
+							<b><span class="mm">ပေးပို့သူအချက်အလက်						
+							</span><span class="eng"> Transfer Information 
+							</span></b>
+							<br>
+							<a  class="btn btn-sm btn-success {{$profile->status ==2 ? 'd-none' : ''}} mt-2"  data-bs-toggle="modal" data-bs-target="#transfer_info"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+							<div class="form-group">
+								<div class="row">
+									<div class="col-sm-12">
+										<table class="table table-bordered "  >
+											<thead>
+												<tr>													
+													<th class="sorting" >
+														<span class="mm">ပေးပို့သူအမျိုးအစား</span> <span class="eng">Type of Transferee</span>
+													</th>
+													<th class="sorting" >
+														<span class="mm">အမည်</span> <span class="eng">Name</span>
+													</th>
+													<th class="sorting" >
+														<span class="mm">ပမာဏ(အမေရိကန်ဒေါ်လာ)</span> <span class="eng">Amount (In USD)</span>
+													</th>
+													<th  class="sorting sorting_asc" >
+														<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+													</th>													
+												</tr>
+											</thead>
+											<tbody id="transferInfoTable">
+												
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<p class="text-danger">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</p>
+						<div class="form-check form-check-inline ms-2">
+						  <input class="form-check-input" type="radio" name="reinvest" id="reinvestYes" value="1" {{$reinvest != 0 ? 'checked':''}}>
+						  <label class="form-check-label" for="reinvestYes">
+						    Yes
+						  </label>
+						</div>
+						<div class="form-check form-check-inline ms-2">
+						  <input class="form-check-input" type="radio" name="reinvest" id="reinvestNo" value="0" {{$reinvest == 0 ? 'checked':''}}>
+						  <label class="form-check-label" for="reinvestNo">
+						    No
+						  </label>
+						</div>
+					</div>
+					<div class="mt-2 {{$reinvest != 0 ? '':'d-none'}}" id="reinvestDiv">
+						<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#ReinvestModal" >
+							<i class="fa fa-plus-circle"></i>
+							<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+						</button>
+						<table class="table table-bordered text-center">
+							<thead>
+								<tr>
+									<th><span class="eng">Budget Year</span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+									<th><span class="eng">Reinvestment Budget Year</span><span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+									<th><span class="eng">Reinvestment Profit</span><span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
+									<th><span class="eng">Tax-incentive approved budget year</span><span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+									<th><span class="eng">Tax-incentive budget year</span><span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ</span></th>
+									<th><span class="eng">Tax-incentive Profit</span><span class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody id="reinvestTbody">
+								
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div id="land" class="tabcontent" >
+				<div class="container mb-5">
+					<h3 class="text-center my-4"><span class="mm">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လုပ်ငန်းတည်နေရာ)</span><span class="eng">Land Data</span></h3>
+
+				<button type="button" id="btnAdd" class="btn btn-sm btn-success mb-1 {{$profile->status == 2 ? 'd-none' : ''}}"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></button>
+				<table class="table table-bordered nowrap text-center" id="landTable" style="width: 100%; overflow-x: scroll">
+					<thead>
+						<tr>
+							<td width="10%" rowspan="2" style="text-align:center;font-weight:bold;">
+								Action
+							</td>
+							<td colspan="2" style="text-align:center;font-weight:bold">
+								Period of land grant validity
+							</td>
+							<td rowspan="2" style="text-align:center;font-weight:bold;">
+								Detail Address
+							</td>
+							<td rowspan="2" style="text-align:center;font-weight:bold;">
+								Land Area(Acres)
+							</td>
+							<td rowspan="2" style="text-align:center;font-weight:bold;">
+								Lease Price per one year
+							</td>
+							<td rowspan="2" style="text-align:center;font-weight:bold;">
+								Lease Price per one month
+							</td>
+						</tr>
+						<tr>
+							<td style="text-align:center;font-weight:bold;width:20%">
+								Start Date
+							</td>
+							<td style="text-align:center;font-weight:bold;width:20%">End Date</td>
+						</tr>
+					</thead>
+					<tbody id="landInfo">
+						
+					</tbody>
+      			</table>
+				<div id="landDiv">
+				<div class="bg-green">
+					<span class="p-2 text-white">New Location</span>
+					<button type="button" id="cancelBtn" class="btn p-2" style="margin-left: 55em;"><i class="fa fa-times"></i> </button>
+				</div>
+				<div class="p-4" style="border: 1px solid green;">
+					<ul id="landError">	
+					</ul>
+							<div class="row">
+								<h5><span class="mm">မြေပိုင်ရှင်</span><span class="eng">Owner of Land</span></h5>
+								<div class="col-12">
+									<fieldset class="form-group">
+										<label ><span class="mm">ပိုင်ရှင်အမျိုးအစား 
+											</span><span class="eng">Owner of Land</span></label>
+											<select class="form-control landOwnerType mt-2" name="landOwnerType" @if($profile->status == 2) disabled @endif id="landOwnerType">	
+												@foreach($ownerTypes as $val) 
+													<option value="{{$val->id}}">{{$val->name}}</option>
+												@endforeach
+											</select>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row mt-3 landIndividaul" id="LandInd">
+								<div class="col-12 ">
+									<fieldset class="form-group">
+										<label ><span class="mm">မြေပိုင်ရှင်အမည်
+											</span><span class="eng">Name of current administrator of land/building</span></label>
+										<input type="text" class="form-control mt-2" name="landIndName" id="landIndName">
+								</div>						
+							</div>
+							<div class="row landCompany mt-3" >
+								<div class="col-6 ">
+									<fieldset class="form-group">
+										<label ><span class="mm">ကုမ္ပဏီအမည်
+											</span><span class="eng">Company Name</span></label>
+										<input type="text" class="form-control mt-2" name="landComName" id="landComName">
+									</fieldset>
+								</div>
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
+											</span><span class="eng">Company Registration No</span></label>
+										<input type="text" class="form-control mt-2" name="landComReg" id="landComReg">
+									</fieldset>
+								</div>
+							</div>
+							<div class="row landGov mt-3">
+								<div class="col-12">
+									<fieldset class="form-group">
+										<label ><span class="mm">အစိုးရဌာနအမည်
+											</span><span class="eng">Government Name</span></label>
+										<input type="text" class="form-control mt-2" name="landGovName" id="landGovName">
+									</fieldset>
+								</div>
+							</div>
+							<div class="row landContact mt-3" >
+								<h6 ><span class="mm ">မြေ/အဆောက်အအုံနှင့်စပ်လျဉ်း၍ ဆက်သွယ်ရမည့် ပုဂ္ဂိုလ်</span><span class="eng">Contact Information</span></h6>
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">အမည်
+											</span><span class="eng">Name</span></label>
+										<input type="text" class="form-control mt-2" name="landContactName"   id="landContactName">
+									</fieldset>
+								</div>
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">အလုပ်အကိုင်
+											</span><span class="eng">Job</span></label>
+										<input type="text" class="form-control mt-2" name="landContactPosition" id="landContactPosition">
+									</fieldset>
+								</div>
+								<div class="col-6 mt-2">
+									<fieldset class="form-group">
+										<label ><span class="mm">ဖုန်းနံပါတ်
+											</span><span class="eng">Phone Number</span></label>
+										<input type="text" class="form-control mt-2" name="landContactPhone" id="landContactPhone">
+									</fieldset>
+								</div>
+								<div class="col-6 mt-2">
+									<fieldset class="form-group">
+										<label ><span class="mm">အီးမေးလ်လိပ်စာ
+											</span><span class="eng">Email</span></label>
+										<input type="text" class="form-control mt-2" name="landContactEmail" id="landContactEmail">
+									</fieldset>
+								</div>
+							</div>
+							<div class="row mt-3">
+								<h5><span class="mm">မြေငှားသက်တမ်းကာလ</span><span class="eng">Land rights authorization period</span></h5>
+								<div class="col-4">
+									<fieldset class="form-group">
+										<label ><span class="mm">မြေငှားသက်တမ်း(စတင်)
+											</span><span class="eng">Land rights authorization period Start Date	</span></label>
+										<input type="date" class="form-control mt-2" name="landRentFrom" id="landRentFrom" onchange="calculateLandLeasePeriod()">
+									</fieldset>
+								</div>
+								<div class="col-4">
+									<fieldset class="form-group">
+										<label ><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
+											</span><span class="eng">Land rights authorization period End Date</span></label>
+										<input type="date" class="form-control mt-2" name="landRentTo" id="landRentTo" onchange="calculateLandLeasePeriod()">
+									</fieldset>
+								</div>
+								<div class="col-4">
+									<fieldset class="form-group">
+										<label ><span class="mm">မြေငှားသက်တမ်းကာလ
+											</span><span class="eng">Land rights authorization period</span></label>
+										<input type="text" class="form-control mt-2" name="leasePeriod" id="leasePeriod" readonly>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row mt-3">
+								<h5><span class="mm">တည်နေရာ</span><span class="eng">Land/Building Location</span></h5>
+				<!-- ------------------------------------------------------------------------------------ -->
+								<div class="col-3">
+										<fieldset class="form-group">
+											<label ><span class="mm">ပြည်နယ်/ တိုင်းဒေသကြီး</span><span class="eng">Region/State</span></label>
+											<select name="landRegion" class="form-control abc" id="regionLandSelect" data-val="1" >
+												<option disabled selected>Select Region/State</option>
+												@foreach($region as $result) 
+													<option value="{{$result->id}}">{{$result->RegionName}}</option>
+												@endforeach
+											</select>
+										</fieldset>
+									</div>
+									<div class="col-3">
+										<fieldset class="form-group">
+											<label ><span class="mm">ခရိုင် </span><span class="eng">District </span></label>
+											<select name="landDistrict" class="form-control" id="districtLandSelect" required >
+												<option disabled selected>Select District</option>
+												{{-- @foreach($district as $result)
+												<option value="{{$result->id}}">{{$result->DistrictName}}</option>
+												@endforeach --}}
+											</select>
+										</fieldset>
+									</div>
+									<div class="col-3">
+										<fieldset class="form-group">
+											<label ><span class="mm">မြို့နယ်</span><span class="eng">Township</span></label>
+											<select name="landTownship" class="form-control" id="townshipLandSelect" required>
+												<option disabled selected>Select Township</option>
+												{{-- @foreach($township as $result)
+												<option value="{{$result->id}}">{{$result->TownshipName}}</option>
+												@endforeach --}}
+											</select>
+										</fieldset>
+									</div>
+				<!-- ------------------------------------------------------------------------------------- -->
+								<div class="col-3 ">
+									<fieldset class="form-group">
+										<label ><span class="mm">ရပ်ကွက်
+											</span><span class="eng">Ward</span></label>
+										 <input type="text" class="form-control mt-2" name="landWard" id="landWard">
+									</fieldset>
+								</div>
+								<div class="col-12 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">လိပ်စာအသေးစိတ်</span><span class="eng"> Address in Detail </span></label> <b class="text-danger">*</b>
+										<br/>
+										<textarea class="form-control" name="landAddress" id="landAddress"></textarea>
+									</fieldset>
+								</div>
+							</div>	
+							<br>
+							<h6 class="mt-3"><span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</span><br>
+							<div class="form-check form-check-inline my-2">
+							  <input class="form-check-input checkZone" type="radio" name="checkZone" id="zoneYes" value="1">
+							  <label class="form-check-label" for="zoneYes">Yes</label>
+							</div>
+							<div class="form-check form-check-inline my-2">
+							  <input class="form-check-input checkZone" type="radio" name="checkZone" id="zoneNo" checked value="0">
+							  <label class="form-check-label" for="zoneNo">No</label>
+							</div>
+							<div class="row mt-1 d-none" id="zoneDiv">
+								<div class="col-6 mt-2 ">
+									<fieldset class="form-group">
+										<label ><span class="mm">ပြည်နယ်/ တိုင်းဒေသကြီး</span><span class="eng">Region/State</span></label>
+										<select  name="businessRegion" class="form-control mt-2 businessRegion">
+											<option value="">Select</option>
+											@foreach ($region as $result)
+												<option value="{{$result->id}}" >{{$result->RegionName}}</option>
+											@endforeach
+										</select>
+									</fieldset>
+								</div>
+								<div class="col-6 mt-2 BZone">
+									<fieldset class="form-group">
+										<label ><span class="mm">စီးပွားရေး ဇုန်</span><span class="eng">Zoning Area</span></label>
+										<select name="businessZone" class="form-control mt-2 businessZone"  disabled id="businessZone">
+											
+										</select>
+									</fieldset>
+								</div>
+							</div>
+							<br>
+							<div class="row mt-3">
+								<h5><span class="mm"> မြေဧရိယာ</span><span class="eng">Land Area</span></h5>
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span class="eng"> Land Area(In Acres) </span></label> <b class="text-danger">*</b>
+										<input type="text" class="form-control mt-2" name="landArea"  id="landArea">
+									</fieldset>
+								</div>
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">မြေအမျိုးအစား</span><span class="eng"> Type of Land </span></label> <b class="text-danger">*</b>
+										<select  name="landType" class="form-control mt-2"  id="landType">
+											<option value="">Select</option>
+											@foreach ($landType as $result)
+											<option value="{{$result->id}}"  @if($profile->land != null ) {{$result->id == $profile->land->land_type->id ? 'selected': ''}} @endif>{{$result->name}}</option>
+											@endforeach
+										</select>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row mt-3">
+								<div class="col-5">
+									<fieldset class="form-group">
+										<label ><span class="mm">မြေငှားရမ်းခနှုန်းထား</span><span class="eng"> Land/Building Lease Rate (Per Year)</span></label> <b class="text-danger">*</b>
+										<input type="number" class="form-control mt-2" name="landLeasePriceYear" id="landLeasePriceYear">
+									</fieldset>
+								</div>
+								<div class="col-2">
+									<label></label>
+									<select class="form-select mt-2" name="paymentType" id="paymentType">
+									<option value="1">Per Year</option>
+									<option value="2">Per Month</option>
+									</select>
+								</div>
+								<div class="col-2">
+									<label></label>
+									<select class="form-control form-select mt-2" id="currency">
+										@foreach($currencies as $val)
+											<option value="{{$val->id}}">{{$val->type}}</option>
+										@endforeach
+									</select>
+								</div>
+							</div>
+							<div class="row mt-3">
+								<label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း</span><span class="eng"> Rent Types </span></label>
+								<div class="col-12">
+									<div class="form-check">
+									  <input class="form-check-input" type="radio" value="1" id="landCheck" name="rentTypeCheck">
+									  <label class="form-check-label" for="landCheck">
+									    <span class="eng">Land</span><span class="mm">မြေ</span>
+									  </label>
+									</div>
+									<div class="form-check">
+									  <input class="form-check-input" type="radio" value="2" id="buildingCheck" name="rentTypeCheck">
+									  <label class="form-check-label" for="buildingCheck">
+									    <span class="eng">Land and Building</span><span class="mm">မြေနှင့်အဆောက်အဦး</span>
+									  </label>
+									</div>
+								</div>
+							</div>
+							<label class="mt-2 text-danger"> <span class="eng">Others</span><span class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား</span></label><br>
+							<div class="form-check form-check-inline my-2">
+								<input class="form-check-input" type="radio" name="otherCheck" id="otherYes">
+								<label class="form-check-label" for="otherYes">Yes</label>
+							</div>
+							<div class="form-check form-check-inline my-2">
+								<input class="form-check-input" type="radio" name="otherCheck" id="otherNo" checked>
+								<label class="form-check-label" for="otherNo">No</label>
+							</div><br> 
+							<div class="row d-none" id="otherRental">
+								<label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label> 
+								<input type="text" class="form-control mb-2" name="otherRental" id="others">
+							</div>
+							<div class="row d-none" id="buildingTable">
+								<div class="col-md-12 mt-3">
+									<h5><span class="mm"> အဆောက်အဦးအချက်အလက်</span><span class="eng">Building Information</span></h5>
+									<button type="button" class="btn btn-sm btn-success my-1 {{$profile->status !=0 ? 'd-none' : ''}}" data-bs-toggle="modal" data-bs-target="#building_info" id="buildingNewBtn"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></button>
+									<div class="form-group">
+										<div class="row">
+												<div class="col-sm-12">
+													<table class="table table-bordered text-center" >
+														<thead>
+	                            <tr>
+	                              <th class="sorting" >
+	                                <span class="mm">အရေအတွက်</span> <span class="eng">Quantity</span>
+	                              </th>                            
+	                              <th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" style="width: 134px;">
+	                                <span class="mm">အတိုင်းအတာ</span> <span class="eng">Dimension</span>
+	                              </th>
+	                              <th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" style="width: 134px;">
+                                	<span class="mm">ဧရိယာ</span> <span class="eng">Area</span>
+                              	</th>
+	                              <th class="sorting" >
+	                                <span class="mm">အလွှာ</span> <span class="eng">Floor</span>
+	                              </th>
+	                              <th width="10%" class="sorting sorting_asc" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" aria-sort="ascending" style="width: 48px;" id="buildingActionCol">
+	                                <span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+	                              </th>
+	                            </tr>
+	                          </thead>
+														<tbody id="buildingInfo">
+														</tbody>
+													</table>
+												</div>
+											</div>
+									</div>
+								</div>
+							</div>
+							<button type="button" class="btn btn-success mt-2" id="landSave">Save</button>
+						</div>
+					</div>
+					<div class="row p-3" id="permitLandDiv">	  
+					<label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small></label>
+					<textarea name="permitLand" class="form-control mt-1" {{$profile->status == 2 ? 'disabled':''}}>
+						{{$profile->permit_land->LandName}}
+					</textarea>
+					<small class="text-danger">ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</small>
+				</div>
+				</div>
+			</div>
+			<div id="Labour" class="tabcontent" >
+				<h4 class="text-center mt-2" style="text-transform: uppercase;"><span class="mm">ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန် စီစဉ်ထားသောဝန်ထမ်းအင်အား</span>
+					<span class="eng"> Employment plan for the first initial 10 years of investment</span></h4>
+				<br />
+				<div class="row">
+					<div class="col-md-12">
+						<button type="button" class="btn btn-sm btn-success {{$profile->status == 2 ? 'd-none' : ''}}" id="btnemp" data-bs-toggle="modal" data-bs-target="#emp_list">
+							<i class="fa fa-plus-circle"></i>
+							<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+						</button>
+					</div>
+				
+					@php
+					$permittedList = DB::table('proposal_employees')
+								->where('user_id', Auth::user()->id)
+								->where('labourType_id', 1)
+								->sum('PermittedList');
+
+					$appointed = DB::table('appointed_labour_openings')
+								->where('user_id', Auth::user()->id)
+								->where('finish', 'yes')
+								->count();		 
+					@endphp
+					<a class="btn btn-success btn-sm {{$profile->status != 2 || $permittedList <= $appointed ? 'd-none' : ''}}" style="float: right"  href="{{route('applyOpeningLabour')}}" >Add Appointed Employee</a>
+					<div class="col-md-12" style="overflow-x:scroll;">
+						<div class="dataTables_wrapper form-inline dt-bootstrap">
+							<table class="table table-bordered nowrap " id="InitEmpTbl" style="width: 100%; overflow-x: scroll;">
+								<thead>
+									<tr>
+										<th rowspan="3"  class="sorting sorting_asc" >
+											<span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+										</th>
+										<th rowspan="3" class="sorting"  colspan="1" >
+											<span class="mm">စဉ်</span> <span class="eng">No</span>
+										</th>
+										<th rowspan="3" class="sorting" tabindex="0" aria-controls="InitEmpTbl" colspan="1" >
+											<span class="mm">ဝန်ထမ်းအမျိုးအစား <br> (according to ISCO-08)</span> <span class="eng">Employment Classification
+												<br>(according to ISCO-08)</span>
+										</th>
+										<th colspan="8" style="text-align:center;" rowspan="1"><span class="eng">Maximum Employees in 10 Years </span> <span class="mm">၁၀နှစ်မှာအများဆုံးခန့်ထားမည့် စုစုပေါင်းဝန်ထမ်း</span></th>
+									</tr>
+									<tr>
+										<th colspan="4" style="text-align:center;" rowspan="1">
+											<span class="eng">Local Staff </span> <span class="mm">မြန်မာနိုင်ငံသား</span>
+										</th>
+										<th colspan="4" style="text-align:center;" rowspan="1">
+											<span class="eng">Expatriates</span> <span class="mm">နိုင်ငံခြားသား</span>
+										</th>
+									</tr>
+									<tr>
+										<th style="width: 50px;text-align:center;">
+											<span class="eng">MIC Approved Quantity  </span> <span class="mm">အဆိုပြုချက်ပါအရေအတွက်  </span>
+										</th>
+										<th style="width: 100px;text-align:center;">
+											<span class="eng">Rate of Salary Per Month <br>(MMK)</span> <span class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(MMK) </span>
+										</th>
+										<th style="width: 50px;text-align:center;">
+											<span class="eng">Appointed Employees </span> <span class="mm">ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်  </span>
+										</th>
+										<th style="width: 100px;text-align:center;">
+											<span class="eng">Increased Employees  </span> <span class="mm">တိုးထားသည့်၀န်ထမ်းအရေအတွက်   </span>
+										</th>
+										<th style="width: 50px;text-align:center;">
+										<span class="eng">MIC Approved Quantity  </span> <span class="mm">အဆိုပြုချက်ပါအရေအတွက်  </span></th>
+										<th style="width: 100px;text-align:center;">
+											<span class="eng">Rate of Salary Per Month <br>(USD)</span> <span class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(USD) </span>
+										</th>
+										<th style="width: 50px;text-align:center;">
+											<span class="eng">Appointed Employees  </span> <span class="mm">ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်  </span>
+										</th>
+										<th style="width: 100px;text-align:center;">
+											<span class="eng">Increased Employees  </span> <span class="mm">တိုးထားသည့်၀န်ထမ်းအရေအတွက်   </span>
+										</th>
+										
+									</tr>
+								</thead>
+								<tbody class="empTable">
+
+									
+								</tbody>
+								<tfoot>
+									<tr>
+										<th colspan="3" rowspan="1"  class="text-center">
+											<span class="mm">
+												စုစုပေါင်း
+											</span> <span class="eng">Total </span>
+										</th>
+										<th rowspan="1" colspan="2" class="mmtotal "></th>
+										<th rowspan="1" colspan="1" class="mmPermit"></th>
+										<th rowspan="1" colspan="1" class="mmIncrease"></th>
+
+										<th rowspan="1" colspan="2" class="forTotal"></th>
+										<th rowspan="1" colspan="1" class="forPermit"></th>
+										<th rowspan="1" colspan="1" class="forIncrease"></th>
+										
+									</tr>
+								</tfoot>
+							</table>
+						</div>
+					</div>
+					<div class="col-md-12 pt-3">
+						<h6 class="mt-2"> <span class="mm">မူလအဆိုပြုချက်နှင့်ခန့်ထားပြီးစာရင်း</span> <span class="eng">MIC Approve List and Appointed List</span> <b> </b></h6>
+							  <table class="table table-bordered nowrap mt-3">
+								  <thead>
+									  <tr>
+										  <th> <span class="mm">စဉ်</span> <span class="eng">No</span> </th>
+										  <th><span class="mm">ဝန်ထမ်း</span> <span class="eng">Employees</span></th>
+										  <th><span class="mm">မူလအဆိုပြု</span> <span class="eng">MIC Approved</span></th>
+										  <th><span class="mm">ယခင်တိုးမြှင့်</span> <span class="eng">Previous Increased</span></th>
+										  <th><span class="mm">စုစုပေါင်း</span> <span class="eng">Total</span></th>   
+										  <th><span class="mm">ခန့်ထား</span> <span class="eng">Appointed</span></th> 
+										  <th><span class="mm">ခန့်ရန်ကျန်</span> <span class="eng">Appointed Left</span></th>                                     
+									  </tr>
+								  </thead>
+								  <tbody>
+									  <tr>
+										  <td><span class="mm"> (က)</span> <span class="eng">1</span></td>
+										  <td><span class="mm">ပြည်တွင်း</span> <span class="eng">Local</span></td>
+										  <td class="mmtotal"></td>
+										  
+										  <td class="mmIncrease"></td>
+										  <td class="mmOverallTotal"></td>
+										  <td class="mmPermit"></td>
+										  <td class="mmPermitLeft"></td>
+									  </tr>
+									  <tr>
+										  <td><span class="mm">(ခ)</span> <span class="eng">2</span></td>
+										  <td><span class="mm">ပြည်ပ</span> <span class="eng">Expatriates</span> </td>
+										  <td class="forTotal"></td>
+										  <td class="forIncrease"></td>
+										  <td class="forOverallTotal"></td>
+										  <td class="forPermit"></td>
+										  <td class="forPermitLeft"></td>
+									  </tr>
+								  </tbody>
+							  </table>
+					</div>
+				</div>
+				<input type="number" hidden id="localTotal">
+				<input type="number" hidden id="foreignTotal" >
+				<div class="errorMsg ">
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<h6 class="mt-2"><b> ၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</b></h6>
+							<table class="table table-bordered nowrap mt-3" id="EmpTbl" style="width: 100%">
+								<thead>
+									<tr>
+										<th rowspan="2">
+											<span class="mm">နှစ်</span><span class="eng">Year</span>
+										</th>
+										<th  style="text-align:center;"><span class="mm">မြန်မာနိုင်ငံသား</span><span class="eng">Myanmar citizens</span></th>
+										<th style="text-align:center;">
+											<span class="mm">နိုင်ငံခြားသား</span><span class="eng">Foreigners</span>
+										</th>
+									</tr>
+							
+								</thead>
+								<tbody>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">ပထမနှစ်</span> <span class="eng">
+												1<sup>st</sup> Year  </span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM1" tabindex="40" type="number"  value="{{$profile->proposal_plans->localYear1}}" {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor1" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear1}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">ဒုတိယနှစ်	</span> <span class="eng">
+												
+												2<sup>nd</sup> Year
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM2" tabindex="40" type="number"  value="{{$profile->proposal_plans->localYear2}}"  {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor2" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear2}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">တတိယနှစ်	</span> <span class="eng">
+												3<sup>rd</sup> Year </span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM3" tabindex="40" type="number"  value="{{$profile->proposal_plans->localYear3}}"  {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor3" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear3}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">စတုထ္ထနှစ်	</span> <span class="eng">
+												4<sup>th</sup> Year  </span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM4" tabindex="40" type="number" value="{{$profile->proposal_plans->localYear4}}"   {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor4" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear4}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">ပဥ္စမနှစ်	</span> <span class="eng">
+												5<sup>th</sup> Year</span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM5" tabindex="40" type="number"  value="{{$profile->proposal_plans->localYear5}}" {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor5" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear5}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">ဆဌမနှစ်</span> <span class="eng">
+												6<sup>th</sup> Year</span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM6" tabindex="40" type="number"  value="{{$profile->proposal_plans->localYear6}}" {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor6" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear6}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">သတ္တမနှစ်	</span> <span class="eng">
+												7<sup>th</sup> Year</span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM7" tabindex="40" type="number" value="{{$profile->proposal_plans->localYear7}}" {{$profile->status == 2 ? 'disabled':''}} >
+										</td>
+										<td><input class="form-control foreign"  name="yearFor7" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear7}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">အဋ္ဌမနှစ်	</span> <span class="eng">
+												8<sup>th</sup> Year</span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM8" tabindex="40" type="number" value="{{$profile->proposal_plans->localYear8}}" {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor8" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear8}}" {{$profile->status == 2 ? 'disabled':''}}> </td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">နဝမနှစ်</span> <span class="eng">
+												9<sup>th</sup> Year </span>
+										</td>
+										<td>
+											<input class="form-control local"  name="yearMM9" tabindex="40" type="number" value="{{$profile->proposal_plans->localYear9}}" {{$profile->status == 2 ? 'disabled':''}}>
+										</td>
+										<td><input class="form-control foreign"  name="yearFor9" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear9}}" {{$profile->status == 2 ? 'disabled':''}}></td>
+									</tr>
+									<tr>
+										<input value="2"  type="hidden">
+										<td>
+											<span class="mm">ဒသမနှစ်</span> <span class="eng">
+												10<sup>th</sup> Year </span>
+										</td>
+										<td>
+											<!--<input class="form-control local"  name="yearMM10" tabindex="40" type="number" value="{{$profile->proposal_plans->localYear10}}" {{$profile->status == 2 ? 'disabled':''}}>-->
+											<input class="form-control"  name="yearMM10" tabindex="40" type="number" id="yearMM10" value="{{$profile->proposal_plans->localYear10}}" disabled>
+										</td>
+										<!--<td><input class="form-control foreign"  name="yearFor10" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear10}}" {{$profile->status == 2 ? 'disabled':''}}></td>-->
+										<td>
+										    <input class="form-control"  name="yearFor10" id="yearFor10" tabindex="43" type="number" value="{{$profile->proposal_plans->foreignYear10}}" disabled>
+										</td>
+									</tr> 
+									<tr>
+										@php
+											$avgLocal=0;
+											$avgForeign=0;
+											for ($i=1; $i < 11; $i++) { 
+												$local='localYear'.$i;
+												$foreign='foreignYear'.$i;
+												$avgLocal += (int)$profile->proposal_plans->$local;
+												$avgForeign += (int)$profile->proposal_plans->$foreign;
+											}
+									
+										@endphp
+										
+										<input value="2"  type="hidden">
+										<td>
+											<b>
+											<span class="mm">ပျမ်းမျှဝန်ထမ်း</span> <span class="eng">
+												Average Total Employment </span>
+											</b>
+										</td>
+										<td>
+											<input class="form-control"  tabindex="40" type="number" value="{{$avgLocal/10}}"  id="avgLocal" disabled>
+										</td>
+										<td><input class="form-control"   tabindex="43" type="number" value="{{$avgForeign/10}}"  id="avgForeign" disabled></td>
+									</tr>   
+								</tbody>
+							</table>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<h6 class="mt-2"><b> လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
+						<button type="button" class="btn btn-sm btn-success {{$profile->status == 2 ? 'd-none' : ''}} empCreate" value="0" id="btnemp" data-bs-toggle="modal" data-bs-target="#appointed_list">
+							<i class="fa fa-plus-circle"></i>
+							<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+						</button>
+						<table class="table table-bordered nowrap mt-2" style="width: 100%">
+							<thead>
+								<tr>
+									<th><label for="" class="mm">စဉ်</label><label for="" class="eng">No</label>	</th>
+									<th><label for="" class="mm">အမည်</label><label for="" class="eng">Name</label></th>
+									<th><label for="" class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</label><label for="" class="eng">Passport No</label></th>
+									<th><label for="" class="mm">နိုင်ငံသား</label><label for="" class="eng">Nationality</label></th>
+									<th><label for="" class="mm">လုပ်ဆောင်ချက်</label><label for="" class="eng">Action</label></th>
+								</tr>
+							</thead>
+							<tbody id="appointedListTable">
+								
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+			<div id="production" class="tabcontent" >
+				<div class="container">
+					<h3 class="text-center "><span class="mm">ထုတ်ကုန်အချက်အလက်</span><span class="eng">Production</span></h3>
+					<div class="row">
+						<div class="mt-3 col-md-12 ">
+							<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#ProductModal"  id="tableProduct">
+								<i class="fa fa-plus-circle"></i>
+								<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+							</button>
+							<table class="table table-bordered display hover cell-border data-table text-center" id="myTableProduct" width="100%">
+								<thead style="vertical-align:middle; text-align:center;">
+									<tr class="tr">
+										<th colspan="10"><span class="eng">Product list</span><span class="mm">ထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+									</tr>
+									<tr>
+										<th>#</th>
+            				            <th><span class="eng">Product Name/ HS Code</span><span class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+            				            <th><span class="eng">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+            				            <th><span class="eng">Export Country</span><span class="mm">တင်ပို့မည့်နိုင်ငံ</span></th>
+            				            <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+            				            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
+            				            <th><span class="eng">Unit Price</span><span class="mm">ဈေးနှုန်း</span></th>
+            				            <th><span class="eng">Total Price</span><span class="mm">တန်ဖိုး</span></th>
+            				            <th><span class="eng">Export Type</span><span class="mm">ရောင်းချမှုစနစ်</span></th>
+            				            <th width="10%"><span class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+									</tr>
+								</thead>
+								<tbody id="exportProduct"></tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="attachment" class="tabcontent" >
+				<div class="container ">
+					<h3 class="text-center "><span class="mm">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</span><span class="eng">Attachments</span></h3>
+				</div>
+				<div class="row mt-2 {{$profile->status == 2 ? 'd-none':''}}">
+					<div class="col-6 form-group ">
+						<fieldset class="form-group">
+							 <label ><span class="mm">MIC ထောက်ခံချက်  <span class="text-danger" style="font-size: 13px;">(*ယခင်ကပါမစ်ပြင်ဆင်ခဲ့သောစာရွက်စာတမ်းများကိုပါပူးတွဲတင်ပြရန်)</span> </span><span class="eng">MIC Permit Attach  <strong class="text-danger">(*Including Previous Permit Amend Attach)</strong> </span></label>
+							 <input type="file"   class="form-control mt-2" name="MICPermitAttach" accept="application/pdf" >
+						 </fieldset>
+					</div>
+					<div class="col-6 form-group ">
+						<fieldset class="form-group">
+							 <label ><span class="mm">ကုမ္ပဏီလိုဂို </span><span class="eng">Company Logo  </span></label>
+							 <input type="file" accept="image/*" class="form-control mt-2" name="comLogo"  >
+						 </fieldset>
+					</div>
+					<div class="col-6 form-group mt-2">
+						<fieldset class="form-group">
+							 <label ><span class="mm">ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</span><span class="eng">Decision Attach </span></label>
+							 <input type="file"  class="form-control mt-2" name="decisionAttach" accept="application/pdf" >
+						 </fieldset>
+					</div>
+					<div class="col-6 form-group mt-2">
+						<fieldset class="form-group">
+							 <label ><span class="mm">မြေငှားစာချုပ် </span><span class="eng">Land Lease Agreement  </span></label>
+							 <input type="file" accept="application/pdf" class="form-control mt-2" name="leaseAttach" >
+						 </fieldset>
+					</div>
+					<div class="col-6 form-group mt-2">
+						<fieldset class="form-group">
+							 <label ><span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား </span><span class="eng">Evidence of Owner of Land</span></label>
+							 <input type="file" accept="application/pdf" class="form-control mt-2" name="landOwnerEvidence" >
+						 </fieldset>
+					</div>
+					<div class="col-6 form-group mt-2">
+						<fieldset class="form-group">
+							 <label ><span class="mm">ကော်မရှင်ခွင့်ပြုခဲ့သည့် မူလအဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်း</span><span class="eng">Proposal Machine</span></label>
+							 <input type="file" accept="application/pdf" class="form-control mt-2" name="proposalMachine" >
+						 </fieldset>
+					</div>
+					<div class="col-6 form-group mt-2">
+						<fieldset class="form-group">
+							 <label ><span class="mm">ကော်မရှင်ခွင့်ပြုခဲ့သည့် နောက်ဆုံးစက်ပစ္စည်းစာရင်း</span><span class="eng">Updated proposal machine</span></label>
+							 <input type="file" accept="application/pdf" class="form-control mt-2" name="updatedMachine" >
+						 </fieldset>
+					</div>
+				</div>
+				<hr>
+				<div class="row mt-2">
+					<label for="">
+						<h4 class="fw-bold">
+							<span class="eng">Labour Attachments</span>
+							<span class="mm">အလုပ်သမား ဖိုင်တွဲများ</span>
+						</h4>
+					</label>
+					<div class="col-12 form-group mt-3">
+						<fieldset class="form-group">
+								<label>
+									<span class="mm">အဆိုပြုချက်ပါ ပြည်တွင်း/ပြည်ပ ဝန်ထမ်းစာရင်း</span>
+									<span class="eng">Proposal Labour List(Local/Foreign)</span>
+								</label>
+								<input type="file" accept="application/pdf" class="form-control mt-2" name="proposalList" >
+						</fieldset>
+					</div>
+					<div class="col-12 form-group mt-3">
+						<fieldset class="form-group">
+								<label>
+									<span class="mm">တိုးမြှင့်ခွင့်ပြုထားသည့် ပြည်တွင်း/ပြည်ပ ဝန်ထမ်းစာရင်း</span>
+									<span class="eng">Increased Labour List(Local/Foreign)</span>
+								</label>
+								<input type="file" accept="application/pdf" class="form-control mt-2" name="increaseList">
+						</fieldset>
+					</div>
+					<div class="col-12 form-group mt-3">
+						<fieldset class="form-group">
+								<label>
+									<span class="mm">ခန့်ထားပြီး ၀န်ထမ်းအင်အားစာရင်း</span>
+									<span class="eng">Appointed Labour List(Local/Foreign)</span>
+								</label>
+								<input type="file" accept="application/pdf" class="form-control mt-2" name="appointedList">
+						</fieldset>
+					</div>
+				</div>
+				<hr>
+				<div class="row mt-2">
+					@if($profile->profile_attaches)
+						@foreach($profile->profile_attaches as $val)
+							<div class="col-6">
+								<div class="row mt-3">
+									<div class="col-md-9">
+										<label for=""><span class="eng">{{$val->attach_description->name}}</span><span class="mm">{{$val->attach_description->nameMM}}</span></label>
+									</div>
+									<div class="col-md-3">
+										<a href="{{ asset('public/'.$val->FilePath) }}" class="btn btn-primary ">View</a>             
+									</div>
+								</div>
+							</div>
+						@endforeach
+					@endif
+				</div>
+				<br>
+			</div>
+			<div id="machine" class="tabcontent">
+			    <p class="text-danger my-2 text-center">
+					<span class="eng">** Include the present machine list</span>
+					<span class="mm">** ယခုလက်ရှိ အဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</span>
+				</p>
+				<label style="font-weight: bold;"><span class="eng">Detail Value of Machinery & Equipment</span><span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span></label><br>
+				<label class="text-secondary"><span class="eng">Foreign Purchase</span><span class="mm">ပြည်ပဝယ်ယူမှု</span></label><br>
+				<label class="text-secondary"><span class="eng">List of machines and equipment to be imported under tax exemption and relief</span><span class="mm">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း</span></label><br>
+				<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#MachineModal"  id="table1">
+					<i class="fa fa-plus-circle"></i>
+					<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+				</button>
+				<table class="table table-bordered hover cell-border data-table text-center" id="myTable1" width="100%">
+					<thead style="vertical-align:middle; text-align:center;">
+						<tr>
+							<th><span class="eng">No</span><span class="mm">စဉ်</span></th>
+	            <th><span class="eng">Item Name/HS Code</span><span class="mm">ပစ္စည်းအမည်</span></th>
+	            <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
+	            <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
+	            <th><span class="eng">Unit Price in USD</span><span class="mm"> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
+	            <th><span class="eng">Total Amount</span><span class="mm"> စုစုပေါင်းတန်ဖိုး</span></th>
+	            <th><span class="eng">Country of Origin</span><span class="mm"> တင်သွင်းသည့်နိုင်ငံ</span></th>
+	            <th><span class="eng">Machine Type</span><span class="mm"> စက်ပစ္စည်းအမျိုးအစား</span></th>
+	            <th><span class="eng">Import Qty</span><span class="mm"> တင်သွင်းပြီးအရေအတွက်</span></th>
+	            <th><span class="eng">Import Amount</span><span class="mm"> တင်သွင်းပြီးတန်ဖိုး</span></th>
+	            <th width="8%"><span class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+						</tr>
+					</thead>
+					<tbody id="taxExemptMachine"></tbody>
+					
+				</table>
+				<br>
+				<label class="text-secondary"><span class="eng">Foreign Purchase</span><span class="mm">ပြည်ပဝယ်ယူမှု</span></label><br>
+				<label class="text-secondary"><span class="eng">List of machines and equipment to be imported with tax </span><span class="mm">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </span></label><br>
+				<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#MachineModal"  id="table2">
+					<i class="fa fa-plus-circle"></i>
+					<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+				</button>
+				<table class="table table-bordered hover cell-border data-table text-center" id="myTable2"  width="100%">
+					<thead style="vertical-align:middle; text-align:center;">
+						<tr>
+							<th><span class="eng">No</span><span class="mm">စဉ်</span></th>
+            	            <th><span class="eng">Item Name/HS Code</span><span class="mm">ပစ္စည်းအမည်</span></th>
+            	            <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
+            	            <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
+            	            <th><span class="eng">Unit Price in USD</span><span class="mm"> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
+            	            <th><span class="eng">Total Amount</span><span class="mm"> စုစုပေါင်းတန်ဖိုး</span></th>
+            	            <th><span class="eng">Country of Origin</span><span class="mm"> တင်သွင်းသည့်နိုင်ငံ</span></th>
+            	            <th><span class="eng">Machine Type</span><span class="mm"> စက်ပစ္စည်းအမျိုးအစား</span></th>
+            	            <th><span class="eng">Import Qty</span><span class="mm"> တင်သွင်းပြီးအရေအတွက်</span></th>
+            	            <th><span class="eng">Import Amount</span><span class="mm"> တင်သွင်းပြီးတန်ဖိုး</span></th>
+            	            <th width="8%"><span class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+						</tr>
+					</thead>
+					<tbody  id="taxMachine"></tbody>
+
+				</table>
+				<br>
+				<label class="text-secondary"><span class="eng">Local Purchase</span><span class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br>
+				<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#MachineModal"  id="table3">
+					<i class="fa fa-plus-circle"></i>
+					<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+				</button>
+				<table class="table table-bordered hover cell-border data-table text-center" id="myTable3" width="100%">
+					<thead style="vertical-align:middle; text-align:center;">
+						<tr>
+							<th><span class="eng">No</span><span class="mm">စဉ်</span></th>
+	            <th><span class="eng">Item Name/HS Code</span><span class="mm">ပစ္စည်းအမည်</span></th>
+	            <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
+	            <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
+	            <th><span class="eng">Unit Price in USD</span><span class="mm"> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
+	            <th><span class="eng">Total Amount</span><span class="mm"> စုစုပေါင်းတန်ဖိုး</span></th>
+	            <th><span class="eng">Country of Origin</span><span class="mm"> တင်သွင်းသည့်နိုင်ငံ</span></th>
+	            <th><span class="eng">Machine Type</span><span class="mm"> စက်ပစ္စည်းအမျိုးအစား</span></th>
+	            <th><span class="eng">Import Qty</span><span class="mm"> တင်သွင်းပြီးအရေအတွက်</span></th>
+	            <th><span class="eng">Import Amount</span><span class="mm"> တင်သွင်းပြီးတန်ဖိုး</span></th>
+	            <th width="8%"><span class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+						</tr>
+					</thead>
+					<tbody id="localMachine"></tbody>
+
+				</table>
+				<br>
+				<span class="badge bg-info text-white p-2 my-3" style="font-size: 16px;">
+					<span class="eng">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> -  <span id="machineTotal"></span> $
+				</span>
+			</div>
+			{{-- Raw Proposal --}}
+			<div id="raw" class="tabcontent">
+			    <p class="text-danger my-2 text-center">
+					<span class="eng">** Include the present proposal raw list</span>
+					<span class="mm">** ယခုလက်ရှိ အဆိုပြုချက်ပါ ကုန်ကြမ်းပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</span>
+				</p>
+				<label style="font-weight: bold;"><span class="eng">Detail Value of Raw Materials</span><span class="mm">ကုန်ကြမ်းပစ္စည်းများ၏ အသေးစိတ်စာရင်း</span></label><br>
+				<label class="text-secondary"><span class="eng">Foreign Purchase</span><span class="mm">ပြည်ပဝယ်ယူမှု</span></label><br><br>
+				<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#RawModal"  id="rawTable1">
+					<i class="fa fa-plus-circle"></i>
+					<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+				</button>
+				<table class="table table-bordered display hover cell-border data-table text-center" id="myRawTable1" width="100%">
+					<thead style="vertical-align:middle; text-align:center;">
+						<tr>
+							<th><span class="eng">No</span><span class="mm">စဉ်</span></th>
+							<th><span class="eng">Raw Material Name/HS Code</span><span class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
+            	            <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
+            	            <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
+            	            <th><span class="eng">Unit Price in USD</span><span class="mm"> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
+            	            <th><span class="eng">Total Amount</span><span class="mm"> စုစုပေါင်းတန်ဖိုး</span></th>
+            	            <th><span class="eng">Country of Origin</span><span class="mm"> တင်သွင်းသည့်နိုင်ငံ</span></th>
+            	            <th><span class="eng">Tax incentive or Tax</span><span class="mm"> အခွန်ကင်းလွတ် (သို့) အခွန်ပေးဆောင်</span></th>
+            	            <th><span class="eng">Import Qty</span><span class="mm"> တင်သွင်းပြီးအရေအတွက်</span></th>
+            	            <th><span class="eng">Import Amount</span><span class="mm"> တင်သွင်းပြီးတန်ဖိုး</span></th>
+            	            <th width="8%"><span class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+						</tr>
+					</thead>    
+					
+					<tbody id="rawForeign"></tbody>
+					
+				</table>
+				<br>
+				<label class="text-secondary"><span class="eng">Local Purchase</span><span class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br><br>
+				<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#RawModal"  id="rawTable2">
+					<i class="fa fa-plus-circle"></i>
+					<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+				</button>
+				<table class="table table-bordered display hover cell-border data-table text-center" id="myRawTable2" width="100%">
+					<thead style="vertical-align:middle; text-align:center;">
+						<tr>
+							<th><span class="eng">No</span><span class="mm">စဉ်</span></th>
+							<th><span class="eng">Raw Material Name/HS Code</span><span class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
+	            <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
+	            <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
+	            <th><span class="eng">Unit Price in USD</span><span class="mm"> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
+	            <th><span class="eng">Total Amount</span><span class="mm"> စုစုပေါင်းတန်ဖိုး</span></th>
+	            <th><span class="eng">Country of Origin</span><span class="mm"> တင်သွင်းသည့်နိုင်ငံ</span></th>
+	            <th><span class="eng">Tax incentive or Tax</span><span class="mm"> အခွန်ကင်းလွတ် (သို့) အခွန်ပေးဆောင်</span></th>
+	            <th><span class="eng">Import Qty</span><span class="mm"> တင်သွင်းပြီးအရေအတွက်</span></th>
+	            <th><span class="eng">Import Amount</span><span class="mm"> တင်သွင်းပြီးတန်ဖိုး</span></th>
+	            <th width="8%"><span class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+						</tr>
+					</thead>  
+					
+					<tbody id="rawLocal"></tbody>
+
+				</table>
+				<br>
+				<span class="badge bg-info text-white p-2 my-3" style="font-size: 16px;">
+					<span class="eng">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> -  <span id="rawTotal"></span> $
+				</span>
+				<!-- Raw Modal --> 
+			</div>   
+			<div class="mt-3 d-flex justify-content-end">
+				<button class="bg-secondary {{$profile->status == 0 ? '':'d-none'}}  btn btn-green button btnDraft" name="btnDraft"  value="1" type="submit" style="margin-right: 10px;height:40px;!important" >Save Draft</button>
+				<button class="bg-success {{$profile->status == 0 ? '':'d-none'}}  btn btn-green button"  type="button" style="margin-right: 30px;height:40px;!important"  data-bs-toggle="modal" id="btnSubmit" data-bs-target="#submit">Submit</button>
+			</div>
+			<br><br><br>
+			<div class="modal fade" id="submit" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog modal-dialog-centered" style="width: 478px;height: 370px!important">
+				  <div class="modal-content">
+					<div class="modal-body text-center">
+						
+					<img src="{{asset('images/warning.png')}}" alt="" width="100px" height="100px" ><br>
+					<label style="font-size: 25px;" > <b>Are you sure ?</b> </label> <br>
+					<span class="mt-4">လျှောက်ထားသူမှပေးအပ်သည့် ဖြည်သွင်းထားသော အချက်အလက်အားလုံးသည် မှန်ကန်မှုရှိကြောင်းအာမခံပါသလား Submit လုပ်ပီးပါက ပြင်ဆင်၍ မရတော့ပါ ။</span><br>
+					<div class="mt-3">
+						<button type="button" class="btn btn-secondary btn-lg me-3" data-bs-dismiss="modal">Cancle</button>
+						<button type="submit" name="btnApprove" value="1" class="btn btn-lg" style="color: white;background-color:  orangered">Yes</button>
+					</div>
+					</div>
+				  </div>
+				</div>
+			</div>
+		</form>
+	</div>
+	<!-- Remark Start -->
+	<div class=" mb-5 bordercontent tabcontentHead" style="" id="remark">
+		<h3 class="text-center mt-4 ">Remarks</span></h3>
+		<div class="container">
+			<div class="container mb-5">
+				<hr>
+				<div class="row mt-2">
+					<div class="col-md-3">
+						<label > <b>Admin Comments:</b> </label>
+					</div>
+					<div class="col-md-9">
+						{{$profile->remark}}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Remark End -->
+	@endif
+		{{-- form end --}}                                                     
+		{{-- Machine Proposal --}}
+	  
+</div>
+
+	{{-- Modal Only --}}
+		<div class="modal fade" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
+				<div class="modal-content">
+					<div class="modal-header text-white" style="background-color: #00ab46;">
+						<h5 class="modal-title-machine" id="exampleModalLabel">
+							<i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information </span>
+
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body row container">
+						<input type="hidden" name="" id="table_id">
+						<input type="hidden" name="id" id="id">
+
+						<input type="hidden" id="fcode">
+						<input type="hidden" id="scode">
+						<ul id="errorMachine">
+					
+						</ul>
+						<div class="row mt-2">
+							<div class="col-md-12">
+								<label class="modallabel">
+									<span class="eng">Item Name</span> <span class="mm"> ပစ္စည်းအမည်</span>
+								</label>
+								<input type="text" class="form-control description" name="description" required>
+								
+							</div>
+							
+						</div>
+						<div class="row mt-2">  
+							<div class="col-md-4">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+								<select class="form-control hsCode_id" name="hsCode_id" required autocomplete="off">
+									<option value="">Select</option>
+									@foreach($hsCode as $code)
+									<option class="code{{$code->id}}" value="{{ $code->id }}"> {{ $code->name }}</option>
+									@endforeach
+								</select> 
+							</div>                      
+							<div class="col-md-4">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+								<select class="form-control first_hsCode_id" name="first_hsCode_id" required disabled autocomplete="off">
+									<option value="">Select</option>
+								</select> 
+							</div>   
+							<div class="col-md-4">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+								<select class="form-control sec_hsCode_id" name="sec_hsCode_id" required disabled autocomplete="off">
+									<option value="">Select</option>
+								</select> 
+							</div>                                                         
+						</div>
+						<div class="row mt-2">  
+							<div class="col-md-6">
+								<label class="modallabel">
+									<span class="eng">Unit</span> <span class="mm">ယူနစ် </span>
+								</label>
+								<input type="text" class="form-control unit" name="unit" required>
+							</div> 
+							<div class="col-md-6">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+								<input type="number" class="form-control unitPrice" name="unitPrice" required min="0" step="any"> 
+							</div>                                            
+						</div>
+						<div class="row mt-2">
+							<div class="col-md-6">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Currency</span><span class="eng">Currency </span></label>
+								<select class="form-control currency_id" name="currency_id" required>  
+									<option class="currency1" value="1">USD</option> 
+									<option  class="currency2" value="2">MMK</option>
+								</select> 
+							</div>
+							<div class="col-md-6">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Exchange Rate</span><span class="eng">Exchange Rate </span></label>
+								<input type="number" name="exchangeRate" disabled class="form-control exchangeRate">
+							</div>
+						</div>
+						<div class="row mt-2">
+							<div class="col-md-6">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
+								<input type="number" class="form-control qty" name="qty" required min="0" step="any" id="mQty" onchange="checkImportQty()">  
+							</div> 
+							<div class="col-md-6">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
+								<input type="text" class="form-control totalPrice" name="totalPrice" disabled> 
+							</div>
+						</div>
+						<div class="row mt-2">                        
+							<div class="col-md-6">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ပစ္စည်းအမျိုးအစား</span><span class="eng">Type of Machine </span></label>
+                <select class="form-control machineType_id" name="machineType_id"  required> 
+                  <option value="">Select</option>
+                  <option class="machineType1" value="1" selected>စက်ပစ္စည်း/လုပ်ငန်းသုံးပစ္စည်း</option> 
+                  <option class="machineType2" value="2">ဆောက်လုပ်ရေးသုံးပစ္စည်း</option>
+                </select>  
+							</div>
+							<div class="col-md-6" id="countryDiv">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of Origin</span></label>
+								<select class="form-control country_id" name="country_id" autocomplete="off" id="country">
+									<option value="">Select</option>
+									@foreach($countries as $country)
+									<option class="country{{$country->id}}" value="{{ $country->id }}"> {{ $country->CountryName }}</option>
+									@endforeach
+								</select> 
+							</div>                                                          
+						</div>
+						<div class="row mt-2">
+							<label class="text-danger my-2">တင်သွင်းပြီးပစ္စည်းများရှိပါက လက်ရှိတင်သွင်းပြီးစာရင်းအား ဖြည့်သွင်းပါရန်</label>
+							<div class="col-md-4">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported Quantity</span></label>
+								<input type="number" class="form-control importQty" name="importQty" required min="0" step="any" id="mImportQty" onchange="checkImportQty()"> 
+								<small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက် ကျော်လွန်၍မရပါ။</small>
+							</div>
+							<div class="col-md-4">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported Price</span></label>
+								<input type="number" class="form-control importPrice" name="importPrice" required min="0" step="any" >  
+							</div>
+							<div class="col-md-4">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported Amount</span></label>
+								<input type="number" class="form-control importAmt" name="importAmt" required min="0" step="any" readonly >  
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-success btnSave">Save</button>
+						<button type="button" class="btn btn-success btnUpdate">Update</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
+				<div class="modal-content">
+					<div class="modal-header text-white" style="background-color: #00ab46;">
+						<h5 class="modal-title-raw" id="exampleModalLabel">
+							<i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">ကုန်ကြမ်းအချက်အလက်</span><span class="eng">New Raw Information </span>
+
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body row container">
+						<input type="hidden" name="" id="rawTable_id">
+						<input type="hidden" name="id" id="raw_id">
+
+						<input type="hidden" id="fcode">
+						<input type="hidden" id="scode">
+						<ul id="errorRaw">
+					
+						</ul>
+						<div class="row mt-2">
+							<div class="col-md-12">
+								<label class="modallabel">
+									<span class="eng">Raw Name</span> <span class="mm">ကုန်ကြမ်းအမည် </span>
+								</label>
+								<input type="text" class="form-control description1" name="description1" required>
+							</div>
+							
+						</div>
+						<div class="row mt-2">  
+							<div class="col-md-4">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+								<select class="form-control hsCode_id1" name="hsCode_id1" required autocomplete="off">
+									<option value="">Select</option>
+									@foreach($hsCode as $code)
+									<option class="code{{$code->id}}" value="{{ $code->id }}"> {{ $code->name }}</option>
+									@endforeach
+								</select> 
+							</div>                      
+							<div class="col-md-4">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+								<select class="form-control first_hsCode_id1" name="first_hsCode_id1" required disabled autocomplete="off">
+									<option value="">Select</option>
+								</select> 
+							</div>   
+							<div class="col-md-4">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+								<select class="form-control sec_hsCode_id1" name="sec_hsCode_id1" required disabled autocomplete="off">
+									<option value="">Select</option>
+								</select> 
+							</div>                                                         
+						</div>
+						<div class="row mt-2">
+							<div class="col-md-6">
+								<label class="modallabel">
+									<span class="eng">Unit</span> <span class="mm">ယူနစ် </span>
+								</label>
+								<input type="text" class="form-control unit1" name="unit1">
+							</div>   
+							<div class="col-md-6">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+								<input type="number" class="form-control unitPrice1" name="unitPrice1" required min="0" step="any"> 
+							</div>                                                        
+						</div>
+						<div class="row mt-2">
+							<div class="col-md-6">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Currency</span><span class="eng">Currency </span></label>
+								<select class="form-control currency_id1" name="currency_id1" required>  
+									<option class="currency1" value="1">USD</option> 
+									<option  class="currency2" value="2">MMK</option>
+								</select> 
+							</div>
+							<div class="col-md-6">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Exchange Rate</span><span class="eng">Exchange Rate </span></label>
+								<input type="number" name="exchangeRate1" disabled class="form-control exchangeRate1">
+							</div>
+						</div>
+						<div class="row mt-2">
+							<div class="col-md-6">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
+								<input type="number" class="form-control qty1" name="qty1" required min="0" step="any" id="rawQty" onchange="checkRawImportQty()">  
+							</div> 
+							<div class="col-md-6">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
+								<input type="text" class="form-control totalPrice1" name="totalPrice1" disabled> 
+							</div>
+						</div>
+						<div class="row mt-2">                        
+							<div class="col-md-6">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="eng">Tax incentive or Tax</span></label>
+								<select class="form-control isTaxExempt" name="isTaxExempt">  
+									<option class="isTaxExempt1" value="1">အခွန်ကင်းလွတ်</option> 
+									<option class="isTaxExempt2" value="0">အခွန်ပေးဆောင်</option>
+								</select> 
+							</div>
+							<div class="col-md-6" id="countryCol">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of Origin</span></label>
+								<select class="form-control country_id1" name="country_id1">
+									<option value="">Select</option>
+									@foreach($countries as $country)
+									<option class="rawCountry{{$country->id}}" value="{{ $country->id }}"> {{ $country->CountryName }}</option>
+									@endforeach
+								</select> 
+							</div>                                                          
+						</div>
+						<div class="row mt-2">
+							<label class="text-danger my-2">တင်သွင်းပြီးကုန်ကြမ်းပစ္စည်းများရှိပါက လက်ရှိတင်သွင်းပြီးစာရင်းအား ဖြည့်သွင်းပါရန်</label>
+							<div class="col-md-4">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported Quantity</span></label>
+								<input type="number" class="form-control importQty1" name="importQty" required min="0" step="any" id="rawImportQty" onchange="checkRawImportQty()">  
+								<small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက် ကျော်လွန်၍မရပါ။</small>
+							</div>
+							<div class="col-md-4">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported Price</span></label>
+								<input type="number" class="form-control importPrice1" name="importPrice" required min="0" step="any" >  
+							</div>
+							<div class="col-md-4">
+								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported Amount</span></label>
+								<input type="number" class="form-control importAmt1" name="importAmt" required min="0" step="any" readonly >  
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-success btnSaveRaw">Save</button>
+						<button type="button" class="btn btn-success btnUpdateRaw">Update</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal fade" id="fellowInvestCom" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel"><span class="mm">  အဆိုပြု ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းဆောင်ရွက်ရာတွင် တိုက်ရိုက်ပါဝင်သည့် လက်အောက်ခံကုမ္ပဏီများရှိလျှင် အဆိုပါ ကုမ္ပဏီများ၏ အမည်ကိုဖော်ပြရန် </span><span class="eng">  (Fellow/ Affiliate Investing company’s)</span></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body ">
+				<ul id="errorAffiliate">
+					
+				</ul>
+				<div class="row">
+					<div class="col-6 form-group">
+						<fieldset class="form-group">
+							<label ><span class="mm">အမည်</span><span class="eng">Name </span></label>
+							<input type="text"  class="form-control affiliateName mt-2" name="affiliateName" >
+						</fieldset>
+					</div>
+					<div class="col-6 form-group">
+						<fieldset class="form-group">
+							<label class="mb-2"><span class="mm"> ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ </span><span class="eng">	Incorporated Country </span></label>
+							<select class="form-control affiliateCountry  search" name="affiliateCountry" >
+								<option>Select</option>
+								@foreach($countries as $result)
+								<option value="{{$result->id}}">{{$result->CountryName}}</option>
+								@endforeach
+							</select>
+							
+						</fieldset>
+					</div>
+				</div>
+				</div>
+				<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				<button type="button" class="btn btn-primary add_affiliate" >Save changes</button>
+				</div>
+			</div>
+			</div>
+		</div>
+		<div class="modal fade" id="emp_list"  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+				<div class="modal-content ">
+					<div class="modal-header text-white" style="background-color: #00ab46;">
+						<h4 class="modal-title" id="exampleModalLabel">
+							<i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">ဝန်ထမ်းအချက်အလက်</span><span class="eng"> Employee Information </span>
+
+						</h4>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body row container">
+						<div >
+							<ul id="error">
+
+							</ul>
+
+						</div>
+						<div class="form-group col-md-12">
+							<div class="col-md-12">
+								<label class="modallabel">
+									<span class="eng">Positions</span> <span class="mm">ရာထူး </span>
+								</label>
+								<select class="form-control  position" name="position" >
+									<option value="">---select---</option>
+									@foreach ($position as $result)
+									<option value="{{$result->id}}">{{$result->PositionName}}</option> 
+									@endforeach
+								</select>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<div class="col-md-12 mt-3">
+								<b><span class="mm">မြန်မာနိုင်ငံသား</span><span class="eng">Myanmar citizens</span></b>
+							</div>
+						</div>
+
+						<div class="form-group col-md-3 mt-1">
+							<label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
+								<span class="eng">MIC Approved Quantity</span> </label>
+								<input type="number"   class="form-control mmQty" name="mmQty" min="0">
+						</div>
+						<div class="col-md-3 form-group">
+							<div class="row">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တိုးမြှင့်အရေအတွက်
+									</span>
+									<span class="eng">Increased Employees </span></label>
+
+									<div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
+										<input type="number" class="form-control mmIncList" name="mmIncreaseList" min="0">
+									</div>
+								
+							</div>
+						</div>
+						<div class="col-md-3 form-group">
+							<div class="row">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">လစာနှုန်း ထား (MMK) </span>
+									<span class="eng">Rate of Salary (MMK)</span></label>
+
+								<div class="col-md-3 mt-1" style="padding-right:0;padding-left:0;" >
+									<select class="form-control mmCurrency" name="mmCurrency" disabled >
+										<option value="2" selected>MMK</option>
+									</select>
+								</div>
+								<div class="col-md-9 mt-1" style="padding-left:3px;padding-right:0px;">
+									<input type="number" class="form-control mmAmount" name="mmAmount" min="0" >
+								</div>
+							</div>
+						</div>
+						<div class="col-md-3 form-group">
+							<div class="row">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ခန့်ထားပြီး
+									</span>
+									<span class="eng">Appointed Employees </span></label>
+
+									<div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
+										<input type="number" class="form-control mmPermitList" name="mmPermitList" min="0">
+									</div>
+								
+							</div>
+						</div>
+						<div class="form-group mt-3">
+							<div class="col-md-12">
+								<b>
+									<span class="mm">နိုင်ငံခြားသား</span><span class="eng">Foreigner</span>
+								</b>
+							</div>
+						</div>
+						<div class="form-group col-md-3 mt-1">
+							<label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
+								<span class="eng">MIC Approved Quantity  </span> </label>
+							<input class="form-control forQty" type="number" name="forQty" min="0">
+						</div>
+						<div class="col-md-3 form-group">
+							<div class="row">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တိုးမြှင့်အရေအတွက်
+									</span>
+									<span class="eng">Increased Employees  </span></label>
+
+									<div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
+										<input type="number" class="form-control forIncList" name="forIncreaseList" min="0">
+									</div>
+							</div>
+						</div>
+						<div class="col-md-3 form-group mt-1">
+							<div class="row">
+								<label class="modallabel col-md-12" style="padding:0px;"><span class="mm">လစာနှုန်း ထား (USD) </span>
+									<span class="eng">Rate of Salary (USD)</span> </label>
+
+								<div class="col-md-3" style="padding-right:0;padding-left:0;" >
+									<select class="form-control forCurrency" name="forCurrency" disabled>
+										<option value="1" selected>USD</option>
+									</select>
+								</div>
+								<div class="col-md-9" style="padding-left:3px;padding-right:0px;">
+									<input  class="form-control forAmount" type="number" name="forAmount" min="0">
+								</div>
+							</div>
+						</div>
+						<div class="col-md-3 form-group">
+							<div class="row">
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ခန့်ထားပြီး </span>
+									<span class="eng">Appointed Employees  </span></label>
+									<div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
+										<input type="number" class="form-control forPermitList" name="forPermitList" min="0">
+									</div>
+								
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-primary addProposalEmp">Save Changes</button>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		{{-- share holder information --}}
+		<div class="modal fade" id="shareholder_info" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel"><span class="mm"> အစုရှယ်ယာရှင် ၏ အချက်အလက်များ</span><span class="eng"> Shareholder Information</span></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body ">
+				<ul id="errorShareholder">
+					
+				</ul>
+				<div class="row">
+					<div class="col form-group">
+						<fieldset class="form-group">
+							<label ><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span><span class="eng">  Organization Type </span></label>
+							<select class="form-control shareHolderType" name="shareHolderType" >	 
+								<option value="Individual">Individual</option>
+								<option value="Company">Company</option>
+								<option value="Government">Government</option>
+							</select>
+							
+						</fieldset>
+					</div>
+					<div class="col form-group" id="individualName">
+						<fieldset class="form-group">
+							<label ><span class="mm">အမည်</span><span class="eng">Name </span></label>
+							<input type="text"   class="form-control shareHolderName" name="shareHolderName">
+						</fieldset>
+					</div>
+					
+					<div class="col form-group d-none" id="shareComName">
+						<fieldset class="form-group">
+							<label ><span class="mm">ကုမ္ပဏီအမည်</span><span class="eng">Company Name </span></label>
+							<input type="text"   class="form-control shareCompanyName" name="shareCompanyName">
+						</fieldset>
+					</div>
+					
+					<div class="col form-group d-none" id="shareGovName">
+						<fieldset class="form-group">
+							<label ><span class="mm">အစိုးရဌာနအမည်</span><span class="eng">Government Department/Organization</span></label>
+							<input type="text"   class="form-control shareGovernmentName" name="shareGovernmentName">
+						</fieldset>
+					</div>
+				</div>
+				<div class="row mt-3 " id="shareIndividual">
+					<div class="col-4 form-group ">
+						<fieldset class="form-group">
+							<label ><span class="mm"> နိုင်ငံသား </span><span class="eng"> Nationality</span></label>
+							<select class="form-control shareNationality" name="shareNationality" >
+								<option value="">Select</option>
+								@foreach($nationality as $result)
+								<option value="{{$result->id}}">{{$result->NationalityName}}</option>
+								@endforeach
+							</select>
+							
+						</fieldset>
+					</div>
+					<div class="col form-group ">
+						<fieldset class="form-group">
+							<label ><span class="mm"> နိုင်ငံ </span><span class="eng"> Country</span></label>
+							<select class="form-control country1" id="country1" name="country1" >
+								<option value="">Select</option>
+								@foreach($countries as $result)
+								<option value="{{$result->id}}">{{$result->CountryName}}</option>
+								@endforeach
+							</select>
+							
+						</fieldset>
+					</div>
+					<div class="col-4 form-group">
+						<fieldset class="form-group">
+							<label ><span class="mm"> နိုင်ငံသားမှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span><span class="eng">NRC No./Passport No.</span></label>
+							<input type="text"  class="form-control sharePassport" name="sharePassport">
+						</fieldset>
+					</div>
+				</div>
+				<div class="row d-none mt-3" id="shareComRegNo">
+					<div class="col-4 form-group" >
+						<fieldset class="form-group">
+							<label ><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span><span class="eng">Company Registration Number </span></label>
+							<input type="text"   class="form-control shareCompanyRegNo" name="shareCompanyRegNo">
+						</fieldset>
+					</div>
+					<div class="col-4 form-group" >
+						<fieldset class="form-group">
+							<label ><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span class="eng">Company Registration Date </span></label>
+							<input type="date" class="form-control shareCompanyRegDate" name="shareCompanyRegDate">
+						</fieldset>
+					</div>
+					<div class="col-4 form-group ">
+						<fieldset class="form-group">
+							<label ><span class="mm"> နိုင်ငံ </span><span class="eng"> Country</span></label>
+							<select class="form-control country2" id="country2" name="country2" >
+								<option value="">Select</option>
+								@foreach($countries as $result)
+								<option value="{{$result->id}}">{{$result->CountryName}}</option>
+								@endforeach
+							</select>
+						</fieldset>
+					</div>
+				</div>
+				<div class="row mt-3 d-none" id="shareGov">
+					<div class="col-12 mt-3">
+						<fieldset class="form-group">
+							<label ><span class="mm">နေရပ်လိပ်စာအသေးစိတ် (အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်၊ မြို့၊ နိုင်ငံ)</span><span class="eng"> Detail Address</span></label> <b class="text-danger">*</b>
+							<br/>
+							<textarea class="form-control shareGovAddress" name="shareGovAddress"></textarea>
+						</fieldset>
+					</div>
+				</div>
+				<div class="row mt-3">
+					<div class="col-6">        
+							<fieldset class="form-group">
+								<label ><span class="mm">အရေအတွက်</span><span class="eng">Number of Share</span></label>
+								<input type="number"   class="form-control shareQty mt-2" name="shareQty">
+							</fieldset>
+					</div>
+					<div class="col-6">             
+							<fieldset class="form-group">
+								<label ><span class="mm">ရှယ်ယာအချိုး</span><span class="eng">Share Ratio </span></label>
+								<input type="number"   class="form-control shareRatio  mt-2" name="shareRatio">
+							</fieldset>                
+					</div>
+				</div>
+				<div class="row mt-3">
+					<div class="col-4">                   
+						<fieldset class="form-group">
+							<label ><span class="mm">တစ်စုနှုန်းထား</span><span class="eng">Share issued price</span></label>
+							<input type="text"   class="form-control shareRate  mt-2" name="shareRate">
+						</fieldset>                  
+					</div>
+					<div class="col-4">
+						<fieldset class="form-group">
+							<label ><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Total Amount</span></label>
+							<input type="text"   class="form-control shareTotal mt-2" name="shareTotal">
+						</fieldset>  
+					</div>
+					<div class="col-4">
+						<fieldset class="form-group">
+							<label ><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
+							<select class="form-control currency mt-2" id="currency1" name="currency" >
+								<option value="">Select</option>
+								@foreach($currencies as $result)
+								<option value="{{$result->id}}">{{$result->type}}</option>
+								@endforeach
+							</select>
+						</fieldset>  
+					</div>
+
+				</div>
+				</div>
+				<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				<button type="button" class="btn btn-primary add_shareHolder" >Save changes</button>
+				</div>
+			</div>
+			</div>
+		</div>
+		{{-- share holder information show--}}
+		<div class="modal fade" id="shareholderDetail" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+				<h5 class="modal-title" id="exampleModalLabel"><span class="mm"> အစုရှယ်ယာရှင် ၏ အချက်အလက်များ</span><span class="eng"> Shareholder Information</span></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body ">
+					<div class="row first_shareHolder">
+						
+						
+					</div>
+					<div class="row second_shareHolder  mt-3">
+
+					</div>
+					<div class="row third_shareHolder  mt-3">
+
+					</div>
+					<div class="row mt-3">
+						<div class="col-6">     
+								<fieldset class="form-group">
+									<label ><span class="mm">အရေအတွက်</span><span class="eng">Number of Share</span></label>
+									<input type="number" id="shareQty" class="form-control  mt-2" disabled>
+								</fieldset>
+						</div>
+					
+						<div class="col-6">             
+								<fieldset class="form-group">
+									<label ><span class="mm">ရှယ်ယာအချိုး</span><span class="eng">Share Ratio </span></label>
+									<input type="number" id="shareRatio"   class="form-control   mt-2" disabled>
+								</fieldset>                
+						</div>
+					</div>
+					<div class="row mt-3">
+
+						<div class="col-4">                   
+							<fieldset class="form-group">
+								<label ><span class="mm">တစ်စုနှုန်းထား</span><span class="eng">Share issued price</span></label>
+								<input type="text"  id="shareRate"  class="form-control   mt-2" disabled >
+							</fieldset>                  
+						</div>
+						<div class="col-4">
+							<fieldset class="form-group">
+								<label ><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Total Amount</span></label>
+								<input type="text" id="shareTotal"   class="form-control  mt-2" disabled>
+							</fieldset>  
+						</div>
+						<div class="col-4">
+							<fieldset class="form-group">
+								<label ><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
+								<select class="form-control  mt-2" id="currency_id" disabled>
+									<option value="">Select</option>
+									@foreach($currencies as $result)
+									<option value="{{$result->id}}">{{$result->type}}</option>
+									@endforeach
+								</select>
+							</fieldset>  
+						</div>
+	
+					</div>
+				</div>
+				<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+			</div>
+		</div>
+		<div class="modal fade" id="director_list" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">ရင်းနှီးမြှုပ်နှံသူ ဒါရိုက်တာ၏ အချက်အလက်</span><span class="eng">Director's Information </span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body row">
+						<ul id="errorDirector">
+					
+						</ul>
+						<div class="col-4 form-group">
+							<fieldset class="form-group">
+								<label><span class="mm">အမည်</span><span class="eng">Name </span></label>
+								<input type="text"  class="form-control directorName" name="directorName">
+							</fieldset>
+						</div>
+						<div class="col-4 form-group ">
+							<fieldset class="form-group">
+								<label><span class="mm">ဖုန်း</span><span class="eng">Phone Number </span></label>
+								<input type="text"  class="form-control directorPhone" name="directorPhone">
+							</fieldset>
+						</div>
+						<div class="col-4 form-group ">
+							<fieldset class="form-group">
+								<label><span class="mm">အီးမေး</span><span class="eng">Email </span></label>
+								<input type="email"  class="form-control directorEmail" name="directorEmail">
+							</fieldset>
+						</div>
+						<div class="col-12 form-group mt-3">
+							<fieldset class="form-group">
+								<label><span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာအပြည့်အစုံ</span><span class="eng"> Address In Details </span></label>
+								<textarea class="form-control directorAddress" name="‌address"  ></textarea>
+							</fieldset>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-primary addDirector">Save Changes</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		{{-- building information --}}
+		<div class="modal fade" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">အဆောက်အအုံများ၏ အချက်အလက်များ</span><span class="eng">Building Information </span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body row">
+						<ul id="errorBuilding">
+						</ul>
+						<div class="col-6 form-group">
+							<fieldset class="form-group">
+								<label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="eng">Building Quantity</span></label>
+								<input type="number" min="0" step="any" class="form-control buildingInfoQty">
+							</fieldset>
+						</div>
+						<div class="col-6 form-group">
+							<fieldset class="form-group">
+								<label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="eng">Dimensions (layers)</span></label>
+								<input type="number"  class="form-control buildingInfoFloor">
+							</fieldset>
+						</div>
+						<div class="col-6 form-group mt-3">
+							<fieldset class="form-group">
+								<label><span class="mm">တိုင်းတာပုံယူနစ်</span><span class="eng">Unit</span></label>
+								<select class="form-control form-select buildingUnit">
+									<option value="feet">စတုရန်းပေ</option>
+									<option value="meter">စတုရန်းမီတာ</option>
+								</select>
+							</fieldset>
+						</div>
+						<div class="col-6 form-group mt-3">
+							<fieldset class="form-group">
+								<label><span class="mm">ဧရိယာ</span><span class="eng">Area</span></label>
+								<input type="number" step="any" class="form-control buildingArea">
+							</fieldset>
+						</div>
+						
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-primary addBuildingInfo">Save Changes</button>
+					</div>
+				</div>
+			</div>
+		</div>
+        {{-- business information --}}
+        {{-- <div class="modal fade" id="business_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">လုပ်ငန်းနှင့်ပတ်သက်သည့်အချက်အလက်များ			
+                            </span><span class="eng">Business Information </span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body ">
+						<ul id="errorBusiness">
+					
+						</ul>
+                        <div class="row">
+                            <div class="col-6 form-group">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">ထုတ်ကုန် အမျိုးအစား</span><span class="eng">HS Code </span></label>
+									<select class="form-control businessHS"  >
+										<option value="">select</option>
+										@foreach($hsCode as $result)
+										<option  value="{{ $result->id }}"> {{ $result->name }}</option>
+										@endforeach
+									</select>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 form-group ">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">ပစ္စည်းအမျိုးအစား</span><span class="eng">Brand Name </span></label>
+                                    <input type="text" class="form-control businessBrand" >
+                                </fieldset>
+                            </div>
+                        </div>
+                     
+                            <h6 class="mt-2"><b> ရောင်းချမှုစနစ်နှင့်အချိုး </b></h6>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="businessLocalCheck"  >
+                                <label class="form-check-label" for="inlineCheckbox1">Local</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="businessForeignCheck" >
+                                <label class="form-check-label" for="inlineCheckbox2">Foreign</label>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-4  d-none" id="businessLocal">
+                                    <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ပြည်တွင်းရောင်းချမှုအချိုး</span><span class="eng">ပြည်တွင်းရောင်းချမှုအချိုး </span></label>
+                                    <input type="number"  class="form-control mt-2 localBusinessRatio" >
+                                </div>
+                                
+                                <div class="col-4  d-none" id="businessForeign">
+                                    <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ပြည်ပရောင်းချမှုအချိုး</span><span class="eng">ပြည်ပရောင်းချမှုအချိုး </span></label>
+                                    <input type="number" name="" class="form-control mt-2 foreignBusinessRatio" >
+                                </div>
+                                <div class="col-4 d-none" id="businessForeignCountry">
+                                    <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တင်ပို့သည့်နိုင်ငံ</span><span class="eng">Export Country</span></label>
+                                    <select class="form-control businessCountry mt-2" >
+                                        <option value="">Select</option>
+                                        @foreach($countries as $country)
+                                        <option  value="{{ $country->id }}"> {{ $country->CountryName }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-primary addBusinessInfo">Save Changes</button>
+					</div>
+				</div>
+			</div>
+		</div> --}}
+		{{-- export country --}}
+		<div class="modal fade" id="export_country" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-lg" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" ><span class="mm">တင်ပို့မည့်နိုင်ငံ (များ)
+                            </span><span class="eng"> Export to Country </span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body ">
+						<ul id="errorExport">
+	
+						</ul>
+						<div class="row mt-2">
+							<div class="col-12" >
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တင်ပို့သည့်နိုင်ငံ</span><span class="eng">Export Country </span></label>
+								<select class="form-control exportCountry mt-2" >
+									<option value="">Select</option>
+									@foreach($countries as $country)
+									<option  value="{{ $country->id }}"> {{ $country->CountryName }}</option>
+									@endforeach
+								</select>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-primary addExportCountry">Save Changes</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		{{-- transfer information --}}
+        <div class="modal fade" id="transfer_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">နိုင်ငံခြား
+							မတည်ငွေရင်းပေးပို့သည်အချက်အလက်									
+            </span><span class="eng">Foreign Capital Transfer Information  </span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<form method="POST" id="addCapitalinfo" enctype="multipart/form-data">
+						<div class="modal-body ">
+							<ul id="errorTransfer">
+						
+							</ul>
+							<div class="row">
+								<div class="col-4 form-group">
+									<fieldset class="form-group">
+										<label><span class="mm">ပေးပို့သူအမျိုးအစား</span> <span class="eng">Type of Transferee</span></label>
+										<select class="form-control"  name="TransfereeType">
+											<option value="">Select</option>
+											<option value="Bank">Bank</option>
+											<option value="Company">Company</option>
+										</select>
+									</fieldset>
+								</div>
+								<div class="col-4 form-group ">
+									<fieldset class="form-group">
+										<label><span class="mm">ပေးပို့သူအမည်</span> <span class="eng"> Transferee Name</span></label>
+										<input type="text" class="form-control" name="TransfereeName" >
+									</fieldset>
+								</div>
+								<div class="col-4 form-group ">
+									<fieldset class="form-group">
+										<label><span class="mm">ပမာဏ(အမေရိကန်ဒေါ်လာ)</span> <span class="eng">Amount (In USD)</span></label>
+										<input type="number" class="form-control" name="amount">
+									</fieldset>
+								</div>
+							</div>      
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary ">Save Changes</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		
+		{{-- loan information --}}
+        <div class="modal fade" id="loan_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">ချေးငွေဆိုင်ရာအချက်အလက်								
+                            </span><span class="eng">Loan Information </span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<form id="addTransferInfo" method="POST" enctype="multipart/form-data">
+						<div class="modal-body ">
+							<ul id="errorLoan">
+						
+							</ul>
+							<div class="row">
+								<div class="col-6 form-group">
+									<fieldset class="form-group">
+										<label><span class="mm">ချေးငွေအမျိုးအစား</span> <span class="eng">Loan Type</span></label>
+										<select class="form-control "  name="loanType">
+											<option value="">Select</option>
+											@foreach ($loanType as $result)
+											<option value="{{$result->id}}">{{$result->name}}</option>
+											@endforeach
+										</select>
+									</fieldset>
+								</div>
+								<div class="col-6 form-group">
+									<fieldset class="form-group">
+										<label><span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span class="eng">Foreign/Local Loan</span></label>
+										<select class="form-control "  name="loanInfo">
+											<option value="">Select</option>
+											<option value="Local">Local</option>
+											<option value="Foreign">Foreign</option>
+										</select>
+									</fieldset>
+								</div>
+								
+							</div> 
+							<div class="row mt-3">
+								<div class="col-4 form-group ">
+									<fieldset class="form-group">
+										<label><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="eng">Name of Lender</span></label>
+										<input type="text" class="form-control " name="loanOrg">
+									</fieldset>
+								</div>
+								<div class="col-4 form-group ">
+									<fieldset class="form-group">
+										<label><span class="mm">ချေးငွေပမာဏ</span> <span class="eng">Loan Amount</span></label>
+										<input type="number" class="form-control " name="loanAmount">
+									</fieldset>
+								</div>
+								<div class="col-4 form-group ">
+									<fieldset class="form-group">
+										<label><span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate per annum</span></label>
+										<input type="number" class="form-control " name="loanInterest">
+									</fieldset>
+								</div>
+							</div>
+							<div class="mt-3">
+								<h6><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ် ရှိ/မရှိ</span> <span class="eng">Have Loan Agreement including Repayment schedule ?(Yes/No)</span></h6>
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="radio" name="loanRadio" id="loanYes" value="option1">
+									<label class="form-check-label" for="loanYes">Yes</label>
+								</div>
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="radio" name="loanRadio" id="loanNo" value="option2" checked  >
+									<label class="form-check-label" for="loanNo">No</label>
+								</div>
+								<div class="row loanAttach">
+									<div class="col-12 form-group ">
+										<fieldset class="form-group">
+											<label><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ်</span> <span class="eng">Loan Agreement including Repayment schedule</span></label>
+											<input type="file" class="form-control " name="loanAtt" id="file" >
+										</fieldset>
+									</div>
+								</div>	
+							</div>     
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary ">Save</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		
+		{{-- foreign capital brought information --}}
+		<div class="modal fade" id="foreignCapital_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm"> နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ</span>
+							<span class="eng">Period for foreign capital to be brought Information</span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<form id="addForeignCapitalBrought" method="POST" enctype="multipart/form-data">
+						<div class="modal-body ">
+							<ul id="errorCapitalBrought"></ul> 
+							<div class="row">
+								<div class="col-md-12">
+								<label ><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်								
+									</span><span class="eng">Information of foreign capital to be brought  </span>
+								</label>
+								<select class="form-control mt-2"  name="foreignCapitalType">
+									<option value="">Select</option>
+									<option class="eng" value="0">As Per Proposal</option><option class="mm" value="0">မူလ</option>
+									<option class="eng" value="1">Another Extension</option><option class="mm" value="1">ထပ်တိုး</option>
+								</select>
+								</div>
+							</div>
+							<div class="row mt-2">
+								<div class="col-6 ">
+									<fieldset class="form-group">
+										<label ><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)						
+											</span><span class="eng">Foreign capital to be brought(From)</span>
+										</label>
+										<input type="date" class="form-control mt-2" onchange="calculate()" id="capitalFrom" name="capitalFrom"  value="{{$profile->capital->CapitalBroughtDateFrom}}" >
+									</fieldset>
+								</div>
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)									
+											</span><span class="eng">Foreign capital to be brought(To)</span>
+										</label>
+										<input type="date" class="form-control mt-2"  id="capitalTo" name="capitalTo"  value="{{$profile->capital->CapitalBroughtDateTo}}" readonly>
+									</fieldset>
+								</div>
+						</div>
+						<div class="row mt-2 ">
+								<div class="col-6 ">
+									<fieldset class="form-group">
+										<label ><span class="mm">နှစ်					
+											</span><span class="eng">Year</span>
+										</label>
+										<input type="text" class="form-control mt-2" id="year" onchange="calculate()" name="capitalYear"  value="{{$profile->capital->capital_brought_year}}"  >
+									</fieldset>
+								</div>
+								<div class="col-6">
+									<fieldset class="form-group">
+										<label ><span class="mm">လ									
+											</span><span class="eng">Month</span>
+										</label>
+										<input type="text" class="form-control mt-2" id="month" onchange="calculate()" name="capitalMonth"  value="{{$profile->capital->capital_brought_month}}" >
+									</fieldset>
+								</div>
+						</div>  
+						</div>
+						
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary ">Save</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		<!-- Product Modal -->
+        <div class="modal fade" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
+                <div class="modal-content">
+                    <div class="modal-header text-white" style="background-color: #00ab46;">
+                        <h5 class="modal-title-product" id="exampleModalLabel">
+                            <i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">ထုတ်ကုန်ပစ္စည်းစာရင်း</span><span class="eng">The specific product(s) of the investment  </span>
+
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form method="post" id="productForm">
+											@csrf
+                    <div class="modal-body row container">
+                      <input type="hidden" name="product_id" id="product_id">
+                      <ul id="errorProduct">
+					
+											</ul>
+                      <div class="row mt-2">
+                          <div class="col-md-6">
+                              <label class="modallabel">
+                                  <span class="eng">Product Name</span> <span class="mm">ထုတ်ကုန်ပစ္စည်းအမည် </span>
+                              </label>
+                              <input type="text" class="form-control Pdescription" name="Pdescription" required>
+                          </div>
+                          <div class="col-md-6">
+                              <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+                              <select class="form-control PhsCode_id" name="PhsCode_id" required autocomplete="off">
+                                  <option value="">Select</option>
+                                  @foreach($hsCode as $code)
+                                  <option id="Pcode{{$code->id}}" value="{{ $code->id }}"> {{ $code->name }}</option>
+                                  @endforeach
+                              </select> 
+                          </div>
+                      </div>
+                      <div class="row mt-2">  
+                         <div class="col-md-6">
+                            <label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="eng">Brand</span></label>
+                            <input type="text" class="form-control PBrand" name="brand" required min="0" step="any">  
+                        </div>
+                        <div class="col-md-6">
+                          <label for="" class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="eng">Export Country</span></label>
+													<select class="selectpicker form-control countrySelect" multiple data-live-search="true" name="Pcountry[]" style="background:red;">
+														  @foreach($countries as $country)
+															<option id="productCountry{{$country->id}}" value="{{ $country->id }}"> {{ $country->CountryName }} </option>
+															@endforeach
+						              </select>
+                        </div>                                                 
+                      </div>
+                      <div class="row mt-2">  
+                      	<div class="col-md-6">
+                           <label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                            <input type="text" class="form-control Punit" name="Punit" min="0" step="any">  
+                        </div> 
+                        <div class="col-md-6">
+                           <label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                            <input type="number" class="form-control Pqty" name="Pqty" required min="0" step="any">  
+                        </div>  
+                        <div class="col-md-6">
+                            <label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                            <input type="number" class="form-control PunitPrice" name="PunitPrice" required min="0" step="any"> 
+                        </div>                                               
+                      </div>
+                      <div class="row mt-2"> 
+                        <div class="col-md-6">
+                            <label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
+                            <input type="number" class="form-control PTotal" name="PTotal" readonly>  
+                        </div> 
+                        <div class="col-md-6">
+                          <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export Country</span></label>
+													<select class="form-control exportType" name="exportType" autocomplete="off">
+														<option value="">Select</option>
+														@foreach($formOfInvest as $val)
+															<option value="{{ $val->id }}" class="eng export{{$val->id}}"> {{ $val->ExportTypeEN }}</option>
+															<option value="{{ $val->id }}" class="mm export{{$val->id}}"> {{ $val->ExportTypeMM }}</option>
+														@endforeach
+													</select>
+                        </div>                                          
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-success btnSaveProduct">Save</button>
+                        <button type="button" class="btn btn-success btnUpdateProduct">Update</button>
+                    </div>
+                  </form>
+                </div>
+            </div>
+        </div>
+    {{-- Investment period --}}
+    <div class="modal fade" id="invPeriod_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း 
+						</span><span class="eng">Investment Period
+						</span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<form method="POST" enctype="multipart/form-data">
+						<div class="modal-body ">
+							<ul id="errorInvPeriod">
+						
+							</ul>
+							<div class="row">
+								<div class="col-6 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)							
+											</span><span class="eng">Investment Start Date</span>
+										</label>
+										<input type="date" class="form-control mt-2 " id="investmentStartDate"  min="0" max="100" name="investmentStartDate" onchange="calculateInvLastDate()">
+									</fieldset>
+								</div>
+								<div class="col-6 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)								
+											</span><span class="eng">Investment End Date</span>
+										</label>
+										<input type="date" class="form-control mt-2" min="0" max="100" name="investmentEndDate" readonly id="investmentEndDate">
+									</fieldset>
+								</div>
+								<p class="mt-3"><span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span class="eng">Validity of Permit/Endorsement</span></p>
+								<div class="col-4">
+									<fieldset class="form-group">
+										<label ><span class="mm">နှစ်</span><span class="eng">Year</span>
+										</label>
+										<input type="number" class="form-control mt-2" name="invYear" onchange="calculateInvLastDate()" id="invYear">
+									</fieldset>
+								</div>
+								<div class="col-4">
+									<fieldset class="form-group">
+										<label ><span class="mm">လ</span><span class="eng">Month</span>
+										</label>
+										<input type="number" class="form-control mt-2" name="invMonth" onchange="calculateInvLastDate()" id="invMonth">
+									</fieldset>
+								</div>
+								<div class="col-4">
+									<fieldset class="form-group">
+										<label ><span class="mm">ရက်</span><span class="eng">Day</span>
+										</label>
+										<input type="number" class="form-control mt-2" name="invDay" onchange="calculateInvLastDate()" id="invDay">
+									</fieldset>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer mt-2">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary" id="btnSaveInvPeriod">Save</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		{{-- construction period modal  --}}
+		<div class="modal fade" id="construction_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">တည်ဆောက်ရေးကာလ 
+						</span><span class="eng">Construction Period
+						</span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<form id="addConstructionInfo" method="POST" enctype="multipart/form-data">
+						<div class="modal-body ">
+							<ul id="errorConstruction">
+						
+							</ul>
+							<div class="row">
+								<div class="col-12 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">တည်ဆောက်ရေးကာလနှင့်ပတ်သက်သည့်အချက်အလက်								
+											</span><span class="eng">Information of Construction Period </span>
+										</label>
+										<select class="form-control"  name="constructionType">
+											<option value="">Select</option>
+											<option class="eng" value="0">As Per Proposal</option><option class="mm" value="0">မူလ</option>
+											<option class="eng" value="1">First Time Extenstion</option><option class="mm" value="1">ပထမအကြိမ်</option>
+											<option class="eng" value="2">Second Times Extenstion</option><option class="mm" value="2">ဒုတိယအကြိမ်</option>
+											<option class="eng" value="3">Another Extension</option><option class="mm" value="3">ထပ်တိုး</option>
+										</select>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-6 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">တည်ဆောက်ရေးကာလ	(စတင်)									
+											</span><span class="eng">Construction Period (Start Date)</span>
+										</label>
+										<input type="date" class="form-control mt-2"  name="conStartDate" id="conStartDate" onchange="calculateConLastDate()">
+									</fieldset>
+								</div>
+								<div class="col-6 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">တည်ဆောက်ရေးကာလ	(ပြီဆုံး)									
+											</span><span class="eng">Construction Period (End Date)</span>
+										</label>
+										<input type="date" class="form-control mt-2" readonly  name="conEndDate" id="conEndDate">
+									</fieldset>
+								</div>
+							
+							</div>
+							<div class="row">
+								<div class="col-4 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">တည်ဆောက်ရေးကာလ	(နှစ်)							
+											</span><span class="eng">Construction Period (In Year)</span>
+										</label>
+										<input type="number" class="form-control mt-2" min="0" max="100" name="conYear"  id="conYear" onchange="calculateConLastDate()">
+									</fieldset>
+								</div>
+								<div class="col-4 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">တည်ဆောက်ရေးကာလ	(လ)									
+											</span><span class="eng">Construction Period (In Month)</span>
+										</label>
+										<input type="number" class="form-control mt-2" min="0" max="12" name="conMonth" id="conMonth" onchange="calculateConLastDate()">
+									</fieldset>
+								</div>
+								<div class="col-4 mt-3">
+									<fieldset class="form-group">
+										<label ><span class="mm">တည်ဆောက်ရေးကာလ	(ရက်)									
+											</span><span class="eng">Construction Period (In Days)</span>
+										</label>
+										<input type="number" class="form-control mt-2" min="0" max="31" name="conDay" id="conDay" onchange="calculateConLastDate()">
+									</fieldset>
+								</div>
+							</div>
+							     
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary ">Save</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		{{-- appointed list  modal  --}}
+		<div class="modal fade"  id="appointed_list" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">ခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်း 
+						</span><span class="eng">Appointed Labour
+						</span></h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<form id="addAppointedLabour" method="POST" enctype="multipart/form-data">
+						<div class="modal-body " style="height: 500px;overflow-y: auto;">
+							<ul id="errorAppointedLabour">
+						
+							</ul>
+							<div class="row mx-auto">
+								<div class="col-md-6">
+									<label for="empName" class="eng">Name</label> <label for="empName" class="mm">အမည်</label>
+									<input type="text " class="form-control" name="name"  id="empName" >
+								</div>
+								<div class="col-md-6">
+									<label for="phoneNo" class="eng"> Phone No. </label> <label for="phoneNo" class="mm"> ဖုန်းနံပါတ် </label>
+									<input type="text" class="form-control" name="phone" id="phoneNo" >
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6">
+									<label for="empEmail" class="eng">Email</label> <label for="empEmail" class="mm"> အီးမေးလ် </label>
+									<input type="email " class="form-control" name="email"  id="empEmail" >
+								</div>
+								<div class="col-md-6">
+									<label for="empPassport" class="eng"> Passport No </label> <label for="empPassport" class="mm">  နိုင်ငံကူးလက်မှတ်အမှတ်  </label>
+									<input type="text" class="form-control" name="passportNo" id="empPassport" >
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6">
+									<label for="empDob" class="eng"> Date of Birth </label> <label for="empDob" class="mm">  မွေးသက္ကရာဇ် (လရက်နှစ်)  </label>
+									<input type="date" class="form-control"  name="dateOfBirth" id="empDob" >
+								</div>
+								<div class="col-md-6">
+									<label for="empGender" class="eng"> Gender </label> <label for="empPassport" class="mm">   ကျား/မ   </label>
+									<select id="empGender" class="mt-2 form-control" name="gender" >
+										<option value="">Choose</option>
+										<option value="1">Male</option>
+										<option value="2">Female</option>
+									</select>
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6">
+									<label for="empNationality" class="eng mb-2">  Nationality </label> <label for="empNationality" class="mm mb-2">  နိုင်ငံသား  </label>
+									<select class=" form-control" name="nationality_id" id="empNationality" >
+										<option value="">Choose</option>
+										@foreach($nationality as $n)
+											<option value="{{$n->id}}"  >{{$n->NationalityName}}</option>
+										@endforeach
+									</select>
+								</div>
+								<div class="col-md-6">
+									<label for="empWorkPermit" class="eng">  Work Permit  </label> <label for="empPassport" class="mm"> အလုပ်လုပ်ခွင့်ကာလ </label>
+									<select id="empWorkPermit" class="mt-2 form-control" name="workPermit" >
+										<option value="">Choose</option>
+										<option value="1">၆လ</option>
+									</select>
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6">
+									<label for="empMicFrom" class="eng">  MIC Aprrove Duration (From)  </label> <label for="empMicFrom" class="mm">  ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ)   </label>
+									<input type="date" onchange="workDurationApproveDate()" class="form-control" name="startWorkingDate"  id="empMicFrom" >
+								</div>
+								<div class="col-md-6">
+									<label for="empMicTo" class="eng"> MIC Aprrove Duration (To) </label> <label for="empMicTo" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ)  </label>
+									<input type="date" class="form-control" name="endWorkingDate"  id="empMicTo" >
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6">
+									<label for="empMarital" class="eng">  Marital Status  </label> <label for="empMarital" class="mm">   အိမ်ထောင် ရှိ/မရှိ </label>
+									<select id="empMarital" class="mt-2 form-control" name="maritalStatus" >
+										<option value="">Choose</option>
+										<option value="1" >Married</option>
+										<option value="2" >Unmarried</option>					
+									</select>
+								</div>
+								<div class="col-md-6">
+									<label for="empCountry" class="eng mb-2">  Country of Passport Issue  </label> <label for="empCountry" class="mm mb-2">  နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ  </label>
+									<select class=" form-control empCountry" name="country_id" id="empCountry" >
+										<option value="">Choose</option>
+										@foreach($countries as $c)
+											<option value="{{$c->id}}"  >{{$c->CountryName}} </option>
+										@endforeach
+									</select>
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6">
+									<label for="empPosition" class="eng mb-2">   Labour Position  </label> <label for="empPosition" class="mm mb-2"> ဝန်ထမ်းရာထူး </label>
+									<select id="empPosition" class=" form-control" name="position_id" >
+										<option value="">Choose</option>
+										@foreach($position as $p)
+										<option value="{{$p->id}}"  >{{$p->PositionName}}</option>
+									@endforeach				
+									</select>
+								</div>
+								<div class="col-md-6">
+									<label for="empSalary" class="eng">   Current Salary   </label> <label for="empSalary" class="mm">   လက်ရှိလစာ   </label>
+									<div class="mt-2 row">
+										<div class="col-9">
+											<input type="number" id="empSalary" class="form-control" name="currentSalary"  min="0">
+										</div>
+										<div class="col-3">
+											<span>
+											   <select class="form-control text-center" name="currency_id" id="empCurrency">                    
+													<option value="1">$</option>
+													<option value="2">MMK</option>
+												</select> 
+											</span>
+										</div>
+									</div> 
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6">
+										<label class="mb-2"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="eng"> Address in Local</span></label>
+										<br/>
+										<textarea class="form-control" name="localAddress"  id="empLocalAddress" ></textarea>
+								</div>
+								<div class="col-md-6">
+										<label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="eng"> Address in Foreign</span></label>
+										<br/>
+										<textarea class="form-control" name="foreignAddress" id="empForeignAddress"></textarea>
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6 ">
+									<label for="empApprovalLetter"><span class="eng"> Comission Approval Letter No. </span><span class="mm "> ကော်မရှင်ခွင့်ပြုစာ အမှတ် </span></label>
+									<input type="text" id="empApprovalLetter"  class="form-control mt-2" name="approveLetterNo"  >
+								</div>
+								<div class="col-md-6 ">
+									<label for="comission-approval-date"><span class="eng">Comission Approval Date</span><span class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
+									<input type="date" onchange="workDurationApproveDate()" class="form-control mt-2" id="comission-approval-date" name="approveDate"  >
+								</div>
+							</div>
+							<div class="row mx-auto mt-2">
+								<div class="col-md-6 ">
+									<label for="empStayExtension"><span class="eng"> Stay Extension Times </span><span class="mm "> နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ	</span></label>
+									<input type="number" id="empStayExtension"  class="form-control mt-2" name="stayExtentionTime"  >
+								</div>
+							</div>
+							<hr class="my-3">
+							<div class="row mx-auto mt-2" id="labourAttachment">
+								
+							</div>
+							<div class="row  mx-auto mt-2">
+							{{-- Attachments Section --}}
+								<h5 class="text-secondary"><span class="eng">Labour's Attachments</span><span class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h5>
+								<div class="col-md-6 ">
+									<label for="appointed-letter-attach"><span class="eng">Appointed Letter (MIC Permit) </span><span class="mm ">  MIC မှ ခန့်အပ်စာ </span></label>
+									<input type="file" id="appointed-letter-attach"  accept="application/pdf" class="form-control mt-2" name="appointed_letter"  required>
+								</div>
+								<div class="col-md-6 ">
+									<label for="labour-notry-attach"><span class="eng"> Labour's Photo </span><span class="mm "> ဝန်ထမ်းဓာတ်ပုံ	</span></label>
+									<input type="file" id="labour-notry-attach"  type="file" accept="image/*" class="form-control mt-2" name="labourPhoto_attach"  required>
+								</div>
+                                <div class="col-md-12 my-2">
+									<label for="passportAtt"><span class="eng"> Passport Copy (Including Final Arrival Date) </span><span class="mm "> နိုင်ငံကူးလက်မှတ် မိတ္တူ (နောက်ဆုံးရောက်ရှိသည့်နေ့ ကိုပါပူးတွဲတင်ပြရမည်)	</span></label>
+									<input type="file" id="passportAtt"  accept="application/pdf"  class="form-control mt-2" name="passport_attach"  required>
+								</div>
+								<div class="col-md-12">
+									<label for="pledge-allegiance-attach"><span class="eng">Pledge of Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
+									<input type="file" id="pledge-allegiance-attach" accept="application/pdf"" class="form-control mt-2" name="PledgeAllegianceAttach"  required>
+								</div>
+								<input type="text" id="labourId" name="labourId" class="form-control mt-2"  hidden>
+
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary"  data-bs-dismiss="modal">Close</button>
+							<button type="submit" class="btn btn-primary" name="empSubmit"  id="empSubmit"></button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+		
+		{{-- reinvestment modal --}}
+		<div class="modal fade" id="ReinvestModal" tabindex="-1" role="dialog" aria-labelledby="ReinvestModalLabel" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered" role="document">
+				<div class="modal-content">
+					<div class="modal-header text-white" style="background-color: #00ab46;">
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+					</div>
+					<div class="modal-body row container">
+						<ul id="errorReinvest">
+					
+						</ul>
+						<div class="row">
+          		<div class="col-6">
+          			<label><span class="eng">Budget Year</span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
+            		<input type="text" name="budgetYear" class="form-control budgetYear mt-1" placeholder="၂၀၁၈-၂၀၁၉">
+          		</div>
+          		<div class="col-6">
+          			<label><span class="eng">Reinvestment Budget Year</span><span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
+            		<input type="text" name="reinvestYear" class="form-control reinvestYear mt-1" placeholder="၂၀၁၉-၂၀၂၀">
+          		</div>
+          	</div>
+          	<div class="row mt-3">
+          		<div class="col-3">
+          			<label><span class="eng">Reinvestment Period(From)</span><span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(မှ)</span></label>
+            		<input type="month" name="fromDate" class="form-control fromDate mt-1">
+          		</div>
+          		<div class="col-3 mt-2">
+          			<label><span class="eng">Reinvestment Period(To)</span><span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(အထိ)</span></label>
+            		<input type="month" name="toDate" class="form-control toDate mt-1">
+          		</div>
+          		<div class="col-4 mt-4">
+          			<label><span class="eng">Reinvestment Profit</span><span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></label>
+            		<input type="number" name="profit" class="form-control profit mt-1" step="any">
+          		</div>
+          		<div class="col-2 mt-3">
+								<label></label>
+								<select class="form-control mt-2 form-select" id="reinvestCurrency">
+									@foreach($currencies as $val)
+										<option value="{{$val->id}}">{{$val->type}}</option>
+									@endforeach
+								</select>
+							</div>
+          	</div>
+          	<div class="mt-3">
+          		<label class="text-danger mb-2">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ခြင်းမှ ဝင်ငွေခွန်ကင်းလွတ်ခွင့်(သို့မဟုတ်) သက်သာခွင့်ခံစားခဲ့ခြင်းရှိပါသလား။</label><br>
+          		<div class="form-check form-check-inline ms-2">
+							  <input class="form-check-input" type="radio" name="reinvestTaxExempt" id="taxYes" value="1">
+							  <label class="form-check-label" for="taxYes"> Yes </label>
+							</div>
+							<div class="form-check form-check-inline ms-2">
+							  <input class="form-check-input" type="radio" name="reinvestTaxExempt" id="taxNo" value="0" checked>
+							  <label class="form-check-label" for="taxNo"> No </label>
+							</div>
+          	</div>
+          	<div class="row mt-3 d-none" id="taxExemptDiv">
+          		<div class="col-4">
+          			<label><span class="eng">Approved budget year</span><span class="mm">ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
+            		<input type="text" name="approvedYear" class="form-control approvedYear mt-1" placeholder="၂၀၁၈-၂၀၁၉">
+          		</div>
+          		<div class="col-4">
+          			<label><span class="eng">Approved Budget year(From)</span><span class="mm">ခွင့်ပြုခဲ့သည့်ဘဏ္ဍာနှစ်(မှ)</span></label>
+            		<input type="month" name="approvedYearFrom" class="form-control approvedYearFrom mt-1">
+          		</div>
+          		<div class="col-4">
+          			<label><span class="eng">Approved Budget year(To)</span><span class="mm">ခွင့်ပြုခဲ့သည့်ဘဏ္ဍာနှစ်(အထိ)</span></label>
+            		<input type="month" name="approvedYearTo" class="form-control approvedYearTo mt-1">
+          		</div>
+          		<div class="col-4 mt-3">
+          			<label><span class="eng">Tax-incentive budget year</span><span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
+            		<input type="text" name="taxIncentiveYear" class="form-control taxIncentiveYear mt-1" placeholder="၂၀၁၈-၂၀၁၉">
+          		</div>
+          		<div class="col-4 mt-2">
+          			<label><span class="eng">Tax-incentive year(From)</span><span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်(မှ)</span></label>
+            		<input type="month" name="taxYearFrom" class="form-control taxYearFrom mt-1">
+          		</div>
+          		<div class="col-4 mt-2">
+          			<label><span class="eng">Tax-incentive year(To)</span><span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်(အထိ)</span></label>
+            		<input type="month" name="taxYearTo" class="form-control taxYearTo mt-1">
+          		</div>
+          		<div class="col-6 mt-2">
+          			<label><span class="eng">Reinvestment Profit</span><span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့်အမြတ်ငွေ</span></label>
+            		<input type="number" name="taxIncentiveProfit" class="form-control taxIncentiveProfit mt-1" step="any">
+          		</div>
+          		<div class="col-2 mt-2">
+								<label></label>
+								<select class="form-control mt-2 form-select" id="taxCurrency">
+									@foreach($currencies as $val)
+										<option value="{{$val->id}}">{{$val->type}}</option>
+									@endforeach
+								</select>
+							</div>
+          	</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button type="button" class="btn btn-success" id="reinvestSave">Save</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+	{{-- modal end --}}
+
+<br>
+<script type="text/javascript">
+
+	function openCity(evt, cityName) {
+		var i, tabcontent, tablinks;
+		tabcontent = document.getElementsByClassName("tabcontent");
+		for (i = 0; i < tabcontent.length; i++) {
+			tabcontent[i].style.display = "none";
+		}
+		tablinks = document.getElementsByClassName("tablinks");
+		for (i = 0; i < tablinks.length; i++) {
+			tablinks[i].className = tablinks[i].className.replace(" active", "");
+		}
+		document.getElementById(cityName).style.display = "block";
+		evt.currentTarget.className += " active";
+		}
+
+		function openCityTag(evt, cityNameHead) {
+		var i, tabcontentHead, tablinksHead;
+		tabcontentHead = document.getElementsByClassName("tabcontentHead");
+		for (i = 0; i < tabcontentHead.length; i++) {
+			tabcontentHead[i].style.display = "none";
+		}
+		tablinksHead = document.getElementsByClassName("tablinksHead");
+		for (i = 0; i < tablinksHead.length; i++) {
+			tablinksHead[i].className = tablinksHead[i].className.replace(" active", "");
+		}
+		document.getElementById(cityNameHead).style.display = "block";
+		evt.currentTarget.className += " active";
+		}
+
+		document.getElementById("defaultOpen").click();
+</script>
+@endsection
+
+
+@section('scripts')
+	<script>
+
+		$('#regionLandSelect').change(function (e) { 
+			e.preventDefault();
+
+			var data = {
+				region_id: this.value
+			}
+
+			$.ajax({
+				type: "GET",
+				url: "getDistrict",
+				data: data,
+				dataType: "JSON",
+				success: function (response) {
+					// console.log(response)
+					let output = '<option disabled selected>Select District</option>';
+					$.each(response, function (index, value) { 
+						// console.log(value)
+						output += `
+							<option value=${value.id}>${value.DistrictName}</option>
+						`;
+					});
+					$('#districtLandSelect').html(output);
+				}
+			});
+		});
+
+		$('#districtLandSelect').change(function (e) { 
+			e.preventDefault();
+			var data = {
+				district_id: this.value
+			}
+
+			$.ajax({
+				type: "GET",
+				url: "getTownship",
+				data: data,
+				dataType: "JSON",
+				success: function (response) {
+					console.log(response)
+					let output = '<option disabled selected>Select Township</option>';
+					$.each(response, function (index, value) { 
+						console.log(value)
+						output += `
+							<option value=${value.id}>${value.TownshipName}</option>
+						`;
+					});
+					$('#townshipLandSelect').html(output);
+				}
+			});
+		});
+	</script>
+	<script>
+
+			$(".empCreate").click(function () {
+					$("#empSubmit").html('Save');
+					$('#appointed_list').find("input").val("");
+					$('#appointed_list').find("select").val("");
+					$('#labourAttachment').addClass('d-none');
+			})
+	</script>
+	<script>
+		// Machine Route
+		var addMachine = "{{URL::route('proposal.addMachine')}}";
+		var editMachine = "{{URL::route('proposal.editMachine')}}";
+		var updateMachine = "{{URL::route('proposal.updateMachine')}}";
+		var deleteProposalMachine = "{{URL::route('proposal.deleteProposalMachine')}}";
+
+		var fetchMachine = "{{URL::route('proposal.fetchMachine')}}";
+
+		// Raw Route
+		var addRaw = "{{URL::route('proposal.addRaw')}}";
+		var editRaw = "{{URL::route('proposal.editRaw')}}";
+		var updateRaw = "{{URL::route('proposal.updateRaw')}}";
+		var deleteProposalRaw = "{{URL::route('proposal.deleteProposalRaw')}}";
+
+		var fetchRaw = "{{URL::route('proposal.fetchRaw')}}";
+
+		var get_firstHsCode = "{{route('get_firstHscode')}}";
+		var get_secHsCode = "{{route('get_secHscode')}}";
+
+		// Product Route
+		var addProduct = "{{URL::route('proposal.addProduct')}}";
+		var editProposalProduct = "{{URL::route('editProposalProduct')}}";
+		var updateProduct = "{{URL::route('updateProposalProduct')}}";
+		var deleteProposalProduct = "{{URL::route('proposal.deleteProduct')}}";
+		var fetchProduct = "{{URL::route('proposal.fetchProduct')}}";
+
+		var addReinvest = "{{URL::route('proposal.addReinvest')}}";
+		var deleteReinvest = "{{URL::route('proposal.deleteReinvest')}}";
+		var fetchReinvest = "{{URL::route('proposal.fetchReinvest')}}";
+
+		var addInvPeriod = "{{URL::route('addInvPeriod')}}";
+		var deleteInvPeriod = "{{URL::route('deleteInvPeriod')}}";
+		var fetchInvPeriod = "{{URL::route('fetchInvPeriod')}}";
+
+	</script>
+	<script>
+		var nationality=<?php echo json_encode($nationality); ?>;
+		var country=<?php echo json_encode($countries); ?>;
+		var jointComAdd="{{route('addJointCompany')}}";
+		var jointComGet="{{route('getJointCompany')}}";
+		var jointComDel = "{{route('deleteJointCompany')}}";
+		var affiliateComAdd="{{route('addAffiliateCompany')}}";
+		var affiliateComGet="{{route('getAffiliateCompany')}}";
+		var affiliateComDel = "{{route('deleteAffiliateCom')}}";
+
+		var empAdd="{{URL::route('employee.add')}}";
+		var empGet="{{URL::route('employee.get')}}";
+		var empDel = "{{URL::route('employee.delete')}}";
+		
+		var directorAdd="{{URL::route('addDirector')}}";
+		var directorGet="{{URL::route('getDirector')}}";
+		var directorDelete="{{URL::route('deleteDirector')}}";
+
+		var shareholderAdd="{{URL::route('addShareholder')}}";
+		var shareholderGet="{{URL::route('getShareholder')}}";
+		var shareholderDel="{{URL::route('deleteShareholder')}}";
+		var shareholderDetail="{{URL::route('detailShareholder')}}";
+		var buildingInfoAdd="{{URL::route('addBuildingInfo')}}";
+		var buildingInfoGet="{{URL::route('getBuildingInfo')}}";
+		var buildingInfoDel="{{URL::route('deleteBuildingInfo')}}";
+
+		var loanInfoAdd="{{URL::route('addLoanInfo')}}";
+		var loanInfoGet="{{URL::route('getLoanInfo')}}";
+		var loanInfoDel="{{URL::route('deleteLoanInfo')}}";
+
+		var addForeignCapitalBrought="{{URL::route('addForeignCapitalBrought')}}";
+		var getForeignCapitalBrought="{{URL::route('getForeignCapitalBrought')}}";
+		var delForeignCapitalBrought="{{URL::route('delForeignCapitalBrought')}}";
+
+		var exportCountryAdd="{{URL::route('addExportCountry')}}";
+		var exportCountryGet="{{URL::route('getExportCountry')}}";
+		var exportCountryDel="{{URL::route('deleteExportCountry')}}";
+
+		var capitalInfoAdd="{{URL::route('addCapitalInfo')}}";
+		var capitalInfoGet="{{URL::route('getCapitalInfo')}}";
+		var capitalInfoDel="{{URL::route('deleteCapitalInfo')}}";
+	
+		var fetchBusinessZone="{{URL::route('fetchBusinessZone')}}";
+		var fetchBusinessSector="{{URL::route('fetchbusinessSector')}}";
+
+		var addLandInfo = "{{URL::route('addLandInfo')}}";
+		var fetchLandInfo = "{{URL::route('fetchLandInfo')}}";
+		var viewLandInfo = "{{URL::route('viewLandInfo')}}";
+		var deleteLandInfo = "{{URL::route('deleteLandInfo')}}";
+		
+		var addConstructionInfo = "{{URL::route('addConstructionInfo')}}";
+		var fetchConstructionInfo = "{{URL::route('fetchConstructionInfo')}}";
+		var deleteConstructionInfo = "{{URL::route('deleteConstructionInfo')}}";
+
+		//appointed employee
+		var addAppointedEmployee = "{{URL::route('addAppointedEmployee')}}";
+		var getAppointedEmployee = "{{URL::route('getAppointedEmployee')}}";
+		var deleteAppointedEmployee = "{{URL::route('deleteAppointedEmployee')}}";
+		var getIndividualEmployee = "{{URL::route('getIndividualEmployee')}}";
+		
+	</script>
+	<script>
+	function workDurationApproveDate() {
+        let comApprove=$('#comission-approval-date').val();
+        let workDurationFrom=$('#empMicFrom').val();
+        var btn = document.getElementById('empSubmit');
+           if(comApprove != workDurationFrom ){
+            $('#Alert').empty();
+            btn.disabled = true;
+            btn.style.background = 'darkgrey';
+            document.getElementById('comission-approval-date').insertAdjacentHTML(
+                "afterend",
+                "<span class='text-danger' id='Alert'>Commision Approve date must equal to Work Permit Duration (From) </span>"
+            );          
+           }else{
+                btn.disabled = false;
+                btn.style.background = '#00ab46';
+                $('#Alert').empty();
+           }
+        }
+		function checkImportQty(){	
+      if(parseFloat($('#mImportQty').val()) > parseFloat($('#mQty').val())){
+          $('.btnSave').attr('disabled', 'disabled');
+          $('.qtyAlert').removeClass('d-none');
+      }else{
+          $('.btnSave').removeAttr('disabled');
+          $('.qtyAlert').addClass('d-none');
+      }
+    }
+    function checkRawImportQty() {
+    	if(parseFloat($('#rawImportQty').val()) > parseFloat($('#rawQty').val())){
+          $('.btnSave').attr('disabled', 'disabled');
+          $('.qtyAlert').removeClass('d-none');
+      }else{
+          $('.btnSave').removeAttr('disabled');
+          $('.qtyAlert').addClass('d-none');
+      }
+    }
+		function permitDateInvestDate() {
+			let permitDate=$('.comPermitdate').val();
+			let investmentStartDate=$('#investmentStartDate').val();
+			var btn = document.getElementById('btnSubmit');
+			if(permitDate != investmentStartDate ){
+				$('#Alert').empty();
+				btn.disabled = true;
+				btn.style.background = 'darkgrey';
+				document.getElementById('investmentStartDate').insertAdjacentHTML(
+					"afterend",
+					"<span class='text-danger' id='Alert'>Investment Start date must be equal to Work Permit Date </span>"
+				);          
+			}else{
+					$('#Alert').empty();
+			}
+			}
+	</script>
+	
+	<script>
+
+		$('#year').val(0);
+		$('#month').val(0);
+
+		function calculate() {
+			var year = parseInt(document.getElementById('year').value);
+			var month = parseInt(document.getElementById('month').value);
+			var noOfmonths = (year*12) + month;
+			dt = new Date(document.getElementById('capitalFrom').value);
+      		dt.setMonth( dt.getMonth() + noOfmonths);
+			dt.setDate(dt.getDate() - 1)
+			console.log(dt);
+			$('#capitalTo').val(dt.toISOString().split('T')[0]);
+		}
+		function calculateLandLeasePeriod() {
+			
+			var fromDate = document.getElementById('landRentFrom').value;
+			var toDate = document.getElementById('landRentTo').value;
+
+			try {			
+				var result = getDateDifference(new Date(fromDate), new Date(toDate));
+				var period = '';
+				if(result.years != 0){
+					period = period.concat(uniConvert(result.years)+'နှစ် ');
+				}
+				if(result.months != 0){
+					period = period.concat(uniConvert(result.months)+'လ ');
+				}				
+				$("#leasePeriod").val(period);
+				
+			} catch (e) {
+				console.error(e);
+			}
+		}
+		// function calculateInvPeriod() {
+			
+		// 	var fromDate = document.getElementById('investmentStartDate').value;
+		// 	var toDate = document.getElementById('investmentEndDate').value;
+
+		// 	try {			
+		// 		var result = getDateDifference(new Date(fromDate), new Date(toDate));
+		// 		var period = '';
+		// 		if(result.years != 0){
+		// 			period = period.concat(uniConvert(result.years)+'နှစ် ');
+		// 		}
+		// 		if(result.months != 0){
+		// 			period = period.concat(uniConvert(result.months)+'လ ');
+		// 		}
+		// 		if(result.days != 0){
+		// 			period = period.concat(uniConvert(result.days)+'ရက်');
+		// 		}				
+		// 		$("#invPeriod").val(period);
+				
+		// 	} catch (e) {
+		// 		console.error(e);
+		// 	}
+		// }
+		$('#invYear').val(0);
+		$('#invMonth').val(0);
+		$('#invDay').val(0);
+		function calculateInvLastDate() {
+			var year = parseInt(document.getElementById('invYear').value);
+			var month = parseInt(document.getElementById('invMonth').value);
+			var day = parseInt(document.getElementById('invDay').value);
+			var noOfmonths = (year*12) + month;
+			dt = new Date(document.getElementById('investmentStartDate').value);
+            dt.setMonth( dt.getMonth() + noOfmonths);
+			dt.setDate(dt.getDate() + day);
+			dt.setDate(dt.getDate() - 1)
+			$('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+		}
+		
+		$('#conYear').val(0);
+		$('#conMonth').val(0);
+		$('#conDay').val(0);
+
+		function calculateConLastDate(){
+			var year = parseInt($('#conYear').val());
+			var month = parseInt($('#conMonth').val());
+			var day = parseInt($('#conDay').val());
+
+			var noOfmonths = (year*12) + month;
+
+			dt = new Date($('#conStartDate').val());
+			
+			dt.setMonth(dt.getMonth() + noOfmonths);
+			dt.setDate(dt.getDate() + day);
+			dt.setDate(dt.getDate() - 1);
+			// console.log(dt.toISOString().split('T')[0])
+			$('#conEndDate').val(dt.toISOString().split('T')[0]);
+		}
+
+		function getDateDifference(startDate, endDate) {
+			if (startDate > endDate) {
+				console.log('Start date must be before end date');
+				return null;
+			}
+			var startYear = startDate.getFullYear();
+			var startMonth = startDate.getMonth();
+			var startDay = startDate.getDate();
+
+			var endYear = endDate.getFullYear();
+			var endMonth = endDate.getMonth();
+			var endDay = endDate.getDate();
+
+			// We calculate February based on end year as it might be a leep year which might influence the number of days.
+			var february = (endYear % 4 == 0 && endYear % 100 != 0) || endYear % 400 == 0 ? 29 : 28;
+			var daysOfMonth = [31, february, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+			var startDateNotPassedInEndYear = (endMonth < startMonth) || endMonth == startMonth && endDay < startDay;
+			var years = endYear - startYear - (startDateNotPassedInEndYear ? 1 : 0);
+
+			var months = (12 + endMonth - startMonth - (endDay < startDay ? 1 : 0)) % 12;
+
+			// (12 + ...) % 12 makes sure index is always between 0 and 11
+			var days = startDay <= endDay ? endDay - startDay : daysOfMonth[(12 + endMonth - 1) % 12] - startDay + endDay;
+
+			return {
+				years: years,
+				months: months,
+				days: days
+			};
+		}	
+	</script>
+	<!--employee-->
+	<script src="{{asset('js/customJSFiles/proposal/employee.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/exportCountry.js')}}"></script>
+
+	<script src="{{asset('js/customJSFiles/profile/AppointedList.js')}}"></script>
+	
+	<script src="{{asset('js/customJSFiles/profile/constructionPeriod.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/jointVenture.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/director.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/affiliateCompany.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/capitalTransferInformation.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/shareholder.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/loanInformation.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/businessInformation.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/buildingInformation.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/land.js')}}"></script>
+	<script src="{{url('js/customJSFiles/proposal/item/proposalMachine.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/proposal/item/ProposalRaw.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/proposal/item/ProposalProduct.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/reinvestment.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/InvPeriod.js')}}"></script>
+	<script src="{{asset('js/customJSFiles/profile/foreignCapitalBrought.js')}}"></script>
+	
+	<script>
+		$(document).ready(function () {
+			// $('.comFormOfInvest').change(function (e) { 
+			// 	e.preventDefault();
+			// 		var select=$(this).val();
+			// 	if(select == '1'){
+			// 		$('#contributionMMK').removeAttr('readonly');
+			// 		$('#contributionUSD').attr('readonly', true);
+			// 	}
+            //     else if( select == "2"){
+			// 		$('#contributionUSD').removeAttr('readonly');
+			// 		$('#contributionMMK' ).attr('readonly', true);
+            //         }
+			// 	else if(select == '3'){
+			// 		$('#contributionUSD,#contributionMMK').removeAttr('readonly');
+            //         }
+			// 	else{
+			// 		$('#contributionMMK,#contributionUSD').attr('readonly', true);
+			// 	}
+			// });
+			$('#landDiv').hide();
+			$("input[name='parentRadio']").click(function() {
+				if ($("#parentYes").is(":checked")) {
+				$(".parentInfo").removeClass('d-none');
+				$(".parentInfo").show(1000);
+				$(".parentTypeSelect").find("select").val("Company");
+				
+				} else {
+				$(".parentInfo").hide(1000);
+				$(".parentInfo").find("input").val("");
+				$(".parentCountry").find("textarea").val("");
+				$(".parentInfo").find("select").val("");
+				}
+			});
+			$("input[name='governmentRadio']").click(function() {
+				if ($("#govYes").is(":checked")) {
+				$(".governmentInfo").show(1000);
+				} else {
+				$(".governmentInfo").hide(1000);
+				$(".governmentInfo").find("input").val("");
+				}
+			});
+			$("input[name='investorRadio']").click(function() {
+				if ($("#investorForeign").is(":checked")) {
+				$('.foreignInvestor').removeClass('d-none');
+				$(".foreignInvestor").show(1000);
+				$(".localInvestor").hide(1000);
+				} else {
+				$('.localInvestor').removeClass('d-none');
+				$(".foreignInvestor").hide(1000);
+				$(".localInvestor").show(1000);
+				}
+			});
+			$("input[name='loanRadio']").click(function() {
+				if ($("#loanYes").is(":checked")) {
+				$(".loanAttach").show(1000);
+				} else {
+				$(".loanAttach").hide(1000);
+				$(".loanAttach").find("input").val("");
+				}
+			});
+
+			$('#btnAdd').click(function(){
+				$('#landDiv input[type="text"],input[type="date"], input[type="number"]').val('');
+				$('#landOwnerType').val('1');
+				$('#LandInd').show();
+				$('.landGov').hide();
+				$('.landCompany').hide();
+				$('#buildingInfo').empty();
+				$('#landSave').removeClass('d-none');
+				$('#buildingNewBtn').removeClass('d-none');
+				$('#buildingActionCol').removeClass('d-none');
+				$('#landTable').hide(200);
+				$('#permitLandDiv').hide(200);
+				$('#landDiv').show(600);
+				$('#buildingTable').addClass('d-none');
+				$('#otherRental').addClass('d-none');
+				$("#otherNo").prop('checked', true);
+				$('#zoneNo').prop('checked', true);
+				$('#zoneDiv').addClass('d-none');
+				$('#region-land').val("");
+		    $('#district-land').val("");
+		    $('#township-land').val("");
+		    $('#landAddress').val("");
+		    $('.businessRegion').val("");
+		    $('.businessZone').val("");
+		    $('#landType').val("");
+		    $('#landCheck').prop('checked', true);
+		    $('#otherNo').prop('checked', true);
+			});
+			$('#cancelBtn').click(function(){
+				$('#landDiv').hide(300);
+				$('#landTable').show(600);
+				$('#permitLandDiv').show(600);
+			});
+			$('input[name="otherCheck"]').click(function(event) {
+		    if ($("#otherYes").is(":checked")) {
+		     $('#otherRental').removeClass('d-none');
+		    }else{
+		    	$('#others').val("");
+		      $('#otherRental').addClass('d-none');
+		    }
+		  });
+			$('input[name="rentTypeCheck"]').click(function () {
+				if ($("#buildingCheck").is(":checked")) {
+         $('#buildingTable').removeClass('d-none');
+	      }else{
+	        $('#buildingTable').addClass('d-none');
+	      }
+			});
+			$('input[name="checkZone"]').click(function() {
+				if($('#zoneYes').is(":checked")){
+					$('#zoneDiv').removeClass('d-none');
+				}else{
+					$('#zoneDiv').addClass('d-none');
+				}
+			});
+		});
+	</script>
+	
+
+	<script>
+    $(document).ready(function () {
+            $(".localBusinessRatio").on("input", function() 
+			{
+			var total = 100;
+			var local=parseInt($(this).val());
+			$(".foreignBusinessRatio").val(total-local);
+		    });
+            $(".foreignBusinessRatio").on("input", function() 
+			{
+			var total = 100;
+			var foreign=parseInt($(this).val());
+			$(".localBusinessRatio").val(total-foreign);
+		    });
+
+			$('.search').select2({
+			theme: "bootstrap-5",
+			width: $( this ).data( 'width' ) ? $( this ).data( 'width' ) : $( this ).hasClass( 'w-100' ) ? '100%' : 'style',
+			placeholder: $( this ).data( 'placeholder' ),
+			});
+			$('#empNationality').select2({
+				theme: "bootstrap-5",
+			width: $( this ).data( 'width' ) ? $( this ).data( 'width' ) : $( this ).hasClass( 'w-100' ) ? '100%' : 'style',
+			dropdownParent: "#appointed_list"
+			});
+			$('#empCountry').select2({
+				theme: "bootstrap-5",
+			width: $( this ).data( 'width' ) ? $( this ).data( 'width' ) : $( this ).hasClass( 'w-100' ) ? '100%' : 'style',
+			dropdownParent: "#appointed_list"
+			});			
+
+
+		
+    });
+    </script>
+	<script>
+	
+		
+	</script>
+	<script>
+		$(".local").on("input", function() 
+			{
+			var sum = 0;
+			var error='';
+			var local=parseInt($('#localTotal').val());
+			var localArr=[];
+			$('.local').each(function() {
+				sum += Number($(this).val());
+				localArr.push(Number($(this).val()));
+				maxTotalLocal= Math.max.apply(Math, localArr);
+			});
+			// console.log(maxTotalLocal);
+			if(local < maxTotalLocal ){
+					error=`<span class="text-danger ms-3">* ၁၀နှစ်မှာခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်များနေပါသည် ။</span>`;
+					$('.errorMsg').removeClass('d-none');
+					$('.errorMsg').addClass('alert alert-danger');
+					$('.errorMsg').html(error);
+					$('#btnSubmit').attr('disabled','disabled');
+					$('.btnDraft').attr('disabled','disabled');
+				}
+			else if(local == maxTotalLocal || local > maxTotalLocal){
+				$('.errorMsg').addClass('d-none');
+				$('#btnSubmit').removeAttr('disabled');
+				$('.btnDraft').removeAttr('disabled');
+			}
+			$("#avgLocal").val(sum/10);
+		});
+
+		$(".foreign").on("input", function() 
+			{
+			var sum = 0;
+			var foreign=parseInt($('#foreignTotal').val());
+			console.log(foreign);
+			var foreignArr=[];
+			$('.foreign').each(function() {
+				sum += Number($(this).val());
+				foreignArr.push(Number($(this).val()));
+				maxTotalForeign= Math.max.apply(Math, foreignArr);
+			});
+			if(foreign < maxTotalForeign ){
+					$('.errorMsg').removeClass('d-none');
+					$('.errorMsg').addClass('alert alert-danger');
+					$('.errorMsg').html(`<span class="text-danger ms-3"> * ၁၀နှစ်မှာခန့်ထားသည့် ပြည်ပလူအ‌ရေအတွက်ထက်များနေပါသည် ။</span>`);
+					$('#btnSubmit').attr('disabled','disabled');
+					$('.btnDraft').attr('disabled','disabled');
+
+				}
+			else if(foreign == maxTotalForeign || foreign > maxTotalForeign){
+				$('.errorMsg').addClass('d-none');
+				$('#btnSubmit').removeAttr('disabled');
+				$('.btnDraft').removeAttr('disabled');
+			}
+			$("#avgForeign").val(sum/10);
+		});
+		
+		$('.capitalCurrency').change(function (e) { 
+				e.preventDefault();
+					var select=$(this).val();
+                    console.log(select);
+				if(select == '1'){
+                    $(".currencyCapital").val("1").change();
+				}
+                else if(select == "2"){
+					$(".currencyCapital").val("2").change();
+                    }
+				else{
+					$(".currencyCapital").val("").change();
+                    }
+			});
+	
+	</script>
+
+	
+	{{-- <script>
+		$(document).ready(function () {
+			$('.investmentDiv').change(function (e) { 
+				e.preventDefault();
+				if($(this).val()!= ''){
+					var select=$(this).val();
+					$.ajax({
+						type: "get",
+						url: "{{route('investmentDivision')}}",
+						data: {select :select },
+						dataType: "json",
+						success: function (response) {
+								
+								abc ="<option class='selectBox' value='1'>" + response.data.name + "</option>";
+								$("#investDiv").html(abc);
+						}
+					});
+				}
+			});
+		});
+	</script> --}}
+		<script>
+			$(document).ready(function () {
+				$('.businessRegion').change(function (e) { 
+					e.preventDefault();
+					if($(this).val()!= ''){
+						var select=$(this).val();
+						var businessZone='';
+						$.ajax({
+							type: "get",
+							url: fetchBusinessZone,
+							data: {select :select },
+							dataType: "json",
+							success: function (response) {  
+								// console.log(response.businessZone);
+								if(response.businessZone.length !== 0){
+									$.each(response.businessZone, function (key, item) {
+										businessZone +=`<option value="${item.id}"> ${item.name}</option>`
+									});
+									$('.businessZone').removeAttr('disabled');   
+									$('.businessZone').html(businessZone);
+								}else{
+									businessZone =`<option value=""> ဇုန်မရှိသေးပါ</option>`;
+									$('.businessZone').html(businessZone);
+									$(".businessZone").attr('disabled', 'true');   
+								}
+							}
+						})
+					}
+					else{
+						businessZone =`<option value=""> </option>`;
+						$('.businessZone').html(businessZone);
+						$(".businessZone").attr('disabled', 'true');   
+					}
+				});
+				
+				$('#isicBtype').change(function (e) { 
+					e.preventDefault();
+				
+					if($(this).find(':selected').attr('data-id') != ''){
+						var select=$(this).find(':selected').attr('data-id');
+						$.ajax({
+							type: "get",
+							url:fetchBusinessSector ,
+							data: {id :select },
+							dataType: "json",
+							success: function (response) {
+								businessSector =`<option value="${response.businessSector.id}" selected> ${response.businessSector.name}</option>`
+								$('#isicSector').html(businessSector);	
+							}
+						});
+					}else{
+						businessSector =`<option value="">Select</option>`
+						$('#isicSector').html(businessSector);
+					}
+				});
+			
+			});
+		</script> 
+		<script>
+		// Dynamic Attachment Form
+		var i =1 ;
+		const otherCapital = document.getElementById("otherCapital");
+		function addCapitalOther(){
+			otherCapital.insertAdjacentHTML("beforeend", 
+			`
+			<tr id='dynamic-attach-input-${i}'>
+				<td><input type="text" class="form-control "  name="otherDescription[]" > </td>
+				<td><input type="number" class="form-control " min="0" name="otherMMK[]" ></td>
+				<td><input type="number" class="form-control " min="0" name="otherUSD[]" ></td>
+				<td class="d-flex">
+					<input type="number" class="form-control " min="0" name="otherTotal[]" >
+				<button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td> 
+			</tr>
+			`);
+
+			i++;
+		}
+			function deleteDyanmicAttach2(id){
+				otherCapital.removeChild(document.getElementById(id));
+			}
+		</script>
+		<script>
+		$(document).ready(function () {
+			$(".loanAttach").hide();
+			$('.landCompany').hide();
+			$('.landGov').hide();
+			$('.landContact').show();
+			$('.shareHolderType').change(function (e) { 
+				e.preventDefault();
+					var select=$(this).val();
+				if(select == 'Individual'){
+					$("#shareGovName,#shareComName,#shareGov,#shareComRegNo").addClass('d-none');
+					$('#shareGovName,#shareComName,#shareComRegNo').find("input").val("");
+					$('#shareComRegNo').find("select").val("");
+					$('#shareGov').find("textarea").val("");
+					$("#shareIndividual,#individualName").removeClass('d-none');
+				}
+				else if (select == 'Company'){
+					$("#shareIndividual,#individualName,#shareGovName,#shareGov").addClass('d-none');
+					$('#shareIndividual,#shareGovName,#individualName').find("input").val("");
+					$('#shareIndividual').find("select").val("");
+					$('#shareGov').find("textarea").val("");
+					$("#shareComName,#shareComRegNo").removeClass('d-none');
+				}else{
+					$("#shareComName,#shareComRegNo,#shareIndividual,#individualName").addClass('d-none');
+					$('#shareIndividual').find("select").val("");
+					$("#shareGovName,#shareGov").removeClass('d-none');
+					$('#shareIndividual,#shareComName,#individualName,shareComRegNo').find("input").val("");
+					$('#shareComRegNo').find("select").val("");
+				}
+
+			});
+			//land data
+			$('.landOwnerType').change(function (e) { 
+				e.preventDefault();
+				var select=$(this).val();
+				if(select == '1'){
+					$('.landCompany').hide();
+					$('.landCompany').find("input").val("");
+					$('.landGov').hide();
+					$('.landGov').find("input").val("");
+					$('.landContact').show();
+					$('.landContact').find("input").val("");
+					$('.landIndividaul').show();
+				}else if (select == '2'){
+					$('.landCompany').show();
+					$('.landGov').hide();
+					$('.landGov').find("input").val("");
+					$('.landIndividaul').find("input").val("");
+					$('.landContact').show();
+					$('.landContact').find("input").val("");
+					$('.landIndividaul').hide();
+				}else{
+					$('.landCompany').hide();
+					$('.landCompany').find("input").val("");
+					$('.landGov').show();
+					$('.landContact').show();
+					$('.landContact').find("input").val("");
+					$('.landIndividaul').hide();
+					$('.landIndividaul').find("input").val("");
+				}
+			});
+		});
+
+		$('input[name="reinvest"]').click(function () {
+			if ($("#reinvestYes").is(":checked")) {
+				$('#reinvestDiv').removeClass('d-none');
+			}else{
+				$('#reinvestDiv').addClass('d-none');
+			}
+		});
+
+		$('input[name="reinvestTaxExempt"]').click(function(){
+			if ($("#taxYes").is(":checked")) {
+				$('#taxExemptDiv').removeClass('d-none');
+			}else{
+				$('#taxExemptDiv').addClass('d-none');
+			}
+		});
+	</script>
+	<script>
+		$('#btn').on('click',function(e){
+		    e.preventDefault();
+		    swal({
+		        title: "Are you sure?",
+		        text: "လျှောက်ထားသူမှပေးအပ်သည့်ဖြည်သွင်းထားသောအချက်အလက်အားလုံးသည်မှန်ကန်မှုရှိကြောင်းအာမခံပါသလား Submit လုပ်ပီးပါက ပြင်ဆင်၍ မရတော့ပါ",
+		        type: "warning",
+		        showCancelButton: true,
+		        confirmButtonColor: "#DD6B55",
+		        confirmButtonText: "Yes",
+		        closeOnConfirm: false
+		    }, function(isConfirm){
+		        if (isConfirm) {
+					$('#myForm').submit();
+				}
+				else {
+					btn.classList.remove("button--loading");
+				}
+		    });
+		});
+	</script>
+	<script>
+		$(document).ready(function () {
+            $('#businessLocalCheck').change(function() {
+                if(this.checked) {
+                $("#businessLocal").removeClass('d-none');
+                }else{
+                $("#businessLocal").addClass('d-none');
+				$("#businessLocal").find('input').val('');
+                }   
+            });
+            $('#businessForeignCheck').change(function() {
+                if(this.checked) {
+                    $("#businessForeign").removeClass('d-none');
+                    $("#businessForeignCountry").removeClass('d-none');
+                }else{
+                    $("#businessForeign").addClass('d-none');
+                    $("#businessForeignCountry").addClass('d-none');
+					$("#businessForeign").find('input').val('');
+					$("#businessForeignCountry").find('select').val('');
+                }   
+            });
+			$('.parentType').change(function (e) { 
+				e.preventDefault();
+					var select=$(this).val();
+				if(select == 'Company'){
+					$(".parentGov").addClass('d-none');
+					$('.parentGov').find("input").val("");
+					$(".parentCom").removeClass('d-none');
+				}else if (select == 'Government'){
+					$(".parentCom").addClass('d-none');
+					$('.parentCom').find("input").val("");
+					$('.parentCom').find("select").val("");
+					$(".parentGov").removeClass('d-none');
+				}
+			});
+		});
+	</script>
+	<script>
+			const btn = document.querySelector(".button");
+			btn.classList.add("button--loading");
+			btn.classList.remove("button--loading");
+	</script>	
+
+	<!--Select 2 query -->
+	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+       
+	<script type="text/javascript">
+    $(document).ready(function() {
+        $('.countrySelect').selectpicker();
+		$('.countrySelect').style.color = 'red';
+    });
+	</script>
+
+@endsection
+

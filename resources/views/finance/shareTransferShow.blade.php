@@ -1,0 +1,191 @@
+
+
+@extends('layouts.customLayout')
+
+
+@section('navbar')
+    <x-navbar />
+@endsection
+
+
+@section('content')
+<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+<script src="{{asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
+<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
+<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
+
+<style>
+    .tabcontent {
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+    }
+
+    .button1 {
+        background-color: blue;
+        color: white;
+    }
+
+    .button2 {
+        background-color: green;
+        color: white;
+    }
+
+    .button3 {
+        background-color: purple;
+        color: white;
+    }
+
+    .deletebutton {
+        width: 100px;
+        background-color: red;
+        color: white;
+        border: none;
+        margin-bottom: 5px;
+    }
+
+</style>
+<div class="container" style="margin-top: 100px;">
+    <div id="NoteSheet" class="tabcontent mb-5">
+        
+        <div class="container mt-3">
+            <div class="row">
+                <div class="col-md-10">
+
+                </div>
+
+                <div class="col-md-2">
+                    <p>
+                        ရက်စွဲ : <span id="date1"></span>
+                    </p>
+                </div>
+
+                <input type="text" hidden id="date_sourceID" value="{{\Carbon\Carbon::parse(now())->format('d-m-Y')}}" /> 
+                <script>
+                    $(document).ready(function() {                        
+                        var dd = document.getElementById("date_sourceID").value;  
+
+                        document.getElementById("date1").innerHTML = uniConvert(dd);
+                    });
+                  </script> 
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <p>အကြောင်းအရာ ။</p>
+                </div>
+                <div class="col-md-10">
+                    <span style="line-height:200%;">
+                      <strong>{{$application_head->profile->CompanyName}} မှ {{$application_head->subject}}</strong>
+                    </span>
+                </div>
+            </div>
+            @if($application_head->status_id == 11)
+            <div class="row mt-3">
+              <div class="col-md-2">
+                  <p> MIC မှတ်ချက်။</p>
+              </div>
+                <div class="col-md-10">
+                    <span style="line-height:200%;color: red" >
+                      <strong>{{$application_head->paymentRemark}}</strong>
+                    </span>
+                </div>
+            </div>
+            @endif
+            <br>
+                  <div class="row mt-3 ">
+                    <h6>ယခင်</h6>
+                      <table class="table table-bordered table-responsive text-center" >
+                        <thead>
+                          <tr>
+                              <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="eng">Company Name</span></th>
+                              <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span> <span class="eng">Incorporated Country</span></th>
+                              <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="eng">Investment Ratio</span></th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                        
+                        
+                          @foreach ($shareTransferHistory as $result)
+                          <tr>
+
+                              @if($result->name != null )
+                                  <td>{{$result->name}}</td>
+                              @elseif($result->CompanyName != null)
+                                  <td>{{$result->CompanyName}}</td>
+                              @elseif($result->GovernmentName != null)
+                                  <td>{{$result->GovernmentName}}</td>
+                              @endif
+                              <td>{{$result->country->CountryName}}</td>
+                              <td>{{$result->ratio}}</td>
+                          </tr>
+                          @endforeach
+                  
+                      </tbody>
+                      </table>
+                  </div>
+                  <div class="row mt-3 ">
+                    <h6>ယခုပြင်ဆင်ချက်</h6>
+                      <table class="table table-bordered table-responsive text-center" >
+                        <thead>
+                          <tr>
+                              <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="eng">Company Name</span></th>
+                              <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span> <span class="eng">Incorporated Country</span></th>
+                              <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="eng">Investment Ratio</span></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @foreach ($shareTransfer as $result)
+                          <tr>
+                              @if($result->name != null )
+                                  <td>{{$result->name}}</td>
+                              @elseif($result->CompanyName != null)
+                                  <td>{{$result->CompanyName}}</td>
+                              @elseif($result->GovernmentName != null)
+                              <td>{{$result->GovernmentName}}</td>
+                              @endif
+                              <td>{{$result->country->CountryName}}</td>
+                              <td>{{$result->ratio}}</td>
+                          </tr>
+                          @endforeach
+                  
+                        </tbody>
+                      </table>
+                  </div>
+              
+                  <div class="col-md-6" style="align">
+                      @if($application_head->status_id == 11)
+                        <a href="{{route('amendment.payment',$application_head->id)}}"class="btn btn-success">Make A Payment</a>
+                      @endif
+                  </div>
+            </div>
+            <h4 class="my-4">Attachments</h4>
+            @foreach($attaches as $attach)        
+            <div class="row border-bottom p-2"> 
+              <div class="col">
+                <p>{{$attach->attach_description->nameMM}}</p>
+              </div>
+              <div class="col">
+                <a href="{{URL::to($attach->path)}}" class="btn btn-outline-green">View</a>
+              </div>
+            </div>
+          @endforeach
+          @foreach($addAttaches as $addAttach)        
+          <div class="row border-bottom p-2"> 
+            <div class="col">
+              <p>{{$addAttach->description}}</p>
+            </div>
+            <div class="col">
+              <a href="{{URL::to($addAttach->path)}}" class="btn btn-outline-green">View</a>
+            </div>
+          </div>
+        @endforeach
+        </div>
+     
+    </div>
+</div>
+<script src="{{ asset('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
+<!-- ------------------------------------------------------------------------------------------------------------------------------ -->
+@endsection
+
+

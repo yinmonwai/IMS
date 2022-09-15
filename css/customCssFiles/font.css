@@ -1,0 +1,11 @@
+@font-face {
+    font-family: "Pyidaungsu";
+    src: url(../../assets/fonts/pyd/pyd-eot.eot) format("woff2"),
+        url(../../assets/fonts/pyd/pyd-ttf.ttf) format("ttf"),
+        url(../../assets/fonts/pyd/pyd-woff.woff) format("woff"),
+        url(../../assets/fonts/pyd/pyd-woff2.woff2) format("woff2");
+}
+
+* {
+    font-family: "Pyidaungsu" !important;
+}

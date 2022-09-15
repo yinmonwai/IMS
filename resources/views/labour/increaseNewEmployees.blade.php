@@ -1,0 +1,349 @@
+@extends('layouts.customLayout')
+
+@section('navbar')
+    <x-navbar/>
+@endsection
+
+@section('content')
+    <div id="headers-section" class="mx-auto" style="width: 90%;">
+        
+        <div class="d-flex justify-content-between">
+            <h4 class="text-secondary fw-bold"><span class="eng">Increase  Employement</span><span class="mm">ဝန်ထမ်းတိုးမြှင့်ခြင်း</span
+        ></h4>
+            <p class="fw-bold">BO17</p>
+        </div>
+        <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+              <span class="eng"><b>Applying for an increase in the number of employee included in the proposal</b></span>
+              <span class="mm"><b>အဆိုပြုချက်ပါ ဝန်ထမ်းအင်အား တိုးမြှင့်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>
+        </p>
+        {{-- <p class="mt-3 fst-italic eng">We hereby apply for approval to amend the investment approved by the Myanmar Investment Commission by providing the following particulars:</p>
+        <p class="mt-3 fst-italic mm">ကျွန်တော်/ကျွန်မသည် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ ၅၁ (က) နှင့် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေ ၂၀၆ တို့အရ နိုင်ငံခြားသားကျွမ်းကျင်သူ အလုပ်လုပ်ခွင့်ကို အောက်ပါအချက်
+            အလက်များကို ဖော်ပြ၍ လျှောက်ထားအပ်ပါသည်-</p> --}}
+    </div>
+    <div id="headers-section" class=" bg-light ms-5 p-2" style="width: 1200px;">
+            
+            <div>
+                <p class="mb-1 fw-bold text-secondary">
+                    <span class="eng">Has the Quarterly Report for the last quarter already been submitted ?</span>
+                    <span class="mm">နောက်ဆုံးသုံးလပတ် အစီရင်ခံစာ တင်ပြထားခြင်း ရှိ/မရှိ။</span>
+                </p>
+    
+                <input type="radio" id="quarterYes" name="quarter" value="1">
+                <label for="quarterYes" style="margin-right: 20px;">
+                    Yes
+                </label> 
+                <input type="radio" id="quarterNo" name="quarter" value="1">
+                <label for="quarterNo">
+                    No
+                </label>
+            </div>
+            <p class="fst-italic d-none" style="color: red;" id="quarterAlert" >Note: You can submit the Quarterly Report online in the Reporting section of the Investor Portal <a href="{{route('quarterlyReportList')}}">here</a> .</p>
+    </div>
+    <div id="buttons-section" class="mt-5 mx-auto d-flex justify-content-end" style="width: 80%; max-width:1200px;">
+        {{-- Backend Modify - 
+            * Add action url in form
+            * Show this form button only when there are employees from to create
+            --}}
+        <div id="success_message"></div>
+        {{-- <form class="me-3 d-inline" action="{{route('increaseLabour.storeAll',$application_type)}}">
+            @csrf
+            <button class="btn btn-green {{$labourIncreaseDraft->count() == 0 ? 'd-none':''}}" >Confirm All</button>
+        </form> --}}
+
+        <button class="btn btn-green  {{$labourIncreaseDraft->count() == 0 ? 'd-none':''}} "  data-bs-toggle="modal" data-bs-target="#increaseAtt">Apply</button>
+        {{-- Backend Modify - * Add url to to employee form --}}
+        <button data-bs-toggle="modal" data-bs-target="#increaseEmp" class="btn btn-outline-green " style="margin-left: 10px">Add</button>
+
+        {{-- Backend Modify - * Go to views/components/increaseEmployeeFormModal and submit employee increase form --}}
+        
+    </div>
+
+    <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဉ်</span></th>
+                <th scope="col" style="width: 30%;"><span class="eng">Position</span><span class="mm">ရာထူး</span></th>
+                <th scope="col" style="width: 30%;"><span class="eng">Local/Foregin</span><span class="mm">ပြည်တွင်း/ပြည်ပ</span></th>
+                <th scope="col" style="width: 20%;"><span class="eng">Total</span><span class="mm">စုစုပေါင်း</span></th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+               
+    
+                @php
+                    $i =1;
+                @endphp
+                @foreach ($labourIncreaseDraft as $result)
+                    <tr>
+                        <td>{{$i++}}</td>
+                        <td>{{$result->position->PositionName}}</td>
+                        <td>{{$result->labour_type->name}}</td>
+                        <td>{{$result->quantity}}</td>
+                        <td>
+                            <button class="btn btn-green rounded-pill action-button" type="button" id="btn_" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="btn_">
+                                <li><button value="{{$result->id}}" class="dropdown-item edit-increaseLabour" data-bs-toggle="modal" data-bs-target="#editIncreaseEmp">Edit</button></li>
+                                <li>
+                                    <form action="{{route('increaseLabour.destroy',$result->id)}}" method="post" class="dropdown-item">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-0 text-danger" style="border:none;background:transparent;"
+                                            onclick="return confirm('Are you sure to delete?');">Delete</button>
+                                    </form>
+                                </li>
+                            </ul>  
+                        </td>
+                    </tr>
+                 @endforeach
+              
+            </tbody>
+          </table>
+          <br>
+          <br>
+          <br>
+          <br>
+    </div>
+    
+    <form action="{{route('increaseLabour.store')}}" method="POST" class="modal fade" id="increaseEmp" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        @csrf
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Add</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <p>Local Employee or Foregin Employee ?</p>
+                    @foreach ($labourType as $result)
+                        <div class="form-check">
+                            {{-- Backend Modify - * Add name and value for foregin check box  --}}
+                            <input class="form-check-input" type="radio" name="labourtype" id="flexRadioDefault{{$result->id}}" value="{{$result->id}}">
+                            <label class="form-check-label" for="flexRadioDefault{{$result->id}}">
+                                {{$result->name}}
+                            </label>
+                        </div>
+                    @endforeach
+                </div>
+    
+                <div class="mt-4">
+                    <p>Apply Position</p>
+                    {{-- Backend Modify - * Add name for Position Select Box  --}}
+                    <select class="form-select" aria-label="Default select example" name="position">
+                    @foreach($position as $result)
+                        <option value="{{$result->id}}">{{$result->PositionName}}</option>
+                     @endforeach
+                    </select>
+                </div>
+    
+                <div class="mt-4">
+                    <label for="basic-url" class="form-label">Total Employee</label>
+                    {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
+                    <div class="input-group mb-3">
+                        <input type="number" class="form-control" id="basic-url" aria-describedby="basic-addon3" name="qty">
+                    </div>
+                </div>
+    
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="w-100 btn btn-green">Done</button>
+            </div>
+          </div>
+        </div>
+    </form>
+
+    <form action="{{route('increaseLabour.update')}}" method="POST" class="modal fade" id="editIncreaseEmp" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        @csrf
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Update</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="incId" name="id" hidden>
+                <div>
+                    <p>Local Employee or Foregin Employee ?</p>
+                    @foreach ($labourType as $result)
+                        <div class="form-check">
+                            {{-- Backend Modify - * Add name and value for foregin check box  --}}
+                            <input class="form-check-input" type="radio" name="labourtype" id="increaseRd-{{$result->id}}" value="{{$result->id}}">
+                            <label class="form-check-label" for="flexRadioDefault{{$result->id}}">
+                                {{$result->name}}
+                            </label>
+                        </div>
+                    @endforeach
+                </div>
+    
+                <div class="mt-4">
+                    <p>Apply Position</p>
+                    {{-- Backend Modify - * Add name for Position Select Box  --}}
+                    <select class="form-select" aria-label="Default select example" name="position" >
+                    @foreach($position as $result)
+                        <option id="posIncrease-{{$result->id}}" value="{{$result->id}}">{{$result->PositionName}}</option>
+                     @endforeach
+                    </select>
+                </div>
+    
+                <div class="mt-4">
+                    <label for="basic-url" class="form-label">Total Employee</label>
+                    {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
+                    <div class="input-group mb-3">
+                        <input type="number" class="form-control" id="qtyInc" aria-describedby="basic-addon3" name="qty">
+                    </div>
+                </div>
+    
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="w-100 btn btn-green">Update</button>
+            </div>
+          </div>
+        </div>
+    </form>
+
+    <form action="{{route('increaseLabour.storeAll',$application_type)}}" method="post" class="modal fade" id="increaseAtt" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" enctype='multipart/form-data'>
+        @csrf
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Add Attachment</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div>
+                    <label for="basic-url" class="form-label">Labour Increase Reason</label>
+                    {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
+                    <div class="input-group mb-3">
+                        <textarea class="form-control" placeholder="Reason " id="floatingTextarea2" style="height: 80px" name="reason" required></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <label for="company-letter">Company Letter</label>
+                    <input class="mt-2 form-control" id="company-letter" name="companyLetter" type="file" required />
+                </div>
+    
+                <div class="mt-3">
+                    <label for="bod-permit">Board of Director Resolution</label>
+                    <input class="mt-2 form-control" id="bod-permit" type="file" name="BODPermit" required />
+                </div>
+
+                <div class="mt-3">
+                    <label for="bod-permit">Previous Increase Permit</label>
+                    <input class="mt-2 form-control" id="bod-permit" type="file" name="increasePermit"  />
+                </div>
+
+                <div class="mt-3">
+                    <p>Any Additional Attachments ?</p>
+                    <div>
+                        <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio">
+                        <label for="">Yes</label>
+                    </div>
+                    <div>
+                        <input name="add-more-attach" onclick="return showHideMoreAttach(false)" id="more-attach-no" type="radio">
+                        <label for="">No</label>
+                    </div>
+                </div>
+
+                <div id="more-attach" class="mt-3 d-none">
+                    <p class="fs-5">Additional Attachments</p>
+                    <div id="more-attach-append-area">
+                        <div class="d-flex px-1 mt-2">
+                            <input class="form-control" type="file" name="addAttach[]" >
+                            <input placeholder="description" class="form-control ms-2" type="text" name="descAttach[]"  >
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-3" id="add-more-attachs-btn">
+                        <button type="button" onclick="addMoreAttachment()" class="btn btn-outline-green btn-sm">+ Add More</button>
+                    </div>
+                </div>
+               
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="w-100 btn btn-green">Done</button>
+            </div>
+          </div>
+        </div>
+    </form>
+
+    <script>
+        var i = 2;
+        const moreAttach = document.getElementById("more-attach");
+        const moreAttachAppendArea = document.getElementById("more-attach-append-area");
+        function showHideMoreAttach(show){
+            if (show){
+                moreAttach.classList.remove("d-none");
+                moreAttach.scrollIntoView();
+            }else{
+                moreAttach.classList.add("d-none");
+            }
+        }
+
+        function addMoreAttachment(){
+            moreAttachAppendArea.insertAdjacentHTML("beforeend", `
+            <div id='more-attach-div-${i}' class="d-flex px-1 mt-2">
+                <input class="form-control" type="file" name='addAttach[]'  required >
+                <input placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
+                <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
+            </div>`
+            );
+            i++;
+        }
+
+        function deleteAttach(id){
+            const input = document.getElementById(`more-attach-div-${id}`);
+            moreAttachAppendArea.removeChild(input);
+        }
+
+    </script>
+
+
+@endsection
+
+@section('scripts')
+    <script>
+        $(document).ready(function () {
+            $(document).on('click','.edit-increaseLabour', function (e) {
+                e.preventDefault();
+                var incLabour_id=$(this).val();
+                // console.log(openLabour_id);
+                $.ajax({
+                    type: "GET",
+                    url: "{{route('increaseLabour.edit')}}",
+                    data: {labourId :incLabour_id },
+                    dataType: "json",
+                    success: function (response) {
+                        // console.log(response);
+                        if(response.status == 404){
+                            $('#success_message').html("");
+                            $('#success_message').addClass( 'alert alert-danger');
+                            $('#success_message').text(response.message);
+                        }else{
+                            // console.log(response); position_id
+                            document.getElementById(`posIncrease-${response.LabourIncreaseDraft.position_id}`).selected = true;
+                            document.getElementById(`increaseRd-${response.LabourIncreaseDraft.labourType_id}`).checked = true;
+                            $("#qtyInc").val(response.LabourIncreaseDraft.quantity);
+                            $("#incId").val(response.LabourIncreaseDraft.id);
+
+                        }
+                    }
+                });
+            });
+            $("input[name='quarter']").click(function() {
+                if ($("#quarterYes").is(":checked")) {
+                    $("#quarterAlert").addClass('d-none');
+                } else {
+                    $("#quarterAlert").removeClass('d-none');
+                }
+            });
+        });
+
+    </script>
+@endsection
+

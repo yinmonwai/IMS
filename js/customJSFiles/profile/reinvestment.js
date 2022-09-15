@@ -1,0 +1,123 @@
+$(document).ready(function () {
+    const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+    
+    fetchReinvestAmount();
+
+    $('#reinvestSave').click(function (e) { 
+        e.preventDefault();
+        var data = {
+            'budgetYear':$('.budgetYear').val(),
+            'reinvestYear':$('.reinvestYear').val(),
+            'fromDate': $('.fromDate').val(),
+            'toDate': $('.toDate').val(),
+            'profit':$('.profit').val(),
+            'reinvestCurrency':$('#reinvestCurrency').val(),
+            'approvedYear': $('.approvedYear').val(),
+            'approvedYearFrom': $('.approvedYearFrom').val(),
+            'approvedYearTo': $('.approvedYearTo').val(),
+            'taxIncentiveYear': $('.taxIncentiveYear').val(),
+            'taxYearFrom': $('.taxYearFrom').val(),
+            'taxYearTo': $('.taxYearTo').val(),
+            'taxIncentiveProfit': $('.taxIncentiveProfit').val(),
+            'taxCurrency':$('#taxCurrency').val(),
+        };
+        console.log(data);
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        $.ajax({
+            type: "post",
+            url: addReinvest,
+            data: data,
+            dataType: "json",
+            success: function (response) {
+                if(response.status == 400){
+                    $('#errorReinvest').html("");
+                    $('#errorReinvest').addClass("alert alert-danger");
+                    $.each(response.errors, function (key, err_values) { 
+                        $("#errorReinvest").append('<li>' +err_values+'</li>');
+                    });
+                }
+                else{
+                    $('#errorReinvest').html("");
+                    $('#ReinvestModal').modal("hide");
+                    $('#ReinvestModal').find("input").val("");
+                    fetchReinvestAmount();
+                }
+            },
+            error: function(response){
+                console.log(response);
+            }
+        });
+        
+    });
+
+	function fetchReinvestAmount(){
+		$.ajax({
+			type: "get",
+			url: fetchReinvest,
+			dataType: "json",
+			success: function (response) {  
+                $('#reinvestTbody').html("");               
+                if(response.data.length !== 0){
+                    $.each(response.data, function (key, item) {
+                        var approvedYear = '-';
+                        var taxIncentiveYear = '-';
+                        var taxIncentiveProfit = '-';
+                        var Rcurrency = '';
+                        var Tcurrency = '';
+                        if(item.ReinvestCurrency == 1)
+                            Rcurrency = ' $';
+                        else
+                            Rcurrency = ' MMK';
+
+                        if(item.TaxCurrency == 1)
+                            Tcurrency = ' $';
+                        else
+                            Tcurrency = ' MMK';
+                        if(item.ApprovedYear != null){
+                            approvedYear = item.ApprovedYear+'('+item.ApprovedYearFrom+' မှ '+item.ApprovedYearTo+' အထိ)';
+                            taxIncentiveYear = item.TaxIncentiveYear+'('+item.TaxYearFrom+' မှ '+item.TaxYearTo+' အထိ)';
+                            taxIncentiveProfit = item.TaxIncentiveProfit +Tcurrency;
+                        }
+                        $('#reinvestTbody').append('<tr>\
+                               <td>'+item.BudgetYear+'</td>\
+                               <td>'+item.ReinvestBudgetYear+'('+item.FromDate+' မှ '+item.ToDate+' အထိ)</td>\
+                               <td>'+item.Profit+Rcurrency+'</td>\
+                               <td>'+approvedYear+'</td>\
+                               <td>'+taxIncentiveYear+'</td>\
+                               <td>'+taxIncentiveProfit+'</td>\
+                               <td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                           </tr>');
+                   });
+                }else{
+                    $('#reinvestTbody').append(noDataHTML);
+                }                
+			}
+		});
+	}
+    $(document).on('click','.delete_reinvest', function (e) {
+        e.preventDefault();
+        var id = $(this).val();
+        if(confirm("Are you sure you want to delete")==true){
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            $.ajax({
+                type: "delete",
+                url: deleteReinvest,
+                data:{id :id},
+                success: function (response) {
+                    alert(response.message);
+                    fetchReinvestAmount();
+                }
+            });
+        }
+    });
+});
+
+       

@@ -1,0 +1,93 @@
+@extends('layouts.customLayout')
+
+@section('navbar')
+    <x-navbar/>
+@endsection
+
+@section('content')
+    <div id="headers-section" class="mx-auto d-flex align-items-center justify-content-around" style="width: 90%;">
+        <div>
+            <h4 class="text-secondary"><span class="eng">Appointed Employees</span><span class="mm">ခန့်အပ်ထားသောဝန်ထမ်းများ</span></h4>
+            {{-- Backend Modify - * Add dynamic value to '12' --}}
+            <p class="mt-3">
+                <span class="eng">Proposal  Foregin Employees {{$proposalForeign}}  and  Local Employees {{$proposalLocal}}</span><span class="mm">အဆိုပြုချက်ပါပြည်ပ ၀န်ထမ်း {{$proposalForeign}} ဦးနှင့် ပြည်တွင်း ဝန်ထမ်း {{$proposalLocal}} ဦး ရှိသည်။</span>
+                <br>
+                <span class="eng">   Foregin  Employees {{$totalForeignInc}} Increased and Local Employees {{$totalLocalInc}} Increased  </span><span class="mm"> ပြည်ပ၀န်ထမ်း{{$totalForeignInc}}  ဦး နှင့် ပြည်တွင်း၀န်ထမ်း {{$totalLocalInc}}  ဦး  တိုးမြင့်ခဲ့သည်</span>
+                <br>
+                <span class="eng"> {{$totalForeign-$finishLabour}} foreign employees and  {{$totalLocal-$permitList}} local employees left to apply </span><span class="mm"> ပြည်ပ၀န်ထမ်း{{$totalForeign-$finishLabour}}  ဦး နှင့် ပြည်တွင်း၀န်ထမ်း {{$totalLocal-$permitList}}  ဦး ခန့်ရန်ကျန်သည် ။</span>
+            </p>
+        </div>
+
+        <p class="border border-3 p-3 text-danger text-center">
+            ဝန်ထမ်းများအား လုပ်သက် ၆လကျော်မှသာ Resign ပေးလုပ်ပါမည်။
+        </p>
+    </div>
+
+    <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
+        @if (Session('resign_error'))
+            <p class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ Session('resign_error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </p>
+        @endif
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဉ်</span></th>
+                <th scope="col" style="width: 30%;"><span class="eng">Name</span><span class="mm">နာမည်</span></th>
+                <th scope="col" style="width: 30%;"><span class="eng">Position.</span><span class="mm">ရာထူး</span></th>
+                <th scope="col" style="width: 20%;"><span class="eng">Nationality</span><span class="mm">နိုင်ငံသား</span></th>
+                <th scope="col"></th>
+              </tr>
+            </thead>
+            <tbody>
+              @php
+                  $id = 1;
+              @endphp
+              @foreach ($appointedLabourOpening as $result)
+              <tr>
+                  <th scope="row">{{$id++}}</th>
+                  <th scope="row">{{$result->LabourName}}</th>
+                  <th scope="row">{{$result->position->PositionName}}</th>
+                  <th scope="row">{{$result->nationality->NationalityName}}</th>
+                  <td>
+                    <button class="btn btn-green rounded-pill action-button" type="button" id="btn_" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="btn_">
+                        <li><a href="{{route('appointedLabour.edit',$result->id)}}" class="dropdown-item">Show Details</a></li>
+                        <li>
+                            <a href="{{route('appointedLabour.resign',$result->id)}}" class="dropdown-item  text-danger"  style="border:none;background:transparent;"  onclick="return confirm('Are you sure to Resign?');">Resign</a>
+                        </li>
+                    </ul>  
+                </td>
+              </tr>
+              @endforeach
+           
+              @foreach ($applicationHead as $result)
+                <tr>
+                    <th scope="row">{{$id++}}</th>
+                    <th scope="row">{{$result->LabourName}}</th>
+                    <th scope="row">{{$result->PositionName}}</th>
+                    <th scope="row">{{$result->NationalityName}}</th>
+                    <td>
+                    <button class="btn btn-green rounded-pill action-button" type="button" id="btn_" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                        <ul class="dropdown-menu" aria-labelledby="btn_">
+                            <li><a href="{{route('approveLabour.edit',$result->id)}}" class="dropdown-item">Show Details</a></li>
+                            <li>
+                                <a href="{{route('approveLabour.resign',$result->id)}}" class="dropdown-item  text-danger"  style="border:none;background:transparent;"  onclick="return confirm('Are you sure to Resign?');">Resign</a>
+                            </li>
+                        </ul>  
+                     </td>
+                </tr>
+             
+              @endforeach
+            </tbody>
+          </table>
+    </div>
+
+
+@endsection
+

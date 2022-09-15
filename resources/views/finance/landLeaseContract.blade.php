@@ -1,0 +1,749 @@
+@extends('layouts.customLayout')
+
+
+@section('navbar')
+<x-navbar />
+@endsection
+
+
+@section('content')
+<style>
+    .tabcontent {
+        padding: 16px 22px;
+        border: 1px solid;
+        border-width: 2px;
+        border-color: #eae5e5;
+    }
+
+    <blade media|%20screen%20and%20(min-width%3A%20676px)%20%7B%0D>.modal-dialog {
+        max-width: 700px;
+        /* New width for default modal */
+    }
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    /* Zebra striping */
+    tr:nth-of-type(odd) {
+        background: #eee;
+    }
+
+    th {
+        color: black;
+        font-weight: bold;
+    }
+
+    table.dataTable thead th,
+    table.dataTable thead td {
+        padding: 10px 18px;
+        border-bottom: 1px solid #eae5e5;
+    }
+
+    table.dataTable tfoot td {
+        padding: 10px 18px 6px 18px;
+        border-top: 1px solid #eae5e5;
+    }
+
+</style>
+
+<div class="container ">
+    <div>
+        <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+          <span class="eng"><b>Amend Land Lease Contract</b></span>
+          <span class="mm"><b>မြေငှားစာချုပ်ပြင်ဆင်ခြင်း</b></span>
+        </p>
+        <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to amend land lease contract.</p>
+        <p class="mt-3 fst-italic mm">မြေငှားစာချုပ်အား ပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြအပ်ပါသည်။</p>
+    </div>
+    <form action="{{route('submitlandLeaseContract')}}" enctype="multipart/form-data" method="POST">
+        @csrf
+        <div class="my-5 tabcontent">
+            <p class="text-danger">စာချုပ်တွင် ပြင်ဆင်မည့် အချက်အလက်များသည် အဆိုပြုချက်ပါအချက်အလက်များတွင် ပါဝင်ပါသလား </p>
+            <div class="form-check form-check-inline ms-2">
+                <input class="form-check-input" type="radio" name="landContract" id="landYes" value="1">
+                <label class="form-check-label" for="landYes">
+                  Yes
+                </label>
+            </div>
+            <div class="form-check form-check-inline ms-2">
+                <input class="form-check-input" type="radio" name="landContract" id="landNo" value="0" checked>
+                <label class="form-check-label" for="landNo">
+                  No
+                </label>
+            </div>
+            <div class="d-none" id="landDiv">
+                <div class="my-3 bg-light py-2">
+                  <div class="col-8 p-4 pb-4">
+                    <p class="text-danger"><span class="eng">Please choose land address for amendment.</span><span class="mm">မြေငှားစာချုပ်တွင် ပြင်ဆင်မည့် မြေနေရာအား ရွေးချယ်ပါ။</span> </p>
+                    <select class="form-control" name="land_id" id="land_id">
+                      <option value="">Select</option>
+                      @foreach($lands as $val)
+                          <option value="{{$val->id}}">{{$val->DetailAddress}}</option> 
+                      @endforeach 
+                    </select>
+                  </div>
+                </div>
+                
+                <div id="landInfo" class="d-none bg-light p-4 pb-4">
+                    <p class="text-primary">ပြင်ဆင်လိုသည့် အချက်အလက်အား ရွေးချယ်ပြင်ဆင်ပါ။</p>
+                    <div class="row">
+                      <div class="col-4">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">မြေငှားသက်တမ်း(စတင်)
+                            </span><span class="eng">Land rights authorization period Start Date  </span></label>
+                          <input type="date" class="form-control mt-2" name="landRentFrom" id="landRentFrom" onchange="calculateLandLeasePeriod()">
+                        </fieldset>
+                      </div>
+                      <div class="col-4">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
+                            </span><span class="eng">Land rights authorization period End Date</span></label>
+                          <input type="date" class="form-control mt-2" name="landRentTo" id="landRentTo" onchange="calculateLandLeasePeriod()">
+                        </fieldset>
+                      </div>
+                      <div class="col-4">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">မြေငှားသက်တမ်းကာလ
+                            </span><span class="eng">Land rights authorization period</span></label>
+                          <input type="text" class="form-control mt-2" name="leasePeriod" id="leasePeriod" readonly>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <div class="row mt-3">
+                      <div class="col-6">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">ပိုင်ရှင်အမျိုးအစား 
+                            </span><span class="eng">Owner of Land</span></label>
+                            <select class="form-control landOwnerType mt-2" name="landOwnerType" id="landOwnerType">   
+                              <option value="1">Individual</option>
+                              <option value="2">Company</option>
+                              <option value="3">Govermment</option>
+                            </select>
+                        </fieldset>
+                      </div>
+                      <div class="col-6 landIndividaul" id="LandInd">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">မြေပိုင်ရှင်အမည်
+                            </span><span class="eng">Name of current administrator of land/building</span></label>
+                          <input type="text" class="form-control mt-2" name="landIndName" id="landIndName">
+                        </fieldset>
+                      </div>         
+                    </div>
+                    <div class="row landCompany mt-3" >
+                      <div class="col-6 ">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">ကုမ္ပဏီအမည်
+                            </span><span class="eng">Company Name</span></label>
+                          <input type="text" class="form-control mt-2" name="landComName" id="landComName">
+                        </fieldset>
+                      </div>
+                      <div class="col-6">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
+                            </span><span class="eng">Company Registration No</span></label>
+                          <input type="text" class="form-control mt-2" name="landComReg" id="landComReg">
+                        </fieldset>
+                      </div>
+                    </div>
+                    <div class="row landGov mt-3">
+                      <div class="col-12">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">အစိုးရဌာနအမည်
+                            </span><span class="eng">Government Name</span></label>
+                          <input type="text" class="form-control mt-2" name="landGovName" id="landGovName">
+                        </fieldset>
+                      </div>
+                    </div>
+                    <div class="row landContact mt-3" >
+                      <h6 ><span class="mm ">မြေ/အဆောက်အအုံနှင့်စပ်လျဉ်း၍ ဆက်သွယ်ရမည့် ပုဂ္ဂိုလ်</span><span class="eng">Contact Information</span></h6>
+                      <div class="col-6">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">အမည်
+                            </span><span class="eng">Name</span></label>
+                          <input type="text" class="form-control mt-2" name="landContactName"   id="landContactName">
+                        </fieldset>
+                      </div>
+                      <div class="col-6">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">ရာထူး
+                            </span><span class="eng">Position</span></label>
+                          <input type="text" class="form-control mt-2" name="landContactPosition" id="landContactPosition">
+                        </fieldset>
+                      </div>
+                      <div class="col-6 mt-2">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">ဖုန်းနံပါတ်
+                            </span><span class="eng">Phone Number</span></label>
+                          <input type="text" class="form-control mt-2" name="landContactPhone" id="landContactPhone">
+                        </fieldset>
+                      </div>
+                      <div class="col-6 mt-2">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">အီးမေးလ်လိပ်စာ
+                            </span><span class="eng">Email</span></label>
+                          <input type="text" class="form-control mt-2" name="landContactEmail" id="landContactEmail">
+                        </fieldset>
+                      </div>
+                    </div> 
+                    <div class="row mt-2">
+                      <h5><span class="mm"> မြေဧရိယာ</span><span class="eng">Land Area</span></h5>
+                      <div class="col-6">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span class="eng"> Land Area(In Acres) </span></label> <b class="text-danger">*</b>
+                          <input type="number" class="form-control mt-2" name="landArea" id="landArea">
+                        </fieldset>
+                      </div>
+                      <div class="col-6">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">မြေအမျိုးအစား</span><span class="eng"> Area of Land </span></label> <b class="text-danger">*</b>
+                          <select  name="landType" class="form-control mt-2" id="landType">
+                            <option value="">Select</option>
+                            @foreach ($landType as $result)
+                            <option value="{{$result->id}}">{{$result->name}}</option>
+                            @endforeach
+                          </select>
+                        </fieldset>
+                      </div>
+                    </div>
+                    <div class="row mt-3">
+                      <div class="col-5">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">မြေငှားရမ်းခနှုန်းထား (တစ်နှစ်စာ)</span><span class="eng"> Land/Building Lease Rate (Per Year)</span></label> <b class="text-danger">*</b>
+                          <input type="number" class="form-control mt-2" name="landLeasePriceYear" id="landLeasePriceYear">
+                        </fieldset>
+                      </div>
+                      <div class="col-5">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">မြေငှားရမ်းခနှုန်းထား (တစ်လစာ)</span><span class="eng"> Land/Building Lease Rate (Per Month) </span></label> <b class="text-danger">*</b>
+                          <input type="number" class="form-control mt-2" name="landLeasePriceMonth" id="landLeasePriceMonth">
+                        </fieldset>
+                      </div>
+                      <div class="col-2">
+                        <label></label>
+                        <select class="form-select mt-2" name="currency" id="currency">
+                          <option value="1">USD</option>
+                          <option value="2">MMK</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="row mt-3">
+                      <div class="col-12">
+                        <fieldset class="form-group">
+                          <label ><span class="mm">လိပ်စာအသေးစိပ်</span><span class="eng"> Address in Detail </span></label> <b class="text-danger">*</b>
+                          <br/>
+                          <textarea class="form-control" name="landAddress"  id="landAddress"></textarea>
+                        </fieldset>
+                      </div>
+                    </div>
+                  <div class="row mt-3">
+                    <label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း</span><span class="eng"> Rent Types </span></label>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" value="1" id="landCheck" name="rentTypeCheck">
+                        <label class="form-check-label" for="landCheck">
+                          <span class="eng">Land</span><span class="mm">မြေ</span>
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" value="2" id="buildingCheck" name="rentTypeCheck">
+                        <label class="form-check-label" for="buildingCheck">
+                          <span class="eng">Land and Building</span><span class="mm">မြေနှင့်အဆောက်အဦး</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <label class="mt-2 text-danger"> <span class="eng">Others</span><span class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား</span></label><br>
+                  <div class="form-check form-check-inline my-2">
+                    <input class="form-check-input" type="radio" name="otherCheck" id="otherYes">
+                    <label class="form-check-label" for="otherYes">Yes</label>
+                  </div>
+                  <div class="form-check form-check-inline my-2">
+                    <input class="form-check-input" type="radio" name="otherCheck" id="otherNo" checked>
+                    <label class="form-check-label" for="otherNo">No</label>
+                  </div><br> 
+                  <div class="row d-none" id="otherRental">
+                    <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label> 
+                    <input type="text" class="form-control mb-2" name="otherRental" id="others">
+                  </div>
+                  <div class="row d-none" id="buildingTable">
+                    <div class="col-md-12 mt-3">
+                      <h5><span class="mm"> အဆောက်အဦးအချက်အလက်</span><span class="eng">Building Information</span></h5>
+                      <button type="button" class="btn btn-sm btn-success my-1" data-bs-toggle="modal" data-bs-target="#building_info" id="buildingNewBtn"><i class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></button>
+                      <div class="form-group">
+                        <div class="row">
+                            <div class="col-sm-12">
+                              <table class="table table-bordered text-center" >
+                                <thead>
+                                  <tr>
+                                    <th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" style="width: 133px;">
+                                      <span class="mm">အရေအတွက်</span> <span class="eng">Quantity</span>
+                                    </th>                            
+                                    <th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" style="width: 134px;">
+                                      <span class="mm">အတိုင်းအတာ</span> <span class="eng">Dimension</span>
+                                    </th>
+                                    <th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" style="width: 134px;">
+                                      <span class="mm">အလျား</span> <span class="eng">Width</span>
+                                    </th>
+                                    <th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" style="width: 134px;">
+                                      <span class="mm">အနံ</span> <span class="eng">Height</span>
+                                    </th>
+                                    <th class="sorting" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" style="width: 133px;">
+                                      <span class="mm">အလွှာ</span> <span class="eng">Floor</span>
+                                    </th>
+                                    <th width="10%" class="sorting sorting_asc" tabindex="0" aria-controls="DirectorTbl" rowspan="1" colspan="1" aria-sort="ascending" style="width: 48px;" id="buildingActionCol">
+                                      <span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action</span>
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody id="buildingInfo">
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+            <p class="my-4 text-danger"><span class="eng">Please fill reson details of amendment in contract list by list.</span><span class="mm">စာချုပ်တွင် ပြင်ဆင်မည့် အချက်အလက်များကို အသေးစိတ်ပြည့်စုံစွာ တင်ပြပါရန်</span></p>
+            <div class="border ms-1 mr-3">
+              @php
+                $i = 0;
+              @endphp
+              <div id="dynamic-attach-area" class="mt-3 px-2" value="{{$i}}">
+                <div class="row">
+                  <div class="col-md-6">
+                      <label for=""><span class="eng">Original</span><span class="mm">မူလ</span></label>
+                      <textarea name="original[]" id="" class="form-control mt-1" required></textarea>
+                  </div>
+                  <div class="col-md-6">
+                      <label for=""><span class="eng">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></label>
+                      <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
+                  </div>
+                </div>
+                <div class="mt-3 d-flex justify-content-center">
+                  <button type="button" onclick="addDynamicAttach()" id="dynamic-attach-add-more-btn" class="btn btn-outline-green mb-3">+ Add More</button>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <label for=""><span class="eng">Cover letter  (Completely written application )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ ( ပြည့်စုံစွာရေးသားဖော်ပြထားသော လျှောက်လွှာ)</span></label>
+                    <input type="file" class="form-control mt-1" name="coverLetter">
+                </div>
+                <div class="col-md-6">
+                    <label for=""><span class="eng">BOD Resolution</span><span class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                    <input type="file" class="form-control mt-1" name="bod">
+                </div>
+            </div>
+            <div class="row mt-3">               
+                <div class="col-md-6">
+                    <label for=""><span class="eng">Old Land Contract</span><span class="mm">မူလစာချုပ် </span></label>
+                    <input type="file" class="form-control mt-1" name="oldContract">
+                </div>
+                <div class="col-md-6">
+                    <label for=""><span class="eng">New Land Contract</span><span class="mm">ပြင်ဆင်မည့်စာချုပ်(မူကြမ်း)</span></label>
+                    <input type="file" class="form-control mt-1" name="newContract">
+                </div>
+            </div>
+            <div class="row mt-3">               
+                <div class="col-md-6">
+                    <label for=""><span class="eng"> New land contract by MIC & Ministry of Law </span><span class="mm">ပြည်ထောင်စုရှေ့နေချုပ်ရုံးနှင့် MIC တို့၏ သဘောထားမှတ်ချက်နှင့်အညီ ပြင်ဆင်ထားသည့် ပြင်ဆင်မည့်စာချုပ် (အပြီးသတ်မူကြမ်း) </span></label>
+                    <input type="file" class="form-control mt-1" name="micLandContract">
+                </div>
+                <div class="col-md-6">
+                    <label for=""><span class="eng">Application of amending contract by government</span><span class="mm">အစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့် စာချုပ်ပြင်ဆင်ခြင်းကို သက်ဆိုင်ရာအစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းက ကော်မရှင်ထံတင်ပြသည့် လျှောက်ထားလွှာ </span></label>
+                    <input type="file" class="form-control mt-1" name="govLandContract">
+                </div>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-end mt-4">
+                <button class="btn btn-green me-2">Submit</button>
+                <button class="btn btn-outline-danger">Cancel</button>
+            </div>
+        </div>
+    </form>
+    <br>
+</div>
+{{-- building information --}}
+<div class="modal fade" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"><span class="mm">အဆောက်အအုံများ၏ အချက်အလက်များ</span><span class="eng">Building Information </span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body row">
+        <ul id="errorBuilding">
+        </ul>
+        <div class="col-6 form-group">
+          <fieldset class="form-group">
+            <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="eng">Building Quantity</span></label>
+            <input type="number" min="0" step="any" class="form-control buildingInfoQty">
+          </fieldset>
+        </div>
+        <div class="col-6 form-group">
+          <fieldset class="form-group">
+            <label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="eng">Dimensions (layers)</span></label>
+            <input type="number"  class="form-control buildingInfoFloor">
+          </fieldset>
+        </div>
+        <div class="col-2 form-group mt-3">
+          <fieldset class="form-group">
+            <label><span class="mm">ယူနစ်</span><span class="eng">Unit</span></label>
+            <select class="form-control form-select buildingUnit">
+              <option value="feet">ပေ</option>
+              <option value="meter">မီတာ</option>
+            </select>
+          </fieldset>
+        </div>
+        <div class="col-5 form-group mt-3">
+          <fieldset class="form-group">
+            <label><span class="mm">အလျား</span><span class="eng">Width</span></label>
+            <input type="number" step="any" class="form-control buildingWidth">
+          </fieldset>
+        </div>
+        <div class="col-5 form-group mt-3">
+          <fieldset class="form-group">
+            <label><span class="mm">အနံ</span><span class="eng">Height</span></label>
+            <input type="number" step="any" class="form-control buildingHeight">
+          </fieldset>
+        </div>
+        
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary addBuildingInfo">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+    var addBuilding = "{{URL::route('addBuilding')}}";
+    var getBuilding = "{{URL::route('getBuilding')}}";
+    var deleteBuilding = "{{URL::route('deleteBuilding')}}";
+    var searchLand = "{{URL::route('searchLand')}}";
+    const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+
+    $('input[name="otherCheck"]').click(function(event) {
+      if ($("#otherYes").is(":checked")) {
+       $('#otherRental').removeClass('d-none');
+      }else{
+        $('#others').val("");
+        $('#otherRental').addClass('d-none');
+      }
+    });
+    $('input[name="rentTypeCheck"]').click(function () {
+      if ($("#buildingCheck").is(":checked")) {
+       $('#buildingTable').removeClass('d-none');
+      }else{
+        $('#buildingTable').addClass('d-none');
+      }
+    });
+
+    $('input[name="landContract"]').click(function () {
+        if ($("#landYes").is(":checked")) {
+            $('#landDiv').removeClass('d-none');
+        }else{
+            $('#landDiv').addClass('d-none');
+        }
+    });
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    $('#land_id').change(function(event) {
+        if($(this).val() == ''){
+            $('#landInfo').addClass('d-none');
+        }else{
+            $.ajax({
+                type: "get",
+                url: searchLand,
+                data: {'id': $(this).val()},
+                success: function (res) { 
+                    if(res.data['rentTypes'] == '1'){
+                        $('#landCheck').prop('checked', true);
+                        $('#buildingTable').addClass('d-none');
+                    }else{
+                        $('#buildingCheck').prop('checked', true);
+                        $('#buildingTable').removeClass('d-none');
+                    }
+                    if(res.data['otherRental'] != null){
+                        $("#otherYes").prop('checked', true);
+                        $('#otherRental').removeClass('d-none');
+                    }else{
+                        $("#otherNo").prop('checked', true);
+                        $('#otherRental').addClass('d-none');
+                    }
+                    $('#landInfo').removeClass('d-none'); 
+                    $('#landRentFrom').val(res.data.leaseStartDate); 
+                    $('#landRentTo').val(res.data.leaseEndDate); 
+                    $('#leasePeriod').val(res.data.leasePeriod); 
+                    $(".landOwnerType option[value='"+res.data['OwnerType']+"']").attr("selected", "selected");
+                    $('#landIndName').val(res.data.Name); 
+                    $('#landComName').val(res.data.CompanyName); 
+                    $('#landComReg').val(res.data.CompanyRegistrationNo); 
+                    $('#landGovName').val(res.data.GovernmentName); 
+                    $('#landContactName').val(res.data.ContactName); 
+                    $('#landContactPosition').val(res.data.ContactPosition); 
+                    $('#landContactPhone').val(res.data.ContactPhone); 
+                    $('#landContactEmail').val(res.data.ContactEmail); 
+                    $('#landArea').val(res.data.landAreaAcres); 
+                    $('#landType').val(res.data.landType);
+                    $('#landLeasePriceYear').val(res.data.leasePriceOneYear); 
+                    $('#landLeasePriceMonth').val(res.data.leasePriceOneMonth); 
+                    $("#currency option[value='"+res.data['currency_id']+"']").attr("selected", "selected");
+                    $('#landAddress').val(res.data.DetailAddress); 
+                    $('#others').val(res.data.otherRental); 
+
+                    if(res.data['OwnerType'] == '1'){
+                        $('.landCompany').hide();
+                        $('.landGov').hide();
+                        $('.landContact').hide();
+                        $('.landIndividaul').show();
+                    }else if(res.data['OwnerType'] == '2'){
+                        $('.landCompany').show();
+                        $('.landGov').hide();;
+                        $('.landContact').show();
+                        $('.landIndividaul').hide();
+                    }else{
+                        $('.landCompany').hide();
+                        $('.landGov').show();
+                        $('.landContact').show();
+                        $('.landIndividaul').hide();
+                    }   
+                    $('#buildingInfo').html("");                        
+                    if(res.buildings.length !== 0){
+                        $.each(res.buildings, function (key, item) {
+                            $('#buildingInfo').append('<tr>\
+                                   <td>'+item.qty+'</td>\
+                                   <td>'+item.unit+'</td>\
+                                   <td>'+item.width+'</td>\
+                                   <td>'+item.height+'</td>\
+                                   <td>'+item.floor+'</td>\
+                                   <td></td>\
+                               </tr>');
+                       });
+                    }else{
+                        $('#buildingInfo').append(noDataHTML);
+                    } 
+                }
+            });
+        }
+    });
+    
+    fetchBuildingInfo();
+    $('.addBuildingInfo').click(function (e) { 
+      e.preventDefault();
+      var data = {
+          'land_id': $('#land_id').val(),
+          'qty':$('.buildingInfoQty').val(),
+          'unit':$('.buildingUnit').val(),
+          'width':$('.buildingWidth').val(),
+          'height':$('.buildingHeight').val(),
+          'floor':$('.buildingInfoFloor').val(),
+      };
+      console.log(data);
+      $.ajaxSetup({
+          headers: {
+              'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+          }
+      });
+      $.ajax({
+          type: "post",
+          url: addBuilding,
+          data: data,
+          dataType: "json",
+          success: function (response) {
+
+              if(response.status == 400){
+                  $('#errorBuilding').html("");
+                  $('#errorBuilding').addClass("alert alert-danger");
+                  $.each(response.errors, function (key, err_values) { 
+                      $("#errorBuilding").append('<li>' +err_values+'</li>');
+                  });
+              }
+              else{
+                  $('#errorBuilding').html("");
+                  alert(response.message);
+                  $('#building_info').modal("hide");
+                  $('#building_info').find("input").val("");
+                  fetchBuildingInfo(); 
+              }
+          },
+          error: function(response){
+              console.log(response);
+          }
+      });
+    });
+
+  function fetchBuildingInfo(){
+    $.ajax({
+      type: "get",
+      url: getBuilding,
+      data: {'land_id': $('#land_id').val()},
+      dataType: "json",
+      success: function (response) {  
+        $('#buildingInfo').html(""); 
+       
+        if(response.buildingInfo.length !== 0){
+            $.each(response.buildingInfo, function (key, item) {
+                $('#buildingInfo').append('<tr>\
+                       <td>'+item.qty+'</td>\
+                       <td>'+item.unit+'</td>\
+                       <td>'+item.width+'</td>\
+                       <td>'+item.height+'</td>\
+                       <td>'+item.floor+'</td>\
+                       <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                   </tr>');
+           });
+        }else{
+            $('#buildingInfo').append(noDataHTML);
+        }                
+      }
+    });
+  }
+    $(document).on('click','.delete_buldingInfo', function (e) {
+        e.preventDefault();
+        var buildingInfo=$(this).val();
+        if(confirm("Are you sure you want to delete")==true){
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            $.ajax({
+                type: "delete",
+                url: deleteBuilding,
+                data:{buildingInfo :buildingInfo},
+                success: function (response) {
+                    alert(response.message);
+                    fetchBuildingInfo();
+                }
+            });
+        }
+        
+        
+    });
+</script>
+<script type="text/javascript">
+    $('.landOwnerType').change(function (e) { 
+        e.preventDefault();
+        var select=$(this).val();
+        if(select == 'Individual'){
+          $('.landCompany').hide();
+          $('.landGov').hide();
+          $('.landContact').hide();
+          $('.landIndividaul').show();
+        }else if (select == 'Company'){
+          $('.landCompany').show();
+          $('.landGov').hide();
+          $('.landGov').find("input").val("");
+          $('.landContact').show();
+          $('.landIndividaul').hide();
+        }else{
+          $('.landCompany').hide();
+          $('.landGov').show();
+          $('.landContact').show();
+          $('.landIndividaul').hide();
+        }
+    });
+    function calculateLandLeasePeriod() {      
+        var fromDate = document.getElementById('landRentFrom').value;
+        var toDate = document.getElementById('landRentTo').value;
+
+        try {     
+          var result = getDateDifference(new Date(fromDate), new Date(toDate));
+          var period = '';
+          if(result.years != 0){
+            period = period.concat(uniConvert(result.years)+'နှစ် ');
+          }
+          if(result.months != 0){
+            period = period.concat(uniConvert(result.months)+'လ ');
+          }       
+          $("#leasePeriod").val(period);
+          
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      function getDateDifference(startDate, endDate) {
+        if (startDate > endDate) {
+          console.log('Start date must be before end date');
+          return null;
+        }
+        var startYear = startDate.getFullYear();
+        var startMonth = startDate.getMonth();
+        var startDay = startDate.getDate();
+
+        var endYear = endDate.getFullYear();
+        var endMonth = endDate.getMonth();
+        var endDay = endDate.getDate();
+
+        // We calculate February based on end year as it might be a leep year which might influence the number of days.
+        var february = (endYear % 4 == 0 && endYear % 100 != 0) || endYear % 400 == 0 ? 29 : 28;
+        var daysOfMonth = [31, february, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+        var startDateNotPassedInEndYear = (endMonth < startMonth) || endMonth == startMonth && endDay < startDay;
+        var years = endYear - startYear - (startDateNotPassedInEndYear ? 1 : 0);
+
+        var months = (12 + endMonth - startMonth - (endDay < startDay ? 1 : 0)) % 12;
+
+        // (12 + ...) % 12 makes sure index is always between 0 and 11
+        var days = startDay <= endDay ? endDay - startDay : daysOfMonth[(12 + endMonth - 1) % 12] - startDay + endDay;
+
+        return {
+          years: years,
+          months: months,
+          days: days
+        };
+    }
+</script>
+<script>
+  // Dynamic Attachment Form 1
+  var i = 0;
+  const dynamicAttachArea = document.getElementById("dynamic-attach-area");
+  const dynamicAttachAddMoreBtn = document.getElementById("dynamic-attach-add-more-btn");
+
+  function addDynamicAttach(){
+    dynamicAttachArea.insertAdjacentHTML("beforeend", 
+    `
+   
+    <div class="mt-3" id='dynamic-attach-input-${i}'>
+    <hr>
+    <div class="row mt-2">
+        <div class="col-md-6">
+            <label for=""><span class="eng">Original</span><span class="mm">မူလ</span></label>
+            <textarea name="original[]" id="" class="form-control mt-1" required></textarea>
+        </div>
+        <div class="col-md-6">
+            <label for=""><span class="eng">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></label>
+            <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
+        </div>
+    </div>  
+              
+    <div class="my-3 d-flex justify-content-center">
+     <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
+    </div>
+           
+    </div>
+       
+   
+   
+    `);
+
+    i++;
+    dynamicAttachAddMoreBtn.scrollIntoView();
+  }
+
+  function deleteDyanmicAttach(id){
+    dynamicAttachArea.removeChild(document.getElementById(id));
+  }
+</script>
+@endsection

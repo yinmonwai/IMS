@@ -1,0 +1,108 @@
+$(document).ready(function () {
+    const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+			fetchLoanInfo();
+			// // console.log(directorGet);
+			function fetchLoanInfo(){
+                let loanInfoTable="";
+				$.ajax({
+					type: "get",
+					url: loanInfoGet,
+					dataType: "json",
+					success: function (response) {
+						//  console.log(response.director)
+						if(response.loanInfo.length !== 0){
+						$('#loanInfoTable').html("");
+                        
+						$.each(response.loanInfo, function (key, item) { 
+		
+                            loanInfoTable +=`<tr>
+                                            <td>${item.name}</td>
+											<td>${item.LoanInfo}</td>
+                                            <td>${item.LoanOrganization}</td>
+											<td>${item.LoanAmount}</td>
+                                            <td>${item.interest}</td>`;
+                            if(item.LoanAttah == null){
+                            loanInfoTable +=`<td>-</td>`;
+                                            }
+                            else{
+                                loanInfoTable +=`<td><a href="${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
+                                }
+                                loanInfoTable +=`<td><button class="btn btn-danger delete_loan btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
+								</tr>` ; 
+                                $('#loanInfoTable').html(loanInfoTable)       	
+						});
+					}
+					else{
+                        loanInfoTable=noDataHTML;
+						$('#loanInfoTable').html(loanInfoTable);
+					}  
+				}
+			})
+			}
+			$(document).on('click','.delete_loan', function (e) {
+				e.preventDefault();
+				var loan_id=$(this).val();
+		
+				if(confirm("Are you sure you want to delete")==true){
+					$.ajaxSetup({
+									headers: {
+										'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+									}
+								});
+					$.ajax({
+						type: "delete",
+						url: loanInfoDel,
+						data:{deleteLoan : loan_id},
+                        success: function (response) {
+                            fetchLoanInfo();
+                            alert(response.message);
+                            
+                        },
+						error: function(response){
+							console.log(response);
+						}
+					});
+					
+				}
+				
+				
+			});
+
+			// loan add
+            $(document).on('submit','#addTransferInfo', function (e) {
+                e.preventDefault();
+                let formData=new FormData($('#addTransferInfo')[0]);
+                $.ajaxSetup({
+								headers: {
+									'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+								}
+							});
+				// console.log(formData);
+				$.ajax({
+					type: "post",
+					url: loanInfoAdd,
+					data: formData,
+                    contentType:false,
+                    processData:false,
+					success: function (response) {
+						if(response.status == 400){
+							$('#errorLoan').html("");
+							$('#errorLoan').addClass("alert alert-danger");
+							$.each(response.errors, function (key, err_values) { 
+								$("#errorLoan").append('<li>' +err_values+'</li>');
+							});
+						}
+						else{
+							$('#errorLoan').html("");
+                            $('#errorLoan').removeClass("alert alert-danger");
+							$('#loan_info').modal("hide");
+                            fetchLoanInfo();
+							alert(response.message);
+							$('#loan_info').find("input").val("");
+							$('#loan_info').find("select").val("");
+							$(".loanAttach").hide(1000);
+						}
+					}
+				});
+            });
+});
