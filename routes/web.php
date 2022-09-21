@@ -75,95 +75,100 @@ Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'api
 
 Route::resource('profile', ProfileController::class);
 Route::controller(ProfileController::class)->group(function () {
-// ajax start
+    // ajax start
 
-//director
-Route::post('director', 'addDirector')->name('addDirector');
-Route::get('/get-director', 'fetchDirector')->name('getDirector');
-Route::delete('/delete-director', 'deleteDirector')->name('deleteDirector');
+    //director
+    Route::post('director', 'addDirector')->name('addDirector');
+    Route::get('/get-director', 'fetchDirector')->name('getDirector');
+    Route::delete('/delete-director', 'deleteDirector')->name('deleteDirector');
 
-//shareholder
-Route::post('shareholder',  'addShareholder')->name('addShareholder');
-Route::get('/get-shareholder',  'fetchShareholder')->name('getShareholder');
-Route::delete('/delete-shareholder',  'deleteShareholder')->name('deleteShareholder');
-Route::get('/detail-shareholder',  'detailShareholder')->name('detailShareholder');
+    //land right and area
+    Route::post('landRightAndArea', 'addLandRightAndArea')->name('addLandRightAndArea');
+    Route::get('/get-landRightAndArea', 'fetchLandRightAndArea')->name('getLandRightAndArea');
+    Route::delete('/delete-landRightAndArea', 'deleteLandRightAndArea')->name('deleteLandRightAndArea');
 
-Route::get('/detail-investCom',  'detailInvestCom')->name('detailInvestCom');
+    //shareholder
+    Route::post('shareholder',  'addShareholder')->name('addShareholder');
+    Route::get('/get-shareholder',  'fetchShareholder')->name('getShareholder');
+    Route::delete('/delete-shareholder',  'deleteShareholder')->name('deleteShareholder');
+    Route::get('/detail-shareholder',  'detailShareholder')->name('detailShareholder');
 
-Route::get('/otherCapitalDelete/{capitalId}', 'otherCapitalDelete')->name('otherCapitalDelete');
+    Route::get('/detail-investCom',  'detailInvestCom')->name('detailInvestCom');
 
-//export country
-Route::post('exportCountry', 'addExportCountry')->name('addExportCountry');
-Route::get('/get-exportCountry', 'fetchExportCountry')->name('getExportCountry');
-Route::delete('/delete-exportCountry', 'deleteExportCountry')->name('deleteExportCountry');
+    Route::get('/otherCapitalDelete/{capitalId}', 'otherCapitalDelete')->name('otherCapitalDelete');
 
-//building info
-Route::post('buildingInfo',  'addBuildingInfo')->name('addBuildingInfo');
-Route::get('/get-buildingInfo', 'fetchBuildingInfo')->name('getBuildingInfo');
-Route::delete('/delete-buildingInfo', 'deleteBuildingInfo')->name('deleteBuildingInfo');
+    //export country
+    Route::post('exportCountry', 'addExportCountry')->name('addExportCountry');
+    Route::get('/get-exportCountry', 'fetchExportCountry')->name('getExportCountry');
+    Route::delete('/delete-exportCountry', 'deleteExportCountry')->name('deleteExportCountry');
 
-// land info
-Route::post('addLandInfo',  'addLandInfo')->name('addLandInfo');
-Route::get('fetchLandInfo',  'fetchLandInfo')->name('fetchLandInfo');
-Route::get('viewLandInfo', 'viewLandInfo')->name('viewLandInfo');
-Route::delete('/deleteLandInfo', 'deleteLandInfo')->name('deleteLandInfo');
+    //building info
+    Route::post('buildingInfo',  'addBuildingInfo')->name('addBuildingInfo');
+    Route::get('/get-buildingInfo', 'fetchBuildingInfo')->name('getBuildingInfo');
+    Route::delete('/delete-buildingInfo', 'deleteBuildingInfo')->name('deleteBuildingInfo');
 
-//jointcompany
-Route::post('jointCompany',  'addjointComapany')->name('addJointCompany');
-Route::get('/get-jointCompany',  'fetchJointCompany')->name('getJointCompany');
-Route::delete('/delete-jointCom', 'deleteJointCom')->name('deleteJointCompany');
+    // land info
+    Route::post('addLandInfo',  'addLandInfo')->name('addLandInfo');
+    Route::get('fetchLandInfo',  'fetchLandInfo')->name('fetchLandInfo');
+    Route::get('viewLandInfo', 'viewLandInfo')->name('viewLandInfo');
+    Route::delete('/deleteLandInfo', 'deleteLandInfo')->name('deleteLandInfo');
 
-//affiliateCompany
-Route::post('/affiliate', 'addAffiliateCompany')->name('addAffiliateCompany');
-Route::get('/get-affiliateCompany',  'fetchAffiliateCompany')->name('getAffiliateCompany');
-Route::delete('/delete-affiliateCom', 'deleteAffiliateCom')->name('deleteAffiliateCom');
+    //jointcompany
+    Route::post('jointCompany',  'addjointComapany')->name('addJointCompany');
+    Route::get('/get-jointCompany',  'fetchJointCompany')->name('getJointCompany');
+    Route::delete('/delete-jointCom', 'deleteJointCom')->name('deleteJointCompany');
 
-//appointed employee
-Route::post('/addAppointedEmployee', 'addAppointedEmployee')->name('addAppointedEmployee');
-Route::get('/getAppointedEmployee',  'getAppointedEmployee')->name('getAppointedEmployee');
-Route::delete('/deleteAppointedEmployee', 'deleteAppointedEmployee')->name('deleteAppointedEmployee');
-Route::get('/getIndividualEmployee',  'getIndividualEmployee')->name('getIndividualEmployee');
+    //affiliateCompany
+    Route::post('/affiliate', 'addAffiliateCompany')->name('addAffiliateCompany');
+    Route::get('/get-affiliateCompany',  'fetchAffiliateCompany')->name('getAffiliateCompany');
+    Route::delete('/delete-affiliateCom', 'deleteAffiliateCom')->name('deleteAffiliateCom');
+
+    //appointed employee
+    Route::post('/addAppointedEmployee', 'addAppointedEmployee')->name('addAppointedEmployee');
+    Route::get('/getAppointedEmployee',  'getAppointedEmployee')->name('getAppointedEmployee');
+    Route::delete('/deleteAppointedEmployee', 'deleteAppointedEmployee')->name('deleteAppointedEmployee');
+    Route::get('/getIndividualEmployee',  'getIndividualEmployee')->name('getIndividualEmployee');
 
 
-//loan info
-Route::post('loanInfo',  'addLoanInfo')->name('addLoanInfo');
-Route::get('/get-loanInfo',  'fetchLoanInfo')->name('getLoanInfo');
-Route::delete('/delete-loanInfo', 'deleteLoanInfo')->name('deleteLoanInfo');
+    //loan info
+    Route::post('loanInfo',  'addLoanInfo')->name('addLoanInfo');
+    Route::get('/get-loanInfo',  'fetchLoanInfo')->name('getLoanInfo');
+    Route::delete('/delete-loanInfo', 'deleteLoanInfo')->name('deleteLoanInfo');
 
-//foreign capital brought info
-Route::post('addForeignCapitalBrought',  'addForeignCapitalBrought')->name('addForeignCapitalBrought');
-Route::get('/getForeignCapitalBrought',  'getForeignCapitalBrought')->name('getForeignCapitalBrought');
-Route::delete('/delForeignCapitalBrought', 'delForeignCapitalBrought')->name('delForeignCapitalBrought');
+    //foreign capital brought info
+    Route::post('addForeignCapitalBrought',  'addForeignCapitalBrought')->name('addForeignCapitalBrought');
+    Route::get('/getForeignCapitalBrought',  'getForeignCapitalBrought')->name('getForeignCapitalBrought');
+    Route::delete('/delForeignCapitalBrought', 'delForeignCapitalBrought')->name('delForeignCapitalBrought');
 
-//constuction period info
-Route::post('constructionInfo','addConstructionInfo')->name('addConstructionInfo');
-Route::get('/get-constructionInfo',  'fetchConstructionInfo')->name('fetchConstructionInfo');
-Route::delete('/delete-constructionInfo', 'deleteConstructionInfo')->name('deleteConstructionInfo');
+    //constuction period info
+    Route::post('constructionInfo','addConstructionInfo')->name('addConstructionInfo');
+    Route::get('/get-constructionInfo',  'fetchConstructionInfo')->name('fetchConstructionInfo');
+    Route::delete('/delete-constructionInfo', 'deleteConstructionInfo')->name('deleteConstructionInfo');
 
-//form of investment company info
-Route::post('investCompany', 'addInvestCompany')->name('addInvestCompany');
-Route::get('/get-InvestCompany', 'fetchInvestCompany')->name('getInvestCompany');
-Route::delete('/delete-InvestCompany', 'deleteInvestCompany')->name('deleteInvestCompany');
+    //form of investment company info
+    Route::post('investCompany', 'addInvestCompany')->name('addInvestCompany');
+    Route::get('/get-InvestCompany', 'fetchInvestCompany')->name('getInvestCompany');
+    Route::delete('/delete-InvestCompany', 'deleteInvestCompany')->name('deleteInvestCompany');
 
-//amend form of investment company info
-Route::post('amendInvestCompany',  'addAmendInvestCompany')->name('addAmendInvestCompany');
-Route::get('/get-InvestCompanyAmend', 'fetchInvestCompanyAmend')->name('getInvestCompanyAmend');
-Route::delete('/delete-InvestCompanyAmend',  'deleteInvestCompanyAmend')->name('deleteInvestCompanyAmend');
+    //amend form of investment company info
+    Route::post('amendInvestCompany',  'addAmendInvestCompany')->name('addAmendInvestCompany');
+    Route::get('/get-InvestCompanyAmend', 'fetchInvestCompanyAmend')->name('getInvestCompanyAmend');
+    Route::delete('/delete-InvestCompanyAmend',  'deleteInvestCompanyAmend')->name('deleteInvestCompanyAmend');
 
-//capital transfer info
-Route::post('capitalInfo',  'addCapitalInfo')->name('addCapitalInfo');
-Route::get('/get-capitalInfo',  'fetchCapitalInfo')->name('getCapitalInfo');
-Route::delete('/delete-capitalInfo', 'deleteCapital')->name('deleteCapitalInfo');
+    //capital transfer info
+    Route::post('capitalInfo',  'addCapitalInfo')->name('addCapitalInfo');
+    Route::get('/get-capitalInfo',  'fetchCapitalInfo')->name('getCapitalInfo');
+    Route::delete('/delete-capitalInfo', 'deleteCapital')->name('deleteCapitalInfo');
 
-//profile
-Route::get('InvestmentDivision',  'investmentDivision')->name('investmentDivision');
+    //profile
+    Route::get('InvestmentDivision',  'investmentDivision')->name('investmentDivision');
 
-//business zone with region select
-Route::get('BusinessZone', 'fetchBusinessZone')->name('fetchBusinessZone');
+    //business zone with region select
+    Route::get('BusinessZone', 'fetchBusinessZone')->name('fetchBusinessZone');
 
-//ISIC business type by sector with business sectors
-Route::get('BusinessSector', 'fetchBusinessSector')->name('fetchbusinessSector');
-//ajax end
+    //ISIC business type by sector with business sectors
+    Route::get('BusinessSector', 'fetchBusinessSector')->name('fetchbusinessSector');
+    //ajax end
 });
 
 Route::controller(ProposalController::class)->group(function () {

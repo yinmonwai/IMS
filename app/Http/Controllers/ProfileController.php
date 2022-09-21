@@ -71,6 +71,7 @@ use App\Models\ProposalInvPeriod;
 use App\Models\LoanType;
 use App\Models\OwnerType;
 use App\Models\User;
+use App\Models\ProposalLandRightAndArea;
 
 class ProfileController extends Controller
 {
@@ -159,7 +160,8 @@ class ProfileController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {        
+    {       
+        // dd($request);
         $profile=Profile::where('user_id',Auth::user()->id)
                 ->update([
                     "InvestorPassport" => null,
@@ -473,7 +475,7 @@ class ProfileController extends Controller
         return redirect('/home');
 
         }else if($request->btnDraft){
-      
+            
             $investorType='';
             $phone='';
             $nrc=null;
@@ -1119,6 +1121,43 @@ class ProfileController extends Controller
         ]);
     }
 
+    // add land right and area
+    public function addLandRightAndArea(Request $request) {
+        if($request->checkZone == 1){
+            $businessZone = $request['businessZone'];
+        }else{
+            $businessZone = NULL;
+        }
+
+        if($request->paymentType == 1){
+            $perYear = $request['leasePriceOneYear'];
+            $perMonth = NULL;
+        }
+        else{
+            $perYear = NULL;
+            $perMonth = $request['leasePriceOneYear'];
+        }
+        $LandRightAndArea = ProposalLandRightAndArea::create([
+            'leaseStartDate'=>$request['landRentFrom'],
+            'leaseEndDate'=>$request['landRentTo'],
+            'leasePeriod'=>$request['leasePeriod'],
+            'region_id'=>$request['landRegion'],
+            'district_id'=>$request['landDistrict'],
+            'township_id'=>$request['landTownship'],
+            'DetailAddress'=>$request['landAddress'],
+            'businessZone_id'=>$businessZone,
+            'landAreaAcres'=>$request['landArea'],
+            'landType'=>$request['landType'],
+            'leasePriceOneYear' => $perYear,
+            'leasePriceOneMonth'=> $perMonth,
+            'currency_id'=>$request['currency_id'],
+            'rentTypes'=>$request['rentTypeCheck'],
+            'otherRental' => $request['otherRental'],
+            'user_id'=>Auth::user()->id,
+            'profile_id'=> Auth::user()->profile->id
+        ]);
+    }
+
     // add land info
     public function addLandInfo(Request $request){
         $validator = Validator::make($request->all(), [
@@ -1152,9 +1191,9 @@ class ProfileController extends Controller
                 $perMonth = $request['landLeasePriceYear'];
             }
             $land = ProposalLand::create([
-                'leaseStartDate'=>$request['landRentFrom'],
-                'leaseEndDate'=>$request['landRentTo'],
-                'leasePeriod'=>$request['leasePeriod'],
+                // 'leaseStartDate'=>$request['landRentFrom'],
+                // 'leaseEndDate'=>$request['landRentTo'],
+                // 'leasePeriod'=>$request['leasePeriod'],
                 'OwnerType'=>$request['landOwnerType'],
                 'Name'=>$request['landIndName'], 
                 'NRC'=>$request['landIndNRC'],
@@ -1168,19 +1207,19 @@ class ProfileController extends Controller
                 'ContactPosition'=>$request['landContactPosition'],
                 'ContactPhone'=>$request['landContactPhone'],
                 'ContactEmail'=>$request['landContactEmail'],
-                'region_id'=>$request['landRegion'],
-                'district_id'=>$request['landDistrict'],
-                'township_id'=>$request['landTownship'],
+                // 'region_id'=>$request['landRegion'],
+                // 'district_id'=>$request['landDistrict'],
+                // 'township_id'=>$request['landTownship'],
                 'ward'=>$request['landWard'],
-                'DetailAddress'=>$request['landAddress'],
-                'businessZone_id'=>$businessZone,
-                'landAreaAcres'=>$request['landArea'],
-                'landType'=>$request['landType'],
-                'leasePriceOneYear' => $perYear,
-                'leasePriceOneMonth'=> $perMonth,
-                'currency_id'=>$request['currency_id'],
-                'rentTypes'=>$request['rentTypeCheck'],
-                'otherRental' => $request['otherRental'],
+                // 'DetailAddress'=>$request['landAddress'],
+                // 'businessZone_id'=>$businessZone,
+                // 'landAreaAcres'=>$request['landArea'],
+                // 'landType'=>$request['landType'],
+                // 'leasePriceOneYear' => $perYear,
+                // 'leasePriceOneMonth'=> $perMonth,
+                // 'currency_id'=>$request['currency_id'],
+                // 'rentTypes'=>$request['rentTypeCheck'],
+                // 'otherRental' => $request['otherRental'],
                 'user_id'=>Auth::user()->id,
                 'profile_id'=> Auth::user()->profile->id,
             ]);
