@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ProposalLandRightAndArea extends Model
+{
+    use HasFactory;
+    protected $fillable=['leaseStartDate',
+        'leaseEndDate',
+        'leaseStartDate',
+        'leasePeriod',
+        'region_id',
+        'district_id',
+        'township_id',
+        'DetailAddress',
+        'businessZone_id',
+        'landAreaAcres',
+        'landType',
+        'leasePriceOneYear',
+        'leasePriceOneMonth',
+        'currency_id',
+        'rentTypes',
+        'otherRental',
+        'user_id',
+        'profile_id'
+    ];
+    public function business_zone()
+    {
+        return $this->belongsTo(BusinessZone::class, 'businessZone_id', 'id');
+    }
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class, 'currency_id', 'id');
+    }
+    public function land_type()
+    {
+        return $this->belongsTo(LandType::class, 'landType', 'id');
+    }
+    public function buildings()
+    {
+        return $this->hasMany(BuildingInformation::class, 'land_id', 'id');
+    }
+    public function owner_type()
+    {
+        return $this->belongsTo(OwnerType::class, 'OwnerType', 'id');
+    }
+}
