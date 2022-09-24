@@ -265,11 +265,17 @@
         </h4>
         <div class="mt-3">
             <input id="graduate" name="graduated" value="1" type="radio" @if($appointLabourOpening->Graduated === "1") checked @endif>
-            <label for="graduate">Graduated</label>
+            <label for="graduate">
+                <span class="eng">Graduated</span>
+                <span class="mm">ဘွဲ့ရ</span>
+            </label>
         </div>
         <div class="mt-3">
             <input id="undergrad" name="graduated" type="radio" value="0" @if($appointLabourOpening->Graduated === "0") checked @endif>
-            <label for="undergrad">Undergraduated</label>
+            <label for="undergrad">
+                <span class="eng">Undergraduated</span>
+                <span class="mm">ဘွဲ့ကြို</span>
+            </label>
         </div>
         @php
             $i = 0;

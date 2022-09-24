@@ -119,7 +119,10 @@
             </div>
             <div class="modal-body">
                 <div>
-                    <p>Local Employee or Foregin Employee ?</p>
+                    <p>
+                        <span class="eng">Local Employee or Foregin Employee ?</span>
+                        <span class="mm">ပြည်တွင်းအလုပ်သမား (ဒါမှမဟုတ်) ပြည်ပအလုပ်သမား</span>
+                    </p>
                     @foreach ($labourType as $result)
                         <div class="form-check">
                             {{-- Backend Modify - * Add name and value for foregin check box  --}}
@@ -132,7 +135,10 @@
                 </div>
     
                 <div class="mt-4">
-                    <p>Apply Position</p>
+                    <p>
+                        <span class="eng">Apply Position</span>
+                        <span class="mm">လျှောက်ထားမည့်ရာထူး</span>
+                    </p>
                     {{-- Backend Modify - * Add name for Position Select Box  --}}
                     <select class="form-select" aria-label="Default select example" name="position">
                     @foreach($position as $result)
@@ -142,7 +148,10 @@
                 </div>
     
                 <div class="mt-4">
-                    <label for="basic-url" class="form-label">Total Employee</label>
+                    <label for="basic-url" class="form-label">
+                        <span class="eng">Total Employee</span>
+                        <span class="mm">စုစုပေါင်း အလုပ်သမား</span>
+                    </label>
                     {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
                     <div class="input-group mb-3">
                         <input type="number" class="form-control" id="basic-url" aria-describedby="basic-addon3" name="qty">

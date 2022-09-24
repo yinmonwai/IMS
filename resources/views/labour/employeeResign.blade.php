@@ -98,7 +98,7 @@
                 </div>
             </div>
             <div class="mt-5 mb-3 d-flex justify-content-around">
-                <a class="btn btn-outline-danger">Back</a>
+                <a href="{{ route('appointedLabour.index') }}" class="btn btn-outline-danger">Back</a>
                 <button type="submit" class="btn btn-success">Done</button>
             </div>
         </form>

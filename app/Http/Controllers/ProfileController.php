@@ -260,7 +260,7 @@ class ProfileController extends Controller
                                 'LandName' => $request->permitLand,
                             ]);   
          //proposal capital
-         ProposalCapital::where('user_id',Auth::user()->id)
+        ProposalCapital::where('user_id',Auth::user()->id)
                         ->update([
                         'currency_id' =>$request->currencyCapital,
                         'ForeignCapitalAmount'=> $request->ForeignCapitalAmount,
@@ -644,20 +644,20 @@ class ProfileController extends Controller
                             'foreignYear10'=>$request->yearFor10
                     ]);
          // store attachments
-         $att = NULL;
-         $fileSize = NULL;
+        $att = NULL;
+        $fileSize = NULL;
         
-         $this->saveProfileAttachment('MICPermitAttach',$att,$fileSize,34,$request,$profile);
-         $this->saveProfileAttachment('comLogo',$att,$fileSize,35,$request,$profile);
-         $this->saveProfileAttachment('decisionAttach',$att,$fileSize,36,$request,$profile);
-         $this->saveProfileAttachment('leaseAttach',$att,$fileSize,37,$request,$profile);
-         $this->saveProfileAttachment('landOwnerEvidence',$att,$fileSize,38,$request,$profile);
-         $this->saveProfileAttachment('proposalMachine',$att,$fileSize,39,$request,$profile);
-         $this->saveProfileAttachment('updatedMachine',$att,$fileSize,40,$request,$profile);
+        $this->saveProfileAttachment('MICPermitAttach',$att,$fileSize,34,$request,$profile);
+        $this->saveProfileAttachment('comLogo',$att,$fileSize,35,$request,$profile);
+        $this->saveProfileAttachment('decisionAttach',$att,$fileSize,36,$request,$profile);
+        $this->saveProfileAttachment('leaseAttach',$att,$fileSize,37,$request,$profile);
+        $this->saveProfileAttachment('landOwnerEvidence',$att,$fileSize,38,$request,$profile);
+        $this->saveProfileAttachment('proposalMachine',$att,$fileSize,39,$request,$profile);
+        $this->saveProfileAttachment('updatedMachine',$att,$fileSize,40,$request,$profile);
 
-         $this->saveProfileAttachment('proposalList',$att,$fileSize,89,$request,$profile);
-         $this->saveProfileAttachment('appointedList',$att,$fileSize,90,$request,$profile);
-         $this->saveProfileAttachment('increaseList',$att,$fileSize,91,$request,$profile);
+        $this->saveProfileAttachment('proposalList',$att,$fileSize,89,$request,$profile);
+        $this->saveProfileAttachment('appointedList',$att,$fileSize,90,$request,$profile);
+        $this->saveProfileAttachment('increaseList',$att,$fileSize,91,$request,$profile);
 
 
         Alert::success('Your profile/ve been updated');

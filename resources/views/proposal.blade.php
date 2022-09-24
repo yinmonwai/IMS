@@ -1280,18 +1280,21 @@
 						</div>
 					</div>
 					<div>
-						<p class="text-danger">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</p>
+						<p class="text-danger">
+							<span class="eng">Have you ever invested before?</span>
+							<span class="mm">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</span>
+						</p>
 						<div class="form-check form-check-inline ms-2">
-						  <input class="form-check-input" type="radio" name="reinvest" id="reinvestYes" value="1" {{$reinvest != 0 ? 'checked':''}}>
-						  <label class="form-check-label" for="reinvestYes">
-						    Yes
-						  </label>
+							<input class="form-check-input" type="radio" name="reinvest" id="reinvestYes" value="1" {{$reinvest != 0 ? 'checked':''}}>
+							<label class="form-check-label" for="reinvestYes">
+								Yes
+							</label>
 						</div>
 						<div class="form-check form-check-inline ms-2">
-						  <input class="form-check-input" type="radio" name="reinvest" id="reinvestNo" value="0" {{$reinvest == 0 ? 'checked':''}}>
-						  <label class="form-check-label" for="reinvestNo">
-						    No
-						  </label>
+							<input class="form-check-input" type="radio" name="reinvest" id="reinvestNo" value="0" {{$reinvest == 0 ? 'checked':''}}>
+							<label class="form-check-label" for="reinvestNo">
+								No
+							</label>
 						</div>
 					</div>
 					<div class="mt-2 {{$reinvest != 0 ? '':'d-none'}}" id="reinvestDiv">
@@ -1327,35 +1330,45 @@
 					<thead>
 						<tr>
 							<td width="10%" rowspan="2" style="text-align:center;font-weight:bold;">
-								Action
+								<span class="mm">လုပ်ဆောင်ချက်</span>
+								<span class="eng">Action</span>
 							</td>
 							<td colspan="2" style="text-align:center;font-weight:bold">
-								Period of land grant validity
+								<span class="eng">Period of land grant validity</span>
+								<span class="mm">မြေငှားခွင့်ပြုသည့်ကာလ</span>
 							</td>
 							<td rowspan="2" style="text-align:center;font-weight:bold;">
-								Detail Address
+								<span class="eng">Detail Address</span>
+								<span class="mm">လိပ်စာအသေးစိတ်</span>
 							</td>
 							<td rowspan="2" style="text-align:center;font-weight:bold;">
-								Land Area(Acres)
+								<span class="eng">Land Area(Acres)</span>
+								<span class="mm">မြေဧရိယာ</span>
 							</td>
 							<td rowspan="2" style="text-align:center;font-weight:bold;">
-								Lease Price per one year
+								<span class="eng">Lease Price per one year</span>
+								<span class="mm">တစ်နှစ်စာငှားရမ်းမည့်တန်ဖိုး</span>
 							</td>
 							<td rowspan="2" style="text-align:center;font-weight:bold;">
-								Lease Price per one month
+								<span class="eng">Lease Price per one month</span>
+								<span class="mm">တစ်လစာငှားရမ်းမည့်တန်ဖိုး</span>
 							</td>
 						</tr>
 						<tr>
 							<td style="text-align:center;font-weight:bold;width:20%">
-								Start Date
+								<span class="mm">စတင်သောနေ့</span>
+								<span class="eng">Start Date</span>
 							</td>
-							<td style="text-align:center;font-weight:bold;width:20%">End Date</td>
+							<td style="text-align:center;font-weight:bold;width:20%">
+								<span class="mm">ပြီးဆုံးသောနေ့</span>
+								<span class="eng">End Date</span>
+							</td>
 						</tr>
 					</thead>
 					<tbody id="landInfo">
 						
 					</tbody>
-      			</table>
+				</table>
 				<div id="landDiv">
 				<div class="bg-green">
 					<span class="p-2 text-white">New Location</span>
@@ -1753,11 +1766,18 @@
 						</div>
 					</div>
 					<div class="row p-3" id="permitLandDiv">	  
-					<label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small></label>
-					<textarea name="permitLand" class="form-control mt-1" {{$profile->status == 2 ? 'disabled':''}}>
-						{{$profile->permit_land->LandName}}
-					</textarea>
-					<small class="text-danger">ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</small>
+					<label>
+						<span class="">
+							Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small>
+						</span>
+						<span class="eng">
+
+						</span>
+					</label>
+					<textarea name="permitLand" class="form-control mt-1" {{$profile->status == 2 ? 'disabled':''}}>{{$profile->permit_land->LandName}}</textarea>
+					<span class="">
+						<small class="text-danger">ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</small>
+					</span>
 				</div>
 				</div>
 			</div>
@@ -1905,7 +1925,12 @@
 				</div>
 				<div class="row">
 					<div class="col-md-12">
-						<h6 class="mt-2"><b> ၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</b></h6>
+						<h6 class="mt-2">
+							<b>
+								<span class="mm">၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</span>
+								<span class="eng">Census to be appointed annually in 10 years</span>
+							</b>
+						</h6>
 							<table class="table table-bordered nowrap mt-3" id="EmpTbl" style="width: 100%">
 								<thead>
 									<tr>
@@ -2066,7 +2091,12 @@
 				</div>
 				<div class="row">
 					<div class="col-md-12">
-						<h6 class="mt-2"><b> လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
+						<h6 class="mt-2">
+							<b>
+								<span class="mm">လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</span>
+								<span class="eng">Currently employed foreign employees</span>
+							</b>
+						</h6>
 						<button type="button" class="btn btn-sm btn-success {{$profile->status == 2 ? 'd-none' : ''}} empCreate" value="0" id="btnemp" data-bs-toggle="modal" data-bs-target="#appointed_list">
 							<i class="fa fa-plus-circle"></i>
 							<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
@@ -2225,13 +2255,22 @@
 				<br>
 			</div>
 			<div id="machine" class="tabcontent">
-			    <p class="text-danger my-2 text-center">
-					<span class="eng">** Include the present machine list</span>
+				<p class="text-danger my-2 text-center">
+					<span class="eng">** Enter the machine list which are from the current proposal</span>
 					<span class="mm">** ယခုလက်ရှိ အဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</span>
 				</p>
-				<label style="font-weight: bold;"><span class="eng">Detail Value of Machinery & Equipment</span><span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span></label><br>
-				<label class="text-secondary"><span class="eng">Foreign Purchase</span><span class="mm">ပြည်ပဝယ်ယူမှု</span></label><br>
-				<label class="text-secondary"><span class="eng">List of machines and equipment to be imported under tax exemption and relief</span><span class="mm">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း</span></label><br>
+				<label style="font-weight: bold;">
+					<span class="eng">Detail Value of Machinery & Equipment</span>
+					<span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
+				</label><br>
+				<label class="text-secondary">
+					<span class="eng">Foreign Purchase</span>
+					<span class="mm">ပြည်ပဝယ်ယူမှု</span>
+				</label><br>
+				<label class="text-secondary">
+					<span class="eng">List of machines and equipment to be imported under tax exemption and relief</span>
+					<span class="mm">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း</span>
+				</label><br>
 				<button type="button" class="btn btn-sm btn-success my-3 {{$profile->status == 2 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#MachineModal"  id="table1">
 					<i class="fa fa-plus-circle"></i>
 					<span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
@@ -2314,7 +2353,7 @@
 			{{-- Raw Proposal --}}
 			<div id="raw" class="tabcontent">
 			    <p class="text-danger my-2 text-center">
-					<span class="eng">** Include the present proposal raw list</span>
+					<span class="eng">** Enter the current raw list which are from the current proposal</span>
 					<span class="mm">** ယခုလက်ရှိ အဆိုပြုချက်ပါ ကုန်ကြမ်းပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</span>
 				</p>
 				<label style="font-weight: bold;"><span class="eng">Detail Value of Raw Materials</span><span class="mm">ကုန်ကြမ်းပစ္စည်းများ၏ အသေးစိတ်စာရင်း</span></label><br>
@@ -2489,14 +2528,14 @@
 						</div>
 						<div class="row mt-2">
 							<div class="col-md-6">
-								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Currency</span><span class="eng">Currency </span></label>
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
 								<select class="form-control currency_id" name="currency_id" required>  
 									<option class="currency1" value="1">USD</option> 
 									<option  class="currency2" value="2">MMK</option>
 								</select> 
 							</div>
 							<div class="col-md-6">
-								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Exchange Rate</span><span class="eng">Exchange Rate </span></label>
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ငွေလဲလှယ်နှုန်း</span><span class="eng">Exchange Rate </span></label>
 								<input type="number" name="exchangeRate" disabled class="form-control exchangeRate">
 							</div>
 						</div>
@@ -2530,7 +2569,10 @@
 							</div>                                                          
 						</div>
 						<div class="row mt-2">
-							<label class="text-danger my-2">တင်သွင်းပြီးပစ္စည်းများရှိပါက လက်ရှိတင်သွင်းပြီးစာရင်းအား ဖြည့်သွင်းပါရန်</label>
+							<label class="text-danger my-2">
+								<span class="mm">တင်သွင်းပြီးပစ္စည်းများရှိပါက လက်ရှိတင်သွင်းပြီးစာရင်းအား ဖြည့်သွင်းပါရန်</span>
+								<span class="eng">If there are imported machine items, fill in the current imported list</span>
+							</label>
 							<div class="col-md-4">
 								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported Quantity</span></label>
 								<input type="number" class="form-control importQty" name="importQty" required min="0" step="any" id="mImportQty" onchange="checkImportQty()"> 
@@ -2619,14 +2661,14 @@
 						</div>
 						<div class="row mt-2">
 							<div class="col-md-6">
-								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Currency</span><span class="eng">Currency </span></label>
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
 								<select class="form-control currency_id1" name="currency_id1" required>  
 									<option class="currency1" value="1">USD</option> 
 									<option  class="currency2" value="2">MMK</option>
 								</select> 
 							</div>
 							<div class="col-md-6">
-								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">Exchange Rate</span><span class="eng">Exchange Rate </span></label>
+								<label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ငွေလဲလှယ်နှုန်း</span><span class="eng">Exchange Rate </span></label>
 								<input type="number" name="exchangeRate1" disabled class="form-control exchangeRate1">
 							</div>
 						</div>
@@ -2659,7 +2701,10 @@
 							</div>                                                          
 						</div>
 						<div class="row mt-2">
-							<label class="text-danger my-2">တင်သွင်းပြီးကုန်ကြမ်းပစ္စည်းများရှိပါက လက်ရှိတင်သွင်းပြီးစာရင်းအား ဖြည့်သွင်းပါရန်</label>
+							<label class="text-danger my-2">
+								<span class="eng">If there are imported raw items, fill in the current imported list</span>
+								<span class="mm">တင်သွင်းပြီးကုန်ကြမ်းပစ္စည်းများရှိပါက လက်ရှိတင်သွင်းပြီးစာရင်းအား ဖြည့်သွင်းပါရန်</span>
+							</label>
 							<div class="col-md-4">
 								<label class="modallabel col-md-6 " style="padding:0px;"><span class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported Quantity</span></label>
 								<input type="number" class="form-control importQty1" name="importQty" required min="0" step="any" id="rawImportQty" onchange="checkRawImportQty()">  

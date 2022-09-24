@@ -488,9 +488,9 @@
             <x-employee.employee-form-input-field labelEng="Labour's Photo" labelMM="ဝန်ထမ်းဓာတ်ပုံ" type="file" accept="image/*" id="labour-notry-attach" name="labourPhoto_attach" :required="$isEdit ? false : true" />
             {{-- <x-employee.employee-form-input-field labelEng="Labour's Signature" labelMM="ဝန်ထမ်းလက်မှတ်" type="file" accept="image/*" id="labourSign-attach" name="labourSign_attach" :required="$isEdit ? false : true" /> --}}
         </x-employee.employee-form-input-fields-layout>
-          
+        
         <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Company Agreement Contract" labelMM="ကုမ္ပဏီသဘောတူစာချုပ်" type="file" accept="application/pdf" id="company_agreement" name="company_agreement" :required="$isEdit ? false : true"/>
+            <x-employee.employee-form-input-field labelEng="Company Agreement Contract" labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf" id="company_agreement" name="company_agreement" :required="$isEdit ? false : true"/>
             <x-employee.employee-form-input-field labelEng="Pledge of Allegiance" labelMM="ကတိဝန်ခံချက်" type="file" accept="application/pdf" id="pledge_allegiance" name="PledgeAllegiance" :required="$isEdit ? false : true"/>
         </x-employee.employee-form-input-fields-layout>
         @endif

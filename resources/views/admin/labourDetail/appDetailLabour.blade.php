@@ -508,9 +508,9 @@
               <a href="" class="btn btn-danger ml-3 my-4 {{($application_head->status_id == 1 || $application_head->status_id == 5) ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#rejectModal" style="font-weight: lighter; font-size: 15px;">Reject</a>
             @endif
             
-            @if (Auth::user()->rank_id >= 2 && !$application_head->blacklist_status)
+            {{-- @if (Auth::user()->rank_id >= 2 && !$application_head->blacklist_status)
               <a href="{{ route('sendToCheck', $application_head->id) }}" class="btn btn-dark ml-3 my-4 {{($application_head->status_id == 1 || $application_head->status_id == 5) ? 'd-none':''}}"style="font-weight: lighter; font-size: 15px;">Check BlackList</a>
-            @endif
+            @endif --}}
 
           @endif
         

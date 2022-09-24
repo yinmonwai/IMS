@@ -19,7 +19,8 @@
         </div>
 
         <p class="border border-3 p-3 text-danger text-center">
-            ဝန်ထမ်းများအား လုပ်သက် ၆လကျော်မှသာ Resign ပေးလုပ်ပါမည်။
+            <span class="eng">Employees have only to resign after 6 months of service.</span>
+            <span class="mm">ဝန်ထမ်းများအား လုပ်သက် ၆လကျော်မှသာ Resign ပေးလုပ်ပါမည်။</span>
         </p>
     </div>
 
