@@ -190,11 +190,13 @@ class ProfileController extends Controller
                 $investorType='local';
                 $phone=$request->phoneNoLocal;
                 $nrc=$request->localInvestorNRC;
+                $email=$request->emailLocal;
             }else{
                 $investorType='foreign';
                 $phone=$request->phoneNoForeign;
                 $passport=$request->investorPassport;
                 $foreignAddress=$request->comIncorporateAddress;
+                $email=$request->emailForeign;
             }
 
             $parentType=0;
@@ -238,6 +240,7 @@ class ProfileController extends Controller
                                 "InvestorPassport" => $passport,
                                 "NRC" => $nrc,
                                 "phoneNo"=> $phone,
+                                "emailAddress" => $email,
                                 "ForeignAddress" => $foreignAddress,
                                 "LocalAddress" => $request['comLocalAddress'],
                                 
@@ -485,11 +488,13 @@ class ProfileController extends Controller
                 $investorType='local';
                 $phone=$request->phoneNoLocal;
                 $nrc=$request->localInvestorNRC;
+                $email=$request->emailLocal;
             }else{
                 $investorType='foreign';
                 $phone=$request->phoneNoForeign;
                 $passport=$request->investorPassport;
                 $foreignAddress=$request->comIncorporateAddress;
+                $email=$request->emailForeign;
             }
 
             $parentType=0;
@@ -532,6 +537,7 @@ class ProfileController extends Controller
                                 "InvestorPassport" => $passport,
                                 "NRC" => $nrc,
                                 "phoneNo"=> $phone,
+                                "emailAddress" => $email,
                                 "ForeignAddress" => $foreignAddress,
                                 "LocalAddress" => $request['comLocalAddress'],
                                 
