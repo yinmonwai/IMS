@@ -248,7 +248,7 @@
                     </div>
                 @endif
 
-                <h3 class="text-center mt-4"><span class="mm">ကုမ္ပဏီအချက်အလက် hello</span><span class="eng">COMPANY
+                <h3 class="text-center mt-4"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="eng">COMPANY
                         PROFILE‌</span></h3>
                 <hr>
                 <form class="form-inline " method="POST" id="myForm" action="{{ route('profile.store') }}"
