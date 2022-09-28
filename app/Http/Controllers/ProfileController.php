@@ -742,9 +742,12 @@ class ProfileController extends Controller
             $director->phone = $request->input('phone');
             $director->email = $request->input('email');
             $director->address = $request->input('address');
+            $director->nationality = $request->input('nationality');
+            $director->nrcandpassport = $request->input('nrcandpassport');
             $director->user_id = Auth::user()->id;
             $director->profile_id =Auth::user()->profile->id;
             $director->save();
+           
             return response()->json([
                 'status' => 200,
                 'message' => 'Director Added Already',

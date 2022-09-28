@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class DirectorProfile extends Model
 {
     use HasFactory;
-    protected $fillable=['name', 'phone', 'email', 'user_id','profile_id','address'];
+    protected $fillable=['name', 'phone', 'email', 'user_id','profile_id','address','nationality','nrcandpassport'];
 }

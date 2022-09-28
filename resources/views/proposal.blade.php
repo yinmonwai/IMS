@@ -336,7 +336,7 @@
                         <div class="col-4">
                             <fieldset class="form-group">
                                 <label>
-                                    <span class="mm">ကုမ္ပဏီ အသေးစား</span>
+                                    <span class="mm">အသေးစား ကုမ္ပဏီ</span>
                                     <span class="eng">Small Company</span>
                                 </label>
                                 <select name="comSmall" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -874,7 +874,7 @@
                                 </div>
                                 <div class="col-6 mt-3">
                                     <label class="modallabel col-md-12 " style="padding:0px;"><span
-                                            class="mm">ပြည်တွင်းရောင်းချမှုအချိုး</span><span class="eng"> Domestic
+                                            class="mm">ပြည်တွင်းရောင်းချမှု/ ဝန်ဆောင်မှူအချိုး</span><span class="eng"> Domestic
                                             market sales / Total sales (%) </span></label>
                                     <input type="number" class="form-control mt-2 localBusinessRatio"
                                         name="localBusinessRatio" value="{{ $profile->local_sale_ratio }}"
@@ -882,7 +882,7 @@
                                 </div>
                                 <div class="col-6 mt-3">
                                     <label class="modallabel col-md-12 " style="padding:0px;"><span
-                                            class="mm">ပြည်ပရောင်းချမှုအချိုး</span><span class="eng"> Export
+                                            class="mm">ပြည်ပရောင်းချမှု/ ဝန်ဆောင်မှုအချိုး</span><span class="eng"> Export
                                             market sales / Total sales (%) </span></label>
                                     <input type="number" name="foreignBusinessRatio"
                                         class="form-control mt-2 foreignBusinessRatio"
@@ -1026,6 +1026,12 @@
                                                                     class="eng">Email</span>
                                                             </th>
                                                             <th class="sorting">
+                                                                <span class="mm">နိုင်ငံသား</span><span class="eng">Nationality</span>
+                                                            </th>
+                                                            <th class="sorting">
+                                                                <span class="mm">မှတ်ပုံတင်နံပတ်/ပတ်စ်ပို့</span><span class="eng">NRC/Passport</span>
+                                                            </th>
+                                                            <th class="sorting">
                                                                 <span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာ</span> <span
                                                                     class="eng">Local/Foreign Address In Details</span>
                                                             </th>
@@ -1108,7 +1114,7 @@
                             <h3 class="text-center "><span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span><span
                                     class="eng">Capital</span></h3>
                             <div class="row mt-3">
-                                <h5> <span class="mm">ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှု</span> <span
+                                <h5> <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span> <span
                                         class="eng">Capital Contribution</span> </h5>
                                 <div class="col-4 ">
                                     <fieldset class="form-group">
@@ -1210,7 +1216,7 @@
                                                 <td> <span class="mm">ငွေသား </span> <span class="eng">Cash</span>
                                                 </td>
                                                 <td class="d-flex">
-                                                    <input type="number" name="cashLocal" class="form-control me-2"
+                                                    <input type="text" name="cashLocal" class="form-control me-2"
                                                         step="any" min="0"
                                                         value="{{ $profile->capital->cashLocal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1225,7 +1231,7 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex">
-                                                        <input type="number" name="cashForeign"
+                                                        <input type="text" name="cashForeign"
                                                             class="form-control me-2" step="any" min="0"
                                                             value="{{ $profile->capital->cashForeign }}"
                                                             {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1244,7 +1250,7 @@
                                                 <td> <span class="mm">ချေးငွေ</span> <span class="eng">Loan</span>
                                                 </td>
                                                 <td class="d-flex">
-                                                    <input type="number" name="loanLocal" class="form-control me-2"
+                                                    <input type="text" name="loanLocal" class="form-control me-2"
                                                         step="any" min="0"
                                                         value="{{ $profile->capital->loanLocal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1259,7 +1265,7 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex">
-                                                        <input type="number" name="loanForeign"
+                                                        <input type="text" name="loanForeign"
                                                             class="form-control me-2" step="any" min="0"
                                                             value="{{ $profile->capital->loanForeign }}"
                                                             {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1308,14 +1314,14 @@
                                             <tr>
                                                 <td> <span class="mm">ငွေသား </span> <span class="eng">Cash and
                                                         Equivalents</span> </td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="cashMMK" value="{{ $profile->capital->cashMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="cashUSD" value="{{ $profile->capital->cashUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td class="d-flex">
-                                                    <input type="number" class="form-control " min="0"
+                                                    <input type="text" class="form-control " min="0"
                                                         name="cashTotal" value="{{ $profile->capital->cashTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <select class="form-control currencyCapital" style="width: 30%"
@@ -1331,13 +1337,13 @@
                                             <tr>
                                                 <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span
                                                         class="eng"> Machinery and Equipment</span></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="machineMMK" value="{{ $profile->capital->machineMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="machineUSD" value="{{ $profile->capital->machineUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class="d-flex"><input type="number" class="form-control "
+                                                <td class="d-flex"><input type="text" class="form-control "
                                                         min="0" name="machineTotal"
                                                         value="{{ $profile->capital->machineTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1354,13 +1360,13 @@
                                             <tr>
                                                 <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span
                                                         class="eng"> Raw Materials</span></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="rawMMK" value="{{ $profile->capital->rawMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="rawUSD" value="{{ $profile->capital->rawUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="number" class="form-control "
+                                                <td class='d-flex'><input type="text" class="form-control "
                                                         min="0" name="rawTotal"
                                                         value="{{ $profile->capital->rawTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1377,15 +1383,15 @@
                                             <tr>
                                                 <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
                                                         class="eng">Construction Materials</span> </td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="constructionMMK"
                                                         value="{{ $profile->capital->constructionMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="constructionUSD"
                                                         value="{{ $profile->capital->constructionUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="number" class="form-control "
+                                                <td class='d-flex'><input type="text" class="form-control "
                                                         min="0" name="constructionTotal"
                                                         value="{{ $profile->capital->constructionTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1402,13 +1408,13 @@
                                             <tr>
                                                 <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span
                                                         class="eng">Vehicles</span> </td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="vehicleMMK" value="{{ $profile->capital->vehicleMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="vehicleUSD" value="{{ $profile->capital->vehicleUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="number" class="form-control "
+                                                <td class='d-flex'><input type="text" class="form-control "
                                                         min="0" name="vehicleTotal"
                                                         value="{{ $profile->capital->vehicleTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1425,13 +1431,13 @@
                                             <tr>
                                                 <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span>
                                                     <span class="eng">Land and Building</span></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="buildingMMK" value="{{ $profile->capital->buildingMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="buildingUSD" value="{{ $profile->capital->buildingUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="number" class="form-control "
+                                                <td class='d-flex'><input type="text" class="form-control "
                                                         min="0" name="buildingTotal"
                                                         value="{{ $profile->capital->buildingTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1448,15 +1454,15 @@
                                             <tr>
                                                 <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
                                                         class="eng">Furniture and Fixtures</span> </td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="furnitureMMK"
                                                         value="{{ $profile->capital->furnitureMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="furnitureUSD"
                                                         value="{{ $profile->capital->furnitureUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="number" class="form-control "
+                                                <td class='d-flex'><input type="text" class="form-control "
                                                         min="0" name="furnitureTotal"
                                                         value="{{ $profile->capital->furnitureTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1475,17 +1481,17 @@
                                                         ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့်
                                                         စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                                         (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
-                                                        class="eng">Itellectual property rights under any laws</span>
+                                                        class="eng">Value of license, intellectual property, industrial design, trade make, patent, technical know-how and etc.</span>
                                                 </td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="intellectualUSD"
                                                         value="{{ $profile->capital->intellectualUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="number" class="form-control " min="0"
+                                                <td><input type="text" class="form-control " min="0"
                                                         name="intellectualMMK"
                                                         value="{{ $profile->capital->intellectualMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="number" class="form-control "
+                                                <td class='d-flex'><input type="text" class="form-control "
                                                         min="0" name="intellectualTotal"
                                                         value="{{ $profile->capital->intellectualTotal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1517,17 +1523,17 @@
                                                 @foreach ($profile->other_capital as $result)
                                                     <tr>
                                                         <td>{{ $result->description }} </td>
-                                                        <td><input type="number" class="form-control " min="0"
+                                                        <td><input type="text" class="form-control " min="0"
                                                                 value="{{ $result->otherMMK }}"
                                                                 name="otherCapitalMMK{{ $result->id }}"
                                                                 {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                        <td><input type="number" class="form-control " min="0"
+                                                        <td><input type="text" class="form-control " min="0"
                                                                 value="{{ $result->otherUSD }}"
                                                                 name="otherCapitalUSD{{ $result->id }}"
                                                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                         </td>
                                                         <td class="d-flex">
-                                                            <input type="number" class="form-control " min="0"
+                                                            <input type="text" class="form-control " min="0"
                                                                 value="{{ $result->otherTotal }}"
                                                                 name="otherCapitalTotal{{ $result->id }}"
                                                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1665,7 +1671,7 @@
                                 </div>
                             </div>
 
-                            <div class="row">
+                            {{-- <div class="row">
                                 <div class="col-md-12 mt-3">
                                     <b><span class="mm">ပေးပို့သူအချက်အလက်
                                         </span><span class="eng"> Transfer Information
@@ -1707,7 +1713,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div>
                                 <p class="text-danger">
                                     <span class="eng">Have you ever invested before?</span>
@@ -2135,7 +2141,7 @@
                                                                             class="eng"> Land/Building Lease Rate (Per
                                                                             Year)</span></label> <b
                                                                         class="text-danger">*</b>
-                                                                    <input type="number" class="form-control mt-2"
+                                                                    <input type="text" class="form-control mt-2"
                                                                         name="landLeasePriceYear"
                                                                         id="landLeasePriceYear">
                                                                 </fieldset>
@@ -2353,12 +2359,12 @@
                             </div>
                             <div class="row p-3" id="permitLandDiv">
                                 <label>
-                                    <span class="">
+                                    <span class="mm">
                                         Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">**
                                             မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small>
                                     </span>
                                     <span class="eng">
-
+                                        Detail Information of Place(s) of Investment Project that will be doscribed on the Permit/ Endorsement If the place(s) of Investment project is carried out on more than one plot, please describe all the plot numbers in order
                                     </span>
                                 </label>
                                 <textarea name="permitLand" class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->permit_land->LandName }}</textarea>
@@ -2549,7 +2555,7 @@
                                 <h6 class="mt-2">
                                     <b>
                                         <span class="mm">၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</span>
-                                        <span class="eng">Census to be appointed annually in 10 years</span>
+                                        <span class="eng">10 years Employment Plan</span>
                                     </b>
                                 </h6>
                                 <table class="table table-bordered nowrap mt-3" id="EmpTbl" style="width: 100%">
@@ -2769,7 +2775,7 @@
                                 <h6 class="mt-2">
                                     <b>
                                         <span class="mm">လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</span>
-                                        <span class="eng">Currently employed foreign employees</span>
+                                        <span class="eng">Appointed Expatriates</span>
                                     </b>
                                 </h6>
                                 <button type="button"
@@ -3019,9 +3025,9 @@
                                             တင်သွင်းသည့်နိုင်ငံ</span></th>
                                     <th><span class="eng">Machine Type</span><span class="mm">
                                             စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Import Qty</span><span class="mm">
+                                    <th><span class="eng">Imported Qty</span><span class="mm">
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Import Amount</span><span class="mm">
+                                    <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
@@ -3059,9 +3065,9 @@
                                             တင်သွင်းသည့်နိုင်ငံ</span></th>
                                     <th><span class="eng">Machine Type</span><span class="mm">
                                             စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Import Qty</span><span class="mm">
+                                    <th><span class="eng">Imported Qty</span><span class="mm">
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Import Amount</span><span class="mm">
+                                    <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
@@ -3096,9 +3102,9 @@
                                             တင်သွင်းသည့်နိုင်ငံ</span></th>
                                     <th><span class="eng">Machine Type</span><span class="mm">
                                             စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Import Qty</span><span class="mm">
+                                    <th><span class="eng">Imported Qty</span><span class="mm">
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Import Amount</span><span class="mm">
+                                    <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
@@ -3332,7 +3338,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
-                            <input type="number" class="form-control unitPrice" name="unitPrice" required
+                            <input type="text" class="form-control unitPrice" name="unitPrice" required
                                 min="0" step="any">
                         </div>
                     </div>
@@ -3356,7 +3362,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
-                            <input type="number" class="form-control qty" name="qty" required min="0"
+                            <input type="text" class="form-control qty" name="qty" required min="0"
                                 step="any" id="mQty" onchange="checkImportQty()">
                         </div>
                         <div class="col-md-6">
@@ -3402,7 +3408,7 @@
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
                                     Quantity</span></label>
-                            <input type="number" class="form-control importQty" name="importQty" required
+                            <input type="text" class="form-control importQty" name="importQty" required
                                 min="0" step="any" id="mImportQty" onchange="checkImportQty()">
                             <small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက်
                                 ကျော်လွန်၍မရပါ။</small>
@@ -3411,14 +3417,14 @@
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
                                     Price</span></label>
-                            <input type="number" class="form-control importPrice" name="importPrice" required
+                            <input type="text" class="form-control importPrice" name="importPrice" required
                                 min="0" step="any">
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported
                                     Amount</span></label>
-                            <input type="number" class="form-control importAmt" name="importAmt" required
+                            <input type="text" class="form-control importAmt" name="importAmt" required
                                 min="0" step="any" readonly>
                         </div>
                     </div>
@@ -3500,7 +3506,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
-                            <input type="number" class="form-control unitPrice1" name="unitPrice1" required
+                            <input type="text" class="form-control unitPrice1" name="unitPrice1" required
                                 min="0" step="any">
                         </div>
                     </div>
@@ -3524,7 +3530,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
-                            <input type="number" class="form-control qty1" name="qty1" required min="0"
+                            <input type="text" class="form-control qty1" name="qty1" required min="0"
                                 step="any" id="rawQty" onchange="checkRawImportQty()">
                         </div>
                         <div class="col-md-6">
@@ -3566,7 +3572,7 @@
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
                                     Quantity</span></label>
-                            <input type="number" class="form-control importQty1" name="importQty" required
+                            <input type="text" class="form-control importQty1" name="importQty" required
                                 min="0" step="any" id="rawImportQty" onchange="checkRawImportQty()">
                             <small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက်
                                 ကျော်လွန်၍မရပါ။</small>
@@ -3575,7 +3581,7 @@
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
                                     class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
                                     Price</span></label>
-                            <input type="number" class="form-control importPrice1" name="importPrice" required
+                            <input type="text" class="form-control importPrice1" name="importPrice" required
                                 min="0" step="any">
                         </div>
                         <div class="col-md-4">
@@ -3681,7 +3687,7 @@
                     <div class="form-group col-md-3 mt-1">
                         <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                             <span class="eng">MIC Approved Quantity</span> </label>
-                        <input type="number" class="form-control mmQty" name="mmQty" min="0">
+                        <input type="text" class="form-control mmQty" name="mmQty" min="0">
                     </div>
                     <div class="col-md-3 form-group">
                         <div class="row">
@@ -3691,7 +3697,7 @@
                                 <span class="eng">Increased Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input type="number" class="form-control mmIncList" name="mmIncreaseList"
+                                <input type="text" class="form-control mmIncList" name="mmIncreaseList"
                                     min="0">
                             </div>
 
@@ -3709,7 +3715,7 @@
                                 </select>
                             </div>
                             <div class="col-md-9 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input type="number" class="form-control mmAmount" name="mmAmount" min="0">
+                                <input type="text" class="form-control mmAmount" name="mmAmount" min="0">
                             </div>
                         </div>
                     </div>
@@ -3720,7 +3726,7 @@
                                 <span class="eng">Appointed Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input type="number" class="form-control mmPermitList" name="mmPermitList"
+                                <input type="text" class="form-control mmPermitList" name="mmPermitList"
                                     min="0">
                             </div>
 
@@ -3736,7 +3742,7 @@
                     <div class="form-group col-md-3 mt-1">
                         <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                             <span class="eng">MIC Approved Quantity </span> </label>
-                        <input class="form-control forQty" type="number" name="forQty" min="0">
+                        <input class="form-control forQty" type="text" name="forQty" min="0">
                     </div>
                     <div class="col-md-3 form-group">
                         <div class="row">
@@ -3746,7 +3752,7 @@
                                 <span class="eng">Increased Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input type="number" class="form-control forIncList" name="forIncreaseList"
+                                <input type="text" class="form-control forIncList" name="forIncreaseList"
                                     min="0">
                             </div>
                         </div>
@@ -3763,7 +3769,7 @@
                                 </select>
                             </div>
                             <div class="col-md-9" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control forAmount" type="number" name="forAmount"
+                                <input class="form-control forAmount" type="text" name="forAmount"
                                     min="0">
                             </div>
                         </div>
@@ -3774,7 +3780,7 @@
                                 </span>
                                 <span class="eng">Appointed Employees </span></label>
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input type="number" class="form-control forPermitList" name="forPermitList"
+                                <input type="text" class="form-control forPermitList" name="forPermitList"
                                     min="0">
                             </div>
 
@@ -3918,14 +3924,14 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">အရေအတွက်</span><span class="eng">Number of
                                         Share</span></label>
-                                <input type="number" class="form-control shareQty mt-2" name="shareQty">
+                                <input type="text" class="form-control shareQty mt-2" name="shareQty">
                             </fieldset>
                         </div>
                         <div class="col-6">
                             <fieldset class="form-group">
                                 <label><span class="mm">ရှယ်ယာအချိုး</span><span class="eng">Share Ratio
                                     </span></label>
-                                <input type="number" class="form-control shareRatio  mt-2" name="shareRatio">
+                                <input type="text" class="form-control shareRatio  mt-2" name="shareRatio">
                             </fieldset>
                         </div>
                     </div>
@@ -3956,12 +3962,38 @@
                                 </select>
                             </fieldset>
                         </div>
-
+                        <div class="col-3 mt-3">
+                            <fieldset class="form-group totalForm">
+                                <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In Cash</span></label>
+                                <input type="text" class="form-control amout" id="InCash">
+                            </fieldset>
+                        </div>
+                        <div class="col-3 mt-3">
+                            <fieldset class="form-group totalForm">
+                                <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In Kind</span></label>
+                                <input type="text" class="form-control amout" id="InKind">
+                            </fieldset>
+                        </div>
+                        <div class="col-3 mt-3">
+                            <fieldset class="form-group totalForm">
+                                <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span class="eng">Loan</span></label>
+                                <input type="text" class="form-control amout" id="Loan">
+                            </fieldset>
+                        </div>
+                        <div class="col-3 mt-3">
+                            <fieldset class="form-group ">
+                                <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံမှု</span><span class="eng">Total</span></label>
+                                <input type="text" class="form-control total" readonly id="Total">
+                            </fieldset>
+                        </div>
+                        <div class="mt-2">
+                            <p class="float-end text-danger" id="overText" style="font-size: 0.8rem;"></p>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary add_shareHolder">Save changes</button>
+                    <button type="button" class="btn btn-primary add_shareHolder" id="button100">Save changes</button>
                 </div>
             </div>
         </div>
@@ -4071,6 +4103,23 @@
                             <input type="email" class="form-control directorEmail" name="directorEmail">
                         </fieldset>
                     </div>
+                    <div class="col-6 form-group mt-2">
+                        <fieldset class="form-group">
+                            <label><span class="mm">နိုင်ငံသား</span><span class="eng">Nationality</span></label>
+                            <select class="form-control directorNationality" name="directorNationality">
+                                <option value="">Select</option>
+                                @foreach ($nationality as $result)
+                                    <option value="{{ $result->NationalityName }}">{{ $result->NationalityName }}</option>
+                                @endforeach
+                            </select>
+                        </fieldset>
+                    </div>
+                    <div class="col-6 form-group mt-2">
+                        <fieldset class="form-group">
+                            <label><span class="mm">မှတ်ပုံတင်နံပတ်/ပတ်စ်ပို့</span><span class="eng">NRC/Passport</span></label>
+                            <input type="email" class="form-control directorNrcandPass" name="directorNrcandPass">
+                        </fieldset>
+                    </div>
                     <div class="col-12 form-group mt-3">
                         <fieldset class="form-group">
                             <label><span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာအပြည့်အစုံ</span><span class="eng">
@@ -4126,7 +4175,7 @@
                     <div class="col-6 form-group mt-3">
                         <fieldset class="form-group">
                             <label><span class="mm">ဧရိယာ</span><span class="eng">Area</span></label>
-                            <input type="number" step="any" class="form-control buildingArea">
+                            <input type="text" step="any" class="form-control buildingArea">
                         </fieldset>
                     </div>
 
@@ -4282,7 +4331,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">ပမာဏ(အမေရိကန်ဒေါ်လာ)</span> <span class="eng">Amount
                                             (In USD)</span></label>
-                                    <input type="number" class="form-control" name="amount">
+                                    <input type="text" class="form-control" name="amount">
                                 </fieldset>
                             </div>
                         </div>
@@ -4338,26 +4387,34 @@
 
                         </div>
                         <div class="row mt-3">
-                            <div class="col-4 form-group ">
+                            <div class="col-3 form-group ">
                                 <fieldset class="form-group">
                                     <label><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="eng">Name of
                                             Lender</span></label>
                                     <input type="text" class="form-control " name="loanOrg">
                                 </fieldset>
                             </div>
-                            <div class="col-4 form-group ">
+                           
+                            <div class="col-3 form-group ">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ချေးငွေပမာဏ</span> <span class="eng">Loan
-                                            Amount</span></label>
-                                    <input type="number" class="form-control " name="loanAmount">
+                                    <label><span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate
+                                            per annum</span></label>
+                                    <input type="text" class="form-control " name="loanInterest">
                                 </fieldset>
                             </div>
                             <div class="col-4 form-group ">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate
-                                            per annum</span></label>
-                                    <input type="number" class="form-control " name="loanInterest">
+                                    <label><span class="mm">ချေးငွေပမာဏ</span> <span class="eng">Loan
+                                            Amount</span></label>
+                                    <input type="text" class="form-control " name="loanAmount">
                                 </fieldset>
+                            </div>
+                            <div class="col-2 form-group mt-3">
+                                <select class="form-control mt-2 form-select" id="reinvestCurrency">
+                                    @foreach ($currencies as $val)
+                                        <option value="{{ $val->id }}">{{ $val->type }}</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                         <div class="mt-3">
@@ -4549,13 +4606,13 @@
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
                                         class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
-                                <input type="number" class="form-control Pqty" name="Pqty" required
+                                <input type="text" class="form-control Pqty" name="Pqty" required
                                     min="0" step="any">
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
                                         class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
-                                <input type="number" class="form-control PunitPrice" name="PunitPrice" required
+                                <input type="text" class="form-control PunitPrice" name="PunitPrice" required
                                     min="0" step="any">
                             </div>
                         </div>
@@ -4563,7 +4620,7 @@
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
                                         class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
-                                <input type="number" class="form-control PTotal" name="PTotal" readonly>
+                                <input type="text" class="form-control PTotal" name="PTotal" readonly>
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
@@ -4885,7 +4942,7 @@
                                     class="mm"> လက်ရှိလစာ </label>
                                 <div class="mt-2 row">
                                     <div class="col-9">
-                                        <input type="number" id="empSalary" class="form-control"
+                                        <input type="text" id="empSalary" class="form-control"
                                             name="currentSalary" min="0">
                                     </div>
                                     <div class="col-3">
@@ -4916,13 +4973,13 @@
                         </div>
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6 ">
-                                <label for="empApprovalLetter"><span class="eng"> Comission Approval Letter No.
+                                <label for="empApprovalLetter"><span class="eng"> MIC Approval Letter No.
                                     </span><span class="mm "> ကော်မရှင်ခွင့်ပြုစာ အမှတ် </span></label>
                                 <input type="text" id="empApprovalLetter" class="form-control mt-2"
                                     name="approveLetterNo">
                             </div>
                             <div class="col-md-6 ">
-                                <label for="comission-approval-date"><span class="eng">Comission Approval
+                                <label for="comission-approval-date"><span class="eng">MIC Approval
                                         Date</span><span class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
                                 <input type="date" onchange="workDurationApproveDate()" class="form-control mt-2"
                                     id="comission-approval-date" name="approveDate">
@@ -5047,7 +5104,7 @@
                             <label class="form-check-label" for="taxNo"> No </label>
                         </div>
                     </div>
-                    <div class="row mt-3 d-none" id="taxExemptDiv">
+                    {{-- <div class="row mt-3 d-none" id="taxExemptDiv">
                         <div class="col-4">
                             <label><span class="eng">Approved budget year</span><span class="mm">ခွင့်ပြုခဲ့သည့်
                                     ဘဏ္ဍာနှစ်</span></label>
@@ -5094,7 +5151,7 @@
                                 @endforeach
                             </select>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -5855,10 +5912,10 @@
                 `
 			<tr id='dynamic-attach-input-${i}'>
 				<td><input type="text" class="form-control "  name="otherDescription[]" > </td>
-				<td><input type="number" class="form-control " min="0" name="otherMMK[]" ></td>
-				<td><input type="number" class="form-control " min="0" name="otherUSD[]" ></td>
+				<td><input type="text" class="form-control " min="0" name="otherMMK[]" ></td>
+				<td><input type="text" class="form-control " min="0" name="otherUSD[]" ></td>
 				<td class="d-flex">
-					<input type="number" class="form-control " min="0" name="otherTotal[]" >
+					<input type="text" class="form-control " min="0" name="otherTotal[]" >
 				<button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td> 
 			</tr>
 			`);
@@ -6069,11 +6126,11 @@
 
             $('#investmentForm').on('change', function() {
                 let investmentFormValue = $('#investmentForm').val()
-                if (investmentFormValue == 1) {
+                if (investmentFormValue == 4) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 2) {
+                if (investmentFormValue == 6) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
@@ -6081,11 +6138,38 @@
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 3) {
+                if (investmentFormValue == 7) {
+                    $("#RomcDiv").show(500);
+                    $("#RofiDiv").show(500);
+                }
+                if (investmentFormValue == 8) {
                     $("#RomcDiv").show(500);
                     $("#RofiDiv").show(500);
                 }
             });
         });
+    </script>
+    <script>
+        $('.totalForm').on('input','.amout', function () {
+            var totalSum = 0;
+            $('.totalForm .amout').each(function(){
+                var inputValue = $(this).val();
+                if($.isNumeric(inputValue)){
+                    totalSum += parseFloat(inputValue);
+                }
+            });
+            $('#Total').val(totalSum + '%');
+            let totalValue = $('#Total').val();
+            let str = totalValue.replace("%", "");
+            let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
+            if (str > 100 ) {
+               $('#overText').html(Over100);
+               $('#button100').prop('disabled', false);
+            }else{
+                console.log("Lower the 100");
+                $('#overText').html('');
+            }
+        });
+        
     </script>
 @endsection

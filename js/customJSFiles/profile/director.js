@@ -18,6 +18,8 @@ $(document).ready(function () {
 									<td>'+item.name+'</td>\
 									<td>'+item.phone+'</td>\
 									<td>'+item.email+'</td>\
+									<td>'+item.nationality+'</td>\
+									<td>'+item.nrcandpassport+'</td>\
 									<td>'+item.address+'</td>\
 									<td><button class="btn btn-danger delete_director btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>');
@@ -59,12 +61,16 @@ $(document).ready(function () {
 
 			// diretor add
 			$('.addDirector').click(function (e) { 
+				// console.log($('.directorNationality').val());
 				e.preventDefault();
 				var data = {
 					'name':$('.directorName').val(),
 					'phone':$('.directorPhone').val(),
 					'email':$('.directorEmail').val(),
 					'address':$('.directorAddress').val(),
+					'nationality':$('.directorNationality').val(),
+					'nrcandpassport':$('.directorNrcandPass').val()
+
 				};
 				console.log(data);
 				$.ajaxSetup({
