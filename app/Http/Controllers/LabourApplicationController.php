@@ -148,6 +148,12 @@ class LabourApplicationController extends Controller
         $file6->move($upload_path6, $name6);
         $PledgeAllegiance = '/pledge_of_allegiance/' . $name6;
 
+        $file7 = $request->file('TaxReturns');
+        $upload_path7 = public_path() . '/tax_returns/';
+        $name7 = Str::random(40) . 'TaxReturnsAttach' . time() . '.' . $file7->getClientOriginalExtension();
+        $file7->move($upload_path7, $name7);
+        $TaxReturns = '/tax_returns/' . $name7;
+
         // dd($agreement);
 
 

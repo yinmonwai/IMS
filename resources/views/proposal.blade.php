@@ -17,6 +17,18 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
     <style>
+        .profile-attach{
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        .attach-section{
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+        .btn-danger:hover{
+            background: red;
+        }
+
         .selectpicker {
             width: 300px !important;
         }
@@ -2857,10 +2869,13 @@
                     </div>
                     <div id="attachment" class="tabcontent">
                         <div class="container ">
-                            <h3 class="text-center "><span class="mm">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</span><span
-                                    class="eng">Attachments</span></h3>
+                            <h3 class="text-center">
+                                <span class="mm">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</span>
+                                <span class="eng">Attachments</span>
+                            </h3>
                         </div>
-                        <div class="row mt-2 {{ $profile->status == 2 ? 'd-none' : '' }}">
+
+                        {{-- <div class="row mt-2 {{ $profile->status == 2 ? 'd-none' : '' }}">
                             <div class="col-6 form-group ">
                                 <fieldset class="form-group">
                                     <label><span class="mm">MIC ထောက်ခံချက် <span class="text-danger"
@@ -2920,45 +2935,380 @@
                                         name="updatedMachine">
                                 </fieldset>
                             </div>
-                        </div>
-                        <hr>
-                        <div class="row mt-2">
-                            <label for="">
-                                <h4 class="fw-bold">
-                                    <span class="eng">Labour Attachments</span>
-                                    <span class="mm">အလုပ်သမား ဖိုင်တွဲများ</span>
-                                </h4>
-                            </label>
-                            <div class="col-12 form-group mt-3">
-                                <fieldset class="form-group">
-                                    <label>
-                                        <span class="mm">အဆိုပြုချက်ပါ ပြည်တွင်း/ပြည်ပ ဝန်ထမ်းစာရင်း</span>
-                                        <span class="eng">Proposal Labour List(Local/Foreign)</span>
-                                    </label>
-                                    <input type="file" accept="application/pdf" class="form-control mt-2"
-                                        name="proposalList">
-                                </fieldset>
+                        </div> --}}
+                        <div class="container my-5 {{ $profile->status == 2 ? 'd-none' : '' }}">
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း(ယခင် ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် ပြင်ဆင်ခဲ့သည့် စာရွက်စာတမ်းများ ပူးတွဲဖော်ပြရန်)</span>
+                                            <span class="eng">Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="permit_attach">
+                                    </fieldset>
+                                </div>
                             </div>
-                            <div class="col-12 form-group mt-3">
-                                <fieldset class="form-group">
-                                    <label>
-                                        <span class="mm">တိုးမြှင့်ခွင့်ပြုထားသည့် ပြည်တွင်း/ပြည်ပ
-                                            ဝန်ထမ်းစာရင်း</span>
-                                        <span class="eng">Increased Labour List(Local/Foreign)</span>
-                                    </label>
-                                    <input type="file" accept="application/pdf" class="form-control mt-2"
-                                        name="increaseList">
-                                </fieldset>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား</span>
+                                            <span class="eng">Evidence for Land Ownership</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="land_evidence_attach">
+                                    </fieldset>
+                                </div>
                             </div>
-                            <div class="col-12 form-group mt-3">
-                                <fieldset class="form-group">
-                                    <label>
-                                        <span class="mm">ခန့်ထားပြီး ၀န်ထမ်းအင်အားစာရင်း</span>
-                                        <span class="eng">Appointed Labour List(Local/Foreign)</span>
-                                    </label>
-                                    <input type="file" accept="application/pdf" class="form-control mt-2"
-                                        name="appointedList">
-                                </fieldset>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">အဆိုပြုချက်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span>
+                                            <span class="eng">Investment Plan (as per proposal)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="investment_plan_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ထားသည့် ရင်းနှီးမြှုပ်နှံမှုပုံစံ (ကော်မရှင်ခွင့်ပြုပြီး)</span>
+                                            <span class="eng">Revised Investment Plan approved by MIC</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="investment_plan_approved_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">မူလအဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်း</span>
+                                            <span class="eng">Machinery List (as per proposal)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="machinery_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ပြင်ဆင်စက်ပစ္စည်းစာရင်း (ရှိပါက)</span>
+                                            <span class="eng">Amendment of Machinery List (if applicable)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="amend_machinery_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် စက်ပစ္စည်းစာရင်း (ကော်မရှင်ခွင့်ပြုပြီး)</span>
+                                            <span class="eng">Updated Machinery List approved by MIC</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_machinery_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">စက်ပစ္စည်းလက်ကျန်စာရင်း (ကော်မရှင်မှ ခွင့်ပြုခဲ့သည့် စာအမှတ်၊ ရက်စွဲများ ဖော်ပြပေးရန်)</span>
+                                            <span class="eng">Balance of Machinery List (which must include MIC approval letter number and date)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="balance_machinery_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">မူလအဆိုပြချက်ပါကုန်ကြမ်းပစ္စည်းစာရင်း</span>
+                                            <span class="eng">Raw Material List (as per proposal)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="raw_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ပြင်ဆင်ကုန်ကြမ်းပစ္စည်းစာရင်း (ရှိပါက)</span>
+                                            <span class="eng">Amendment of Raw Material List (if applicable)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="amend_raw_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ကုန်ကြမ်းပစ္စည်းစာရင်း (ကော်မရှင်ခွင့်ပြုပြီး)</span>
+                                            <span class="eng">Updated Raw Material List approved by MIC</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_raw_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ကုန်ကြမ်းပစ္စည်း လက်ကျန်စာရင်း (ကော်မရှင်မှ ခွင့်ပြုခဲ့သည့် စာအမှတ်၊ ရက်စွဲများဖော်ပြပေးရန်)</span>
+                                            <span class="eng">Balance of Raw Material List (which must include MIC approval letter number and date)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="balance_raw_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">မူလအဆိုပြုချက်ပါ ‌ဆောက်လုပ်ရေးပစ္စည်းစာရင်း</span>
+                                            <span class="eng">Construction Material List (as per proposal)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="construction_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ပြင်ဆင်ဆောက်လုပ်ရေးပစ္စည်းစာရင်း (ရှိပါက)</span>
+                                            <span class="eng">Amendment of Construction Material List (if applicable)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="amend_constrction_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ဆောက်လုပ်ရေးပစ္စည်းစာရင်း (ကော်မရှင်ခွင့်ပြုပြီး)</span>
+                                            <span class="eng">Updated Construction Material List approvd by MIC</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_construction_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ဆောက်လုပ်ရေးပစ္စည်း လက်ကျန်စာရင်း (ကော်မရှင်မှ ခွင့်ပြုခဲ့သည့် စာအမှတ်၊ ရက်စွဲများဖော်ပြပေးရန်)</span>
+                                            <span class="eng">Balance of Construction List (which must include MIC approval letter number and date)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="balance_construction_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">စီးပွားဖြစ်စတင်သောနေ့အဖြစ် သတ်မှတ်ကြောင်းခွင့်ပြုစာ</span>
+                                            <span class="eng">Letter for commencement date of commercial operation</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="commencement_date_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">လုပ်ငန်းတည်ဆောက်ရေးကာလတိုးမြှင့်ခွင့်ပြုစာ</span>
+                                            <span class="eng">Letter for extension of construction period</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="construction_extension_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်လုပ်ငန်းဆောင်ရွက်မှုအစီရင်ခံစာ (ပုံစံ-၁၀)</span>
+                                            <span class="eng">Updated Quarterly Report (Form 10)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_quarterly_report_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းထားရှိမှု အထောက်အထား (ရှိပါက)</span>
+                                            <span class="eng">Temporary Suspension letter of Investment project (if applicable)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="temporary_suspension_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">အဆိုပြုချက်ပါ ပြည်တွင်း/ပြည်ပဝန်ထမ်းစာရင်း</span>
+                                            <span class="eng">List of employment (as per proposal)</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="employment_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">တိုးမြှင့်ခွင့်ပြုထားသည့် ပြည်တွင်း/ပြည်ပဝန်ထမ်းစာရင်း</span>
+                                            <span class="eng">Increased list of employment approved by MIC</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="increased_employment_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row profile-attach">
+                                <div class="col-12 form-group">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ခန့်ထားပြီး ပြည်တွင်း/ပြည်ပဝန်ထမ်းစာရင်း</span>
+                                            <span class="eng">Appointed List of employment</span>
+                                        </label>
+                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="appointed_employment_list_attach">
+                                    </fieldset>
+                                </div>
+                            </div>
+
+                            <div class="attach-section">
+                                <div class="profile-attach" id="license-dynamic-attach-area">
+                                    <p class="mb-1 fw-bold">
+                                        <span class="mm">သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ</span>
+                                        <span class="eng">Licenses/permit issued by relevant ministries</span>
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="button" onclick="addDynamicAttach('license-dynamic-attach-area', 'license')" id="dynamic-attach-add-more-btn" class="btn btn-outline-green">+ Add More</button>
+                                </div>
+                            </div>
+
+                            <div class="attach-section">
+                                <p class="fw-bold">
+                                    <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ စာချုပ်များ</span>
+                                    <span class="eng">Agreements concerning with Investment Project</span>
+                                </p>
+                                <div class="row profile-attach">
+                                    <div class="col-12 form-group">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">မြေငှားရမ်းမှုသဘောတူစာချုပ်</span>
+                                                <span class="eng">Land Lease Agreement</span>
+                                            </label>
+                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="land_lease_agreement_attach">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="row profile-attach">
+                                    <div class="col-12 form-group">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ထုတ်လုပ်မှုအပေါ် ခွဲဝေခံစားရေးစာချုပ်</span>
+                                                <span class="eng">Product Sharing Contract (PSC)</span>
+                                            </label>
+                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="product_sharing_contract_attach">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="row profile-attach">
+                                    <div class="col-12 form-group">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖက်စပ်သဘောတူစာချုပ်</span>
+                                                <span class="eng">Joint Venture Agreement (JV)</span>
+                                            </label>
+                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="joint_venture_agreement_attach">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="row profile-attach">
+                                    <div class="col-12 form-group">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖက်စပ်လုပ်ငန်းဆောင်ရွက်မှု သဘောတူညီချက်စာချုပ်</span>
+                                                <span class="eng">Joint Operation Agreement (JOA)</span>
+                                            </label>
+                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="joint_operation_agreement_attach">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="row profile-attach">
+                                    <div class="col-12 form-group">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">တည်ဆောက်၊ လုပ်ဆောင်၊ လွှဲပြောင်းခြင်းဆိုင်ရာ သဘောတူစာချုပ်</span>
+                                                <span class="eng">Build, Operate and Transfer Agreement (BOT)</span>
+                                            </label>
+                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="transfer_agreement_attach">
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="profile-attach" id="contract-dynamic-attach-area">
+                                    <p class="mb-1 fw-bold">
+                                        <span class="mm">အခြားစာချုပ်များ</span>
+                                        <span class="eng">Other Contracts</span>
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="button" onclick="addDynamicAttach('contract-dynamic-attach-area', 'contract')" id="dynamic-attach-add-more-btn" class="btn btn-outline-green">+ Add More</button>
+                                </div>
+                            </div>
+
+
+                            <div class="attach-section">
+                                <div class="profile-attach" id="other-dynamic-attach-area">
+                                    <p class="mb-1 fw-bold">
+                                        <span class="mm">အခြားဖိုင်တွဲများ</span>
+                                        <span class="eng">Other Attachments</span>
+                                    </p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <button type="button" onclick="addDynamicAttach('other-dynamic-attach-area', 'other')" id="dynamic-attach-add-more-btn" class="btn btn-outline-green">+ Add More</button>
+                                </div>
                             </div>
                         </div>
                         <hr>
@@ -5163,6 +5513,37 @@
 
     {{-- modal end --}}
     <br>
+    <script>
+        var i = 0;
+        const dynamicAttachAddMoreBtn = document.getElementById("dynamic-attach-add-more-btn");
+
+        function addDynamicAttach(area, prefix){
+            const dynamicAttachArea = document.getElementById(area);
+
+            dynamicAttachArea.insertAdjacentHTML("beforeend", 
+            `
+            <div class="row my-3" id='${prefix}-dynamic-attach-input-${i}'>
+                <div class="col-md-5">
+                    <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                </div>
+                <div class="col-md-5">
+                    <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                </div>
+                <div class="col-md-2">
+                    <button type='button' onclick="deleteDyanmicAttach('${area}', '${prefix}-dynamic-attach-input-${i}')" class="btn btn-danger">Delete</button>
+                </div>
+            </div>
+            `);
+
+            i++;
+            // dynamicAttachAddMoreBtn.scrollIntoView();
+        }
+
+        function deleteDyanmicAttach(area, id){
+            const dynamicAttachArea = document.getElementById(area);
+            dynamicAttachArea.removeChild(document.getElementById(id));
+        }
+    </script>
     <script type="text/javascript">
         function openCity(evt, cityName) {
             var i, tabcontent, tablinks;
@@ -5588,6 +5969,7 @@
     <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
     <script>
+        
         $(document).ready(function() {
             // $('.comFormOfInvest').change(function (e) { 
             // 	e.preventDefault();
