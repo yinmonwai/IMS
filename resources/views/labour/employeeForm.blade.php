@@ -490,8 +490,12 @@
         </x-employee.employee-form-input-fields-layout>
         
         <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Company Agreement Contract" labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf" id="company_agreement" name="company_agreement" :required="$isEdit ? false : true"/>
+            <x-employee.employee-form-input-field labelEng="Employee Contract" labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf" id="company_agreement" name="company_agreement" :required="$isEdit ? false : true"/>
             <x-employee.employee-form-input-field labelEng="Pledge of Allegiance" labelMM="ကတိဝန်ခံချက်" type="file" accept="application/pdf" id="pledge_allegiance" name="PledgeAllegiance" :required="$isEdit ? false : true"/>
+        </x-employee.employee-form-input-fields-layout>
+
+        <x-employee.employee-form-input-fields-layout>
+            <x-employee.employee-form-input-field labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment" labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား" type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true"/>
         </x-employee.employee-form-input-fields-layout>
         @endif
         @if($isOpening)

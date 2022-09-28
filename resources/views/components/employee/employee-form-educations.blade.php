@@ -13,12 +13,12 @@
     <div class="row mt-4">
         <div class="col-md-6">
             <label for="courseStartDate"><span class="eng">Start Date</span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ)</span></label>
-            <input required type="month" class="mt-3 form-control" name="courseStartDate[]" value="{{$startDate}}" >
+            <input required type="date" class="mt-3 form-control" name="courseStartDate[]" value="{{$startDate}}" >
         </div>
         
         <div class="col-md-6">
             <label for="courseEndDate"><span class="eng">End Date</span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(အထိ)</span></label>
-            <input required type="month" class="mt-3 form-control" name="courseEndDate[]" value="{{$endDate}}" >
+            <input required type="date" class="mt-3 form-control" name="courseEndDate[]" value="{{$endDate}}" >
         </div>
     </div>
 
