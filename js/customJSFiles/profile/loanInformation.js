@@ -9,18 +9,19 @@ $(document).ready(function () {
 					url: loanInfoGet,
 					dataType: "json",
 					success: function (response) {
-						//  console.log(response.director)
+						//  console.log(response);
 						if(response.loanInfo.length !== 0){
 						$('#loanInfoTable').html("");
                         
 						$.each(response.loanInfo, function (key, item) { 
-		
+							console.log(item.currency	);
                             loanInfoTable +=`<tr>
-                                            <td>${item.name}</td>
+											<td>${item.name}</td>
 											<td>${item.LoanInfo}</td>
-                                            <td>${item.LoanOrganization}</td>
+											<td>${item.LoanOrganization}</td>
 											<td>${item.LoanAmount}</td>
-                                            <td>${item.interest}</td>`;
+											<td>${item.interest}</td>
+											<td>${item.currency}</td>`;
                             if(item.LoanAttah == null){
                             loanInfoTable +=`<td>-</td>`;
                                             }

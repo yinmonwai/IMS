@@ -16,6 +16,7 @@ class LoanInformation extends Model
         'LoanAttah',
         'LoanAttahFilSize',
         'LoanAmount',
+        'currency',
         'LoanInfo'
     ];
 

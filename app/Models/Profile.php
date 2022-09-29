@@ -14,7 +14,7 @@ class Profile extends Model
                         'InvestorName','InvestorNationality_id','InvestorPassport','govShareAmt','NRC','formOfInvestment'
                         ,'ParentOrganizationType','ParentRegistrationNo','ParentGovName',
                         'companyType_id','companyStatus_id','ForeginCompany','SmallCompany',
-                        'OfficeAddress','CompanyLogo','CompanyLogoFileSize','investorType','local_sale_ratio','foreign_sale_ratio', 'BusinessTypeDes', 'BusinessSystem', 'phoneNo','emailAddress','status','remark','approved_by','ApproveDate'];
+                        'OfficeAddress','CompanyLogo','CompanyLogoFileSize','investorType','local_sale_ratio','foreign_sale_ratio', 'BusinessTypeDes', 'BusinessSystem', 'phoneNo','emailAddress','status','remark','approved_by','ApproveDate','romc','rofi'];
                
     public function user()
     {

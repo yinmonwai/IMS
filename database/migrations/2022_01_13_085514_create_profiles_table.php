@@ -39,7 +39,7 @@ class CreateProfilesTable extends Migration
             $table->text('InvestorPassport')->nullable();
             $table->text('LocalAddress')->nullable();
             $table->text('ForeignAddress')->nullable();
-
+            
             $table->text('ParentOrganizationType')->nullable();
             $table->text('ParentCompanyName')->nullable();
             $table->text('ParentRegistrationNo')->nullable();

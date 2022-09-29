@@ -21,7 +21,12 @@ $(document).ready(function () {
                     'shareRatio':$('.shareRatio').val(),
                     'shareTotal':$('.shareTotal').val(),
                     'currency_id':$('.currency').val(),
+                    'incash':$('#incash').val(),
+                    'inkind':$('#inkind').val(),
+                    'loan':$('#loan').val(),
+                    'ckltotal':$('#ckltotal').val()
                 };
+                console.log(data);
                 $.ajaxSetup({
                                 headers: {
                                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -33,6 +38,7 @@ $(document).ready(function () {
                     data: data,
                     dataType: "json",
                     success: function (response) {
+                        // console.log(response);
                         if(response.status == 400){
                             $('#errorShareholder').html("");
                             $('#errorShareholder').addClass("alert alert-danger");

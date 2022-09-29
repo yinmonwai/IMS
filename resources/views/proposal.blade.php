@@ -461,14 +461,14 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
                                     <span class="eng">Ratio Of Myanmar Citizen</span></label>
-                                <input type="number" name="Romc" class="form-control romcInput" min="1" max="100">
+                                <input type="number" name="romc" class="form-control romcInput" value="{{ $profile->romc }}" min="1" max="100" {{ $profile->romc == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div class="col-6 mt-3" id="RofiDiv">
                             <fieldset class="form-group">
                                 <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
                                         class="eng">Ratio Of Foreign Investment</span></label>
-                                <input type="number" name="ROFI" class="form-control rofiInput" min="1" max="100">
+                                <input type="number" name="rofi" class="form-control rofiInput" value="{{ $profile->rofi}}" min="1" max="100" {{ $profile->rofi == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                     </div>
@@ -1603,9 +1603,13 @@
                                                                 <span class="mm">ချေးငွေပမာဏ</span> <span
                                                                     class="eng">Loan Amount</span>
                                                             </th>
+                                                           
                                                             <th>
                                                                 <span class="mm">အတိုးနှုန်း</span> <span
                                                                     class="eng">Interest Rate per annum</span>
+                                                            </th>
+                                                            <th>
+                                                                <span class="mm">ငွေကြေး</span><span class="eng">currency</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့်
@@ -4315,25 +4319,25 @@
                         <div class="col-3 mt-3">
                             <fieldset class="form-group totalForm">
                                 <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In Cash</span></label>
-                                <input type="text" class="form-control amout" id="InCash">
+                                <input type="text" class="form-control amout" id="incash" name="incash">
                             </fieldset>
                         </div>
                         <div class="col-3 mt-3">
                             <fieldset class="form-group totalForm">
                                 <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In Kind</span></label>
-                                <input type="text" class="form-control amout" id="InKind">
+                                <input type="text" class="form-control amout" id="inkind" name="inkind">
                             </fieldset>
                         </div>
                         <div class="col-3 mt-3">
                             <fieldset class="form-group totalForm">
                                 <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span class="eng">Loan</span></label>
-                                <input type="text" class="form-control amout" id="Loan">
+                                <input type="text" class="form-control amout" id="loan" name="loan">
                             </fieldset>
                         </div>
                         <div class="col-3 mt-3">
                             <fieldset class="form-group ">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံမှု</span><span class="eng">Total</span></label>
-                                <input type="text" class="form-control total" readonly id="Total">
+                                <input type="text" class="form-control total" readonly id="ckltotal" name="ckltotal">
                             </fieldset>
                         </div>
                         <div class="mt-2">
@@ -4759,10 +4763,11 @@
                                     <input type="text" class="form-control " name="loanAmount">
                                 </fieldset>
                             </div>
-                            <div class="col-2 form-group mt-3">
-                                <select class="form-control mt-2 form-select" id="reinvestCurrency">
+                            <div class="col-2 form-group">
+                                <label ><span class="mm">ငွေကြေး</span><span class="eng">Currency</span></label>
+                                <select class="form-control form-select" id="reinvestCurrency" name="loneCurrency">
                                     @foreach ($currencies as $val)
-                                        <option value="{{ $val->id }}">{{ $val->type }}</option>
+                                        <option value="{{ $val->type }}">{{ $val->type }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -6484,9 +6489,8 @@
 		
         $(document).ready(function() {
             let investmentFormValueO = $('#investmentForm').val()
-            $("#RomcDiv").hide();
-            $("#RofiDiv").hide();
-            if (investmentFormValueO == 3) {
+            console.log(investmentFormValueO);
+            if (investmentFormValueO == 8 || investmentFormValueO == 7) {
                 $("#RomcDiv").show(500);
                 $("#RofiDiv").show(500);
             }else{
@@ -6540,16 +6544,17 @@
                     totalSum += parseFloat(inputValue);
                 }
             });
-            $('#Total').val(totalSum + '%');
-            let totalValue = $('#Total').val();
+            $('#ckltotal').val(totalSum + '%');
+            let totalValue = $('#ckltotal').val();
             let str = totalValue.replace("%", "");
             let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
             if (str > 100 ) {
                $('#overText').html(Over100);
-               $('#button100').prop('disabled', false);
+               $('#button100').prop('disabled', true);
             }else{
                 console.log("Lower the 100");
                 $('#overText').html('');
+                $('#button100').prop('disabled', false);
             }
         });
         
