@@ -70,6 +70,7 @@ use App\Models\ShareTransfer;
 use App\Models\ProposalInvPeriod;
 use App\Models\LoanType;
 use App\Models\OwnerType;
+use App\Models\ProfileAttachDescription;
 use App\Models\User;
 use App\Models\ProposalLandRightAndArea;
 
@@ -139,7 +140,10 @@ class ProfileController extends Controller
         $currencies=Currency::all();
         $loanType=LoanType::all();
         $ownerTypes = OwnerType::all();
-        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes'));
+        $attachFile = ProfileAttachDescription::where('group', 0)->get();
+        $attachFileOne = ProfileAttachDescription::where('group', 1)->get();
+
+        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne'));
 
     }
 

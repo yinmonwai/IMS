@@ -13,12 +13,24 @@
     <div class="row mt-4">
         <div class="col-md-6">
             <label for="courseStartDate"><span class="eng">Start Date</span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ)</span></label>
-            <input required type="date" class="mt-3 form-control" name="courseStartDate[]" value="{{$startDate}}" >
+            <input required type="date" class="mt-3 form-control" id="impeduFrom" onchange="impEduLastDate()" name="courseStartDate[]" value="{{$startDate}}" >
         </div>
         
         <div class="col-md-6">
             <label for="courseEndDate"><span class="eng">End Date</span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(အထိ)</span></label>
-            <input required type="date" class="mt-3 form-control" name="courseEndDate[]" value="{{$endDate}}" >
+            <input required type="date" class="mt-3 form-control" id="impeduTo" readonly name="courseEndDate[]" value="{{$endDate}}" >
+        </div>
+        <div class="col-md-4 mt-3">
+            <label><span class="mm">နှစ်</span><span class="eng">Year</span></label>
+            <input type="number" class="mt-1 form-control" onchange="impEduLastDate()" name="impeduYear" id="impeduYear">
+        </div>
+        <div class="col-md-4 mt-3">
+            <label><span class="mm">လ</span><span class="eng">Month</span></label>
+            <input type="number" class="mt-1 form-control" onchange="impEduLastDate()" name="impeduMonth" id="impeduMonth">
+        </div>
+        <div class="col-md-4 mt-3">
+            <label><span class="mm">ရက်</span><span class="eng">Day</span></label>
+            <input type="number" class="mt-1 form-control" onchange="impEduLastDate()" name="impeduDay" id="impeduDay">
         </div>
     </div>
 
@@ -42,6 +54,23 @@
         jQuery.browser.version = RegExp.$1;
         }
         })();
+    </script>
+    <script>
+        $('#impeduYear').val(0);
+        $('#impeduMonth').val(0);
+        $('#impeduDay').val(0);
+
+        function impEduLastDate() {
+            var year = parseInt(document.getElementById('impeduYear').value);
+            var month = parseInt(document.getElementById('impeduMonth').value);
+            var day = parseInt(document.getElementById('impeduDay').value);
+            var noOfmonths = (year * 12) + month;
+            dt = new Date(document.getElementById('impeduFrom').value);
+            dt.setMonth(dt.getMonth() + noOfmonths);
+            dt.setDate(dt.getDate() + day);
+            dt.setDate(dt.getDate() - 1)
+            $('#impeduTo').val(dt.toISOString().split('T')[0]);
+        }
     </script>
 </div>           
 

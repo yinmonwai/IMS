@@ -849,7 +849,14 @@
                             <h3 class="text-center mt-4"><span class="mm">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</span><span
                                     class="eng">Business Data</span></h3>
                             <div class="row">
-
+                                <div class="col-9">
+                                </div>
+                                <div class="col-3 text-center mt-2" style=" width:260px ;">
+                                    <a href="{{url('/IsicDownload')}}" class="fw-bold mt-2" style="font-size:1.2rem;">Download ICSC code pdf</a>
+                                </div>
+                            </div>
+                            <div class="row">
+                                
                                 <div class="col-12 mt-3">
                                     <fieldset class="form-group">
                                         <label><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား*</span><span
@@ -2941,7 +2948,22 @@
                             </div>
                         </div> --}}
                         <div class="container my-5 {{ $profile->status == 2 ? 'd-none' : '' }}">
+                            {{-- 23 attt Start --}}
                             <div class="row profile-attach">
+                                @foreach ($attachFile as $attch)
+                                    <div class="col-12 form-group mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">{{$attch->nameMM}}</span>
+                                                <span class="eng">{{$attch->name}}</span>
+                                            </label>
+                                            <input type="file" accept="application/pdf" class="form-control mt-2" 
+                                            name="{{$attch->tag_name}}">
+                                        </fieldset>
+                                    </div>
+                                @endforeach
+                            </div>
+                            {{-- <div class="row profile-attach">
                                 <div class="col-12 form-group">
                                     <fieldset class="form-group">
                                         <label>
@@ -3193,8 +3215,8 @@
                                         <input type="file" accept="application/pdf" class="form-control mt-2" name="appointed_employment_list_attach">
                                     </fieldset>
                                 </div>
-                            </div>
-
+                            </div> --}}
+                            {{-- 23 att end --}}
                             <div class="attach-section">
                                 <div class="profile-attach" id="license-dynamic-attach-area">
                                     <p class="mb-1 fw-bold">
@@ -3220,7 +3242,22 @@
                                     <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ စာချုပ်များ</span>
                                     <span class="eng">Agreements concerning with Investment Project</span>
                                 </p>
+                                {{-- att 5 start --}}
                                 <div class="row profile-attach">
+                                    @foreach ($attachFileOne as $attchOne)
+                                        <div class="col-12 form-group mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">{{$attchOne->nameMM}}</span>
+                                                    <span class="eng">{{$attchOne->name}}</span>
+                                                </label>
+                                                <input type="file" accept="application/pdf" class="form-control mt-2" 
+                                                name="{{$attchOne->tag_name}}">
+                                            </fieldset>
+                                        </div>
+                                    @endforeach
+                                </div>
+                                {{-- <div class="row profile-attach">
                                     <div class="col-12 form-group">
                                         <fieldset class="form-group">
                                             <label>
@@ -3263,8 +3300,8 @@
                                             <input type="file" accept="application/pdf" class="form-control mt-2" name="joint_operation_agreement_attach">
                                         </fieldset>
                                     </div>
-                                </div>
-                                <div class="row profile-attach">
+                                </div> --}}
+                                {{-- <div class="row profile-attach">
                                     <div class="col-12 form-group">
                                         <fieldset class="form-group">
                                             <label>
@@ -3274,7 +3311,9 @@
                                             <input type="file" accept="application/pdf" class="form-control mt-2" name="transfer_agreement_attach">
                                         </fieldset>
                                     </div>
-                                </div>
+                                </div> --}}
+                                {{-- att 5 end --}}
+                                
                                 <div class="profile-attach" id="contract-dynamic-attach-area">
                                     <p class="mb-1 fw-bold">
                                         <span class="mm">အခြားစာချုပ်များ</span>
@@ -5257,9 +5296,22 @@
                             <div class="col-md-6">
                                 <label for="empMicTo" class="eng"> MIC Aprrove Duration (To) </label> <label
                                     for="empMicTo" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ) </label>
-                                <input type="date" class="form-control" name="endWorkingDate" id="empMicTo">
+                                <input type="date" class="form-control" readonly name="endWorkingDate" id="empMicTo">
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label><span class="mm">နှစ်</span><span class="eng">Year</span></label>
+                                <input type="number" onchange="workDurationApproveDate()" class="form-control" id="wrkyear">
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label><span class="mm">လ</span><span class="eng">month</span></label>
+                                <input type="number" onchange="workDurationApproveDate()" class="form-control" id="wrkmonth">
+                            </div>
+                            <div class="col-md-4 mt-3">
+                                <label><span class="mm">ရက်</span><span class="eng">Day</span></label>
+                                <input type="number" onchange="workDurationApproveDate()" class="form-control" id="wrkday">
                             </div>
                         </div>
+                        
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empMarital" class="eng"> Marital Status </label> <label
@@ -5743,7 +5795,21 @@
         var getIndividualEmployee = "{{ URL::route('getIndividualEmployee') }}";
     </script>
     <script>
+        $('#wrkyear').val(0);
+        $('#wrkmonth').val(0);
+        $('#wrkday').val(0);
         function workDurationApproveDate() {
+
+            var year = parseInt(document.getElementById('wrkyear').value);
+            var month = parseInt(document.getElementById('wrkmonth').value);
+            var day = parseInt(document.getElementById('wrkday').value);
+            var noOfmonths = (year * 12) + month;
+            dt = new Date(document.getElementById('empMicFrom').value);
+            dt.setMonth(dt.getMonth() + noOfmonths);
+            dt.setDate(dt.getDate() + day);
+            dt.setDate(dt.getDate() - 1)
+            $('#empMicTo').val(dt.toISOString().split('T')[0]);
+
             let comApprove = $('#comission-approval-date').val();
             let workDurationFrom = $('#empMicFrom').val();
             var btn = document.getElementById('empSubmit');

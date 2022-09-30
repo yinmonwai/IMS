@@ -1175,3 +1175,11 @@ Route::post('/blacklsit/{id}/reject', [AdminController::class, 'blacklistReject'
 // Region, District Dependent Dropdown
 Route::get('/getDistrict', [ProfileController::class, 'getDistrict'])->name('getDistrict');
 Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('getTownship');
+
+Route::get('/IsicDownload', function(){
+    $file = public_path()."/isicCode/ISIC_Code.xlsx";
+    $header = array(
+        'Content-Type: application/xlsx',
+    );
+    return response()->download($file, 'ISIC_Code.xlsx', $header);
+});
