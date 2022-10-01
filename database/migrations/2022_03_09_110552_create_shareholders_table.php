@@ -35,6 +35,7 @@ class CreateShareholdersTable extends Migration
             $table->double('total')->nullable();
             $table->unsignedBigInteger('currency_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users');
+            
             $table->timestamps();
         });
     }

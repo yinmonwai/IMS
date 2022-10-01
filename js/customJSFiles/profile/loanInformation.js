@@ -21,9 +21,10 @@ $(document).ready(function () {
 											<td>${item}</td>
                                             <td>${item.name}</td>
 											<td>${item.LoanInfo}</td>
-                                            <td>${item.LoanOrganization}</td>
+											<td>${item.LoanOrganization}</td>
 											<td>${item.LoanAmount}</td>
-                                            <td>${item.interest}</td>`;
+											<td>${item.interest}</td>
+											<td>${item.currency}</td>`;
                             if(item.LoanAttah == null){
                             loanInfoTable +=`<td>-</td>`;
                                             }

@@ -70,6 +70,7 @@ use App\Models\ShareTransfer;
 use App\Models\ProposalInvPeriod;
 use App\Models\LoanType;
 use App\Models\OwnerType;
+use App\Models\ProfileAttachDescription;
 use App\Models\User;
 use App\Models\ProposalLandRightAndArea;
 
@@ -139,7 +140,10 @@ class ProfileController extends Controller
         $currencies=Currency::all();
         $loanType=LoanType::all();
         $ownerTypes = OwnerType::all();
-        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes'));
+        $attachFile = ProfileAttachDescription::where('group', 0)->get();
+        $attachFileOne = ProfileAttachDescription::where('group', 1)->get();
+
+        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne'));
 
     }
 
@@ -368,6 +372,9 @@ class ProfileController extends Controller
                                 "businessActivity_id" =>  $request['comBusinessType'],
                                 "BusinessTypeDes" =>$request->businessTypeDes,
                                 'BusinessSystem' => $request->businessSystem,
+                                'romc'=>$request->romc,
+                                'rofi'=>$request->rofi,
+                               
                             ]);
         PermitLand::where('user_id',Auth::user()->id)
                     ->update([
@@ -775,6 +782,8 @@ class ProfileController extends Controller
                                 "businessActivity_id" =>  $request['comBusinessType'],
                                 "BusinessTypeDes" =>$request->businessTypeDes,
                                 'BusinessSystem' => $request->businessSystem,
+                                'romc'=>$request->romc,
+                                'rofi'=>$request->rofi,
                             ]);
             
         PermitLand::where('user_id',Auth::user()->id)
@@ -809,7 +818,7 @@ class ProfileController extends Controller
                         'furnitureUSD'=> $request->furnitureUSD,
                         'intellectualUSD'=> $request->intellectualUSD,
                         'intellectualMMK'=> $request->intellectualMMK,
-              
+                        
                         'cashTotal'=> $request->cashTotal,
                         'machineTotal'=> $request->machineTotal,
                         'constructionTotal'=> $request->constructionTotal,
@@ -818,6 +827,7 @@ class ProfileController extends Controller
                         'buildingTotal'=> $request->buildingTotal,
                         'furnitureTotal'=> $request->furnitureTotal,
                         'intellectualTotal'=> $request->intellectualTotal,
+                        
             ]);
        
         $profile=Profile::where('user_id',Auth::user()->id)->first();
@@ -964,9 +974,12 @@ class ProfileController extends Controller
             $director->phone = $request->input('phone');
             $director->email = $request->input('email');
             $director->address = $request->input('address');
+            $director->nationality = $request->input('nationality');
+            $director->nrcandpassport = $request->input('nrcandpassport');
             $director->user_id = Auth::user()->id;
             $director->profile_id =Auth::user()->profile->id;
             $director->save();
+           
             return response()->json([
                 'status' => 200,
                 'message' => 'Director Added Already',
@@ -1169,6 +1182,10 @@ class ProfileController extends Controller
                 $shareholder->currency_id = $request->input('currency_id');
                 $shareholder->user_id = Auth::user()->id;
                 $shareholder->profile_id = Auth::user()->profile->id;
+                $shareholder->incash = $request->input('incash');
+                $shareholder->inkind = $request->input('inkind');
+                $shareholder->loan = $request->input('loan');
+                $shareholder->ckltotal = $request->input('ckltotal');
                 $shareholder->save();
                 return response()->json([
                     'status' => 200,
@@ -1599,6 +1616,7 @@ class ProfileController extends Controller
             $loanInfo->LoanInfo	 = $request->input('loanInfo');
             $loanInfo->LoanOrganization = $request->input('loanOrg');
             $loanInfo->LoanAmount = $request->input('loanAmount');
+            $loanInfo->currency = $request->input('loneCurrency');
             $loanInfo->interest = $request->input('loanInterest');
             $loanInfo->LoanAttah = $att1;
             $loanInfo->LoanAttahFilSize = $loanFileSize;

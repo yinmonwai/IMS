@@ -1,3 +1,4 @@
+
 @php 
     $isEdit = Request::route()->getName() === "applyLabour.edit" || Request::route()->getName() === "applyOpeningLabour.edit" || Request::route()->getName() === "labourSendBack.edit";
     $isOpening = Request::route()->getName() === "applyNewOpeningLabours" || Request::route()->getName() === "applyOpeningLabour.edit";
@@ -202,15 +203,28 @@
             @else
             <x-employee.employee-form-input-field labelEng="Work Permit Duration (To)" labelMM="အလုပ်လုပ်ကိုင်မည့်ကာလ (အထိ)" type="date" id="workDurationTo" name="endWorkingDate" :value="$endWorkingDate"/>
             @endif
+            <div class="col-4 mt-3">
+                <label for=""><span class="mm">နှစ်</span><span class="eng">Year</span></label>
+                <input type="number" name="impyear" class="form-control" id="impYear" ">
+            </div>
+            <div class="col-4 mt-3">
+                <label for=""><span class="mm">လ</span><span class="eng">Month</span></label>
+                <input type="number" name="impmonth" class="form-control" id="impMonth">
+            </div>
+            <div class="col-4 mt-3">
+                <label for=""><span class="mm">ရက်</span><span class="eng">Day</span></label>
+                <input type="number" name="impday" class="form-control" id="impDay">
+            </div>
         </x-employee.employee-form-input-fields-layout>
         {{-- Marital Status Select and Country of Passport Issue Select --}}
         <x-employee.employee-form-input-fields-layout>
+            
             <div class="col-md-6">
                 <label for="maritalStatus"><span class="eng">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
                 <select name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
                     <option value="">Choose</option>
                     <option value="0" @if($maritalStatus === "0") selected @endif >Married</option>
-                    <option value="1" @if($maritalStatus === "1")) selected @endif >Unmarried</option>
+                    <option value="1" @if($maritalStatus === "1")selected @endif >Unmarried</option>
                 </select>
             </div>
 
@@ -626,8 +640,37 @@
     </script>
     
  <script>
+
+    
+    
+    $(document).ready(function () {
+        $('#impYear').val(0);
+        $('#impMonth').val(0);
+        $('#impDay').val(0);
+        $("#workDurationFrom, #impYear, #impMonth, #impDay").change(function() { 
+            var year = parseInt(document.getElementById('impYear').value);
+            var month = parseInt(document.getElementById('impMonth').value);
+            var day = parseInt(document.getElementById('impDay').value);
+            // console.log(year, month, day);
+            var noOfmonths = (year * 12) + month;
+            // console.log(noOfmonths);
+            dt = new Date(document.getElementById('workDurationFrom').value);
+            // console.log(dt);
+            dt.setMonth(dt.getMonth() + noOfmonths);
+            dt.setDate(dt.getDate() + day);
+            dt.setDate(dt.getDate() - 1)
+            $('#workDurationTo').val(dt.toISOString().split('T')[0]);
+            
+        }); 
+        
+    });
+
    @if($isOpening)
+       
+       
      function workDurationApproveDate() {
+        
+
         let comApprove=$('#comission-approval-date').val();
         let workDurationFrom=$('#workDurationFrom').val();
         var btn = document.getElementById('submitBtn');
@@ -645,6 +688,10 @@
                 $('#Alert').empty();
            }
         }
+    
     @endif
  </script>
+<script>
+
+</script>
 @endsection
