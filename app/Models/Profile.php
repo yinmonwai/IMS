@@ -9,13 +9,14 @@ class Profile extends Model
 {
     use HasFactory;
 
-    protected $fillable=['user_id', 'CompanyName','PermitNo','PermitDate','CompanyRegistrationNo','CompanyRegistrationDate','CommercialDate', 'businessActivity_id', 'InvestmentType','ForeignAddress','LocalAddress','parentCompany_id','governmentOrg_id'
-                        ,'ParentCompanyName','parentAddress','parentEstablishCountry','parentContactName','parentPhone','parentEmail',
-                        'InvestorName','InvestorNationality_id','InvestorPassport','govShareAmt','NRC','formOfInvestment'
-                        ,'ParentOrganizationType','ParentRegistrationNo','ParentGovName',
-                        'companyType_id','companyStatus_id','ForeginCompany','SmallCompany',
-                        'OfficeAddress','CompanyLogo','CompanyLogoFileSize','investorType','local_sale_ratio','foreign_sale_ratio', 'BusinessTypeDes', 'BusinessSystem', 'phoneNo','emailAddress','status','remark','approved_by','ApproveDate'];
-               
+    // protected $fillable=['user_id', 'CompanyName','PermitNo','PermitDate','CompanyRegistrationNo','CompanyRegistrationDate','CommercialDate', 'businessActivity_id', 'InvestmentType','ForeignAddress','LocalAddress','parentCompany_id','governmentOrg_id'
+    //                     ,'ParentCompanyName','parentAddress','parentEstablishCountry','parentContactName','parentPhone','parentEmail',
+    //                     'InvestorName','InvestorNationality_id','InvestorPassport','govShareAmt','NRC','formOfInvestment'
+    //                     ,'ParentOrganizationType','ParentRegistrationNo','ParentGovName',
+    //                     'companyType_id','companyStatus_id','ForeginCompany','SmallCompany',
+    //                     'OfficeAddress','CompanyLogo','CompanyLogoFileSize','investorType','local_sale_ratio','foreign_sale_ratio', 'BusinessTypeDes', 'BusinessSystem', 'phoneNo','emailAddress','status','remark','approved_by','ApproveDate'];
+
+    protected $guarded = [];
     public function user()
     {
         return $this->hasOne(User::class);

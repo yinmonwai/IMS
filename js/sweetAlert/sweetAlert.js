@@ -14,5 +14,5 @@ $(document).ready(function () {
         }, function(isConfirm){
             if (isConfirm)  window.location.href=urlToRedirect;
         });
-      });
+    });
 });

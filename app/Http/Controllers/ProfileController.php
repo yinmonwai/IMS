@@ -175,49 +175,118 @@ class ProfileController extends Controller
                     "ParentGovName" => null,
                 ]);
         if($request->btnApprove){
-            $profile=Profile::where('user_id',Auth::user()->id)->first();
-            $proposalEmp=ProposalEmployee::where('profile_id',$profile->id)->groupBy('labourType_id')->where('labourType_id',1)->sum('PermittedList');
-            $appointedLabour=AppointedLabourOpening::where('profile_id',$profile->id)->count();
+            $profile = Profile::where('user_id',Auth::user()->id)->first();
+            $proposalEmp = ProposalEmployee::where('profile_id',$profile->id)->groupBy('labourType_id')->where('labourType_id',1)->sum('PermittedList');
+            $appointedLabour = AppointedLabourOpening::where('profile_id',$profile->id)->count();
             if($proposalEmp != $appointedLabour){
                 return redirect('profile')->with('error', 'Appointed List Must be equal to Foregin Technician List');
             }
-            $investorType='';
-            $phone='';
-            $nrc=null;
-            $passport=null;
-            $foreignAddress=null;
-            if($request->investorRadio == 1){
-                $investorType='local';
-                $phone=$request->phoneNoLocal;
-                $nrc=$request->localInvestorNRC;
-                $email=$request->emailLocal;
-            }else{
-                $investorType='foreign';
-                $phone=$request->phoneNoForeign;
-                $passport=$request->investorPassport;
-                $foreignAddress=$request->comIncorporateAddress;
-                $email=$request->emailForeign;
+            
+            $investorType = null;
+            $phone = null;
+            $nrc = null;
+            $email = null;
+            $passport = null;
+            $investor_individual_foreign_nationality = null;
+            $foreignAddress = null;
+            $investor_individual_foreign_fax = null;
+            $investor_individual_local_fax = null;
+
+            // Investor Company
+            $investor_company_name = null;
+            $investor_company_registration_no = null;
+            $investor_company_registration_date = null;
+            $investor_company_country_id = null;
+            $investor_company_phone = null;
+            $investor_company_fax = null;
+            $investor_company_email = null;
+            $investor_company_address = null;
+
+            // Investor Government
+            $investor_gov_department_name = null;
+            $investor_gov_ministry_name = null;
+            $investor_gov_phone = null;
+            $investor_gov_fax = null;
+            $investor_gov_email = null;
+            $investor_gov_address = null;
+
+            $main_investor_type = $request->main_investor_type;
+
+            $investor_individual_name = $request->comInvestorName;
+            $investor_individual_local_address = $request->comLocalAddress;
+
+            if($main_investor_type == 1){
+                
+
+                if($request->investorRadio == 1){
+                    $investorType = 'local';
+                    $nrc = $request->localInvestorNRC;
+                    $phone = $request->phoneNoLocal;
+                    $investor_individual_local_fax = $request->investor_individual_local_fax;
+                    $email = $request->emailLocal;
+                }else{
+                    $investorType='foreign';
+                    $passport = $request->investorPassport;
+                    $investor_individual_foreign_nationality = $request->investorNationality;
+                    $phone = $request->phoneNoForeign;
+                    $investor_individual_foreign_fax = $request->investor_individual_foreign_fax;
+                    $email = $request->emailForeign;
+                    $foreignAddress = $request->comIncorporateAddress;
+                }
+            }elseif($main_investor_type == 2){
+                $investor_company_name = $request->investor_company_name;
+                $investor_company_registration_no = $request->investor_company_registration_no;
+                $investor_company_registration_date = $request->investor_company_registration_date;
+                $investor_company_country_id = $request->investor_company_country_id;
+                $investor_company_phone = $request->investor_company_phone;
+                $investor_company_fax = $request->investor_company_fax;
+                $investor_company_email = $request->investor_company_email;
+                $investor_company_address = $request->investor_company_address;
+            }elseif($main_investor_type == 3){
+                $investor_gov_department_name = $request->investor_gov_department_name;
+                $investor_gov_ministry_name = $request->investor_gov_ministry_name;
+                $investor_gov_phone = $request->investor_gov_phone;
+                $investor_gov_fax = $request->investor_gov_fax;
+                $investor_gov_email = $request->investor_gov_email;
+                $investor_gov_address = $request->investor_gov_address;
             }
 
             $parentType=0;
-            $parentComName=null;
-            $parentAddress=null;
-            $parentRegister=null;
-            $parentGov=null;
-            $parentCountry=null;
+            $parentComName = null;
+            $parent_company_registration_date = null;
+            $parent_company_phone = null;
+            $parent_company_fax = null;
+            $parent_company_email = null;
+            $parentAddress = null;
+            $parentRegister = null;
+            $parentGov = null;
+            $parentCountry = null;
+            $parent_gov_ministry_name = null;
+            $parent_gov_phone = null;
+            $parent_gov_fax = null;
+            $parent_gov_email = null;
+
             if($request->parentRadio == 1){
-                $parentType=$request->parentType;
-                $parentAddress=$request->parentAddress;
+                $parentType = $request->parentType;
+                $parentAddress = $request->parentAddress;
                 if($parentType == 'Company'){
-                    $parentComName=$request->parentCompanyName;
-                    $parentRegister=$request->ParentRegistrationNo;
+                    $parentComName = $request->parentCompanyName;
+                    $parentRegister = $request->ParentRegistrationNo;
+                    $parent_company_registration_date = $request->parent_company_registration_date;
                     $parentCountry=$request->parentCountry;
+                    $parent_company_phone = $request->parent_company_phone;
+                    $parent_company_fax = $request->parent_company_fax;
+                    $parent_company_email = $request->parent_company_email;
                 }else{
-                    $parentGov=$request->parentGovName;
+                    $parentGov = $request->parentGovName;
+                    $parent_gov_ministry_name = $request->parent_gov_ministry_name;
+                    $parent_gov_phone = $request->parent_gov_phone;
+                    $parent_gov_fax = $request->parent_gov_fax;
+                    $parent_gov_email = $request->parent_gov_email;
                 }
             }
 
-            Profile::where('user_id',Auth::user()->id)
+            Profile::where('user_id', Auth::user()->id)
                             ->update([
                                 "status" => 1,
                                 "CompanyName" => $request['CompanyName'],
@@ -234,26 +303,68 @@ class ProfileController extends Controller
                                 'SmallCompany'=> $request['comSmall'],
                                 'OfficeAddress'=> $request['comOffAddress'],
                     
-                                "investorType"=>$investorType,
-                                "InvestorName" => $request['comInvestorName'],
-                                "InvestorNationality_id" => $request['investorNationality'],
-                                "InvestorPassport" => $passport,
-                                "NRC" => $nrc,
+                                "main_investor_type" => $main_investor_type,
+
+                                // Common Fileds
+                                "InvestorName" => $investor_individual_name,
+                                "LocalAddress" => $investor_individual_local_address,
                                 "phoneNo"=> $phone,
                                 "emailAddress" => $email,
+
+                                // Investor Individual
+                                "investorType"=>$investorType,
+
+                                "NRC" => $nrc,
+                                "investor_individual_local_fax" => $investor_individual_local_fax,
+
+                                "InvestorPassport" => $passport,
+                                "InvestorNationality_id" => $investor_individual_foreign_nationality,
                                 "ForeignAddress" => $foreignAddress,
-                                "LocalAddress" => $request['comLocalAddress'],
+                                "investor_individual_foreign_fax" => $investor_individual_foreign_fax,
+
+                                // Investor Company
+                                "investor_company_name" => $investor_company_name,
+                                "investor_company_registration_no" => $investor_company_registration_no,
+                                "investor_company_registration_date" => $investor_company_registration_date,
+                                "investor_company_country_id" => $investor_company_country_id,
+                                "investor_company_phone" => $investor_company_phone,
+                                "investor_company_fax" => $investor_company_fax,
+                                "investor_company_email" => $investor_company_email,
+                                "investor_company_address" => $investor_company_address,
+
+                                // Investor Government
+                                "investor_gov_department_name" => $investor_gov_department_name,
+                                "investor_gov_ministry_name" => $investor_gov_ministry_name,
+                                "investor_gov_phone" => $investor_gov_phone,
+                                "investor_gov_fax" => $investor_gov_fax,
+                                "investor_gov_email" => $investor_gov_email,
+                                "investor_gov_address" => $investor_gov_address,
                                 
-                                "ParentCompanyName" => $parentComName,
-                                "parentAddress" => $parentAddress,
-                                "parentEstablishCountry" => $parentCountry,
+
                                 "ParentOrganizationType" => $parentType,
+
+                                // Common Fields
+                                "parentAddress" => $parentAddress,
+
+                                // Parent Company
+                                "ParentCompanyName" => $parentComName,
                                 "ParentRegistrationNo" => $parentRegister,
+                                "parent_company_registration_date" => $parent_company_registration_date,
+                                "parentEstablishCountry" => $parentCountry,
+                                "parent_company_phone" => $parent_company_phone,
+                                "parent_company_fax" => $parent_company_fax,
+                                "parent_company_email" => $parent_company_email,
+
+                                // Parent Government
                                 "ParentGovName" => $parentGov,
+                                "parent_gov_ministry_name" => $parent_gov_ministry_name,
+                                "parent_gov_phone" => $parent_gov_phone,
+                                "parent_gov_fax" => $parent_gov_fax,
+                                "parent_gov_email" => $parent_gov_email,
 
                                 'local_sale_ratio'=>$request['localBusinessRatio'],
                                 'foreign_sale_ratio'=>$request['foreignBusinessRatio'],
-                                                   
+
                                 "businessActivity_id" =>  $request['comBusinessType'],
                                 "BusinessTypeDes" =>$request->businessTypeDes,
                                 'BusinessSystem' => $request->businessSystem,
@@ -300,8 +411,7 @@ class ProfileController extends Controller
                         'intellectualTotal'=> $request->intellectualTotal,
 
             ]);
-       
-      
+
         $otherCapital=OtherProposalCapital::where('profile_id',$profile->id)->get();
         
         if($otherCapital){
@@ -478,44 +588,113 @@ class ProfileController extends Controller
         return redirect('/home');
 
         }else if($request->btnDraft){
-            
-            $investorType='';
-            $phone='';
-            $nrc=null;
-            $passport=null;
-            $foreignAddress=null;
-            if($request->investorRadio == 1){
-                $investorType='local';
-                $phone=$request->phoneNoLocal;
-                $nrc=$request->localInvestorNRC;
-                $email=$request->emailLocal;
-            }else{
-                $investorType='foreign';
-                $phone=$request->phoneNoForeign;
-                $passport=$request->investorPassport;
-                $foreignAddress=$request->comIncorporateAddress;
-                $email=$request->emailForeign;
+            // dd($request->all());
+
+            $investorType = null;
+            $phone = null;
+            $nrc = null;
+            $email = null;
+            $passport = null;
+            $investor_individual_foreign_nationality = null;
+            $foreignAddress = null;
+            $investor_individual_foreign_fax = null;
+            $investor_individual_local_fax = null;
+
+            // Investor Company
+            $investor_company_name = null;
+            $investor_company_registration_no = null;
+            $investor_company_registration_date = null;
+            $investor_company_country_id = null;
+            $investor_company_phone = null;
+            $investor_company_fax = null;
+            $investor_company_email = null;
+            $investor_company_address = null;
+
+            // Investor Government
+            $investor_gov_department_name = null;
+            $investor_gov_ministry_name = null;
+            $investor_gov_phone = null;
+            $investor_gov_fax = null;
+            $investor_gov_email = null;
+            $investor_gov_address = null;
+
+            $main_investor_type = $request->main_investor_type;
+
+            $investor_individual_name = $request->comInvestorName;
+            $investor_individual_local_address = $request->comLocalAddress;
+
+            if($main_investor_type == 1){
+                
+
+                if($request->investorRadio == 1){
+                    $investorType = 'local';
+                    $nrc = $request->localInvestorNRC;
+                    $phone = $request->phoneNoLocal;
+                    $investor_individual_local_fax = $request->investor_individual_local_fax;
+                    $email = $request->emailLocal;
+                }else{
+                    $investorType='foreign';
+                    $passport = $request->investorPassport;
+                    $investor_individual_foreign_nationality = $request->investorNationality;
+                    $phone = $request->phoneNoForeign;
+                    $investor_individual_foreign_fax = $request->investor_individual_foreign_fax;
+                    $email = $request->emailForeign;
+                    $foreignAddress = $request->comIncorporateAddress;
+                }
+            }elseif($main_investor_type == 2){
+                $investor_company_name = $request->investor_company_name;
+                $investor_company_registration_no = $request->investor_company_registration_no;
+                $investor_company_registration_date = $request->investor_company_registration_date;
+                $investor_company_country_id = $request->investor_company_country_id;
+                $investor_company_phone = $request->investor_company_phone;
+                $investor_company_fax = $request->investor_company_fax;
+                $investor_company_email = $request->investor_company_email;
+                $investor_company_address = $request->investor_company_address;
+            }elseif($main_investor_type == 3){
+                $investor_gov_department_name = $request->investor_gov_department_name;
+                $investor_gov_ministry_name = $request->investor_gov_ministry_name;
+                $investor_gov_phone = $request->investor_gov_phone;
+                $investor_gov_fax = $request->investor_gov_fax;
+                $investor_gov_email = $request->investor_gov_email;
+                $investor_gov_address = $request->investor_gov_address;
             }
 
             $parentType=0;
-            $parentComName=null;
-            $parentAddress=null;
-            $parentRegister=null;
-            $parentGov=null;
-            $parentCountry=null;
+            $parentComName = null;
+            $parent_company_registration_date = null;
+            $parent_company_phone = null;
+            $parent_company_fax = null;
+            $parent_company_email = null;
+            $parentAddress = null;
+            $parentRegister = null;
+            $parentGov = null;
+            $parentCountry = null;
+            $parent_gov_ministry_name = null;
+            $parent_gov_phone = null;
+            $parent_gov_fax = null;
+            $parent_gov_email = null;
+
             if($request->parentRadio == 1){
-                $parentType=$request->parentType;
-                $parentAddress=$request->parentAddress;
+                $parentType = $request->parentType;
+                $parentAddress = $request->parentAddress;
                 if($parentType == 'Company'){
-                    $parentComName=$request->parentCompanyName;
-                    $parentRegister=$request->ParentRegistrationNo;
+                    $parentComName = $request->parentCompanyName;
+                    $parentRegister = $request->ParentRegistrationNo;
+                    $parent_company_registration_date = $request->parent_company_registration_date;
                     $parentCountry=$request->parentCountry;
+                    $parent_company_phone = $request->parent_company_phone;
+                    $parent_company_fax = $request->parent_company_fax;
+                    $parent_company_email = $request->parent_company_email;
                 }else{
-                    $parentGov=$request->parentGovName;
+                    $parentGov = $request->parentGovName;
+                    $parent_gov_ministry_name = $request->parent_gov_ministry_name;
+                    $parent_gov_phone = $request->parent_gov_phone;
+                    $parent_gov_fax = $request->parent_gov_fax;
+                    $parent_gov_email = $request->parent_gov_email;
                 }
             }
 
-            Profile::where('user_id',Auth::user()->id)
+            Profile::where('user_id', Auth::user()->id)
                             ->update([
                                 "CompanyName" => $request['CompanyName'],
                                 "PermitNo" => $request['comPermitno'],
@@ -531,30 +710,73 @@ class ProfileController extends Controller
                                 'SmallCompany'=> $request['comSmall'],
                                 'OfficeAddress'=> $request['comOffAddress'],
                     
-                                "investorType"=>$investorType,
-                                "InvestorName" => $request['comInvestorName'],
-                                "InvestorNationality_id" => $request['investorNationality'],
-                                "InvestorPassport" => $passport,
-                                "NRC" => $nrc,
+                                "main_investor_type" => $main_investor_type,
+
+                                // Common Fileds
+                                "InvestorName" => $investor_individual_name,
+                                "LocalAddress" => $investor_individual_local_address,
                                 "phoneNo"=> $phone,
                                 "emailAddress" => $email,
+
+                                // Investor Individual
+                                "investorType"=>$investorType,
+
+                                "NRC" => $nrc,
+                                "investor_individual_local_fax" => $investor_individual_local_fax,
+
+                                "InvestorPassport" => $passport,
+                                "InvestorNationality_id" => $investor_individual_foreign_nationality,
                                 "ForeignAddress" => $foreignAddress,
-                                "LocalAddress" => $request['comLocalAddress'],
+                                "investor_individual_foreign_fax" => $investor_individual_foreign_fax,
+
+                                // Investor Company
+                                "investor_company_name" => $investor_company_name,
+                                "investor_company_registration_no" => $investor_company_registration_no,
+                                "investor_company_registration_date" => $investor_company_registration_date,
+                                "investor_company_country_id" => $investor_company_country_id,
+                                "investor_company_phone" => $investor_company_phone,
+                                "investor_company_fax" => $investor_company_fax,
+                                "investor_company_email" => $investor_company_email,
+                                "investor_company_address" => $investor_company_address,
+
+                                // Investor Government
+                                "investor_gov_department_name" => $investor_gov_department_name,
+                                "investor_gov_ministry_name" => $investor_gov_ministry_name,
+                                "investor_gov_phone" => $investor_gov_phone,
+                                "investor_gov_fax" => $investor_gov_fax,
+                                "investor_gov_email" => $investor_gov_email,
+                                "investor_gov_address" => $investor_gov_address,
                                 
-                                "ParentCompanyName" => $parentComName,
-                                "parentAddress" => $parentAddress,
-                                "parentEstablishCountry" => $parentCountry,
+
                                 "ParentOrganizationType" => $parentType,
+
+                                // Common Fields
+                                "parentAddress" => $parentAddress,
+
+                                // Parent Company
+                                "ParentCompanyName" => $parentComName,
                                 "ParentRegistrationNo" => $parentRegister,
+                                "parent_company_registration_date" => $parent_company_registration_date,
+                                "parentEstablishCountry" => $parentCountry,
+                                "parent_company_phone" => $parent_company_phone,
+                                "parent_company_fax" => $parent_company_fax,
+                                "parent_company_email" => $parent_company_email,
+
+                                // Parent Government
                                 "ParentGovName" => $parentGov,
+                                "parent_gov_ministry_name" => $parent_gov_ministry_name,
+                                "parent_gov_phone" => $parent_gov_phone,
+                                "parent_gov_fax" => $parent_gov_fax,
+                                "parent_gov_email" => $parent_gov_email,
 
                                 'local_sale_ratio'=>$request['localBusinessRatio'],
                                 'foreign_sale_ratio'=>$request['foreignBusinessRatio'],
-                                                   
+
                                 "businessActivity_id" =>  $request['comBusinessType'],
                                 "BusinessTypeDes" =>$request->businessTypeDes,
                                 'BusinessSystem' => $request->businessSystem,
                             ]);
+            
         PermitLand::where('user_id',Auth::user()->id)
                     ->update([
                                 'LandName' => $request->permitLand,

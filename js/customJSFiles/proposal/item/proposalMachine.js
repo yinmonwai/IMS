@@ -279,7 +279,7 @@ $(document).ready(function() {
 					});
 				}
                 else if (response.success) {
-                    console.log('Hello updated')
+                    // console.log('Hello updated')
                 	$('#myTable1').DataTable().clear();
 					$('#myTable2').DataTable().clear();
 					$('#myTable3').DataTable().clear();
@@ -375,7 +375,7 @@ $(document).ready(function() {
     	  type: 'GET',
     	  dataType: 'json',
     	  success: function(res) {
-            console.log("hello ", res.data);
+            // console.log("hello ", res.data);
     	    $('#taxExemptMachine').empty();
     	    $('#taxMachine').empty();
             $('#localMachine').empty();

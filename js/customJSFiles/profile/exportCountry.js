@@ -10,7 +10,7 @@ $(document).ready(function () {
 						
 					if(response.exportCountry.length !== 0){
 						$('#exportTable').html("");
-						console.log(response.exportCountry);
+						// console.log(response.exportCountry);
 						$.each(response.exportCountry, function (key, item) { 
 							$('#exportTable').append('<tr>\
 									<td>'+item.CountryName+'</td>\

@@ -9,13 +9,16 @@ $(document).ready(function () {
 					url: loanInfoGet,
 					dataType: "json",
 					success: function (response) {
+						// console.log(response)
 						//  console.log(response.director)
 						if(response.loanInfo.length !== 0){
 						$('#loanInfoTable').html("");
                         
 						$.each(response.loanInfo, function (key, item) { 
+							console.log(item)
 		
                             loanInfoTable +=`<tr>
+											<td>${item}</td>
                                             <td>${item.name}</td>
 											<td>${item.LoanInfo}</td>
                                             <td>${item.LoanOrganization}</td>
