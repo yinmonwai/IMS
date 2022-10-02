@@ -176,6 +176,7 @@ $(document).ready(function() {
             $.each(res.data, function(key, val) {
                 var country = '';
                 if(val.country_id != null){
+                    console.log("This is hello", val.country_id);
                     var countryArr = val.country_id.split(",");
                     $.each(countryArr, function(index, val) {
                         //console.log(val);

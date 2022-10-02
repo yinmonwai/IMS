@@ -82,6 +82,11 @@ $(document).ready(function() {
 	// insert raw to db
 	$(".btnSaveRaw").click(function (e) {
         e.preventDefault();
+        let countries = $(".country_id1 :selected");
+        let countries_id = [];
+        countries.each(function (i, sel) {
+            countries_id.push($(sel).val());
+        });
         var data = {
             "description": $(".description1").val(),
             "proposalHsCode_id": $(".hsCode_id1").val(),
@@ -94,14 +99,14 @@ $(document).ready(function() {
             "qty": $(".qty1").val(),
             "totalPrice": $(".totalPrice1").val(),
             "isTaxExempt": $(".isTaxExempt").val(),
-            "country_id": $(".country_id1").val(),
+            "country_id": countries_id,
             "importQty": $(".importQty1").val(),
             "importPrice": $(".importPrice1").val(),
             "importAmt": $(".importAmt1").val(),
             "tableNo": $('#rawTable_id').val(),  
         };
         //console.log(data["tableNo"]);
-        //console.log(data);
+        console.log(data);
         
         $.ajax({
             type: "post",
@@ -201,6 +206,20 @@ $(document).ready(function() {
             }else {
                 $('#countryCol').removeClass('d-none'); // show purchase hide country
             }
+
+            var countriesArr3 = res.data.countries_id.split(",");
+            let country = '-';
+            if (countriesArr3) {
+                $.each(countriesArr3, function(index, val1) {
+                    if(index != (countriesArr3.length - 1)) {
+                        country = country+$('#rawCountry'+val1+'').text()+', ';
+                    } else {
+                        country = country+$('#rawCountry'+val1+'').text();
+                    }
+                });
+            }
+            $('#exportCountries option:selected').remove();
+
             modal.find('.modal-body #raw_id').val(res.data.id);
             modal.find('.modal-body .description1').val(res.data.Description);
             modal.find('.code'+res.data.proposalHsCode_id).attr('selected', true);
@@ -211,7 +230,9 @@ $(document).ready(function() {
             modal.find('.modal-body .qty1').val(res.data.Qty);
             modal.find('.modal-body .totalPrice1').val(res.data.TotalPrice);
             modal.find('.modal-body .isTaxExempt'+res.data.IsTaxExempted).attr('selected', true);
-            modal.find('.modal-body .rawCountry'+res.data.country_id).attr('selected', true);
+            $.each(countriesArr3, function(index, val2) {   
+	            modal.find('#exportCountries #rawCountry'+val2).attr('selected', true);
+            });
             modal.find('.modal-body .importQty1').val(res.data.ImportQty);
             modal.find('.modal-body .importPrice1').val(res.data.ImportPrice);
             modal.find('.modal-body .importAmt1').val(res.data.ImportAmount);
@@ -224,7 +245,12 @@ $(document).ready(function() {
     })
 
 
-    btnUpdateRaw.click(function(){          
+    btnUpdateRaw.click(function(){
+        let countries = $(".country_id1 :selected");
+        let countries_id = [];
+        countries.each(function (i, sel) {
+            countries_id.push($(sel).val());
+        });         
         var data = {
         	"id" : $("#raw_id").val(),
             "description": $(".description1").val(),
@@ -238,7 +264,7 @@ $(document).ready(function() {
             "qty": $(".qty1").val(),
             "totalPrice": $(".totalPrice1").val(),
             "isTaxExempt": $(".isTaxExempt").val(),
-            "country_id": $(".country_id1").val(),
+            "country_id": countries_id,
             "importQty": $(".importQty1").val(),
             "importPrice": $(".importPrice1").val(),
             "importAmt": $(".importAmt1").val(),
@@ -355,6 +381,22 @@ $(document).ready(function() {
             console.log(res);
             $.each(res.data, function (key, val) {
                 // console.log(val);
+                let country = '';
+                if(val.countries_id != null){
+                    console.log("This is hello", val.countries_id);
+                    var countriesArr = val.countries_id.split(",");
+                    console.log("this is country arr ", countriesArr);
+                    $.each(countriesArr, function(index, val1) {
+                        if(index != (countriesArr.length - 1)) {
+                            country = country+$('#importCountry'+val1+'').text()+', ';
+                        } else {
+                            country = country+$('#importCountry'+val1+'').text();
+                        }
+                    });
+                }else{
+                    country = '-';
+                }
+                console.log("this is country arr text ", country);
                 if(val.itemType_id == 1){
                     var table = $('#myRawTable1').DataTable();
                     var isTax = '';
@@ -369,7 +411,7 @@ $(document).ready(function() {
                        <td>'+val.Qty+'</td>\
                        <td>'+val.UnitPrice+'</td>\
                        <td>'+val.TotalPrice+' $</td>\
-                       <td>'+val.CountryName+'</td>\
+                       <td>'+country+'</td>\
                        <td>'+isTax+'</td>\
                        <td>'+val.ImportQty+'</td>\
                        <td>'+val.ImportAmount+' $</td>\
@@ -392,7 +434,7 @@ $(document).ready(function() {
                        <td>'+val.Qty+'</td>\
                        <td>'+val.UnitPrice+'</td>\
                        <td>'+val.TotalPrice+' $</td>\
-                       <td>'+val.CountryName+'</td>\
+                       <td>'+country+'</td>\
                        <td>'+isTax+'</td>\
                        <td>'+val.ImportQty+'</td>\
                        <td>'+val.ImportAmount+' $</td>\
