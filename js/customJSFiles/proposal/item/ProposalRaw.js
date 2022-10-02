@@ -415,7 +415,7 @@ $(document).ready(function() {
                        <td>'+isTax+'</td>\
                        <td>'+val.ImportQty+'</td>\
                        <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
+                       <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="showRawCountry()"><i class="fas fa-edit"></i></button>\
                        <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                     </tr>';
                     table.row.add( $(row) ).draw();
@@ -438,7 +438,7 @@ $(document).ready(function() {
                        <td>'+isTax+'</td>\
                        <td>'+val.ImportQty+'</td>\
                        <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
+                       <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="hideRawCountry()"><i class="fas fa-edit"></i></button>\
                        <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                    </tr>';
                     table.row.add( $(row) ).draw();

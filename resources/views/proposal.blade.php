@@ -4228,7 +4228,7 @@
                                 <option class="machineType2" value="2">ဆောက်လုပ်ရေးသုံးပစ္စည်း</option>
                             </select>
                         </div>
-                        <div class="col-md-6" id="">
+                        <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;" id="country_label"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
@@ -4388,7 +4388,7 @@
                         </div>
                     </div>
                     <div class="row mt-2">
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="r_type_container">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span
                                     class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="eng">Tax
                                     incentive or Tax</span></label>
@@ -4398,11 +4398,11 @@
                             </select>
                         </div>
                         <div class="col-md-6" id="countryCol">
-                            <label class="modallabel col-md-12 " style="padding:0px;"><span
+                            <label class="modallabel col-md-12" id="country_label1" style="padding:0px;"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
-                            <select class="selectpicker form-control country_id1" multiple data-live-search="true" name="country_id1[]]"
-                                id="exportCountries">
+                            <select class="selectpicker form-control country_id1" multiple data-live-search="true"
+                                name="country_id1[]" id="exportCountries">
                                 @foreach ($countries as $country)
                                     <option id="rawCountry{{ $country->id }}" value="{{ $country->id }}">
                                         {{ $country->CountryName }}</option>
@@ -6320,15 +6320,15 @@
         }
 
         function hideRawCountry() {
-            document.getElementById('country_label').classList.add('d-none');
-            document.getElementsByClassName('country_id')[0].classList.add('d-none');
-            document.getElementById('m_type_container').classList.replace('col-md-6', 'col-md-12');
+            document.getElementById('country_label1').classList.add('d-none');
+            document.getElementsByClassName('country_id1')[0].classList.add('d-none');
+            document.getElementById('r_type_container').classList.replace('col-md-6', 'col-md-12');
         }
 
         function showRawCountry() {
-            document.getElementById('country_label').classList.remove('d-none');
-            document.getElementsByClassName('country_id')[0].classList.remove('d-none');
-            document.getElementById('m_type_container').classList.replace('col-md-12', 'col-md-6');
+            document.getElementById('country_label1').classList.remove('d-none');
+            document.getElementsByClassName('country_id1')[0].classList.remove('d-none');
+            document.getElementById('r_type_container').classList.replace('col-md-12', 'col-md-6');
         }
 
         $('#table3').click(() => {
@@ -6341,6 +6341,14 @@
 
         $('#table1').click(() => {
             showMachineCountry();
+        });
+
+        $('#rawTable1').click(() => {
+            showRawCountry();
+        });
+
+        $('#rawTable2').click(() => {
+            hideRawCountry();
         });
 
         $('#regionLandSelect').change(function(e) {

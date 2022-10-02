@@ -586,7 +586,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => 151, // country-Myanmar
+                'countries_id' => 151, // country-Myanmar
                 'itemType_id' => 2, // local
                 'IsTaxExempted' => $request->isTaxExempt,
                 'IsTaxExemptedCO' => $request->isTaxExempt,
