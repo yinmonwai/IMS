@@ -101,6 +101,11 @@ $(document).ready(function() {
 	// insert machine to db
 	$(".btnSave").click(function (e) {
         e.preventDefault();
+        let countries = $(".country_id  :selected");
+        let countries_id = [];
+        countries.each(function (i, sel) {
+            countries_id.push($(sel).val());
+        });
         var data = {
             "description": $(".description").val(),
             "proposalHsCode_id": $(".hsCode_id").val(),
@@ -113,12 +118,14 @@ $(document).ready(function() {
             "qty": $(".qty").val(),
             "totalPrice": $(".totalPrice").val(),
             "machineType_id": $(".machineType_id").val(),
-            "country_id": $(".country_id").val(),
+            // country ids
+            "country_id": countries_id,
             "importQty": $(".importQty").val(),
             "importPrice": $(".importPrice").val(),
             "importAmt": $(".importAmt").val(),
             "tableNo": $('#table_id').val(),            
         };
+        console.log("data 2", data);
         //console.log(data["tableNo"]);
         //console.log(data);
 
@@ -129,6 +136,7 @@ $(document).ready(function() {
             dataType: "json",
             success:function(response){
             	if(response.status == 400){
+                    console.log("hello form the country ", response.country);
 					$('#errorMachine').html("");
 					$('#errorMachine').addClass("alert alert-danger");
 					$.each(response.errors, function (key, error) { 
@@ -182,6 +190,8 @@ $(document).ready(function() {
 	        	$(".exchangeRate").removeAttr('disabled');
 	        }
 
+            console.log("this is res data ", res);
+
 	        var firstCode = res.data.firstHsCode_id;
 	        var hscode = res.data.hsCode_id;
 	        $.ajax({
@@ -222,6 +232,21 @@ $(document).ready(function() {
             }else {
                 $('#countryDiv').removeClass('d-none'); // show purchase hide country
             }
+
+            var countriesArr2 = res.data.countries_id.split(",");
+            let country = '-';
+            if (countriesArr2) {
+                $.each(countriesArr2, function(index, val1) {
+                    if(index != (countriesArr2.length - 1)) {
+                        country = country+$('#importCountry'+val1+'').text()+', ';
+                    } else {
+                        country = country+$('#importCountry'+val1+'').text();
+                    }
+                });
+            }
+            
+            $('#importCountries option:selected').remove();
+            // $('.filter-option-inner-inner').empty();
 	        modal.find('.modal-body #id').val(res.data.id);
 	        modal.find('.modal-body .description').val(res.data.Description);
 	        modal.find('.code'+res.data.proposalHsCode_id).attr('selected', true);
@@ -232,6 +257,10 @@ $(document).ready(function() {
 	        modal.find('.modal-body .qty').val(res.data.Qty);
 	        modal.find('.modal-body .totalPrice').val(res.data.TotalPrice);
 	        modal.find('.modal-body .machineType'+res.data.machineType_id).attr('selected', true);
+            // modal.find('.modal-body .country_id').attr('selected', true);
+            $.each(countriesArr2, function(index, val2) {   
+	            modal.find('#importCountries #importCountry'+val2).attr('selected', true);
+            });
 	        modal.find('.modal-body .country'+res.data.country_id).attr('selected', true);
 	        modal.find('.modal-body .importQty').val(res.data.ImportQty);
 	        modal.find('.modal-body .importPrice').val(res.data.ImportPrice);
@@ -246,6 +275,11 @@ $(document).ready(function() {
     })
 
     btnUpdate.click(function(){          
+        let countries = $(".country_id  :selected");
+        let countries_id = [];
+        countries.each(function (i, sel) {
+            countries_id.push($(sel).val());
+        });
         var data = {
         	"id" : $("#id").val(),
             "description": $(".description").val(),
@@ -259,7 +293,7 @@ $(document).ready(function() {
             "qty": $(".qty").val(),
             "totalPrice": $(".totalPrice").val(),
             "machineType_id": $(".machineType_id").val(),
-            "country_id": $(".country_id").val(),
+            "country_id": countries_id,
             "importQty": $(".importQty").val(),
             "importPrice": $(".importPrice").val(),
             "importAmt": $(".importAmt").val(),
@@ -279,7 +313,7 @@ $(document).ready(function() {
 					});
 				}
                 else if (response.success) {
-                    console.log('Hello updated')
+                    // console.log('Hello updated')
                 	$('#myTable1').DataTable().clear();
 					$('#myTable2').DataTable().clear();
 					$('#myTable3').DataTable().clear();
@@ -375,7 +409,7 @@ $(document).ready(function() {
     	  type: 'GET',
     	  dataType: 'json',
     	  success: function(res) {
-            console.log("hello ", res.data);
+            // console.log("hello ", res.data);
     	    $('#taxExemptMachine').empty();
     	    $('#taxMachine').empty();
             $('#localMachine').empty();
@@ -384,6 +418,20 @@ $(document).ready(function() {
             var j = 1;
             var k = 1;
             $.each(res.data, function (key, val) {
+                let country = '';
+                if(val.countries_id != null){
+                    console.log("This is hello", val.countries_id);
+                    var countriesArr = val.countries_id.split(",");
+                    $.each(countriesArr, function(index, val1) {
+                        if(index != (countriesArr.length - 1)) {
+                            country = country+$('#importCountry'+val1+'').text()+', ';
+                        } else {
+                            country = country+$('#importCountry'+val1+'').text();
+                        }
+                    });
+                }else{
+                    country = '-';
+                }
             	// foreign machine tax exempt
             	if(val.itemType_id == 1 && val.IsTaxExempted == 1){
             		var table = $('#myTable1').DataTable();
@@ -394,11 +442,11 @@ $(document).ready(function() {
                        <td>'+val.Qty+'</td>\
                        <td>'+val.UnitPrice+' $</td>\
                        <td>'+val.TotalPrice+' $</td>\
-                       <td>'+val.CountryName+'</td>\
+                       <td>'+country+'</td>\
                        <td>'+val.machinetype+'</td>\
                        <td>'+val.ImportQty+'</td>\
                        <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
+                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                    	</tr>';
                    	table.row.add( $(row) ).draw();
@@ -413,11 +461,11 @@ $(document).ready(function() {
                        <td>'+val.Qty+'</td>\
                        <td>'+val.UnitPrice+' $</td>\
                        <td>'+val.TotalPrice+' $</td>\
-                       <td>'+val.CountryName+'</td>\
+                       <td>'+country+'</td>\
                        <td>'+val.machinetype+'</td>\
                        <td>'+val.ImportQty+'</td>\
                        <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
+                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                    </tr>';
             		table.row.add( $(row) ).draw();
@@ -432,11 +480,11 @@ $(document).ready(function() {
                        <td>'+val.Qty+'</td>\
                        <td>'+val.UnitPrice+' $</td>\
                        <td>'+val.TotalPrice+' $</td>\
-                       <td>'+val.CountryName+'</td>\
+                       <td>'+country+'</td>\
                        <td>'+val.machinetype+'</td>\
                        <td>'+val.ImportQty+'</td>\
                        <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
+                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="hideMachineCountry()"><i class="fas fa-edit"></i></button>\
                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                    </tr>';
                    table.row.add( $(row) ).draw();

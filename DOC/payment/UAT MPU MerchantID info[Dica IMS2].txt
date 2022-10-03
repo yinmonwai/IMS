@@ -1,0 +1,18 @@
+Merchant Name 	:  	Dica IMS2 
+Merchant ID 	:  	204104001307404
+SecretKey 	: 	EKB1C6TH8QM6ZSWZ45YZRP5IH21NHCCI
+
+Payment Link	:  	https://www.mpuecomuat.com/UAT/Payment/Payment/pay
+
+FrontEndUrl 	: 	https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Funityitsolutionprovider.com%2Fmyino%2FimsPaymentResponse&amp;data=05%7C01%7Cmohmohoo%40cbbank.com.mm%7C7636f054227b4974166708da58c071e 
+BackEndUrl 	: 	https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Funityitsolutionprovider.com%2Fmyino%2FimsPaymentRequest&amp;data=05%7C01%7Cmohmohoo%40cbbank.com.mm%7C7636f054227b4974166708da58c071e1
+
+
+card no    :	3571083093204948  
+exp date   :	09/2026
+otp mail   :	waiyankyaw@unityitsolutionprovider.com
+
+
+
+
+

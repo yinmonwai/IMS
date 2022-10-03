@@ -161,7 +161,7 @@ class HomeController extends Controller
         if (!is_null($request->status) ) {
                             if($request->status== 1){
                                 $allheads->where('application_heads.status_id','<',7)
-                                          ->orWhere('application_heads.status_id',10);
+                                        ->orWhere('application_heads.status_id',10);
                             }
                             elseif($request->status== 7){
                                 $allheads->where('application_heads.status_id',7);
@@ -173,7 +173,6 @@ class HomeController extends Controller
                                 $allheads->where('application_heads.status_id',9);
                             }
                             
-                               
         }
         if (!is_null($request->formType) ) {
             if($request->formType== 1){
@@ -196,9 +195,8 @@ class HomeController extends Controller
                 else if($request->section ==4) {
                     $allheads->where('application_types.section_id',4);                    
                 }       
-                                   
         }
-       
+    
         $application_heads=$allheads->orderBy('created_at', 'desc')->get();
 
         return view('home', compact('application_heads','section', 'applicationType'));

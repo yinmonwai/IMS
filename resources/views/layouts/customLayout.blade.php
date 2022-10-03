@@ -58,7 +58,7 @@
     @yield('content')
 
     {{-- Javascript script tag --}}
-   
+
     
     {{-- JS File to handle language change --}}
     <script src="{{asset('js/customJSFiles/engMya.js')}}"></script>

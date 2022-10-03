@@ -179,49 +179,118 @@ class ProfileController extends Controller
                     "ParentGovName" => null,
                 ]);
         if($request->btnApprove){
-            $profile=Profile::where('user_id',Auth::user()->id)->first();
-            $proposalEmp=ProposalEmployee::where('profile_id',$profile->id)->groupBy('labourType_id')->where('labourType_id',1)->sum('PermittedList');
-            $appointedLabour=AppointedLabourOpening::where('profile_id',$profile->id)->count();
+            $profile = Profile::where('user_id',Auth::user()->id)->first();
+            $proposalEmp = ProposalEmployee::where('profile_id',$profile->id)->groupBy('labourType_id')->where('labourType_id',1)->sum('PermittedList');
+            $appointedLabour = AppointedLabourOpening::where('profile_id',$profile->id)->count();
             if($proposalEmp != $appointedLabour){
                 return redirect('profile')->with('error', 'Appointed List Must be equal to Foregin Technician List');
             }
-            $investorType='';
-            $phone='';
-            $nrc=null;
-            $passport=null;
-            $foreignAddress=null;
-            if($request->investorRadio == 1){
-                $investorType='local';
-                $phone=$request->phoneNoLocal;
-                $nrc=$request->localInvestorNRC;
-                $email=$request->emailLocal;
-            }else{
-                $investorType='foreign';
-                $phone=$request->phoneNoForeign;
-                $passport=$request->investorPassport;
-                $foreignAddress=$request->comIncorporateAddress;
-                $email=$request->emailForeign;
+            
+            $investorType = null;
+            $phone = null;
+            $nrc = null;
+            $email = null;
+            $passport = null;
+            $investor_individual_foreign_nationality = null;
+            $foreignAddress = null;
+            $investor_individual_foreign_fax = null;
+            $investor_individual_local_fax = null;
+
+            // Investor Company
+            $investor_company_name = null;
+            $investor_company_registration_no = null;
+            $investor_company_registration_date = null;
+            $investor_company_country_id = null;
+            $investor_company_phone = null;
+            $investor_company_fax = null;
+            $investor_company_email = null;
+            $investor_company_address = null;
+
+            // Investor Government
+            $investor_gov_department_name = null;
+            $investor_gov_ministry_name = null;
+            $investor_gov_phone = null;
+            $investor_gov_fax = null;
+            $investor_gov_email = null;
+            $investor_gov_address = null;
+
+            $main_investor_type = $request->main_investor_type;
+
+            $investor_individual_name = $request->comInvestorName;
+            $investor_individual_local_address = $request->comLocalAddress;
+
+            if($main_investor_type == 1){
+                
+
+                if($request->investorRadio == 1){
+                    $investorType = 'local';
+                    $nrc = $request->localInvestorNRC;
+                    $phone = $request->phoneNoLocal;
+                    $investor_individual_local_fax = $request->investor_individual_local_fax;
+                    $email = $request->emailLocal;
+                }else{
+                    $investorType='foreign';
+                    $passport = $request->investorPassport;
+                    $investor_individual_foreign_nationality = $request->investorNationality;
+                    $phone = $request->phoneNoForeign;
+                    $investor_individual_foreign_fax = $request->investor_individual_foreign_fax;
+                    $email = $request->emailForeign;
+                    $foreignAddress = $request->comIncorporateAddress;
+                }
+            }elseif($main_investor_type == 2){
+                $investor_company_name = $request->investor_company_name;
+                $investor_company_registration_no = $request->investor_company_registration_no;
+                $investor_company_registration_date = $request->investor_company_registration_date;
+                $investor_company_country_id = $request->investor_company_country_id;
+                $investor_company_phone = $request->investor_company_phone;
+                $investor_company_fax = $request->investor_company_fax;
+                $investor_company_email = $request->investor_company_email;
+                $investor_company_address = $request->investor_company_address;
+            }elseif($main_investor_type == 3){
+                $investor_gov_department_name = $request->investor_gov_department_name;
+                $investor_gov_ministry_name = $request->investor_gov_ministry_name;
+                $investor_gov_phone = $request->investor_gov_phone;
+                $investor_gov_fax = $request->investor_gov_fax;
+                $investor_gov_email = $request->investor_gov_email;
+                $investor_gov_address = $request->investor_gov_address;
             }
 
             $parentType=0;
-            $parentComName=null;
-            $parentAddress=null;
-            $parentRegister=null;
-            $parentGov=null;
-            $parentCountry=null;
+            $parentComName = null;
+            $parent_company_registration_date = null;
+            $parent_company_phone = null;
+            $parent_company_fax = null;
+            $parent_company_email = null;
+            $parentAddress = null;
+            $parentRegister = null;
+            $parentGov = null;
+            $parentCountry = null;
+            $parent_gov_ministry_name = null;
+            $parent_gov_phone = null;
+            $parent_gov_fax = null;
+            $parent_gov_email = null;
+
             if($request->parentRadio == 1){
-                $parentType=$request->parentType;
-                $parentAddress=$request->parentAddress;
+                $parentType = $request->parentType;
+                $parentAddress = $request->parentAddress;
                 if($parentType == 'Company'){
-                    $parentComName=$request->parentCompanyName;
-                    $parentRegister=$request->ParentRegistrationNo;
+                    $parentComName = $request->parentCompanyName;
+                    $parentRegister = $request->ParentRegistrationNo;
+                    $parent_company_registration_date = $request->parent_company_registration_date;
                     $parentCountry=$request->parentCountry;
+                    $parent_company_phone = $request->parent_company_phone;
+                    $parent_company_fax = $request->parent_company_fax;
+                    $parent_company_email = $request->parent_company_email;
                 }else{
-                    $parentGov=$request->parentGovName;
+                    $parentGov = $request->parentGovName;
+                    $parent_gov_ministry_name = $request->parent_gov_ministry_name;
+                    $parent_gov_phone = $request->parent_gov_phone;
+                    $parent_gov_fax = $request->parent_gov_fax;
+                    $parent_gov_email = $request->parent_gov_email;
                 }
             }
 
-            Profile::where('user_id',Auth::user()->id)
+            Profile::where('user_id', Auth::user()->id)
                             ->update([
                                 "status" => 1,
                                 "CompanyName" => $request['CompanyName'],
@@ -238,32 +307,73 @@ class ProfileController extends Controller
                                 'SmallCompany'=> $request['comSmall'],
                                 'OfficeAddress'=> $request['comOffAddress'],
                     
-                                "investorType"=>$investorType,
-                                "InvestorName" => $request['comInvestorName'],
-                                "InvestorNationality_id" => $request['investorNationality'],
-                                "InvestorPassport" => $passport,
-                                "NRC" => $nrc,
+                                "main_investor_type" => $main_investor_type,
+
+                                // Common Fileds
+                                "InvestorName" => $investor_individual_name,
+                                "LocalAddress" => $investor_individual_local_address,
                                 "phoneNo"=> $phone,
                                 "emailAddress" => $email,
+
+                                // Investor Individual
+                                "investorType"=>$investorType,
+
+                                "NRC" => $nrc,
+                                "investor_individual_local_fax" => $investor_individual_local_fax,
+
+                                "InvestorPassport" => $passport,
+                                "InvestorNationality_id" => $investor_individual_foreign_nationality,
                                 "ForeignAddress" => $foreignAddress,
-                                "LocalAddress" => $request['comLocalAddress'],
+                                "investor_individual_foreign_fax" => $investor_individual_foreign_fax,
+
+                                // Investor Company
+                                "investor_company_name" => $investor_company_name,
+                                "investor_company_registration_no" => $investor_company_registration_no,
+                                "investor_company_registration_date" => $investor_company_registration_date,
+                                "investor_company_country_id" => $investor_company_country_id,
+                                "investor_company_phone" => $investor_company_phone,
+                                "investor_company_fax" => $investor_company_fax,
+                                "investor_company_email" => $investor_company_email,
+                                "investor_company_address" => $investor_company_address,
+
+                                // Investor Government
+                                "investor_gov_department_name" => $investor_gov_department_name,
+                                "investor_gov_ministry_name" => $investor_gov_ministry_name,
+                                "investor_gov_phone" => $investor_gov_phone,
+                                "investor_gov_fax" => $investor_gov_fax,
+                                "investor_gov_email" => $investor_gov_email,
+                                "investor_gov_address" => $investor_gov_address,
                                 
-                                "ParentCompanyName" => $parentComName,
-                                "parentAddress" => $parentAddress,
-                                "parentEstablishCountry" => $parentCountry,
+
                                 "ParentOrganizationType" => $parentType,
+
+                                // Common Fields
+                                "parentAddress" => $parentAddress,
+
+                                // Parent Company
+                                "ParentCompanyName" => $parentComName,
                                 "ParentRegistrationNo" => $parentRegister,
+                                "parent_company_registration_date" => $parent_company_registration_date,
+                                "parentEstablishCountry" => $parentCountry,
+                                "parent_company_phone" => $parent_company_phone,
+                                "parent_company_fax" => $parent_company_fax,
+                                "parent_company_email" => $parent_company_email,
+
+                                // Parent Government
                                 "ParentGovName" => $parentGov,
+                                "parent_gov_ministry_name" => $parent_gov_ministry_name,
+                                "parent_gov_phone" => $parent_gov_phone,
+                                "parent_gov_fax" => $parent_gov_fax,
+                                "parent_gov_email" => $parent_gov_email,
 
                                 'local_sale_ratio'=>$request['localBusinessRatio'],
                                 'foreign_sale_ratio'=>$request['foreignBusinessRatio'],
-                                                   
+
                                 "businessActivity_id" =>  $request['comBusinessType'],
                                 "BusinessTypeDes" =>$request->businessTypeDes,
                                 'BusinessSystem' => $request->businessSystem,
                                 'romc'=>$request->romc,
                                 'rofi'=>$request->rofi,
-                               
                             ]);
         PermitLand::where('user_id',Auth::user()->id)
                     ->update([
@@ -307,8 +417,7 @@ class ProfileController extends Controller
                         'intellectualTotal'=> $request->intellectualTotal,
 
             ]);
-       
-      
+
         $otherCapital=OtherProposalCapital::where('profile_id',$profile->id)->get();
         
         if($otherCapital){
@@ -360,20 +469,39 @@ class ProfileController extends Controller
                             'localYear10'=>$request->yearMM10,
                             'foreignYear10'=>$request->yearFor10
                     ]);
-         // store attachments
-         $att = NULL;
-         $fileSize = NULL;
-        
-         $this->saveProfileAttachment('MICPermitAttach',$att,$fileSize,34,$request,$profile);
-         $this->saveProfileAttachment('comLogo',$att,$fileSize,35,$request,$profile);
-         $this->saveProfileAttachment('decisionAttach',$att,$fileSize,36,$request,$profile);
-         $this->saveProfileAttachment('leaseAttach',$att,$fileSize,37,$request,$profile);
-         $this->saveProfileAttachment('landOwnerEvidence',$att,$fileSize,38,$request,$profile);
-         $this->saveProfileAttachment('proposalMachine',$att,$fileSize,39,$request,$profile);
-         $this->saveProfileAttachment('updatedMachine',$att,$fileSize,40,$request,$profile);
-         $this->saveProfileAttachment('proposalList',$att,$fileSize,89,$request,$profile);
-         $this->saveProfileAttachment('appointedList',$att,$fileSize,90,$request,$profile);
-         $this->saveProfileAttachment('increaseList',$att,$fileSize,91,$request,$profile);
+        // store attachments
+        $att = NULL;
+        $fileSize = NULL;
+    
+        $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
+        $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
+        $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
+        $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
+        $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
+        $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
+        $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
+        $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
+        $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
+        $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
+        $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
+        $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
+        $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
+        $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
+        $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
+        $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
+        $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
+        $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
+        $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
+        $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
+        $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
+
+        $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
+        $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
+        $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
+        $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
+        $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
         // save In-kind amount
         $taxexemptMachineAmt = DB::table('approved_proposal_machines')
                                 ->select(DB::raw('SUM(TotalPrice) as amount'))
@@ -486,44 +614,112 @@ class ProfileController extends Controller
 
         }else if($request->btnDraft){
             // dd($request->all());
-            
-            $investorType='';
-            $phone='';
-            $nrc=null;
-            $passport=null;
-            $foreignAddress=null;
-            if($request->investorRadio == 1){
-                $investorType='local';
-                $phone=$request->phoneNoLocal;
-                $nrc=$request->localInvestorNRC;
-                $email=$request->emailLocal;
-            }else{
-                $investorType='foreign';
-                $phone=$request->phoneNoForeign;
-                $passport=$request->investorPassport;
-                $foreignAddress=$request->comIncorporateAddress;
-                $email=$request->emailForeign;
+
+            $investorType = null;
+            $phone = null;
+            $nrc = null;
+            $email = null;
+            $passport = null;
+            $investor_individual_foreign_nationality = null;
+            $foreignAddress = null;
+            $investor_individual_foreign_fax = null;
+            $investor_individual_local_fax = null;
+
+            // Investor Company
+            $investor_company_name = null;
+            $investor_company_registration_no = null;
+            $investor_company_registration_date = null;
+            $investor_company_country_id = null;
+            $investor_company_phone = null;
+            $investor_company_fax = null;
+            $investor_company_email = null;
+            $investor_company_address = null;
+
+            // Investor Government
+            $investor_gov_department_name = null;
+            $investor_gov_ministry_name = null;
+            $investor_gov_phone = null;
+            $investor_gov_fax = null;
+            $investor_gov_email = null;
+            $investor_gov_address = null;
+
+            $main_investor_type = $request->main_investor_type;
+
+            $investor_individual_name = $request->comInvestorName;
+            $investor_individual_local_address = $request->comLocalAddress;
+
+            if($main_investor_type == 1){
+                
+
+                if($request->investorRadio == 1){
+                    $investorType = 'local';
+                    $nrc = $request->localInvestorNRC;
+                    $phone = $request->phoneNoLocal;
+                    $investor_individual_local_fax = $request->investor_individual_local_fax;
+                    $email = $request->emailLocal;
+                }else{
+                    $investorType='foreign';
+                    $passport = $request->investorPassport;
+                    $investor_individual_foreign_nationality = $request->investorNationality;
+                    $phone = $request->phoneNoForeign;
+                    $investor_individual_foreign_fax = $request->investor_individual_foreign_fax;
+                    $email = $request->emailForeign;
+                    $foreignAddress = $request->comIncorporateAddress;
+                }
+            }elseif($main_investor_type == 2){
+                $investor_company_name = $request->investor_company_name;
+                $investor_company_registration_no = $request->investor_company_registration_no;
+                $investor_company_registration_date = $request->investor_company_registration_date;
+                $investor_company_country_id = $request->investor_company_country_id;
+                $investor_company_phone = $request->investor_company_phone;
+                $investor_company_fax = $request->investor_company_fax;
+                $investor_company_email = $request->investor_company_email;
+                $investor_company_address = $request->investor_company_address;
+            }elseif($main_investor_type == 3){
+                $investor_gov_department_name = $request->investor_gov_department_name;
+                $investor_gov_ministry_name = $request->investor_gov_ministry_name;
+                $investor_gov_phone = $request->investor_gov_phone;
+                $investor_gov_fax = $request->investor_gov_fax;
+                $investor_gov_email = $request->investor_gov_email;
+                $investor_gov_address = $request->investor_gov_address;
             }
 
             $parentType=0;
-            $parentComName=null;
-            $parentAddress=null;
-            $parentRegister=null;
-            $parentGov=null;
-            $parentCountry=null;
+            $parentComName = null;
+            $parent_company_registration_date = null;
+            $parent_company_phone = null;
+            $parent_company_fax = null;
+            $parent_company_email = null;
+            $parentAddress = null;
+            $parentRegister = null;
+            $parentGov = null;
+            $parentCountry = null;
+            $parent_gov_ministry_name = null;
+            $parent_gov_phone = null;
+            $parent_gov_fax = null;
+            $parent_gov_email = null;
+
             if($request->parentRadio == 1){
-                $parentType=$request->parentType;
-                $parentAddress=$request->parentAddress;
+                $parentType = $request->parentType;
+                $parentAddress = $request->parentAddress;
                 if($parentType == 'Company'){
-                    $parentComName=$request->parentCompanyName;
-                    $parentRegister=$request->ParentRegistrationNo;
+                    $parentComName = $request->parentCompanyName;
+                    $parentRegister = $request->ParentRegistrationNo;
+                    $parent_company_registration_date = $request->parent_company_registration_date;
                     $parentCountry=$request->parentCountry;
+                    $parent_company_phone = $request->parent_company_phone;
+                    $parent_company_fax = $request->parent_company_fax;
+                    $parent_company_email = $request->parent_company_email;
                 }else{
-                    $parentGov=$request->parentGovName;
+                    $parentGov = $request->parentGovName;
+                    $parent_gov_ministry_name = $request->parent_gov_ministry_name;
+                    $parent_gov_phone = $request->parent_gov_phone;
+                    $parent_gov_fax = $request->parent_gov_fax;
+                    $parent_gov_email = $request->parent_gov_email;
                 }
             }
 
-            Profile::where('user_id',Auth::user()->id)
+            Profile::where('user_id', Auth::user()->id)
                             ->update([
                                 "CompanyName" => $request['CompanyName'],
                                 "PermitNo" => $request['comPermitno'],
@@ -539,32 +735,75 @@ class ProfileController extends Controller
                                 'SmallCompany'=> $request['comSmall'],
                                 'OfficeAddress'=> $request['comOffAddress'],
                     
-                                "investorType"=>$investorType,
-                                "InvestorName" => $request['comInvestorName'],
-                                "InvestorNationality_id" => $request['investorNationality'],
-                                "InvestorPassport" => $passport,
-                                "NRC" => $nrc,
+                                "main_investor_type" => $main_investor_type,
+
+                                // Common Fileds
+                                "InvestorName" => $investor_individual_name,
+                                "LocalAddress" => $investor_individual_local_address,
                                 "phoneNo"=> $phone,
                                 "emailAddress" => $email,
+
+                                // Investor Individual
+                                "investorType"=>$investorType,
+
+                                "NRC" => $nrc,
+                                "investor_individual_local_fax" => $investor_individual_local_fax,
+
+                                "InvestorPassport" => $passport,
+                                "InvestorNationality_id" => $investor_individual_foreign_nationality,
                                 "ForeignAddress" => $foreignAddress,
-                                "LocalAddress" => $request['comLocalAddress'],
+                                "investor_individual_foreign_fax" => $investor_individual_foreign_fax,
+
+                                // Investor Company
+                                "investor_company_name" => $investor_company_name,
+                                "investor_company_registration_no" => $investor_company_registration_no,
+                                "investor_company_registration_date" => $investor_company_registration_date,
+                                "investor_company_country_id" => $investor_company_country_id,
+                                "investor_company_phone" => $investor_company_phone,
+                                "investor_company_fax" => $investor_company_fax,
+                                "investor_company_email" => $investor_company_email,
+                                "investor_company_address" => $investor_company_address,
+
+                                // Investor Government
+                                "investor_gov_department_name" => $investor_gov_department_name,
+                                "investor_gov_ministry_name" => $investor_gov_ministry_name,
+                                "investor_gov_phone" => $investor_gov_phone,
+                                "investor_gov_fax" => $investor_gov_fax,
+                                "investor_gov_email" => $investor_gov_email,
+                                "investor_gov_address" => $investor_gov_address,
                                 
-                                "ParentCompanyName" => $parentComName,
-                                "parentAddress" => $parentAddress,
-                                "parentEstablishCountry" => $parentCountry,
+
                                 "ParentOrganizationType" => $parentType,
+
+                                // Common Fields
+                                "parentAddress" => $parentAddress,
+
+                                // Parent Company
+                                "ParentCompanyName" => $parentComName,
                                 "ParentRegistrationNo" => $parentRegister,
+                                "parent_company_registration_date" => $parent_company_registration_date,
+                                "parentEstablishCountry" => $parentCountry,
+                                "parent_company_phone" => $parent_company_phone,
+                                "parent_company_fax" => $parent_company_fax,
+                                "parent_company_email" => $parent_company_email,
+
+                                // Parent Government
                                 "ParentGovName" => $parentGov,
+                                "parent_gov_ministry_name" => $parent_gov_ministry_name,
+                                "parent_gov_phone" => $parent_gov_phone,
+                                "parent_gov_fax" => $parent_gov_fax,
+                                "parent_gov_email" => $parent_gov_email,
 
                                 'local_sale_ratio'=>$request['localBusinessRatio'],
                                 'foreign_sale_ratio'=>$request['foreignBusinessRatio'],
-                                                   
+
                                 "businessActivity_id" =>  $request['comBusinessType'],
                                 "BusinessTypeDes" =>$request->businessTypeDes,
                                 'BusinessSystem' => $request->businessSystem,
                                 'romc'=>$request->romc,
                                 'rofi'=>$request->rofi,
                             ]);
+            
         PermitLand::where('user_id',Auth::user()->id)
                     ->update([
                                 'LandName' => $request->permitLand,
@@ -660,21 +899,39 @@ class ProfileController extends Controller
                             'localYear10'=>$request->yearMM10,
                             'foreignYear10'=>$request->yearFor10
                     ]);
-         // store attachments
+        // store attachments
         $att = NULL;
         $fileSize = NULL;
-        
-        $this->saveProfileAttachment('MICPermitAttach',$att,$fileSize,34,$request,$profile);
-        $this->saveProfileAttachment('comLogo',$att,$fileSize,35,$request,$profile);
-        $this->saveProfileAttachment('decisionAttach',$att,$fileSize,36,$request,$profile);
-        $this->saveProfileAttachment('leaseAttach',$att,$fileSize,37,$request,$profile);
-        $this->saveProfileAttachment('landOwnerEvidence',$att,$fileSize,38,$request,$profile);
-        $this->saveProfileAttachment('proposalMachine',$att,$fileSize,39,$request,$profile);
-        $this->saveProfileAttachment('updatedMachine',$att,$fileSize,40,$request,$profile);
+    
+        $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
+        $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
+        $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
+        $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
+        $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
+        $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
+        $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
+        $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
+        $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
+        $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
+        $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
+        $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
+        $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
+        $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
+        $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
+        $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
+        $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
+        $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
+        $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
+        $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
+        $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
 
-        $this->saveProfileAttachment('proposalList',$att,$fileSize,89,$request,$profile);
-        $this->saveProfileAttachment('appointedList',$att,$fileSize,90,$request,$profile);
-        $this->saveProfileAttachment('increaseList',$att,$fileSize,91,$request,$profile);
+        $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
+        $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
+        $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
+        $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
+        $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
 
 
         Alert::success('Your profile/ve been updated');
@@ -1948,10 +2205,11 @@ class ProfileController extends Controller
             ]);
         }
     }
-    public function saveProfileAttachment($name,$att,$fileSize,$descId,$request,$profile){
+    public function saveProfileAttachment($name, $att, $fileSize, $descId, $request, $profile){
+        dd($request->file($name));
         if($request->file($name)){
-            $profileAtt=ProfileAttatchment::where('attach_description_id',$descId)
-                        ->where('profile_id',$profile->id)->first();
+            $profileAtt=ProfileAttatchment::where('profile_attach_description_id', $descId)
+                        ->where('profile_id', $profile->id)->first();
             $attach = $request->file($name);
             $attach = $this->storeAttachments($attach);
             $fileSize = $attach->fileSize;
@@ -1967,7 +2225,7 @@ class ProfileController extends Controller
             }else{
                 $this->createAttach($att,$fileSize,$descId,$profile->id);
             }
-         }
+        }
     }
     
     public function getDistrict(Request $request)

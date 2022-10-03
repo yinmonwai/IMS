@@ -167,6 +167,27 @@ class ProposalController extends Controller
             $price = 0;
             $amount = 0;
         }
+        
+        if($request->tableNo != 3){
+            $MEcountry = $request->input('country_id');
+            $MEcountry = implode(',', $MEcountry);
+        }
+
+        // return response()->json([
+        //     'status' => 400,
+        //     "country" =>  $request->input('country_id')
+        // ]);
+        // foreach ($Pcountry as $key => $value) {
+        //     ExportCountry::create([
+        //         'country_id' => $value,
+        //         'user_id' => auth()->user()->id,
+        //         'profile_id' => auth()->user()->profile->id
+        //     ]);
+        // }
+        // return response()->json([
+        //     'status' => 400,
+        //     "country" =>  $MEcountry
+        // ]);
         // machine with taxexempted
         if($request->tableNo == 1){
             $machine = ApprovedProposalMachine::create([
@@ -182,7 +203,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => $request->country_id,
+                'countries_id' => $MEcountry,
                 'itemType_id' => 1,
                 'ImportQty' => $qty,
                 'ImportPrice' => $price,
@@ -250,7 +271,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => $request->country_id,
+                'countries_id' => $MEcountry,
                 'itemType_id' => 1,
                 'ImportQty' => $qty,
                 'ImportPrice' => $price,
@@ -312,7 +333,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => 151, // country-Myanmar
+                'countries_id' => 151, // country-Myanmar
                 'itemType_id' => 2, // local machine
                 'ImportQty' => $qty,
                 'ImportPrice' => $price,
@@ -343,18 +364,21 @@ class ProposalController extends Controller
     public function fetchMachineProposal(Request $request)
     {                
         $machines = DB::table('approved_proposal_machines as am')
-                            ->join('countries', 'am.country_id', '=', 'countries.id')
+                            // ->join('countries', 'am.country_id', '=', 'countries.id')
                             ->leftjoin('sec_hs_code_gps', 'am.hsCode_id', '=', 'sec_hs_code_gps.id')
                             ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
                             ->join('hs_codes', 'hs_codes.id', '=', 'first_hs_code_gps.code_id')
                             ->join('item_types', 'item_types.id', '=', 'am.itemType_id')
                             ->leftjoin('machine_types', 'machine_types.id', '=', 'am.machineType_id')
-                            ->select('am.*','sec_hs_code_gps.code as hscode', 'hs_codes.code', 'countries.CountryName', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'sec_hs_code_gps.id as sHsCodeId', 'machine_types.name as machinetype')
+                            ->select('am.*','sec_hs_code_gps.code as hscode', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'sec_hs_code_gps.id as sHsCodeId', 'machine_types.name as machinetype')
                             ->where('user_id', Auth::user()->id)
                             ->get();
 
+        $countries = Country::all();
+
         return  response()->json([
             'data' => $machines,
+            'countries' => $countries,
         ]);                              
     }
 
@@ -393,6 +417,8 @@ class ProposalController extends Controller
         }else{// pre-added machine with invoice tax app id
             $appType_id = 49;
         }
+        $MEcountry = $request->input('country_id');
+        $MEcountry = implode(',', $MEcountry);
 
         if($qty != NULL && $price != NULL){
             // check if exist old approved items by invoice (in reregister state)
@@ -446,7 +472,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => $request->country_id,
+                'countries_id' => $MEcountry,
                 'machineType_id' => $request->machineType_id,
                 'ImportQty' => $qty,
                 'ImportPrice' => $price,
@@ -513,6 +539,12 @@ class ProposalController extends Controller
         if($amount == NULL){
             $amount = 0;
         }
+
+        if($request->tableNo == 1){
+            $Rcountry = $request->input('country_id');
+            $Rcountry = implode(',', $Rcountry);
+        }
+
         // foreign raw
         if($request->tableNo == 1){
             ApprovedProposalRaw::create([
@@ -528,7 +560,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => $request->country_id,
+                'countries_id' => $Rcountry,
                 'itemType_id' => 1,
                 'IsTaxExempted' => $request->isTaxExempt,
                 'IsTaxExemptedCO' => $request->isTaxExempt,
@@ -554,7 +586,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => 151, // country-Myanmar
+                'countries_id' => 151, // country-Myanmar
                 'itemType_id' => 2, // local
                 'IsTaxExempted' => $request->isTaxExempt,
                 'IsTaxExemptedCO' => $request->isTaxExempt,
@@ -575,17 +607,20 @@ class ProposalController extends Controller
     public function fetchRaw(Request $request)
     {                
         $raws = DB::table('approved_proposal_raws')
-                    ->join('countries', 'approved_proposal_raws.country_id', '=', 'countries.id')
+                    // ->join('countries', 'approved_proposal_raws.country_id', '=', 'countries.id')
                     ->leftjoin('sec_hs_code_gps', 'approved_proposal_raws.hsCode_id', '=', 'sec_hs_code_gps.id')
                     ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
                     ->join('hs_codes', 'hs_codes.id', '=', 'first_hs_code_gps.code_id')
                     ->join('item_types', 'item_types.id', '=', 'approved_proposal_raws.itemType_id')
-                    ->select('approved_proposal_raws.*','sec_hs_code_gps.code as hscode', 'countries.CountryName', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'sec_hs_code_gps.id as sHsCodeId', 'hs_codes.code',)
+                    ->select('approved_proposal_raws.*','sec_hs_code_gps.code as hscode', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'sec_hs_code_gps.id as sHsCodeId', 'hs_codes.code',)
                     ->where('user_id', Auth::user()->id)
                     ->get();
 
+        $countries = Country::all();
+
         return  response()->json([
             'data' => $raws,
+            'countries' => $countries,
         ]);                             
     }
 
@@ -629,6 +664,10 @@ class ProposalController extends Controller
         if($amount == NULL){
             $amount = 0;
         }
+
+        $Rcountry = $request->input('country_id');
+        $Rcountry = implode(',', $Rcountry);
+        
         $raw = ApprovedProposalRaw::find($request->id);
         $raw->update([
                 'Description' => $request->description,
@@ -641,7 +680,7 @@ class ProposalController extends Controller
                 'ExchangeRate' => $request->exchangeRate,
                 'Qty' => $request->qty,
                 'TotalPrice' => $request->totalPrice,
-                'country_id' => $request->country_id,
+                'countries_id' => $Rcountry,
                 'IsTaxExempted' => $request->isTaxExempt,
                 'IsTaxExemptedCO' => $request->isTaxExempt,
                 'ImportQty' => $qty,

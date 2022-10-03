@@ -527,258 +527,481 @@
                     <!-- Tabs End --------------------------------------------------------------------------------------------------- -->
                     <hr>
                     <!-- Profile Tab Info Start ---------------------------------------------------------------------------------- -->
+                    {{-- {{ $profile }} --}}
                     <div id="profile" class="tabcontent" style="display: block;">
                         <div class="container">
                             <div class="mt-3 ">
-                                <h5 class="eng">Investor Information</h5>
-                                <h5 class="mm">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</h5>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="investorRadio"
-                                        id="investorLocal" value="1" checked
-                                        @if ($profile->investorType == 'local') checked @endif
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    <label class="form-check-label" for="inlineRadio1" class="eng"> <span
-                                            class="eng">Myanmar Citizen</span> <span
-                                            class="mm">မြန်မာနိုင်ငံသား</span> </label>
-
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="investorRadio"
-                                        id="investorForeign" value="0"
-                                        @if ($profile->investorType == 'foreign') checked @endif
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    <label class="form-check-label" for="inlineRadio2"><span
-                                            class="eng">Foreign</span> <span
-                                            class="mm">နိုင်ငံခြားသား</span></label>
-
-                                </div>
-                                <div class="row mt-3">
-                                    <div class="col-6">
-                                        <fieldset class="form-group">
-                                            <label><span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span><span
-                                                    class="eng">Investor Name</span></label>
-                                            <input type="text" class="form-control" name="comInvestorName"
-                                                value="{{ $profile->InvestorName }}"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-6 ">
-                                        <fieldset class="form-group ">
-                                            <label><span class="mm">နိုင်ငံသား</span><span
-                                                    class="eng">Nationality</span></label>
-                                            <select name="investorNationality" class="form-control search"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                <option value="">Select</option>
-                                                @foreach ($nationality as $result)
-                                                    <option value="{{ $result->id }}"
-                                                        {{ $result->id == $profile->InvestorNationality_id ? 'selected' : '' }}>
-                                                        {{ $result->NationalityName }}</option>
-                                                @endforeach
-                                            </select>
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-4 localInvestor mt-2 @if ($profile->investorType == 'foreign') d-none @endif">
-                                        <fieldset class="form-group">
-                                            <label><span class="mm">မှတ်ပုံတင်နံပတ်</span><span class="eng">NRC
-                                                    No</span></label>
-                                            <input type="text" class="form-control" name="localInvestorNRC"
-                                                value="{{ $profile->NRC }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-4 localInvestor mt-2 @if ($profile->investorType == 'foreign') d-none @endif">
-                                        <fieldset class="form-group">
-                                            <label><span class="mm">အီးမေးလ်လိပ်စာ</span><span class="eng">Email
-                                                    Address</span></label>
-                                            <input type="text" class="form-control" name="emailLocal"
-                                                value="{{ $profile->emailAddress }}"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-4 localInvestor mt-2  @if ($profile->investorType == 'foreign') d-none @endif">
-                                        <fieldset class="form-group">
-                                            <label><span class="mm">ဖုန်းနံပါတ်</span><span class="eng">Phone
-                                                    No</span></label>
-                                            <input type="text" class="form-control" name="phoneNoLocal"
-                                                value="{{ $profile->phoneNo }}"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                        </fieldset>
+                                <h3 class="text-center my-4">
+                                    <span class="mm">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</span>
+                                    <span class="eng">Investor Information</span>
+                                </h3>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="" class="my-2">
+                                            <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span>
+                                            <span class="eng">Investor Type</span>
+                                        </label>
+                                        <select class="form-select" id="investor_type" name="main_investor_type">
+                                            <option selected value="">Choose Investor Type</option>
+                                            <option value="1" @if($profile->main_investor_type == 1) selected @endif>Individual</option>
+                                            <option value="2" @if($profile->main_investor_type == 2) selected @endif>Company</option>
+                                            <option value="3" @if($profile->main_investor_type == 3) selected @endif>Government</option>
+                                        </select>
                                     </div>
                                 </div>
-                                <div class="foreignInvestor  @if ($profile->investorType == 'local' || $profile->investorType == null) d-none @endif">
-                                    <div class="row ">
-                                        <div class="col-4 mt-3">
+                                <div id="inv_individual">
+                                    <div class="form-check form-check-inline mt-3">
+                                        <input class="form-check-input" type="radio" name="investorRadio" id="investorLocal" value="1" checked @if ($profile->investorType == 'local') checked @endif {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        <label class="form-check-label" for="investorLocal">
+                                            <span class="eng">Myanmar Citizen</span>
+                                            <span class="mm">မြန်မာနိုင်ငံသား</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check form-check-inline mt-3">
+                                        <input class="form-check-input" type="radio" name="investorRadio" id="investorForeign" value="0" @if ($profile->investorType == 'foreign') checked @endif {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        <label class="form-check-label" for="investorForeign">
+                                            <span class="eng">Foreign</span>
+                                            <span class="mm">နိုင်ငံခြားသား</span>
+                                        </label>
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-12">
                                             <fieldset class="form-group">
-                                                <label><span class="mm">ပါ့စပိုစ်နံပတ်</span><span
-                                                        class="eng">Passport No</span></label>
-                                                <input type="text" class="form-control" name="investorPassport"
-                                                    value="{{ $profile->InvestorPassport }}"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                <label>
+                                                    <span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span>
+                                                    <span class="eng">Investor Name</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="individual_field" name="comInvestorName" value="{{ $profile->InvestorName }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                        <div class="col-4 mt-3">
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
                                             <fieldset class="form-group">
-                                                <label><span class="mm">အီးမေးလ်လိပ်စာ</span><span
-                                                        class="eng">Emial Address</span></label>
-                                                <input type="text" class="form-control" name="emailForeign"
-                                                    value="{{ $profile->emailAddress }}"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                <label>
+                                                    <span class="mm">မှတ်ပုံတင်နံပတ်</span>
+                                                    <span class="eng">NRC No</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="individual_field" name="localInvestorNRC" value="{{ $profile->NRC }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                        <div class="col-4 mt-3">
+                                        <div class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
                                             <fieldset class="form-group">
-                                                <label><span class="mm">ဖုန်းနံပါတ်</span><span class="eng">Phone
-                                                        No</span></label>
-                                                <input type="text" class="form-control" name="phoneNoForeign"
-                                                    value="{{ $profile->phoneNo }}"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                <label>
+                                                    <span class="mm">ဖက်စ်</span>
+                                                    <span class="eng">Fax</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="individual_field" name="investor_individual_local_fax" value="{{ $profile->investor_individual_local_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အီးမေးလ်လိပ်စာ</span>
+                                                    <span class="eng">Email Address</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="individual_field" name="emailLocal" value="{{ $profile->emailAddress }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-6 mt-3 localInvestor  @if ($profile->investorType == 'foreign') d-none @endif">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖုန်းနံပါတ်</span>
+                                                    <span class="eng">Phone No</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="individual_field" name="phoneNoLocal" value="{{ $profile->phoneNo }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                    <div class="foreignInvestor  @if ($profile->investorType == 'local' || $profile->investorType == null) d-none @endif">
+                                        <div class="row ">
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ပါ့စပိုစ်နံပတ်</span>
+                                                        <span class="eng">Passport No</span>
+                                                    </label>
+                                                    <input type="text" id="individual_field" class="form-control" name="investorPassport" value="{{ $profile->InvestorPassport }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group ">
+                                                    <label>
+                                                        <span class="mm">နိုင်ငံသား</span>
+                                                        <span class="eng">Nationality</span>
+                                                    </label>
+                                                    <select name="investorNationality" id="individual_field" class="form-control search individual_field" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        <option value="">Select</option>
+                                                        @foreach ($nationality as $result)
+                                                            <option value="{{ $result->id }}" {{ $result->id == $profile->InvestorNationality_id ? 'selected' : '' }}>
+                                                                {{ $result->NationalityName }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖက်စ်</span>
+                                                        <span class="eng">Fax</span>
+                                                    </label>
+                                                    <input type="text" id="individual_field" class="form-control" name="investor_individual_foreign_fax" value="{{ $profile->investor_individual_foreign_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">အီးမေးလ်လိပ်စာ</span>
+                                                        <span class="eng">Emial Address</span>
+                                                    </label>
+                                                    <input type="text" id="individual_field" class="form-control" name="emailForeign" value="{{ $profile->emailAddress }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖုန်းနံပါတ်</span>
+                                                        <span class="eng">Phone No</span>
+                                                    </label>
+                                                    <input type="text" id="individual_field" class="form-control" name="phoneNoForeign" value="{{ $profile->phoneNo }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ပြည်ပလိပ်စာ</span>
+                                                    <span class="eng"> Address in Foreign</span>
+                                                </label>
+                                                <b class="text-danger">*</b>
+                                                <br />
+                                                <textarea class="form-control" id="individual_field" name="comIncorporateAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
                                     <div class="col-12 mt-3">
                                         <fieldset class="form-group">
-                                            <label><span class="mm">ပြည်ပလိပ်စာ</span><span class="eng"> Address in
-                                                    Foreign</span></label> <b class="text-danger">*</b>
+                                            <label>
+                                                <span class="mm">ပြည်တွင်းလိပ်စာ</span>
+                                                <span class="eng"> Address in Local</span>
+                                            </label>
+                                            <b class="text-danger">*</b>
                                             <br />
-                                            <textarea class="form-control" name="comIncorporateAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
+                                            <textarea class="form-control" id="individual_field" name="comLocalAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
                                         </fieldset>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row mt-3">
-                                {{-- <div class="col-4">
-								<fieldset class="form-group">
-									<label ><span class="mm">ပြည်နယ်/ တိုင်းဒေသကြီး</span><span class="eng">Region/State</span></label>
-									<select  class="form-control"  disabled>
-										<option value="">Select</option>
-										@foreach ($region as $result)
-										<option value="{{$result->id}}" @if ($result->id == $profile->region_id) selected @endif>{{$result->RegionName}}</option>
-										@endforeach
-									</select>
-								</fieldset>
-							</div>
-							<div class="col-4">
-								<fieldset class="form-group">
-									<label ><span class="mm">ခရိုင် </span><span class="eng">District </span></label>
-									<select disabled class="form-control"  disabled >
-										<option value="">Select</option>
-										@foreach ($district as $result)
-										<option value="{{$result->id}}" @if ($result->id == $profile->district_id) selected @endif>{{$result->DistrictName}}</option>
-										@endforeach
-									</select>
-								</fieldset>
-							</div>
-							<div class="col-4">
-								<fieldset class="form-group">
-									<label ><span class="mm">မြို့နယ်</span><span class="eng">Township</span></label>
-									<select disabled  class="form-control"  disabled>
-										<option value="">Select</option>
-										@foreach ($township as $result)
-										<option value="{{$result->id}}" @if ($result->id == $profile->township_id) selected @endif>{{$result->TownshipName}}</option>
-										@endforeach
-									</select>
-								</fieldset>
-							</div> --}}
-                                <div class="col-12 mt-3">
-                                    <fieldset class="form-group">
-                                        <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="eng"> Address in
-                                                Local</span></label> <b class="text-danger">*</b>
-                                        <br />
-                                        <textarea class="form-control" name="comLocalAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="mt-3">
-                                <h5><span class="mm">ပင်မအဖွဲ့အစည်း
-                                    </span>
-                                    <span class="eng">Priciple Organization
-                                    </span>
-                                </h5>
-
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentYes"
-                                        value="1"
-                                        {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }}
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    <label class="form-check-label" for="inlineRadio1">Yes</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentNo"
-                                        value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }}
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    <label class="form-check-label" for="inlineRadio2">No</label>
-                                </div>
-                                <div class="parentInfo {{ $profile->ParentOrganizationType == 0 ? 'd-none' : '' }}">
-                                    <div class="row">
-                                        <div class="col parentTypeSelect">
+                                <div id="inv_company">
+                                    <div class="row mt-3">
+                                        <div class="col-6 mt-3">
                                             <fieldset class="form-group">
-                                                <label><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span><span
-                                                        class="eng">Organization Type</span></label>
-                                                <select class="form-control parentType" name="parentType"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <option value="Company"
-                                                        {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
-                                                        Company</option>
-                                                    <option value="Government"
-                                                        {{ $profile->ParentOrganizationType == 'Government' ? 'selected' : '' }}>
-                                                        Govermment</option>
-                                                </select>
-
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီအမည်</span>
+                                                    <span class="eng">Company Name</span>
+                                                </label>
+                                                <input type="text" id="company_field" class="form-control" name="investor_company_name" value="{{ $profile->investor_company_name }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                        <div
-                                            class="col parentCom {{ $profile->ParentOrganizationType == 'Government' ? 'd-none' : '' }}">
+                                        <div class="col-6 mt-3">
                                             <fieldset class="form-group">
-                                                <label><span class="mm">ကုမ္ပဏီအမည်</span><span class="eng">Company
-                                                        Name</span></label>
-                                                <input type="text" class="form-control" name="parentCompanyName"
-                                                    value="{{ $profile->ParentCompanyName }}"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                                    <span class="eng">Company Registration No</span>
+                                                </label>
+                                                <input type="text" id="company_field" class="form-control" name="investor_company_registration_no" value="{{ $profile->investor_company_registration_no }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                        <div
-                                            class="col parentGov {{ $profile->ParentOrganizationType == 'Company' || $profile->ParentOrganizationType == null || $profile->ParentOrganizationType == 0 ? 'd-none' : '' }}">
+                                        <div class="col-6 mt-3">
                                             <fieldset class="form-group">
-                                                <label><span class="mm">အစိုးရဌာနအမည်</span><span
-                                                        class="eng">Ministry Name</span></label>
-                                                <input type="text" class="form-control parentGovName"
-                                                    name="parentGovName" value="{{ $profile->ParentGovName }}"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                    <span class="eng">Company Registration Date</span>
+                                                </label>
+                                                <input type="date" id="company_field" class="form-control" name="investor_company_registration_date" value="{{ $profile->investor_company_registration_date }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                    </div>
-                                    <div
-                                        class="row mt-3 parentCom  {{ $profile->ParentOrganizationType == 'Government' ? 'd-none' : '' }}">
-                                        <div class="col">
-                                            <fieldset class="form-group">
-                                                <label><span class="mm">မှတ်ပုံတင်လက်မှတ်အမှတ်</span><span
-                                                        class="eng">Company Registration No</span></label>
-                                                <input type="text" class="form-control" name="ParentRegistrationNo"
-                                                    value="{{ $profile->ParentRegistrationNo }}"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                            </fieldset>
-                                        </div>
-                                        <div class="col">
-                                            <fieldset class="form-group">
-                                                <label><span class="mm">ဖွဲ့စည်းရာအရပ်</span><span
-                                                        class="eng">Place of Incorporation</span></label>
-                                                <select name="parentCountry" class="form-control parentCountry search"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group ">
+                                                <label>
+                                                    <span class="mm">နိုင်ငံ</span>
+                                                    <span class="eng">Country</span>
+                                                </label>
+                                                <select name="investor_company_country_id" class="form-control company_field search" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <option value="">Select</option>
                                                     @foreach ($countries as $result)
-                                                        <option value="{{ $result->id }}"
-                                                            {{ $result->id == $profile->parentEstablishCountry ? 'selected' : '' }}>
-                                                            {{ $result->CountryName }}</option>
+                                                        <option value="{{ $result->id }}" {{ $result->id == $profile->investor_company_country_id ? 'selected' : '' }}>
+                                                            {{ $result->CountryName }}
+                                                        </option>
                                                     @endforeach
                                                 </select>
                                             </fieldset>
                                         </div>
-                                    </div>
-                                    <div class="row ">
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖုန်း</span>
+                                                    <span class="eng">Phone/span>
+                                                </label>
+                                                <input type="text" id="company_field" class="form-control" name="investor_company_phone" value="{{ $profile->investor_company_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖက်စ်</span>
+                                                    <span class="eng">Fax</span>
+                                                </label>
+                                                <input type="text" id="company_field" class="form-control" name="investor_company_fax" value="{{ $profile->investor_company_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အီးမေးလ်</span>
+                                                    <span class="eng">Email</span>
+                                                </label>
+                                                <input type="text" id="company_field" class="form-control" name="investor_company_email" value="{{ $profile->investor_company_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
                                         <div class="col-12 mt-3">
                                             <fieldset class="form-group">
-                                                <label class=""><span class="mm">လိပ်စာ</span><span
-                                                        class="eng"> Address </span></label> <b
-                                                    class="text-danger">*</b>
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                                    <span class="eng">Company Address</span>
+                                                </label>
+                                                <b class="text-danger">*</b>
+                                                <br />
+                                                <textarea class="form-control" id="company_field" name="investor_company_address" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="inv_government">
+                                    <div class="row mt-3">
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အစိုးရဌာနအမည်</span>
+                                                    <span class="eng">Government Department Name</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="government_field" name="investor_gov_department_name" value="{{ $profile->investor_gov_department_name }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                                    <span class="eng">Ministry Name</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="government_field" name="investor_gov_ministry_name" value="{{ $profile->investor_gov_ministry_name }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖုန်း</span>
+                                                    <span class="eng">Phone/span>
+                                                </label>
+                                                <input type="text" class="form-control" id="government_field" name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖက်စ်</span>
+                                                    <span class="eng">Fax</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="government_field" name="investor_gov_fax" value="{{ $profile->investor_gov_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အီးမေးလ်</span>
+                                                    <span class="eng">Email</span>
+                                                </label>
+                                                <input type="text" class="form-control" id="government_field" name="investor_gov_email" value="{{ $profile->investor_gov_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-12 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">လိပ်စာ</span>
+                                                    <span class="eng">Address</span>
+                                                </label>
+                                                <b class="text-danger">*</b>
+                                                <br />
+                                                <textarea class="form-control" id="government_field" name="investor_gov_address" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <p class="mb-1">
+                                    <span class="mm">ပင်မအဖွဲ့အစည်း</span>
+                                    <span class="eng">Priciple Organization</span>
+                                </p>
+
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentYes" value="1" {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }} {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <label class="form-check-label" for="parentYes">Yes</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentNo" value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }} {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <label class="form-check-label" for="parentNo">No</label>
+                                </div>
+                                <div class="parentInfo my-3 {{ $profile->ParentOrganizationType == 0 ? 'd-none' : '' }}">
+                                    <div class="row">
+                                        <div class="col-6 parentTypeSelect">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                                    <span class="eng">Organization Type</span>
+                                                </label>
+                                                <select class="form-control parentType" name="parentType" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <option value="Company" {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
+                                                        Company
+                                                    </option>
+                                                    <option value="Government" {{ $profile->ParentOrganizationType == 'Government' ? 'selected' : '' }}>
+                                                        Government
+                                                    </option>
+                                                </select>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                    <div id="parent_company" class="parentCom">
+                                        <div class="row mt-3">
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ကုမ္ပဏီအမည်</span>
+                                                        <span class="eng">Company Name</span>
+                                                    </label>
+                                                    <input type="text" id="parentCompanyName" class="form-control" name="parentCompanyName" value="{{ $profile->ParentCompanyName }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                                        <span class="eng">Company Registration No</span>
+                                                    </label>
+                                                    <input type="text" id="ParentRegistrationNo" class="form-control" name="ParentRegistrationNo" value="{{ $profile->ParentRegistrationNo }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                        <span class="eng">Company Registration Date</span>
+                                                    </label>
+                                                    <input type="date" id="company_field" class="form-control" name="parent_company_registration_date" value="{{ $profile->parent_company_registration_date }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group ">
+                                                    <label>
+                                                        <span class="mm">နိုင်ငံ</span>
+                                                        <span class="eng">Country</span>
+                                                    </label>
+                                                    <select name="parentCountry" class="form-control parent_company_country parentCountry search" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        <option value="">Select</option>
+                                                        @foreach ($countries as $result)
+                                                            <option value="{{ $result->id }}" {{ $result->id == $profile->parentEstablishCountry ? 'selected' : '' }}>
+                                                                {{ $result->CountryName }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖုန်း</span>
+                                                        <span class="eng">Phone/span>
+                                                    </label>
+                                                    <input type="text" id="company_field" class="form-control" name="parent_company_phone" value="{{ $profile->parent_company_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖက်စ်</span>
+                                                        <span class="eng">Fax</span>
+                                                    </label>
+                                                    <input type="text" id="company_field" class="form-control" name="parent_company_fax" value="{{ $profile->parent_company_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">အီးမေးလ်</span>
+                                                        <span class="eng">Email</span>
+                                                    </label>
+                                                    <input type="text" id="company_field" class="form-control" name="parent_company_email" value="{{ $profile->parent_company_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="government_company" class="parentGov">
+                                        <div class="row mt-3">
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">အစိုးရဌာနအမည်</span>
+                                                        <span class="eng">Government Department Name</span>
+                                                    </label>
+                                                    <input type="text" class="form-control" id="parentGovName" name="parentGovName" value="{{ $profile->ParentGovName }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                                        <span class="eng">Ministry Name</span>
+                                                    </label>
+                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_ministry_name" value="{{ $profile->parent_gov_ministry_name }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖုန်း</span>
+                                                        <span class="eng">Phone/span>
+                                                    </label>
+                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖက်စ်</span>
+                                                        <span class="eng">Fax</span>
+                                                    </label>
+                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_fax" value="{{ $profile->parent_gov_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">အီးမေးလ်</span>
+                                                        <span class="eng">Email</span>
+                                                    </label>
+                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_email" value="{{ $profile->parent_gov_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                                    <span class="eng">Company Address</span>
+                                                </label>
+                                                <b class="text-danger">*</b>
                                                 <br />
                                                 <textarea class="form-control" name="parentAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
                                             </fieldset>
@@ -1946,7 +2169,7 @@
                                     </div>
                                     {{-- finance error 2 --}}
                                     {{-- modal start --}}
-                                    <div class="modal fade" id="LandModal" tabindex="-1" role="dialog"
+                                    {{-- <div class="modal fade" id="LandModal" tabindex="-1" role="dialog"
                                         aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
                                             style="min-width: 70%;">
@@ -2048,7 +2271,7 @@
                                                                     {{-- @foreach ($district as $result)
 															<option value="{{$result->id}}">{{$result->DistrictName}}</option>
 															@endforeach --}}
-                                                                </select>
+                                                                {{-- </select>
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-3">
@@ -2057,11 +2280,11 @@
                                                                         class="eng">Township</span></label>
                                                                 <select name="landTownship" class="form-control"
                                                                     id="townshipLandSelect" required>
-                                                                    <option disabled selected>Select Township</option>
+                                                                    <option disabled selected>Select Township</option> --}}
                                                                     {{-- @foreach ($township as $result)
 															<option value="{{$result->id}}">{{$result->TownshipName}}</option>
 															@endforeach --}}
-                                                                </select>
+                                                                {{-- </select>
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-3 ">
@@ -2180,7 +2403,7 @@
                                                             <div class="col-2">
                                                                 <label></label>
                                                                 <select class="form-control form-select mt-2"
-                                                                    id="currency">
+                                                                                        id="currency">
                                                                     @foreach ($currencies as $val)
                                                                         <option value="{{ $val->id }}">
                                                                             {{ $val->type }}</option>
@@ -2199,9 +2422,238 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> 
+======= --}}
+                                    <div class="row mt-3">
+										<h5><span class="mm">မြေငှားသက်တမ်းကာလ</span><span
+												class="eng">Land rights authorization period</span>
+										</h5>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span class="mm">မြေငှားသက်တမ်း(စတင်)
+													</span><span class="eng">Land rights authorization
+														period Start Date </span></label>
+												<input type="date" class="form-control mt-2"
+													name="landRentFrom" id="landRentFrom"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
+													</span><span class="eng">Land rights authorization
+														period End Date</span></label>
+												<input type="date" class="form-control mt-2"
+													name="landRentTo" id="landRentTo" readonly>
+											</fieldset>
+										</div>
+									</div>
+									<div class="row mt-3">
+										<div class="col-4">
+											<fieldset class="form-group">
+												<label><span class="mm">နှစ်
+													</span><span class="eng">Land rights authorization
+														period</span></label>
+												<input type="text" class="form-control mt-2"
+													name="leasePeriod_year" id="leasePeriod_year"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+										<div class="col-4">
+											<fieldset class="form-group">
+												<label><span class="mm">လ
+													</span><span class="eng">Land rights authorization
+														period</span></label>
+												<input type="text" class="form-control mt-2"
+													name="leasePeriod_month" id="leasePeriod_month"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+										<div class="col-4">
+											<fieldset class="form-group">
+												<label><span class="mm">ရက်
+													</span><span class="eng">Land rights authorization
+														period</span></label>
+												<input type="text" class="form-control mt-2"
+													name="leasePeriod_date" id="leasePeriod_date"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+									</div>
+									<div class="row mt-3">
+										<h5><span class="mm">တည်နေရာ</span><span
+												class="eng">Land/Building Location</span></h5>
+										<div class="col-3">
+											<fieldset class="form-group">
+												<label><span class="mm">ပြည်နယ်/
+														တိုင်းဒေသကြီး</span><span
+														class="eng">Region/State</span></label>
+												<select name="landRegion" class="form-control abc"
+													id="regionLandSelect" data-val="1">
+													<option disabled selected>Select Region/State</option>
+													@foreach ($region as $result)
+														<option value="{{ $result->id }}">
+															{{ $result->RegionName }}</option>
+													@endforeach
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-3">
+											<fieldset class="form-group">
+												<label><span class="mm">ခရိုင် </span><span
+														class="eng">District </span></label>
+												<select name="landDistrict" class="form-control"
+													id="districtLandSelect" required>
+													<option disabled selected>Select District</option>
+													{{-- @foreach ($district as $result)
+											<option value="{{$result->id}}">{{$result->DistrictName}}</option>
+											@endforeach --}}
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-3">
+											<fieldset class="form-group">
+												<label><span class="mm">မြို့နယ်</span><span
+														class="eng">Township</span></label>
+												<select name="landTownship" class="form-control"
+													id="townshipLandSelect" required>
+													<option disabled selected>Select Township</option>
+													{{-- @foreach ($township as $result)
+											<option value="{{$result->id}}">{{$result->TownshipName}}</option>
+											@endforeach --}}
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-3 ">
+											<fieldset class="form-group">
+												<label><span class="mm">ရပ်ကွက်
+													</span><span class="eng">Ward</span></label>
+												<input type="text" class="form-control mt-2"
+													name="landWard" id="landWard">
+											</fieldset>
+										</div>
+										<div class="col-12 mt-3">
+											<fieldset class="form-group">
+												<label><span class="mm">လိပ်စာအသေးစိတ်</span><span
+														class="eng"> Address in Detail </span></label>
+												<b class="text-danger">*</b>
+												<br />
+												<textarea class="form-control" name="landAddress" id="landAddress"></textarea>
+											</fieldset>
+										</div>
+									</div>
+									<br>
+									<h6 class="mt-3"><span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ
+											ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</span>
+									</h6>
+											
+									<br>
+									<div class="form-check form-check-inline my-2">
+										<input class="form-check-input checkZone" type="radio"
+											name="checkZone" id="zoneYes" value="1">
+										<label class="form-check-label" for="zoneYes">Yes</label>
+									</div>
+									<div class="form-check form-check-inline my-2">
+										<input class="form-check-input checkZone" type="radio"
+											name="checkZone" id="zoneNo" checked
+											value="0">
+										<label class="form-check-label" for="zoneNo">No</label>
+									</div>
+									<div class="row mt-1 d-none" id="zoneDiv">
+										<div class="col-6 mt-2 ">
+											<fieldset class="form-group">
+												<label><span class="mm">ပြည်နယ်/
+														တိုင်းဒေသကြီး</span><span
+														class="eng">Region/State</span></label>
+												<select name="businessRegion"
+													class="form-control mt-2 businessRegion">
+													<option value="">Select</option>
+													@foreach ($region as $result)
+														<option value="{{ $result->id }}">
+															{{ $result->RegionName }}</option>
+													@endforeach
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-6 mt-2 BZone">
+											<fieldset class="form-group">
+												<label><span class="mm">စီးပွားရေး
+														ဇုန်</span><span class="eng">Zoning
+														Area</span></label>
+												<select name="businessZone"
+													class="form-control mt-2 businessZone" disabled
+													id="businessZone">
+					
+												</select>
+											</fieldset>
+										</div>
+									</div>
+									<br>
+									<div class="row mt-3">
+										<h5><span class="mm"> မြေဧရိယာ</span><span
+												class="eng">Land Area</span></h5>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span
+														class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span
+														class="eng"> Land Area(In Acres)
+													</span></label> <b class="text-danger">*</b>
+												<input type="text" class="form-control mt-2"
+													name="landArea" id="landArea">
+											</fieldset>
+										</div>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span class="mm">မြေအမျိုးအစား</span><span
+														class="eng"> Type of Land </span></label>
+												<b class="text-danger">*</b>
+												<select name="landType" class="form-control mt-2"
+													id="landType">
+													<option value="">Select</option>
+													@foreach ($landType as $result)
+														<option value="{{ $result->id }}"
+															@if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif>
+															{{ $result->name }}</option>
+													@endforeach
+												</select>
+											</fieldset>
+										</div>
+									</div>
+									<div class="row mt-3">
+										<div class="col-5">
+											<fieldset class="form-group">
+												<label><span
+														class="mm">မြေငှားရမ်းခနှုန်းထား</span><span
+														class="eng"> Land/Building Lease Rate (Per
+														Year)</span></label> <b
+													class="text-danger">*</b>
+												<input type="number" class="form-control mt-2"
+													name="landLeasePriceYear"
+													id="landLeasePriceYear">
+											</fieldset>
+										</div>
+										<div class="col-2">
+											<label></label>
+											<select class="form-select mt-2" name="paymentType"
+												id="paymentType">
+												<option value="1">Per Year</option>
+												<option value="2">Per Month</option>
+											</select>
+										</div>
+										<div class="col-2">
+											<label></label>
+											<select class="form-control form-select mt-2"
+												id="currency">
+												@foreach ($currencies as $val)
+													<option value="{{ $val->id }}">
+														{{ $val->type }}</option>
+												@endforeach
+											</select>
+										</div>
+									</div>
+>>>>>>> bdc6552 (Changed Machine and Raw Countries)
                                     {{-- end modal --}}
-                                    <div class="row" id="LandAeraAndLeaseDurationTable">
+                                    {{-- <div class="row" id="LandAeraAndLeaseDurationTable">
                                         <div class="col-md-12 mt-3">
                                             <h5>
                                                 <span class="mm">
@@ -2284,7 +2736,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <div class="row d-none mt-3">
                                         <label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း</span><span
                                                 class="eng"> Rent Types </span></label>
@@ -2948,7 +3400,7 @@
                             </div>
                         </div> --}}
                         <div class="container my-5 {{ $profile->status == 2 ? 'd-none' : '' }}">
-                            {{-- 23 attt Start --}}
+                            {{-- 23 att Start --}}
                             <div class="row profile-attach">
                                 @foreach ($attachFile as $attch)
                                     <div class="col-12 form-group mt-3">
@@ -2963,259 +3415,6 @@
                                     </div>
                                 @endforeach
                             </div>
-                            {{-- <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း(ယခင် ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် ပြင်ဆင်ခဲ့သည့် စာရွက်စာတမ်းများ ပူးတွဲဖော်ပြရန်)</span>
-                                            <span class="eng">Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="permit_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား</span>
-                                            <span class="eng">Evidence for Land Ownership</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="land_evidence_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">အဆိုပြုချက်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span>
-                                            <span class="eng">Investment Plan (as per proposal)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="investment_plan_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ထားသည့် ရင်းနှီးမြှုပ်နှံမှုပုံစံ (ကော်မရှင်ခွင့်ပြုပြီး)</span>
-                                            <span class="eng">Revised Investment Plan approved by MIC</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="investment_plan_approved_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">မူလအဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်း</span>
-                                            <span class="eng">Machinery List (as per proposal)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="machinery_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">ပြင်ဆင်စက်ပစ္စည်းစာရင်း (ရှိပါက)</span>
-                                            <span class="eng">Amendment of Machinery List (if applicable)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="amend_machinery_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် စက်ပစ္စည်းစာရင်း (ကော်မရှင်ခွင့်ပြုပြီး)</span>
-                                            <span class="eng">Updated Machinery List approved by MIC</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_machinery_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">စက်ပစ္စည်းလက်ကျန်စာရင်း (ကော်မရှင်မှ ခွင့်ပြုခဲ့သည့် စာအမှတ်၊ ရက်စွဲများ ဖော်ပြပေးရန်)</span>
-                                            <span class="eng">Balance of Machinery List (which must include MIC approval letter number and date)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="balance_machinery_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">မူလအဆိုပြချက်ပါကုန်ကြမ်းပစ္စည်းစာရင်း</span>
-                                            <span class="eng">Raw Material List (as per proposal)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="raw_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">ပြင်ဆင်ကုန်ကြမ်းပစ္စည်းစာရင်း (ရှိပါက)</span>
-                                            <span class="eng">Amendment of Raw Material List (if applicable)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="amend_raw_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ကုန်ကြမ်းပစ္စည်းစာရင်း (ကော်မရှင်ခွင့်ပြုပြီး)</span>
-                                            <span class="eng">Updated Raw Material List approved by MIC</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_raw_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">ကုန်ကြမ်းပစ္စည်း လက်ကျန်စာရင်း (ကော်မရှင်မှ ခွင့်ပြုခဲ့သည့် စာအမှတ်၊ ရက်စွဲများဖော်ပြပေးရန်)</span>
-                                            <span class="eng">Balance of Raw Material List (which must include MIC approval letter number and date)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="balance_raw_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">မူလအဆိုပြုချက်ပါ ‌ဆောက်လုပ်ရေးပစ္စည်းစာရင်း</span>
-                                            <span class="eng">Construction Material List (as per proposal)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="construction_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">ပြင်ဆင်ဆောက်လုပ်ရေးပစ္စည်းစာရင်း (ရှိပါက)</span>
-                                            <span class="eng">Amendment of Construction Material List (if applicable)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="amend_constrction_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ဆောက်လုပ်ရေးပစ္စည်းစာရင်း (ကော်မရှင်ခွင့်ပြုပြီး)</span>
-                                            <span class="eng">Updated Construction Material List approvd by MIC</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_construction_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">ဆောက်လုပ်ရေးပစ္စည်း လက်ကျန်စာရင်း (ကော်မရှင်မှ ခွင့်ပြုခဲ့သည့် စာအမှတ်၊ ရက်စွဲများဖော်ပြပေးရန်)</span>
-                                            <span class="eng">Balance of Construction List (which must include MIC approval letter number and date)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="balance_construction_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">စီးပွားဖြစ်စတင်သောနေ့အဖြစ် သတ်မှတ်ကြောင်းခွင့်ပြုစာ</span>
-                                            <span class="eng">Letter for commencement date of commercial operation</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="commencement_date_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">လုပ်ငန်းတည်ဆောက်ရေးကာလတိုးမြှင့်ခွင့်ပြုစာ</span>
-                                            <span class="eng">Letter for extension of construction period</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="construction_extension_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်လုပ်ငန်းဆောင်ရွက်မှုအစီရင်ခံစာ (ပုံစံ-၁၀)</span>
-                                            <span class="eng">Updated Quarterly Report (Form 10)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="updated_quarterly_report_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းထားရှိမှု အထောက်အထား (ရှိပါက)</span>
-                                            <span class="eng">Temporary Suspension letter of Investment project (if applicable)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="temporary_suspension_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">အဆိုပြုချက်ပါ ပြည်တွင်း/ပြည်ပဝန်ထမ်းစာရင်း</span>
-                                            <span class="eng">List of employment (as per proposal)</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="employment_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">တိုးမြှင့်ခွင့်ပြုထားသည့် ပြည်တွင်း/ပြည်ပဝန်ထမ်းစာရင်း</span>
-                                            <span class="eng">Increased list of employment approved by MIC</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="increased_employment_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div>
-                            <div class="row profile-attach">
-                                <div class="col-12 form-group">
-                                    <fieldset class="form-group">
-                                        <label>
-                                            <span class="mm">ခန့်ထားပြီး ပြည်တွင်း/ပြည်ပဝန်ထမ်းစာရင်း</span>
-                                            <span class="eng">Appointed List of employment</span>
-                                        </label>
-                                        <input type="file" accept="application/pdf" class="form-control mt-2" name="appointed_employment_list_attach">
-                                    </fieldset>
-                                </div>
-                            </div> --}}
                             {{-- 23 att end --}}
                             <div class="attach-section">
                                 <div class="profile-attach" id="license-dynamic-attach-area">
@@ -3257,61 +3456,6 @@
                                         </div>
                                     @endforeach
                                 </div>
-                                {{-- <div class="row profile-attach">
-                                    <div class="col-12 form-group">
-                                        <fieldset class="form-group">
-                                            <label>
-                                                <span class="mm">မြေငှားရမ်းမှုသဘောတူစာချုပ်</span>
-                                                <span class="eng">Land Lease Agreement</span>
-                                            </label>
-                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="land_lease_agreement_attach">
-                                        </fieldset>
-                                    </div>
-                                </div>
-                                <div class="row profile-attach">
-                                    <div class="col-12 form-group">
-                                        <fieldset class="form-group">
-                                            <label>
-                                                <span class="mm">ထုတ်လုပ်မှုအပေါ် ခွဲဝေခံစားရေးစာချုပ်</span>
-                                                <span class="eng">Product Sharing Contract (PSC)</span>
-                                            </label>
-                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="product_sharing_contract_attach">
-                                        </fieldset>
-                                    </div>
-                                </div>
-                                <div class="row profile-attach">
-                                    <div class="col-12 form-group">
-                                        <fieldset class="form-group">
-                                            <label>
-                                                <span class="mm">ဖက်စပ်သဘောတူစာချုပ်</span>
-                                                <span class="eng">Joint Venture Agreement (JV)</span>
-                                            </label>
-                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="joint_venture_agreement_attach">
-                                        </fieldset>
-                                    </div>
-                                </div>
-                                <div class="row profile-attach">
-                                    <div class="col-12 form-group">
-                                        <fieldset class="form-group">
-                                            <label>
-                                                <span class="mm">ဖက်စပ်လုပ်ငန်းဆောင်ရွက်မှု သဘောတူညီချက်စာချုပ်</span>
-                                                <span class="eng">Joint Operation Agreement (JOA)</span>
-                                            </label>
-                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="joint_operation_agreement_attach">
-                                        </fieldset>
-                                    </div>
-                                </div> --}}
-                                {{-- <div class="row profile-attach">
-                                    <div class="col-12 form-group">
-                                        <fieldset class="form-group">
-                                            <label>
-                                                <span class="mm">တည်ဆောက်၊ လုပ်ဆောင်၊ လွှဲပြောင်းခြင်းဆိုင်ရာ သဘောတူစာချုပ်</span>
-                                                <span class="eng">Build, Operate and Transfer Agreement (BOT)</span>
-                                            </label>
-                                            <input type="file" accept="application/pdf" class="form-control mt-2" name="transfer_agreement_attach">
-                                        </fieldset>
-                                    </div>
-                                </div> --}}
                                 {{-- att 5 end --}}
                                 
                                 <div class="profile-attach" id="contract-dynamic-attach-area">
@@ -3668,7 +3812,7 @@
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h5 class="modal-title-machine" id="exampleModalLabel">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
-                            class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information </span>
+                            class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information</span>
 
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -3765,7 +3909,7 @@
                         </div>
                     </div>
                     <div class="row mt-2">
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="m_type_container">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span
                                     class="mm">ပစ္စည်းအမျိုးအစား</span><span class="eng">Type of Machine
                                 </span></label>
@@ -3776,18 +3920,21 @@
                                 <option class="machineType2" value="2">ဆောက်လုပ်ရေးသုံးပစ္စည်း</option>
                             </select>
                         </div>
-                        <div class="col-md-6" id="">
-                            <label class="modallabel col-md-12 " style="padding:0px;"><span
+                        <div class="col-md-6">
+                            <label class="modallabel col-md-12" style="padding:0px;" id="country_label"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
-                            <select class="form-control country_id" name="country_id" autocomplete="off"
-                                id="country">
-                                <option value="">Select</option>
-                                @foreach ($countries as $country)
-                                    <option class="country{{ $country->id }}" value="{{ $country->id }}">
-                                        {{ $country->CountryName }}</option>
-                                @endforeach
-                            </select>
+
+							{{-- new --}}
+							<select class="selectpicker form-control country_id" multiple data-live-search="true"
+								name="country_id[]" id="importCountries">
+								@foreach ($countries as $country)
+									<option id="importCountry{{ $country->id }}" value="{{ $country->id }}">
+										{{ $country->CountryName }} </option>
+								@endforeach
+							</select>
+							{{--  --}}
+							
                         </div>
                     </div>
                     <div class="row mt-2">
@@ -3933,7 +4080,7 @@
                         </div>
                     </div>
                     <div class="row mt-2">
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="r_type_container">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span
                                     class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="eng">Tax
                                     incentive or Tax</span></label>
@@ -3943,16 +4090,24 @@
                             </select>
                         </div>
                         <div class="col-md-6" id="countryCol">
-                            <label class="modallabel col-md-12 " style="padding:0px;"><span
+                            <label class="modallabel col-md-12" id="country_label1" style="padding:0px;"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
-                            <select class="form-control country_id1" name="country_id1">
-                                <option value="">Select</option>
+                            <select class="selectpicker form-control country_id1" multiple data-live-search="true"
+                                name="country_id1[]" id="exportCountries">
                                 @foreach ($countries as $country)
-                                    <option class="rawCountry{{ $country->id }}" value="{{ $country->id }}">
+                                    <option id="rawCountry{{ $country->id }}" value="{{ $country->id }}">
                                         {{ $country->CountryName }}</option>
                                 @endforeach
                             </select>
+
+                            {{-- <select class="selectpicker form-control country_id" multiple data-live-search="true"
+								name="country_id[]" id="importCountries">
+								@foreach ($countries as $country)
+									<option id="importCountry{{ $country->id }}" value="{{ $country->id }}">
+										{{ $country->CountryName }} </option>
+								@endforeach
+							</select> --}}
                         </div>
                     </div>
                     <div class="row mt-2">
@@ -5570,7 +5725,70 @@
 
     {{-- modal end --}}
     <br>
+
+    
     <script>
+        /**
+         * Investment Location Region (select)
+         */
+        $('#regionLandSelect').change(function(e) {
+            e.preventDefault();
+
+            var data = {
+                region_id: this.value
+            }
+
+            $.ajax({
+                type: "GET",
+                url: "getDistrict",
+                data: data,
+                dataType: "JSON",
+                success: function(response) {
+                    // console.log(response)
+                    let output = '<option disabled selected>Select District</option>';
+                    $.each(response, function(index, value) {
+                        output += `
+							<option value=${value.id}>${value.DistrictName}</option>
+						`;
+                    });
+                    $('#districtLandSelect').html(output);
+                }
+            });
+        });
+
+
+        /**
+         * Investmen Location District (select)
+         */
+        $('#districtLandSelect').change(function(e) {
+            e.preventDefault();
+            var data = {
+                district_id: this.value
+            }
+
+            $.ajax({
+                type: "GET",
+                url: "getTownship",
+                data: data,
+                dataType: "JSON",
+                success: function(response) {
+                    console.log(response)
+                    let output = '<option disabled selected>Select Township</option>';
+                    $.each(response, function(index, value) {
+                        console.log(value)
+                        output += `
+							<option value=${value.id}>${value.TownshipName}</option>
+						`;
+                    });
+                    $('#townshipLandSelect').html(output);
+                }
+            });
+        });
+
+
+        /**
+         * Dynamic Add More Attachments Feature (button)
+        */
         var i = 0;
         const dynamicAttachAddMoreBtn = document.getElementById("dynamic-attach-add-more-btn");
 
@@ -5600,6 +5818,151 @@
             const dynamicAttachArea = document.getElementById(area);
             dynamicAttachArea.removeChild(document.getElementById(id));
         }
+
+
+        /**
+         * Choose Investor Type (select)
+         */
+        let investor_type = "{{ $profile->main_investor_type }}";
+        if(investor_type == 1){
+            console.log("indi")
+            $('#inv_individual').show(800);
+            $('#inv_company').hide(1000);
+            $('#inv_government').hide(1000);
+        }else if(investor_type == 2){
+            console.log("com")
+            $('#inv_company').show(800);
+            $('#inv_individual').hide(1000);
+            $('#inv_government').hide(1000);
+        }else if(investor_type == 3){
+            console.log("gov")
+            $('#inv_government').show(800);
+            $('#inv_individual').hide(1000);
+            $('#inv_company').hide(1000);
+        }else{
+            $('#inv_government').hide(1000);
+            $('#inv_individual').hide(1000);
+            $('#inv_company').hide(1000);
+        }
+        $('#investor_type').on('change', function(){
+            let inv_type = $(this).val();
+            let individual = document.querySelectorAll('#individual_field');
+            let company = document.querySelectorAll('#company_field');
+            let government = document.querySelectorAll('#government_field');
+            
+            individual.forEach(ind => {
+                ind.value = '';
+            });
+            $('.individual_field').val(null).trigger('change');
+
+            company.forEach(com => {
+                com.value = '';
+            });
+            $('.company_field').val(null).trigger('change');
+
+            government.forEach(gov => {
+                gov.value = '';
+            });
+
+
+            if(inv_type == 1){
+                console.log("indi")
+                $('#inv_individual').show(800);
+                $('#inv_company').hide(1000);
+                $('#inv_government').hide(1000);
+            }else if(inv_type == 2){
+                console.log("com")
+                $('#inv_company').show(800);
+                $('#inv_individual').hide(1000);
+                $('#inv_government').hide(1000);
+            }else if(inv_type == 3){
+                console.log("gov")
+                $('#inv_government').show(800);
+                $('#inv_individual').hide(1000);
+                $('#inv_company').hide(1000);
+            }else{
+                $('#inv_government').hide(1000);
+                $('#inv_individual').hide(1000);
+                $('#inv_company').hide(1000);
+            }
+        });
+
+
+        /**
+         * Choose Individual Type (radio)
+         */
+        $("input[name='investorRadio']").click(function() {
+            let individual = document.querySelectorAll('#individual_field');
+            individual.forEach(ind => {
+                ind.value = '';
+            });
+            $('.individual_field').val(null).trigger('change');
+
+            if ($("#investorForeign").is(":checked")) {
+                $('.foreignInvestor').removeClass('d-none');
+                $(".foreignInvestor").show(1000);
+                $(".localInvestor").hide(1000);
+            } else {
+                $('.localInvestor').removeClass('d-none');
+                $(".foreignInvestor").hide(1000);
+                $(".localInvestor").show(1000);
+            }
+        });
+
+
+        /**
+         * Choose Parent Organization (radio)
+         */
+        $("input[name='parentRadio']").click(function() {
+            if ($("#parentYes").is(":checked")) {
+                $(".parentInfo").removeClass('d-none');
+                $(".parentInfo").show(1000);
+                $('.parentCom').show(800);
+                $('.parentGov').hide(1000);
+                $(".parentTypeSelect").find("select").val("Company");
+                $('.parent_company_country ').val(null).trigger('change');
+
+            } else {
+                $(".parentInfo").hide(1000);
+                $(".parentInfo").find("input").val("");
+                $(".parentInfo").find("textarea").val("");
+                $(".parentTypeSelect").find("select").val("Company");
+                $('.parent_company_country ').val(null).trigger('change');
+            }
+        });
+
+
+        /**
+         * Choose Parent Organization Type (select)
+         */
+        let parent_type = "{{ $profile->ParentOrganizationType }}";
+        if(parent_type == 'Company'){
+            $('.parentCom').show(800);
+            $('.parentGov').hide(1000);
+        }else if(parent_type == 'Government'){
+            $('.parentGov').show(800);
+            $('.parentCom').hide(1000);
+        }
+        $('.parentType').change(function(e) {
+            e.preventDefault();
+            var select = $(this).val();
+            if (select == 'Company') {
+                $('.parentCom').show(800);
+                $(".parentGov").hide(1000);
+                $('.parentGov').find("input").val("");
+                $('.parentGov').find("textarea").val("");
+            } else if (select == 'Government') {
+                $('.parentGov').show(800);
+                $('.parentCom').hide(1000);
+                $('.parentCom').find("input").val("");
+                $('.parentCom').find("textarea").val("");
+                $('.parent_company_country').val(null).trigger('change');
+            }
+        });
+
+        
+
+        
     </script>
     <script type="text/javascript">
         function openCity(evt, cityName) {
@@ -5636,6 +5999,50 @@
 
 @section('scripts')
     <script>
+        function hideMachineCountry() {
+            document.getElementById('country_label').classList.add('d-none');
+            document.getElementsByClassName('country_id')[0].classList.add('d-none');
+            document.getElementById('m_type_container').classList.replace('col-md-6', 'col-md-12');
+        }
+
+        function showMachineCountry() {
+            document.getElementById('country_label').classList.remove('d-none');
+            document.getElementsByClassName('country_id')[0].classList.remove('d-none');
+            document.getElementById('m_type_container').classList.replace('col-md-12', 'col-md-6');
+        }
+
+        function hideRawCountry() {
+            document.getElementById('country_label1').classList.add('d-none');
+            document.getElementsByClassName('country_id1')[0].classList.add('d-none');
+            document.getElementById('r_type_container').classList.replace('col-md-6', 'col-md-12');
+        }
+
+        function showRawCountry() {
+            document.getElementById('country_label1').classList.remove('d-none');
+            document.getElementsByClassName('country_id1')[0].classList.remove('d-none');
+            document.getElementById('r_type_container').classList.replace('col-md-12', 'col-md-6');
+        }
+
+        $('#table3').click(() => {
+            hideMachineCountry();
+        });
+
+        $('#table2').click(() => {
+            showMachineCountry();
+        });
+
+        $('#table1').click(() => {
+            showMachineCountry();
+        });
+
+        $('#rawTable1').click(() => {
+            showRawCountry();
+        });
+
+        $('#rawTable2').click(() => {
+            hideRawCountry();
+        });
+
         $('#regionLandSelect').change(function(e) {
             e.preventDefault();
 
@@ -6061,19 +6468,7 @@
             // 	}
             // });
             $('#landDiv').hide();
-            $("input[name='parentRadio']").click(function() {
-                if ($("#parentYes").is(":checked")) {
-                    $(".parentInfo").removeClass('d-none');
-                    $(".parentInfo").show(1000);
-                    $(".parentTypeSelect").find("select").val("Company");
-
-                } else {
-                    $(".parentInfo").hide(1000);
-                    $(".parentInfo").find("input").val("");
-                    $(".parentCountry").find("textarea").val("");
-                    $(".parentInfo").find("select").val("");
-                }
-            });
+            
             $("input[name='governmentRadio']").click(function() {
                 if ($("#govYes").is(":checked")) {
                     $(".governmentInfo").show(1000);
@@ -6082,17 +6477,7 @@
                     $(".governmentInfo").find("input").val("");
                 }
             });
-            $("input[name='investorRadio']").click(function() {
-                if ($("#investorForeign").is(":checked")) {
-                    $('.foreignInvestor').removeClass('d-none');
-                    $(".foreignInvestor").show(1000);
-                    $(".localInvestor").hide(1000);
-                } else {
-                    $('.localInvestor').removeClass('d-none');
-                    $(".foreignInvestor").hide(1000);
-                    $(".localInvestor").show(1000);
-                }
-            });
+            
             $("input[name='loanRadio']").click(function() {
                 if ($("#loanYes").is(":checked")) {
                     $(".loanAttach").show(1000);
@@ -6499,20 +6884,7 @@
                     $("#businessForeignCountry").find('select').val('');
                 }
             });
-            $('.parentType').change(function(e) {
-                e.preventDefault();
-                var select = $(this).val();
-                if (select == 'Company') {
-                    $(".parentGov").addClass('d-none');
-                    $('.parentGov').find("input").val("");
-                    $(".parentCom").removeClass('d-none');
-                } else if (select == 'Government') {
-                    $(".parentCom").addClass('d-none');
-                    $('.parentCom').find("input").val("");
-                    $('.parentCom').find("select").val("");
-                    $(".parentGov").removeClass('d-none');
-                }
-            });
+
         });
     </script>
     <script>
