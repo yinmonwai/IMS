@@ -14,4 +14,9 @@ class ProfileAttatchment extends Model
     {
         return $this->belongsTo(AttachDescription::class, "attach_description_id", "id");
     }
+
+    public function profile_attach_description()
+    {
+        return $this->belongsTo(ProfileAttachDescription::class, 'profile_attach_description_id', 'id');
+    }
 }

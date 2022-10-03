@@ -50,7 +50,6 @@
             <input name="from_date" type="date"  class="form-control" id="applied-date-from" value="{{ $r_from_date }}" >
         </div>
 
-     
         <div>
             <label for="applied-date-to" class="form-label"><span class="eng">Applied Date (To)</span><span class="mm">လျှောက်ထားသည့်ရက် (ထိ)</span></label>
             <input name="to_date" type="date" class="form-control" id="applied-date-to" value="{{ $r_to_date }}" >
@@ -66,6 +65,7 @@
               <option value="8" @if(8 == $searchStatus ) selected @endif>Reject</option>       
             </select>
         </div> 
+
         <div>
           <label for="status-select" class="form-label"><span class="eng">Form Type</span><span class="mm">အဆင့်</span></label>
           <select class="form-select" id="status-select" name="formType">
@@ -74,16 +74,14 @@
               <option value="{{$result->id}}"  @if($result->id == $searchType ) selected @endif>{{ $result->name}}</option>
               @endforeach        
           </select>
-      </div> 
+        </div> 
 
-           
         <div>
             <label for="section-select" class="form-label"><span class="eng">Section</span><span class="mm">ကဏ္ဍ</span></label>
             <select name="section" class="form-select" id="section-select">
               @foreach ($section as $result)
               <option value="{{$result->id}}"  @if($result->id == $searchSection ) selected @endif>{{ $result->SectionName}}</option>
-              @endforeach     
-                     
+              @endforeach 
             </select>
         </div> 
 

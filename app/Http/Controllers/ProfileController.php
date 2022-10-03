@@ -374,7 +374,6 @@ class ProfileController extends Controller
                                 'BusinessSystem' => $request->businessSystem,
                                 'romc'=>$request->romc,
                                 'rofi'=>$request->rofi,
-                               
                             ]);
         PermitLand::where('user_id',Auth::user()->id)
                     ->update([
@@ -470,20 +469,39 @@ class ProfileController extends Controller
                             'localYear10'=>$request->yearMM10,
                             'foreignYear10'=>$request->yearFor10
                     ]);
-         // store attachments
-         $att = NULL;
-         $fileSize = NULL;
-        
-         $this->saveProfileAttachment('MICPermitAttach',$att,$fileSize,34,$request,$profile);
-         $this->saveProfileAttachment('comLogo',$att,$fileSize,35,$request,$profile);
-         $this->saveProfileAttachment('decisionAttach',$att,$fileSize,36,$request,$profile);
-         $this->saveProfileAttachment('leaseAttach',$att,$fileSize,37,$request,$profile);
-         $this->saveProfileAttachment('landOwnerEvidence',$att,$fileSize,38,$request,$profile);
-         $this->saveProfileAttachment('proposalMachine',$att,$fileSize,39,$request,$profile);
-         $this->saveProfileAttachment('updatedMachine',$att,$fileSize,40,$request,$profile);
-         $this->saveProfileAttachment('proposalList',$att,$fileSize,89,$request,$profile);
-         $this->saveProfileAttachment('appointedList',$att,$fileSize,90,$request,$profile);
-         $this->saveProfileAttachment('increaseList',$att,$fileSize,91,$request,$profile);
+        // store attachments
+        $att = NULL;
+        $fileSize = NULL;
+    
+        $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
+        $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
+        $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
+        $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
+        $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
+        $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
+        $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
+        $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
+        $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
+        $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
+        $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
+        $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
+        $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
+        $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
+        $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
+        $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
+        $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
+        $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
+        $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
+        $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
+        $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
+
+        $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
+        $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
+        $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
+        $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
+        $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
         // save In-kind amount
         $taxexemptMachineAmt = DB::table('approved_proposal_machines')
                                 ->select(DB::raw('SUM(TotalPrice) as amount'))
@@ -881,21 +899,39 @@ class ProfileController extends Controller
                             'localYear10'=>$request->yearMM10,
                             'foreignYear10'=>$request->yearFor10
                     ]);
-         // store attachments
+        // store attachments
         $att = NULL;
         $fileSize = NULL;
-        
-        $this->saveProfileAttachment('MICPermitAttach',$att,$fileSize,34,$request,$profile);
-        $this->saveProfileAttachment('comLogo',$att,$fileSize,35,$request,$profile);
-        $this->saveProfileAttachment('decisionAttach',$att,$fileSize,36,$request,$profile);
-        $this->saveProfileAttachment('leaseAttach',$att,$fileSize,37,$request,$profile);
-        $this->saveProfileAttachment('landOwnerEvidence',$att,$fileSize,38,$request,$profile);
-        $this->saveProfileAttachment('proposalMachine',$att,$fileSize,39,$request,$profile);
-        $this->saveProfileAttachment('updatedMachine',$att,$fileSize,40,$request,$profile);
+    
+        $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
+        $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
+        $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
+        $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
+        $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
+        $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
+        $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
+        $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
+        $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
+        $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
+        $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
+        $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
+        $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
+        $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
+        $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
+        $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
+        $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
+        $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
+        $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
+        $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
+        $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
+        $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
 
-        $this->saveProfileAttachment('proposalList',$att,$fileSize,89,$request,$profile);
-        $this->saveProfileAttachment('appointedList',$att,$fileSize,90,$request,$profile);
-        $this->saveProfileAttachment('increaseList',$att,$fileSize,91,$request,$profile);
+        $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
+        $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
+        $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
+        $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
+        $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
 
 
         Alert::success('Your profile/ve been updated');
@@ -2169,10 +2205,11 @@ class ProfileController extends Controller
             ]);
         }
     }
-    public function saveProfileAttachment($name,$att,$fileSize,$descId,$request,$profile){
+    public function saveProfileAttachment($name, $att, $fileSize, $descId, $request, $profile){
+        dd($request->file($name));
         if($request->file($name)){
-            $profileAtt=ProfileAttatchment::where('attach_description_id',$descId)
-                        ->where('profile_id',$profile->id)->first();
+            $profileAtt=ProfileAttatchment::where('profile_attach_description_id', $descId)
+                        ->where('profile_id', $profile->id)->first();
             $attach = $request->file($name);
             $attach = $this->storeAttachments($attach);
             $fileSize = $attach->fileSize;
@@ -2188,7 +2225,7 @@ class ProfileController extends Controller
             }else{
                 $this->createAttach($att,$fileSize,$descId,$profile->id);
             }
-         }
+        }
     }
     
     public function getDistrict(Request $request)
