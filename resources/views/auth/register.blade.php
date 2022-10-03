@@ -41,7 +41,7 @@
                     @enderror
                 </div>
             </div>
-           <!-- ------ -->
+            <!-- ------ -->
             <div class="col-md-6 mt-2">
                 <div class="form-outline">
                     <label class="form-label" for="permit_no">{{ __('Permit No') }}</label>
@@ -61,7 +61,7 @@
                     <select name="permit_type" id="permit_type" class="form-control @error('registration_no') is-invalid @enderror" required>
                         <option selected disabled>Choose Permit Type</option>
                         @foreach ($permit_types as $permit_type)
-                            <option value="{{ $permit_type->id }}">{{ $permit_type->nameMM }}</option>
+                            <option value="{{ $permit_type->id }}" @if(old('permit_type') == $permit_type->id) selected @endif>{{ $permit_type->nameMM }}</option>
                         @endforeach
                     </select>
                     @error('permit_type')
@@ -123,22 +123,21 @@
                     <label class="form-label" for="">{{ __('Password') }}</label>
                     <div class="input-group">
                         <input id="password" type="password"
-                        class="form-control @error('password') is-invalid @enderror" name="password" autocomplete="new-password" 
-                         required>
+                        class="form-control @error('password') is-invalid @enderror" name="password" autocomplete="new-password" required>
                         <div class="btn btn-secondary input-group-text"
                         onmousedown="toggle_pass()">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" id="show_pass_icon" class="bi bi-eye-fill" viewBox="0 0 16 16">
-                              <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
-                              <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+                                <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
+                                <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
                             </svg>
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height=20 fill="currentColor" id="hide_pass_icon" class="bi bi-eye-slash-fill d-none" viewBox="0 0 16 16">
-                              <path d="m10.79 12.912-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7.029 7.029 0 0 0 2.79-.588zM5.21 3.088A7.028 7.028 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474L5.21 3.089z"/>
-                              <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829l-2.83-2.829zm4.95.708-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6-12-12 .708-.708 12 12-.708.708z"/>
+                                <path d="m10.79 12.912-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7.029 7.029 0 0 0 2.79-.588zM5.21 3.088A7.028 7.028 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474L5.21 3.089z"/>
+                                <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829l-2.83-2.829zm4.95.708-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6-12-12 .708-.708 12 12-.708.708z"/>
                             </svg>
                         </div>
                     </div>
                     @error('password')
-                        <span class="invalid-feedback" role="alert">
+                        <span class="text-danger fs-6">
                             <strong>{{ $message }}</strong>
                         </span>
                     @enderror
