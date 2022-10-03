@@ -1,0 +1,51 @@
+Merchant Name 	:  	Dica IMS2 
+Merchant ID 	:  	204104001307404
+SecretKey 	: 	EKB1C6TH8QM6ZSWZ45YZRP5IH21NHCCI
+
+Payment Link	:  	https://www.mpuecomuat.com/UAT/Payment/Payment/pay
+
+FrontEndUrl 	: 	https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Funityitsolutionprovider.com%2Fmyino%2FimsPaymentResponse&amp;data=05%7C01%7Cmohmohoo%40cbbank.com.mm%7C7636f054227b4974166708da58c071e 
+BackEndUrl 	: 	https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Funityitsolutionprovider.com%2Fmyino%2FimsPaymentRequest&amp;data=05%7C01%7Cmohmohoo%40cbbank.com.mm%7C7636f054227b4974166708da58c071e1
+
+
+card no  :   3571083093204948  
+exp date  :  09/2026
+otp mail   :     waiyankyaw@unityitsolutionprovider.com
+
+
+
+POST /imsPaymentRequest HTTP/1.1
+Accept:             application/json, text/javascript, */*; q=0.01
+Accept-Encoding:    gzip, deflate, br
+Accept-Language:    en-US,en;q=0.9
+Connection:         keep-alive
+Content-Length:     0
+Cookie:             __utma=111872281.413096923.1657530422.1657530422.1657530422.1; __utmz=111872281.1657530422.1.1.utmcsr=(direct)|utmccn=(direct)|utmcmd=(none); XSRF-TOKEN=eyJpdiI6InJ5TytCWHpkc0NUdWEvdnZBU0d6THc9PSIsInZhbHVlIjoidHBvS2x2U3VMeEtxL094V0lCWWFHTEwrNmJmaUxmUnlKM1VyRUN5aW9nU0NJa0Fqa2tQUDBROVF5WXAxL1VEUEExNVJaaGkrbm1vaytUNzQ0dmY1TUk2dGFmSWcvK3paaXdPZ1RsZnVmTmw5QlZhbzhzSXVKNmhEdkJ2anZDTngiLCJtYWMiOiI0ODRjMDQ5Y2EyMzE5YTJlMWU1YmMyNDM2MjRlMWRhMDVmNDViYjYzNmJlMjU0NTBiMzRiMDU5YWUxNWMxZDc2IiwidGFnIjoiIn0%3D; laravel_session=eyJpdiI6IlNEQXFqZzhuWFphbWJjTDRBOFRmS0E9PSIsInZhbHVlIjoiZGRIMnpRMlptM3d0SW5NeU5iaGpBem1TWG84QTZhUWhuMTNObnc5d3YzRE5FamxlajQwTG1VdjJZNmt1aGZiSk1meDQzOHk5N29HdHU2TjZ1YXNoOTJSLzh4dlgrdkI1c25DRGtvUFRsQUtHY29FVmFta1g1ZGFKbHQ0cXZ5cUUiLCJtYWMiOiIwMmY0N2EyMzIwZTJkNDk2OTc2M2MyZDNiNTk0Nzk5NGM0YjgwZTA0OWU3YTdhZTQzNmMzMjk5YTZjOTIzMWI1IiwidGFnIjoiIn0%3D
+Host:               localhost:8000
+Origin:             http://localhost:8000
+Referer:            http://localhost:8000/apiFormShow
+Sec-Ch-Ua:          "Chromium";v="104", " Not A;Brand";v="99", "Google Chrome";v="104"
+Sec-Ch-Ua-Mobile:   ?0
+Sec-Ch-Ua-Platform: "Windows"
+Sec-Fetch-Dest:     empty
+Sec-Fetch-Mode:     cors
+Sec-Fetch-Site:     same-origin
+User-Agent:         Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.0.0 Safari/537.36
+X-Csrf-Token:       Ypj6ggx0edRDbkyJdodCCEMIZ0DSVdETaiw1bxLE
+X-Requested-With:   XMLHttpRequest
+Cookie: __utma=; __utmz=; XSRF-TOKEN=Ypj6ggx0edRDbkyJdodCCEMIZ0DSVdETaiw1bxLE; laravel_session=4M6OTAQZEMQNKxHKOgWDxxCnQHwQCT5QAw4mSFGU
+
+
+
+
+
+POST /myino/imsPaymentRequest HTTP/1.1
+Connection:     Keep-Alive
+Content-Length: 338
+Content-Type:   application/x-www-form-urlencoded
+Expect:         100-continue
+Host:           unityitsolutionprovider.com
+User-Agent:     MPU WebBot
+X-Https:        1
+
+merchantID=204104001307404&respCode=05&pan=357108xxxxxx4948&amount=000000010000&invoiceNo=00000020220704133301&tranRef=398057&approvalCode=&dateTime=20220827145015&status=DE&failReason=Do Not Honour&userDefined1=userDefine1&userDefined2=userDefine2&userDefined3=userDefine3&categoryCode=&hashValue=DABB2149062DF47FA870527F65EAEDC73948B6D4

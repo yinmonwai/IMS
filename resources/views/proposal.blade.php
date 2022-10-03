@@ -2169,7 +2169,7 @@
                                     </div>
                                     {{-- finance error 2 --}}
                                     {{-- modal start --}}
-                                    <div class="modal fade" id="LandModal" tabindex="-1" role="dialog"
+                                    {{-- <div class="modal fade" id="LandModal" tabindex="-1" role="dialog"
                                         aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
                                             style="min-width: 70%;">
@@ -2271,7 +2271,7 @@
                                                                     {{-- @foreach ($district as $result)
 															<option value="{{$result->id}}">{{$result->DistrictName}}</option>
 															@endforeach --}}
-                                                                </select>
+                                                                {{-- </select>
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-3">
@@ -2280,11 +2280,11 @@
                                                                         class="eng">Township</span></label>
                                                                 <select name="landTownship" class="form-control"
                                                                     id="townshipLandSelect" required>
-                                                                    <option disabled selected>Select Township</option>
+                                                                    <option disabled selected>Select Township</option> --}}
                                                                     {{-- @foreach ($township as $result)
 															<option value="{{$result->id}}">{{$result->TownshipName}}</option>
 															@endforeach --}}
-                                                                </select>
+                                                                {{-- </select>
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-3 ">
@@ -2403,7 +2403,7 @@
                                                             <div class="col-2">
                                                                 <label></label>
                                                                 <select class="form-control form-select mt-2"
-                                                                    id="currency">
+                                                                                        id="currency">
                                                                     @foreach ($currencies as $val)
                                                                         <option value="{{ $val->id }}">
                                                                             {{ $val->type }}</option>
@@ -2422,9 +2422,238 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> 
+======= --}}
+                                    <div class="row mt-3">
+										<h5><span class="mm">မြေငှားသက်တမ်းကာလ</span><span
+												class="eng">Land rights authorization period</span>
+										</h5>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span class="mm">မြေငှားသက်တမ်း(စတင်)
+													</span><span class="eng">Land rights authorization
+														period Start Date </span></label>
+												<input type="date" class="form-control mt-2"
+													name="landRentFrom" id="landRentFrom"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
+													</span><span class="eng">Land rights authorization
+														period End Date</span></label>
+												<input type="date" class="form-control mt-2"
+													name="landRentTo" id="landRentTo" readonly>
+											</fieldset>
+										</div>
+									</div>
+									<div class="row mt-3">
+										<div class="col-4">
+											<fieldset class="form-group">
+												<label><span class="mm">နှစ်
+													</span><span class="eng">Land rights authorization
+														period</span></label>
+												<input type="text" class="form-control mt-2"
+													name="leasePeriod_year" id="leasePeriod_year"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+										<div class="col-4">
+											<fieldset class="form-group">
+												<label><span class="mm">လ
+													</span><span class="eng">Land rights authorization
+														period</span></label>
+												<input type="text" class="form-control mt-2"
+													name="leasePeriod_month" id="leasePeriod_month"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+										<div class="col-4">
+											<fieldset class="form-group">
+												<label><span class="mm">ရက်
+													</span><span class="eng">Land rights authorization
+														period</span></label>
+												<input type="text" class="form-control mt-2"
+													name="leasePeriod_date" id="leasePeriod_date"
+													onchange="calculateLandLeasePeriod()">
+											</fieldset>
+										</div>
+									</div>
+									<div class="row mt-3">
+										<h5><span class="mm">တည်နေရာ</span><span
+												class="eng">Land/Building Location</span></h5>
+										<div class="col-3">
+											<fieldset class="form-group">
+												<label><span class="mm">ပြည်နယ်/
+														တိုင်းဒေသကြီး</span><span
+														class="eng">Region/State</span></label>
+												<select name="landRegion" class="form-control abc"
+													id="regionLandSelect" data-val="1">
+													<option disabled selected>Select Region/State</option>
+													@foreach ($region as $result)
+														<option value="{{ $result->id }}">
+															{{ $result->RegionName }}</option>
+													@endforeach
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-3">
+											<fieldset class="form-group">
+												<label><span class="mm">ခရိုင် </span><span
+														class="eng">District </span></label>
+												<select name="landDistrict" class="form-control"
+													id="districtLandSelect" required>
+													<option disabled selected>Select District</option>
+													{{-- @foreach ($district as $result)
+											<option value="{{$result->id}}">{{$result->DistrictName}}</option>
+											@endforeach --}}
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-3">
+											<fieldset class="form-group">
+												<label><span class="mm">မြို့နယ်</span><span
+														class="eng">Township</span></label>
+												<select name="landTownship" class="form-control"
+													id="townshipLandSelect" required>
+													<option disabled selected>Select Township</option>
+													{{-- @foreach ($township as $result)
+											<option value="{{$result->id}}">{{$result->TownshipName}}</option>
+											@endforeach --}}
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-3 ">
+											<fieldset class="form-group">
+												<label><span class="mm">ရပ်ကွက်
+													</span><span class="eng">Ward</span></label>
+												<input type="text" class="form-control mt-2"
+													name="landWard" id="landWard">
+											</fieldset>
+										</div>
+										<div class="col-12 mt-3">
+											<fieldset class="form-group">
+												<label><span class="mm">လိပ်စာအသေးစိတ်</span><span
+														class="eng"> Address in Detail </span></label>
+												<b class="text-danger">*</b>
+												<br />
+												<textarea class="form-control" name="landAddress" id="landAddress"></textarea>
+											</fieldset>
+										</div>
+									</div>
+									<br>
+									<h6 class="mt-3"><span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ
+											ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</span>
+									</h6>
+											
+									<br>
+									<div class="form-check form-check-inline my-2">
+										<input class="form-check-input checkZone" type="radio"
+											name="checkZone" id="zoneYes" value="1">
+										<label class="form-check-label" for="zoneYes">Yes</label>
+									</div>
+									<div class="form-check form-check-inline my-2">
+										<input class="form-check-input checkZone" type="radio"
+											name="checkZone" id="zoneNo" checked
+											value="0">
+										<label class="form-check-label" for="zoneNo">No</label>
+									</div>
+									<div class="row mt-1 d-none" id="zoneDiv">
+										<div class="col-6 mt-2 ">
+											<fieldset class="form-group">
+												<label><span class="mm">ပြည်နယ်/
+														တိုင်းဒေသကြီး</span><span
+														class="eng">Region/State</span></label>
+												<select name="businessRegion"
+													class="form-control mt-2 businessRegion">
+													<option value="">Select</option>
+													@foreach ($region as $result)
+														<option value="{{ $result->id }}">
+															{{ $result->RegionName }}</option>
+													@endforeach
+												</select>
+											</fieldset>
+										</div>
+										<div class="col-6 mt-2 BZone">
+											<fieldset class="form-group">
+												<label><span class="mm">စီးပွားရေး
+														ဇုန်</span><span class="eng">Zoning
+														Area</span></label>
+												<select name="businessZone"
+													class="form-control mt-2 businessZone" disabled
+													id="businessZone">
+					
+												</select>
+											</fieldset>
+										</div>
+									</div>
+									<br>
+									<div class="row mt-3">
+										<h5><span class="mm"> မြေဧရိယာ</span><span
+												class="eng">Land Area</span></h5>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span
+														class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span
+														class="eng"> Land Area(In Acres)
+													</span></label> <b class="text-danger">*</b>
+												<input type="text" class="form-control mt-2"
+													name="landArea" id="landArea">
+											</fieldset>
+										</div>
+										<div class="col-6">
+											<fieldset class="form-group">
+												<label><span class="mm">မြေအမျိုးအစား</span><span
+														class="eng"> Type of Land </span></label>
+												<b class="text-danger">*</b>
+												<select name="landType" class="form-control mt-2"
+													id="landType">
+													<option value="">Select</option>
+													@foreach ($landType as $result)
+														<option value="{{ $result->id }}"
+															@if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif>
+															{{ $result->name }}</option>
+													@endforeach
+												</select>
+											</fieldset>
+										</div>
+									</div>
+									<div class="row mt-3">
+										<div class="col-5">
+											<fieldset class="form-group">
+												<label><span
+														class="mm">မြေငှားရမ်းခနှုန်းထား</span><span
+														class="eng"> Land/Building Lease Rate (Per
+														Year)</span></label> <b
+													class="text-danger">*</b>
+												<input type="number" class="form-control mt-2"
+													name="landLeasePriceYear"
+													id="landLeasePriceYear">
+											</fieldset>
+										</div>
+										<div class="col-2">
+											<label></label>
+											<select class="form-select mt-2" name="paymentType"
+												id="paymentType">
+												<option value="1">Per Year</option>
+												<option value="2">Per Month</option>
+											</select>
+										</div>
+										<div class="col-2">
+											<label></label>
+											<select class="form-control form-select mt-2"
+												id="currency">
+												@foreach ($currencies as $val)
+													<option value="{{ $val->id }}">
+														{{ $val->type }}</option>
+												@endforeach
+											</select>
+										</div>
+									</div>
+>>>>>>> bdc6552 (Changed Machine and Raw Countries)
                                     {{-- end modal --}}
-                                    <div class="row" id="LandAeraAndLeaseDurationTable">
+                                    {{-- <div class="row" id="LandAeraAndLeaseDurationTable">
                                         <div class="col-md-12 mt-3">
                                             <h5>
                                                 <span class="mm">
@@ -2507,7 +2736,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </div> --}}
                                     <div class="row d-none mt-3">
                                         <label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း</span><span
                                                 class="eng"> Rent Types </span></label>
@@ -3583,7 +3812,7 @@
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h5 class="modal-title-machine" id="exampleModalLabel">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
-                            class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information </span>
+                            class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information</span>
 
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -3680,7 +3909,7 @@
                         </div>
                     </div>
                     <div class="row mt-2">
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="m_type_container">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span
                                     class="mm">ပစ္စည်းအမျိုးအစား</span><span class="eng">Type of Machine
                                 </span></label>
@@ -3691,18 +3920,21 @@
                                 <option class="machineType2" value="2">ဆောက်လုပ်ရေးသုံးပစ္စည်း</option>
                             </select>
                         </div>
-                        <div class="col-md-6" id="">
-                            <label class="modallabel col-md-12 " style="padding:0px;"><span
+                        <div class="col-md-6">
+                            <label class="modallabel col-md-12" style="padding:0px;" id="country_label"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
-                            <select class="form-control country_id" name="country_id" autocomplete="off"
-                                id="country">
-                                <option value="">Select</option>
-                                @foreach ($countries as $country)
-                                    <option class="country{{ $country->id }}" value="{{ $country->id }}">
-                                        {{ $country->CountryName }}</option>
-                                @endforeach
-                            </select>
+
+							{{-- new --}}
+							<select class="selectpicker form-control country_id" multiple data-live-search="true"
+								name="country_id[]" id="importCountries">
+								@foreach ($countries as $country)
+									<option id="importCountry{{ $country->id }}" value="{{ $country->id }}">
+										{{ $country->CountryName }} </option>
+								@endforeach
+							</select>
+							{{--  --}}
+							
                         </div>
                     </div>
                     <div class="row mt-2">
@@ -3848,7 +4080,7 @@
                         </div>
                     </div>
                     <div class="row mt-2">
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="r_type_container">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span
                                     class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="eng">Tax
                                     incentive or Tax</span></label>
@@ -3858,16 +4090,24 @@
                             </select>
                         </div>
                         <div class="col-md-6" id="countryCol">
-                            <label class="modallabel col-md-12 " style="padding:0px;"><span
+                            <label class="modallabel col-md-12" id="country_label1" style="padding:0px;"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
-                            <select class="form-control country_id1" name="country_id1">
-                                <option value="">Select</option>
+                            <select class="selectpicker form-control country_id1" multiple data-live-search="true"
+                                name="country_id1[]" id="exportCountries">
                                 @foreach ($countries as $country)
-                                    <option class="rawCountry{{ $country->id }}" value="{{ $country->id }}">
+                                    <option id="rawCountry{{ $country->id }}" value="{{ $country->id }}">
                                         {{ $country->CountryName }}</option>
                                 @endforeach
                             </select>
+
+                            {{-- <select class="selectpicker form-control country_id" multiple data-live-search="true"
+								name="country_id[]" id="importCountries">
+								@foreach ($countries as $country)
+									<option id="importCountry{{ $country->id }}" value="{{ $country->id }}">
+										{{ $country->CountryName }} </option>
+								@endforeach
+							</select> --}}
                         </div>
                     </div>
                     <div class="row mt-2">
@@ -5759,7 +5999,100 @@
 
 @section('scripts')
     <script>
-        
+        function hideMachineCountry() {
+            document.getElementById('country_label').classList.add('d-none');
+            document.getElementsByClassName('country_id')[0].classList.add('d-none');
+            document.getElementById('m_type_container').classList.replace('col-md-6', 'col-md-12');
+        }
+
+        function showMachineCountry() {
+            document.getElementById('country_label').classList.remove('d-none');
+            document.getElementsByClassName('country_id')[0].classList.remove('d-none');
+            document.getElementById('m_type_container').classList.replace('col-md-12', 'col-md-6');
+        }
+
+        function hideRawCountry() {
+            document.getElementById('country_label1').classList.add('d-none');
+            document.getElementsByClassName('country_id1')[0].classList.add('d-none');
+            document.getElementById('r_type_container').classList.replace('col-md-6', 'col-md-12');
+        }
+
+        function showRawCountry() {
+            document.getElementById('country_label1').classList.remove('d-none');
+            document.getElementsByClassName('country_id1')[0].classList.remove('d-none');
+            document.getElementById('r_type_container').classList.replace('col-md-12', 'col-md-6');
+        }
+
+        $('#table3').click(() => {
+            hideMachineCountry();
+        });
+
+        $('#table2').click(() => {
+            showMachineCountry();
+        });
+
+        $('#table1').click(() => {
+            showMachineCountry();
+        });
+
+        $('#rawTable1').click(() => {
+            showRawCountry();
+        });
+
+        $('#rawTable2').click(() => {
+            hideRawCountry();
+        });
+
+        $('#regionLandSelect').change(function(e) {
+            e.preventDefault();
+
+            var data = {
+                region_id: this.value
+            }
+
+            $.ajax({
+                type: "GET",
+                url: "getDistrict",
+                data: data,
+                dataType: "JSON",
+                success: function(response) {
+                    // console.log(response)
+                    let output = '<option disabled selected>Select District</option>';
+                    $.each(response, function(index, value) {
+                        // console.log(value)
+                        output += `
+							<option value=${value.id}>${value.DistrictName}</option>
+						`;
+                    });
+                    $('#districtLandSelect').html(output);
+                }
+            });
+        });
+
+        $('#districtLandSelect').change(function(e) {
+            e.preventDefault();
+            var data = {
+                district_id: this.value
+            }
+
+            $.ajax({
+                type: "GET",
+                url: "getTownship",
+                data: data,
+                dataType: "JSON",
+                success: function(response) {
+                    console.log(response)
+                    let output = '<option disabled selected>Select Township</option>';
+                    $.each(response, function(index, value) {
+                        console.log(value)
+                        output += `
+							<option value=${value.id}>${value.TownshipName}</option>
+						`;
+                    });
+                    $('#townshipLandSelect').html(output);
+                }
+            });
+        });
     </script>
     <script>
         $(".empCreate").click(function() {
