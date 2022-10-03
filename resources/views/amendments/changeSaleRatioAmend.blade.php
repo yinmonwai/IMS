@@ -32,7 +32,14 @@
 </style>
 <div class="container" style="width: 84%;margin-bottom:100px;">
     <div class="mb-5">
-        <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <div class="row">
+            <div class="col-6">
+                <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+            </div>
+            <div class="col-6">
+                <p class="my-5 fw-bold text-end">BO28</p>
+            </div>
+        </div>
         <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
           <span class="eng"><b>Applying for permission to change domestic and foreign sale ratio</b></span>
           <span class="mm"><b>ပြည်တွင်း ပြည်ပ ရောင်းချမှု အချိုးပြောင်းလဲခွင့်ပြုပါရန် တင်ပြခြင်း </b></span>

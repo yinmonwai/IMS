@@ -5,11 +5,23 @@
 @endsection
 
 @section('content')
+    <div class="container px-5">
+        <div class="row">
+            <div class="col-11">
+                <h4 class="text-secondary"><span class="eng">Appointed Employees</span><span class="mm">ခန့်အပ်ထားသောဝန်ထမ်းများ</span></h4>
+            </div>
+            <div class="col-1">
+                <p class="fw-bold text-end">IR1</p>
+            </div>
+        </div>
+    </div>
     <div id="headers-section" class="mx-auto d-flex align-items-center justify-content-around" style="width: 90%;">
+        
         <div>
-            <h4 class="text-secondary"><span class="eng">Appointed Employees</span><span class="mm">ခန့်အပ်ထားသောဝန်ထမ်းများ</span></h4>
+            
             {{-- Backend Modify - * Add dynamic value to '12' --}}
             <p class="mt-3">
+                
                 <span class="eng">Proposal  Foregin Employees {{$proposalForeign}}  and  Local Employees {{$proposalLocal}}</span><span class="mm">အဆိုပြုချက်ပါပြည်ပ ၀န်ထမ်း {{$proposalForeign}} ဦးနှင့် ပြည်တွင်း ဝန်ထမ်း {{$proposalLocal}} ဦး ရှိသည်။</span>
                 <br>
                 <span class="eng">   Foregin  Employees {{$totalForeignInc}} Increased and Local Employees {{$totalLocalInc}} Increased  </span><span class="mm"> ပြည်ပ၀န်ထမ်း{{$totalForeignInc}}  ဦး နှင့် ပြည်တွင်း၀န်ထမ်း {{$totalLocalInc}}  ဦး  တိုးမြင့်ခဲ့သည်</span>

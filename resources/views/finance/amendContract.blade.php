@@ -51,7 +51,14 @@
 
 <div class="container ">
     <div>
-        <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <div class="row">
+            <div class="col-6">
+                <p class="my-5"><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+            </div>
+            <div class="col-6">
+                <p class="my-5 text-end fw-bold">IA1</p>
+            </div>
+        </div>
         <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
           <span class="eng"><b>Amend Land Lease Contract</b></span>
           <span class="mm"><b>အစိုးရဌာန/အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့် စာချုပ်ပြင်ဆင်ခြင်း</b></span>

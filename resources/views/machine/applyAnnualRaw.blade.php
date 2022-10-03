@@ -56,13 +56,22 @@
     if($appType_id == 5){
       $title = 'Apply annual raw materials for Tax exemption with form 6';
       $titleMM = 'တစ်နှစ်စာ ကုန်ကြမ်းပစ္စည်းများအား အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းခွင့်ပြုပါရန် ပုံစံ (၆) ဖြင့် တင်ပြခြင်း';
+      $Bo5 = 'BO5';
     }
     else{
       $title = 'Apply annual raw materials for Tax';
       $titleMM = 'တစ်နှစ်စာ ကုန်ကြမ်းပစ္စည်းများအား အခွန်ပေးဆောင်၍ တင်သွင်းခွင့်ပြုပါရန် တင်ပြခြင်း';
+      $Bo5 = 'BO6';
     }
   @endphp
-  <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+    <div class="row">
+      <div class="col-6">
+        <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To</span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+      </div>
+      <div class="col-6">
+        <p class="fw-bold mt-5 text-end">{{$Bo5}}</p>
+      </div>
+    </div>
     <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
       <span class="eng"><b>{{$title}}</b></span>
       <span class="mm"><b>{{$titleMM}}</b></span>

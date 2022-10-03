@@ -39,55 +39,57 @@
 
     {{-- Search Filters --}}
     <form class="mt-5 d-flex flex-wrap justify-content-evenly align-items-end" action="{{route('home')}}" method="GET">
-
-        <div>
+      <div class="container">
+        <div class="row">
+          <div class="col-3">
             <label for="reference-id" class="form-label">Reference ID</label>
             <input name="referenceId"  type="text" class="form-control" id="reference-id"  value="{{$reference_id}}" >
-        </div>        
+          </div>        
         
-        <div>
-            <label for="applied-date-from" class="form-label"><span class="eng">Applied Date (From)</span><span class="mm">လျှောက်ထားသည့်ရက် (မှ)</span></label>
-            <input name="from_date" type="date"  class="form-control" id="applied-date-from" value="{{ $r_from_date }}" >
-        </div>
-
-     
-        <div>
-            <label for="applied-date-to" class="form-label"><span class="eng">Applied Date (To)</span><span class="mm">လျှောက်ထားသည့်ရက် (ထိ)</span></label>
-            <input name="to_date" type="date" class="form-control" id="applied-date-to" value="{{ $r_to_date }}" >
-        </div>
+          <div class="col-3">
+              <label for="applied-date-from" class="form-label"><span class="eng">Applied Date (From)</span><span class="mm">လျှောက်ထားသည့်ရက် (မှ)</span></label>
+              <input name="from_date" type="date"  class="form-control" id="applied-date-from" value="{{ $r_from_date }}" >
+          </div>
+          <div class="col-3">
+              <label for="applied-date-to" class="form-label"><span class="eng">Applied Date (To)</span><span class="mm">လျှောက်ထားသည့်ရက် (ထိ)</span></label>
+              <input name="to_date" type="date" class="form-control" id="applied-date-to" value="{{ $r_to_date }}" >
+          </div>
         
-        <div>
-            <label for="status-select" class="form-label"><span class="eng">Status</span><span class="mm">အဆင့်</span></label>
-            <select class="form-select" id="status-select" name="status">
-              <option  @if(0 == $searchStatus ) selected @endif>Choose</option>       
-              <option value="1" @if(1 == $searchStatus ) selected @endif>In-Process</option>
-              <option value="7" @if(7 == $searchStatus ) selected @endif>Send Back</option>     
-              <option value="9" @if(9 == $searchStatus ) selected @endif>Approve</option> 
-              <option value="8" @if(8 == $searchStatus ) selected @endif>Reject</option>       
-            </select>
-        </div> 
-        <div>
-          <label for="status-select" class="form-label"><span class="eng">Form Type</span><span class="mm">အဆင့်</span></label>
-          <select class="form-select" id="status-select" name="formType">
-            <option  @if(0 == $searchStatus ) selected @endif>Choose</option>       
-            @foreach ($applicationType as $result)
-              <option value="{{$result->id}}"  @if($result->id == $searchType ) selected @endif>{{ $result->name}}</option>
-              @endforeach        
-          </select>
-      </div> 
-
-           
-        <div>
-            <label for="section-select" class="form-label"><span class="eng">Section</span><span class="mm">ကဏ္ဍ</span></label>
-            <select name="section" class="form-select" id="section-select">
-              @foreach ($section as $result)
-              <option value="{{$result->id}}"  @if($result->id == $searchSection ) selected @endif>{{ $result->SectionName}}</option>
-              @endforeach     
-                     
-            </select>
-        </div> 
-
-        <button type="submit" class="ms-2 btn btn-green">Search</button>
+          <div class="col-3">
+              <label for="status-select" class="form-label"><span class="eng">Status</span><span class="mm">အဆင့်</span></label>
+              <select class="form-select" id="status-select" name="status">
+                <option  @if(0 == $searchStatus ) selected @endif>Choose</option>       
+                <option value="1" @if(1 == $searchStatus ) selected @endif>In-Process</option>
+                <option value="7" @if(7 == $searchStatus ) selected @endif>Send Back</option>     
+                <option value="9" @if(9 == $searchStatus ) selected @endif>Approve</option> 
+                <option value="8" @if(8 == $searchStatus ) selected @endif>Reject</option>       
+              </select>
+          </div> 
+            <div class="col-6 mt-2">
+              <label for="status-select" class="form-label"><span class="eng">Form Type</span><span class="mm">လျှောက်လွှာအမျိုးအစား</span></label>
+              <select class="form-select" id="status-select" name="formType">
+                <option  @if(0 == $searchStatus ) selected @endif>Choose</option>       
+                @foreach ($applicationType as $result)
+                  <option value="{{$result->id}}"  @if($result->id == $searchType ) selected @endif>{{ $result->name}}</option>
+                  @endforeach        
+              </select>
+          </div> 
+          <div class="col-5 mt-2">
+              <label for="section-select" class="form-label"><span class="eng">Section</span><span class="mm">ကဏ္ဍ</span></label>
+              <select name="section" class="form-select" id="section-select">
+                @foreach ($section as $result)
+                <option value="{{$result->id}}"  @if($result->id == $searchSection ) selected @endif>{{ $result->SectionName}}</option>
+                @endforeach     
+                      
+              </select>
+          </div> 
+  
+          
+            <div class="col-1">
+              <button type="submit" class="btn btn-green" style="margin-top: 2.5rem;">Search</button>
+            </div>
+        </div>
+      </div>
     </form>
     {{-- Data Table --}}
     <div id="data-table-section" class="mx-auto" style="width: 97%; max-width:1800px; margin-top: 40px; margin-bottom:40px;">
