@@ -97,7 +97,8 @@ use App\Models\ProductSaleRatioHistory;
 use App\Traits\AppHeadTrait;
 use Illuminate\Support\Facades\Session;
 
-class AmendmentController extends Controller
+class 
+AmendmentController extends Controller
 {
     use AppHeadTrait;
     public function InvestorAmendForm()

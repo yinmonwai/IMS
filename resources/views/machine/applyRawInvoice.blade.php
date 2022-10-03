@@ -50,16 +50,25 @@
             $tmp = 'အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့်';
             $tmp1 = 'tax exemption';
             $search = 'applyRawWithInvoice';
+            $BO = 'BO9';
         }else{
             $thead1 = 'ပြည်ပမှအခွန်ပေးဆောင်၍ တင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်း';
             $tmp = 'အခွန်ပေးဆောင်၍';
             $tmp1 = 'tax';
             $search = 'applyRawWithInvoiceTax';
+            $BO = 'BO10';
         }
     @endphp
 
     <div class="ms-5">
-        <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+       <div class="row">
+        <div class="col-6">
+          <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        </div>
+        <div class="col-6">
+          <p class="mt-5 text-end fw-bold me-5">{{$BO}}</p>
+        </div>
+       </div>
         <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
           <span class="eng"><b>Apply raw materials for {{$tmp1}} with Invoice</b></span>
           <span class="mm"><b>ကုန်ကြမ်းပစ္စည်းများအား {{$tmp}} တင်သွင်းခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>

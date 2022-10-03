@@ -51,7 +51,14 @@
 
 <div class="container ">
     <div>
-        <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <div class="row">
+          <div class="col-6">
+            <p class="my-5"><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+          </div>
+          <div class="col-6">
+            <p class="my-5 fw-bold text-end">OI1</p>
+          </div>
+        </div>
         <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
           <span class="eng"><b>Apply Temporarily Stop Enterprise</b></span>
           <span class="mm"><b>လုပ်ငန်းယာယီရပ်ဆိုင်းခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>

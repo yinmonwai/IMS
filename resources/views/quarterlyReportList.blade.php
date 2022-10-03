@@ -6,7 +6,14 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
-        <h4 class="text-secondary"><span class="eng">Quarterly Proforma Report List</span> <span class="mm">တင်သွင်းထားသည့်သုံးလပတ်အစီရင်ခံစာများ</span></h4>
+       <div class="row">
+        <div class="col-6">
+            <h4 class="text-secondary"><span class="eng">Quarterly Proforma Report List</span> <span class="mm">တင်သွင်းထားသည့်သုံးလပတ်အစီရင်ခံစာများ</span></h4>
+        </div>
+        <div class="col-6">
+            <p class="fw-bold text-end">IR-4</p>
+        </div>
+       </div>
         {{-- Backend Modify - * Add dynamic value to '12' --}}
         {{-- <p><span class="eng">{{$details->count()}} Employees Left to apply</span><span class="mm">လျှောက်ထားရန် ဝန်ထမ်း {{$details->count()}} ဦး ကျန်ပါသည်။</span></p> --}}
     </div>
