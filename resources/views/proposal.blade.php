@@ -3504,11 +3504,11 @@
                                 @foreach ($profile->profile_attaches as $val)
                                     <div class="col-6">
                                         <div class="row mt-3">
-                                            <div class="col-md-9">
+                                            {{-- <div class="col-md-9">
                                                 <label for=""><span
                                                         class="eng">{{ $val->attach_description->name }}</span><span
                                                         class="mm">{{ $val->attach_description->nameMM }}</span></label>
-                                            </div>
+                                            </div> --}}
                                             <div class="col-md-3">
                                                 <a href="{{ asset('public/' . $val->FilePath) }}"
                                                     class="btn btn-primary ">View</a>
@@ -6928,7 +6928,7 @@
         $(document).ready(function() {
             let investmentFormValueO = $('#investmentForm').val()
             console.log(investmentFormValueO);
-            if (investmentFormValueO == 8 || investmentFormValueO == 7) {
+            if (investmentFormValueO == 3 || investmentFormValueO == 4) {
                 $("#RomcDiv").show(500);
                 $("#RofiDiv").show(500);
             }else{
@@ -6949,12 +6949,14 @@
             });
 
             $('#investmentForm').on('change', function() {
+                
                 let investmentFormValue = $('#investmentForm').val()
-                if (investmentFormValue == 4) {
+                console.log(investmentFormValue);
+                if (investmentFormValue == 1) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 6) {
+                if (investmentFormValue == 2) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
@@ -6962,11 +6964,11 @@
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 7) {
+                if (investmentFormValue == 3) {
                     $("#RomcDiv").show(500);
                     $("#RofiDiv").show(500);
                 }
-                if (investmentFormValue == 8) {
+                if (investmentFormValue == 4) {
                     $("#RomcDiv").show(500);
                     $("#RofiDiv").show(500);
                 }

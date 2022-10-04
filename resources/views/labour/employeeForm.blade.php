@@ -1,81 +1,81 @@
 
 @php 
-    $isEdit = Request::route()->getName() === "applyLabour.edit" || Request::route()->getName() === "applyOpeningLabour.edit" || Request::route()->getName() === "labourSendBack.edit";
-    $isOpening = Request::route()->getName() === "applyNewOpeningLabours" || Request::route()->getName() === "applyOpeningLabour.edit";
-    $isSendBack = Request::route()->getName() === "labourSendBack.edit";
+$isEdit = Request::route()->getName() === "applyLabour.edit" || Request::route()->getName() === "applyOpeningLabour.edit" || Request::route()->getName() === "labourSendBack.edit";
+$isOpening = Request::route()->getName() === "applyNewOpeningLabours" || Request::route()->getName() === "applyOpeningLabour.edit";
+$isSendBack = Request::route()->getName() === "labourSendBack.edit";
 
-    $postURL = route('applyNewLabours.storeDraft');
-    if($isEdit && !$isOpening){ $postURL = route('applyLabour.update', $detail->id);}
-    if($isOpening) {$postURL = route('applyNewOpeningLabours.store');}
-    if($isEdit && $isOpening)  {$postURL = route('applyOpeningLabour.update', $detail->id);}
-    if($isSendBack){
-        $postURL =  route('labourSendBack.update', $detail->id);
-    }
-    
-
-    $employeeName = $isEdit ? $detail->LabourName : "";
-    $phoneNumber = $isEdit ? $detail->phone : "";
-    $email = $isEdit ? $detail->email : "";
-    $passportNo = $isEdit? $detail->PassportNo : "";
-    $nationality = $isEdit ? $detail->nationality->NationalityName : "";
-    $arrivalDate = $isEdit ? $detail->ArrivalDate : "";
-    $dateOfBirth = $isEdit ? $detail->DateOfBirth : "";
-    $gender = $isEdit ? $detail->gender : "";
-    $maritalStatus = $isEdit ? $detail->MaritalStatus: "";
-    $countryID = $isEdit ? $detail->country->id : "";
-    $passportIssueDate = $isEdit ? $detail->PassportIssueDate : "";
-    $passportExpireDate = $isEdit ? $detail->PassportExpireDate: "";
-    $stayExpireDate = $isEdit ? $detail->StayExpireDate: "";
-    $stayExtensionTime = $isEdit ? $detail->StayExtensionTime: "";
-
-    $currentSalary = $isEdit ? $detail->CurrentSalary: "";
-    $currencyID = $isEdit ? $detail->currency_id : "";
-
-    $foreignAddress = $isEdit ? $detail->ForeignAddress: "";
-    $localAddress = $isEdit ? $detail->LocalAddress : "";
-
-    $startWorkingDate = $isEdit ? $detail->StartWorkingDate : "";
-    $endWorkingDate = $isEdit ? $detail->EndWorkingDate : "";
-    $positionName = $isEdit ? $detail->position->PositionName : "";
-    $occupation = $isEdit ? $detail->occupation : "";
-
-    $comissionApprovalLetterNo = $isEdit && $isOpening ? $detail->ApproveLetterNo : "";
-    $comissionApprovalDate = $isEdit && $isOpening ? $detail->ApproveDate : "";
-
-    $workInMyanmar = $isEdit ? $detail->workInMyanmar : "";
-    $previousCompanyName = $isEdit && $workInMyanmar === "1" ? $detail->PreviousCompanyName : "";
-    $positionID = $isEdit && $workInMyanmar === "1"  ? $detail->position->id : "";
-    $previousSalary = $isEdit && $workInMyanmar === "1"  ? $detail->salary : "";
-    $previousTerm = $isEdit && $workInMyanmar === "1" ? $detail->WorkDuration : "";
-    $permitNo = $isEdit && $workInMyanmar === "1"  ? $detail->PermitNo : "";
-    $permitDate = $isEdit && $workInMyanmar === "1" ? $detail->PermitDate : "";
-
-    $workPermitId = $isEdit && $isOpening ? $detail->stay_extension->id : "";
+$postURL = route('applyNewLabours.storeDraft');
+if($isEdit && !$isOpening){ $postURL = route('applyLabour.update', $detail->id);}
+if($isOpening) {$postURL = route('applyNewOpeningLabours.store');}
+if($isEdit && $isOpening)  {$postURL = route('applyOpeningLabour.update', $detail->id);}
+if($isSendBack){
+    $postURL =  route('labourSendBack.update', $detail->id);
+}
 
 
-    $graduated = $isEdit ? $detail->Graduated : "";
+$employeeName = $isEdit ? $detail->LabourName : "";
+$phoneNumber = $isEdit ? $detail->phone : "";
+$email = $isEdit ? $detail->email : "";
+$passportNo = $isEdit? $detail->PassportNo : "";
+$nationality = $isEdit ? $detail->nationality->NationalityName : "";
+$arrivalDate = $isEdit ? $detail->ArrivalDate : "";
+$dateOfBirth = $isEdit ? $detail->DateOfBirth : "";
+$gender = $isEdit ? $detail->gender : "";
+$maritalStatus = $isEdit ? $detail->MaritalStatus: "";
+$countryID = $isEdit ? $detail->country->id : "";
+$passportIssueDate = $isEdit ? $detail->PassportIssueDate : "";
+$passportExpireDate = $isEdit ? $detail->PassportExpireDate: "";
+$stayExpireDate = $isEdit ? $detail->StayExpireDate: "";
+$stayExtensionTime = $isEdit ? $detail->StayExtensionTime: "";
 
-    if($isOpening){
-         $educationLength = $isEdit ? count($detail->appointed_education) : 1;
-         $educations = $isEdit ? $detail->appointed_education : [];
-    }elseif($isSendBack){
-        $educationLength = count($detail->education);
-        $educations = $detail->education;
-    }
-    else{
-        $educationLength = $isEdit ? count($detail->education_drafts) : 1;
-        $educations = $isEdit ? $detail->education_drafts : [];
-    }
-   
+$currentSalary = $isEdit ? $detail->CurrentSalary: "";
+$currencyID = $isEdit ? $detail->currency_id : "";
 
-    $passportCopyAttach = $isEdit ? $detail->PassportCopyAttach : "";
-    $degreeCertificateAttach = $isEdit ? $detail->CertificateAttach: "";
-    $notryAttach = $isEdit ? $detail->NotryAttach :"";
-    $labourPhotoAttach = $isEdit ? $detail->LabourPhotoAttach : "";
-    $companyAgreementAttach = $isEdit ? $detail->CompanyAgreementAttach : "";
-    $pledgeAllegianceAttach = $isEdit ? $detail->PledgeAllegianceAttach : "";
-    $permitAttach = $isEdit ? $detail->MICPermitAttach : "";
-    $resignAttach = $isEdit ? $detail->CompanyResignAttach : "";
+$foreignAddress = $isEdit ? $detail->ForeignAddress: "";
+$localAddress = $isEdit ? $detail->LocalAddress : "";
+
+$startWorkingDate = $isEdit ? $detail->StartWorkingDate : "";
+$endWorkingDate = $isEdit ? $detail->EndWorkingDate : "";
+$positionName = $isEdit ? $detail->position->PositionName : "";
+$occupation = $isEdit ? $detail->occupation : "";
+
+$comissionApprovalLetterNo = $isEdit && $isOpening ? $detail->ApproveLetterNo : "";
+$comissionApprovalDate = $isEdit && $isOpening ? $detail->ApproveDate : "";
+
+$workInMyanmar = $isEdit ? $detail->workInMyanmar : "";
+$previousCompanyName = $isEdit && $workInMyanmar === "1" ? $detail->PreviousCompanyName : "";
+$positionID = $isEdit && $workInMyanmar === "1"  ? $detail->position->id : "";
+$previousSalary = $isEdit && $workInMyanmar === "1"  ? $detail->salary : "";
+$previousTerm = $isEdit && $workInMyanmar === "1" ? $detail->WorkDuration : "";
+$permitNo = $isEdit && $workInMyanmar === "1"  ? $detail->PermitNo : "";
+$permitDate = $isEdit && $workInMyanmar === "1" ? $detail->PermitDate : "";
+
+$workPermitId = $isEdit && $isOpening ? $detail->stay_extension->id : "";
+
+
+$graduated = $isEdit ? $detail->Graduated : "";
+
+if($isOpening){
+     $educationLength = $isEdit ? count($detail->appointed_education) : 1;
+     $educations = $isEdit ? $detail->appointed_education : [];
+}elseif($isSendBack){
+    $educationLength = count($detail->education);
+    $educations = $detail->education;
+}
+else{
+    $educationLength = $isEdit ? count($detail->education_drafts) : 1;
+    $educations = $isEdit ? $detail->education_drafts : [];
+}
+
+
+$passportCopyAttach = $isEdit ? $detail->PassportCopyAttach : "";
+$degreeCertificateAttach = $isEdit ? $detail->CertificateAttach: "";
+$notryAttach = $isEdit ? $detail->NotryAttach :"";
+$labourPhotoAttach = $isEdit ? $detail->LabourPhotoAttach : "";
+$companyAgreementAttach = $isEdit ? $detail->CompanyAgreementAttach : "";
+$pledgeAllegianceAttach = $isEdit ? $detail->PledgeAllegianceAttach : "";
+$permitAttach = $isEdit ? $detail->MICPermitAttach : "";
+$resignAttach = $isEdit ? $detail->CompanyResignAttach : "";
 
 
 @endphp
@@ -90,607 +90,615 @@
 
 @section('content')
 <div class="container mb-5">
-   
+
+@if($isOpening)
+    <h2 class="mb-5">Appointed Labour</h2>
+@else
+    <h2 class="mb-5 fw-bold text-secondary">
+        <span class="eng">Curriculum Vitae for Employee</span>
+        <span class="mm">လျှောက်ထားသည့်နိုင်ငံခြားသား၏ အချက်အလက်များ</span>
+    </h2>
+@endif
+
+<span id="applyAlert" class="d-none text-danger"> ** ယခုလျှောက်ထားသူသည် လျှောက်ထားဆဲဖြစ်နေပါသဖြင့် ထပ်မံလျှောက်ထား၍မရပါ။ **</span>
+<form id="employee-form" class="pb-5" method="POST" action="{{$postURL}}" enctype="multipart/form-data">
+    @csrf
+
+    {{-- Name and Phone Input Fields --}}
+    <x-employee.employee-form-input-fields-layout>
+        {{-- <x-employee.employee-form-input-field labelEng="Name" labelMM="နာမည်" type="text" id="name" name="name" :value="$employeeName" /> --}}
+        <div class="col-md-6">
+            <label for="name"><span class="eng">Name</span><span class="mm">နာမည်</span></label>
+            <input type="text" class="form-control mt-2" id="name" name="name" value="{{$employeeName}}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
+        </div>
+        <x-employee.employee-form-input-field labelEng="Phone No." labelMM="ဖုန်းနံပါတ်" type="tel" id="phoneNo" name="phone" :value="$phoneNumber" />
+    </x-employee.employee-form-input-fields-layout>
+
+
+    {{-- Email and Passport No. --}}
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Email" labelMM="အီးမေးလ်" type="email" id="email" name="email" :value="$email" />
+        {{-- <x-employee.employee-form-input-field labelEng="Passport No." labelMM="နိုင်ငံကူးလက်မှတ်အမှတ်" type="text" id="passportNo" name="passportNo" :value="$passportNo" /> --}}
+        <div class="col-md-6">
+            <label for="passportNo"><span class="eng">Passport No</span><span class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
+            <input type="text" class="form-control mt-2" id="passportNo" name="passportNo" value="{{$passportNo}}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
+        </div>
+    </x-employee.employee-form-input-fields-layout>
+
     @if($isOpening)
-        <h2 class="mb-5">Appointed Labour</h2>
-    @else
-        <h2 class="mb-5 fw-bold text-secondary">
-            <span class="eng">Curriculum Vitae for Employee</span>
-            <span class="mm">လျှောက်ထားသည့်နိုင်ငံခြားသား၏ အချက်အလက်များ</span>
-        </h2>
+    {{-- Date of Birth and Gender Select --}}
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Date of Birth" labelMM="မွေးသက္ကရာဇ် (လရက်နှစ်)" type="date" name="dateOfBirth" :value="$dateOfBirth" />
+        
+        <div class="col-md-6">
+            <label for="gender"><span class="eng">Gender</span><span class="mm">ကျား/မ</span></label>
+            <select id="gender" class="mt-2 form-control" name="gender" id="gender">
+                <option value="">Choose</option>
+                <option value="0" @if($gender === "0") selected @endif>Male</option>
+                <option value="1" @if($gender === "1") selected @endif>Female</option>
+            </select>
+        </div>
+    </x-employee.employee-form-input-fields-layout>
     @endif
+    {{-- Nationality Select and Arrival Date --}}
     
-    <span id="applyAlert" class="d-none text-danger"> ** ယခုလျှောက်ထားသူသည် လျှောက်ထားဆဲဖြစ်နေပါသဖြင့် ထပ်မံလျှောက်ထား၍မရပါ။ **</span>
-    <form id="employee-form" class="pb-5" method="POST" action="{{$postURL}}" enctype="multipart/form-data">
-        @csrf
-
-        {{-- Name and Phone Input Fields --}}
-        <x-employee.employee-form-input-fields-layout>
-            {{-- <x-employee.employee-form-input-field labelEng="Name" labelMM="နာမည်" type="text" id="name" name="name" :value="$employeeName" /> --}}
-            <div class="col-md-6">
-                <label for="name"><span class="eng">Name</span><span class="mm">နာမည်</span></label>
-                <input type="text" class="form-control mt-2" id="name" name="name" value="{{$employeeName}}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
-            </div>
-            <x-employee.employee-form-input-field labelEng="Phone No." labelMM="ဖုန်းနံပါတ်" type="tel" id="phoneNo" name="phone" :value="$phoneNumber" />
-        </x-employee.employee-form-input-fields-layout>
-
-
-        {{-- Email and Passport No. --}}
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Email" labelMM="အီးမေးလ်" type="email" id="email" name="email" :value="$email" />
-            {{-- <x-employee.employee-form-input-field labelEng="Passport No." labelMM="နိုင်ငံကူးလက်မှတ်အမှတ်" type="text" id="passportNo" name="passportNo" :value="$passportNo" /> --}}
-            <div class="col-md-6">
-                <label for="passportNo"><span class="eng">Passport No</span><span class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
-                <input type="text" class="form-control mt-2" id="passportNo" name="passportNo" value="{{$passportNo}}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-
-        @if($isOpening)
-        {{-- Date of Birth and Gender Select --}}
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Date of Birth" labelMM="မွေးသက္ကရာဇ် (လရက်နှစ်)" type="date" name="dateOfBirth" :value="$dateOfBirth" />
-            
-            <div class="col-md-6">
-                <label for="gender"><span class="eng">Gender</span><span class="mm">ကျား/မ</span></label>
-                <select id="gender" class="mt-2 form-control" name="gender" id="gender">
-                    <option value="">Choose</option>
-                    <option value="0" @if($gender === "0") selected @endif>Male</option>
-                    <option value="1" @if($gender === "1") selected @endif>Female</option>
-                </select>
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-        @endif
-        {{-- Nationality Select and Arrival Date --}}
-        
-        <x-employee.employee-form-input-fields-layout>
-            <div class="col-md-6">
-                <label for="nationality"><span class="eng">Nationality</span><span class="mm">နိုင်ငံသား</span></label>
-                <select class="mt-2 form-control" name="nationality_id" id="nationality">
-                    <option value="">Choose</option>
-                    @foreach($nationalities as $n)
-                        <option value="{{$n->id}}" @if( $n->NationalityName === $nationality) selected @endif >{{$n->NationalityName}}</option>
-                    @endforeach
-                </select>
-            </div>
-            @if(!$isOpening)
-            <x-employee.employee-form-input-field labelEng="Arrival Date" labelMM="မြန်မာနိုင်ငံသို့ရောက်ရှိသည့်နေ့" type="date" id="arrivalDate" name="arrivalDate" :value="$arrivalDate" />
-            @endif
-            @if($isOpening)
-            <div class="col-md-6">
-                <label for="employeePositon"><span class="eng">Work Permit</span><span class="mm">အလုပ်လုပ်ခွင့်ကာလ</span></label>
-                <select class="mt-2 form-control" name="workPermit" id="workPermit">
-                    <option value="">Choose</option>
-                    @foreach($stayExtension as $s)
-                        <option value="{{$s->id}}"  @if($workPermitId === $s->id) selected @endif  >{{$s->StayExtensionMM}}</option>
-                    @endforeach
-                </select>
-            </div> 
-            @endif
-        </x-employee.employee-form-input-fields-layout>
-        
-       
-       
-        @if(!$isOpening)
-        {{-- Date of Birth and Gender Select --}}
-        <x-employee.employee-form-input-fields-layout>
-            {{-- <x-employee.employee-form-input-field labelEng="Date of Birth" labelMM="မွေးသက္ကရာဇ် (လရက်နှစ်)" type="date" id="dateOfBirth" name="dateOfBirth" :value="$dateOfBirth" /> --}}
-            <div class="col-md-6">
-                <label for="dateOfBirth"><span class="eng">Date of Birth</span><span class="mm">မွေးသက္ကရာဇ် (လ/ရက်/နှစ်)</span></label>
-                <input type="date" class="form-control mt-2" id="dateOfBirth" name="dateOfBirth" value="{{$dateOfBirth}}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
-            </div>
-            
-            <div class="col-md-6">
-                <label for="gender"><span class="eng">Gender</span><span class="mm">ကျား/မ</span></label>
-                <select id="gender" class="mt-2 form-control" name="gender" id="gender">
-                    <option value="">Choose</option>
-                    <option value="0" @if($gender === "0") selected @endif>Male</option>
-                    <option value="1" @if($gender === "1") selected @endif>Female</option>
-                </select>
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-        @endif
-       
-
-        
-        
-        <x-employee.employee-form-input-fields-layout>
-            <div class="col-md-6 ">
-                <label for="workDurationFrom"><span class="eng"> @if($isOpening)  MIC Aprrove Duration (From)  @else Work Permit Duration (From) @endif </span><span class="mm"> @if($isOpening)  ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ)  @else အလုပ်လုပ်ကိုင်မည့်ကာလ (မှ) @endif </span></label>
-                <input type="date" @if($isOpening) onchange="workDurationApproveDate()" @endif  class="form-control mt-2" id="workDurationFrom" name="startWorkingDate" value="{{$startWorkingDate}}" >
-            </div>
-            @if($isOpening)
-            <x-employee.employee-form-input-field labelEng="MIC Aprrove Duration (To)" labelMM="ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)" type="date" id="workDurationTo" name="endWorkingDate" :value="$endWorkingDate"/>
-            @else
-            <x-employee.employee-form-input-field labelEng="Work Permit Duration (To)" labelMM="အလုပ်လုပ်ကိုင်မည့်ကာလ (အထိ)" type="date" id="workDurationTo" name="endWorkingDate" :value="$endWorkingDate"/>
-            @endif
-            <div class="col-4 mt-3">
-                <label for=""><span class="mm">နှစ်</span><span class="eng">Year</span></label>
-                <input type="number" name="impyear" class="form-control" id="impYear" ">
-            </div>
-            <div class="col-4 mt-3">
-                <label for=""><span class="mm">လ</span><span class="eng">Month</span></label>
-                <input type="number" name="impmonth" class="form-control" id="impMonth">
-            </div>
-            <div class="col-4 mt-3">
-                <label for=""><span class="mm">ရက်</span><span class="eng">Day</span></label>
-                <input type="number" name="impday" class="form-control" id="impDay">
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-        {{-- Marital Status Select and Country of Passport Issue Select --}}
-        <x-employee.employee-form-input-fields-layout>
-            
-            <div class="col-md-6">
-                <label for="maritalStatus"><span class="eng">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
-                <select name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
-                    <option value="">Choose</option>
-                    <option value="0" @if($maritalStatus === "0") selected @endif >Married</option>
-                    <option value="1" @if($maritalStatus === "1")selected @endif >Unmarried</option>
-                </select>
-            </div>
-
-            <div class="col-md-6">
-                <label for="issueDate"><span class="eng">Country of Passport Issue</span><span class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
-                <select class="mt-2 form-control" name="country_id">
-                    <option value="">Choose</option>
-                    @foreach($countries as $c)
-                        <option value="{{$c->id}}" @if($countryID === $c->id) selected @endif >{{$c->CountryName}} </option>
-                    @endforeach
-                </select>
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-
-        @if(!$isOpening)
-        {{-- Passport Issue Date and Passport Expire Date --}}
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Issue/Date" labelMM="နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသောနေ့" type="date" id="issueDate" name="issueDate" :value="$passportIssueDate" />
-            <x-employee.employee-form-input-field labelEng="Passport Expire Date" labelMM="နိုင်ငံကူးလက်မှတ်သက်တမ်းကုန်ဆုံးမည့်နေ့ရက်" type="date" id="passport-expire-date" name="passportExpireDate" :value="$passportExpireDate" />
-        </x-employee.employee-form-input-fields-layout>
-
-        {{-- Stay Expire Date and Stay Extension Time --}}
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Stay Expire Date" labelMM="နေထိုင်ခွင့်သက်တမ်းကုန်ဆုံးရက်" type="date" id="stayExpireDate" name="stayExpireDate" :value="$stayExpireDate"/>
-           
-            <div class="col-md-6">
-                <label for="Work Duration"><span class="eng">Work Duration</span><span class="mm">ခန့်ထားမည့်ကာလ</span></label>
-                <select class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
-                    <option value="">Choose</option>
-                        <option value="၆လ"  @if('၆လ' === $stayExtensionTime) selected @endif>၆လ</option>
-                </select>
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-
-        @endif
-        {{-- Work Duration From Date and Work Duration To Date --}}
-    
-      
-
-      
-        {{-- Employee Position Select and Currency --}}
-        <x-employee.employee-form-input-fields-layout>
-            <div class="col-md-6">
-                <label for="employeePositon"><span class="eng">Labour Position</span><span class="mm">ဝန်ထမ်းရာထူး</span></label>
-                <select class="mt-2 form-control" name="position_id" id="position" required>
-                    <option value="">Choose</option>
-                    @foreach($positions as $p)
-                        <option value="{{$p->id}}" @if($positionName === $p->PositionName) selected @endif >{{$p->PositionName}}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class="col-md-6">
-                <label for=""><span class="eng">Current Salary</span><span class="mm">လက်ရှိလစာ</span></label>
-                <div class="mt-2 row">
-                    <div class="col-9">
-                        <input type="number" class="form-control" name="currentSalary" value="{{$currentSalary}}" required min="0">
-                    </div>
-                    <div class="col-3">
-                        <span>
-                           <select class="form-control text-center" name="currency_id" >                    
-                                <option value="1" @if($currencyID === "1") selected @endif>$</option>
-                                <option value="2" @if($currencyID === "2") selected @endif>MMK</option>
-                            </select> 
-                        </span>
-                    </div>
-                </div>   
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-
-        {{-- foreign and local address --}}
-        
-        <x-employee.employee-form-input-fields-layout>
-            <div class="col-md-6">
-                <fieldset class="form-group">
-                    <label class="mb-2"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="eng"> Address in Local</span></label>
-                    <br/>
-                    <textarea class="form-control" name="localAddress" required >{{$localAddress}}</textarea>
-                </fieldset>
-            </div>
-            <div class="col-md-6">
-                <fieldset class="form-group">
-                    <label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="eng"> Address in Foreign</span></label>
-                    <br/>
-                    <textarea class="form-control" name="foreignAddress" required>{{$foreignAddress}}</textarea>
-                </fieldset>
-            </div>
-        </x-employee.employee-form-input-fields-layout>
-       
-
-        @if($isOpening)
-            {{-- Comission Approval Letter No. and Comission Approval Date --}}
-            <x-employee.employee-form-input-fields-layout>
-                <x-employee.employee-form-input-field labelEng="Comission Approval Letter No." labelMM="ကော်မရှင်ခွင့်ပြုစာ အမှတ်" type="text" id="comission-approval-letter-no" name="approveLetterNo" :value="$comissionApprovalLetterNo"  />
-                <div class="col-md-6 ">
-                    <label for="comission-approval-date"><span class="eng">Comission Approval Date</span><span class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
-                    <input type="date" onchange="workDurationApproveDate()" class="form-control mt-2" id="comission-approval-date" name="approveDate" value="{{$comissionApprovalDate}}" >
-                </div>
-                
-            </x-employee.employee-form-input-fields-layout>
-
-            <x-employee.employee-form-input-fields-layout>
-                <x-employee.employee-form-input-field labelEng="Stay Extension Times" labelMM="နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ" type="number" id="stayExtentionTime" name="stayExtentionTime" :value="$stayExtensionTime" />
-               
-            </x-employee.employee-form-input-fields-layout>   
-        @endif
-
-
-        @if(!$isOpening)
-        {{-- Work in Myanmar Before Radio Buttons --}}
-        <x-employee.employee-form-work-in-myanmar-before-radio-btns :workInMyanmar="$workInMyanmar" :isEdit="$isEdit" />
-        
-        {{-- Show this section only when radio button 'yes' is checked --}}
-        <div id="ifyes" style="display: @if($workInMyanmar==='1') block @else none @endif">
-
-            {{-- Previous Company Name and Position Select --}}
-            <x-employee.employee-form-input-fields-layout>
-                <x-employee.employee-form-input-field labelEng="Name of Previous Company" labelMM="ယခင်ကုမ္ပဏီအမည်" type="text" id="nameOfPreviousCompany" name="previousCompanyName" :value="$previousCompanyName" :required="$workInMyanmar === '1'" />
-                <div class="col-md-6">
-                    <label for="previousPosition"><span class="eng">Position</span><span class="mm">ရာထူး</span></label>
-                    <select class="mt-2 form-control" name="previous_position_id" id="previousPosition" @if($workInMyanmar === '1') required @endif>
-                        <option id="if-no-default" value="">Choose</option>
-                        @foreach($positions as $p)
-                            <option value="{{$p->id}}" @if($positionID === $p->id) selected @endif >{{$p->PositionName}}</option>
-                        @endforeach
-                        <option value="0">Other</option>
-                    </select>
-                </div>
-            </x-employee.employee-form-input-fields-layout>
-            
-            {{-- Permit no and date --}}
-            <x-employee.employee-form-input-fields-layout>
-                <x-employee.employee-form-input-field labelEng="Permit No" labelMM="ခွင့်ပြုမိန့်အမှတ်" type="text" id="permitNo" name="permitNo" :value="$permitNo" :required="$workInMyanmar === '1'" />
-                <x-employee.employee-form-input-field labelEng="Permit Date" labelMM="ခွင့်ပြုရက်စွဲ" type="date" id="permitDate" name="permitDate" :value="$permitDate" :required="$workInMyanmar === '1'"  />
-            </x-employee.employee-form-input-fields-layout>
-
-            {{-- Previous Salary and Term --}}
-            <x-employee.employee-form-input-fields-layout>
-                <x-employee.employee-form-input-field labelEng="Salary/Wage" labelMM="လစာ" type="text" id="previousSalary" name="previousSalary" :value="$previousSalary" :required="$workInMyanmar === '1'" />
-                <x-employee.employee-form-input-field labelEng="Term" labelMM="ကာလ" type="text" id="previousTerm" name="workDuration" :value="$previousTerm" :required="$workInMyanmar === '1'"  />
-            </x-employee.employee-form-input-fields-layout>
- 
-
-            @if($isEdit)
-                <x-employee.uploaded-appointed-letter-resigned-letter-view 
-                :appointedLetterAttachLink="$permitAttach"
-                :resignedLetterAttachLink="$resignAttach"/>
-
-                <input type="hidden" name="oldPermit" value="{{$permitAttach}}">
-                <input type="hidden" name="oldResign" value="{{$resignAttach}}">
-                
-            @endif
-
-            @if($permitAttach != '')
-                <p class="mt-5" style="color:red;"><b>***</b>
-                    <span class="eng">If you want to update your current attached files, Please reupload..</span>
-                    <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
-                </p>
-            @endif
-
-            {{-- Appointed Letter and Resigned Letter --}}
-            <x-employee.employee-form-input-fields-layout>
-                <x-employee.employee-form-input-field labelEng="Appointed Letter (MIC Permit)" labelMM="MIC မှ ခန့်အပ်စာ" type="file" accept="application/pdf" id="appointed-letter-attach" name="appointed_letter" :required="$workInMyanmar === '1' && !$isEdit"/>
-                <x-employee.employee-form-input-field labelEng="Resigned Letter" labelMM="နှုတ်ထွက်စာ" type="file" accept="application/pdf" id="resigned-letter-attach" name="resigned_letter" :required="$workInMyanmar === '1' && !$isEdit" />
-            </x-employee.employee-form-input-fields-layout>
-        </div>
-        
-        <hr class="my-5">
-
-        {{-- Employee Education --}}
-        <h5 class="text-secondary"><span class="eng">Employee's Education (only higher education certificates or degree or diploma) </span><span class="mm">ဝန်ထမ်းပညာရေး (အထက်တန်းပညာရေးလက်မှတ်များ သို့မဟုတ် ဘွဲ့ သို့မဟုတ် ဒီပလိုမာများ)</span></h5>
-        
-        <div class="mt-5">
-            <p>
-                <span class="eng">Employee Education Level</span>
-                <span class="mm">အလုပ်သမား၏ ပညာအရည်အချင်း</span>
-            </p>
-            <div class="mt-3">
-                <input id="graduate" name="graduated" value="1" type="radio" @if($graduated === "1") checked @endif>
-                <label for="graduate">
-                    <span class="eng">Graduated</span>
-                    <span class="mm">ဘွဲ့ရ</span>
-                </label>
-            </div>
-            <div class="mt-3">
-                <input id="undergrad" name="graduated" type="radio" value="0" @if($graduated === "0") checked @endif>
-                <label for="undergrad">
-                    <span class="eng">Undergraduated</span>
-                    <span class="mm">ဘွဲ့ကြို</span>
-                </label>
-            </div>
-            <hr>
-        </div>
-
-
-        {{-- $detail->education_drafts --}}
-        <div class="row" id="dynamicForm">
-            @if ($isEdit)
-                @foreach ($educations as $key=>$edu)
-                    <x-employee.employee-form-educations :graduated="$edu->Graduated" :eduBackground="$edu->EducationBackground" :institutionName="$edu->InstitutionName" :startDate="$edu->StartDate" :endDate="$edu->EndDate" :address="$edu->Address" :id="$key"  />
+    <x-employee.employee-form-input-fields-layout>
+        <div class="col-md-6">
+            <label for="nationality"><span class="eng">Nationality</span><span class="mm">နိုင်ငံသား</span></label>
+            <select class="mt-2 form-control" name="nationality_id" id="nationality">
+                <option value="">Choose</option>
+                @foreach($nationalities as $n)
+                    <option value="{{$n->id}}" @if( $n->NationalityName === $nationality) selected @endif >{{$n->NationalityName}}</option>
                 @endforeach
-            @else 
-                <x-employee.employee-form-educations />
-            @endif
+            </select>
         </div>
-
-        {{-- Add More Education Button --}}
-        <div class="row justify-content-center">
-            <button type="button" class="mt-4 btn btn-outline-green" style="width: 200px;" name="add" id="add">+ Add More Education</button>
-        </div>
+        @if(!$isOpening)
+        <x-employee.employee-form-input-field labelEng="Arrival Date" labelMM="မြန်မာနိုင်ငံသို့ရောက်ရှိသည့်နေ့" type="date" id="arrivalDate" name="arrivalDate" :value="$arrivalDate" />
         @endif
-        <hr class="my-5">
-
-        {{-- Attachments Section --}}
-        <h5 class="text-secondary"><span class="eng">Labour's Attachments</span><span class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h5>
-
-        
-        @if($isEdit && !$isOpening)
+        @if($isOpening)
+        <div class="col-md-6">
+            <label for="employeePositon"><span class="eng">Work Permit</span><span class="mm">အလုပ်လုပ်ခွင့်ကာလ</span></label>
+            <select class="mt-2 form-control" name="workPermit" id="workPermit">
+                <option value="">Choose</option>
+                @foreach($stayExtension as $s)
+                    <option value="{{$s->id}}"  @if($workPermitId === $s->id) selected @endif  >{{$s->StayExtensionMM}}</option>
+                @endforeach
+            </select>
+        </div> 
+        @endif
+    </x-employee.employee-form-input-fields-layout>
     
-            {{-- Display Uploaded Employee Attachments --}}
-            <x-employee.employee-form-uploaded-attachments
-             :passportCopyAttachLink="$passportCopyAttach"
-             :degreeCertificateAttachLink="$degreeCertificateAttach"
-             :notryAttachLink="$notryAttach"
-             :labourPhotoAttachLink="$labourPhotoAttach"
-             :companyAgreementAttachLink="$companyAgreementAttach"
-             :pledgeAllegianceAttachLink="$pledgeAllegianceAttach"
-            />
+   
+   
+    @if(!$isOpening)
+    {{-- Date of Birth and Gender Select --}}
+    <x-employee.employee-form-input-fields-layout>
+        {{-- <x-employee.employee-form-input-field labelEng="Date of Birth" labelMM="မွေးသက္ကရာဇ် (လရက်နှစ်)" type="date" id="dateOfBirth" name="dateOfBirth" :value="$dateOfBirth" /> --}}
+        <div class="col-md-6">
+            <label for="dateOfBirth"><span class="eng">Date of Birth</span><span class="mm">မွေးသက္ကရာဇ် (လ/ရက်/နှစ်)</span></label>
+            <input type="date" class="form-control mt-2" id="dateOfBirth" name="dateOfBirth" value="{{$dateOfBirth}}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
+        </div>
+        
+        <div class="col-md-6">
+            <label for="gender"><span class="eng">Gender</span><span class="mm">ကျား/မ</span></label>
+            <select id="gender" class="mt-2 form-control" name="gender" id="gender">
+                <option value="">Choose</option>
+                <option value="0" @if($gender === "0") selected @endif>Male</option>
+                <option value="1" @if($gender === "1") selected @endif>Female</option>
+            </select>
+        </div>
+    </x-employee.employee-form-input-fields-layout>
+    @endif
+   
+
+    
+    
+    <x-employee.employee-form-input-fields-layout>
+        <div class="col-md-6 ">
+            <label for="workDurationFrom"><span class="eng"> @if($isOpening)  MIC Aprrove Duration (From)  @else Work Permit Duration (From) @endif </span><span class="mm"> @if($isOpening)  ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ)  @else အလုပ်လုပ်ကိုင်မည့်ကာလ (မှ) @endif </span></label>
+            <input type="date" @if($isOpening) onchange="workDurationApproveDate()" @endif  class="form-control mt-2" id="workDurationFrom" name="startWorkingDate" value="{{$startWorkingDate}}" >
+        </div>
+        @if($isOpening)
+        <x-employee.employee-form-input-field labelEng="MIC Aprrove Duration (To)" labelMM="ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)" type="date" id="workDurationTo" name="endWorkingDate" :value="$endWorkingDate"/>
+        @else
+        <x-employee.employee-form-input-field labelEng="Work Permit Duration (To)" labelMM="အလုပ်လုပ်ကိုင်မည့်ကာလ (အထိ)" type="date" id="workDurationTo" name="endWorkingDate" :value="$endWorkingDate"/>
+        @endif
+        <div class="col-4 mt-3">
+            <label for=""><span class="mm">နှစ်</span><span class="eng">Year</span></label>
+            <input type="number" name="impyear" class="form-control" id="impYear" ">
+        </div>
+        <div class="col-4 mt-3">
+            <label for=""><span class="mm">လ</span><span class="eng">Month</span></label>
+            <input type="number" name="impmonth" class="form-control" id="impMonth">
+        </div>
+        <div class="col-4 mt-3">
+            <label for=""><span class="mm">ရက်</span><span class="eng">Day</span></label>
+            <input type="number" name="impday" class="form-control" id="impDay">
+        </div>
+    </x-employee.employee-form-input-fields-layout>
+    {{-- Marital Status Select and Country of Passport Issue Select --}}
+    <x-employee.employee-form-input-fields-layout>
+        
+        <div class="col-md-6">
+            <label for="maritalStatus"><span class="eng">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
+            <select name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
+                <option value="">Choose</option>
+                <option value="0" @if($maritalStatus === "0") selected @endif >Married</option>
+                <option value="1" @if($maritalStatus === "1")selected @endif >Unmarried</option>
+            </select>
+        </div>
+
+        <div class="col-md-6">
+            <label for="issueDate"><span class="eng">Country of Passport Issue</span><span class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
+            <select class="mt-2 form-control" name="country_id">
+                <option value="">Choose</option>
+                @foreach($countries as $c)
+                    <option value="{{$c->id}}" @if($countryID === $c->id) selected @endif >{{$c->CountryName}} </option>
+                @endforeach
+            </select>
+        </div>
+    </x-employee.employee-form-input-fields-layout>
+
+    @if(!$isOpening)
+    {{-- Passport Issue Date and Passport Expire Date --}}
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Issue/Date" labelMM="နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသောနေ့" type="date" id="issueDate" name="issueDate" :value="$passportIssueDate" />
+        <x-employee.employee-form-input-field labelEng="Passport Expire Date" labelMM="နိုင်ငံကူးလက်မှတ်သက်တမ်းကုန်ဆုံးမည့်နေ့ရက်" type="date" id="passport-expire-date" name="passportExpireDate" :value="$passportExpireDate" />
+    </x-employee.employee-form-input-fields-layout>
+
+    {{-- Stay Expire Date and Stay Extension Time --}}
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Stay Expire Date" labelMM="နေထိုင်ခွင့်သက်တမ်းကုန်ဆုံးရက်" type="date" id="stayExpireDate" name="stayExpireDate" :value="$stayExpireDate"/>
+       
+        <div class="col-md-6">
+            <label for="Work Duration"><span class="eng">Work Duration</span><span class="mm">ခန့်ထားမည့်ကာလ</span></label>
+            <select class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
+                <option value="">Choose</option>
+                    <option value="၆လ"  @if('၆လ' === $stayExtensionTime) selected @endif>၆လ</option>
+            </select>
+        </div>
+    </x-employee.employee-form-input-fields-layout>
+
+    @endif
+    {{-- Work Duration From Date and Work Duration To Date --}}
+
+  
+
+  
+    {{-- Employee Position Select and Currency --}}
+    <x-employee.employee-form-input-fields-layout>
+        <div class="col-md-6">
+            <label for="employeePositon"><span class="eng">Labour Position</span><span class="mm">ဝန်ထမ်းရာထူး</span></label>
+            <select class="mt-2 form-control" name="position_id" id="position" required>
+                <option value="">Choose</option>
+                @foreach($positions as $p)
+                    <option value="{{$p->id}}" @if($positionName === $p->PositionName) selected @endif >{{$p->PositionName}}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label for=""><span class="eng">Current Salary</span><span class="mm">လက်ရှိလစာ</span></label>
+            <div class="mt-2 row">
+                <div class="col-9">
+                    <input type="number" class="form-control" name="currentSalary" value="{{$currentSalary}}" required min="0">
+                </div>
+                <div class="col-3">
+                    <span>
+                       <select class="form-control text-center" name="currency_id" >                    
+                            <option value="1" @if($currencyID === "1") selected @endif>$</option>
+                            <option value="2" @if($currencyID === "2") selected @endif>MMK</option>
+                        </select> 
+                    </span>
+                </div>
+            </div>   
+        </div>
+    </x-employee.employee-form-input-fields-layout>
+
+    {{-- foreign and local address --}}
+    
+    <x-employee.employee-form-input-fields-layout>
+        <div class="col-md-6">
+            <fieldset class="form-group">
+                <label class="mb-2"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="eng"> Address in Local</span></label>
+                <br/>
+                <textarea class="form-control" name="localAddress" required >{{$localAddress}}</textarea>
+            </fieldset>
+        </div>
+        <div class="col-md-6">
+            <fieldset class="form-group">
+                <label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="eng"> Address in Foreign</span></label>
+                <br/>
+                <textarea class="form-control" name="foreignAddress" required>{{$foreignAddress}}</textarea>
+            </fieldset>
+        </div>
+    </x-employee.employee-form-input-fields-layout>
+   
+
+    @if($isOpening)
+        {{-- Comission Approval Letter No. and Comission Approval Date --}}
+        <x-employee.employee-form-input-fields-layout>
+            <x-employee.employee-form-input-field labelEng="Comission Approval Letter No." labelMM="ကော်မရှင်ခွင့်ပြုစာ အမှတ်" type="text" id="comission-approval-letter-no" name="approveLetterNo" :value="$comissionApprovalLetterNo"  />
+            <div class="col-md-6 ">
+                <label for="comission-approval-date"><span class="eng">Comission Approval Date</span><span class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
+                <input type="date" onchange="workDurationApproveDate()" class="form-control mt-2" id="comission-approval-date" name="approveDate" value="{{$comissionApprovalDate}}" >
+            </div>
+            
+        </x-employee.employee-form-input-fields-layout>
+
+        <x-employee.employee-form-input-fields-layout>
+            <x-employee.employee-form-input-field labelEng="Stay Extension Times" labelMM="နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ" type="number" id="stayExtentionTime" name="stayExtentionTime" :value="$stayExtensionTime" />
+           
+        </x-employee.employee-form-input-fields-layout>   
+    @endif
+
+
+    @if(!$isOpening)
+    {{-- Work in Myanmar Before Radio Buttons --}}
+    <x-employee.employee-form-work-in-myanmar-before-radio-btns :workInMyanmar="$workInMyanmar" :isEdit="$isEdit" />
+    
+    {{-- Show this section only when radio button 'yes' is checked --}}
+    <div id="ifyes" style="display: @if($workInMyanmar==='1') block @else none @endif">
+
+        {{-- Previous Company Name and Position Select --}}
+        <x-employee.employee-form-input-fields-layout>
+            <x-employee.employee-form-input-field labelEng="Name of Previous Company" labelMM="ယခင်ကုမ္ပဏီအမည်" type="text" id="nameOfPreviousCompany" name="previousCompanyName" :value="$previousCompanyName" :required="$workInMyanmar === '1'" />
+            <div class="col-md-6">
+                <label for="previousPosition"><span class="eng">Position</span><span class="mm">ရာထူး</span></label>
+                <select class="mt-2 form-control" name="previous_position_id" id="previousPosition" @if($workInMyanmar === '1') required @endif>
+                    <option id="if-no-default" value="">Choose</option>
+                    @foreach($positions as $p)
+                        <option value="{{$p->id}}" @if($positionID === $p->id) selected @endif >{{$p->PositionName}}</option>
+                    @endforeach
+                    <option value="0">Other</option>
+                </select>
+            </div>
+        </x-employee.employee-form-input-fields-layout>
+        
+        {{-- Permit no and date --}}
+        <x-employee.employee-form-input-fields-layout>
+            <x-employee.employee-form-input-field labelEng="Permit No" labelMM="ခွင့်ပြုမိန့်အမှတ်" type="text" id="permitNo" name="permitNo" :value="$permitNo" :required="$workInMyanmar === '1'" />
+            <x-employee.employee-form-input-field labelEng="Permit Date" labelMM="ခွင့်ပြုရက်စွဲ" type="date" id="permitDate" name="permitDate" :value="$permitDate" :required="$workInMyanmar === '1'"  />
+        </x-employee.employee-form-input-fields-layout>
+
+        {{-- Previous Salary and Term --}}
+        <x-employee.employee-form-input-fields-layout>
+            <x-employee.employee-form-input-field labelEng="Salary/Wage" labelMM="လစာ" type="text" id="previousSalary" name="previousSalary" :value="$previousSalary" :required="$workInMyanmar === '1'" />
+            <x-employee.employee-form-input-field labelEng="Term" labelMM="ကာလ" type="text" id="previousTerm" name="workDuration" :value="$previousTerm" :required="$workInMyanmar === '1'"  />
+        </x-employee.employee-form-input-fields-layout>
+
+
+        @if($isEdit)
+            <x-employee.uploaded-appointed-letter-resigned-letter-view 
+            :appointedLetterAttachLink="$permitAttach"
+            :resignedLetterAttachLink="$resignAttach"/>
+
+            <input type="hidden" name="oldPermit" value="{{$permitAttach}}">
+            <input type="hidden" name="oldResign" value="{{$resignAttach}}">
+            
+        @endif
+
+        @if($permitAttach != '')
             <p class="mt-5" style="color:red;"><b>***</b>
                 <span class="eng">If you want to update your current attached files, Please reupload..</span>
                 <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
             </p>
-
-            <input type="hidden" name="oldPassport" value="{{$passportCopyAttach}}">
-            <input type="hidden" name="oldCertificate" value="{{$degreeCertificateAttach}}">
-            <input type="hidden" name="oldNotry" value="{{$notryAttach}}">
-            <input type="hidden" name="oldLabourPhoto" value="{{$labourPhotoAttach}}">
-            <input type="hidden" name="oldCompanyAgreement" value="{{$companyAgreementAttach}}">
-            <input type="hidden" name="oldPledgeAllegiance" value="{{$pledgeAllegianceAttach}}">
-
-
         @endif
-        @if($isOpening && $isEdit)
-        <div class="row">
-            <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
-                <p><span class="eng">Passport Copy </span><span class="mm">နိုင်ငံကူးလက်မှတ် မိတ္တူ</span></p>
-                <a href="{{URL::to($passportCopyAttach)}}" class="btn btn-outline-green">View</a>
-            </div>
-            <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between" style="margin-left: 200px;">
-                <p><span class="eng">Labour's Photo</span><span class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></p>
-                <a href="{{URL::to($labourPhotoAttach)}}" class="btn btn-outline-green">View</a>
-            </div>
-            <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
-                <p><span class="eng">Appointed Letter (MIC Permit)</span><span class="mm">ခန့်အပ်စာ</span></p>
-                <a href="{{URL::to($permitAttach)}}" class="btn btn-outline-green">View</a>
-            </div>
-        </div>
 
+        {{-- Appointed Letter and Resigned Letter --}}
+        <x-employee.employee-form-input-fields-layout>
+            <x-employee.employee-form-input-field labelEng="Appointed Letter (MIC Permit)" labelMM="MIC မှ ခန့်အပ်စာ" type="file" accept="application/pdf" id="appointed-letter-attach" name="appointed_letter" :required="$workInMyanmar === '1' && !$isEdit"/>
+            <x-employee.employee-form-input-field labelEng="Resigned Letter" labelMM="နှုတ်ထွက်စာ" type="file" accept="application/pdf" id="resigned-letter-attach" name="resigned_letter" :required="$workInMyanmar === '1' && !$isEdit" />
+        </x-employee.employee-form-input-fields-layout>
+    </div>
+    
+    <hr class="my-5">
+
+    {{-- Employee Education --}}
+    <h5 class="text-secondary"><span class="eng">Employee's Education (only higher education certificates or degree or diploma) </span><span class="mm">ဝန်ထမ်းပညာရေး (အထက်တန်းပညာရေးလက်မှတ်များ သို့မဟုတ် ဘွဲ့ သို့မဟုတ် ဒီပလိုမာများ)</span></h5>
+    
+    <div class="mt-5">
+        <p>
+            <span class="eng">Employee Education Level</span>
+            <span class="mm">အလုပ်သမား၏ ပညာအရည်အချင်း</span>
+        </p>
+        <div class="mt-3">
+            <input id="graduate" name="graduated" value="1" type="radio" @if($graduated === "1") checked @endif>
+            <label for="graduate">
+                <span class="eng">Graduated</span>
+                <span class="mm">ဘွဲ့ရ</span>
+            </label>
+        </div>
+        <div class="mt-3">
+            <input id="undergrad" name="graduated" type="radio" value="0" @if($graduated === "0") checked @endif>
+            <label for="undergrad">
+                <span class="eng">Undergraduated</span>
+                <span class="mm">ဘွဲ့ကြို</span>
+            </label>
+        </div>
+        <hr>
+    </div>
+
+
+    {{-- $detail->education_drafts --}}
+    <div class="row" id="dynamicForm">
+        @if ($isEdit)
+            @foreach ($educations as $key=>$edu)
+                <x-employee.employee-form-educations :graduated="$edu->Graduated" :eduBackground="$edu->EducationBackground" :institutionName="$edu->InstitutionName" :startDate="$edu->StartDate" :endDate="$edu->EndDate" :address="$edu->Address" :id="$key"  />
+            @endforeach
+        @else 
+            <x-employee.employee-form-educations />
+        @endif
+    </div>
+
+    {{-- Add More Education Button --}}
+    <div class="row justify-content-center">
+        <button type="button" class="mt-4 btn btn-outline-green" style="width: 200px;" name="add" id="add">+ Add More Education</button>
+    </div>
+    @endif
+    <hr class="my-5">
+
+    {{-- Attachments Section --}}
+    <h5 class="text-secondary"><span class="eng">Labour's Attachments</span><span class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h5>
+
+    
+    @if($isEdit && !$isOpening)
+
+        {{-- Display Uploaded Employee Attachments --}}
+        <x-employee.employee-form-uploaded-attachments
+         :passportCopyAttachLink="$passportCopyAttach"
+         :degreeCertificateAttachLink="$degreeCertificateAttach"
+         :notryAttachLink="$notryAttach"
+         :labourPhotoAttachLink="$labourPhotoAttach"
+         :companyAgreementAttachLink="$companyAgreementAttach"
+         :pledgeAllegianceAttachLink="$pledgeAllegianceAttach"
+        />
         <p class="mt-5" style="color:red;"><b>***</b>
             <span class="eng">If you want to update your current attached files, Please reupload..</span>
             <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
         </p>
+
         <input type="hidden" name="oldPassport" value="{{$passportCopyAttach}}">
-        <input type="hidden" name="oldPermit" value="{{$permitAttach}}">
+        <input type="hidden" name="oldCertificate" value="{{$degreeCertificateAttach}}">
+        <input type="hidden" name="oldNotry" value="{{$notryAttach}}">
         <input type="hidden" name="oldLabourPhoto" value="{{$labourPhotoAttach}}">
-        @endif
-       
-        @if(!$isOpening)
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Passport Copy (Including Final Arrival Date)" labelMM="နိုင်ငံကူးလက်မှတ် မိတ္တူ (နောက်ဆုံးရောက်ရှိသည့်နေ့စာမျက်နှာ ကိုပါပူးတွဲတင်ပြရမည်)" type="file" accept="application/pdf" id="passport-attach" name="passport_attach" :required="$isEdit ? false : true" />
-            <x-employee.employee-form-input-field labelEng="Degree or Certificate" labelMM="ဘွဲ့လက်မှတ် သို့မဟုတ် အစိုးရအသိအမှတ်ပြုသင်တန်းဆင်းလက်မှတ်" accept="application/pdf" type="file" id="degree-certificate" name="certificate_attach" :required="$isEdit ? false : true" />
-        </x-employee.employee-form-input-fields-layout>
+        <input type="hidden" name="oldCompanyAgreement" value="{{$companyAgreementAttach}}">
+        <input type="hidden" name="oldPledgeAllegiance" value="{{$pledgeAllegianceAttach}}">
 
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Notary of Degree or Certificate" labelMM="နိုတြီ (ဘွဲ့လက်မှတ် သို့မဟုတ် အစိုးရအသိအမှတ်ပြုသင်တန်းဆင်းလက်မှတ်)" type="file" accept="pdf/*" id="labour-notry-attach" name="notry_attach" :required="$isEdit ? false : true" />
-            <x-employee.employee-form-input-field labelEng="Labour's Photo" labelMM="ဝန်ထမ်းဓာတ်ပုံ" type="file" accept="image/*" id="labour-notry-attach" name="labourPhoto_attach" :required="$isEdit ? false : true" />
-            {{-- <x-employee.employee-form-input-field labelEng="Labour's Signature" labelMM="ဝန်ထမ်းလက်မှတ်" type="file" accept="image/*" id="labourSign-attach" name="labourSign_attach" :required="$isEdit ? false : true" /> --}}
-        </x-employee.employee-form-input-fields-layout>
-        
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Employee Contract" labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf" id="company_agreement" name="company_agreement" :required="$isEdit ? false : true"/>
-            <x-employee.employee-form-input-field labelEng="Pledge of Allegiance" labelMM="ကတိဝန်ခံချက်" type="file" accept="application/pdf" id="pledge_allegiance" name="PledgeAllegiance" :required="$isEdit ? false : true"/>
-        </x-employee.employee-form-input-fields-layout>
 
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment" labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား" type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true"/>
-        </x-employee.employee-form-input-fields-layout>
-        @endif
-        @if($isOpening)
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Appointed Letter (MIC Permit)" labelMM="MIC မှ ခန့်အပ်စာ" type="file" accept="application/pdf"  name="appointed_letter" :required="$isEdit ? false : true"/>
-            <x-employee.employee-form-input-field labelEng="Labour's Photo" labelMM="ဝန်ထမ်းဓာတ်ပုံ" type="file" accept="image/*" id="labour-notry-attach" name="labourPhoto_attach" :required="$isEdit ? false : true" />
-        </x-employee.employee-form-input-fields-layout>
-        <x-employee.employee-form-input-fields-layout>
-            <x-employee.employee-form-input-field labelEng="Passport Copy (Including Final Arrival Date)" labelMM="နိုင်ငံကူးလက်မှတ် မိတ္တူ (နောက်ဆုံးရောက်ရှိသည့်နေ့ ကိုပါပူးတွဲတင်ပြရမည်)"  type="file" accept="application/pdf" id="passport-attach" name="passport_attach" :required="$isEdit ? false : true" />
-        </x-employee.employee-form-input-fields-layout>
-        @endif
-        <div class="mt-5 d-flex justify-content-end">
-            <button type="submit" class="btn btn-green" id="submitBtn">Save Draft</button>
-            {{-- <a href="{{$isOpening ? url('applyOpeningLabour') : url('applyLabour', 1)}}" class="ms-3 btn btn-outline-danger">Back</a> --}}
-            <a href="{{url()->previous()}}" class="ms-3 btn btn-outline-danger">Back</a>
+    @endif
+    @if($isOpening && $isEdit)
+    <div class="row">
+        <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
+            <p><span class="eng">Passport Copy </span><span class="mm">နိုင်ငံကူးလက်မှတ် မိတ္တူ</span></p>
+            <a href="{{URL::to($passportCopyAttach)}}" class="btn btn-outline-green">View</a>
         </div>
-        
-    </form>
+        <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between" style="margin-left: 200px;">
+            <p><span class="eng">Labour's Photo</span><span class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></p>
+            <a href="{{URL::to($labourPhotoAttach)}}" class="btn btn-outline-green">View</a>
+        </div>
+        <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
+            <p><span class="eng">Appointed Letter (MIC Permit)</span><span class="mm">ခန့်အပ်စာ</span></p>
+            <a href="{{URL::to($permitAttach)}}" class="btn btn-outline-green">View</a>
+        </div>
+    </div>
+
+    <p class="mt-5" style="color:red;"><b>***</b>
+        <span class="eng">If you want to update your current attached files, Please reupload..</span>
+        <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
+    </p>
+    <input type="hidden" name="oldPassport" value="{{$passportCopyAttach}}">
+    <input type="hidden" name="oldPermit" value="{{$permitAttach}}">
+    <input type="hidden" name="oldLabourPhoto" value="{{$labourPhotoAttach}}">
+    @endif
    
-  
+    @if(!$isOpening)
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Passport Copy (Including Final Arrival Date)" labelMM="နိုင်ငံကူးလက်မှတ် မိတ္တူ (နောက်ဆုံးရောက်ရှိသည့်နေ့စာမျက်နှာ ကိုပါပူးတွဲတင်ပြရမည်)" type="file" accept="application/pdf" id="passport-attach" name="passport_attach" :required="$isEdit ? false : true" />
+        <x-employee.employee-form-input-field labelEng="Degree or Certificate" labelMM="ဘွဲ့လက်မှတ် သို့မဟုတ် အစိုးရအသိအမှတ်ပြုသင်တန်းဆင်းလက်မှတ်" accept="application/pdf" type="file" id="degree-certificate" name="certificate_attach" :required="$isEdit ? false : true" />
+    </x-employee.employee-form-input-fields-layout>
+
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Notary of Degree or Certificate" labelMM="နိုတြီ (ဘွဲ့လက်မှတ် သို့မဟုတ် အစိုးရအသိအမှတ်ပြုသင်တန်းဆင်းလက်မှတ်)" type="file" accept="pdf/*" id="labour-notry-attach" name="notry_attach" :required="$isEdit ? false : true" />
+        <x-employee.employee-form-input-field labelEng="Labour's Photo" labelMM="ဝန်ထမ်းဓာတ်ပုံ" type="file" accept="image/*" id="labour-notry-attach" name="labourPhoto_attach" :required="$isEdit ? false : true" />
+        {{-- <x-employee.employee-form-input-field labelEng="Labour's Signature" labelMM="ဝန်ထမ်းလက်မှတ်" type="file" accept="image/*" id="labourSign-attach" name="labourSign_attach" :required="$isEdit ? false : true" /> --}}
+    </x-employee.employee-form-input-fields-layout>
+    
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Employee Contract" labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf" id="company_agreement" name="company_agreement" :required="$isEdit ? false : true"/>
+        <x-employee.employee-form-input-field labelEng="Pledge of Allegiance" labelMM="ကတိဝန်ခံချက်" type="file" accept="application/pdf" id="pledge_allegiance" name="PledgeAllegiance" :required="$isEdit ? false : true"/>
+    </x-employee.employee-form-input-fields-layout>
+
+    {{-- Note Toe --}}
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="List of employment (as per proposal)" labelMM="အဆိုပြုချက်ပါ ပြည်တွင်း/ပြည်ပဝန်ထမ်းအင်အားစာရင်းမိတ္တူ" type="file" accept="application/pdf" id="list_employment" name="list_employment" :required="$isEdit ? false : true"/>
+        <x-employee.employee-form-input-field labelEng="Appointed List of employment" labelMM="လက်ရှိခန့်ထားပြီး ပြည်တွင်း/ပြည်ပ ဝန်ထမ်းအင်အားစာရင်း" type="file" accept="application/pdf" id="appointed_employment" name="appointed_employment" :required="$isEdit ? false : true"/>
+    </x-employee.employee-form-input-fields-layout>
+
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment" labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား" type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true"/>
+        <x-employee.employee-form-input-field style="margin-top: 5rem;" labelEng="CV Form" labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း" type="file" accept="application/pdf" id="cv_form" name="cv_form" :required="$isEdit ? false : true"/>
+    </x-employee.employee-form-input-fields-layout>
+    
+    @endif
+    @if($isOpening)
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Appointed Letter (MIC Permit)" labelMM="MIC မှ ခန့်အပ်စာ" type="file" accept="application/pdf"  name="appointed_letter" :required="$isEdit ? false : true"/>
+        <x-employee.employee-form-input-field labelEng="Labour's Photo" labelMM="ဝန်ထမ်းဓာတ်ပုံ" type="file" accept="image/*" id="labour-notry-attach" name="labourPhoto_attach" :required="$isEdit ? false : true" />
+    </x-employee.employee-form-input-fields-layout>
+    <x-employee.employee-form-input-fields-layout>
+        <x-employee.employee-form-input-field labelEng="Passport Copy (Including Final Arrival Date)" labelMM="နိုင်ငံကူးလက်မှတ် မိတ္တူ (နောက်ဆုံးရောက်ရှိသည့်နေ့ ကိုပါပူးတွဲတင်ပြရမည်)"  type="file" accept="application/pdf" id="passport-attach" name="passport_attach" :required="$isEdit ? false : true" />
+    </x-employee.employee-form-input-fields-layout>
+    @endif
+    <div class="mt-5 d-flex justify-content-end">
+        <button type="submit" class="btn btn-green" id="submitBtn">Save Draft</button>
+        {{-- <a href="{{$isOpening ? url('applyOpeningLabour') : url('applyLabour', 1)}}" class="ms-3 btn btn-outline-danger">Back</a> --}}
+        <a href="{{url()->previous()}}" class="ms-3 btn btn-outline-danger">Back</a>
+    </div>
+    
+</form>
+
+
 </div>
 
 <script type="text/javascript">
-    // check passport expire date no more than today date
-    $('#passport-expire-date').change(function(event) {
-        var expireDate = document.getElementById('passport-expire-date').value;
-        const d = new Date().toISOString().split('T')[0];
-        var btn = document.getElementById('submitBtn');
+// check passport expire date no more than today date
+$('#passport-expire-date').change(function(event) {
+    var expireDate = document.getElementById('passport-expire-date').value;
+    const d = new Date().toISOString().split('T')[0];
+    var btn = document.getElementById('submitBtn');
 
-        if(expireDate < d){
-            btn.disabled = true;
-            btn.style.background = 'darkgrey';
-            $('#dateAlert').empty();
-            document.getElementById('passport-expire-date').insertAdjacentHTML(
-                "afterend",
-                "<span class='text-danger' id='dateAlert'>No more than today date.</span>"
-            );          
-        }else{
-            btn.disabled = false;
-            btn.style.background = '#00ab46';
-            $('#dateAlert').empty();
-        }
-    });
-        
+    if(expireDate < d){
+        btn.disabled = true;
+        btn.style.background = 'darkgrey';
+        $('#dateAlert').empty();
+        document.getElementById('passport-expire-date').insertAdjacentHTML(
+            "afterend",
+            "<span class='text-danger' id='dateAlert'>No more than today date.</span>"
+        );          
+    }else{
+        btn.disabled = false;
+        btn.style.background = '#00ab46';
+        $('#dateAlert').empty();
+    }
+});
+    
 </script>
 @if(!$isOpening)
-    @foreach($appHeads as $appHead)
-        <script type="text/javascript">
-            var appDetail = <?php echo(json_encode($appHead->application_detail_labours)); ?>;
+@foreach($appHeads as $appHead)
+    <script type="text/javascript">
+        var appDetail = <?php echo(json_encode($appHead->application_detail_labours)); ?>;
 
-            function checkApplicant(name, dob, passport){
-                var isDisabled = false;
-                var name = document.getElementById('name').value;
-                var dob = document.getElementById('dateOfBirth').value;
-                var passport = document.getElementById('passportNo').value;
-                var btn = document.getElementById('submitBtn');
-                console.log('dob'+dob);
-                for (var i = 0; i < appDetail.length; i++) {
-                    if(name.trim() == appDetail[i]['LabourName'] && passport.trim() == appDetail[i]['PassportNo'] && dob == appDetail[i]['DateOfBirth'])
-                    {
-                        isDisabled = true;
-                        break;                                  
-                    }
-                }
-                console.log(isDisabled);
-                if(isDisabled == true){
-                    $('#applyAlert').removeClass('d-none'); 
-                    btn.setAttribute('disabled', 'disabled');
-                    btn.style.background = 'darkgrey';
-                    document.getElementById('applyAlert').scrollIntoView();
-                }else{
-                    $('#applyAlert').addClass('d-none');
-                    btn.removeAttribute('disabled');
-                    btn.style.background = '#00ab46';
+        function checkApplicant(name, dob, passport){
+            var isDisabled = false;
+            var name = document.getElementById('name').value;
+            var dob = document.getElementById('dateOfBirth').value;
+            var passport = document.getElementById('passportNo').value;
+            var btn = document.getElementById('submitBtn');
+            console.log('dob'+dob);
+            for (var i = 0; i < appDetail.length; i++) {
+                if(name.trim() == appDetail[i]['LabourName'] && passport.trim() == appDetail[i]['PassportNo'] && dob == appDetail[i]['DateOfBirth'])
+                {
+                    isDisabled = true;
+                    break;                                  
                 }
             }
+            console.log(isDisabled);
+            if(isDisabled == true){
+                $('#applyAlert').removeClass('d-none'); 
+                btn.setAttribute('disabled', 'disabled');
+                btn.style.background = 'darkgrey';
+                document.getElementById('applyAlert').scrollIntoView();
+            }else{
+                $('#applyAlert').addClass('d-none');
+                btn.removeAttribute('disabled');
+                btn.style.background = '#00ab46';
+            }
+        }
 
-        </script>
-    @endforeach
+    </script>
+@endforeach
 @endif
 @endsection
 
 
 @section('scripts')
 
- <script>
-     EDUCATION_LENGTH = {{$educationLength - 1}};
-     IS_OPENING = @if($isOpening) true @else false @endif;
- </script>
- <script src="{{asset('js/customJSFiles/employees/employeeForm.js')}}"></script>
- <script>
-    @if(!$isOpening)
-    $(document).ready(function () {
-        $('#stayExpireDate').change(function(event) {
-            var stayExpire = new Date(document.getElementById('stayExpireDate').value);
-           
-            var btn = document.getElementById('submitBtn');
-            let today=new Date();
-            var oneMonthAdd = new Date(
-                        today.getFullYear(),
-                        today.getMonth() + 1,
-                        today.getDate()
-                    );
-            stayExpire=new Date(
-                stayExpire.getFullYear(),
-                stayExpire.getMonth(),
-                stayExpire.getDate()-1
-            )
-            console.log(stayExpire);
-            console.log(oneMonthAdd);
-            if( oneMonthAdd > stayExpire){
-                btn.disabled = true;
-                btn.style.background = 'darkgrey';
-                $('#expireAlert').empty();
-                document.getElementById('stayExpireDate').insertAdjacentHTML(
-                    "afterend",
-                    "<span class='text-danger' id='expireAlert'>No more than one month.</span>"
-                );          
-            }
-            else{
-                btn.disabled = false;
-                btn.style.background = '#00ab46';
-                $('#expireAlert').empty();
-            }
-        }); 
-    });
-   @endif
-    </script>
-    
- <script>
-
-    
-    
-    $(document).ready(function () {
-        $('#impYear').val(0);
-        $('#impMonth').val(0);
-        $('#impDay').val(0);
-        $("#workDurationFrom, #impYear, #impMonth, #impDay").change(function() { 
-            var year = parseInt(document.getElementById('impYear').value);
-            var month = parseInt(document.getElementById('impMonth').value);
-            var day = parseInt(document.getElementById('impDay').value);
-            // console.log(year, month, day);
-            var noOfmonths = (year * 12) + month;
-            // console.log(noOfmonths);
-            dt = new Date(document.getElementById('workDurationFrom').value);
-            // console.log(dt);
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() + day);
-            dt.setDate(dt.getDate() - 1)
-            $('#workDurationTo').val(dt.toISOString().split('T')[0]);
-            
-        }); 
-        
-    });
-
-   @if($isOpening)
+<script>
+ EDUCATION_LENGTH = {{$educationLength - 1}};
+ IS_OPENING = @if($isOpening) true @else false @endif;
+</script>
+<script src="{{asset('js/customJSFiles/employees/employeeForm.js')}}"></script>
+<script>
+@if(!$isOpening)
+$(document).ready(function () {
+    $('#stayExpireDate').change(function(event) {
+        var stayExpire = new Date(document.getElementById('stayExpireDate').value);
        
-       
-     function workDurationApproveDate() {
-        
-
-        let comApprove=$('#comission-approval-date').val();
-        let workDurationFrom=$('#workDurationFrom').val();
         var btn = document.getElementById('submitBtn');
-           if(comApprove != workDurationFrom ){
-            $('#Alert').empty();
+        let today=new Date();
+        var oneMonthAdd = new Date(
+                    today.getFullYear(),
+                    today.getMonth() + 1,
+                    today.getDate()
+                );
+        stayExpire=new Date(
+            stayExpire.getFullYear(),
+            stayExpire.getMonth(),
+            stayExpire.getDate()-1
+        )
+        console.log(stayExpire);
+        console.log(oneMonthAdd);
+        if( oneMonthAdd > stayExpire){
             btn.disabled = true;
             btn.style.background = 'darkgrey';
-            document.getElementById('comission-approval-date').insertAdjacentHTML(
+            $('#expireAlert').empty();
+            document.getElementById('stayExpireDate').insertAdjacentHTML(
                 "afterend",
-                "<span class='text-danger' id='Alert'>Commision Approve date must equal to Work Permit Duration (From) </span>"
+                "<span class='text-danger' id='expireAlert'>No more than one month.</span>"
             );          
-           }else{
-                btn.disabled = false;
-                btn.style.background = '#00ab46';
-                $('#Alert').empty();
-           }
         }
+        else{
+            btn.disabled = false;
+            btn.style.background = '#00ab46';
+            $('#expireAlert').empty();
+        }
+    }); 
+});
+@endif
+</script>
+
+<script>
+
+
+
+$(document).ready(function () {
+    $('#impYear').val(0);
+    $('#impMonth').val(0);
+    $('#impDay').val(0);
+    $("#workDurationFrom, #impYear, #impMonth, #impDay").change(function() { 
+        var year = parseInt(document.getElementById('impYear').value);
+        var month = parseInt(document.getElementById('impMonth').value);
+        var day = parseInt(document.getElementById('impDay').value);
+        // console.log(year, month, day);
+        var noOfmonths = (year * 12) + month;
+        // console.log(noOfmonths);
+        dt = new Date(document.getElementById('workDurationFrom').value);
+        // console.log(dt);
+        dt.setMonth(dt.getMonth() + noOfmonths);
+        dt.setDate(dt.getDate() + day);
+        dt.setDate(dt.getDate() - 1)
+        $('#workDurationTo').val(dt.toISOString().split('T')[0]);
+        
+    }); 
     
-    @endif
- </script>
+});
+
+@if($isOpening)
+   
+   
+ function workDurationApproveDate() {
+    
+
+    let comApprove=$('#comission-approval-date').val();
+    let workDurationFrom=$('#workDurationFrom').val();
+    var btn = document.getElementById('submitBtn');
+       if(comApprove != workDurationFrom ){
+        $('#Alert').empty();
+        btn.disabled = true;
+        btn.style.background = 'darkgrey';
+        document.getElementById('comission-approval-date').insertAdjacentHTML(
+            "afterend",
+            "<span class='text-danger' id='Alert'>Commision Approve date must equal to Work Permit Duration (From) </span>"
+        );          
+       }else{
+            btn.disabled = false;
+            btn.style.background = '#00ab46';
+            $('#Alert').empty();
+       }
+    }
+
+@endif
+</script>
 <script>
 
 </script>
