@@ -3310,8 +3310,8 @@
                                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
                                         Country</span></label>
-                                    <select class="form-control exportType" name="exportType" autocomplete="off">
-                                        <option value="">Select</option>
+                                    <select class="form-control exportType" name="exportType" autocomplete="off" id="formChange" onchange="ShowHideForm()">
+                                        <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
                                             <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
                                                 {{ $val->ExportTypeEN }}</option>
@@ -3322,7 +3322,8 @@
                                 </div>
                             </div>
                             <hr style="color:black;height:5px;">
-                            <div class="row">
+         <!-- -----------------------ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း------------------------------------------ -->
+                            <div class="row d-none" id="foreignForm">
                            
                                 <div class="col-md-12 ">
                                     
@@ -3337,7 +3338,7 @@
                                         <thead style="vertical-align:middle; text-align:center;">
                                             <tr class="tr">
                                                 <th colspan="10"><span class="eng">Product list</span><span
-                                                        class="mm">ထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                                        class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                             </tr>
                                             <tr>
                                                 <th>#</th>
@@ -3365,6 +3366,54 @@
                                     </table>
                                 </div>
                             </div>
+         <!-- ----------------------------------------------------------------- -->
+
+                  <!-- -------------------------ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း---------------------------------------- -->
+                  <div class="row d-none" id="localForm">
+                           
+                           <div class="col-md-12 ">
+                               
+                               <button type="button"
+                                   class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
+                                   data-bs-toggle="modal" data-bs-target="#ProductModal" id="tableProduct">
+                                   <i class="fa fa-plus-circle"></i>
+                                   <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                               </button>
+                               <table class="table table-bordered display hover cell-border data-table text-center"
+                                   id="myTableProduct" width="100%">
+                                   <thead style="vertical-align:middle; text-align:center;">
+                                       <tr class="tr">
+                                           <th colspan="10"><span class="eng">Product list</span><span
+                                                   class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                       </tr>
+                                       <tr>
+                                           <th>#</th>
+                                           <th><span class="eng">Product Name/ HS Code</span><span
+                                                   class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                           <th><span class="eng">Brand</span><span
+                                                   class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                                           <th><span class="eng">Export Country</span><span
+                                                   class="mm">တင်ပို့မည့်နိုင်ငံ</span></th>
+                                           <th><span class="eng">Unit</span><span
+                                                   class="mm">ရေတွက်ပုံ</span></th>
+                                           <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                           </th>
+                                           <th><span class="eng">Unit Price</span><span
+                                                   class="mm">ဈေးနှုန်း</span></th>
+                                           <th><span class="eng">Total Price</span><span
+                                                   class="mm">တန်ဖိုး</span></th>
+                                           <th><span class="eng">Export Type</span><span
+                                                   class="mm">ရောင်းချမှုစနစ်</span></th>
+                                           <th width="10%"><span class="eng">Action</span><span
+                                                   class="mm">လုပ်ဆောင်ချက်</span></th>
+                                       </tr>
+                                   </thead>
+                                   <tbody id="exportProduct"></tbody>
+                               </table>
+                           </div>
+                       </div>
+    <!-- ----------------------------------------------------------------- -->
+
                         </div>
                     </div>
                     <div id="attachment" class="tabcontent">
@@ -7045,5 +7094,31 @@
             }
         });
         
+    </script>
+
+
+    <!--  Domestic and foreign products table show hide function -->
+    <script>
+        function ShowHideForm()
+        {
+            var status = document.querySelector('#formChange');
+            if(status.value == "0")
+            {
+                document.querySelector("#localForm").classList.add("d-none");
+                document.querySelector("#foreignForm").classList.add("d-none");
+            }else if(status.value == "1"){
+                document.querySelector("#localForm").classList.add("d-none");
+                document.querySelector("#foreignForm").classList.remove("d-none");
+            }else if(status.value == "2"){
+                document.querySelector("#localForm").classList.remove("d-none");
+                document.querySelector("#foreignForm").classList.add("d-none");
+            }else if(status.value == "3"){
+                document.querySelector("#localForm").classList.add("d-none");
+                document.querySelector("#foreignForm").classList.remove("d-none");
+            }else if(status.value == "4"){
+                document.querySelector("#localForm").classList.remove("d-none");
+                document.querySelector("#foreignForm").classList.remove("d-none");
+            }
+        };
     </script>
 @endsection
