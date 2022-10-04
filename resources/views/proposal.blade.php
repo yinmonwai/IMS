@@ -3346,8 +3346,8 @@
                                                         class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                                 <th><span class="eng">Brand</span><span
                                                         class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
-                                                <th><span class="eng">Export Country</span><span
-                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th>
+                                                <!-- <th><span class="eng">Export Country</span><span
+                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
                                                 <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
@@ -3356,8 +3356,8 @@
                                                         class="mm">ဈေးနှုန်း</span></th>
                                                 <th><span class="eng">Total Price</span><span
                                                         class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Export Type</span><span
-                                                        class="mm">ရောင်းချမှုစနစ်</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <th width="10%"><span class="eng">Action</span><span
                                                         class="mm">လုပ်ဆောင်ချက်</span></th>
                                             </tr>
@@ -3393,8 +3393,8 @@
                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                            <th><span class="eng">Brand</span><span
                                                    class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
-                                           <th><span class="eng">Export Country</span><span
-                                                   class="mm">တင်ပို့မည့်နိုင်ငံ</span></th>
+                                           <!-- <th><span class="eng">Export Country</span><span
+                                                   class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
                                            <th><span class="eng">Unit</span><span
                                                    class="mm">ရေတွက်ပုံ</span></th>
                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
@@ -3403,8 +3403,8 @@
                                                    class="mm">ဈေးနှုန်း</span></th>
                                            <th><span class="eng">Total Price</span><span
                                                    class="mm">တန်ဖိုး</span></th>
-                                           <th><span class="eng">Export Type</span><span
-                                                   class="mm">ရောင်းချမှုစနစ်</span></th>
+                                           <th><span class="eng">Currency</span><span
+                                                   class="mm">ငွေကြေးပုံစံ</span></th>
                                            <th width="10%"><span class="eng">Action</span><span
                                                    class="mm">လုပ်ဆောင်ချက်</span></th>
                                        </tr>
