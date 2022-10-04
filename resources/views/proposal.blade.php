@@ -3287,8 +3287,45 @@
                         <div class="container">
                             <h3 class="text-center "><span class="mm">ထုတ်ကုန်အချက်အလက်</span><span
                                     class="eng">Production</span></h3>
+
+                            <div class="row mt-5">
+                                <div class="col-md-3">
+                                    <!-- <label class="form-label">abcd</label>
+                                    <input type="text" class="form-control"> -->
+
+                                    <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span
+                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="eng">Export
+                                        Country</span></label>
+                                    <select class="selectpicker form-control countrySelect" multiple data-live-search="true"
+                                        name="Pcountry[]" style="background:red;">
+                                        @foreach ($countries as $country)
+                                            <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
+                                                {{ $country->CountryName }} </option>
+                                        @endforeach
+                                    </select>
+                                </div> 
+                                <div class="col-md-3">
+                                    <!-- <label class="form-label">abcd</label>
+                                    <input type="text" class="form-control"> -->
+                                    <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
+                                        class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
+                                        Country</span></label>
+                                    <select class="form-control exportType" name="exportType" autocomplete="off">
+                                        <option value="">Select</option>
+                                        @foreach ($formOfInvest as $val)
+                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
+                                                {{ $val->ExportTypeEN }}</option>
+                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}">
+                                                {{ $val->ExportTypeMM }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <hr style="color:black;height:5px;">
                             <div class="row">
-                                <div class="mt-3 col-md-12 ">
+                           
+                                <div class="col-md-12 ">
+                                    
                                     <button type="button"
                                         class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
                                         data-bs-toggle="modal" data-bs-target="#ProductModal" id="tableProduct">
@@ -5106,7 +5143,7 @@
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel">
-                                    <span class="eng">Product Name</span> <span class="mm">ထုတ်ကုန်ပစ္စည်းအမည်asdffdadsffdfasf
+                                    <span class="eng">Product Name</span> <span class="mm">ထုတ်ကုန်ပစ္စည်းအမည်
                                     </span>
                                 </label>
                                 <input type="text" class="form-control Pdescription" name="Pdescription" required>
@@ -5131,6 +5168,14 @@
                                     min="0" step="any">
                             </div>
                             <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                <input type="text" class="form-control Pqty" name="Pqty" required
+                                    min="0" step="any">
+                            </div>
+
+
+                            <!-- <div class="col-md-6">
                                 <label for="" class="modallabel col-md-12 " style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="eng">Export
                                         Country</span></label>
@@ -5141,7 +5186,9 @@
                                             {{ $country->CountryName }} </option>
                                     @endforeach
                                 </select>
-                            </div>
+                            </div> -->
+
+
                         </div>
                         <div class="row mt-2">
                             <div class="col-md-6">
@@ -5150,12 +5197,7 @@
                                 <input type="text" class="form-control Punit" name="Punit" min="0"
                                     step="any">
                             </div>
-                            <div class="col-md-6">
-                                <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
-                                <input type="text" class="form-control Pqty" name="Pqty" required
-                                    min="0" step="any">
-                            </div>
+                            
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
                                         class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
@@ -5165,11 +5207,20 @@
                         </div>
                         <div class="row mt-2">
                             <div class="col-md-6">
+                                <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                <select class="form-control PhsCode_id" name="PhsCode_id" required autocomplete="off">
+                                        <option value="">Select</option>
+                                        <option id="1" value="">MMK</option>
+                                        <option id="2" value="">USD</option>
+                                   
+                                </select>
+                            </div>
+                            <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
                                         class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
                                 <input type="text" class="form-control PTotal" name="PTotal" readonly>
                             </div>
-                            <div class="col-md-6">
+                            <!-- <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
                                         Country</span></label>
@@ -5182,7 +5233,7 @@
                                             {{ $val->ExportTypeMM }}</option>
                                     @endforeach
                                 </select>
-                            </div>
+                            </div> -->
                         </div>
                     </div>
                     <div class="modal-footer">
