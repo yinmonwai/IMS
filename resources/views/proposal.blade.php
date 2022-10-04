@@ -3505,9 +3505,7 @@
                                     <div class="col-6">
                                         <div class="row mt-3">
                                             <div class="col-md-9">
-                                                <label for=""><span
-                                                        class="eng">{{ $val->attach_description->name }}</span><span
-                                                        class="mm">{{ $val->attach_description->nameMM }}</span></label>
+                                                
                                             </div>
                                             <div class="col-md-3">
                                                 <a href="{{ asset('public/' . $val->FilePath) }}"
@@ -5108,7 +5106,7 @@
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel">
-                                    <span class="eng">Product Name</span> <span class="mm">ထုတ်ကုန်ပစ္စည်းအမည်
+                                    <span class="eng">Product Name</span> <span class="mm">ထုတ်ကုန်ပစ္စည်းအမည်asdffdadsffdfasf
                                     </span>
                                 </label>
                                 <input type="text" class="form-control Pdescription" name="Pdescription" required>
