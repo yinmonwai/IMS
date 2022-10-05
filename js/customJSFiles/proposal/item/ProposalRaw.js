@@ -59,6 +59,11 @@ $(document).ready(function() {
         $('#errorRaw').empty();
         $('#errorRaw').removeClass('alert alert-danger');
         $('#countryCol').removeClass('d-none'); // foreign purchase show country
+        // remove the previous selected ones
+        for(let child of document.getElementById('exportCountries').children){
+            child.removeAttribute("selected");
+        }
+        document.getElementById('exportCountries').loadOptions();
 		modal.find('.modal-title-raw').text('Add New Raw Information');
 		$('#rawTable_id').val(1);
         btnSaveRaw.show();
@@ -72,6 +77,11 @@ $(document).ready(function() {
         $('#errorRaw').empty();
         $('#errorRaw').removeClass('alert alert-danger');
         $('#countryCol').addClass('d-none'); // local purchase hide country
+        // remove the previous selected ones
+        for(let child of document.getElementById('exportCountries').children){
+            child.removeAttribute("selected");
+        }
+        document.getElementById('exportCountries').loadOptions();
 		modal.find('.modal-title-raw').text('Add New Raw Information');
 		$('#rawTable_id').val(2);
         btnSaveRaw.show();
@@ -218,7 +228,18 @@ $(document).ready(function() {
                     }
                 });
             }
-            $('#exportCountries option:selected').remove();
+
+            // remove the previous selected ones
+            for(let child of document.getElementById('exportCountries').children){
+                child.removeAttribute("selected");
+            }
+
+            // select the new ones
+            $.each(countriesArr3, function(index, val2) {   
+	            document.getElementById(`rawCountry${val2}`).setAttribute("selected", "");
+            });
+
+            document.getElementById('exportCountries').loadOptions();
 
             modal.find('.modal-body #raw_id').val(res.data.id);
             modal.find('.modal-body .description1').val(res.data.Description);
@@ -230,9 +251,9 @@ $(document).ready(function() {
             modal.find('.modal-body .qty1').val(res.data.Qty);
             modal.find('.modal-body .totalPrice1').val(res.data.TotalPrice);
             modal.find('.modal-body .isTaxExempt'+res.data.IsTaxExempted).attr('selected', true);
-            $.each(countriesArr3, function(index, val2) {   
-	            modal.find('#exportCountries #rawCountry'+val2).attr('selected', true);
-            });
+            // $.each(countriesArr3, function(index, val2) {   
+	        //     modal.find('#exportCountries #rawCountry'+val2).attr('selected', true);
+            // });
             modal.find('.modal-body .importQty1').val(res.data.ImportQty);
             modal.find('.modal-body .importPrice1').val(res.data.ImportPrice);
             modal.find('.modal-body .importAmt1').val(res.data.ImportAmount);

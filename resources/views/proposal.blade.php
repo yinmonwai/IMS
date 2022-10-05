@@ -1,5 +1,9 @@
 @extends('layouts.customLayout')
 
+@section('script')
+    <script type="text/javascript" src="{{ asset('js/multiselect-dropdown.js') }}"></script>
+@endsection
+
 @section('navbar')
     <x-navbar />
 @endsection
@@ -2424,7 +2428,158 @@
                                         </div>
                                     </div> 
 ======= --}}
-                                    <div class="row mt-3">
+                                    
+                                    <div class="col-md-12 mt-3">
+                                        <span class="mm">မြေငှားသက်တမ်းကာလ
+                                            <span class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                                        </span>
+                                        <span class="eng">Land rent period<span class="text-danger">(*Including previous
+                                            land rent period)</span>
+                                        </span>
+                                        <br>
+                                        <a class="btn btn-sm btn-success mt-1 {{ $profile->status == 2 ? 'd-none' : '' }}"
+                                            data-bs-toggle="modal" data-bs-target="#LandRentModal"><i
+                                                class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                                class="eng">Add</span></a>
+                                        <div class="form-group">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <table class="table table-bordered text-center">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>
+                                                                    <span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
+                                                                    <span class="eng">Land rent period Start Date</span>
+                                                                </th>
+                                                                <th>
+                                                                    <span class="mm">မြေငှားသက်တမ်း(အထိ)</span>
+                                                                    <span class="eng">Land rent period End Date</span>
+                                                                </th>
+                                                                <th>
+                                                                    <span class="mm">မြေငှားသက်တမ်းကာလ</span>
+                                                                    <span class="eng">Land rent period</span>
+                                                                </th>
+                                                                <th>
+                                                                    <span class="mm">လုပ်ဆောင်ချက်</span>
+                                                                    <span class="eng">Action</span>
+                                                                </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="LandRent">
+
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal fade" id="LandRentModal" tabindex="-1" role="dialog"
+                                        aria-labelledby="LandModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered" role="document"
+                                            style="min-width: 70%;">
+                                            <div class="modal-content">
+                                                <div class="modal-header text-white" style="background-color: #00ab46;">
+                                                    <h5 class="modal-title-machine" id="exampleModalLabel">
+                                                        <i class="fa fa-user-o" aria-hidden="true"></i>
+                                                        <span class="mm">မြေငှားသက်တမ်းကာလ</span>
+                                                        <span class="eng">Land rent period</span>
+                                                    </h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body row container">
+                                                    <ul id="errorLandRent">
+                                                    </ul>
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <h5>
+                                                                <span class="mm">မြေငှားသက်တမ်းကာလ</span>
+                                                                <span class="eng">Land rights period</span>
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-12">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                                                                    </span><span class="eng">Information of Land rights period</span>
+                                                                </label>
+                                                                <select class="form-control" name="constructionType">
+                                                                    <option value="">Select</option>
+                                                                    <option class="eng" value="0">As Per Proposal</option>
+                                                                    <option class="mm" value="0">မူလ</option>
+                                                                    <option class="eng" value="1">First Time Extenstion</option>
+                                                                    <option class="mm" value="1">ပထမအကြိမ်</option>
+                                                                    <option class="eng" value="2">Second Times Extenstion</option>
+                                                                    <option class="mm" value="2">ဒုတိယအကြိမ်</option>
+                                                                    <option class="eng" value="3">Another Extension</option>
+                                                                    <option class="mm" value="3">ထပ်တိုး</option>
+                                                                </select>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-6">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">မြေငှားသက်တမ်း(စတင်)
+                                                                    </span><span class="eng">Land rent period Start Date </span></label>
+                                                                <input type="date" class="form-control mt-2"
+                                                                    name="landRentFrom" id="landRentFrom"
+                                                                    onchange="calculateLandLeasePeriod()">
+                                                            </fieldset>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
+                                                                    </span><span class="eng">Land rent period End Date</span></label>
+                                                                <input type="date" class="form-control mt-2"
+                                                                    name="landRentTo" id="landRentTo" readonly>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-4">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">နှစ်
+                                                                    </span><span class="eng">Year</span></label>
+                                                                <input type="text" class="form-control mt-2"
+                                                                    name="leasePeriod_year" id="leasePeriod_year"
+                                                                    onchange="calculateLandLeasePeriod()">
+                                                            </fieldset>
+                                                        </div>
+                                                        <div class="col-4">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">လ
+                                                                    </span><span class="eng">Month</span></label>
+                                                                <input type="text" class="form-control mt-2"
+                                                                    name="leasePeriod_month" id="leasePeriod_month"
+                                                                    onchange="calculateLandLeasePeriod()">
+                                                            </fieldset>
+                                                        </div>
+                                                        <div class="col-4">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">ရက်
+                                                                    </span><span class="eng">Day</span></label>
+                                                                <input type="text" class="form-control mt-2"
+                                                                    name="leasePeriod_date" id="leasePeriod_date"
+                                                                    onchange="calculateLandLeasePeriod()">
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">Close</button>
+                                                    <button type="button"
+                                                        class="btn btn-success addlandRightAndArea">Save</button>
+                                                    <button type="button"
+                                                        class="btn btn-success landRightAndAreaUpdate d-none">Update</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- <div class="row mt-3">
 										<h5><span class="mm">မြေငှားသက်တမ်းကာလ</span><span
 												class="eng">Land rights authorization period</span>
 										</h5>
@@ -2479,7 +2634,7 @@
 													onchange="calculateLandLeasePeriod()">
 											</fieldset>
 										</div>
-									</div>
+									</div> --}}
 									<div class="row mt-3">
 										<h5><span class="mm">တည်နေရာ</span><span
 												class="eng">Land/Building Location</span></h5>
@@ -2548,12 +2703,12 @@
 									</h6>
 											
 									<br>
-									<div class="form-check form-check-inline my-2">
+									<div class="form-check form-check-inline mb-2">
 										<input class="form-check-input checkZone" type="radio"
 											name="checkZone" id="zoneYes" value="1">
 										<label class="form-check-label" for="zoneYes">Yes</label>
 									</div>
-									<div class="form-check form-check-inline my-2">
+									<div class="form-check form-check-inline mb-2">
 										<input class="form-check-input checkZone" type="radio"
 											name="checkZone" id="zoneNo" checked
 											value="0">
@@ -2589,87 +2744,137 @@
 										</div>
 									</div>
 									<br>
-									<div class="row mt-3">
-										<h5><span class="mm"> မြေဧရိယာ</span><span
-												class="eng">Land Area</span></h5>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label><span
-														class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span
-														class="eng"> Land Area(In Acres)
-													</span></label> <b class="text-danger">*</b>
-												<input type="text" class="form-control mt-2"
-													name="landArea" id="landArea">
-											</fieldset>
-										</div>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label><span class="mm">မြေအမျိုးအစား</span><span
-														class="eng"> Type of Land </span></label>
-												<b class="text-danger">*</b>
-												<select name="landType" class="form-control mt-2"
-													id="landType">
-													<option value="">Select</option>
-													@foreach ($landType as $result)
-														<option value="{{ $result->id }}"
-															@if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif>
-															{{ $result->name }}</option>
-													@endforeach
-												</select>
-											</fieldset>
-										</div>
-									</div>
-									<div class="row mt-3">
-										<div class="col-5">
-											<fieldset class="form-group">
-												<label><span
-														class="mm">မြေငှားရမ်းခနှုန်းထား</span><span
-														class="eng"> Land/Building Lease Rate (Per
-														Year)</span></label> <b
-													class="text-danger">*</b>
-												<input type="number" class="form-control mt-2"
-													name="landLeasePriceYear"
-													id="landLeasePriceYear">
-											</fieldset>
-										</div>
-										<div class="col-2">
-											<label></label>
-											<select class="form-select mt-2" name="paymentType"
-												id="paymentType">
-												<option value="1">Per Year</option>
-												<option value="2">Per Month</option>
-											</select>
-										</div>
-										<div class="col-2">
-											<label></label>
-											<select class="form-control form-select mt-2"
-												id="currency">
-												@foreach ($currencies as $val)
-													<option value="{{ $val->id }}">
-														{{ $val->type }}</option>
-												@endforeach
-											</select>
-										</div>
-									</div>
-
+                                    <div class="modal fade" id="LandAeraModal" tabindex="-1" role="dialog"
+                                    aria-labelledby="LandModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered" role="document"
+                                            style="min-width: 70%;">
+                                            <div class="modal-content">
+                                                <div class="modal-header text-white" style="background-color: #00ab46;">
+                                                    <h5 class="modal-title-machine" id="exampleModalLabel">
+                                                        <i class="fa fa-user-o" aria-hidden="true"></i>
+                                                        <span class="mm">မြေဧရိယာ</span>
+                                                        <span class="eng">Land Aera</span>
+                                                    </h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body row container">
+                                                    <ul id="errorLandAera">
+                                                    </ul>
+                                                    <div class="row">
+                                                        <h5><span class="mm">မြေဧရိယာ</span><span
+                                                                class="eng">Land Area</span></h5>
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-12">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                                                                    </span><span class="eng">Information of Land rights period</span>
+                                                                </label>
+                                                                <select class="form-control" name="constructionType">
+                                                                    <option value="">Select</option>
+                                                                    <option class="eng" value="0">As Per Proposal</option>
+                                                                    <option class="mm" value="0">မူလ</option>
+                                                                    <option class="eng" value="1">First Time Extenstion</option>
+                                                                    <option class="mm" value="1">ပထမအကြိမ်</option>
+                                                                    <option class="eng" value="2">Second Times Extenstion</option>
+                                                                    <option class="mm" value="2">ဒုတိယအကြိမ်</option>
+                                                                    <option class="eng" value="3">Another Extension</option>
+                                                                    <option class="mm" value="3">ထပ်တိုး</option>
+                                                                </select>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-6">
+                                                            <fieldset class="form-group">
+                                                                <label><span
+                                                                        class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span
+                                                                        class="eng"> Land Area(In Acres)
+                                                                    </span></label> <b class="text-danger">*</b>
+                                                                <input type="text" class="form-control mt-2"
+                                                                    name="landArea" id="landArea">
+                                                            </fieldset>
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">မြေအမျိုးအစား</span><span
+                                                                        class="eng"> Type of Land </span></label>
+                                                                <b class="text-danger">*</b>
+                                                                <select name="landType" class="form-control mt-2"
+                                                                    id="landType">
+                                                                    <option value="">Select</option>
+                                                                    @foreach ($landType as $result)
+                                                                        <option value="{{ $result->id }}"
+                                                                            @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif>
+                                                                            {{ $result->name }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-3">
+                                                        <div class="col-6">
+                                                            <fieldset class="form-group">
+                                                                <label><span
+                                                                        class="mm">မြေငှားရမ်းခနှုန်းထား</span><span
+                                                                        class="eng"> Land/Building Lease Rate (Per
+                                                                        Year)</span></label> <b
+                                                                    class="text-danger">*</b>
+                                                                <input type="number" class="form-control mt-2"
+                                                                    name="landLeasePriceYear"
+                                                                    id="landLeasePriceYear">
+                                                            </fieldset>
+                                                        </div>
+                                                        <div class="col-3">
+                                                            <label></label>
+                                                            <select class="form-select mt-2" name="paymentType"
+                                                                id="paymentType">
+                                                                <option value="1">Per Year</option>
+                                                                <option value="2">Per Month</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-3">
+                                                            <label></label>
+                                                            <select class="form-control form-select mt-2"
+                                                                id="currency">
+                                                                @foreach ($currencies as $val)
+                                                                    <option value="{{ $val->id }}">
+                                                                        {{ $val->type }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        data-bs-dismiss="modal">Close</button>
+                                                    <button type="button"
+                                                        class="btn btn-success addlandRightAndArea">Save</button>
+                                                    <button type="button"
+                                                        class="btn btn-success landRightAndAreaUpdate d-none">Update</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     {{-- end modal --}}
-                                    {{-- <div class="row" id="LandAeraAndLeaseDurationTable">
+                                    <div class="row" id="LandAeraTable">
                                         <div class="col-md-12 mt-3">
                                             <h5>
                                                 <span class="mm">
-                                                    မြေဧရိယာနှင့်မြေငှားသက်တမ်းကာလ
+                                                    မြေဧရိယာ
                                                     <span
                                                         class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                                                 </span>
                                                 <span class="eng">
-                                                    Land rights authorization period and Land Area
-                                                    <span class="text-danger">(*Including previous construction
+                                                    Land Area
+                                                    <span class="text-danger">(*Including previous land aera
                                                         extend)</span>
                                                 </span>
                                             </h5>
                                             <button type="button"
                                                 class="btn btn-sm btn-success my-1 {{ $profile->status != 0 ? 'd-none' : '' }}"
-                                                data-bs-toggle="modal" data-bs-target="#LandModal" id="landNewBtn"><i
+                                                data-bs-toggle="modal" data-bs-target="#LandAeraModal" id="landNewBtn"><i
                                                     class="fa fa-plus-circle"></i> <span
                                                     class="mm">အသစ်ထည့်ပါ</span><span
                                                     class="eng">Add</span></button>
@@ -2679,22 +2884,9 @@
                                                         <table class="table table-bordered text-center">
                                                             <thead class="align-middle">
                                                                 <tr>
-                                                                    <th class="sorting">
-                                                                        <span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
-                                                                        <span class="eng">Land rights authorization
-                                                                            period Start Date</span>
-                                                                    </th>
                                                                     <th class="sorting" tabindex="0"
                                                                         aria-controls="DirectorTbl" rowspan="1"
-                                                                        colspan="1" style="width: 134px;">
-                                                                        <span
-                                                                            class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)</span>
-                                                                        <span class="eng">Land rights authorization
-                                                                            period End Date</span>
-                                                                    </th>
-                                                                    <th class="sorting" tabindex="0"
-                                                                        aria-controls="DirectorTbl" rowspan="1"
-                                                                        colspan="1" style="width: 134px;">
+                                                                        colspan="1">
                                                                         <span class="mm">အကျယ်အဝန်း(ဧက)</span> <span
                                                                             class="eng">Area(In Acres)</span>
                                                                     </th>
@@ -2702,41 +2894,42 @@
                                                                         <span class="mm">မြေအမျိုးအစား</span> <span
                                                                             class="eng">Type of Land</span>
                                                                     </th>
-                                                                    <th width="10%" class="sorting sorting_asc"
+                                                                    <th class="sorting sorting_asc"
                                                                         tabindex="0" aria-controls="DirectorTbl"
                                                                         rowspan="1" colspan="1"
-                                                                        aria-sort="ascending" style="width: 48px;"
+                                                                        aria-sort="ascending"
                                                                         id="buildingActionCol">
                                                                         <span class="mm">မြေငှားရမ်းခနှုန်းထား</span>
                                                                         <span class="eng">Land/Building Lease Rate (Per
                                                                             Year) </span>
                                                                     </th>
-                                                                    <th width="10%" class="sorting sorting_asc"
+                                                                    <th class="sorting sorting_asc"
                                                                         tabindex="0" aria-controls="DirectorTbl"
                                                                         rowspan="1" colspan="1"
-                                                                        aria-sort="ascending" style="width: 48px;"
+                                                                        aria-sort="ascending"
                                                                         id="buildingActionCol">
                                                                         <span class="mm">ငှားရမ်းခအမျိုးအစား</span>
                                                                         <span class="eng">Payment Type</span>
                                                                     </th>
-                                                                    <th width="10%" class="sorting sorting_asc"
+                                                                    <th class="sorting sorting_asc"
                                                                         tabindex="0" aria-controls="DirectorTbl"
                                                                         rowspan="1" colspan="1"
-                                                                        aria-sort="ascending" style="width: 48px;"
+                                                                        aria-sort="ascending"
                                                                         id="buildingActionCol">
                                                                         <span class="mm">ငွေကြေးပုံစံ</span> <span
                                                                             class="eng">Currency</span>
                                                                     </th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody id="landRightAndArea">
+                                                            <tbody id="landArea">
                                                             </tbody>
                                                         </table>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div> --}}
+                                    </div>
+
                                     <div class="row d-none mt-3">
                                         <label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း</span><span
                                                 class="eng"> Rent Types </span></label>
@@ -4152,14 +4345,13 @@
                                 <option class="machineType2" value="2">ဆောက်လုပ်ရေးသုံးပစ္စည်း</option>
                             </select>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6" id="importCtryContainer">
                             <label class="modallabel col-md-12" style="padding:0px;" id="country_label"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
 
 							{{-- new --}}
-							<select class="form-control country_id" multiple
-								name="country_id[]" id="importCountries"
+							<select class="form-control country_id" multiple name="country_id[]" id="importCountries"
                                 multiselect-search="true" 
                                 multiselect-max-items="4"
                                 multiselect-hide-x = "false">
@@ -4324,12 +4516,14 @@
                                 <option class="isTaxExempt2" value="0">အခွန်ပေးဆောင်</option>
                             </select>
                         </div>
-                        <div class="col-md-6" id="countryCol">
+                        <div class="col-md-6" id="exportCtryContainer">
                             <label class="modallabel col-md-12" id="country_label1" style="padding:0px;"><span
                                     class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
-                            <select class="selectpicker form-control country_id1" multiple data-live-search="true"
-                                name="country_id1[]" id="exportCountries">
+                            <select class="form-control country_id1" multiple name="country_id1[]" id="exportCountries"
+                                multiselect-search="true" 
+                                multiselect-max-items="4"
+                                multiselect-hide-x = "false">
                                 @foreach ($countries as $country)
                                     <option id="rawCountry{{ $country->id }}" value="{{ $country->id }}">
                                         {{ $country->CountryName }}</option>
@@ -6522,26 +6716,26 @@
 @section('scripts')
     <script>
         function hideMachineCountry() {
-            document.getElementById('country_label').classList.add('d-none');
-            document.getElementsByClassName('country_id')[0].classList.add('d-none');
+            document.getElementById('importCtryContainer').classList.add('d-none');
+            // document.getElementsByClassName('country_id')[0].classList.add('d-none');
             document.getElementById('m_type_container').classList.replace('col-md-6', 'col-md-12');
         }
 
         function showMachineCountry() {
-            document.getElementById('country_label').classList.remove('d-none');
-            document.getElementsByClassName('country_id')[0].classList.remove('d-none');
+            document.getElementById('importCtryContainer').classList.remove('d-none');
+            // document.getElementsByClassName('country_id')[0].classList.remove('d-none');
             document.getElementById('m_type_container').classList.replace('col-md-12', 'col-md-6');
         }
 
         function hideRawCountry() {
-            document.getElementById('country_label1').classList.add('d-none');
-            document.getElementsByClassName('country_id1')[0].classList.add('d-none');
+            document.getElementById('exportCtryContainer').classList.add('d-none');
+            // document.getElementsByClassName('country_id1')[0].classList.add('d-none');
             document.getElementById('r_type_container').classList.replace('col-md-6', 'col-md-12');
         }
 
         function showRawCountry() {
-            document.getElementById('country_label1').classList.remove('d-none');
-            document.getElementsByClassName('country_id1')[0].classList.remove('d-none');
+            document.getElementById('exportCtryContainer').classList.remove('d-none');
+            // document.getElementsByClassName('country_id1')[0].classList.remove('d-none');
             document.getElementById('r_type_container').classList.replace('col-md-12', 'col-md-6');
         }
 

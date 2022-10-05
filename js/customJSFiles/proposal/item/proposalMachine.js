@@ -59,6 +59,11 @@ $(document).ready(function() {
         $('#errorMachine').removeClass('alert alert-danger');
         $('.machineType_id').val('');
         $('.country_id').val('');
+        // remove the previous selected ones
+        for(let child of document.getElementById('importCountries').children){
+            child.removeAttribute("selected");
+        }
+        document.getElementById('importCountries').loadOptions();
         $('#countryDiv').removeClass('d-none'); // foreign purchase show country
 		modal.find('.modal-title-machine').text('Add New Machine Information');
 		$('#table_id').val(1);
@@ -74,6 +79,11 @@ $(document).ready(function() {
         $('#errorMachine').removeClass('alert alert-danger');
         $('.machineType_id').val('');
         $('.country_id').val('');
+        // remove the previous selected ones
+        for(let child of document.getElementById('importCountries').children){
+            child.removeAttribute("selected");
+        }
+        document.getElementById('importCountries').loadOptions();
         $('#countryDiv').removeClass('d-none'); // foreign purchase show country
 		modal.find('.modal-title-machine').text('Add New Machine Information');
 		$('#table_id').val(2);
@@ -89,6 +99,11 @@ $(document).ready(function() {
         $('#errorMachine').removeClass('alert alert-danger');
         $('.machineType_id').val('');
         $('.country_id').val('');
+        // remove the previous selected ones
+        for(let child of document.getElementById('importCountries').children){
+            child.removeAttribute("selected");
+        }
+        document.getElementById('importCountries').loadOptions();
         $('#countryDiv').addClass('d-none'); // local purchase hide country
 		modal.find('.modal-title-machine').text('Add New Machine Information');
 		$('#table_id').val(3);
