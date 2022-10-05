@@ -3423,10 +3423,140 @@
 
 <!-- ဝန်ဆောင်မှု Start------------------------------------------------------------------------------------------------ -->
 
-                <div class="container">
-                    <h3 class="text-center "><span class="mm">ဝန်ဆောင်မှု</span><span class="eng">ဝန်ဆောင်မှု</span></h3>
-                    
+    <div class="container">
+        <h3 class="text-center "><span class="mm">ဝန်ဆောင်မှု</span><span class="eng">ဝန်ဆောင်မှု</span></h3>
+            <div class="row mt-5">
+                <div class="col-md-3">
+
+                    <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span class="eng">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span></label>
+
+                    <select class="selectpicker form-control countrySelect" multiple data-live-search="true"
+                        name="Pcountry[]" style="background:red;">
+                        @foreach ($countries as $country)
+                            <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
+                                {{ $country->CountryName }} </option>
+                        @endforeach
+                    </select>
+
+                </div> 
+
+                <div class="col-md-3">
+                        
+                    <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="eng">Export Country</span></label>
+
+                    <select class="form-control exportType" name="exportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
+                        <option value="0">Select</option>
+                        @foreach ($formOfInvest as $val)
+                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
+                                {{ $val->ExportTypeEN }}</option>
+                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}">
+                                {{ $val->ExportTypeMM }}</option>
+                        @endforeach
+                    </select>
                 </div>
+            </div>
+            <hr style="color:black;height:5px;">
+    <!--Start ---------------------------------ပြည်ပဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း-------------------------------------------- -->
+            <div class="row d-none" id="foreignServiceForm">
+                <div class="col-md-12 ">
+
+                    <button type="button" class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
+                        data-bs-toggle="modal" data-bs-target="#ForeignServiceModal" id="tableProduct">
+                        <i class="fa fa-plus-circle"></i>
+                        <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                    </button>
+                    
+                    <table class="table table-bordered display hover cell-border data-table text-center"
+                        id="myTableProduct" width="100%">
+                        <thead style="vertical-align:middle; text-align:center;">
+                            <tr class="tr">
+                                <th colspan="10"><span class="eng">Product list</span><span
+                                        class="mm">ပြည်ပဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                        class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+
+                                <th><span class="eng">အရေအတွက်</span><span
+                                        class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="eng">Unit</span><span
+                                        class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="eng">Unit Price</span><span
+                                        class="mm">ဈေးနှုန်း</span></th>
+
+                                <th><span class="eng">Total Price</span><span
+                                        class="mm">တန်ဖိုး</span></th>
+
+                                <th><span class="eng">မှတ်ချက်</span><span
+                                        class="mm">မှတ်ချက်</span></th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="exportProduct"></tbody>
+                    </table>
+                </div>
+            </div>
+   <!-- End---------------------------------ပြည်ပဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း------------------------------------------------ -->
+
+
+   <!-- Start-------------------------------ပြည်တွင်းဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း---------------------------------------- -->
+   <div class="row d-none" id="localServiceForm">
+                           
+            <div class="col-md-12 ">
+                
+                <button type="button"
+                    class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
+                    data-bs-toggle="modal" data-bs-target="#LocalServiceModal" id="tableProduct">
+                    <i class="fa fa-plus-circle"></i>
+                    <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                </button>
+
+                <table class="table table-bordered display hover cell-border data-table text-center"
+                    id="myTableProduct" width="100%">
+                    <thead style="vertical-align:middle; text-align:center;">
+                        <tr class="tr">
+                            <th colspan="10"><span class="eng">Product list</span><span
+                                    class="mm">ပြည်တွင်းဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
+                        </tr>
+                        <tr>
+                                <th>#</th>
+                                <th><span class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                        class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
+
+                                <th><span class="eng">အရေအတွက်</span><span
+                                        class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="eng">Unit</span><span
+                                        class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="eng">Unit Price</span><span
+                                        class="mm">ဈေးနှုန်း</span></th>
+
+                                <th><span class="eng">Total Price</span><span
+                                        class="mm">တန်ဖိုး</span></th>
+
+                                <th><span class="eng">မှတ်ချက်</span><span
+                                        class="mm">မှတ်ချက်</span></th>
+
+                            </tr>
+                    </thead>
+                    <tbody id="exportProduct"></tbody>
+                </table>
+            </div>
+    </div>
+
+    <hr>
+
+    <div>
+                    
+    </div>
+<!-- End-------------------------------------ပြည်တွင်းဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း-------------------------------------- -->
+
+
+    </div>
 
 <!-- ဝန်ဆောင်မှု End---------------------------------------------------------------------------------------------------- -->
 
@@ -5389,6 +5519,200 @@
     </div>
     <!-- --------------------------------------------------------------------------------------------------------- -->
 
+    <!-- Start---------------------------------------Foreign Service Model-------------------------------------------- -->
+    <div class="modal fade" id="ForeignServiceModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #00ab46;">
+                    <h5 class="modal-title-product" id="exampleModalLabel">
+                        <i class="fa fa-user-o" aria-hidden="true"></i><span
+                            class="mm">ပြည်ပဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း</span><span class="eng">ပြည်ပဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း </span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="post" id="productForm">
+                    @csrf
+                    <div class="modal-body row container">
+                        <input type="hidden" name="product_id" id="product_id">
+                        <ul id="errorProduct">
+
+                        </ul>
+                        <div class="row mt-2">
+
+                            <div class="col-md-6">
+                                <label class="modallabel">
+                                    <span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span> <span class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား
+                                    </span>
+                                </label>
+                                <input type="text" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                <input type="text" class="form-control" required min="0" step="any">
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-2">
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                <input type="text" class="form-control" min="0" step="any">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                <input type="text" class="form-control" required min="0" step="any">
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                <input type="text" class="form-control Punit" name="Punit" min="0"
+                                    step="any">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                <input type="text" class="form-control PunitPrice" name="PunitPrice" required
+                                    min="0" step="any">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">တန်ဖိုး</span><span class="eng">Total Price</span></label>
+                                <input type="text" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">မှတ်ချက်</span><span class="eng">Remark</span></label>
+                                <textarea name="" id="" cols="30" rows="1" class="form-control"></textarea>
+                            </div>
+                           
+                           
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-success btnSaveProduct">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- End---------------------------------------Foreign Service Model-------------------------------------------- -->
+
+
+
+    <!-- Start---------------------------------------Local Service Model-------------------------------------------- -->
+    
+
+    <div class="modal fade" id="LocalServiceModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
+            <div class="modal-content">
+                <div class="modal-header text-white" style="background-color: #00ab46;">
+                    <h5 class="modal-title-product" id="exampleModalLabel">
+                        <i class="fa fa-user-o" aria-hidden="true"></i><span
+                            class="mm">ပြည်တွင်းဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း</span><span class="eng">ပြည်တွင်းဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း </span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="post" id="productForm">
+                    @csrf
+                    <div class="modal-body row container">
+                        <input type="hidden" name="product_id" id="product_id">
+                        <ul id="errorProduct">
+
+                        </ul>
+                        <div class="row mt-2">
+
+                            <div class="col-md-6">
+                                <label class="modallabel">
+                                    <span class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span> <span class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား
+                                    </span>
+                                </label>
+                                <input type="text" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                <input type="text" class="form-control" required min="0" step="any">
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-2">
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                <input type="text" class="form-control" min="0" step="any">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                <input type="text" class="form-control" required min="0" step="any">
+                            </div>
+
+                        </div>
+
+                        <div class="row mt-2">
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                <input type="text" class="form-control Punit" name="Punit" min="0"
+                                    step="any">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                <input type="text" class="form-control PunitPrice" name="PunitPrice" required
+                                    min="0" step="any">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">တန်ဖိုး</span><span class="eng">Total Price</span></label>
+                                <input type="text" class="form-control" readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="modallabel col-md-6 " style="padding:0px;"><span
+                                        class="mm">မှတ်ချက်</span><span class="eng">Remark</span></label>
+                                <textarea name="" id="" cols="30" rows="1" class="form-control"></textarea>
+                            </div>
+                           
+                           
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-success btnSaveProduct">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- End---------------------------------------Local Service Model-------------------------------------------- -->
+
 
     {{-- Investment period --}}
     <div class="modal fade" id="invPeriod_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -7216,6 +7540,31 @@
             }else if(status.value == "4"){
                 document.querySelector("#localForm").classList.remove("d-none");
                 document.querySelector("#foreignForm").classList.remove("d-none");
+            }
+        };
+    </script>
+
+    <!--  Domestic and foreign Service products table show hide function -->
+    <script>
+        function ShowHideServiceForm()
+        {
+            var status = document.querySelector('#serviceFormChange');
+            if(status.value == "0")
+            {
+                document.querySelector("#localServiceForm").classList.add("d-none");
+                document.querySelector("#foreignServiceForm").classList.add("d-none");
+            }else if(status.value == "1"){
+                document.querySelector("#localServiceForm").classList.add("d-none");
+                document.querySelector("#foreignServiceForm").classList.remove("d-none");
+            }else if(status.value == "2"){
+                document.querySelector("#localServiceForm").classList.remove("d-none");
+                document.querySelector("#foreignServiceForm").classList.add("d-none");
+            }else if(status.value == "3"){
+                document.querySelector("#localServiceForm").classList.add("d-none");
+                document.querySelector("#foreignServiceForm").classList.remove("d-none");
+            }else if(status.value == "4"){
+                document.querySelector("#localServiceForm").classList.remove("d-none");
+                document.querySelector("#foreignServiceForm").classList.remove("d-none");
             }
         };
     </script>
