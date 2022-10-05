@@ -2651,7 +2651,7 @@
 											</select>
 										</div>
 									</div>
->>>>>>> bdc6552 (Changed Machine and Raw Countries)
+
                                     {{-- end modal --}}
                                     {{-- <div class="row" id="LandAeraAndLeaseDurationTable">
                                         <div class="col-md-12 mt-3">
@@ -3366,9 +3366,9 @@
                                     </table>
                                 </div>
                             </div>
-         <!-- ----------------------------------------------------------------- -->
+        <!-- ----------------------------------------------------------------- -->
 
-                  <!-- -------------------------ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း---------------------------------------- -->
+        <!-- -------------------------ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း---------------------------------------- -->
                   <div class="row d-none" id="localForm">
                            
                            <div class="col-md-12 ">
@@ -3415,7 +3415,20 @@
                        </div>
 
                        <hr>
+
+                       <div>
+                                        
+                        </div>
     <!-- ----------------------------------------------------------------- -->
+
+<!-- ဝန်ဆောင်မှု Start------------------------------------------------------------------------------------------------ -->
+
+                <div class="container">
+                    <h3 class="text-center "><span class="mm">ဝန်ဆောင်မှု</span><span class="eng">ဝန်ဆောင်မှု</span></h3>
+                    
+                </div>
+
+<!-- ဝန်ဆောင်မှု End---------------------------------------------------------------------------------------------------- -->
 
                         </div>
                     </div>
@@ -3870,7 +3883,7 @@
                 </form>
             </div>
             <!-- Remark Start -->
-            <div class=" mb-5 bordercontent tabcontentHead" style="" id="remark">
+            <div class=" mb-5 bordercontent tabcontentHead" id="remark">
                 <h3 class="text-center mt-4 ">Remarks</span></h3>
                 <div class="container">
                     <div class="container mb-5">
