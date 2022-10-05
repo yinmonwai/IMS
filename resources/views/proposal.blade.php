@@ -4158,8 +4158,11 @@
                                     Origin</span></label>
 
 							{{-- new --}}
-							<select class="selectpicker form-control country_id" multiple data-live-search="true"
-								name="country_id[]" id="importCountries">
+							<select class="form-control country_id" multiple
+								name="country_id[]" id="importCountries"
+                                multiselect-search="true" 
+                                multiselect-max-items="4"
+                                multiselect-hide-x = "false">
 								@foreach ($countries as $country)
 									<option id="importCountry{{ $country->id }}" value="{{ $country->id }}">
 										{{ $country->CountryName }} </option>
@@ -6246,6 +6249,7 @@
 
     
     <script>
+
         /**
          * Investment Location Region (select)
          */

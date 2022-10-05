@@ -168,7 +168,7 @@ $(document).ready(function() {
         btnUpdate.show();
 
         $('.hsCode_id option').removeAttr('selected');
-		$('.country_id option').removeAttr('selected');
+		// $('.country_id option').removeAttr('selected');
 		$('.currency_id option').removeAttr('selected');
 		$('.machineType_id').val();
 		$('.machineType_id option').removeAttr('selected');
@@ -244,8 +244,19 @@ $(document).ready(function() {
                     }
                 });
             }
+
+            // remove the previous selected ones
+            for(let child of document.getElementById('importCountries').children){
+                child.removeAttribute("selected");
+            }
+
+            // select the new ones
+            $.each(countriesArr2, function(index, val2) {   
+	            document.getElementById(`importCountry${val2}`).setAttribute("selected", "");
+            });
+
+            document.getElementById('importCountries').loadOptions();
             
-            $('#importCountries option:selected').remove();
             // $('.filter-option-inner-inner').empty();
 	        modal.find('.modal-body #id').val(res.data.id);
 	        modal.find('.modal-body .description').val(res.data.Description);
@@ -258,10 +269,8 @@ $(document).ready(function() {
 	        modal.find('.modal-body .totalPrice').val(res.data.TotalPrice);
 	        modal.find('.modal-body .machineType'+res.data.machineType_id).attr('selected', true);
             // modal.find('.modal-body .country_id').attr('selected', true);
-            $.each(countriesArr2, function(index, val2) {   
-	            modal.find('#importCountries #importCountry'+val2).attr('selected', true);
-            });
-	        modal.find('.modal-body .country'+res.data.country_id).attr('selected', true);
+            
+	        // modal.find('.modal-body .country'+res.data.country_id).attr('selected', true);
 	        modal.find('.modal-body .importQty').val(res.data.ImportQty);
 	        modal.find('.modal-body .importPrice').val(res.data.ImportPrice);
 	        modal.find('.modal-body .importAmt').val(res.data.ImportAmount);
