@@ -154,7 +154,25 @@ class LabourApplicationController extends Controller
         $file7->move($upload_path7, $name7);
         $TaxReturns = '/tax_returns/' . $name7;
 
-        // dd($agreement);
+        $file9 = $request->file('list_employment');
+        $upload_path9 = public_path() . '/tax_returns/';
+        $name9 = Str::random(40) . 'listEmploymentAtt' . time() . '.' . $file9->getClientOriginalExtension();
+        $file9->move($upload_path9, $name9);
+        $ListEmployment = '/tax_returns/' . $name9;
+
+        $file10 = $request->file('appointed_employment');
+        $upload_path10 = public_path() . '/tax_returns/';
+        $name10 = Str::random(40) . 'appointedListAtt' . time() . '.' . $file10->getClientOriginalExtension();
+        $file10->move($upload_path10, $name10);
+        $appointedList = '/tax_returns/' . $name10;
+
+
+        $file11 = $request->file('cv_form');
+        $upload_path11 = public_path() . '/tax_returns/';
+        $name11 = Str::random(40) . 'cvFormAtt' . time() . '.' . $file11->getClientOriginalExtension();
+        $file11->move($upload_path11, $name11);
+        $cvForm = '/tax_returns/' . $name11;
+        // dd($ListEmployment);
 
 
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3) . ' MB';
@@ -163,6 +181,11 @@ class LabourApplicationController extends Controller
         $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3) . ' MB';
         $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3) . ' MB';
         $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3) . ' MB';
+        $ListEmploymentFileSize = number_format(File::size(public_path($ListEmployment)) / 1048576, 3) . ' MB';
+        $appointedListFileSize = number_format(File::size(public_path($appointedList)) / 1048576, 3) . ' MB';
+        $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3) . ' MB';
+
+
 
         $appointed_letter = NULL;
         $appointed_letterSize = NULL;
@@ -255,7 +278,13 @@ class LabourApplicationController extends Controller
             'CompanyAgreementAttach' => $agreement,
             'CompanyAgreementFileSize' => $agreementSize,
             'PledgeAllegianceAttach' => $PledgeAllegiance,
-            'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize
+            'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
+            'listEmploymentAtt' => $ListEmployment,
+            'listEmployFilesize' => $ListEmploymentFileSize,
+            'appointedListAtt' => $appointedList,
+            'appointedListFilesize' => $appointedListFileSize,
+            'cvFormAtt'=>$cvForm,
+            'cvFormFilesize' => $cvFormFileSize
         ]);
 
         foreach ($request->eduBackground as $key => $eduBackground) {
