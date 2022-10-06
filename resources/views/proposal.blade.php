@@ -3401,7 +3401,8 @@
                                     <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="eng">Export
                                         Country</span></label>
-                                    <select class="selectpicker form-control countrySelect" multiple data-live-search="true"
+                                        <!-- selectpicker countrySelect -->
+                                    <select class=" form-control " multiple data-live-search="true"
                                         name="Pcountry[]" style="background:red;">
                                         @foreach ($countries as $country)
                                             <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
