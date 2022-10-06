@@ -3401,8 +3401,11 @@
                                     <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="eng">Export
                                         Country</span></label>
-                                    <select class="selectpicker form-control countrySelect" multiple data-live-search="true"
-                                        name="Pcountry[]" style="background:red;">
+                                    <select class="form-control" multiple id="productCountries"
+                                        name="Pcountry[]" 
+                                        multiselect-search="true" 
+                                        multiselect-max-items="4"
+                                        multiselect-hide-x = "false">
                                         @foreach ($countries as $country)
                                             <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
                                                 {{ $country->CountryName }} </option>
@@ -3535,8 +3538,10 @@
 
                     <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span class="eng">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span></label>
 
-                    <select class="selectpicker form-control countrySelect" multiple data-live-search="true"
-                        name="Pcountry[]" style="background:red;">
+                    <select class="form-control" multiple name="Pcountry[]"
+                    multiselect-search="true" 
+                    multiselect-max-items="4"
+                    multiselect-hide-x = "false">
                         @foreach ($countries as $country)
                             <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
                                 {{ $country->CountryName }} </option>
