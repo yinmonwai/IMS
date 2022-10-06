@@ -155,7 +155,7 @@ class ProfileController extends Controller
 
         $work_permit_durations = WorkPermitDuration::all();
 
-        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations'));
+        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations','foreignCurrency','localCurrency'));
 
     }
 
