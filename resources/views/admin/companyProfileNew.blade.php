@@ -1722,24 +1722,43 @@
 							</div>
 
 							<div class="row mt-3">
-								<h5>မြေငှားသက်တမ်းကာလ</h5>
-								<div class="col-4">
-									<fieldset class="form-group">
-										<label >မြေငှားသက်တမ်း(စတင်)</label>
-										<input type="date" class="form-control mt-2" name="landRentFrom" id="landRentFrom" disabled>
-									</fieldset>
-								</div>
-								<div class="col-4">
-									<fieldset class="form-group">
-										<label >မြေငှားသက်တမ်း(ကုန်ဆုံး)</label>
-										<input type="date" class="form-control mt-2" name="landRentTo" id="landRentTo" disabled>
-									</fieldset>
-								</div>
-								<div class="col-4">
-									<fieldset class="form-group">
-										<label >မြေငှားသက်တမ်းကာလ</label>
-										<input type="text" class="form-control mt-2" name="leasePeriod" id="leasePeriod" disabled>
-									</fieldset>
+								<div class="col-md-12 mt-3">
+									<span class="mm">မြေငှားသက်တမ်းကာလ
+									</span>
+									<span class="eng">Land rent period
+									</span>
+									<br>
+									<div class="form-group">
+										<div class="row">
+											<div class="col-sm-12">
+												<table class="table table-bordered text-center">
+													<thead>
+														<tr>
+															<th>
+																<span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
+																<span class="eng">Land rent period Start Date</span>
+															</th>
+															<th>
+																<span class="mm">မြေငှားသက်တမ်း(အထိ)</span>
+																<span class="eng">Land rent period End Date</span>
+															</th>
+															<th>
+																<span class="mm">မြေငှားသက်တမ်းကာလ</span>
+																<span class="eng">Land rent period</span>
+															</th>
+															<th>
+																<span class="mm">လုပ်ဆောင်ချက်</span>
+																<span class="eng">Action</span>
+															</th>
+														</tr>
+													</thead>
+													<tbody id="LandRent">
+
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
 
@@ -1822,35 +1841,66 @@
 									</div>
 
 									<div class="row mt-2">
-										<h5> မြေဧရိယာ</h5>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်) </label> <b class="text-danger">*</b>
-												<input type="text" class="form-control mt-2" name="landArea" id="landArea" disabled>
-											</fieldset>
-										</div>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >မြေအမျိုးအစား </label> <b class="text-danger">*</b>
-												<select  name="landType" class="form-control mt-2" required id="landType" disabled>
-													<option value="">Select</option>
-												</select>
-											</fieldset>
-										</div>
-									</div>
-									
-									<div class="row mt-3">
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >မြေငှားရမ်းခနှုန်းထား (တစ်နှစ်စာ) </label> <b class="text-danger">*</b>
-												<input type="number" class="form-control mt-2" name="landLeasePriceYear" id="landLeasePriceYear" disabled>
-											</fieldset>
-										</div>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >မြေငှားရမ်းခနှုန်းထား (တစ်လစာ)</label> <b class="text-danger">*</b>
-												<input type="number" class="form-control mt-2" name="landLeasePriceMonth" id="landLeasePriceMonth" disabled>
-											</fieldset>
+										<div class="row" id="LandAeraTable">
+											<div class="col-md-12 mt-3">
+												<h5>
+													<span class="mm">
+														မြေဧရိယာ
+													</span>
+													<span class="eng">
+														Land Area
+													</span>
+												</h5>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-sm-12">
+															<table class="table table-bordered text-center">
+																<thead class="align-middle">
+																	<tr>
+																		<th class="sorting" tabindex="0"
+																			aria-controls="DirectorTbl" rowspan="1"
+																			colspan="1">
+																			<span class="mm">အကျယ်အဝန်း(ဧက)</span> <span
+																				class="eng">Area(In Acres)</span>
+																		</th>
+																		<th class="sorting">
+																			<span class="mm">မြေအမျိုးအစား</span> <span
+																				class="eng">Type of Land</span>
+																		</th>
+																		<th class="sorting sorting_asc"
+																			tabindex="0" aria-controls="DirectorTbl"
+																			rowspan="1" colspan="1"
+																			aria-sort="ascending"
+																			id="buildingActionCol">
+																			<span class="mm">မြေငှားရမ်းခနှုန်းထား</span>
+																			<span class="eng">Land/Building Lease Rate (Per
+																				Year) </span>
+																		</th>
+																		<th class="sorting sorting_asc"
+																			tabindex="0" aria-controls="DirectorTbl"
+																			rowspan="1" colspan="1"
+																			aria-sort="ascending"
+																			id="buildingActionCol">
+																			<span class="mm">ငှားရမ်းခအမျိုးအစား</span>
+																			<span class="eng">Payment Type</span>
+																		</th>
+																		<th class="sorting sorting_asc"
+																			tabindex="0" aria-controls="DirectorTbl"
+																			rowspan="1" colspan="1"
+																			aria-sort="ascending"
+																			id="buildingActionCol">
+																			<span class="mm">ငွေကြေးပုံစံ</span> <span
+																				class="eng">Currency</span>
+																		</th>
+																	</tr>
+																</thead>
+																<tbody id="landArea">
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
 										</div>
 									</div>
 
