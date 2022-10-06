@@ -705,30 +705,36 @@ $(document).ready(function () {
 </script>
 <script>
     $('#arrivalDate').on('input', function() {
+        let inputDate = $('#arrivalDate').val();
+        // console.log(inputDate);
         var arriveDate = new Date($('#arrivalDate').val());
-        arriveDate.setDate(arriveDate.getDate() + 30);
-        let limitedDate = arriveDate.toISOString().split('T')[0]
-        console.log(limitedDate);
+        let limitedDate = arriveDate.setDate(arriveDate.getDate() + 30);
+        let limitedDateOver = arriveDate.toISOString().split('T')[0]
+        // console.log("imput date",arriveDate);
+        console.log('plut 30 date', limitedDateOver);
+        
     
         var d = new Date();
-        var currentMonth = String(d.getMonth()).padStart(2, '0');
+        var currentMonth = d.getMonth();
+        // console.log(currentMonth);
+        var currentMonth = String(d.getMonth()+1).padStart(2, '0');
         var currentDay = String(d.getDate()).padStart(2, '0');
 
         var currentYear = d.getFullYear();
         var currentDate = currentYear + '-'+ currentMonth + '-'+ currentDay;
-        console.log(currentDate);
+        console.log("current date",currentDate);
 
-        if ( currentDate < limitedDate) {
-            console.log('larger than the current Date.');
+        if ( currentDate < inputDate || currentDate > limitedDateOver) {
+            // console.log("");
             let largerText = "Current date can't be more then limited date.";
             $('#date_vili').html(largerText);
+            $('#submitBtn').prop('disabled', true);
             
         }else{
             console.log('smaller than the current date');
             $('#date_vili').html('');
         }
         
-    
        
        
        
