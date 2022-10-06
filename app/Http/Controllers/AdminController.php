@@ -155,6 +155,7 @@ use App\Models\ProductSaleRatioHistory;
 use App\Models\SpecificProductHistory;
 use App\Models\ApplicationDetailReturnAndRepair;
 use App\Models\ApplicationDetailMachineAmend;
+use App\Models\ProfileAdditionalAttachment;
 
 class AdminController extends Controller
 {
@@ -635,10 +636,14 @@ class AdminController extends Controller
                             ->get();
         $products = SpecificProduct::where('user_id', $profile->user_id)->get();
         $appointedEmployee=AppointedLabourOpening::where('profile_id',$profile->id)->where('finish','no')->get();
-   
-        return view('admin.companyProfile',compact('profile','companyType','companyStatus','formOfInvest','permitType','currencies'
+
+        $additional_license_attaches = ProfileAdditionalAttachment::where('group', 'license')->get();
+        $additional_contract_attaches = ProfileAdditionalAttachment::where('group', 'contract')->get();
+        $additional_other_attaches = ProfileAdditionalAttachment::where('group', 'other')->get();
+
+        return view('admin.companyProfileNew',compact('profile','companyType','companyStatus','formOfInvest','permitType','currencies'
                     ,'nationality','countries','businessType','businessSystem','reinvest','investPeriod','constPeriod','directors'
-                    ,'affiliate','capitalTransfer','capitalTransfer','exportCountry','shareHolders','foreignEmp','localEmp','foreignIncrease','localIncrease','proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts', 'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products','appointedEmployee'));
+                    ,'affiliate','capitalTransfer','capitalTransfer','exportCountry','shareHolders','foreignEmp','localEmp','foreignIncrease','localIncrease','proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts', 'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products','appointedEmployee', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches'));
     }
 
     public function profileRemarkStore(Request $request){

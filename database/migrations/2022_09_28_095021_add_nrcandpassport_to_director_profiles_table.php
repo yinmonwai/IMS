@@ -26,7 +26,7 @@ class AddNrcandpassportToDirectorProfilesTable extends Migration
     public function down()
     {
         Schema::table('director_profiles', function (Blueprint $table) {
-            //
+            $table->dropColumn('nrcandpassport');
         });
     }
 }

@@ -70,9 +70,11 @@ use App\Models\ShareTransfer;
 use App\Models\ProposalInvPeriod;
 use App\Models\LoanType;
 use App\Models\OwnerType;
+use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttachDescription;
 use App\Models\User;
 use App\Models\ProposalLandRightAndArea;
+use App\Models\WorkPermitDuration;
 
 
 class ProfileController extends Controller
@@ -147,7 +149,13 @@ class ProfileController extends Controller
         $foreignCurrency = Currency::where('id', 1)->first();
         $localCurrency = Currency::where('id', 2)->first();
 
-        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne','foreignCurrency','localCurrency'));
+        $additional_license_attaches = ProfileAdditionalAttachment::where('group', 'license')->get();
+        $additional_contract_attaches = ProfileAdditionalAttachment::where('group', 'contract')->get();
+        $additional_other_attaches = ProfileAdditionalAttachment::where('group', 'other')->get();
+
+        $work_permit_durations = WorkPermitDuration::all();
+
+        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations'));
 
     }
 
@@ -190,6 +198,8 @@ class ProfileController extends Controller
                 return redirect('profile')->with('error', 'Appointed List Must be equal to Foregin Technician List');
             }
             
+            // dd($request->all());
+
             $investorType = null;
             $phone = null;
             $nrc = null;
@@ -379,242 +389,143 @@ class ProfileController extends Controller
                                 'romc'=>$request->romc,
                                 'rofi'=>$request->rofi,
                             ]);
-        PermitLand::where('user_id',Auth::user()->id)
-                    ->update([
-                                'LandName' => $request->permitLand,
-                            ]);   
-         //proposal capital
-        ProposalCapital::where('user_id',Auth::user()->id)
-                        ->update([
-                        'currency_id' =>$request->currencyCapital,
-                        'ForeignCapitalAmount'=> $request->ForeignCapitalAmount,
-                        'ApproveInvestAmountUSD'=> $request->contributionUSD,
-                        'ApproveInvestAmountMMK'=> $request->contributionMMK,
-                        'TotalApproveAmount'=> $request->approveAmount,
-                        'cashLocal'=> $request->cashLocal,
-                        'cashForeign'=> $request->cashForeign,
-                        'loanLocal'=> $request->loanLocal,
-                        'loanForeign'=> $request->loanForeign,
-                        'cashMMK'=> $request->cashMMK,
-                        'cashUSD'=> $request->cashUSD,
-                        'machineMMK'=> $request->machineMMK,
-                        'machineUSD'=> $request->machineUSD,
-                        'rawMMK'=> $request->rawMMK,
-                        'rawUSD'=> $request->rawUSD,
-                        'constructionMMK'=> $request->constructionMMK,
-                        'constructionUSD'=> $request->constructionUSD,
-                        'vehicleMMK'=> $request->vehicleMMK,
-                        'vehicleUSD'=> $request->vehicleUSD,
-                        'buildingMMK'=> $request->buildingMMK,
-                        'buildingUSD'=> $request->buildingUSD,
-                        'furnitureMMK'=> $request->furnitureMMK,
-                        'furnitureUSD'=> $request->furnitureUSD,
-                        'intellectualUSD'=> $request->intellectualUSD,
-                        'intellectualMMK'=> $request->intellectualMMK,
-                        'cashTotal'=> $request->cashTotal,
-                        'machineTotal'=> $request->machineTotal,
-                        'constructionTotal'=> $request->constructionTotal,
-                        'vehicleTotal'=> $request->vehicleTotal,
-                        'rawTotal'=> $request->rawTotal,
-                        'buildingTotal'=> $request->buildingTotal,
-                        'furnitureTotal'=> $request->furnitureTotal,
-                        'intellectualTotal'=> $request->intellectualTotal,
-
-            ]);
-
-        $otherCapital=OtherProposalCapital::where('profile_id',$profile->id)->get();
-        
-        if($otherCapital){
-            foreach ($otherCapital as  $result) {
-                $otherMMK='otherCapitalMMK'.$result->id;
-                $OtherUSD='otherCapitalUSD'.$result->id;
-                $OtherTotal='otherCapitalTotal'.$result->id;
-                
-                $result->update([
-                    'otherMMK'=> $request->$otherMMK,
-                    'otherUSD'=> $request->$OtherUSD,
-                    'otherTotal'=> $request->$OtherTotal
-                ]);
-            };
-        }
-
-        if($request->otherDescription){
-                foreach ($request->otherDescription as $key => $otherDescription) {
-                    OtherProposalCapital::create([
-                        "profile_id" => $profile->id,
-                        'description'=> $otherDescription,
-                        'otherMMK'=> $request->otherMMK[$key],
-                        'otherUSD'=> $request->otherUSD[$key],
-                        'otherTotal'=> $request->otherTotal[$key]
-                ]);
-            }
-        }
-    
-        ProposalEmploymentPlan::where('user_id',Auth::user()->id)
-                            ->update([
-                            'localYear1'=>$request->yearMM1,
-                            'foreignYear1'=>$request->yearFor1,
-                            'localYear2'=>$request->yearMM2,
-                            'foreignYear2'=>$request->yearFor2,
-                            'localYear3'=>$request->yearMM3,
-                            'foreignYear3'=>$request->yearFor3,
-                            'localYear4'=>$request->yearMM4,
-                            'foreignYear4'=>$request->yearFor4,
-                            'localYear5'=>$request->yearMM5,
-                            'foreignYear5'=>$request->yearFor5,
-                            'localYear6'=>$request->yearMM6,
-                            'foreignYear6'=>$request->yearFor6,
-                            'localYear7'=>$request->yearMM7,
-                            'foreignYear7'=>$request->yearFor7,
-                            'localYear8'=>$request->yearMM8,
-                            'foreignYear8'=>$request->yearFor8,
-                            'localYear9'=>$request->yearMM9,
-                            'foreignYear9'=>$request->yearFor9,
-                            'localYear10'=>$request->yearMM10,
-                            'foreignYear10'=>$request->yearFor10
-                    ]);
-        // store attachments
-        $att = NULL;
-        $fileSize = NULL;
-    
-        $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
-        $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
-        $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
-        $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
-        $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
-        $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
-        $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
-        $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
-        $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
-        $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
-        $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
-        $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
-        $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
-        $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
-        $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
-        $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
-        $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
-        $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
-        $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
-        $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
-        $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
-        $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
-        $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
-
-        $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
-        $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
-        $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
-        $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
-        $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
-        // save In-kind amount
-        $taxexemptMachineAmt = DB::table('approved_proposal_machines')
-                                ->select(DB::raw('SUM(TotalPrice) as amount'))
-                                ->where('IsProposal', 1)
-                                ->where('itemType_id', 1)
-                                ->where('IsTaxexempted', 1)
-                                ->where('user_id', Auth::user()->id)
-                                ->get();
-        $taxexemptMachineAmt =  $taxexemptMachineAmt[0]->amount;
-
-        $taxMachineAmt = DB::table('approved_proposal_machines')
-                                ->select(DB::raw('SUM(TotalPrice) as amount'))
-                                ->where('IsProposal', 1)
-                                ->where('itemType_id', 1)
-                                ->where('IsTaxexempted', 0)
-                                ->where('user_id', Auth::user()->id)
-                                ->get();
-        $taxMachineAmt =  $taxMachineAmt[0]->amount;
-
-        $taxexemptRawAmt = DB::table('approved_proposal_raws')
-                                ->select(DB::raw('SUM(TotalPrice) as amount'))
-                                ->where('IsProposal', 1)
-                                ->where('itemType_id', 1)
-                                ->where('IsTaxexempted', 1)
-                                ->where('user_id', Auth::user()->id)
-                                ->get();
-        $taxexemptRawAmt =  $taxexemptRawAmt[0]->amount;
-
-        $taxRawAmt = DB::table('approved_proposal_raws')
-                                ->select(DB::raw('SUM(TotalPrice) as amount'))
-                                ->where('IsProposal', 1)
-                                ->where('itemType_id', 1)
-                                ->where('IsTaxexempted', 0)
-                                ->where('user_id', Auth::user()->id)
-                                ->get();
-        $taxRawAmt =  $taxRawAmt[0]->amount;
             
-        ProposalAmount::create([
-            'user_id' => Auth::user()->id,
-            'profile_id' => $profile->id,
-            'Year' => 0, // as the proposal data
-            'TaxExemptedMachine' => $taxexemptMachineAmt,
-            'TaxMachine' => $taxMachineAmt,
-            'TaxExemptedRaw' => $taxexemptRawAmt,
-            'TaxRaw' => $taxRawAmt,
-        ]);
+            PermitLand::where('user_id',Auth::user()->id)
+                        ->update([
+                                    'LandName' => $request->permitLand,
+                                ]);   
+            //proposal capital
+            ProposalCapital::where('user_id',Auth::user()->id)
+                            ->update([
+                            'TotalInvestmentAmount' => $request->TotalInvestmentAmount,
+                            'total_currency_id' => $request->total_currency_id,
+                            'ForeignCapitalAmount'=> $request->ForeignCapitalAmount,
+
+                            'cashLocal'=> $request->cashLocal,
+                            'cashForeign'=> $request->cashForeign,
+                            'loanLocal'=> $request->loanLocal,
+                            'loanForeign'=> $request->loanForeign,
+                            'cashMMK'=> $request->cashMMK,
+                            'cashUSD'=> $request->cashUSD,
+                            'machineMMK'=> $request->machineMMK,
+                            'machineUSD'=> $request->machineUSD,
+                            'rawMMK'=> $request->rawMMK,
+                            'rawUSD'=> $request->rawUSD,
+                            'constructionMMK'=> $request->constructionMMK,
+                            'constructionUSD'=> $request->constructionUSD,
+                            'vehicleMMK'=> $request->vehicleMMK,
+                            'vehicleUSD'=> $request->vehicleUSD,
+                            'buildingMMK'=> $request->buildingMMK,
+                            'buildingUSD'=> $request->buildingUSD,
+                            'furnitureMMK'=> $request->furnitureMMK,
+                            'furnitureUSD'=> $request->furnitureUSD,
+                            'intellectualUSD'=> $request->intellectualUSD,
+                            'intellectualMMK'=> $request->intellectualMMK,
+                            
+                            'cashTotal'=> $request->cashTotal,
+                            'machineTotal'=> $request->machineTotal,
+                            'constructionTotal'=> $request->constructionTotal,
+                            'vehicleTotal'=> $request->vehicleTotal,
+                            'rawTotal'=> $request->rawTotal,
+                            'buildingTotal'=> $request->buildingTotal,
+                            'furnitureTotal'=> $request->furnitureTotal,
+                            'intellectualTotal'=> $request->intellectualTotal,
+                            
+                ]);
+
+            $profile=Profile::where('user_id',Auth::user()->id)->first();
+            // dd($profile);
+            $otherCapital=OtherProposalCapital::where('profile_id',$profile->id)->get();
+        
+            if($otherCapital){
+                foreach ($otherCapital as  $result) {
+                    $otherMMK='otherCapitalMMK'.$result->id;
+                    $OtherUSD='otherCapitalUSD'.$result->id;
+                    $OtherTotal='otherCapitalTotal'.$result->id;
+                    $result->update([
+                        'otherMMK'=> $request->$otherMMK,
+                        'otherUSD'=> $request->$OtherUSD,
+                        'otherTotal'=> $request->$OtherTotal
+                    ]);
+                };
+            }
+
+            if($request->otherDescription){
+                    foreach ($request->otherDescription as $key => $otherDescription) {
+                        OtherProposalCapital::create([
+                            "profile_id" => $profile->id,
+                            'description'=> $otherDescription,
+                            'otherMMK'=> $request->otherMMK[$key],
+                            'otherUSD'=> $request->otherUSD[$key],
+                            'otherTotal'=> $request->otherTotal[$key],
+                    ]);
+                }
+            }
     
-        $machines = ApprovedProposalMachine::where('user_id', Auth::user()->id)->get();
-        foreach ($machines as $val) {
-            ProposalMachine::create([
-                'user_id' => $val->user_id,
-                'profile_id' => $val->profile_id,
-                'Description' => $val->Description,
-                'proposalHsCode_id' => $val->proposalHsCode_id,
-                'firstHsCode_id' => $val->firstHsCode_id,
-                'hsCode_id' => $val->hsCode_id,
-                'Unit' => $val->Unit,
-                'UnitPrice' => $val->UnitPrice,
-                'currency_id' => $val->currency_id,
-                'ExchangeRate' => $val->ExchangeRate,
-                'Qty' => $val->Qty,
-                'TotalPrice' => $val->TotalPrice,
-                'country_id' => $val->country_id,
-                'itemType_id' => $val->itemType_id,
-                'IsTaxExempted' => $val->IsTaxExempted,
-                'IsTaxExemptedCO' => $val->IsTaxExemptedCO,
-                'machineType_id' => $val->machineType_id,
-            ]);
-        }
-    
-        $raws = ApprovedProposalRaw::where('user_id', Auth::user()->id)->get();
-        foreach ($raws as $val) {
-            ProposalAnnualRaw::create([
-                'user_id' => $val->user_id,
-                'profile_id' => $val->profile_id,
-                'Description' => $val->Description,
-                'proposalHsCode_id' => $val->proposalHsCode_id,
-                'firstHsCode_id' => $val->firstHsCode_id,
-                'hsCode_id' => $val->hsCode_id,
-                'Unit' => $val->Unit,
-                'UnitPrice' => $val->UnitPrice,
-                'currency_id' => $val->currency_id,
-                'ExchangeRate' => $val->ExchangeRate,
-                'Qty' => $val->Qty,
-                'TotalPrice' => $val->TotalPrice,
-                'country_id' => $val->country_id,
-                'itemType_id' => $val->itemType_id,
-                'IsTaxExempted' => $val->IsTaxExempted,
-                'IsTaxExemptedCO' => $val->IsTaxExemptedCO,
-            ]);
-        }
-    
-        $products = SpecificProduct::where('user_id', Auth::user()->id)->get();
-        foreach ($products as $val) {
-            ProposalSpecificProduct::create([
-                'user_id' => $val->user_id,
-                'profile_id' => $val->profile_id,
-                'status_id' => $val->status_id,
-                'Description' => $val->Description,
-                'proposalHsCode_id' => $val->proposalHsCode_id,
-                'firstHsCode_id' => $val->firstHsCode_id,
-                'hsCode_id' => $val->hsCode_id,
-                'UnitPrice' => $val->UnitPrice,
-                'Qty' => $val->Qty,
-                'Unit' => $val->unit,
-            ]);
-        }
-        Alert::success('Your profile/ve been submitted');
-        return redirect('/home');
+            ProposalEmploymentPlan::where('user_id', Auth::user()->id)
+                                ->update([
+                                'localYear1'=>$request->yearMM1,
+                                'foreignYear1'=>$request->yearFor1,
+                                'localYear2'=>$request->yearMM2,
+                                'foreignYear2'=>$request->yearFor2,
+                                'localYear3'=>$request->yearMM3,
+                                'foreignYear3'=>$request->yearFor3,
+                                'localYear4'=>$request->yearMM4,
+                                'foreignYear4'=>$request->yearFor4,
+                                'localYear5'=>$request->yearMM5,
+                                'foreignYear5'=>$request->yearFor5,
+                                'localYear6'=>$request->yearMM6,
+                                'foreignYear6'=>$request->yearFor6,
+                                'localYear7'=>$request->yearMM7,
+                                'foreignYear7'=>$request->yearFor7,
+                                'localYear8'=>$request->yearMM8,
+                                'foreignYear8'=>$request->yearFor8,
+                                'localYear9'=>$request->yearMM9,
+                                'foreignYear9'=>$request->yearFor9,
+                                'localYear10'=>$request->yearMM10,
+                                'foreignYear10'=>$request->yearFor10
+                        ]);
+            // store attachments
+            $att = NULL;
+            $fileSize = NULL;
+        
+            $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
+            $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
+            $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
+            $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
+            $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
+            $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
+            $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
+            $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
+            $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
+            $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
+            $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
+            $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
+            $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
+            $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
+            $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
+            $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
+            $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
+            $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
+            $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
+            $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
+            $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
+            $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
+            $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
+
+            $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
+            $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
+            $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
+            $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
+            $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
+
+
+            $this->saveOtherAttachments('addLicenseAtt', $att, $fileSize, 'license', $request, $profile);
+            $this->saveOtherAttachments('addContractAtt', $att, $fileSize, 'contract', $request, $profile);
+            $this->saveOtherAttachments('addOtherAtt', $att, $fileSize, 'other', $request, $profile);
+
+            Alert::success('Your profile/ve been submitted');
+            return redirect('/home');
 
         }else if($request->btnDraft){
             // dd($request->all());
@@ -808,141 +719,250 @@ class ProfileController extends Controller
                                 'rofi'=>$request->rofi,
                             ]);
             
-        PermitLand::where('user_id',Auth::user()->id)
-                    ->update([
-                                'LandName' => $request->permitLand,
-                            ]);   
-        //proposal capital
-        ProposalCapital::where('user_id',Auth::user()->id)
+            PermitLand::where('user_id',Auth::user()->id)
                         ->update([
-                        'currency_id' =>$request->currencyCapital,
-                        'ForeignCapitalAmount'=> $request->ForeignCapitalAmount,
-                        'ApproveInvestAmountUSD'=> $request->contributionUSD,
-                        'ApproveInvestAmountMMK'=> $request->contributionMMK,
-                        'TotalApproveAmount'=> $request->approveAmount,
-                        'cashLocal'=> $request->cashLocal,
-                        'cashForeign'=> $request->cashForeign,
-                        'loanLocal'=> $request->loanLocal,
-                        'loanForeign'=> $request->loanForeign,
-                        'cashMMK'=> $request->cashMMK,
-                        'cashUSD'=> $request->cashUSD,
-                        'machineMMK'=> $request->machineMMK,
-                        'machineUSD'=> $request->machineUSD,
-                        'rawMMK'=> $request->rawMMK,
-                        'rawUSD'=> $request->rawUSD,
-                        'constructionMMK'=> $request->constructionMMK,
-                        'constructionUSD'=> $request->constructionUSD,
-                        'vehicleMMK'=> $request->vehicleMMK,
-                        'vehicleUSD'=> $request->vehicleUSD,
-                        'buildingMMK'=> $request->buildingMMK,
-                        'buildingUSD'=> $request->buildingUSD,
-                        'furnitureMMK'=> $request->furnitureMMK,
-                        'furnitureUSD'=> $request->furnitureUSD,
-                        'intellectualUSD'=> $request->intellectualUSD,
-                        'intellectualMMK'=> $request->intellectualMMK,
-                        
-                        'cashTotal'=> $request->cashTotal,
-                        'machineTotal'=> $request->machineTotal,
-                        'constructionTotal'=> $request->constructionTotal,
-                        'vehicleTotal'=> $request->vehicleTotal,
-                        'rawTotal'=> $request->rawTotal,
-                        'buildingTotal'=> $request->buildingTotal,
-                        'furnitureTotal'=> $request->furnitureTotal,
-                        'intellectualTotal'=> $request->intellectualTotal,
-                        
-            ]);
-       
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $otherCapital=OtherProposalCapital::where('profile_id',$profile->id)->get();
-        
-        if($otherCapital){
-            foreach ($otherCapital as  $result) {
-                $otherMMK='otherCapitalMMK'.$result->id;
-                $OtherUSD='otherCapitalUSD'.$result->id;
-                $OtherTotal='otherCapitalTotal'.$result->id;
-                $result->update([
-                    'otherMMK'=> $request->$otherMMK,
-                    'otherUSD'=> $request->$OtherUSD,
-                    'otherTotal'=> $request->$OtherTotal
-                ]);
-            };
-        }
-
-        if($request->otherDescription){
-                foreach ($request->otherDescription as $key => $otherDescription) {
-                    OtherProposalCapital::create([
-                        "profile_id" => $profile->id,
-                        'description'=> $otherDescription,
-                        'otherMMK'=> $request->otherMMK[$key],
-                        'otherUSD'=> $request->otherUSD[$key],
-                        'otherTotal'=> $request->otherTotal[$key],
-                ]);
-            }
-        }
-    
-        ProposalEmploymentPlan::where('user_id',Auth::user()->id)
+                                    'LandName' => $request->permitLand,
+                                ]);   
+            //proposal capital
+            ProposalCapital::where('user_id',Auth::user()->id)
                             ->update([
-                            'localYear1'=>$request->yearMM1,
-                            'foreignYear1'=>$request->yearFor1,
-                            'localYear2'=>$request->yearMM2,
-                            'foreignYear2'=>$request->yearFor2,
-                            'localYear3'=>$request->yearMM3,
-                            'foreignYear3'=>$request->yearFor3,
-                            'localYear4'=>$request->yearMM4,
-                            'foreignYear4'=>$request->yearFor4,
-                            'localYear5'=>$request->yearMM5,
-                            'foreignYear5'=>$request->yearFor5,
-                            'localYear6'=>$request->yearMM6,
-                            'foreignYear6'=>$request->yearFor6,
-                            'localYear7'=>$request->yearMM7,
-                            'foreignYear7'=>$request->yearFor7,
-                            'localYear8'=>$request->yearMM8,
-                            'foreignYear8'=>$request->yearFor8,
-                            'localYear9'=>$request->yearMM9,
-                            'foreignYear9'=>$request->yearFor9,
-                            'localYear10'=>$request->yearMM10,
-                            'foreignYear10'=>$request->yearFor10
+                            'TotalInvestmentAmount' => $request->TotalInvestmentAmount,
+                            'total_currency_id' => $request->total_currency_id,
+                            'ForeignCapitalAmount'=> $request->ForeignCapitalAmount,
+                            'foreign_currency_id' => $request->foreign_currency_id,
+                            'LocalCapitalAmount' => $request->LocalCapitalAmount,
+                            'local_currency_id' => $request->local_currency_id,
+
+                            'totalMMK' => $request->totalMMK,
+                            'totalUSD' => $request->totalUSD,
+
+
+                            'cashLocal'=> $request->cashLocal,
+                            'cashForeign'=> $request->cashForeign,
+                            'loanLocal'=> $request->loanLocal,
+                            'loanForeign'=> $request->loanForeign,
+                            'cashMMK'=> $request->cashMMK,
+                            'cashUSD'=> $request->cashUSD,
+                            'machineMMK'=> $request->machineMMK,
+                            'machineUSD'=> $request->machineUSD,
+                            'rawMMK'=> $request->rawMMK,
+                            'rawUSD'=> $request->rawUSD,
+                            'constructionMMK'=> $request->constructionMMK,
+                            'constructionUSD'=> $request->constructionUSD,
+                            'vehicleMMK'=> $request->vehicleMMK,
+                            'vehicleUSD'=> $request->vehicleUSD,
+                            'buildingMMK'=> $request->buildingMMK,
+                            'buildingUSD'=> $request->buildingUSD,
+                            'furnitureMMK'=> $request->furnitureMMK,
+                            'furnitureUSD'=> $request->furnitureUSD,
+                            'intellectualUSD'=> $request->intellectualUSD,
+                            'intellectualMMK'=> $request->intellectualMMK
+                            
+                ]);
+
+            $profile=Profile::where('user_id',Auth::user()->id)->first();
+            // dd($profile);
+            $otherCapital=OtherProposalCapital::where('profile_id',$profile->id)->get();
+        
+            if($otherCapital){
+                foreach ($otherCapital as  $result) {
+                    $otherMMK='otherCapitalMMK'.$result->id;
+                    $OtherUSD='otherCapitalUSD'.$result->id;
+                    $OtherTotal='otherCapitalTotal'.$result->id;
+                    $result->update([
+                        'otherMMK'=> $request->$otherMMK,
+                        'otherUSD'=> $request->$OtherUSD,
+                        'otherTotal'=> $request->$OtherTotal
                     ]);
-        // store attachments
-        $att = NULL;
-        $fileSize = NULL;
+                };
+            }
+
+            if($request->otherDescription){
+                    foreach ($request->otherDescription as $key => $otherDescription) {
+                        OtherProposalCapital::create([
+                            "profile_id" => $profile->id,
+                            'description'=> $otherDescription,
+                            'otherMMK'=> $request->otherMMK[$key],
+                            'otherUSD'=> $request->otherUSD[$key],
+                            // 'otherTotal'=> $request->otherTotal[$key],
+                    ]);
+                }
+            }
     
-        $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
-        $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
-        $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
-        $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
-        $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
-        $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
-        $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
-        $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
-        $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
-        $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
-        $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
-        $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
-        $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
-        $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
-        $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
-        $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
-        $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
-        $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
-        $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
-        $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
-        $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
-        $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
-        $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
+            ProposalEmploymentPlan::where('user_id', Auth::user()->id)
+                                ->update([
+                                'localYear1'=>$request->yearMM1,
+                                'foreignYear1'=>$request->yearFor1,
+                                'localYear2'=>$request->yearMM2,
+                                'foreignYear2'=>$request->yearFor2,
+                                'localYear3'=>$request->yearMM3,
+                                'foreignYear3'=>$request->yearFor3,
+                                'localYear4'=>$request->yearMM4,
+                                'foreignYear4'=>$request->yearFor4,
+                                'localYear5'=>$request->yearMM5,
+                                'foreignYear5'=>$request->yearFor5,
+                                'localYear6'=>$request->yearMM6,
+                                'foreignYear6'=>$request->yearFor6,
+                                'localYear7'=>$request->yearMM7,
+                                'foreignYear7'=>$request->yearFor7,
+                                'localYear8'=>$request->yearMM8,
+                                'foreignYear8'=>$request->yearFor8,
+                                'localYear9'=>$request->yearMM9,
+                                'foreignYear9'=>$request->yearFor9,
+                                'localYear10'=>$request->yearMM10,
+                                'foreignYear10'=>$request->yearFor10
+                        ]);
+            // store attachments
+            $att = NULL;
+            $fileSize = NULL;
+        
+            $this->saveProfileAttachment('permit_attach', $att, $fileSize, 1, $request, $profile);
+            $this->saveProfileAttachment('land_evidence_attach', $att, $fileSize, 2, $request, $profile);
+            $this->saveProfileAttachment('investment_plan_attach', $att, $fileSize, 3, $request, $profile);
+            $this->saveProfileAttachment('investment_plan_approved_attach', $att, $fileSize, 4, $request, $profile);
+            $this->saveProfileAttachment('machinery_list_attach', $att, $fileSize, 5, $request, $profile);
+            $this->saveProfileAttachment('amend_machinery_list_attach', $att, $fileSize, 6, $request, $profile);
+            $this->saveProfileAttachment('updated_machinery_list_attach', $att, $fileSize, 7, $request, $profile);
+            $this->saveProfileAttachment('balance_machinery_list_attach', $att, $fileSize, 8, $request, $profile);
+            $this->saveProfileAttachment('raw_list_attach', $att, $fileSize, 9, $request, $profile);
+            $this->saveProfileAttachment('amend_raw_list_attach', $att, $fileSize, 10, $request, $profile);
+            $this->saveProfileAttachment('updated_raw_list_attach', $att, $fileSize, 11, $request, $profile);
+            $this->saveProfileAttachment('balance_raw_list_attach', $att, $fileSize, 12, $request, $profile);
+            $this->saveProfileAttachment('construction_list_attach', $att, $fileSize, 13, $request, $profile);
+            $this->saveProfileAttachment('amend_constrction_list_attach', $att, $fileSize, 14, $request, $profile);
+            $this->saveProfileAttachment('updated_construction_list_attach', $att, $fileSize, 15, $request, $profile);
+            $this->saveProfileAttachment('balance_construction_list_attach', $att, $fileSize, 16, $request, $profile);
+            $this->saveProfileAttachment('commencement_date_attach', $att, $fileSize, 17, $request, $profile);
+            $this->saveProfileAttachment('construction_extension_attach', $att, $fileSize, 18, $request, $profile);
+            $this->saveProfileAttachment('updated_quarterly_report_attach', $att, $fileSize, 19, $request, $profile);
+            $this->saveProfileAttachment('temporary_suspension_attach', $att, $fileSize, 20, $request, $profile);
+            $this->saveProfileAttachment('employment_list_attach', $att, $fileSize, 21, $request, $profile);
+            $this->saveProfileAttachment('increased_employment_list_attach', $att, $fileSize, 22, $request, $profile);
+            $this->saveProfileAttachment('appointed_employment_list_attach', $att, $fileSize, 23, $request, $profile);
 
-        $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
-        $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
-        $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
-        $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
-        $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
+            $this->saveProfileAttachment('land_lease_agreement_attach', $att, $fileSize, 24, $request, $profile);
+            $this->saveProfileAttachment('product_sharing_contract_attach', $att, $fileSize, 25, $request, $profile);
+            $this->saveProfileAttachment('joint_venture_agreement_attach', $att, $fileSize, 26, $request, $profile);
+            $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
+            $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
 
 
-        Alert::success('Your profile/ve been updated');
-        return redirect('/profile');
+            $this->saveOtherAttachments('addLicenseAtt', $att, $fileSize, 'license', $request, $profile);
+            $this->saveOtherAttachments('addContractAtt', $att, $fileSize, 'contract', $request, $profile);
+            $this->saveOtherAttachments('addOtherAtt', $att, $fileSize, 'other', $request, $profile);
+
+
+
+            Alert::success('Your profile/ve been updated');
+            return redirect('/profile');
         }
 
     }
+
+    public function saveOtherAttachments($name, $att, $fileSize, $group, $request, $profile)
+    {
+        // dd($request->all());
+        // dd($name, $att, $fileSize, $group);
+        $attach = $request->$name;
+        // dd($attach);
+
+        if(array_key_exists('attach', $attach[0])){
+            // dd($attach);
+
+            foreach ($attach as $key => $value) {
+                // dd($value['attach']);
+                $additional_attachment = ProfileAdditionalAttachment::where('description', $value['desc'])
+                                    ->where('profile_id', $profile->id)->first();
+                // dd($additional_attachment);
+
+                $attach = $value['attach'];
+                $attach = $this->storeAttachments($attach);
+                $fileSize = $attach->fileSize;
+                $att = $attach->attachPath;
+                $this->createAdditionalAttach($value['desc'], $att, $fileSize, $group, $profile->id);
+                
+            }
+
+        }
+    }
+
+    public function deleteProfileAtt($id)
+    {
+        $additional_attachment = ProfileAdditionalAttachment::findOrFail($id);
+        $file = public_path() . $additional_attachment->file_path;
+        if (File::exists($file)){
+            File::delete($file);
+        }
+        $additional_attachment->delete();
+
+        return back();
+    }
+
+    public function createAdditionalAttach($desc, $path, $fileSize, $group, $profile_id)
+    {
+        if($path !=null && $fileSize !=null){
+            // dd($desc, $path, $fileSize, $group, $profile_id);
+            ProfileAdditionalAttachment::create([
+                'profile_id' => $profile_id,
+                'user_id' => auth()->user()->id,
+                'description' => $desc,
+                'file_path' => $path,
+                'file_size' => $fileSize,
+                'group' => $group
+            ]);
+        }
+    }
+
+    public function saveProfileAttachment($name, $att, $fileSize, $descId, $request, $profile){
+        if($request->file($name)){
+            $profileAtt=ProfileAttatchment::where('profile_attach_description_id', $descId)
+                        ->where('profile_id', $profile->id)->first();
+
+            $attach = $request->file($name);
+            // dd($attach->getClientOriginalExtension());
+            $attach = $this->storeAttachments($attach);
+            $fileSize = $attach->fileSize;
+            $att = $attach->attachPath;
+
+            if($profileAtt){
+                $file = public_path() . $profileAtt->FilePath;
+                if (File::exists($file))
+                    unlink($file);
+                $profileAtt->update([
+                    'FilePath' => $att,
+                    'FileSize' => $fileSize,
+                ]);
+            }else{
+                $this->createAttach($att, $fileSize, $descId, $profile->id);
+            }
+        }
+    }
+
+    public function storeAttachments($attach)
+    {
+        $path =  public_path() . '/profile_attach/';
+        $name =  Str::random(40) . 'profile_attach' . time() . '.' . $attach->getClientOriginalExtension();
+        $attach->move($path, $name);
+        $this->attachPath ='/profile_attach/' . $name;
+        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3) . ' MB';
+        // dd($this);
+        return $this;
+    }
+
+    public function createAttach($path, $filesize, $desc_id, $profile_id)
+    {
+        // dd($path, $filesize);
+        if($path !=null && $filesize !=null){
+            ProfileAttatchment::create([
+                'profile_id' => $profile_id,
+                'user_id' => auth()->user()->id,
+                'profile_attach_description_id' => $desc_id,
+                'FilePath' => $path,
+                'FileSize' => $filesize,
+            ]);
+        }
+    }
+    
 
     public function otherCapitalDelete($id){
         $other=OtherProposalCapital::find($id);
@@ -2161,7 +2181,7 @@ class ProfileController extends Controller
                 ]); 
 
             }
-           
+        
         }
     }
 
@@ -2189,48 +2209,7 @@ class ProfileController extends Controller
             'appointedLabour' => $appointeLabour,
         ]);
     }
-    public function storeAttachments($attach)
-    {
-        $path =  public_path() . '/profile_attach/';
-        $name =  Str::random(40) . 'profile_attach' . time() . '.' . $attach->getClientOriginalExtension();
-        $attach->move($path, $name);
-        $this->attachPath ='/profile_attach/' . $name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3) . ' MB';
-        return $this;
-    }
-    public function createAttach($path,$filesize,$desc_id,$profile_id)
-    {
-        if($path !=null && $filesize !=null){
-            ProfileAttatchment::create([
-                'profile_id' => $profile_id,
-                'attach_description_id' => $desc_id,
-                'FilePath' => $path,
-                'FileSize' => $filesize,
-            ]);
-        }
-    }
-    public function saveProfileAttachment($name, $att, $fileSize, $descId, $request, $profile){
-        dd($request->file($name));
-        if($request->file($name)){
-            $profileAtt=ProfileAttatchment::where('profile_attach_description_id', $descId)
-                        ->where('profile_id', $profile->id)->first();
-            $attach = $request->file($name);
-            $attach = $this->storeAttachments($attach);
-            $fileSize = $attach->fileSize;
-            $att = $attach->attachPath;
-            if($profileAtt){
-                $file = public_path() . $profileAtt->FilePath;
-                if (File::exists($file))
-                    unlink($file);
-                $profileAtt->update([
-                    'FilePath' => $att,
-                    'FileSize' => $fileSize,
-                ]);
-            }else{
-                $this->createAttach($att,$fileSize,$descId,$profile->id);
-            }
-        }
-    }
+    
     
     public function getDistrict(Request $request)
     {

@@ -43,14 +43,12 @@
 	/* Style the tab content */
 	.tabcontent {
 		display: none;
-	  
 		-webkit-animation: fadeEffect 1s;
 		animation: fadeEffect 1s;
 	}
 
 	.tabcontentHead {
 		display: none;
-	  
 		-webkit-animation: fadeEffect 1s;
 		animation: fadeEffect 1s;
 	}
@@ -338,7 +336,7 @@
 				<div id="profile" class="tabcontent" style="display: block;">
 					<div class="container">
 
-						<div class="mt-3 ">
+						<div class="mt-3">
 								<h5 class="">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</h5> 
 
 								<div class="form-check form-check-inline">
@@ -1995,7 +1993,10 @@
 								<div class="col-6">
 									<div class="row mt-3">
 										<div class="col-md-9">
-											<label for=""><span class="eng">{{$val->attach_description->nameMM}}</span><span class="mm">{{$val->attach_description->nameMM}}</span></label>
+											<label for="">
+												{{-- <span class="eng">{{$val->attach_description->nameMM}}</span> --}}
+												{{-- <span class="mm">{{$val->attach_description->nameMM}}</span> --}}
+											</label>
 										</div>
 										<div class="col-md-3">
 											<a href="{{ asset('public/'.$val->FilePath) }}" class="btn btn-primary ">View</a>             

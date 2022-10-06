@@ -121,7 +121,7 @@ class ProposalController extends Controller
         $position=$request->position;
         $proposalEmp = ProposalEmployee::where('user_id', Auth::user()->id)
             ->where('position_id', $position)->delete();
-   
+
         $foreignInc = LabourIncreaseOpening::where('user_id', Auth::user()->id)
             ->where('position_id', $position)->delete();
 

@@ -63,10 +63,6 @@ class Profile extends Model
     {
         return $this->hasOne(PermitLand::class, 'profile_id', 'id');
     }
-    public function profile_attaches()
-    {
-        return $this->hasMany(ProfileAttatchment::class, 'profile_id', 'id');
-    }
     public function other_capital()
     {
         return $this->hasMany(OtherProposalCapital::class, 'profile_id', 'id');
@@ -96,4 +92,13 @@ class Profile extends Model
         return $this->hasMany(ProposalInvPeriod::class, 'profile_id', 'id');
     }
 
+    public function profile_attaches()
+    {
+        return $this->hasMany(ProfileAttatchment::class, 'profile_id', 'id');
+    }
+
+    public function profile_additional_attaches()
+    {
+        return $this->hasMany(ProfileAdditionalAttachment::class, 'profile_id', 'id');
+    }
 }

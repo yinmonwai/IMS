@@ -69,7 +69,6 @@ $(document).ready(function () {
                 $(".mmPermit").html(mmPermit);
                 $(".mmIncrease").html(mmIncrease);
                 $(".mmOverallTotal").html(mmTotal+mmIncrease);
-                $('#yearMM10').val(mmTotal);
                 $(".mmPermitLeft").html((mmTotal+mmIncrease)-mmPermit);
                 $('#localTotal').val(mmTotal);
             
@@ -78,7 +77,6 @@ $(document).ready(function () {
                 $(".forPermit").html(forPermit);
                 $(".forIncrease").html(forIncrease);
                 $(".forOverallTotal").html(forTotal+forIncrease);
-                $('#yearFor10').val(forTotal);
                 $(".forPermitLeft").html((forTotal+forIncrease)-forPermit);
                 $('#foreignTotal').val(forTotal);
                 
@@ -157,57 +155,57 @@ $(document).ready(function () {
             $("#error").addClass("alert alert-danger alert-dismissible fade show");
             $("#error").append('<li> Permitted List cannot be greater than Original List</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>');
         }
-       else {
-        var data = {
-            position: $(".position").val(),
-            "Qty[1]": mmQty,
-            "Currency[1]": $(".mmCurrency").val(),
-            "Amount[1]": mmAmount,
-            "PermitList[1]": mmPermitList,
-            "Qty[2]": forQty,
-            "Currency[2]": $(".forCurrency").val(),
-            "Amount[2]": forAmount,
-            "PermitList[2]": forPermitList,
-            'IncreaseList[1]':mmIncList,
-            'IncreaseList[2]':forIncList,
-        };
-        console.log(data);
-        $.ajaxSetup({
-            headers: {
-                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-            },
-        });
-        $.ajax({
-            type: "post",
-            url: empAdd,
-            data: data,
-            dataType: "json",
-            success: function (response) {
-                
-                if (response.status == 400) {
-                    $("#error").html("");
-                    $("#error").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, err_values) {
-                        $("#error").append("<li>" + err_values + "</li>");
-                    });
-                } 
-                else if (response.status == 300) {
-                    $("#error").html("");
-                    $("#error").addClass("alert alert-danger");
-                    $("#error").append("<li>" + response.errors + "</li>");
-                } 
-                else {
-                    $("#error").html("");
-                    alert(response.message);
-                    $("#emp_list").modal("hide");
-                    $("#emp_list").find("input").val("");
-                    fetchEmployee();
-                }
-            },
-            error: function (response) {
-                console.log(response);
-            },
-        });
-      }
+        else {
+            var data = {
+                position: $(".position").val(),
+                "Qty[1]": mmQty,
+                "Currency[1]": $(".mmCurrency").val(),
+                "Amount[1]": mmAmount,
+                "PermitList[1]": mmPermitList,
+                "Qty[2]": forQty,
+                "Currency[2]": $(".forCurrency").val(),
+                "Amount[2]": forAmount,
+                "PermitList[2]": forPermitList,
+                'IncreaseList[1]':mmIncList,
+                'IncreaseList[2]':forIncList,
+            };
+            console.log(data);
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                },
+            });
+            $.ajax({
+                type: "post",
+                url: empAdd,
+                data: data,
+                dataType: "json",
+                success: function (response) {
+                    
+                    if (response.status == 400) {
+                        $("#error").html("");
+                        $("#error").addClass("alert alert-danger");
+                        $.each(response.errors, function (key, err_values) {
+                            $("#error").append("<li>" + err_values + "</li>");
+                        });
+                    } 
+                    else if (response.status == 300) {
+                        $("#error").html("");
+                        $("#error").addClass("alert alert-danger");
+                        $("#error").append("<li>" + response.errors + "</li>");
+                    } 
+                    else {
+                        $("#error").html("");
+                        alert(response.message);
+                        $("#emp_list").modal("hide");
+                        $("#emp_list").find("input").val("");
+                        fetchEmployee();
+                    }
+                },
+                error: function (response) {
+                    console.log(response);
+                },
+            });
+        }
     });
 });

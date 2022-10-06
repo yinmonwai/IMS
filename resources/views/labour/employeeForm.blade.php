@@ -153,7 +153,9 @@ $resignAttach = $isEdit ? $detail->CompanyResignAttach : "";
             </select>
         </div>
         @if(!$isOpening)
+       
         <x-employee.employee-form-input-field labelEng="Arrival Date" labelMM="မြန်မာနိုင်ငံသို့ရောက်ရှိသည့်နေ့" type="date" id="arrivalDate" name="arrivalDate" :value="$arrivalDate" />
+        <span class="text-danger text-end fw-bold"  id="date_vili"></span>
         @endif
         @if($isOpening)
         <div class="col-md-6">
@@ -529,6 +531,7 @@ $resignAttach = $isEdit ? $detail->CompanyResignAttach : "";
         <x-employee.employee-form-input-field labelEng="Passport Copy (Including Final Arrival Date)" labelMM="နိုင်ငံကူးလက်မှတ် မိတ္တူ (နောက်ဆုံးရောက်ရှိသည့်နေ့ ကိုပါပူးတွဲတင်ပြရမည်)"  type="file" accept="application/pdf" id="passport-attach" name="passport_attach" :required="$isEdit ? false : true" />
     </x-employee.employee-form-input-fields-layout>
     @endif
+    
     <div class="mt-5 d-flex justify-content-end">
         <button type="submit" class="btn btn-green" id="submitBtn">Save Draft</button>
         {{-- <a href="{{$isOpening ? url('applyOpeningLabour') : url('applyLabour', 1)}}" class="ms-3 btn btn-outline-danger">Back</a> --}}
@@ -663,10 +666,11 @@ $(document).ready(function () {
         var noOfmonths = (year * 12) + month;
         // console.log(noOfmonths);
         dt = new Date(document.getElementById('workDurationFrom').value);
-        // console.log(dt);
+        console.log(dt);
         dt.setMonth(dt.getMonth() + noOfmonths);
         dt.setDate(dt.getDate() + day);
         dt.setDate(dt.getDate() - 1)
+        console.log(dt);
         $('#workDurationTo').val(dt.toISOString().split('T')[0]);
         
     }); 
@@ -700,6 +704,34 @@ $(document).ready(function () {
 @endif
 </script>
 <script>
+    $('#arrivalDate').on('input', function() {
+        var arriveDate = new Date($('#arrivalDate').val());
+        arriveDate.setDate(arriveDate.getDate() + 30);
+        let limitedDate = arriveDate.toISOString().split('T')[0]
+        console.log(limitedDate);
+    
+        var d = new Date();
+        var currentMonth = String(d.getMonth()).padStart(2, '0');
+        var currentDay = String(d.getDate()).padStart(2, '0');
 
+        var currentYear = d.getFullYear();
+        var currentDate = currentYear + '-'+ currentMonth + '-'+ currentDay;
+        console.log(currentDate);
+
+        if ( currentDate < limitedDate) {
+            console.log('larger than the current Date.');
+            let largerText = "Current date can't be more then limited date.";
+            $('#date_vili').html(largerText);
+            
+        }else{
+            console.log('smaller than the current date');
+            $('#date_vili').html('');
+        }
+        
+    
+       
+       
+       
+    })
 </script>
 @endsection
