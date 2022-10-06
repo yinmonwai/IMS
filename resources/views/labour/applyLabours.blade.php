@@ -22,7 +22,7 @@
             
                 <strong> <br/> &nbsp; &nbsp; &nbsp; &nbsp;
                 <span class="mm "> ဥက္ကဋ္ဌ</span>
-                
+                 
                 <span class="eng">Chairman </span>
 
                 <br/> &nbsp; &nbsp; &nbsp; &nbsp;
@@ -32,8 +32,8 @@
             </strong>
         </p><br>
         <p> &nbsp; &nbsp; &nbsp; &nbsp;
-            <span class="eng mr-5">Subject:</span>
-            <span class="mm mr-5">အကြောင်းအရာ။</span>
+            <span class="eng" style="padding-right: 80px;">Subject:</span>
+            <span class="mm" style="padding-right: 80px;">အကြောင်းအရာ။</span>
 
             <span class="eng"><b>Applying for permission to appoint foreign experts</b></span>
             <span class="mm"><b> နိုင်ငံခြားသားကျွမ်းကျင်သူ ခန့်အပ်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>

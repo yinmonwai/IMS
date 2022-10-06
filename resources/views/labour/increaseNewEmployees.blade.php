@@ -8,12 +8,14 @@
     <div id="headers-section" class="mx-auto" style="width: 90%;">
         
         <div class="d-flex justify-content-between">
-            <h4 class="text-secondary fw-bold"><span class="eng">Increase  Employement</span><span class="mm">ဝန်ထမ်းတိုးမြှင့်ခြင်း</span
-        ></h4>
+            <h4 class="text-secondary fw-bold"><span class="eng">Increase  Employement</span><span class="mm">ဝန်ထမ်းတိုးမြှင့်ခြင်း</span></h4>
             <p class="fw-bold">BO17</p>
         </div>
-        <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
-        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+
+        <p class="mt-5 ">
+            <span class="mm">သို့</span><span class="eng">To </span>
+             <strong> <br/><br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br/> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <p class="mt-5" style="padding-left:30px;"><span class="eng" style="padding-right: 80px;">Subject:</span><span class="mm" style="padding-right: 80px;">အကြောင်းအရာ။</span>
               <span class="eng"><b>Applying for an increase in the number of employee included in the proposal</b></span>
               <span class="mm"><b>အဆိုပြုချက်ပါ ဝန်ထမ်းအင်အား တိုးမြှင့်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>
         </p>
@@ -21,7 +23,7 @@
         <p class="mt-3 fst-italic mm">ကျွန်တော်/ကျွန်မသည် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ ၅၁ (က) နှင့် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေ ၂၀၆ တို့အရ နိုင်ငံခြားသားကျွမ်းကျင်သူ အလုပ်လုပ်ခွင့်ကို အောက်ပါအချက်
             အလက်များကို ဖော်ပြ၍ လျှောက်ထားအပ်ပါသည်-</p> --}}
     </div>
-    <div id="headers-section" class=" bg-light ms-5 p-2" style="width: 1200px;">
+    <div id="headers-section" class=" bg-light ms-5 p-2" style="width: 95%">
             
             <div>
                 <p class="mb-1 fw-bold text-secondary">
