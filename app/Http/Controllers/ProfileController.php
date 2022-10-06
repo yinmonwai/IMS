@@ -76,6 +76,7 @@ use App\Models\User;
 use App\Models\ProposalLandRightAndArea;
 use App\Models\WorkPermitDuration;
 
+
 class ProfileController extends Controller
 {
     /**
@@ -85,6 +86,7 @@ class ProfileController extends Controller
      */
     public function index()
     {
+
         $user=User::find(Auth::user()->id);
         $profile= Profile::where('user_id',$user->id)->first();
         // dd($profile);
@@ -144,6 +146,8 @@ class ProfileController extends Controller
         $ownerTypes = OwnerType::all();
         $attachFile = ProfileAttachDescription::where('group', 0)->get();
         $attachFileOne = ProfileAttachDescription::where('group', 1)->get();
+        $foreignCurrency = Currency::where('id', 1)->first();
+        $localCurrency = Currency::where('id', 2)->first();
 
         $additional_license_attaches = ProfileAdditionalAttachment::where('group', 'license')->get();
         $additional_contract_attaches = ProfileAdditionalAttachment::where('group', 'contract')->get();
