@@ -171,10 +171,10 @@ $(document).ready(function () {
                 e.preventDefault();
                 let formData=new FormData($('#addAppointedLabour')[0]);
                 $.ajaxSetup({
-								headers: {
-									'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-								}
-							});
+					headers: {
+						'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+					}
+				});
 				$.ajax({
 					type: "post",
 					url: addAppointedEmployee,
@@ -193,7 +193,7 @@ $(document).ready(function () {
 							$('#errorAppointedLabour').html("");
                             $('#errorAppointedLabour').removeClass("alert alert-danger");
 							$('#appointed_list').modal("hide");
-                             getAppointedEmpList();
+                            getAppointedEmpList();
 							alert(response.message);
 							$('#appointed_list').find("input").val("");
 							$('#appointed_list').find("select").val("");

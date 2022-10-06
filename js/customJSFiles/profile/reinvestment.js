@@ -83,15 +83,12 @@ $(document).ready(function () {
                             taxIncentiveProfit = item.TaxIncentiveProfit +Tcurrency;
                         }
                         $('#reinvestTbody').append('<tr>\
-                               <td>'+item.BudgetYear+'</td>\
-                               <td>'+item.ReinvestBudgetYear+'('+item.FromDate+' မှ '+item.ToDate+' အထိ)</td>\
-                               <td>'+item.Profit+Rcurrency+'</td>\
-                               <td>'+approvedYear+'</td>\
-                               <td>'+taxIncentiveYear+'</td>\
-                               <td>'+taxIncentiveProfit+'</td>\
-                               <td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                           </tr>');
-                   });
+                                <td>'+item.BudgetYear+'</td>\
+                                <td>'+item.ReinvestBudgetYear+'('+item.FromDate+' မှ '+item.ToDate+' အထိ)</td>\
+                                <td>'+item.Profit+Rcurrency+'</td>\
+                                <td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                            </tr>');
+                    });
                 }else{
                     $('#reinvestTbody').append(noDataHTML);
                 }                

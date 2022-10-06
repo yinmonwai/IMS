@@ -1176,6 +1176,10 @@ Route::post('/blacklsit/{id}/reject', [AdminController::class, 'blacklistReject'
 Route::get('/getDistrict', [ProfileController::class, 'getDistrict'])->name('getDistrict');
 Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('getTownship');
 
+Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
+
+
+// ISIC Download
 Route::get('/IsicDownload', function(){
     $file = public_path()."/isicCode/ISIC_Code.xlsx";
     $header = array(

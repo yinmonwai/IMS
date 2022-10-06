@@ -15,7 +15,7 @@ class AddUserIdAndProfileAttachDescriptionIdToProfileAttachmentsTable extends Mi
     {
         Schema::table('profile_attatchments', function (Blueprint $table) {
             $table->integer('user_id')->nullable()->after('profile_id');
-            $table->integer('profile_attach_desciption_id')->nullable()->after('FilePath');
+            $table->integer('profile_attach_description_id')->nullable()->after('FilePath');
         });
     }
 
@@ -28,7 +28,7 @@ class AddUserIdAndProfileAttachDescriptionIdToProfileAttachmentsTable extends Mi
     {
         Schema::table('profile_attatchments', function (Blueprint $table) {
             $table->dropColumn('user_id');
-            $table->dropColumn('profile_attach_desciption_id');
+            $table->dropColumn('profile_attach_description_id');
         });
     }
 }

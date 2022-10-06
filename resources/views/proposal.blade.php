@@ -234,6 +234,9 @@
         }
     </script>
 
+    
+    {{-- {{ dd($profile->profile_attaches, $profile->profile_additional_attaches) }} --}}
+
     <div class="container">
         @if ($profile->status == 1)
             <div style="margin-top: 100px;!important">
@@ -530,10 +533,10 @@
                     {{-- {{ $profile }} --}}
                     <div id="profile" class="tabcontent" style="display: block;">
                         <div class="container">
-                            <div class="mt-3 ">
+                            <div class="mt-3">
                                 <h3 class="text-center my-4">
-                                    <span class="mm">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</span>
-                                    <span class="eng">Investor Information</span>
+                                    <span class="mm">ရင်းနှီးမြှုပ်နှံသူ/ ကမကထပြုသူ သတင်းအချက်အလက်</span>
+                                    <span class="eng">Investor/ Promoter Information</span>
                                 </h3>
                                 <div class="row">
                                     <div class="col-md-6">
@@ -541,7 +544,7 @@
                                             <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span>
                                             <span class="eng">Investor Type</span>
                                         </label>
-                                        <select class="form-select" id="investor_type" name="main_investor_type">
+                                        <select class="form-select" id="investor_type" name="main_investor_type" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             <option selected value="">Choose Investor Type</option>
                                             <option value="1" @if($profile->main_investor_type == 1) selected @endif>Individual</option>
                                             <option value="2" @if($profile->main_investor_type == 2) selected @endif>Company</option>
@@ -568,8 +571,8 @@
                                         <div class="col-12">
                                             <fieldset class="form-group">
                                                 <label>
-                                                    <span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span>
-                                                    <span class="eng">Investor Name</span>
+                                                    <span class="mm">ရင်းနှီးမြှုပ်နံသူ/ ကမကထပြုသူ အမည်</span>
+                                                    <span class="eng">Investor/ Promoter Name</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="individual_field" name="comInvestorName" value="{{ $profile->InvestorName }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -888,7 +891,7 @@
                                                         <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                                                         <span class="eng">Company Registration No</span>
                                                     </label>
-                                                    <input type="text" id="ParentRegistrationNo" class="form-control" name="ParentRegistrationNo" value="{{ $profile->ParentRegistrationNo }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" id="parentRegistrationNo" class="form-control" name="ParentRegistrationNo" value="{{ $profile->ParentRegistrationNo }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -897,7 +900,7 @@
                                                         <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
                                                         <span class="eng">Company Registration Date</span>
                                                     </label>
-                                                    <input type="date" id="company_field" class="form-control" name="parent_company_registration_date" value="{{ $profile->parent_company_registration_date }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="date" id="parentCompanyRegistrationDate" class="form-control" name="parent_company_registration_date" value="{{ $profile->parent_company_registration_date }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -922,7 +925,7 @@
                                                         <span class="mm">ဖုန်း</span>
                                                         <span class="eng">Phone/span>
                                                     </label>
-                                                    <input type="text" id="company_field" class="form-control" name="parent_company_phone" value="{{ $profile->parent_company_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" id="parentCompanyPhone" class="form-control" name="parent_company_phone" value="{{ $profile->parent_company_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -931,7 +934,7 @@
                                                         <span class="mm">ဖက်စ်</span>
                                                         <span class="eng">Fax</span>
                                                     </label>
-                                                    <input type="text" id="company_field" class="form-control" name="parent_company_fax" value="{{ $profile->parent_company_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" id="parentCompanyFax" class="form-control" name="parent_company_fax" value="{{ $profile->parent_company_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -940,7 +943,7 @@
                                                         <span class="mm">အီးမေးလ်</span>
                                                         <span class="eng">Email</span>
                                                     </label>
-                                                    <input type="text" id="company_field" class="form-control" name="parent_company_email" value="{{ $profile->parent_company_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" id="parentCompanyEmail" class="form-control" name="parent_company_email" value="{{ $profile->parent_company_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                         </div>
@@ -962,7 +965,7 @@
                                                         <span class="mm">ဝန်ကြီးဌာနအမည်</span>
                                                         <span class="eng">Ministry Name</span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_ministry_name" value="{{ $profile->parent_gov_ministry_name }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" class="form-control" id="parentMinistryName" name="parent_gov_ministry_name" value="{{ $profile->parent_gov_ministry_name }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -971,7 +974,7 @@
                                                         <span class="mm">ဖုန်း</span>
                                                         <span class="eng">Phone/span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" class="form-control" id="parentGovPhone" name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -980,7 +983,7 @@
                                                         <span class="mm">ဖက်စ်</span>
                                                         <span class="eng">Fax</span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_fax" value="{{ $profile->parent_gov_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" class="form-control" id="parentGovFax" name="parent_gov_fax" value="{{ $profile->parent_gov_fax }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -989,7 +992,7 @@
                                                         <span class="mm">အီးမေးလ်</span>
                                                         <span class="eng">Email</span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field" name="parent_gov_email" value="{{ $profile->parent_gov_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <input type="text" class="form-control" id="parentGovEmail" name="parent_gov_email" value="{{ $profile->parent_gov_email }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                         </div>
@@ -1353,72 +1356,86 @@
                     </div>
                     <div id="capital" class="tabcontent">
                         <div class="container mb-5">
-                            <h3 class="text-center "><span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span><span
-                                    class="eng">Capital</span></h3>
+                            <h3 class="text-center">
+                                <span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span>
+                                <span class="eng">Capital</span>
+                            </h3>
+                            <h5 class="my-4">
+                                <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
+                                <span class="eng">Capital Contribution</span>
+                            </h5>
                             <div class="row mt-3">
-                                <h5> <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span> <span
-                                        class="eng">Capital Contribution</span> </h5>
-                                <div class="col-4 ">
-                                    <fieldset class="form-group">
-                                        <label><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ(ဒေါ်လာသန်း)
-                                            </span><span class="eng">Total Approved Investment Amount <br> (USD in
-                                                million)</span>
-                                        </label>
-                                        <input type="text" class="form-control mt-2" id="contributionUSD"
-                                            min="0" name="contributionUSD"
-                                            value="{{ $profile->capital->ApproveInvestAmountUSD }}"
+                                <div class="col-6 row">
+                                    <div class="col-10">
+                                        <fieldset class="form-group">
+                                            <label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း)
+                                                </span><span class="eng">Total Investment Amount (In Million)</span>
+                                            </label>
+    
+                                            <input type="text" class="form-control mt-2" min="0"
+                                                name="TotalInvestmentAmount" value="{{ $profile->capital->TotalInvestmentAmount }}"
+                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-2 align-self-end">
+                                        <select class="form-control mt-2" name="total_currency_id"
                                             {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    </fieldset>
-                                </div>
-                                <div class="col-4 ">
-                                    <fieldset class="form-group">
-                                        <label><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ (ကျပ်သန်း)
-                                            </span><span class="eng">Total Approved Investment Amount <br>(MMK in
-                                                million)</span>
-                                        </label>
-                                        <input type="text" class="form-control mt-2" id="contributionMMK"
-                                            min="0" name="contributionMMK"
-                                            value="{{ $profile->capital->ApproveInvestAmountMMK }}"
-                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    </fieldset>
-                                </div>
-                                <div class="col-4 ">
-                                    <fieldset class="form-group">
-                                        <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (ဒေါ်လာသန်း)
-                                            </span><span class="eng">Foreign Capital Amount <br>(USD in million)</span>
-                                        </label>
-                                        <input type="text" class="form-control mt-2" id="" min="0"
-                                            name="ForeignCapitalAmount"
-                                            value="{{ $profile->capital->ForeignCapitalAmount }}"
-                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    </fieldset>
+                                            @foreach ($currencies as $currency)
+                                                <option value="{{ $currency->id }}"
+                                                    {{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $currency->type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row mt-2">
-                                <div class="col-6 ">
-                                    <fieldset class="form-group">
-                                        <label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ
-                                            </span><span class="eng">Total Investment Amount</span>
-                                        </label>
-
-                                        <input type="text" class="form-control mt-2" min="0"
-                                            name="approveAmount" value="{{ $profile->capital->TotalApproveAmount }}"
+                                <div class="col-6 row">
+                                    <div class="col-10">
+                                        <fieldset class="form-group">
+                                            <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
+                                                </span><span class="eng">Foreign Capital Amount (In Million)</span>
+                                            </label>
+    
+                                            <input type="text" class="form-control mt-2" min="0"
+                                                name="ForeignCapitalAmount" value="{{ $profile->capital->ForeignCapitalAmount }}"
+                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-2 align-self-end">
+                                        <select class="form-control mt-2" name="foreign_currency_id"
                                             {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    </fieldset>
+                                            @foreach ($currencies as $currency)
+                                                <option value="{{ $currency->id }}"
+                                                    {{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $currency->type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
-                                <div class="col-6">
-                                    <label><span class="mm">ငွေကြေးပုံစံ
-                                        </span><span class="eng">Currency</span>
-                                    </label>
 
-                                    <select class="form-control mt-2 capitalCurrency" name="currencyCapital"
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                        @foreach ($currencies as $currency)
-                                            <option value="{{ $currency->id }}"
-                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                {{ $currency->type }}</option>
-                                        @endforeach
-                                    </select>
+                                <div class="col-6 row">
+                                    <div class="col-10">
+                                        <fieldset class="form-group">
+                                            <label><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
+                                                </span><span class="eng">Local Capital Amount (In Million)</span>
+                                            </label>
+    
+                                            <input type="text" class="form-control mt-2" min="0"
+                                                name="LocalCapitalAmount" value="{{ $profile->capital->LocalCapitalAmount }}"
+                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-2 align-self-end">
+                                        <select class="form-control mt-2" name="local_currency_id"
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            @foreach ($currencies as $currency)
+                                                <option value="{{ $currency->id }}"
+                                                    {{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $currency->type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row mt-3">
@@ -1534,7 +1551,7 @@
                                     <table class="table table-bordered text-center mt-3">
                                         <thead>
                                             <tr>
-                                                <th style="width: 25%">
+                                                <th style="width: 50%">
                                                     <span class="mm">အမျိုးအစား</span> <span
                                                         class="eng">Categories</span>
                                                 </th>
@@ -1546,177 +1563,82 @@
                                                     <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
                                                         class="eng">Total USD Amount</span>
                                                 </th>
-                                                <th style="width: 25%">
-                                                    <span class="mm">စုစုပေါင်းပမာဏ</span> <span class="eng">Total
-                                                        Amount</span>
-                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody id="otherCapital">
                                             <tr>
                                                 <td> <span class="mm">ငွေသား </span> <span class="eng">Cash and
                                                         Equivalents</span> </td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="cashMMK" value="{{ $profile->capital->cashMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="cashUSD" value="{{ $profile->capital->cashUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class="d-flex">
-                                                    <input type="text" class="form-control " min="0"
-                                                        name="cashTotal" value="{{ $profile->capital->cashTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span
                                                         class="eng"> Machinery and Equipment</span></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="machineMMK" value="{{ $profile->capital->machineMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="machineUSD" value="{{ $profile->capital->machineUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class="d-flex"><input type="text" class="form-control "
-                                                        min="0" name="machineTotal"
-                                                        value="{{ $profile->capital->machineTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span
                                                         class="eng"> Raw Materials</span></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="rawMMK" value="{{ $profile->capital->rawMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="rawUSD" value="{{ $profile->capital->rawUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="text" class="form-control "
-                                                        min="0" name="rawTotal"
-                                                        value="{{ $profile->capital->rawTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
                                                         class="eng">Construction Materials</span> </td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="constructionMMK"
                                                         value="{{ $profile->capital->constructionMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="constructionUSD"
                                                         value="{{ $profile->capital->constructionUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="text" class="form-control "
-                                                        min="0" name="constructionTotal"
-                                                        value="{{ $profile->capital->constructionTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span
                                                         class="eng">Vehicles</span> </td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="vehicleMMK" value="{{ $profile->capital->vehicleMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="vehicleUSD" value="{{ $profile->capital->vehicleUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="text" class="form-control "
-                                                        min="0" name="vehicleTotal"
-                                                        value="{{ $profile->capital->vehicleTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span>
                                                     <span class="eng">Land and Building</span></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="buildingMMK" value="{{ $profile->capital->buildingMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="buildingUSD" value="{{ $profile->capital->buildingUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="text" class="form-control "
-                                                        min="0" name="buildingTotal"
-                                                        value="{{ $profile->capital->buildingTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
                                                         class="eng">Furniture and Fixtures</span> </td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="furnitureMMK"
                                                         value="{{ $profile->capital->furnitureMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="furnitureUSD"
                                                         value="{{ $profile->capital->furnitureUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="text" class="form-control "
-                                                        min="0" name="furnitureTotal"
-                                                        value="{{ $profile->capital->furnitureTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊
@@ -1725,29 +1647,16 @@
                                                         (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
                                                         class="eng">Value of license, intellectual property, industrial design, trade make, patent, technical know-how and etc.</span>
                                                 </td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control mmk" min="0"
                                                         name="intellectualUSD"
                                                         value="{{ $profile->capital->intellectualUSD }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td><input type="text" class="form-control " min="0"
+                                                <td><input type="text" class="form-control usd" min="0"
                                                         name="intellectualMMK"
                                                         value="{{ $profile->capital->intellectualMMK }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                <td class='d-flex'><input type="text" class="form-control "
-                                                        min="0" name="intellectualTotal"
-                                                        value="{{ $profile->capital->intellectualTotal }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                    <select class="form-control currencyCapital" style="width: 30%"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
                                             </tr>
-                                            <tr>
+                                            <tr id="other_items">
                                                 <td>
                                                     <span class="mm">အခြား</span> <span class="eng">Other
                                                         items</span>
@@ -1765,36 +1674,29 @@
                                                 @foreach ($profile->other_capital as $result)
                                                     <tr>
                                                         <td>{{ $result->description }} </td>
-                                                        <td><input type="text" class="form-control " min="0"
+                                                        <td><input type="text" class="form-control mmk" min="0"
                                                                 value="{{ $result->otherMMK }}"
                                                                 name="otherCapitalMMK{{ $result->id }}"
                                                                 {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                                                        <td><input type="text" class="form-control " min="0"
+                                                        <td class="d-flex"><input type="text" class="form-control usd" min="0"
                                                                 value="{{ $result->otherUSD }}"
                                                                 name="otherCapitalUSD{{ $result->id }}"
                                                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                        </td>
-                                                        <td class="d-flex">
-                                                            <input type="text" class="form-control " min="0"
-                                                                value="{{ $result->otherTotal }}"
-                                                                name="otherCapitalTotal{{ $result->id }}"
-                                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                            <select class="form-control currencyCapital"
-                                                                style="width: 70px;"
-                                                                {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
-                                                                @foreach ($currencies as $currency)
-                                                                    <option value="{{ $currency->id }}"
-                                                                        {{ $profile->capital->currency_id == $currency->id ? 'selected' : '' }}>
-                                                                        {{ $currency->type }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                            <a href="{{ route('otherCapitalDelete', $result->id) }}"
-                                                                onclick="return confirm('Are you sure you want to delete?')"
-                                                                class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}">Delete</a>
+                                                                <a href="{{ route('otherCapitalDelete', $result->id) }}"
+                                                                    onclick="return confirm('Are you sure you want to delete?')"
+                                                                    class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}">Delete</a>
                                                         </td>
                                                     </tr>
                                                 @endforeach
                                             @endif
+                                            <tr>
+                                                <td> <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
+                                                    <span class="eng">Total Value</span></td>
+                                                <td><input type="text" class="form-control totalMMK" min="0"
+                                                        name="totalMMK" value="{{ $profile->capital->totalMMK }}" readonly></td>
+                                                <td><input type="text" class="form-control totalUSD" min="0"
+                                                        name="totalUSD" value="{{ $profile->capital->totalUSD }}" readonly></td>
+                                            </tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -1833,7 +1735,6 @@
                                                                 <span class="mm">ချေးငွေပမာဏ</span> <span
                                                                     class="eng">Loan Amount</span>
                                                             </th>
-                                                           
                                                             <th>
                                                                 <span class="mm">အတိုးနှုန်း</span> <span
                                                                     class="eng">Interest Rate per annum</span>
@@ -1996,13 +1897,13 @@
                                                     class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
                                             <th><span class="eng">Reinvestment Profit</span><span
                                                     class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
-                                            <th><span class="eng">Tax-incentive approved budget year</span><span
+                                            {{-- <th><span class="eng">Tax-incentive approved budget year</span><span
                                                     class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span>
                                             </th>
                                             <th><span class="eng">Tax-incentive budget year</span><span
                                                     class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ</span></th>
                                             <th><span class="eng">Tax-incentive Profit</span><span
-                                                    class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th>
+                                                    class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th> --}}
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -2742,11 +2643,11 @@
                                                 class="eng"> Rent Types </span></label>
                                         <div class="col-12">
                                             {{-- <div class="form-check">
-									  <input class="form-check-input" type="radio" value="1" id="landCheck" name="rentTypeCheck">
-									  <label class="form-check-label" for="landCheck">
-									    <span class="eng">Land</span><span class="mm">မြေ</span>
-									  </label>
-									</div> --}}
+                                                <input class="form-check-input" type="radio" value="1" id="landCheck" name="rentTypeCheck">
+                                                <label class="form-check-label" for="landCheck">
+                                                    <span class="eng">Land</span><span class="mm">မြေ</span>
+                                                </label>
+                                            </div> --}}
                                             <div class="form-check">
                                                 <input class="form-check-input" type="radio" value="2"
                                                     id="buildingCheck" name="rentTypeCheck" checked>
@@ -2835,17 +2736,28 @@
                             <div class="row p-3" id="permitLandDiv">
                                 <label>
                                     <span class="mm">
-                                        Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">**
-                                            မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small>
+                                        Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ်
+                                        <small class="text-danger">
+                                            ** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **
+                                        </small>
                                     </span>
                                     <span class="eng">
-                                        Detail Information of Place(s) of Investment Project that will be doscribed on the Permit/ Endorsement If the place(s) of Investment project is carried out on more than one plot, please describe all the plot numbers in order
+                                        Detail Information of Place(s) of Investment Project that will be doscribed on the Permit/ Endorsement
+                                        <small class="text-danger">
+                                            ** If the place(s) of Investment project is carried out on more than one plot, please describe all the plot numbers in order **
+                                        </small>
                                     </span>
                                 </label>
                                 <textarea name="permitLand" class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->permit_land->LandName }}</textarea>
-                                <span class="">
-                                    <small class="text-danger">ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊
-                                        မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</small>
+                                <span class="mm">
+                                    <small class="text-danger">
+                                        ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး
+                                    </small>
+                                </span>
+                                <span class="eng">
+                                    <small class="text-danger">
+                                        Example။ No. 150, 154, 156 Myaung Ta Kar Industrial Zone, Hmawbi Township, Yangon Region
+                                    </small>
                                 </span>
                             </div>
                         </div>
@@ -3202,16 +3114,16 @@
                                                     10<sup>th</sup> Year </span>
                                             </td>
                                             <td>
-                                                <!--<input class="form-control local"  name="yearMM10" tabindex="40" type="number" value="{{ $profile->proposal_plans->localYear10 }}" {{ $profile->status == 2 ? 'disabled' : '' }}>-->
-                                                <input class="form-control" name="yearMM10" tabindex="40"
+                                                <input class="form-control local"  name="yearMM10" tabindex="40" type="number" value="{{ $profile->proposal_plans->localYear10 }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                {{-- <input class="form-control" name="yearMM10" tabindex="40"
                                                     type="number" id="yearMM10"
-                                                    value="{{ $profile->proposal_plans->localYear10 }}" disabled>
+                                                    value="{{ $profile->proposal_plans->localYear10 }}"> --}}
                                             </td>
-                                            <!--<td><input class="form-control foreign"  name="yearFor10" tabindex="43" type="number" value="{{ $profile->proposal_plans->foreignYear10 }}" {{ $profile->status == 2 ? 'disabled' : '' }}></td>-->
                                             <td>
-                                                <input class="form-control" name="yearFor10" id="yearFor10"
+                                                <input class="form-control foreign"  name="yearFor10" tabindex="43" type="number" value="{{ $profile->proposal_plans->foreignYear10 }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                {{-- <input class="form-control" name="yearFor10" id="yearFor10"
                                                     tabindex="43" type="number"
-                                                    value="{{ $profile->proposal_plans->foreignYear10 }}" disabled>
+                                                    value="{{ $profile->proposal_plans->foreignYear10 }}"> --}}
                                             </td>
                                         </tr>
                                         <tr>
@@ -3416,6 +3328,8 @@
                                 @endforeach
                             </div>
                             {{-- 23 att end --}}
+
+                            {{-- License Attachments --}}
                             <div class="attach-section">
                                 <div class="profile-attach" id="license-dynamic-attach-area">
                                     <p class="mb-1 fw-bold">
@@ -3424,10 +3338,10 @@
                                     </p>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                                            <input type="text" class="form-control" placeholder="Description" name="addLicenseAtt[][desc]">
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                                            <input type="file" class="form-control" accept="application/pdf" name="addLicenseAtt[][attach]" />
                                         </div>
                                     </div>
                                 </div>
@@ -3436,6 +3350,7 @@
                                 </div>
                             </div>
 
+                            {{-- Contract Attachments --}}
                             <div class="attach-section">
                                 <p class="fw-bold">
                                     <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ စာချုပ်များ</span>
@@ -3465,19 +3380,20 @@
                                     </p>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                                            <input type="text" class="form-control" placeholder="Description" name="addContractAtt[][desc]">
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                                            <input type="file" class="form-control" accept="application/pdf" name="addContractAtt[][attach]" />
                                         </div>
                                     </div>
                                 </div>
+
                                 <div>
                                     <button type="button" onclick="addDynamicAttach('contract-dynamic-attach-area', 'contract')" id="dynamic-attach-add-more-btn" class="btn btn-outline-green">+ Add More</button>
                                 </div>
                             </div>
 
-
+                            {{-- Other Attachments --}}
                             <div class="attach-section">
                                 <div class="profile-attach" id="other-dynamic-attach-area">
                                     <p class="mb-1 fw-bold">
@@ -3486,10 +3402,10 @@
                                     </p>
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                                            <input type="text" class="form-control" placeholder="Description" name="addOtherAtt[][desc]">
                                         </div>
                                         <div class="col-md-6">
-                                            <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                                            <input type="file" class="form-control" accept="application/pdf" name="addOtherAtt[][attach]" />
                                         </div>
                                     </div>
                                 </div>
@@ -3499,25 +3415,114 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="row mt-2">
-                            @if ($profile->profile_attaches)
+                        <div class="attach_show_area row mt-2">
+                            @if (count($profile->profile_attaches))
                                 @foreach ($profile->profile_attaches as $val)
-                                    <div class="col-6">
+                                    <div class="col-6 my-2">
                                         <div class="row mt-3">
                                             <div class="col-md-9">
-                                                <label for=""><span
-                                                        class="eng">{{ $val->attach_description->name }}</span><span
-                                                        class="mm">{{ $val->attach_description->nameMM }}</span></label>
+                                                <label for="">
+                                                    <span class="eng">{{ $val->profile_attach_description->name }}</span>
+                                                    <span class="mm">{{ $val->profile_attach_description->nameMM }}</span>
+                                                </label>
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ asset('public/' . $val->FilePath) }}"
-                                                    class="btn btn-primary ">View</a>
+                                                <a href="{{ asset('public/' . $val->FilePath) }}" target="__blank" class="btn btn-primary">View</a>
                                             </div>
                                         </div>
                                     </div>
                                 @endforeach
                             @endif
                         </div>
+
+                        {{-- Show Uploaded Attachments --}}
+                        @if (count($profile->profile_additional_attaches))
+                            <div class="additional_attaches">
+                                @if (count($additional_license_attaches))
+                                    <div class="row mt-4 mb-3 license">
+                                        <p class="fw-bold m-0">
+                                            <span class="mm">
+                                                သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
+                                            </span>
+                                            <span class="eng">
+                                                Licenses/permit issued by relevant ministries
+                                            </span>
+                                        </p>
+                                        @foreach ($additional_license_attaches as $val)
+                                            <div class="col-6 mb-2">
+                                                <div class="row mt-3">
+                                                    <div class="col-md-9">
+                                                        <label for="">
+                                                            <span>
+                                                                {{ $val->description }}
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                            <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                            <a class="btn btn-danger @if($profile->status == 2) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
+                                @if (count($additional_contract_attaches))
+                                    <div class="row mt-4 mb-3 contract">
+                                        <p class="fw-bold m-0">
+                                            <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
+                                            <span class="eng">Other Agreements concerning with Investment Project</span>
+                                        </p>
+                                        @foreach ($additional_contract_attaches as $val)
+                                            @if ($val->group == 'contract')
+                                                <div class="col-6 my-2">
+                                                    <div class="row mt-3">
+                                                        <div class="col-md-9">
+                                                            <label for="">
+                                                                <span>
+                                                                    {{ $val->description }}
+                                                                </span>
+                                                            </label>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                                <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                                <a class="btn btn-danger @if($profile->status == 2) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                @endif
+                                @if (count($additional_other_attaches))
+                                    <div class="row mt-4 mb-3 other">
+                                        <p class="fw-bold m-0">
+                                            <span class="mm">အခြားဖိုင်တွဲများ</span>
+                                            <span class="eng">Other Attachments</span>
+                                        </p>
+                                        @foreach ($additional_other_attaches as $val)
+                                            @if ($val->group == 'other')
+                                                <div class="col-6 my-2">
+                                                    <div class="row mt-3">
+                                                        <div class="col-md-9">
+                                                            <label for="">
+                                                                <span>
+                                                                    {{ $val->description }}
+                                                                </span>
+                                                            </label>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                                <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                                <a class="btn btn-danger @if($profile->status == 2) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </div>
+                        @endif
                         <br>
                     </div>
                     <div id="machine" class="tabcontent">
@@ -4942,7 +4947,7 @@
                                     <input type="text" class="form-control " name="loanOrg">
                                 </fieldset>
                             </div>
-                           
+                    
                             <div class="col-3 form-group ">
                                 <fieldset class="form-group">
                                     <label><span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate
@@ -5435,9 +5440,11 @@
                             <div class="col-md-6">
                                 <label for="empWorkPermit" class="eng"> Work Permit </label> <label
                                     for="empPassport" class="mm"> အလုပ်လုပ်ခွင့်ကာလ </label>
-                                <select id="empWorkPermit" class="mt-2 form-control" name="workPermit">
+                                <select id="empWorkPermit" onchange="workDurationApproveDate()" class="mt-2 form-control" name="workPermit">
                                     <option value="">Choose</option>
-                                    <option value="1">၆လ</option>
+                                    @foreach ($work_permit_durations as $duration)
+                                        <option value="{{ $duration->id }}">{{ $duration->duration }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -5451,19 +5458,7 @@
                             <div class="col-md-6">
                                 <label for="empMicTo" class="eng"> MIC Aprrove Duration (To) </label> <label
                                     for="empMicTo" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ) </label>
-                                <input type="date" class="form-control" readonly name="endWorkingDate" id="empMicTo">
-                            </div>
-                            <div class="col-md-4 mt-3">
-                                <label><span class="mm">နှစ်</span><span class="eng">Year</span></label>
-                                <input type="number" onchange="workDurationApproveDate()" class="form-control" id="wrkyear">
-                            </div>
-                            <div class="col-md-4 mt-3">
-                                <label><span class="mm">လ</span><span class="eng">month</span></label>
-                                <input type="number" onchange="workDurationApproveDate()" class="form-control" id="wrkmonth">
-                            </div>
-                            <div class="col-md-4 mt-3">
-                                <label><span class="mm">ရက်</span><span class="eng">Day</span></label>
-                                <input type="number" onchange="workDurationApproveDate()" class="form-control" id="wrkday">
+                                <input type="date" class="form-control" name="endWorkingDate" readonly id="empMicTo">
                             </div>
                         </div>
                         
@@ -5794,15 +5789,17 @@
 
         function addDynamicAttach(area, prefix){
             const dynamicAttachArea = document.getElementById(area);
+            const upperPrefix = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+            console.log(upperPrefix)
 
             dynamicAttachArea.insertAdjacentHTML("beforeend", 
             `
             <div class="row my-3" id='${prefix}-dynamic-attach-input-${i}'>
                 <div class="col-md-5">
-                    <input type="text" class="form-control" placeholder="Description" name="addDesc[]">
+                    <input type="text" class="form-control" placeholder="Description" name="add${upperPrefix}Att[][desc]">
                 </div>
                 <div class="col-md-5">
-                    <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                    <input type="file" class="form-control" accept="application/pdf" name="add${upperPrefix}Att[][attach]" />
                 </div>
                 <div class="col-md-2">
                     <button type='button' onclick="deleteDyanmicAttach('${area}', '${prefix}-dynamic-attach-input-${i}')" class="btn btn-danger">Delete</button>
@@ -5823,59 +5820,20 @@
         /**
          * Choose Investor Type (select)
          */
-        let investor_type = "{{ $profile->main_investor_type }}";
-        if(investor_type == 1){
-            console.log("indi")
-            $('#inv_individual').show(800);
-            $('#inv_company').hide(1000);
-            $('#inv_government').hide(1000);
-        }else if(investor_type == 2){
-            console.log("com")
-            $('#inv_company').show(800);
-            $('#inv_individual').hide(1000);
-            $('#inv_government').hide(1000);
-        }else if(investor_type == 3){
-            console.log("gov")
-            $('#inv_government').show(800);
-            $('#inv_individual').hide(1000);
-            $('#inv_company').hide(1000);
-        }else{
-            $('#inv_government').hide(1000);
-            $('#inv_individual').hide(1000);
-            $('#inv_company').hide(1000);
-        }
-        $('#investor_type').on('change', function(){
-            let inv_type = $(this).val();
-            let individual = document.querySelectorAll('#individual_field');
-            let company = document.querySelectorAll('#company_field');
-            let government = document.querySelectorAll('#government_field');
-            
-            individual.forEach(ind => {
-                ind.value = '';
-            });
-            $('.individual_field').val(null).trigger('change');
-
-            company.forEach(com => {
-                com.value = '';
-            });
-            $('.company_field').val(null).trigger('change');
-
-            government.forEach(gov => {
-                gov.value = '';
-            });
-
-
-            if(inv_type == 1){
+        $(document).ready(function(){
+            let investor_type = "{{ $profile->main_investor_type }}";
+            console.log(investor_type);
+            if(investor_type == 1){
                 console.log("indi")
                 $('#inv_individual').show(800);
                 $('#inv_company').hide(1000);
                 $('#inv_government').hide(1000);
-            }else if(inv_type == 2){
+            }else if(investor_type == 2){
                 console.log("com")
                 $('#inv_company').show(800);
                 $('#inv_individual').hide(1000);
                 $('#inv_government').hide(1000);
-            }else if(inv_type == 3){
+            }else if(investor_type == 3){
                 console.log("gov")
                 $('#inv_government').show(800);
                 $('#inv_individual').hide(1000);
@@ -5885,7 +5843,49 @@
                 $('#inv_individual').hide(1000);
                 $('#inv_company').hide(1000);
             }
-        });
+            $('#investor_type').on('change', function(){
+                let inv_type = $(this).val();
+                let individual = document.querySelectorAll('#individual_field');
+                let company = document.querySelectorAll('#company_field');
+                let government = document.querySelectorAll('#government_field');
+                
+                individual.forEach(ind => {
+                    ind.value = '';
+                });
+                $('.individual_field').val(null).trigger('change');
+    
+                company.forEach(com => {
+                    com.value = '';
+                });
+                $('.company_field').val(null).trigger('change');
+    
+                government.forEach(gov => {
+                    gov.value = '';
+                });
+    
+    
+                if(inv_type == 1){
+                    console.log("indi")
+                    $('#inv_individual').show(800);
+                    $('#inv_company').hide(1000);
+                    $('#inv_government').hide(1000);
+                }else if(inv_type == 2){
+                    console.log("com")
+                    $('#inv_company').show(800);
+                    $('#inv_individual').hide(1000);
+                    $('#inv_government').hide(1000);
+                }else if(inv_type == 3){
+                    console.log("gov")
+                    $('#inv_government').show(800);
+                    $('#inv_individual').hide(1000);
+                    $('#inv_company').hide(1000);
+                }else{
+                    $('#inv_government').hide(1000);
+                    $('#inv_individual').hide(1000);
+                    $('#inv_company').hide(1000);
+                }
+            });
+        })
 
 
         /**
@@ -5960,7 +5960,171 @@
             }
         });
 
-        
+
+        /**
+         * Appointed Labour's MIC Approve Date From To Base on Work Permit
+         */
+        $('#empWorkPermit').on('change', function(){
+            let work_permit_id = $(this).val();
+            if(work_permit_id == 1){
+                $('#empMicTo').attr('readonly', true);
+            }else if(work_permit_id == 2){
+                $('#empMicTo').attr('readonly', true);
+            }else if(work_permit_id == 3){
+                $('#empMicTo').attr('readonly', true);
+            }else if(work_permit_id == 4){
+                $('#empMicTo').attr('readonly', true);
+            }else{
+                $('#empMicTo').val('');
+                $('#empMicTo').attr('readonly', false);
+            }
+        })
+
+        function workDurationApproveDate() {
+            let work_permit_id = $('#empWorkPermit').val();
+            let duration;
+            if(work_permit_id == 1){
+                duration = 6;
+            }else if(work_permit_id == 2){
+                duration = 12;
+            }else if(work_permit_id == 3){
+                duration = 18;
+            }else if(work_permit_id == 4){
+                duration = 24;
+            }else{
+                $('#empMicTo').val('');
+            }
+
+            if(duration){
+                var month = parseInt(duration);
+                dt = new Date(document.getElementById('empMicFrom').value);
+                dt.setMonth(dt.getMonth() + month);
+    
+                $('#empMicTo').val(dt.toISOString().split('T')[0]);
+            }
+
+            /**
+             * Check MIC Approve Date and Comission Approve Date equal or not
+             */
+            let comApprove = $('#comission-approval-date').val();
+            let workDurationFrom = $('#empMicFrom').val();
+            var btn = document.getElementById('empSubmit');
+            if (comApprove != workDurationFrom) {
+                $('#Alert').empty();
+                btn.disabled = true;
+                btn.style.background = 'darkgrey';
+                document.getElementById('comission-approval-date').insertAdjacentHTML(
+                    "afterend",
+                    "<span class='text-danger' id='Alert'>Commision Approve date must equal to Work Permit Duration (From) </span>"
+                );
+            } else {
+                btn.disabled = false;
+                btn.style.background = '#00ab46';
+                $('#Alert').empty();
+            }
+        }
+
+
+        /**
+         * Dynamic Add Other Investment Items
+         */
+        var i = 1;
+        const otherCapital = document.getElementById("otherCapital");
+
+        function addCapitalOther() {
+            $('#other_items').after(
+                `<tr id='dynamic-attach-input-${i}'>
+                    <td><input type="text" class="form-control "  name="otherDescription[]" > </td>
+                    <td><input type="text" class="form-control mmk" min="0" name="otherMMK[]" ></td>
+                    <td class="d-flex">
+                        <input type="text" class="form-control usd" min="0" name="otherUSD[]">
+                        <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
+                    </td>
+                </tr>`);
+
+            i++;
+            
+
+            // Auto Add Investment Item Value When User Click Other Button and Enter Value (Investment Capital)
+            $('.mmk').on('input', function() {
+                var totalMMK = 0;
+                $('.mmk').each(function(){
+                    var value = $(this).val();
+                    if($.isNumeric(value)){
+                        totalMMK += parseFloat(value);
+                    }
+                })
+                $('.totalMMK').val(totalMMK);
+            })
+
+            $('.usd').on('input', function() {
+                var totalUSD = 0;
+                $('.usd').each(function(){
+                    var value = $(this).val();
+                    if($.isNumeric(value)){
+                        totalUSD += parseFloat(value);
+                    }
+                })
+                $('.totalUSD').val(totalUSD);
+            })
+        }
+
+        function deleteDyanmicAttach2(id) {
+            var childItem = document.getElementById(id);
+            var totalMMK = document.querySelector('.totalMMK').value;
+            var totalUSD = document.querySelector('.totalUSD').value;
+
+            var deletedItemMMKValue = childItem.childNodes[3].children[0].value;
+            var deletedItemUSDValue = childItem.childNodes[5].children[0].value;
+
+            var actualTotalMMK = totalMMK - deletedItemMMKValue;
+            var actualTotalUSD = totalUSD - deletedItemUSDValue;
+
+            document.querySelector('.totalMMK').value = actualTotalMMK;
+            document.querySelector('.totalUSD').value = actualTotalUSD;
+
+            otherCapital.removeChild(childItem);
+        }
+
+        /**
+         * Auto Add Investment Item Total Value When Page Load (Investment Capital)
+         */
+        let mmks = document.querySelectorAll('.mmk');
+        let totalMMK = 0;
+        for (let i = 0; i < mmks.length; i++) {
+            const element = mmks[i];
+            console.log(element.value)
+            totalMMK += (+element.value);
+        }
+        $('.totalMMK').value = totalMMK;
+
+
+        /**
+         * Auto Add Investment Item Value When User Enter Value (Investment Capital)
+         */
+        $('.mmk').on('input', function() {
+            console.log('Add');
+            var totalMMK = 0;
+            $('.mmk').each(function(){
+                var value = $(this).val();
+                if($.isNumeric(value)){
+                    totalMMK += parseFloat(value);
+                }
+            })
+            $('.totalMMK').val(totalMMK);
+        })
+
+        $('.usd').on('input', function() {
+            console.log('Add');
+            var totalUSD = 0;
+            $('.usd').each(function(){
+                var value = $(this).val();
+                if($.isNumeric(value)){
+                    totalUSD += parseFloat(value);
+                }
+            })
+            $('.totalUSD').val(totalUSD);
+        })
 
         
     </script>
@@ -6202,38 +6366,6 @@
         var getIndividualEmployee = "{{ URL::route('getIndividualEmployee') }}";
     </script>
     <script>
-        $('#wrkyear').val(0);
-        $('#wrkmonth').val(0);
-        $('#wrkday').val(0);
-        function workDurationApproveDate() {
-
-            var year = parseInt(document.getElementById('wrkyear').value);
-            var month = parseInt(document.getElementById('wrkmonth').value);
-            var day = parseInt(document.getElementById('wrkday').value);
-            var noOfmonths = (year * 12) + month;
-            dt = new Date(document.getElementById('empMicFrom').value);
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() + day);
-            dt.setDate(dt.getDate() - 1)
-            $('#empMicTo').val(dt.toISOString().split('T')[0]);
-
-            let comApprove = $('#comission-approval-date').val();
-            let workDurationFrom = $('#empMicFrom').val();
-            var btn = document.getElementById('empSubmit');
-            if (comApprove != workDurationFrom) {
-                $('#Alert').empty();
-                btn.disabled = true;
-                btn.style.background = 'darkgrey';
-                document.getElementById('comission-approval-date').insertAdjacentHTML(
-                    "afterend",
-                    "<span class='text-danger' id='Alert'>Commision Approve date must equal to Work Permit Duration (From) </span>"
-                );
-            } else {
-                btn.disabled = false;
-                btn.style.background = '#00ab46';
-                $('#Alert').empty();
-            }
-        }
 
         function checkImportQty() {
             if (parseFloat($('#mImportQty').val()) > parseFloat($('#mQty').val())) {
@@ -6426,6 +6558,7 @@
     <script src="{{ asset('js/customJSFiles/proposal/employee.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/exportCountry.js') }}"></script>
 
+    <script src="{{ asset('js/customJSFiles/profile/reinvestment.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
 
     <script src="{{ asset('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
@@ -6442,7 +6575,6 @@
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/reinvestment.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
@@ -6741,31 +6873,6 @@
         });
     </script>
     <script>
-        // Dynamic Attachment Form
-        var i = 1;
-        const otherCapital = document.getElementById("otherCapital");
-
-        function addCapitalOther() {
-            otherCapital.insertAdjacentHTML("beforeend",
-                `
-			<tr id='dynamic-attach-input-${i}'>
-				<td><input type="text" class="form-control "  name="otherDescription[]" > </td>
-				<td><input type="text" class="form-control " min="0" name="otherMMK[]" ></td>
-				<td><input type="text" class="form-control " min="0" name="otherUSD[]" ></td>
-				<td class="d-flex">
-					<input type="text" class="form-control " min="0" name="otherTotal[]" >
-				<button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td> 
-			</tr>
-			`);
-
-            i++;
-        }
-
-        function deleteDyanmicAttach2(id) {
-            otherCapital.removeChild(document.getElementById(id));
-        }
-    </script>
-    <script>
         $(document).ready(function() {
             $(".loanAttach").hide();
             $('.landCompany').hide();
@@ -6987,8 +7094,8 @@
             let str = totalValue.replace("%", "");
             let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
             if (str > 100 ) {
-               $('#overText').html(Over100);
-               $('#button100').prop('disabled', true);
+                $('#overText').html(Over100);
+                $('#button100').prop('disabled', true);
             }else{
                 console.log("Lower the 100");
                 $('#overText').html('');

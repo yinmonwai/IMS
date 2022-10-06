@@ -18,7 +18,6 @@ $(document).ready(function () {
 							console.log(item)
 		
                             loanInfoTable +=`<tr>
-											<td>${item}</td>
                                             <td>${item.name}</td>
 											<td>${item.LoanInfo}</td>
 											<td>${item.LoanOrganization}</td>
@@ -29,7 +28,7 @@ $(document).ready(function () {
                             loanInfoTable +=`<td>-</td>`;
                                             }
                             else{
-                                loanInfoTable +=`<td><a href="${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
+                                loanInfoTable +=`<td><a href="public/${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
                                 }
                                 loanInfoTable +=`<td><button class="btn btn-danger delete_loan btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>` ; 
