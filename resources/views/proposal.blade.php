@@ -3445,17 +3445,40 @@
                                         id="myTableProduct" width="100%">
                                         <thead style="vertical-align:middle; text-align:center;">
                                             <tr class="tr">
-                                                <th colspan="10"><span class="eng">Product list</span><span
+                                                <th colspan="54" style="text-align:left"><span class="eng">Product list</span><span
                                                         class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                             </tr>
                                             <tr>
+                                                <th></th>
+                                                <th width="10%"></th>
+                                                <th></th>
+                                                <th></th>
+                                                <!-- <th><span class="eng">Export Country</span><span
+                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                                <th colspan="5">First Year</th>
+                                                <th colspan="5">Second Year</th>
+                                                <th colspan="5">Third Year</th>
+                                                <th colspan="5">Fourth Year</th>
+                                                <th colspan="5">Fifth Year</th>
+                                                <th colspan="5">Sixth Year</th>
+                                                <th colspan="5">Seventh Year</th>
+                                                <th colspan="5">Eighth Year</th>
+                                                <th colspan="5">Ninth Year</th>
+                                                <th colspan="5">Tenth Year</th>
+                                                
+                                            </tr>
+                                            <tr>
                                                 <th>#</th>
+                                                <th width="10%"><span class="eng">Action</span><span
+                                                        class="mm">လုပ်ဆောင်ချက်</span></th>
                                                 <th><span class="eng">Product Name/ HS Code</span><span
                                                         class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                                 <th><span class="eng">Brand</span><span
                                                         class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                                 <!-- <th><span class="eng">Export Country</span><span
                                                         class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+
+                                                <!-- First Start -->
                                                 <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
@@ -3466,8 +3489,126 @@
                                                         class="mm">တန်ဖိုး</span></th>
                                                 <th><span class="eng">Currency</span><span
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <th width="10%"><span class="eng">Action</span><span
-                                                        class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                <!-- First End -->
+
+                                                 <!-- Second Start -->
+                                                 <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Second End -->
+
+                                                 <!-- Third Start -->
+                                                 <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Third End -->
+
+                                                  <!-- Fourth Start -->
+                                                  <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Fourth End -->
+
+                                                  <!-- Fifth Start -->
+                                                  <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Fifth End -->
+
+                                                  <!-- Sixth Start -->
+                                                  <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Sixth End -->
+
+                                                  <!-- Seventh Start -->
+                                                  <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Seventh End -->
+
+                                                  <!-- Eighth Start -->
+                                                  <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Eighth End -->
+
+                                                  <!-- Ninth Start -->
+                                                  <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Ninth End -->
+
+                                                  <!-- Tenth Start -->
+                                                  <th><span class="eng">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Unit Price</span><span
+                                                        class="mm">ဈေးနှုန်း</span></th>
+                                                <th><span class="eng">Total Price</span><span
+                                                        class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                        class="mm">ငွေကြေးပုံစံ</span></th>
+                                                <!-- Tenth End -->
+
+                                                
                                             </tr>
                                         </thead>
                                         <tbody id="exportProduct"></tbody>
@@ -3497,6 +3638,8 @@
                                        </tr>
                                        <tr>
                                            <th>#</th>
+                                           <th width="10%"><span class="eng">Action</span><span
+                                                   class="mm">လုပ်ဆောင်ချက်</span></th>
                                            <th><span class="eng">Product Name/ HS Code</span><span
                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                            <th><span class="eng">Brand</span><span
@@ -3513,8 +3656,6 @@
                                                    class="mm">တန်ဖိုး</span></th>
                                            <th><span class="eng">Currency</span><span
                                                    class="mm">ငွေကြေးပုံစံ</span></th>
-                                           <th width="10%"><span class="eng">Action</span><span
-                                                   class="mm">လုပ်ဆောင်ချက်</span></th>
                                        </tr>
                                    </thead>
                                    <tbody id="exportProduct"></tbody>

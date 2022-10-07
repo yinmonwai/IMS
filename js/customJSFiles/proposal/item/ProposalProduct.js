@@ -64,6 +64,8 @@ $(document).ready(function() {
                     getProduct();
                     alert(response.message);
 					modal.modal('hide');
+
+                   
                 }else{
                   alert(response)
                 }
@@ -211,4 +213,7 @@ $(document).ready(function() {
         });
         
     } 
+    $('#myTableProduct').DataTable({
+        scrollX: true,
+    });
 });
