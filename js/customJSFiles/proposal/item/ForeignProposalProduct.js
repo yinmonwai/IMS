@@ -1,6 +1,6 @@
 $(document).ready(function() {
 	var token = '';
-    var modal = $('#ProductModal');
+    var modal = $('#ForeignProductModal');
     btnSaveProduct = $('.btnSaveProduct');
     btnUpdateProduct = $('.btnUpdateProduct');
 	getProduct();
