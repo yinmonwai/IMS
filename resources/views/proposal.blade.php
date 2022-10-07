@@ -3417,7 +3417,7 @@
                                     <input type="text" class="form-control"> -->
                                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
-                                        Country</span></label>
+                                        Type</span></label>
                                     <select class="form-control exportType" name="exportType" autocomplete="off" id="formChange" onchange="ShowHideForm()">
                                         <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
@@ -3536,7 +3536,7 @@
             <div class="row mt-5">
                 <div class="col-md-3">
 
-                    <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span class="eng">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span></label>
+                    <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span class="eng">Service Country</span></label>
 
                     <select class="form-control" multiple name="Pcountry[]"
                     multiselect-search="true" 
@@ -3552,7 +3552,7 @@
 
                 <div class="col-md-3">
                         
-                    <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="eng">Export Country</span></label>
+                    <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="eng">Service Type</span></label>
 
                     <select class="form-control exportType" name="exportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
                         <option value="0">Select</option>
@@ -5523,7 +5523,7 @@
             </div>
         </div>
     </div>
-    <!--Local Product Modal -->
+    <!----Start----------------------Local Product Modal------------------------------------------------------------------- -->
     <div class="modal fade" id="LocalProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
@@ -5622,9 +5622,10 @@
             </div>
         </div>
     </div>
+    <!----End----------------------Local Product Modal------------------------------------------------------------------- -->
 
 
-    <!-- ---Foreign Product Model-------------------------------------------------------------------------------- -->
+    <!-- Start------------------------Foreign Product Model--------------------------------------------------------------- -->
     <div class="modal fade" id="ForeignProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
@@ -5724,7 +5725,7 @@
             </div>
         </div>
     </div>
-    <!-- --------------------------------------------------------------------------------------------------------- -->
+    <!-- End------------------------Foreign Product Model--------------------------------------------------------------- -->
 
     <!-- Start---------------------------------------Foreign Service Model-------------------------------------------- -->
     <div class="modal fade" id="ForeignServiceModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
@@ -5779,21 +5780,7 @@
 
                         </div>
 
-                        <div class="row mt-2">
-                            <div class="col-md-6">
-                                <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
-                                <input type="text" class="form-control Punit" name="Punit" min="0"
-                                    step="any">
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
-                                <input type="text" class="form-control PunitPrice" name="PunitPrice" required
-                                    min="0" step="any">
-                            </div>
-                        </div>
+                       
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
@@ -5862,21 +5849,7 @@
 
                         </div>
 
-                        <div class="row mt-2">
-
-                            <div class="col-md-6">
-                                <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
-                                <input type="text" class="form-control" min="0" step="any">
-                            </div>
-
-                            <div class="col-md-6">
-                                <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
-                                <input type="text" class="form-control" required min="0" step="any">
-                            </div>
-
-                        </div>
+                    
 
                         <div class="row mt-2">
                             <div class="col-md-6">
