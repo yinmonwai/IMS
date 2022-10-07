@@ -468,14 +468,14 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
                                     <span class="eng">Ratio Of Myanmar Citizen</span></label>
-                                <input type="number" name="romc" class="form-control romcInput" value="{{ $profile->romc }}" min="1" max="100" {{ $profile->romc == 2 ? 'disabled' : '' }}>
+                                <input type="number" name="romc" class="form-control romcInput" value="{{ $profile->romc }}" min="1" max="100" {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div class="col-6 mt-3" id="RofiDiv">
                             <fieldset class="form-group">
                                 <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
                                         class="eng">Ratio Of Foreign Investment</span></label>
-                                <input type="number" name="rofi" class="form-control rofiInput" value="{{ $profile->rofi}}" min="1" max="100" {{ $profile->rofi == 2 ? 'disabled' : '' }}>
+                                <input type="number" name="rofi" class="form-control rofiInput" value="{{ $profile->rofi}}" min="1" max="100" {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                     </div>
@@ -3392,7 +3392,6 @@
                         <div class="container">
                             <h3 class="text-center "><span class="mm">ထုတ်ကုန်အချက်အလက်</span><span
                                     class="eng">Production</span></h3>
-                                       
                             <div class="row mt-5">
                                 <div class="col-md-3">
                                     <!-- <label class="form-label">abcd</label>
@@ -3430,9 +3429,8 @@
                                 </div>
                             </div>
                             <hr style="color:black;height:5px;">
-         <!-- -----------------------ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း------------------------------------------ -->
+                            <!-- -----------------------ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း------------------------------------------ -->
                             <div class="row d-none" id="foreignForm">
-                           
                                 <div class="col-md-12 ">
                                     
                                     <button type="button"
@@ -4882,7 +4880,7 @@
 
                     </div>
                     <div class="row mt-2">
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control hsCode_id" name="hsCode_id" required autocomplete="off">
@@ -4893,7 +4891,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control first_hsCode_id" name="first_hsCode_id" required disabled
@@ -4901,14 +4899,14 @@
                                 <option value="">Select</option>
                             </select>
                         </div>
-                        <div class="col-md-4">
+                        {{-- <div class="col-md-4">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control sec_hsCode_id" name="sec_hsCode_id" required disabled
                                 autocomplete="off">
                                 <option value="">Select</option>
                             </select>
-                        </div>
+                        </div> --}}
                     </div>
                     <div class="row mt-2">
                         <div class="col-md-6">
@@ -5055,7 +5053,7 @@
 
                     </div>
                     <div class="row mt-2">
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control hsCode_id1" name="hsCode_id1" required autocomplete="off">
@@ -5066,7 +5064,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control first_hsCode_id1" name="first_hsCode_id1" required disabled
@@ -5074,14 +5072,14 @@
                                 <option value="">Select</option>
                             </select>
                         </div>
-                        <div class="col-md-4">
+                        {{-- <div class="col-md-4">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control sec_hsCode_id1" name="sec_hsCode_id1" required disabled
                                 autocomplete="off">
                                 <option value="">Select</option>
                             </select>
-                        </div>
+                        </div> --}}
                     </div>
                     <div class="row mt-2">
                         <div class="col-md-6">
@@ -5198,6 +5196,7 @@
             </div>
         </div>
     </div>
+    {{-- fellow company --}}
     <div class="modal fade" id="fellowInvestCom" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
@@ -5242,6 +5241,7 @@
             </div>
         </div>
     </div>
+    {{-- appointed labours --}}
     <div class="modal fade" id="emp_list" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
             <div class="modal-content ">
@@ -5669,6 +5669,8 @@
             </div>
         </div>
     </div>
+
+    {{-- director list --}}
     <div class="modal fade" id="director_list" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -6214,6 +6216,10 @@
                                         class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
                                 <input type="text" class="form-control PTotal" name="PTotal" readonly>
                             </div>
+<<<<<<< HEAD
+=======
+                        
+>>>>>>> 266ef54907b8b730979f2dff021b172a9f02d6ab
                         </div>
                         <!--End------ First Year Product Local ---------------------------------->
 

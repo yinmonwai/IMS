@@ -155,7 +155,7 @@ class ProfileController extends Controller
 
         $work_permit_durations = WorkPermitDuration::all();
 
-        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations', "localCurrency", "foreignCurrency"));
+        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations', 'foreignCurrency', 'localCurrency'));
 
     }
 
@@ -400,6 +400,13 @@ class ProfileController extends Controller
                             'TotalInvestmentAmount' => $request->TotalInvestmentAmount,
                             'total_currency_id' => $request->total_currency_id,
                             'ForeignCapitalAmount'=> $request->ForeignCapitalAmount,
+                            'foreign_currency_id' => $request->foreign_currency_id,
+                            'LocalCapitalAmount' => $request->LocalCapitalAmount,
+                            'local_currency_id' => $request->local_currency_id,
+
+                            'totalMMK' => $request->totalMMK,
+                            'totalUSD' => $request->totalUSD,
+
 
                             'cashLocal'=> $request->cashLocal,
                             'cashForeign'=> $request->cashForeign,
@@ -420,16 +427,7 @@ class ProfileController extends Controller
                             'furnitureMMK'=> $request->furnitureMMK,
                             'furnitureUSD'=> $request->furnitureUSD,
                             'intellectualUSD'=> $request->intellectualUSD,
-                            'intellectualMMK'=> $request->intellectualMMK,
-                            
-                            'cashTotal'=> $request->cashTotal,
-                            'machineTotal'=> $request->machineTotal,
-                            'constructionTotal'=> $request->constructionTotal,
-                            'vehicleTotal'=> $request->vehicleTotal,
-                            'rawTotal'=> $request->rawTotal,
-                            'buildingTotal'=> $request->buildingTotal,
-                            'furnitureTotal'=> $request->furnitureTotal,
-                            'intellectualTotal'=> $request->intellectualTotal,
+                            'intellectualMMK'=> $request->intellectualMMK
                             
                 ]);
 
@@ -457,7 +455,7 @@ class ProfileController extends Controller
                             'description'=> $otherDescription,
                             'otherMMK'=> $request->otherMMK[$key],
                             'otherUSD'=> $request->otherUSD[$key],
-                            'otherTotal'=> $request->otherTotal[$key],
+                            // 'otherTotal'=> $request->otherTotal[$key],
                     ]);
                 }
             }

@@ -156,6 +156,7 @@ use App\Models\SpecificProductHistory;
 use App\Models\ApplicationDetailReturnAndRepair;
 use App\Models\ApplicationDetailMachineAmend;
 use App\Models\ProfileAdditionalAttachment;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class AdminController extends Controller
 {
@@ -286,7 +287,6 @@ class AdminController extends Controller
 
         // inbox
         else if($id == 1){
-           
             $heads = DB::table('application_heads')
                             ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
                             ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
@@ -511,7 +511,6 @@ class AdminController extends Controller
             
         }
 
-       
         //payment
         else if($id == 8){
             $heads = DB::table('application_heads')
@@ -554,7 +553,6 @@ class AdminController extends Controller
         }
           // assign
         else if($id == 2){
-           
             $heads = DB::table('application_heads')
                             ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
                             ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
@@ -589,6 +587,7 @@ class AdminController extends Controller
         $permitType=PermitEndorsementType::all();
         $currencies=Currency::all();
         $profile=Profile::find($id);
+        $reinvest = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)->count();
         $investPeriod=ProposalInvPeriod::where('profile_id',$profile->id)->get();
         $constPeriod=ConstructionPeriodInformation::where('profile_id',$profile->id)->get();
         $directors=DirectorProfile::where('profile_id',$profile->id)->get();
@@ -596,7 +595,6 @@ class AdminController extends Controller
         $countries=Country::all();
         $businessType=BusinessActivity::all();
         $businessSystem = BusinessSystem::all();
-        $reinvest = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)->count();
         $affiliate=AffiliateInvestCompany::where('profile_id',$profile->id)->get();
         $capitalTransfer=CapitalTransferInformation::where('profile_id',$profile->id)->get();
         $exportCountry=ExportCountry::where('profile_id',$profile->id)->get();

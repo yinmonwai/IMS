@@ -313,9 +313,24 @@
 						</select>
 					</fieldset>
 				</div>
+
+				<div class="col-6 mt-3" id="RomcDiv">
+					<fieldset class="form-group">
+						<label>မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</label>
+						<input type="number" name="romc" class="form-control romcInput" value="{{ $profile->romc }}" min="1" max="100" {{ $profile->status == 1 ? 'disabled' : '' }}>
+					</fieldset>
+				</div>
+				<div class="col-6 mt-3" id="RofiDiv">
+					<fieldset class="form-group">
+						<label>နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</label>
+						<input type="number" name="rofi" class="form-control rofiInput" value="{{ $profile->rofi}}" min="1" max="100" {{ $profile->status == 1 ? 'disabled' : '' }}>
+					</fieldset>
+				</div>
 			</div>
 
-	 <!-- ---------------------------Profile End----------------------------------------------------- -->
+			
+
+	<!-- ---------------------------Profile End----------------------------------------------------- -->
 		<hr>
 	<!-- Tabs Start------------------------------------------------------------------------------------- -->
 	<div class="tab row">
@@ -1098,56 +1113,86 @@
 
 				<div id="capital" class="tabcontent" >
 					<div class=" mb-5">
-						<h3 class="text-center ">ငွေကြေးဆိုင်ရာအချက်အလက်</h3>
-
+						<h3 class="text-center">
+							<span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span>
+							<span class="eng">Capital</span>
+						</h3>
+						<h5 class="my-4">
+							<span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
+							<span class="eng">Capital Contribution</span>
+						</h5>
 						<div class="row mt-3">
-							<h5 > <span class="mm">ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှု</span> <span class="eng">Capital Contribution</span> </h5>
-							<div class="col-4 ">
-								<fieldset class="form-group">
-									<label ><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ(ဒေါ်လာသန်း)						
-										</span><span class="eng">Total Approved Investment Amount <br> (USD in million)</span>
-									</label>
-									<input type="number" class="form-control mt-2" id="contributionUSD" min="0" name="contributionUSD"   value="{{ $profile->capital->ApproveInvestAmountUSD}}" disabled>
-								</fieldset>
-							</div>
-							<div class="col-4 ">
-								<fieldset class="form-group">
-									<label ><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ (ကျပ်သန်း)						
-										</span><span class="eng">Total Approved Investment Amount <br>(MMK in million)</span>
-									</label>
-									<input type="number" class="form-control mt-2" id="contributionMMK" min="0" name="contributionMMK"   value="{{ $profile->capital->ApproveInvestAmountMMK }}" disabled>
-								</fieldset>
-							</div>	
-							<div class="col-4 ">
-								<fieldset class="form-group">
-									<label ><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (ဒေါ်လာသန်း)				
-										</span><span class="eng">Foreign Capital Amount <br>(USD in million)</span>
-									</label>
-									<input type="number" class="form-control mt-2" id="" min="0" name="ForeignCapitalAmount"   value="{{ $profile->capital->ForeignCapitalAmount }}" disabled>
-								</fieldset>
+							<div class="col-6 row">
+								<div class="col-10">
+									<fieldset class="form-group">
+										<label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း)
+											</span><span class="eng">Total Investment Amount (In Million)</span>
+										</label>
+
+										<input type="text" class="form-control mt-2" min="0"
+											name="TotalInvestmentAmount" value="{{ $profile->capital->TotalInvestmentAmount }}"
+											{{ $profile->status == 1 ? 'disabled' : '' }}>
+									</fieldset>
+								</div>
+								<div class="col-2 align-self-end">
+									<select class="form-control mt-2" name="total_currency_id"
+										{{ $profile->status == 1 ? 'disabled' : '' }}>
+										@foreach ($currencies as $currency)
+											<option value="{{ $currency->id }}"
+												{{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
+												{{ $currency->type }}</option>
+										@endforeach
+									</select>
+								</div>
 							</div>
 						</div>
-
 						<div class="row mt-2">
-							<div class="col-6 ">
-								<fieldset class="form-group">
-									<label ><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ													
-										</span><span class="eng">Total Investment Amount</span>
-									</label>
-									
-									<input type="number" class="form-control mt-2" min="0" name="approveAmount" value="{{$profile->capital->TotalApproveAmount}}" disabled>
-								</fieldset>
+							<div class="col-6 row">
+								<div class="col-10">
+									<fieldset class="form-group">
+										<label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
+											</span><span class="eng">Foreign Capital Amount (In Million)</span>
+										</label>
+
+										<input type="text" class="form-control mt-2" min="0"
+											name="ForeignCapitalAmount" value="{{ $profile->capital->ForeignCapitalAmount }}"
+											{{ $profile->status == 1 ? 'disabled' : '' }}>
+									</fieldset>
+								</div>
+								<div class="col-2 align-self-end">
+									<select class="form-control mt-2" name="foreign_currency_id"
+										{{ $profile->status == 1 ? 'disabled' : '' }}>
+										@foreach ($currencies as $currency)
+											<option value="{{ $currency->id }}"
+												{{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
+												{{ $currency->type }}</option>
+										@endforeach
+									</select>
+								</div>
 							</div>
-							<div class="col-6">
-								<label ><span class="mm">ငွေကြေးပုံစံ													
-									</span><span class="eng">Currency</span>
-								</label>
-								
-								<select class="form-control mt-2 capitalCurrency" name="currencyCapital" disabled >
-									@foreach ($currencies as $currency)
-										<option value="{{$currency->id}}" {{$profile->capital->currency_id == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
-									@endforeach
-								</select>
+
+							<div class="col-6 row">
+								<div class="col-10">
+									<fieldset class="form-group">
+										<label><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
+											</span><span class="eng">Local Capital Amount (In Million)</span>
+										</label>
+
+										<input type="text" class="form-control mt-2" min="0"
+											name="LocalCapitalAmount" value="{{ $profile->capital->LocalCapitalAmount }}"
+											{{ $profile->status == 1 ? 'disabled' : '' }}>
+									</fieldset>
+								</div>
+								<div class="col-2 align-self-end">
+									<select class="form-control mt-2" name="local_currency_id"
+										{{ $profile->status == 1 ? 'disabled' : '' }}>
+										@foreach ($currencies as $currency)
+											<option value="{{ $currency->id }}"
+												{{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
+												{{ $currency->type }}</option>
+										@endforeach
+									</select>
+								</div>
 							</div>
 						</div>
 
@@ -1231,22 +1276,19 @@
 								<h6> <b> ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</b> </h6>
 								<table class="table table-bordered text-center mt-3"  >
 									<thead>
-										<tr>													
-											<th style="width: 20%">
-												<span class="mm">အမျိုးအစား</span> <span class="eng">Categories</span>
+										<tr>
+											<th style="width: 50%">
+												<span class="mm">အမျိုးအစား</span> <span
+													class="eng">Categories</span>
 											</th>
 											<th style="width: 25%">
-												<span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း)	</span> <span class="eng">Total Amount in Myanmar Kyat</span>
+												<span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
+													class="eng">Total Amount in Myanmar Kyat</span>
 											</th>
 											<th style="width: 25%">
-												<span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span class="eng">Total USD Amount</span>
-											</th>	
-											<th style="width: 25%">
-												<span class="mm">စုစုပေါင်းပမာဏ</span> <span class="eng">Total Amount</span>
-											</th>	
-											<th style="width: 5%">
-												<span class="mm">ငွေကြေးပုံစံ</span> <span class="eng">Currency</span>
-											</th>														
+												<span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
+													class="eng">Total USD Amount</span>
+											</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -1254,104 +1296,41 @@
 											<td> ငွေသား </td>
 											<td>{{ $profile->capital->cashMMK}}</td>
 											<td>{{ $profile->capital->cashUSD }}</td>
-											<td>{{ $profile->capital->cashTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
-											</td>
 										</tr>
 										<tr>
 											<td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
 											<td>{{ $profile->capital->machineMMK }}</td>
 											<td>{{ $profile->capital->machineUSD }}</td>
-											<td>{{ $profile->capital->machineTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
-											</td>
 										</tr>
 										<tr>
 											<td> ကုန်ကြမ်းပစ္စည်းများ</td>
 											<td>{{ $profile->capital->rawMMK }}</td>
 											<td>{{ $profile->capital->rawUSD }}</td>
-											<td>{{ $profile->capital->rawTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
-											</td>
 										</tr>
 										<tr>
 											<td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
 											<td>{{ $profile->capital->constructionMMK }}</td>
 											<td>{{ $profile->capital->constructionUSD }}</td>
-											<td>{{ $profile->capital->constructionTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
-											</td>
 										</tr>
 										<tr>
 											<td> စက်တပ်ယာဉ်များ </td>
 											<td>{{ $profile->capital->vehicleMMK }}</td>
 											<td>{{ $profile->capital->vehicleUSD }}</td>
-											<td>{{ $profile->capital->vehicleTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
-											</td>
 										</tr>
 										<tr>
 											<td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
 											<td>{{ $profile->capital->buildingMMK }}</td>
 											<td>{{ $profile->capital->buildingUSD }}</td>
-											<td>{{ $profile->capital->buildingTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
-											</td>
 										</tr>
 										<tr>
 											<td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
 											<td>{{ $profile->capital->furnitureMMK }}</td>
 											<td>{{ $profile->capital->furnitureUSD }}</td>
-											<td>{{ $profile->capital->furnitureTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
-											</td>
 										</tr>
 										<tr>
 											<td> တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့်  စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
 											<td>{{ $profile->capital->intellectualUSD }}</td>
 											<td>{{ $profile->capital->intellectualMMK }}</td>
-											<td>{{ $profile->capital->intellectualTotal }}</td>
-											<td>
-												@if($profile->capital->currency_id == 1)
-												USD
-												@else
-												MMK
-												@endif
 											</td>
 										</tr>
 										@if($profile->other_capital !=null)
@@ -1360,19 +1339,14 @@
 												<td>{{$result->description}} </td>
 												<td>{{$result->otherMMK}}</td>
 												<td>{{$result->otherUSD}}</td>
-												<td>
-													{{$result->otherTotal}}
-												</td>
-												<td>
-													@if($profile->capital->currency_id == 1)
-													USD
-													@else
-													MMK
-													@endif
-												</td>
 											</tr>
 											@endforeach
 										@endif
+										<tr>
+											<td>စုစုပေါင်းတန်ဖိုး</td>
+											<td>{{ $profile->capital->totalMMK }}</td>
+											<td>{{ $profile->capital->totalUSD }}</td>
+										</tr>
 									</tbody>
 								</table>
 							</div>
@@ -1493,7 +1467,7 @@
 							</div>
 						</div>
 
-						<div class="row">
+						{{-- <div class="row">
 							<div class="col-md-12 mt-3">
 								<b>ပေးပို့သူအချက်အလက်</b>
 								<br>
@@ -1529,21 +1503,26 @@
 									</div>
 								</div>
 							</div>
-						</div>
+						</div> --}}
 						
 						<div>
-							<p class="text-danger">တစ်နှစ်အတွင်းပြန်လည်ရင်းနှီးမြှုပ်နှံမှုများရှိပါသလား။</p>
+							<p class="text-danger">
+								<span class="eng">Have you ever invested before?</span>
+								<span class="mm">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</span>
+							</p>
 							<div class="form-check form-check-inline ms-2">
-							<input class="form-check-input" type="radio" name="reinvest" id="reinvestYes" value="1" {{$reinvest != 0 ? 'checked':''}} disabled>
-							<label class="form-check-label" for="reinvestYes">
-								Yes
-							</label>
+								<input class="form-check-input" type="radio" name="reinvest" id="reinvestYes"
+									value="1" {{ $reinvest != 0 ? 'checked' : '' }} disabled>
+								<label class="form-check-label" for="reinvestYes">
+									Yes
+								</label>
 							</div>
 							<div class="form-check form-check-inline ms-2">
-							<input class="form-check-input" type="radio" name="reinvest" id="reinvestNo" value="0" {{$reinvest == 0 ? 'checked':''}} disabled>
-							<label class="form-check-label" for="reinvestNo">
-								No
-							</label>
+								<input class="form-check-input" type="radio" name="reinvest" id="reinvestNo"
+									value="0" {{ $reinvest == 0 ? 'checked' : '' }} disabled>
+								<label class="form-check-label" for="reinvestNo">
+									No
+								</label>
 							</div>
 						</div>
 
@@ -1722,24 +1701,43 @@
 							</div>
 
 							<div class="row mt-3">
-								<h5>မြေငှားသက်တမ်းကာလ</h5>
-								<div class="col-4">
-									<fieldset class="form-group">
-										<label >မြေငှားသက်တမ်း(စတင်)</label>
-										<input type="date" class="form-control mt-2" name="landRentFrom" id="landRentFrom" disabled>
-									</fieldset>
-								</div>
-								<div class="col-4">
-									<fieldset class="form-group">
-										<label >မြေငှားသက်တမ်း(ကုန်ဆုံး)</label>
-										<input type="date" class="form-control mt-2" name="landRentTo" id="landRentTo" disabled>
-									</fieldset>
-								</div>
-								<div class="col-4">
-									<fieldset class="form-group">
-										<label >မြေငှားသက်တမ်းကာလ</label>
-										<input type="text" class="form-control mt-2" name="leasePeriod" id="leasePeriod" disabled>
-									</fieldset>
+								<div class="col-md-12 mt-3">
+									<span class="mm">မြေငှားသက်တမ်းကာလ
+									</span>
+									<span class="eng">Land rent period
+									</span>
+									<br>
+									<div class="form-group">
+										<div class="row">
+											<div class="col-sm-12">
+												<table class="table table-bordered text-center">
+													<thead>
+														<tr>
+															<th>
+																<span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
+																<span class="eng">Land rent period Start Date</span>
+															</th>
+															<th>
+																<span class="mm">မြေငှားသက်တမ်း(အထိ)</span>
+																<span class="eng">Land rent period End Date</span>
+															</th>
+															<th>
+																<span class="mm">မြေငှားသက်တမ်းကာလ</span>
+																<span class="eng">Land rent period</span>
+															</th>
+															<th>
+																<span class="mm">လုပ်ဆောင်ချက်</span>
+																<span class="eng">Action</span>
+															</th>
+														</tr>
+													</thead>
+													<tbody id="LandRent">
+
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
 								</div>
 							</div>
 
@@ -1822,35 +1820,66 @@
 									</div>
 
 									<div class="row mt-2">
-										<h5> မြေဧရိယာ</h5>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်) </label> <b class="text-danger">*</b>
-												<input type="text" class="form-control mt-2" name="landArea" id="landArea" disabled>
-											</fieldset>
-										</div>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >မြေအမျိုးအစား </label> <b class="text-danger">*</b>
-												<select  name="landType" class="form-control mt-2" required id="landType" disabled>
-													<option value="">Select</option>
-												</select>
-											</fieldset>
-										</div>
-									</div>
-									
-									<div class="row mt-3">
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >မြေငှားရမ်းခနှုန်းထား (တစ်နှစ်စာ) </label> <b class="text-danger">*</b>
-												<input type="number" class="form-control mt-2" name="landLeasePriceYear" id="landLeasePriceYear" disabled>
-											</fieldset>
-										</div>
-										<div class="col-6">
-											<fieldset class="form-group">
-												<label >မြေငှားရမ်းခနှုန်းထား (တစ်လစာ)</label> <b class="text-danger">*</b>
-												<input type="number" class="form-control mt-2" name="landLeasePriceMonth" id="landLeasePriceMonth" disabled>
-											</fieldset>
+										<div class="row" id="LandAeraTable">
+											<div class="col-md-12 mt-3">
+												<h5>
+													<span class="mm">
+														မြေဧရိယာ
+													</span>
+													<span class="eng">
+														Land Area
+													</span>
+												</h5>
+												<div class="form-group">
+													<div class="row">
+														<div class="col-sm-12">
+															<table class="table table-bordered text-center">
+																<thead class="align-middle">
+																	<tr>
+																		<th class="sorting" tabindex="0"
+																			aria-controls="DirectorTbl" rowspan="1"
+																			colspan="1">
+																			<span class="mm">အကျယ်အဝန်း(ဧက)</span> <span
+																				class="eng">Area(In Acres)</span>
+																		</th>
+																		<th class="sorting">
+																			<span class="mm">မြေအမျိုးအစား</span> <span
+																				class="eng">Type of Land</span>
+																		</th>
+																		<th class="sorting sorting_asc"
+																			tabindex="0" aria-controls="DirectorTbl"
+																			rowspan="1" colspan="1"
+																			aria-sort="ascending"
+																			id="buildingActionCol">
+																			<span class="mm">မြေငှားရမ်းခနှုန်းထား</span>
+																			<span class="eng">Land/Building Lease Rate (Per
+																				Year) </span>
+																		</th>
+																		<th class="sorting sorting_asc"
+																			tabindex="0" aria-controls="DirectorTbl"
+																			rowspan="1" colspan="1"
+																			aria-sort="ascending"
+																			id="buildingActionCol">
+																			<span class="mm">ငှားရမ်းခအမျိုးအစား</span>
+																			<span class="eng">Payment Type</span>
+																		</th>
+																		<th class="sorting sorting_asc"
+																			tabindex="0" aria-controls="DirectorTbl"
+																			rowspan="1" colspan="1"
+																			aria-sort="ascending"
+																			id="buildingActionCol">
+																			<span class="mm">ငွေကြေးပုံစံ</span> <span
+																				class="eng">Currency</span>
+																		</th>
+																	</tr>
+																</thead>
+																<tbody id="landArea">
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
 										</div>
 									</div>
 
