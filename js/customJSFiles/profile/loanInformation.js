@@ -15,7 +15,7 @@ $(document).ready(function () {
 						$('#loanInfoTable').html("");
                         
 						$.each(response.loanInfo, function (key, item) { 
-							console.log(item)
+							// console.log(item)
 		
                             loanInfoTable +=`<tr>
                                             <td>${item.name}</td>

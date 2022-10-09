@@ -8,36 +8,36 @@ $(document).ready(function() {
     getMachine();
 
     $('.currency_id').change(function() {
-    	if($('.currency_id').val() == 2){
-	    	$('.exchangeRate').prop('disabled', false);
-	    }else{
-	    	$('.exchangeRate').prop('disabled', true);
-	    }
+    if($('.currency_id').val() == 2){
+        $('.exchangeRate').prop('disabled', false);
+    }else{
+        $('.exchangeRate').prop('disabled', true);
+    }
     });
 
     $('.exchangeRate').on('input',function(){
-    	var qty = parseFloat($('.qty').val());
-	    var price = parseFloat($('.unitPrice').val());
-	    if($('.currency_id').val() == 2){
-	    	price = price/(parseFloat($('.exchangeRate').val()));
-	    }
+        var qty = parseFloat($('.qty').val());
+        var price = parseFloat($('.unitPrice').val());
+        if($('.currency_id').val() == 2){
+            price = price/(parseFloat($('.exchangeRate').val()));
+        }
 	    $('.totalPrice').val((qty * price ? qty * price : 0).toFixed(4));
     })
     
 	// auto calculate total price
 	$('.qty, .unitPrice').on('input',function() {
-	    var qty = parseFloat($('.qty').val());
-	    var price = parseFloat($('.unitPrice').val());
-	    if($('.currency_id').val() == 2){
-	    	price = price/(parseFloat($('.exchangeRate').val()));
-	    }
+        var qty = parseFloat($('.qty').val());
+        var price = parseFloat($('.unitPrice').val());
+        if($('.currency_id').val() == 2){
+            price = price/(parseFloat($('.exchangeRate').val()));
+        }
 	    $('.totalPrice').val((qty * price ? qty * price : 0).toFixed(4));
 	    //console.log(price);
 	});
 
 	$('.importQty, .importPrice').on('input',function() {
-	    var qty = parseFloat($('.importQty').val());
-	    var price = parseFloat($('.importPrice').val());
+        var qty = parseFloat($('.importQty').val());
+        var price = parseFloat($('.importPrice').val());
 	    $('.importAmt').val((qty * price ? qty * price : 0).toFixed(4));
 	    //console.log(price);
 	});
@@ -125,7 +125,7 @@ $(document).ready(function() {
             "description": $(".description").val(),
             "proposalHsCode_id": $(".hsCode_id").val(),
             "firstHsCode_id": $(".first_hsCode_id").val(),
-            "hsCode_id": $(".sec_hsCode_id").val(),
+            // "hsCode_id": $(".sec_hsCode_id").val(),
             "unit": $(".unit").val(),
             "unitPrice": $(".unitPrice").val(),
             "currency_id": $(".currency_id").val(),
@@ -140,8 +140,7 @@ $(document).ready(function() {
             "importAmt": $(".importAmt").val(),
             "tableNo": $('#table_id').val(),            
         };
-        console.log("data 2", data);
-        //console.log(data["tableNo"]);
+        // console.log("data 2", data);
         //console.log(data);
 
         $.ajax({
@@ -150,8 +149,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success:function(response){
-            	if(response.status == 400){
-                    console.log("hello form the country ", response.country);
+                if(response.status == 400){
 					$('#errorMachine').html("");
 					$('#errorMachine').addClass("alert alert-danger");
 					$.each(response.errors, function (key, error) { 
@@ -163,21 +161,21 @@ $(document).ready(function() {
 					$('#myTable2').DataTable().clear();
 					$('#myTable3').DataTable().clear();
                     alert(response.message);
-              	    getMachine();
-					modal.modal('hide');
-              	}else{
-                  alert(response)
-              	}
-           },
-           error:function(error){
-              console.log(error)
-           }
+                    getMachine();
+                    modal.modal('hide');
+                }else{
+                    alert(response)
+                }
+            },
+            error:function(error){
+                console.log(error)
+            }
         });
     });
 
 
     $(document).on('click','.editMachineBtn',function(){
-    	$('#errorMachine').empty();
+        $('#errorMachine').empty();
         $('#errorMachine').removeClass('alert alert-danger');
         btnSave.hide();
         btnUpdate.show();
@@ -197,51 +195,52 @@ $(document).ready(function() {
         //console.log(table_id);
         
         $.ajax({
-          url: editMachine,
-          dataType: 'json',
-          data: {id: $(this).val()},
-          success: function(res) {
+            url: editMachine,
+            dataType: 'json',
+            data: {id: $(this).val()},
+            success: function(res) {
             if(res.data.currency_id == 2){
-	        	$(".exchangeRate").removeAttr('disabled');
-	        }
+                $(".exchangeRate").removeAttr('disabled');
+            }
 
             console.log("this is res data ", res);
 
-	        var firstCode = res.data.firstHsCode_id;
-	        var hscode = res.data.hsCode_id;
-	        $.ajax({
-	            type: 'GET',
-	            url: get_firstHsCode,
-	            data:{"code_id" : res.data.proposalHsCode_id },
-	            success:function(res){                
-	                $(".first_hsCode_id").removeAttr('disabled');
-	                $(".first_hsCode_id").empty();
-	                $.each(res,function(key,value){
-	                	if(value.id == firstCode){
-	                		$(".first_hsCode_id").append('<option selected class="fcode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
-	                	}else{
-	                		$(".first_hsCode_id").append('<option class="fcode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
-	                	}                   
-	                });
-	            }
-	        }); 
-
-			$.ajax({
-	            type: "GET",
-	            url: get_secHsCode,
-	            data : { "code_id" : res.data.firstHsCode_id },
-	            success:function(res){                    
-                    $(".sec_hsCode_id").removeAttr('disabled');
-                    $(".sec_hsCode_id").empty();
+            var firstCode = res.data.firstHsCode_id;
+            var hscode = res.data.hsCode_id;
+            $.ajax({
+                type: 'GET',
+                url: get_firstHsCode,
+                data:{"code_id" : res.data.proposalHsCode_id },
+                success:function(res){                
+                    $(".first_hsCode_id").removeAttr('disabled');
+                    $(".first_hsCode_id").empty();
                     $.each(res,function(key,value){
-                    	if(value.id == hscode){
-                    		$(".sec_hsCode_id").append('<option selected class="scode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
-                    	}else{
-                    		$(".sec_hsCode_id").append('<option class="scode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
-                    	}                                          	
+                        if(value.id == firstCode){
+                            $(".first_hsCode_id").append('<option selected class="fcode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
+                        }else{
+                            $(".first_hsCode_id").append('<option class="fcode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
+                        }                   
                     });
-	            }
-	        });
+                }
+            }); 
+
+			// $.ajax({
+            //     type: "GET",
+            //     url: get_secHsCode,
+            //     data : { "code_id" : res.data.firstHsCode_id },
+            //     success:function(res){                    
+            //         $(".sec_hsCode_id").removeAttr('disabled');
+            //         $(".sec_hsCode_id").empty();
+            //         $.each(res,function(key,value){
+            //             if(value.id == hscode){
+            //                 $(".sec_hsCode_id").append('<option selected class="scode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
+            //             }else{
+            //                 $(".sec_hsCode_id").append('<option class="scode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
+            //             }                                          	
+            //         });
+            //     }
+            // });
+
 			if(res.data.itemType_id == 0){
                 $('#countryDiv').addClass('d-none'); // local purchase hide country
             }else {
@@ -267,33 +266,33 @@ $(document).ready(function() {
 
             // select the new ones
             $.each(countriesArr2, function(index, val2) {   
-	            document.getElementById(`importCountry${val2}`).setAttribute("selected", "");
+                document.getElementById(`importCountry${val2}`).setAttribute("selected", "");
             });
 
             document.getElementById('importCountries').loadOptions();
             
             // $('.filter-option-inner-inner').empty();
-	        modal.find('.modal-body #id').val(res.data.id);
-	        modal.find('.modal-body .description').val(res.data.Description);
-	        modal.find('.code'+res.data.proposalHsCode_id).attr('selected', true);
-	        modal.find('.modal-body .unitPrice').val(res.data.UnitPrice);
-	        modal.find('.modal-body .currency'+res.data.currency_id).attr('selected', true);
-	        modal.find('.modal-body .exchangeRate').val(res.data.ExchangeRate);
-	        modal.find('.modal-body .unit').val(res.data.Unit);
-	        modal.find('.modal-body .qty').val(res.data.Qty);
-	        modal.find('.modal-body .totalPrice').val(res.data.TotalPrice);
-	        modal.find('.modal-body .machineType'+res.data.machineType_id).attr('selected', true);
+            modal.find('.modal-body #id').val(res.data.id);
+            modal.find('.modal-body .description').val(res.data.Description);
+            modal.find('.code'+res.data.proposalHsCode_id).attr('selected', true);
+            modal.find('.modal-body .unitPrice').val(res.data.UnitPrice);
+            modal.find('.modal-body .currency'+res.data.currency_id).attr('selected', true);
+            modal.find('.modal-body .exchangeRate').val(res.data.ExchangeRate);
+            modal.find('.modal-body .unit').val(res.data.Unit);
+            modal.find('.modal-body .qty').val(res.data.Qty);
+            modal.find('.modal-body .totalPrice').val(res.data.TotalPrice);
+            modal.find('.modal-body .machineType'+res.data.machineType_id).attr('selected', true);
             // modal.find('.modal-body .country_id').attr('selected', true);
             
-	        // modal.find('.modal-body .country'+res.data.country_id).attr('selected', true);
-	        modal.find('.modal-body .importQty').val(res.data.ImportQty);
-	        modal.find('.modal-body .importPrice').val(res.data.ImportPrice);
-	        modal.find('.modal-body .importAmt').val(res.data.ImportAmount);
-	        modal.modal('show');
-          },
-          error: function(res) {
+            // modal.find('.modal-body .country'+res.data.country_id).attr('selected', true);
+            modal.find('.modal-body .importQty').val(res.data.ImportQty);
+            modal.find('.modal-body .importPrice').val(res.data.ImportPrice);
+            modal.find('.modal-body .importAmt').val(res.data.ImportAmount);
+            modal.modal('show');
+            },
+            error: function(res) {
             console.log(res);
-          }
+            }
         });
         
     })
@@ -428,23 +427,23 @@ $(document).ready(function() {
     });
 
     function getMachine() {
-    	$.ajax({
-    	  url: fetchMachine,
-    	  type: 'GET',
-    	  dataType: 'json',
-    	  success: function(res) {
-            // console.log("hello ", res.data);
-    	    $('#taxExemptMachine').empty();
-    	    $('#taxMachine').empty();
+        $.ajax({
+            url: fetchMachine,
+            type: 'GET',
+            dataType: 'json',
+            success: function(res) {
+            // console.log("hello ", res);
+            $('#taxExemptMachine').empty();
+            $('#taxMachine').empty();
             $('#localMachine').empty();
-    	    var total = 0;
+            var total = 0;
             var i = 1;
             var j = 1;
             var k = 1;
             $.each(res.data, function (key, val) {
                 let country = '';
                 if(val.countries_id != null){
-                    console.log("This is hello", val.countries_id);
+                    // console.log("This is hello", val.countries_id);
                     var countriesArr = val.countries_id.split(",");
                     $.each(countriesArr, function(index, val1) {
                         if(index != (countriesArr.length - 1)) {

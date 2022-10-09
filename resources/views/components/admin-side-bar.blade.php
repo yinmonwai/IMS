@@ -128,6 +128,10 @@
                         <i class='bx bxs-inbox nav_icon'></i>
                         <span class="nav_name">Profile</span>
                     </a>
+                    <a href="{{ route('showApplication',9) }}" class="nav_link @if($routeID === "9") active @endif">
+                        <i class='bx bxs-inbox nav_icon'></i>
+                        <span class="nav_name">Report</span>
+                    </a>
                     <a href="{{ route('myinoAPI') }}" class="nav_link">
                         <i class='bx bxs-inbox nav_icon'></i>
                         <span class="nav_name">Get Phase-I Data</span>

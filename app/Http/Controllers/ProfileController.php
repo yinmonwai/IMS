@@ -149,9 +149,12 @@ class ProfileController extends Controller
         $foreignCurrency = Currency::where('id', 1)->first();
         $localCurrency = Currency::where('id', 2)->first();
 
-        $additional_license_attaches = ProfileAdditionalAttachment::where('group', 'license')->get();
-        $additional_contract_attaches = ProfileAdditionalAttachment::where('group', 'contract')->get();
-        $additional_other_attaches = ProfileAdditionalAttachment::where('group', 'other')->get();
+        $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'license')->get();
+        $additional_contract_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'contract')->get();
+        $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'other')->get();
 
         $work_permit_durations = WorkPermitDuration::all();
 

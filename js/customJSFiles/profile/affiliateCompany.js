@@ -56,7 +56,7 @@ $(document).ready(function () {
                         $('.affiliateComList').html("");
                         if(response.affiliateCompany.length !== 0){    
                             $.each(response.affiliateCompany, function (key, item) { 
-                                console.log(response.affiliateCompany);
+                                // console.log(response.affiliateCompany);
                                 $('.affiliateComList').append('<tr>\
                                         <td>'+item.name+'</td>\
                                         <td>'+item.CountryName+'</td>\

@@ -58,7 +58,7 @@
                 <div class="col-6">
                     <div class="mx-auto my-5 border shadow-sm" id="resign-form">
                         {{-- Backend Modify - * Add appointed employee Img url --}}
-                       
+                    
                 
                         <form class="mt-3 mx-auto w-75" action="{{route('approveLabour.update',$appointLabourOpening)}}" method="post" enctype="multipart/form-data">
                             @csrf

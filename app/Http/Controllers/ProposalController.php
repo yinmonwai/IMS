@@ -148,7 +148,7 @@ class ProposalController extends Controller
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             'firstHsCode_id' => 'required',
-            'hsCode_id' => 'required',
+            // 'hsCode_id' => 'required',
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',
@@ -188,6 +188,7 @@ class ProposalController extends Controller
         //     'status' => 400,
         //     "country" =>  $MEcountry
         // ]);
+
         // machine with taxexempted
         if($request->tableNo == 1){
             $machine = ApprovedProposalMachine::create([
@@ -196,7 +197,7 @@ class ProposalController extends Controller
                 'Description' => $request->description,
                 'proposalHsCode_id' => $request->proposalHsCode_id,
                 'firstHsCode_id' => $request->firstHsCode_id,
-                'hsCode_id' => $request->hsCode_id,
+                // 'hsCode_id' => $request->hsCode_id,
                 'Unit' => $request->unit,
                 'UnitPrice' => $request->unitPrice,
                 'currency_id' => $request->currency_id,
@@ -264,7 +265,7 @@ class ProposalController extends Controller
                 'Description' => $request->description,
                 'proposalHsCode_id' => $request->proposalHsCode_id,
                 'firstHsCode_id' => $request->firstHsCode_id,
-                'hsCode_id' => $request->hsCode_id,
+                // 'hsCode_id' => $request->hsCode_id,
                 'Unit' => $request->unit,
                 'UnitPrice' => $request->unitPrice,
                 'currency_id' => $request->currency_id,
@@ -326,7 +327,7 @@ class ProposalController extends Controller
                 'Description' => $request->description,
                 'proposalHsCode_id' => $request->proposalHsCode_id,
                 'firstHsCode_id' => $request->firstHsCode_id,
-                'hsCode_id' => $request->hsCode_id,
+                // 'hsCode_id' => $request->hsCode_id,
                 'Unit' => $request->unit,
                 'UnitPrice' => $request->unitPrice,
                 'currency_id' => $request->currency_id,
@@ -365,12 +366,13 @@ class ProposalController extends Controller
     {                
         $machines = DB::table('approved_proposal_machines as am')
                             // ->join('countries', 'am.country_id', '=', 'countries.id')
-                            ->leftjoin('sec_hs_code_gps', 'am.hsCode_id', '=', 'sec_hs_code_gps.id')
-                            ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
-                            ->join('hs_codes', 'hs_codes.id', '=', 'first_hs_code_gps.code_id')
+                            // ->leftjoin('sec_hs_code_gps', 'am.hsCode_id', '=', 'sec_hs_code_gps.id')
+                            // ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
+                            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+                            ->join('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'am.firstHsCode_id')
                             ->join('item_types', 'item_types.id', '=', 'am.itemType_id')
                             ->leftjoin('machine_types', 'machine_types.id', '=', 'am.machineType_id')
-                            ->select('am.*','sec_hs_code_gps.code as hscode', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'sec_hs_code_gps.id as sHsCodeId', 'machine_types.name as machinetype')
+                            ->select('am.*', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'machine_types.name as machinetype')
                             ->where('user_id', Auth::user()->id)
                             ->get();
 
@@ -515,7 +517,7 @@ class ProposalController extends Controller
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             'firstHsCode_id' => 'required',
-            'hsCode_id' => 'required',
+            // 'hsCode_id' => 'required',
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',
@@ -553,7 +555,7 @@ class ProposalController extends Controller
                 'Description' => $request->description,
                 'proposalHsCode_id' => $request->proposalHsCode_id,
                 'firstHsCode_id' => $request->firstHsCode_id,
-                'hsCode_id' => $request->hsCode_id,
+                // 'hsCode_id' => $request->hsCode_id,
                 'Unit' => $request->unit,
                 'UnitPrice' => $request->unitPrice,
                 'currency_id' => $request->currency_id,
@@ -579,7 +581,7 @@ class ProposalController extends Controller
                 'Description' => $request->description,
                 'proposalHsCode_id' => $request->proposalHsCode_id,
                 'firstHsCode_id' => $request->firstHsCode_id,
-                'hsCode_id' => $request->hsCode_id,
+                // 'hsCode_id' => $request->hsCode_id,
                 'Unit' => $request->unit,
                 'UnitPrice' => $request->unitPrice,
                 'currency_id' => $request->currency_id,
@@ -608,11 +610,12 @@ class ProposalController extends Controller
     {                
         $raws = DB::table('approved_proposal_raws')
                     // ->join('countries', 'approved_proposal_raws.country_id', '=', 'countries.id')
-                    ->leftjoin('sec_hs_code_gps', 'approved_proposal_raws.hsCode_id', '=', 'sec_hs_code_gps.id')
-                    ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'first_hs_code_gps.code_id')
+                    // ->leftjoin('sec_hs_code_gps', 'approved_proposal_raws.hsCode_id', '=', 'sec_hs_code_gps.id')
+                    // ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
+                    ->join('hs_codes', 'hs_codes.id', '=', 'proposalHsCode_id')
+                    ->join('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'firstHsCode_id')
                     ->join('item_types', 'item_types.id', '=', 'approved_proposal_raws.itemType_id')
-                    ->select('approved_proposal_raws.*','sec_hs_code_gps.code as hscode', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'sec_hs_code_gps.id as sHsCodeId', 'hs_codes.code',)
+                    ->select('approved_proposal_raws.*', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'hs_codes.code',)
                     ->where('user_id', Auth::user()->id)
                     ->get();
 

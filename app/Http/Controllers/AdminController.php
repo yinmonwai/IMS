@@ -635,9 +635,13 @@ class AdminController extends Controller
         $products = SpecificProduct::where('user_id', $profile->user_id)->get();
         $appointedEmployee=AppointedLabourOpening::where('profile_id',$profile->id)->where('finish','no')->get();
 
-        $additional_license_attaches = ProfileAdditionalAttachment::where('group', 'license')->get();
-        $additional_contract_attaches = ProfileAdditionalAttachment::where('group', 'contract')->get();
-        $additional_other_attaches = ProfileAdditionalAttachment::where('group', 'other')->get();
+
+        $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'license')->get();
+        $additional_contract_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'contract')->get();
+        $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'other')->get();
 
         return view('admin.companyProfileNew',compact('profile','companyType','companyStatus','formOfInvest','permitType','currencies'
                     ,'nationality','countries','businessType','businessSystem','reinvest','investPeriod','constPeriod','directors'
@@ -783,7 +787,7 @@ class AdminController extends Controller
             ->get();
         
         $proposalLocalAppointed=ProposalEmployee::where('profile_id',$application_head->profile_id)
-                                             ->where('labourType_id',2)->get();
+                                            ->where('labourType_id',2)->get();
         // dd($proposalLocalAppointed);
 
         $micInfo=MICInformation::first();
@@ -834,7 +838,7 @@ class AdminController extends Controller
         //labour_increase_openings with scope 
         $foreign =LabourIncreaseOpening::Labouropening($application_head->profile_id,1);
         $local =LabourIncreaseOpening::Labouropening($application_head->profile_id,2);
-      
+    
         $foreignProposal=ProposalEmployee::ProposalLabour($application_head->profile_id)->where('labourType_id',1)->first();
         $localProposal=ProposalEmployee::ProposalLabour($application_head->profile_id)->where('labourType_id',2)->first();
         $proposalForeign=$foreignProposal == null ? 0: $foreignProposal->qty;        
@@ -843,7 +847,7 @@ class AdminController extends Controller
 
         //application_heads application_detail_labour_increases and labour id=1
         $labourIncreaseForeign=ApplicationHead::Previouslabourincrease($id,$application_head->user_id,1);
-         
+        
         //application_heads and  application_detail_labour_increases and labour id=2
         $labourIncreaseLocal=ApplicationHead::Previouslabourincrease($id,$application_head->user_id,2);
         //application_heads and  application_detail_labours 
@@ -5806,7 +5810,6 @@ class AdminController extends Controller
                     'LocalAddress'=>$permitLand->LandName,
                     'businessActivity_id'=>$profile[0]->businessActivity_id
             ]);
-                       
             // $data = array(
             //             'username' => $app_head->user->name,
             //             // 'cmt' => $request->cmt,

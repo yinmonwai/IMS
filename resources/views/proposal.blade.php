@@ -1697,9 +1697,9 @@
                                                 <td> <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
                                                     <span class="eng">Total Value</span></td>
                                                 <td><input type="text" class="form-control totalMMK" min="0"
-                                                        name="totalMMK" value="{{ $profile->capital->totalMMK }}" readonly></td>
+                                                        name="totalMMK" readonly></td>
                                                 <td><input type="text" class="form-control totalUSD" min="0"
-                                                        name="totalUSD" value="{{ $profile->capital->totalUSD }}" readonly></td>
+                                                        name="totalUSD" readonly></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -4238,7 +4238,7 @@
     </div>
 
     {{-- Modal Only --}}
-    <div class="modal fade" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
+    <div class="modal fade" id="MachineModal" role="dialog" aria-labelledby="MachineModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -4273,7 +4273,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control hsCode_id" name="hsCode_id" required autocomplete="off">
+                            <select class="form-control hsCode_id machine_search" name="hsCode_id" required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -4446,7 +4446,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control hsCode_id1" name="hsCode_id1" required autocomplete="off">
+                            <select class="form-control hsCode_id1 raw_search" name="hsCode_id1" required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -4613,7 +4613,7 @@
                             <fieldset class="form-group">
                                 <label class="mb-2"><span class="mm"> ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ </span><span
                                         class="eng"> Incorporated Country </span></label>
-                                <select class="form-control affiliateCountry  search" name="affiliateCountry">
+                                <select class="form-control affiliateCountry fellow_search" name="affiliateCountry">
                                     <option>Select</option>
                                     @foreach ($countries as $result)
                                         <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
@@ -6445,6 +6445,7 @@
 
     
     <script>
+        $.fn.modal.Constructor.prototype.enforceFocus = function() {};
 
         /**
          * Investment Location Region (select)
@@ -6545,19 +6546,16 @@
          */
         $(document).ready(function(){
             let investor_type = "{{ $profile->main_investor_type }}";
-            console.log(investor_type);
+            // console.log(investor_type);
             if(investor_type == 1){
-                console.log("indi")
                 $('#inv_individual').show(800);
                 $('#inv_company').hide(1000);
                 $('#inv_government').hide(1000);
             }else if(investor_type == 2){
-                console.log("com")
                 $('#inv_company').show(800);
                 $('#inv_individual').hide(1000);
                 $('#inv_government').hide(1000);
             }else if(investor_type == 3){
-                console.log("gov")
                 $('#inv_government').show(800);
                 $('#inv_individual').hide(1000);
                 $('#inv_company').hide(1000);
@@ -6714,8 +6712,6 @@
                 duration = 18;
             }else if(work_permit_id == 4){
                 duration = 24;
-            }else{
-                $('#empMicTo').val('');
             }
 
             if(duration){
@@ -6812,21 +6808,29 @@
         /**
          * Auto Add Investment Item Total Value When Page Load (Investment Capital)
          */
-        let mmks = document.querySelectorAll('.mmk');
-        let totalMMK = 0;
-        for (let i = 0; i < mmks.length; i++) {
-            const element = mmks[i];
-            console.log(element.value)
-            totalMMK += (+element.value);
-        }
-        $('.totalMMK').value = totalMMK;
+        var totalMMK = 0;
+        $('.mmk').each(function(i, v){
+            var value = v.value;
+            if($.isNumeric(value)){
+                totalMMK += parseFloat(value);
+            }
+        })
+        $('.totalMMK').val(totalMMK);
+
+        var totalUSD = 0;
+        $('.usd').each(function(i, v){
+            var value = v.value;
+            if($.isNumeric(value)){
+                totalUSD += parseFloat(value);
+            }
+        })
+        $('.totalUSD').val(totalUSD);
 
 
         /**
          * Auto Add Investment Item Value When User Enter Value (Investment Capital)
          */
         $('.mmk').on('input', function() {
-            console.log('Add');
             var totalMMK = 0;
             $('.mmk').each(function(){
                 var value = $(this).val();
@@ -6838,7 +6842,6 @@
         })
 
         $('.usd').on('input', function() {
-            console.log('Add');
             var totalUSD = 0;
             $('.usd').each(function(){
                 var value = $(this).val();
@@ -7424,6 +7427,19 @@
                     'style',
                 placeholder: $(this).data('placeholder'),
             });
+            $('.machine_search').select2({
+                theme: "bootstrap-5",
+                dropdownParent: $('#MachineModal')
+            });
+            $('.raw_search').select2({
+                theme: "bootstrap-5",
+                dropdownParent: $('#RawModal')
+            });
+            $('.fellow_search').select2({
+                theme: "bootstrap-5",
+                dropdownParent: $('#fellowInvestCom')
+            });
+            
             $('#empNationality').select2({
                 theme: "bootstrap-5",
                 width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' :
@@ -7757,7 +7773,7 @@
 		
         $(document).ready(function() {
             let investmentFormValueO = $('#investmentForm').val()
-            console.log(investmentFormValueO);
+            // console.log(investmentFormValueO);
             if (investmentFormValueO == 3 || investmentFormValueO == 4) {
                 $("#RomcDiv").show(500);
                 $("#RofiDiv").show(500);
@@ -7778,8 +7794,10 @@
                 $(".romcInput").val(total - foreign);
             });
 
+
             $('#investmentForm').on('change', function() {
-                
+                $('.romcInput').val('');
+                $('.rofiInput').val('');
                 let investmentFormValue = $('#investmentForm').val()
                 console.log(investmentFormValue);
                 if (investmentFormValue == 1) {

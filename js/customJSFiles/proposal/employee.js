@@ -28,42 +28,42 @@ $(document).ready(function () {
                         $.each(response.localInc, function (key, localInc) {
                             $.each(response.foreignInc, function (key, foreignInc) {
                             //  console.log(foreignInc);
-                                    if (local.position_id ==foreign.position_id && local.position_id == localInc.position_id && local.position_id == foreignInc.position_id) {
-                                        html += `
-											var
-											<tr>
-												<td>
-												<button class="btn btn-danger delete_emp" type="button" data-key=${
-                                                    local.position_id
-                                                }><i class="far fa-trash-alt"></i></button></td>
-												<td>${t++}</td>
-												<td>${foreign.pname}</td>
-												<td colspan="1">${local.quantity}</td>
-												<td colspan="1" >${local.amount}</td>	
-                                                <td colspan="1">${local.PermittedList}</td>
-												<td colspan="1" >${localInc.quantity}</td>												
-												<td colspan="1">${foreign.quantity}</td>
-												<td colspan="1">${foreign.amount}</td>		
-                                                <td colspan="1">${foreign.PermittedList}</td>
-												<td colspan="1">${foreignInc.quantity}</td>						
-											</tr>`;
-                                                
-                                        mmTotal += parseInt(local.quantity);
-                                        mmSalary += parseInt(local.amount);
-                                        mmPermit += parseInt(local.PermittedList);
-                                        mmIncrease += parseInt(localInc.quantity);
-                                        
-                                        forTotal += parseInt(foreign.quantity);
-                                        forSalary += parseInt(foreign.amount);
-                                        forPermit += parseInt(foreign.PermittedList);
-                                        forIncrease += parseInt(foreignInc.quantity);
-                                        
-                                    }  
-                             });
+                                if (local.position_id ==foreign.position_id && local.position_id == localInc.position_id && local.position_id == foreignInc.position_id) {
+                                    html += `
+                                        var
+                                        <tr>
+                                            <td>
+                                            <button class="btn btn-danger delete_emp" type="button" data-key=${
+                                                local.position_id
+                                            }><i class="far fa-trash-alt"></i></button></td>
+                                            <td>${t++}</td>
+                                            <td>${foreign.pname}</td>
+                                            <td colspan="1">${local.quantity}</td>
+                                            <td colspan="1" >${local.amount}</td>	
+                                            <td colspan="1">${local.PermittedList}</td>
+                                            <td colspan="1" >${localInc.quantity}</td>												
+                                            <td colspan="1">${foreign.quantity}</td>
+                                            <td colspan="1">${foreign.amount}</td>		
+                                            <td colspan="1">${foreign.PermittedList}</td>
+                                            <td colspan="1">${foreignInc.quantity}</td>						
+                                        </tr>`;
+                                            
+                                    mmTotal += parseInt(local.quantity);
+                                    mmSalary += parseInt(local.amount);
+                                    mmPermit += parseInt(local.PermittedList);
+                                    mmIncrease += parseInt(localInc.quantity);
+                                    
+                                    forTotal += parseInt(foreign.quantity);
+                                    forSalary += parseInt(foreign.amount);
+                                    forPermit += parseInt(foreign.PermittedList);
+                                    forIncrease += parseInt(foreignInc.quantity);
+                                    
+                                }  
+                            });
                         });
                     });
                 });
-                console.log(mmTotal);
+                // console.log(mmTotal);
                 $(".empTable").html(html);
                 $(".mmtotal").html(mmTotal);
                 $(".mmPermit").html(mmPermit);
@@ -169,7 +169,7 @@ $(document).ready(function () {
                 'IncreaseList[1]':mmIncList,
                 'IncreaseList[2]':forIncList,
             };
-            console.log(data);
+            // console.log(data);
             $.ajaxSetup({
                 headers: {
                     "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
