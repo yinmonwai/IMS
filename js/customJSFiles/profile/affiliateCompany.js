@@ -54,14 +54,19 @@ $(document).ready(function () {
 					success: function (response) {  
                         
                         $('.affiliateComList').html("");
-                        if(response.affiliateCompany.length !== 0){    
+                        if(response.affiliateCompany.length !== 0){  
+                            let profileStatus = response.profile[0].status;  
                             $.each(response.affiliateCompany, function (key, item) { 
                                 console.log(response.affiliateCompany);
-                                $('.affiliateComList').append('<tr>\
-                                        <td>'+item.name+'</td>\
-                                        <td>'+item.CountryName+'</td>\
-                                        <td><button class="btn btn-danger delete_affiliate btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                                    </tr>');
+                                let companyData = '<tr>\
+                                    <td>'+item.name+'</td>\
+                                    <td>'+item.CountryName+'</td>';
+                                if (profileStatus != 2 ) {
+                                    companyData +='<td><button class="btn btn-danger delete_affiliate btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td></tr>'
+                                }else{
+                                    companyData += '</tr>'
+                                }
+                                $('.affiliateComList').append(companyData);
                             });
                         }else{
                             $('.affiliateComList').append(noData);

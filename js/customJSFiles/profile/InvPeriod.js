@@ -68,7 +68,9 @@ $(document).ready(function() {
 		  type: 'GET',
 		  success: function(res) {
 		  	if(res.data.length !== 0){
+				let profileStatus = res.profile[0].status;
 		  		$('#invPeriodTable').html("");
+				
 		  		$.each(res.data, function(key, val) {
 		  			var year = '';
 		  			var month = '';
@@ -81,13 +83,17 @@ $(document).ready(function() {
 		  				day = val.InvDay+ ' ရက်';
 		  			
 		  			var period = year+month+day;
+					let perData = '<tr>\
+					<td>'+val.InvestmentStartDate+'</td>\
+					<td>'+val.InvestmentEndDate+'</td>\
+					<td>'+period+'</td>';
+					if (profileStatus != 2) {
+						reinvestData +='<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>'
+					}else{
+						reinvestData += '</tr>'
+					}
 
-				    $('#invPeriodTable').append('<tr>\
-		               <td>'+val.InvestmentStartDate+'</td>\
-		               <td>'+val.InvestmentEndDate+'</td>\
-		               <td>'+period+'</td>\
-		               <td><button class="btn btn-danger deleteInvPeriod btn-sm" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-		            </tr>');
+				    $('#invPeriodTable').append(perData);
 		  		});	
 		  	}else{
 		  		$('#invPeriodTable').html(noDataHTML);
