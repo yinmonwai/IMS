@@ -11,6 +11,7 @@ $(document).ready(function () {
 					success: function (response) {
 						//  console.log(response.director)
 						if(response.foreignCapital.length !== 0){
+						let profileStatus = response.profile[0].status;
 						$('#foreignCapitalTable').html("");
                         
 						$.each(response.foreignCapital, function (key, item) { 
@@ -30,8 +31,13 @@ $(document).ready(function () {
 							}else{
 								foreignCapitalInfoTable +=`<td>${item.capital_brought_year}နှစ်</td>`;
 							}
-							foreignCapitalInfoTable +=`<td><button class="btn btn-danger delete_foreignCapital btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
-								            </tr>` ; 
+							
+							if (profileStatus != 2) {
+								foreignCapitalInfoTable +=`<td><button class="btn btn-danger delete_foreignCapital btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
+										</tr>` ;
+							}
+							
+							 
                                 $('#foreignCapitalTable').html(foreignCapitalInfoTable)       	
 						});
 					}

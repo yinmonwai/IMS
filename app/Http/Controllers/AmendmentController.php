@@ -1865,6 +1865,7 @@ AmendmentController extends Controller
 
         $i = 0;
         $Description=$request->descAttach;
+        
         $FilePath=$request->file('addAttach');
         if ($FilePath) {
             foreach ($FilePath as $file) {

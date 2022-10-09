@@ -11,7 +11,7 @@ $(document).ready(function () {
             'fromDate': $('.fromDate').val(),
             'toDate': $('.toDate').val(),
             'profit':$('.profit').val(),
-            'reinvestCurrency':$('#reinvestCurrency').val(),
+            'reinvestCurrency':$('#reinvest_currency').val(),
             'approvedYear': $('.approvedYear').val(),
             'approvedYearFrom': $('.approvedYearFrom').val(),
             'approvedYearTo': $('.approvedYearTo').val(),
@@ -20,6 +20,7 @@ $(document).ready(function () {
             'taxYearTo': $('.taxYearTo').val(),
             'taxIncentiveProfit': $('.taxIncentiveProfit').val(),
             'taxCurrency':$('#taxCurrency').val(),
+            'reinvestTaxExempt':$('input[name="reinvestTaxExempt"]:checked').val()
         };
         console.log(data);
         $.ajaxSetup({
@@ -62,6 +63,7 @@ $(document).ready(function () {
 			success: function (response) {  
                 $('#reinvestTbody').html("");               
                 if(response.data.length !== 0){
+                    let profileStatus = response.profile[0].status;
                     $.each(response.data, function (key, item) {
                         var approvedYear = '-';
                         var taxIncentiveYear = '-';
@@ -82,12 +84,19 @@ $(document).ready(function () {
                             taxIncentiveYear = item.TaxIncentiveYear+'('+item.TaxYearFrom+' မှ '+item.TaxYearTo+' အထိ)';
                             taxIncentiveProfit = item.TaxIncentiveProfit +Tcurrency;
                         }
-                        $('#reinvestTbody').append('<tr>\
-                                <td>'+item.BudgetYear+'</td>\
-                                <td>'+item.ReinvestBudgetYear+'('+item.FromDate+' မှ '+item.ToDate+' အထိ)</td>\
-                                <td>'+item.Profit+Rcurrency+'</td>\
-                                <td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                            </tr>');
+                        reinvestData = '<tr>\
+                        <td>'+item.BudgetYear+'</td>\
+                        <td>'+item.ReinvestBudgetYear+'('+item.FromDate+' မှ '+item.ToDate+' အထိ)</td>\
+                        <td>'+item.Profit+Rcurrency+'</td>';
+                        if (profileStatus != 2) {
+                            reinvestData +='<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>'
+                        }else{
+                            reinvestData += '</tr>'
+                        }
+
+                        $('#reinvestTbody').append(
+                            reinvestData
+                        );
                     });
                 }else{
                     $('#reinvestTbody').append(noDataHTML);

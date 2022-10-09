@@ -1,6 +1,6 @@
 $(document).ready(function() {
 	var token = '';
-    var modal = $('#ProductModal');
+    var modal = $('#LocalServiceModal');
     btnSaveProduct = $('.btnSaveProduct');
     btnUpdateProduct = $('.btnUpdateProduct');
 	getProduct();
@@ -60,10 +60,12 @@ $(document).ready(function() {
                     });
                 }
                 else if(response.success){      
-                    $('#myTableProduct').DataTable().clear();
+                    $('#LocalServiceTable').DataTable().clear();
                     getProduct();
                     alert(response.message);
 					modal.modal('hide');
+
+                   
                 }else{
                   alert(response)
                 }
@@ -135,7 +137,7 @@ $(document).ready(function() {
                     });
                 }
                 else if (response.success) {           	    
-					$('#myTableProduct').DataTable().clear();
+					$('#LocalServiceTable').DataTable().clear();
                     getProduct();
                     alert(response.message);
                     modal.modal('hide');
@@ -154,7 +156,7 @@ $(document).ready(function() {
                 url: deleteProposalProduct,
                 data: {'id' : $(this).val()},
                 success: function (response) {
-                    $('#myTableProduct').DataTable().clear();
+                    $('#LocalServiceTable').DataTable().clear();
                     getProduct();
                     alert(response.message);
                     modal.modal('hide');
@@ -171,7 +173,7 @@ $(document).ready(function() {
           type: 'GET',
           success: function(res) {
             $('#exportProduct').empty();
-            var table = $('#myTableProduct').DataTable();
+            var table = $('#LocalServiceTable').DataTable();
             var i = 1;
             $.each(res.data, function(key, val) {
                 var country = '';
@@ -211,4 +213,7 @@ $(document).ready(function() {
         });
         
     } 
+    $('#LocalServiceTable').DataTable({
+        scrollX: true,
+    });
 });

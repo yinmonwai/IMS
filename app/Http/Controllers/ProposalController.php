@@ -375,12 +375,13 @@ class ProposalController extends Controller
                             ->select('am.*', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'machine_types.name as machinetype')
                             ->where('user_id', Auth::user()->id)
                             ->get();
-
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         $countries = Country::all();
 
         return  response()->json([
             'data' => $machines,
             'countries' => $countries,
+            'profile' => $profile
         ]);                              
     }
 
@@ -861,9 +862,10 @@ class ProposalController extends Controller
     public function fetchInvPeriod($value='')
     {
         $period = ProposalInvPeriod::where('user_id', Auth::user()->id)->get();
-
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'data' => $period,
+            'profile' => $profile
         ]);
     }
 

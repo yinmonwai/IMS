@@ -67,7 +67,7 @@ $(document).ready(function () {
                 });
                 
             });
-
+          
 			function fetchShareholder(){
 				$.ajax({
 					type: "get",
@@ -79,6 +79,7 @@ $(document).ready(function () {
                         $('#errorShareholder').html("");
                         if(response.shareholder.length !== 0){
                             var shareName="";
+                            let profileStatus = response.profile[0].status;
                             $.each(response.shareholder, function (key, item) { 
                                 if(item.type == 'Individual'){
                                     shareName= item.name;
@@ -87,16 +88,23 @@ $(document).ready(function () {
                                 }else{
                                     shareName= item.GovernmentName;
                                 }
-                                $('.shareHolderTable').append('<tr>\
-                                       <td>'+item.type+'</td>\
-                                       <td>'+shareName+'</td>\
-                                       <td>'+item.qty+'</td>\
-                                       <td>'+item.rate+'</td>\
-                                       <td>'+item.ratio+'</td>\
-                                       <td>'+item.total+'</td>\
-                                       <td>'+item.currency+'</td>\
-                                       <td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="'+item.id+'"  data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                                   </tr>');
+                                let sharedata = '<tr>\
+                                <td>'+item.type+'</td>\
+                                <td>'+shareName+'</td>\
+                                <td>'+item.qty+'</td>\
+                                <td>'+item.rate+'</td>\
+                                <td>'+item.ratio+'</td>\
+                                <td>'+item.total+'</td>\
+                                <td>'+item.currency+'</td>';
+                           
+                                if(profileStatus != 2){
+                                    sharedata += '<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="'+item.id+'"  data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>';
+                                }else{
+                                    sharedata += '</tr>';
+                                }
+                                $('.shareHolderTable').append(
+                                    sharedata
+                                );
                            });
                         }else{
                             $('.shareHolderTable').append(noDataHTML);

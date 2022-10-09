@@ -440,6 +440,7 @@ $(document).ready(function() {
             var i = 1;
             var j = 1;
             var k = 1;
+            let profileStatus = res.profile[0].status;
             $.each(res.data, function (key, val) {
                 let country = '';
                 if(val.countries_id != null){
@@ -468,10 +469,14 @@ $(document).ready(function() {
                        <td>'+country+'</td>\
                        <td>'+val.machinetype+'</td>\
                        <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                       <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                   	</tr>';
+                       <td>'+val.ImportAmount+' $</td>';
+                       if (profileStatus != 2) {
+                        row += '<td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                            <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                   	    </tr>'
+                       }else{
+                            row += '</tr>'
+                       }
                    	table.row.add( $(row) ).draw();
                     total += val.TotalPrice;
             	}// foreign machien tax 
@@ -487,10 +492,14 @@ $(document).ready(function() {
                        <td>'+country+'</td>\
                        <td>'+val.machinetype+'</td>\
                        <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                       <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                   </tr>';
+                       <td>'+val.ImportAmount+' $</td>';
+                       if (profileStatus != 2) {
+                        row +='<td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                                <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                            </tr>'
+                       }else{
+                        row += '</tr>'
+                       }
             		table.row.add( $(row) ).draw();
                     total += val.TotalPrice;
             	}
@@ -506,10 +515,14 @@ $(document).ready(function() {
                        <td>'+country+'</td>\
                        <td>'+val.machinetype+'</td>\
                        <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="hideMachineCountry()"><i class="fas fa-edit"></i></button>\
-                       <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                   </tr>';
+                       <td>'+val.ImportAmount+' $</td>';
+                       if (profileStatus != 2) {
+                            row +='<td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                                <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                            </tr>'
+                       }else{
+                        row += '</tr>'
+                       }
                    table.row.add( $(row) ).draw();
                    total += val.TotalPrice;
             	}

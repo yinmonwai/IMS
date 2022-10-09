@@ -2,6 +2,7 @@ $(document).ready(function () {
     const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
 			fetchDirector();
 			// console.log(directorGet);
+			// <td class=""><button class="btn btn-danger delete_director btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
 			function fetchDirector(){
 				$.ajax({
 					type: "get",
@@ -10,19 +11,29 @@ $(document).ready(function () {
 					success: function (response) {
 						//  console.log(response.director)
 					if(response.director.length != 0){
+						let profileStatus = response.profile[0].status;
 						$('#directorList').html("");
 						let localAddress='';
 						let foreignAddress='';
 						$.each(response.director, function (key, item) { 
-							 $('#directorList').append('<tr>\
-									<td>'+item.name+'</td>\
-									<td>'+item.phone+'</td>\
-									<td>'+item.email+'</td>\
-									<td>'+item.nationality+'</td>\
-									<td>'+item.nrcandpassport+'</td>\
-									<td>'+item.address+'</td>\
-									<td><button class="btn btn-danger delete_director btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-								</tr>');
+							let directorData = '<tr>\
+								<td>'+item.name+'</td>\
+								<td>'+item.phone+'</td>\
+								<td>'+item.email+'</td>\
+								<td>'+item.nationality+'</td>\
+								<td>'+item.nrcandpassport+'</td>\
+								<td>'+item.address+'</td>';
+								
+								if(profileStatus != 2){
+									directorData += '<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="'+item.id+'"  data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>';
+								}else{
+									directorData += '</tr>';
+								}
+							
+							
+							 $('#directorList').append(
+								directorData
+							 );
 						});
 					}
 					else{
