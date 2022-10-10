@@ -712,13 +712,12 @@ class ProposalController extends Controller
     // Product Proposal
     public function addProposalProduct(Request $request)
     {
+
+        return $request->all();
         $validator = Validator::make($request->all(), [
-            'Pdescription' => 'required',
-            'PhsCode_id' => 'required',
-            'PunitPrice' => 'required',
-            'Pqty' => 'required',
-            'brand' => 'required',
-            'exportType' => 'required',
+            'Description' => 'required',
+            'proposalHsCode_id' => 'required',
+            'Brand' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -727,27 +726,21 @@ class ProposalController extends Controller
                 'errors' => $validator->errors()->all(),
             ]);
         }
-        $Pcountry = $request->input('Pcountry');
-        foreach ($Pcountry as $key => $value) {
-            ExportCountry::create([
-                'country_id' => $value,
-                'user_id' => auth()->user()->id,
-                'profile_id' => auth()->user()->profile->id
-            ]);
-        }
-        $Pcountry = implode(',', $Pcountry);
+        // $Pcountry = $request->input('Pcountry');
+        // foreach ($Pcountry as $key => $value) {
+        //     ExportCountry::create([
+        //         'country_id' => $value,
+        //         'user_id' => auth()->user()->id,
+        //         'profile_id' => auth()->user()->profile->id
+        //     ]);
+        // }
+        // $Pcountry = implode(',', $Pcountry);
         SpecificProduct::create([
             'user_id' => Auth::user()->id,
             'profile_id' => Auth::user()->profile->id,
-            'Description' => $request->input('Pdescription'),
-            'proposalHsCode_id' => $request->input('PhsCode_id'),
-            'Brand' => $request->input('brand'),
-            'UnitPrice' => $request->input('PunitPrice'),
-            'Unit' => $request->input('Punit'),
-            'Qty' => $request->input('Pqty'),
-            'TotalPrice' => $request->input('PTotal'),
-            'country_id' => $Pcountry,
-            'ExportType' => $request->input('exportType'),
+            'Description' => $request->Description,
+            'proposalHsCode_id' => $request->proposalHsCode_id,
+            'Brand' => $request->Brand,
             'IsProposal' => 1,
             'IsActive' => 1,
         ]);     

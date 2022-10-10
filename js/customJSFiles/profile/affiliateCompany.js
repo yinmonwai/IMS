@@ -57,7 +57,7 @@ $(document).ready(function () {
                         if(response.affiliateCompany.length !== 0){  
                             let profileStatus = response.profile[0].status;  
                             $.each(response.affiliateCompany, function (key, item) { 
-                                console.log(response.affiliateCompany);
+                                // console.log(response.affiliateCompany);
                                 let companyData = '<tr>\
                                     <td>'+item.name+'</td>\
                                     <td>'+item.CountryName+'</td>';

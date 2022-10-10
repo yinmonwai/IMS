@@ -30,49 +30,44 @@ $(document).ready(function() {
 	// insert raw to db
 	$(".btnSaveProduct").click(function (e) {
         e.preventDefault();
-        // var data = {
-        //     "description": $(".Pdescription").val(),
-        //     "proposalHsCode_id": $(".PhsCode_id").val(),
-        //     "qty": $(".Pqty").val(),
-        //     "unit": $(".Punit").val(),
-        //     "unitPrice": $(".PunitPrice").val(),
-        //     "brand": $(".PBrand").val(),
-        //     "country_id": $(".Pcountry").val(),
-        //     "total": $(".PTotal").val(),
-        //     "export": $(".exportType").val(),
-        // };
-        // console.log(data);
+        var data = {
+            "Description": $(".Description").val(),
+            "proposalHsCode_id": $(".proposalHsCode_id").val(),
+            "Brand": $(".Brand").val(),
+        };
+        console.log(data);
 
-        let formData = new FormData($('#productForm')[0]);
+        // let formData = new FormData($('#productForm')[0]);
+        // console.log(formData);
         $.ajax({
             type: "post",
             url: addProduct,
-            data: formData,
+            data: data,
             contentType:false,
             processData:false,
             success:function(response){
                 console.log(response)
                 if(response.status == 400){
-                    $('#errorProduct').empty();
-                    $('#errorProduct').addClass("alert alert-danger");
+                    $('#foreign_errorProduct').empty();
+                    $('#foreign_errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) { 
-                        $("#errorProduct").append('<li>' +error+'</li>');
+                        $("#foreign_errorProduct").append('<li>' +error+'</li>');
                     });
                 }
-                else if(response.success){      
-                    $('#myTableProduct').DataTable().clear();
-                    getProduct();
-                    alert(response.message);
-					modal.modal('hide');
+                // else if(response.success){      
+                //     $('#myTableProduct').DataTable().clear();
+                //     getProduct();
+                //     alert(response.message);
+				// 	modal.modal('hide');
 
-                   
-                }else{
-                  alert(response)
-                }
-           },
-           error:function(error){
-              console.log(error)
-           }
+                
+                // }else{
+                //     alert(response)
+                // }
+            },
+            error:function(error){
+                console.log(error)
+            }
         });
     });
     $(document).on('click','.editBtn',function(){

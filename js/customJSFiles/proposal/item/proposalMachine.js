@@ -432,7 +432,7 @@ $(document).ready(function() {
             type: 'GET',
             dataType: 'json',
             success: function(res) {
-            // console.log("hello ", res);
+            console.log("hello machine", res);
             $('#taxExemptMachine').empty();
             $('#taxMachine').empty();
             $('#localMachine').empty();

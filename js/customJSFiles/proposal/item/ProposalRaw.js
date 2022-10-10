@@ -399,7 +399,8 @@ $(document).ready(function() {
                 var total = 0;
                 var i = 1;
                 var j =1;
-                // console.log(res);
+                console.log("hello raw", res);
+
                 $.each(res.data, function (key, val) {
                     // console.log(val);
                     let country = '';
