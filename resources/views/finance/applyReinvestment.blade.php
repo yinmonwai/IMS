@@ -142,6 +142,7 @@
     </form>
     <br>
 </div>
+
 <script type="text/javascript">
     $('input[name="reinvestTaxExempt"]').click(function(){
         if ($("#taxYes").is(":checked")) {
