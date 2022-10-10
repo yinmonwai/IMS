@@ -1038,13 +1038,7 @@
                                                             style="width: 100%; overflow-x: scroll;">
                                                             <thead>
                                                                 <tr>
-                                                                    <th width="10%" class="sorting sorting_asc"
-                                                                        tabindex="0" aria-controls="DirectorTbl"
-                                                                        rowspan="1" colspan="1"
-                                                                        aria-sort="ascending" style="width: 48px;">
-                                                                        <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                            class="eng">Action</span>
-                                                                    </th>
+
                                                                     <th class="sorting" tabindex="0"
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1" style="width: 133px;">
@@ -1059,6 +1053,13 @@
                                                                         <span class="eng">Incorporated Country</span>
                                                                     </th>
 
+                                                                    <th width="10%" class="sorting sorting_asc {{ $profile->status == 2 ? 'd-none' : '' }}"
+                                                                    tabindex="0" aria-controls="DirectorTbl"
+                                                                    rowspan="1" colspan="1"
+                                                                    aria-sort="ascending" style="width: 48px;">
+                                                                    <span class="mm">လုပ်ဆောင်ချက်</span> <span
+                                                                        class="eng">Action</span>
+                                                                </th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody class="affiliateComList">
@@ -1183,7 +1184,7 @@
                                                                     class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span
                                                                     class="eng">Validity of Permit/Endorsement</span>
                                                             </th>
-                                                            <th>
+                                                            <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
                                                                     class="eng">Action</span>
                                                             </th>
@@ -1232,7 +1233,7 @@
                                                                 <span class="mm">တည်ဆောက်ရေးကာလသက်တမ်း </span> <span
                                                                     class="eng">Construction Period</span>
                                                             </th>
-                                                            <th>
+                                                            <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
                                                                     class="eng">Action</span>
                                                             </th>
@@ -1285,7 +1286,7 @@
                                                                     class="eng">Local/Foreign Address In Details</span>
                                                             </th>
 
-                                                            <th>
+                                                            <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
                                                                     class="eng">Action</span>
                                                             </th>
@@ -1341,7 +1342,7 @@
                                                                 <span class="mm">ငွေကြေးပုံစံ</span>
                                                                 <span class="eng">Currency </span>
                                                             </th>
-                                                            <th>
+                                                            <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span>
                                                                 <span class="eng">Action</span>
                                                             </th>
@@ -1697,9 +1698,9 @@
                                                 <td> <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
                                                     <span class="eng">Total Value</span></td>
                                                 <td><input type="text" class="form-control totalMMK" min="0"
-                                                        name="totalMMK" value="{{ $profile->capital->totalMMK }}" readonly></td>
+                                                        name="totalMMK" readonly></td>
                                                 <td><input type="text" class="form-control totalUSD" min="0"
-                                                        name="totalUSD" value="{{ $profile->capital->totalUSD }}" readonly></td>
+                                                        name="totalUSD" readonly></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -1751,7 +1752,7 @@
                                                                     ချေးငွေစာချုပ်</span> <span class="eng">Loan
                                                                     Agreement including Repayment schedule</span>
                                                             </th>
-                                                            <th>
+                                                            <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
                                                                     class="eng">Action</span>
                                                             </th>
@@ -1806,7 +1807,7 @@
                                                                     <span class="eng">Foreign capital to be brought
                                                                         period</span></span>
                                                             </th>
-                                                            <th>
+                                                            <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
                                                                     class="eng">Action</span>
                                                             </th>
@@ -3377,7 +3378,7 @@
                                                     class="eng">Passport No</label></th>
                                             <th><label for="" class="mm">နိုင်ငံသား</label><label
                                                     for="" class="eng">Nationality</label></th>
-                                            <th><label for="" class="mm">လုပ်ဆောင်ချက်</label><label
+                                            <th class="{{ $profile->status == 2 ? 'd-none' : '' }} "><label for="" class="mm">လုပ်ဆောင်ချက်</label><label
                                                     for="" class="eng">Action</label></th>
                                         </tr>
                                     </thead>
@@ -4609,7 +4610,7 @@
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
                                     <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%"><span class="eng">Action</span><span
+                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
@@ -4649,7 +4650,7 @@
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
                                     <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%"><span class="eng">Action</span><span
+                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
@@ -4686,7 +4687,7 @@
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
                                     <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%"><span class="eng">Action</span><span
+                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
@@ -4848,7 +4849,7 @@
     </div>
 
     {{-- Modal Only --}}
-    <div class="modal fade" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
+    <div class="modal fade" id="MachineModal" role="dialog" aria-labelledby="MachineModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -4883,7 +4884,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control hsCode_id" name="hsCode_id" required autocomplete="off">
+                            <select class="form-control hsCode_id machine_search" name="hsCode_id" required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -5056,7 +5057,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control hsCode_id1" name="hsCode_id1" required autocomplete="off">
+                            <select class="form-control hsCode_id1 raw_search" name="hsCode_id1" required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -5223,7 +5224,7 @@
                             <fieldset class="form-group">
                                 <label class="mb-2"><span class="mm"> ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ </span><span
                                         class="eng"> Incorporated Country </span></label>
-                                <select class="form-control affiliateCountry  search" name="affiliateCountry">
+                                <select class="form-control affiliateCountry fellow_search" name="affiliateCountry">
                                     <option>Select</option>
                                     @foreach ($countries as $result)
                                         <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
@@ -8263,7 +8264,30 @@
                                     class="form-control mt-2" name="PledgeAllegianceAttach" required>
                             </div>
                             <input type="text" id="labourId" name="labourId" class="form-control mt-2" hidden>
-
+                            <div class="mt-3 d-flex">
+                                <label>Any Additional Attachments ?</label>
+                                <div class="ms-3">
+                                    <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio">
+                                    <label for="">Yes</label>
+                                </div>
+                                <div class="ms-3">
+                                    <input name="add-more-attach" onclick="return showHideMoreAttach(false)" id="more-attach-no" type="radio" checked>
+                                    <label for="">No</label>
+                                </div>
+                            </div>
+                            <div id="more-attach" class="mt-3 d-none">
+                                <div id="more-attach-append-area">
+                                    <p class="fs-5">Additional Attachments</p>
+                                    <div class="d-flex px-1 mt-2">
+                                        <input class="form-control" type="file" name="addAttach[]" >
+                                        <input placeholder="description" class="form-control ms-2" type="text" name="descAttach[]"  >
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-center mt-3" id="add-more-attachs-btn">
+                                    <button type="button" onclick="addMoreAttachment()" class="btn btn-outline-green btn-sm">+ Add More</button>
+                                </div>
+                                
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -8319,7 +8343,7 @@
                         </div>
                         <div class="col-2 mt-3">
                             <label></label>
-                            <select class="form-control mt-2 form-select" id="reinvestCurrency">
+                            <select class="form-control mt-2 form-select" id="reinvest_currency">
                                 @foreach ($currencies as $val)
                                     <option value="{{ $val->id }}">{{ $val->type }}</option>
                                 @endforeach
@@ -8402,6 +8426,7 @@
 
     
     <script>
+        $.fn.modal.Constructor.prototype.enforceFocus = function() {};
 
         /**
          * Investment Location Region (select)
@@ -8502,19 +8527,16 @@
          */
         $(document).ready(function(){
             let investor_type = "{{ $profile->main_investor_type }}";
-            console.log(investor_type);
+            // console.log(investor_type);
             if(investor_type == 1){
-                console.log("indi")
                 $('#inv_individual').show(800);
                 $('#inv_company').hide(1000);
                 $('#inv_government').hide(1000);
             }else if(investor_type == 2){
-                console.log("com")
                 $('#inv_company').show(800);
                 $('#inv_individual').hide(1000);
                 $('#inv_government').hide(1000);
             }else if(investor_type == 3){
-                console.log("gov")
                 $('#inv_government').show(800);
                 $('#inv_individual').hide(1000);
                 $('#inv_company').hide(1000);
@@ -8671,8 +8693,6 @@
                 duration = 18;
             }else if(work_permit_id == 4){
                 duration = 24;
-            }else{
-                $('#empMicTo').val('');
             }
 
             if(duration){
@@ -8769,21 +8789,29 @@
         /**
          * Auto Add Investment Item Total Value When Page Load (Investment Capital)
          */
-        let mmks = document.querySelectorAll('.mmk');
-        let totalMMK = 0;
-        for (let i = 0; i < mmks.length; i++) {
-            const element = mmks[i];
-            console.log(element.value)
-            totalMMK += (+element.value);
-        }
-        $('.totalMMK').value = totalMMK;
+        var totalMMK = 0;
+        $('.mmk').each(function(i, v){
+            var value = v.value;
+            if($.isNumeric(value)){
+                totalMMK += parseFloat(value);
+            }
+        })
+        $('.totalMMK').val(totalMMK);
+
+        var totalUSD = 0;
+        $('.usd').each(function(i, v){
+            var value = v.value;
+            if($.isNumeric(value)){
+                totalUSD += parseFloat(value);
+            }
+        })
+        $('.totalUSD').val(totalUSD);
 
 
         /**
          * Auto Add Investment Item Value When User Enter Value (Investment Capital)
          */
         $('.mmk').on('input', function() {
-            console.log('Add');
             var totalMMK = 0;
             $('.mmk').each(function(){
                 var value = $(this).val();
@@ -8795,7 +8823,6 @@
         })
 
         $('.usd').on('input', function() {
-            console.log('Add');
             var totalUSD = 0;
             $('.usd').each(function(){
                 var value = $(this).val();
@@ -9386,6 +9413,19 @@
                     'style',
                 placeholder: $(this).data('placeholder'),
             });
+            $('.machine_search').select2({
+                theme: "bootstrap-5",
+                dropdownParent: $('#MachineModal')
+            });
+            $('.raw_search').select2({
+                theme: "bootstrap-5",
+                dropdownParent: $('#RawModal')
+            });
+            $('.fellow_search').select2({
+                theme: "bootstrap-5",
+                dropdownParent: $('#fellowInvestCom')
+            });
+            
             $('#empNationality').select2({
                 theme: "bootstrap-5",
                 width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' :
@@ -9719,7 +9759,7 @@
 		
         $(document).ready(function() {
             let investmentFormValueO = $('#investmentForm').val()
-            console.log(investmentFormValueO);
+            // console.log(investmentFormValueO);
             if (investmentFormValueO == 3 || investmentFormValueO == 4) {
                 $("#RomcDiv").show(500);
                 $("#RofiDiv").show(500);
@@ -9740,8 +9780,10 @@
                 $(".romcInput").val(total - foreign);
             });
 
+
             $('#investmentForm').on('change', function() {
-                
+                $('.romcInput').val('');
+                $('.rofiInput').val('');
                 let investmentFormValue = $('#investmentForm').val()
                 console.log(investmentFormValue);
                 if (investmentFormValue == 1) {
@@ -9842,4 +9884,40 @@
             }
         };
     </script>
+    <script>
+        var i = 2;
+        const moreAttach = document.getElementById("more-attach");
+        const moreAttachAppendArea = document.getElementById("more-attach-append-area");
+        function showHideMoreAttach(show){
+            if (show){
+                moreAttach.classList.remove("d-none");
+                moreAttach.scrollIntoView();
+            }else{
+                moreAttach.classList.add("d-none");
+            }
+        }
+        function addMoreAttachment(){
+        moreAttachAppendArea.insertAdjacentHTML("beforeend", `
+            <div id='more-attach-div-${i}' class="d-flex px-1 mt-3">
+                <input class="form-control" type="file" name='addAttach[]'  required >
+                <input placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
+                <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
+            </div>`
+            );
+            i++;
+        }  
+         
+            function deleteAttach(id){
+            const input = document.getElementById(`more-attach-div-${id}`);
+            moreAttachAppendArea.removeChild(input);
+        }
+        
+        function deleteAttach(id){
+            const input = document.getElementById(`more-attach-div-${id}`);
+            moreAttachAppendArea.removeChild(input);
+        }
+
+    </script>
+
+
 @endsection

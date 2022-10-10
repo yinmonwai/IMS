@@ -149,9 +149,12 @@ class ProfileController extends Controller
         $foreignCurrency = Currency::where('id', 1)->first();
         $localCurrency = Currency::where('id', 2)->first();
 
-        $additional_license_attaches = ProfileAdditionalAttachment::where('group', 'license')->get();
-        $additional_contract_attaches = ProfileAdditionalAttachment::where('group', 'contract')->get();
-        $additional_other_attaches = ProfileAdditionalAttachment::where('group', 'other')->get();
+        $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'license')->get();
+        $additional_contract_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'contract')->get();
+        $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
+                                                                ->where('group', 'other')->get();
 
         $work_permit_durations = WorkPermitDuration::all();
 
@@ -1048,9 +1051,10 @@ class ProfileController extends Controller
     public function fetchDirector()
     {
         $director=DirectorProfile::where('user_id',Auth::user()->id)->get();
-        
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'director' => $director,
+            'profile' => $profile
         ]);
     }
 
@@ -1153,9 +1157,10 @@ class ProfileController extends Controller
             ->where('affiliate_invest_companies.user_id',Auth::user()->id)
             ->select('affiliate_invest_companies.*', 'countries.CountryName')
             ->get();
-
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'affiliateCompany' => $affiliateCom,
+            'profile' => $profile
         ]);
     }
 
@@ -1258,9 +1263,10 @@ class ProfileController extends Controller
         $shareholder = Shareholder::join('currencies','currencies.id','=','shareholders.currency_id')
                         ->select('shareholders.*','currencies.type as currency')
                         ->where('user_id',Auth::user()->id)->get() ;
-
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'shareholder' => $shareholder,
+            'profile' => $profile 
         ]);
     }
 
@@ -1552,6 +1558,7 @@ class ProfileController extends Controller
     {
         $land = ProposalLand::where('id', $request->id)->first();
         $buildings = $land->buildings;
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
 
         if($land->businessZone_id != NULL && $land->business_zone != NULL){
             $zone = $land->business_zone->nameMM;
@@ -1567,6 +1574,7 @@ class ProfileController extends Controller
             'buildings' => $buildings,
             'zone' => $zone,
             'regionId' => $regionId,
+            'profile' => $profile
         ]);
     }
 
@@ -1613,6 +1621,7 @@ class ProfileController extends Controller
                 'TaxYearTo' => $request->taxYearTo,
                 'TaxIncentiveProfit' => $request->taxIncentiveProfit,
                 'TaxCurrency' => $request->taxCurrency,
+                'reinvest_tax_exempt'=> $request->reinvestTaxExempt
             ]);
             return response()->json([
                 'status' => 200,
@@ -1626,8 +1635,10 @@ class ProfileController extends Controller
         $data = AppDetailReinvestmentAmount::where('user_id',Auth::user()->id)
                         ->where('applicationHead_id', NULL)
                         ->get();
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'data' => $data,
+            'profile' => $profile
         ]);
     }
     public function deleteReinvest(Request $request){
@@ -1691,8 +1702,10 @@ class ProfileController extends Controller
         $loanInfo = LoanInformation::join('loan_types','loan_types.id','=','loan_information.LoanType')
                                     ->select('loan_information.*','loan_types.name')
                                     ->where('loan_information.user_id',Auth::user()->id)->get();
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'loanInfo' => $loanInfo,
+            'profile' => $profile
         ]);
     }
     public function deleteLoanInfo(Request $request){
@@ -1741,8 +1754,10 @@ class ProfileController extends Controller
     }
     public function getForeignCapitalBrought(){
         $foreignCapital = ForeignCapitalBroughtInfo::where('user_id',Auth::user()->id)->get();
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'foreignCapital' => $foreignCapital,
+            'profile' => $profile
         ]);
     }
     public function delForeignCapitalBrought(Request $request){
@@ -1837,8 +1852,10 @@ class ProfileController extends Controller
 
     public function fetchConstructionInfo(){
         $constructionPeriod = ConstructionPeriodInformation::where('user_id',Auth::user()->id)->orderBy('ApplyTimes','asc')->get();
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'constructionPeriod' => $constructionPeriod,
+            'profile' => $profile
         ]);
     }
 
@@ -2143,6 +2160,29 @@ class ProfileController extends Controller
                     $PledgeAllegiance = $appointedLabour->PledgeAllegianceAttach;
                     $PledgeAllegianceSize=$appointedLabour->PledgeAllegianceFileSize;
                 }
+                
+                $i = 0;
+                $Description=$request->descAttach;
+                
+                $FilePath=$request->file('addAttach');
+                if ($FilePath) {
+                    foreach ($FilePath as $file) {
+                        if ($file) {
+                            $upload_path =public_path().'/foreign_capital_attach/';
+                            $filename = Str::random(40) . 'addAttatchment' . time() .'.' .$file->getClientOriginalExtension();
+                            $name = '/foreign_capital_attach/'.$filename;
+                            $file->move($upload_path, $filename);
+                            $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                            Attachment::create([
+                                'applicationHead_id' => $application_head->id,
+                                'path' => $name,
+                                'description' => $Description[$i],
+                                'FileSize' => $fileSize,
+                            ]);
+                            $i++;
+                        }
+                    }
+                }
                 $appointedLabour->update([
                     'LabourName' => $request->name,
                     'phone' => $request->phone,
@@ -2188,8 +2228,10 @@ class ProfileController extends Controller
                             ->where('appointed_labour_openings.user_id',Auth::user()->id)
                             ->select('appointed_labour_openings.*','nationalities.NationalityName')
                             ->where('appointed_labour_openings.finish','no')->get();
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'appointedLabours' => $appointedLabours,
+            'profile' => $profile
         ]);
     }
     public function deleteAppointedEmployee(Request $request){

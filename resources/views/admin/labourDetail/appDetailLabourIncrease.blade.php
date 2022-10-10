@@ -59,7 +59,7 @@
               </div>
 
               <div class="col-md-3">
-                  <p>
+                  <p class="d-flex justify-content-end">
                       ရက်စွဲ : <span id="date1"></span>
                   </p>
               </div>
@@ -810,7 +810,7 @@
                 <p style="margin-left:20px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့် <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ် နှင့် ရက်စွဲ</p>
             </div>
             <div class="col-md-9">
-                <p> {{$application_head->profile->PermitNo}} <span id="PermitDate"></span></p>
+                <p> {{$application_head->profile->PermitNo}}/{{ today()->format('Y') }}({{ today()->format('d-m-Y') }})</p>
             </div>
 
             <div class="col-md-3">

@@ -238,6 +238,7 @@
     const moreAttach = document.getElementById("more-attach");
     const moreAttachAppendArea = document.getElementById("more-attach-append-area");
     function showHideMoreAttach(show){
+        
         if (show){
             moreAttach.classList.remove("d-none");
             moreAttach.scrollIntoView();
@@ -261,6 +262,10 @@
         const input = document.getElementById(`more-attach-div-${id}`);
         moreAttachAppendArea.removeChild(input);
     }
-
+    
+    function deleteAttach(id){
+        const input = document.getElementById(`more-attach-div-${id}`);
+        moreAttachAppendArea.removeChild(input);
+    }
 </script>
 @endsection

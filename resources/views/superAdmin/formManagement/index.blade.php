@@ -20,6 +20,7 @@
             <thead style="background-color: lightgray;">
               <tr>
                 <th scope="col">No</th>
+                <th scope="col">Form No</th>
                 <th scope="col">Name (In English)</th>
                 <th scope="col">Name (In Myanmar)</th>
                 <th scope="col">Section</th>
@@ -39,6 +40,7 @@
               @foreach ($applicationType as $result)
               <tr>
                 <td class="text-wrap">{{$i++}}</td>
+                <td class="text-wrap">{{$result->formNo}}</td>
                 <td class="text-wrap">{{$result->name}}</td>
                 <td class="text-wrap">{{$result->nameMM}}</td>
                 <td class="text-wrap">{{$result->section->SectionName}}</td>

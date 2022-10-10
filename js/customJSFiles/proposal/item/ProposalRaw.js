@@ -9,29 +9,29 @@ $(document).ready(function() {
 
 	// auto calculate total price
 	$('.currency_id1').change(function() {
-    	if($('.currency_id1').val() == 2){
-	    	$('.exchangeRate1').prop('disabled', false);
-	    }else{
-	    	$('.exchangeRate1').prop('disabled', true);
-	    }
+        if($('.currency_id1').val() == 2){
+            $('.exchangeRate1').prop('disabled', false);
+        }else{
+            $('.exchangeRate1').prop('disabled', true);
+        }
     });
 
     $('.exchangeRate1').on('input',function(){
-    	var qty = parseFloat($('.qty1').val());
-	    var price = parseFloat($('.unitPrice1').val());
-	    if($('.currency_id1').val() == 2){
-	    	price = price/(parseFloat($('.exchangeRate1').val()));
-	    }
+        var qty = parseFloat($('.qty1').val());
+        var price = parseFloat($('.unitPrice1').val());
+        if($('.currency_id1').val() == 2){
+            price = price/(parseFloat($('.exchangeRate1').val()));
+        }
 	    $('.totalPrice1').val((qty * price ? qty * price : 0).toFixed(4));
     })
     
 	// auto calculate total price
 	$('.qty1, .unitPrice1').on('input',function() {
-	    var qty = parseFloat($('.qty1').val());
-	    var price = parseFloat($('.unitPrice1').val());
-	    if($('.currency_id1').val() == 2){
-	    	price = price/(parseFloat($('.exchangeRate1').val()));
-	    }
+        var qty = parseFloat($('.qty1').val());
+        var price = parseFloat($('.unitPrice1').val());
+        if($('.currency_id1').val() == 2){
+            price = price/(parseFloat($('.exchangeRate1').val()));
+        }
 	    $('.totalPrice1').val((qty * price ? qty * price : 0).toFixed(4));
 	    //console.log(price);
 	});
@@ -258,10 +258,10 @@ $(document).ready(function() {
             modal.find('.modal-body .importPrice1').val(res.data.ImportPrice);
             modal.find('.modal-body .importAmt1').val(res.data.ImportAmount);
             modal.modal('show');
-          },
-          error: function(res) {
+            },
+            error: function(res) {
             console.log(res);
-          }
+            }
         });
     })
 
@@ -390,87 +390,87 @@ $(document).ready(function() {
 
     function getRaw(){
         $.ajax({
-          url: fetchRaw,
-          type: 'GET',
-          dataType: 'json',
-          success: function(res) {
-            $('#rawForeign').empty();
-    	    $('#rawLocal').empty();
-            var total = 0;
-            var i = 1;
-            var j =1;
-            console.log(res);
-            $.each(res.data, function (key, val) {
-                // console.log(val);
-                let country = '';
-                if(val.countries_id != null){
-                    console.log("This is hello", val.countries_id);
-                    var countriesArr = val.countries_id.split(",");
-                    console.log("this is country arr ", countriesArr);
-                    $.each(countriesArr, function(index, val1) {
-                        if(index != (countriesArr.length - 1)) {
-                            country = country+$('#importCountry'+val1+'').text()+', ';
-                        } else {
-                            country = country+$('#importCountry'+val1+'').text();
-                        }
-                    });
-                }else{
-                    country = '-';
-                }
-                console.log("this is country arr text ", country);
-                if(val.itemType_id == 1){
-                    var table = $('#myRawTable1').DataTable();
-                    var isTax = '';
-                    if(val.IsTaxExempted == 1)
-                        isTax = 'yes';
-                    else
-                        isTax = 'no';
-                    var row = '<tr>\
-                       <td>'+i+++'</td>\
-                       <td>'+val.Description+'<br>'+val.code+'</td>\
-                       <td>'+val.Unit+'</td>\
-                       <td>'+val.Qty+'</td>\
-                       <td>'+val.UnitPrice+'</td>\
-                       <td>'+val.TotalPrice+' $</td>\
-                       <td>'+country+'</td>\
-                       <td>'+isTax+'</td>\
-                       <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="showRawCountry()"><i class="fas fa-edit"></i></button>\
-                       <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                    </tr>';
-                    table.row.add( $(row) ).draw();
-                    total += val.TotalPrice;
-                }// local raw
-                if(val.itemType_id == 2){
-                    var table = $('#myRawTable2').DataTable();
-                    if(val.IsTaxExempted == 1)
-                        isTax = 'yes';
-                    else
-                        isTax = 'no';
-                    var row = '<tr>\
-                       <td>'+j+++'</td>\
-                       <td>'+val.Description+'<br>'+val.code+'</td>\
-                       <td>'+val.Unit+'</td>\
-                       <td>'+val.Qty+'</td>\
-                       <td>'+val.UnitPrice+'</td>\
-                       <td>'+val.TotalPrice+' $</td>\
-                       <td>'+country+'</td>\
-                       <td>'+isTax+'</td>\
-                       <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>\
-                       <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="hideRawCountry()"><i class="fas fa-edit"></i></button>\
-                       <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                   </tr>';
-                    table.row.add( $(row) ).draw();
-                    total += val.TotalPrice;
-                }      
-                $('#rawTotal').text(total);          
-           });
-          },
-          error: function(res) {
-            console.log(res);
-          }
+            url: fetchRaw,
+            type: 'GET',
+            dataType: 'json',
+            success: function(res) {
+                $('#rawForeign').empty();
+                $('#rawLocal').empty();
+                var total = 0;
+                var i = 1;
+                var j =1;
+                // console.log(res);
+                $.each(res.data, function (key, val) {
+                    // console.log(val);
+                    let country = '';
+                    if(val.countries_id != null){
+                        // console.log("This is hello", val.countries_id);
+                        var countriesArr = val.countries_id.split(",");
+                        // console.log("this is country arr ", countriesArr);
+                        $.each(countriesArr, function(index, val1) {
+                            if(index != (countriesArr.length - 1)) {
+                                country = country+$('#importCountry'+val1+'').text()+', ';
+                            } else {
+                                country = country+$('#importCountry'+val1+'').text();
+                            }
+                        });
+                    }else{
+                        country = '-';
+                    }
+                    // console.log("this is country arr text ", country);
+                    if(val.itemType_id == 1){
+                        var table = $('#myRawTable1').DataTable();
+                        var isTax = '';
+                        if(val.IsTaxExempted == 1)
+                            isTax = 'yes';
+                        else
+                            isTax = 'no';
+                        var row = '<tr>\
+                            <td>'+i+++'</td>\
+                            <td>'+val.Description+'<br>'+val.code+'</td>\
+                            <td>'+val.Unit+'</td>\
+                            <td>'+val.Qty+'</td>\
+                            <td>'+val.UnitPrice+'</td>\
+                            <td>'+val.TotalPrice+' $</td>\
+                            <td>'+country+'</td>\
+                            <td>'+isTax+'</td>\
+                            <td>'+val.ImportQty+'</td>\
+                            <td>'+val.ImportAmount+' $</td>\
+                            <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="showRawCountry()"><i class="fas fa-edit"></i></button>\
+                            <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>';
+                        table.row.add( $(row) ).draw();
+                        total += val.TotalPrice;
+                    }// local raw
+                    if(val.itemType_id == 2){
+                        var table = $('#myRawTable2').DataTable();
+                        if(val.IsTaxExempted == 1)
+                            isTax = 'yes';
+                        else
+                            isTax = 'no';
+                        var row = '<tr>\
+                            <td>'+j+++'</td>\
+                            <td>'+val.Description+'<br>'+val.code+'</td>\
+                            <td>'+val.Unit+'</td>\
+                            <td>'+val.Qty+'</td>\
+                            <td>'+val.UnitPrice+'</td>\
+                            <td>'+val.TotalPrice+' $</td>\
+                            <td>'+country+'</td>\
+                            <td>'+isTax+'</td>\
+                            <td>'+val.ImportQty+'</td>\
+                            <td>'+val.ImportAmount+' $</td>\
+                            <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="hideRawCountry()"><i class="fas fa-edit"></i></button>\
+                            <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>';
+                        table.row.add( $(row) ).draw();
+                        total += val.TotalPrice;
+                    }      
+                    $('#rawTotal').text(total);          
+                });
+            },
+            error: function(res) {
+                console.log(res);
+            }
         });
     }
 });

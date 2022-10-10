@@ -63,7 +63,7 @@ $(document).ready(function () {
                         if(response.jointCompany.length !== 0){
                             $.each(response.jointCompany, function (key, item) { 
                                 $('.jointCompanyTable').append('<tr>\
-                                       <td><button class="btn btn-danger delete_jointCom" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                                       <td class= ""><button class="btn btn-danger delete_jointCom" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                                        <td>'+item.name+'</td>\
                                        <td>'+item.OrganizationType+'</td>\
                                        <td>'+item.CountryName+'</td>\

@@ -15,7 +15,6 @@
                 <th scope="col">Admin ID</th>
                 <th scope="col">Admin Name</th>
                 <th scope="col">Rank</th>
-                <th scope="col">Section</th>
                 <th scope="col">Approve Sector</th>
                 <th scope="col">Action</th>
               </tr>
@@ -30,11 +29,6 @@
                   <td>{{$admin->UserID}}</td>
                   <td>{{$admin->UserName}}</td>
                   <td>{{$admin->rank->RankName}}</td>
-                  @if($admin->section != '')
-                    <td>{{$admin->section->SectionName}}</td>
-                  @else
-                    <td>-</td>
-                  @endif
 
                   @if($admin->permitType_id == 1)
                     <td>မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်</td>

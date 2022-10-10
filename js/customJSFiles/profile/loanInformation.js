@@ -12,10 +12,11 @@ $(document).ready(function () {
 						// console.log(response)
 						//  console.log(response.director)
 						if(response.loanInfo.length !== 0){
+						let profileStatus = response.profile[0].status;
 						$('#loanInfoTable').html("");
                         
 						$.each(response.loanInfo, function (key, item) { 
-							console.log(item)
+							// console.log(item)
 		
                             loanInfoTable +=`<tr>
                                             <td>${item.name}</td>
@@ -30,8 +31,11 @@ $(document).ready(function () {
                             else{
                                 loanInfoTable +=`<td><a href="public/${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
                                 }
-                                loanInfoTable +=`<td><button class="btn btn-danger delete_loan btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
-								</tr>` ; 
+								if (profileStatus != 2) {
+									loanInfoTable +=`<td><button class="btn btn-danger delete_loan btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
+									</tr>` ; 
+								}
+								
                                 $('#loanInfoTable').html(loanInfoTable)       	
 						});
 					}

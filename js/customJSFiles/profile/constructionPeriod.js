@@ -11,6 +11,7 @@ $(document).ready(function () {
 					success: function (response) {
 						//  console.log(response.director)
 						if(response.constructionPeriod.length !== 0){
+							let profileStatus = response.profile[0].status;
 						$('#constructionTable').html("");
                         
 						$.each(response.constructionPeriod, function (key, item) { 
@@ -40,9 +41,11 @@ $(document).ready(function () {
                             }else if(item.ConstructionYear ==null && item.ConstructionMonth !=null && item.ConstructionDay ==null){
                                 constructionTable += `<td>${item.ConstructionMonth}လ </td>`;
                             }
-                            constructionTable += `<td><button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
+                            if (profileStatus != 2) {
+								constructionTable += `<td><button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>` ; 
-                                $('#constructionTable').html(constructionTable)       	
+							}
+                                $('#constructionTable').html(constructionTable)      	
 						});
 					}
 					else{

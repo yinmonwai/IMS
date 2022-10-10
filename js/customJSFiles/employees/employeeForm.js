@@ -78,13 +78,28 @@ $(document).ready(function () {
                      <div class="row mt-4">
                         <div class="col-md-6">
                             <label for="courseStartDate"><span class="eng">Start Date</span></label>
-                            <input required type="date" class="mt-3 form-control" name="courseStartDate[]">
+                            <input required type="date" class="mt-3 form-control" name="courseStartDate[]" id="startdate${i}">
                         </div>
                 
                         <div class="col-md-6">
                             <label for="courseEndDate"><span class="eng">End Date</span></label>
-                            <input required type="date" class="mt-3 form-control" name="courseEndDate[]">
+                            <input required type="date" class="mt-3 form-control" name="courseEndDate[]" id="enddate${i}">
                         </div>
+
+                        <div class="col-md-4 mt-3">
+                            <label><span class="mm"></span><span class="eng">Year</span></label>
+                            <input type="number" class="mt-1 form-control" name="impeduYear" id="year${i}">
+                        </div>
+
+                        <div class="col-md-4 mt-3">
+                            <label><span class="mm"></span><span class="eng">Month</span></label>
+                            <input type="number" class="mt-1 form-control" name="impeduMonth" id="month${i}">
+                        </div>
+                        <div class="col-md-4 mt-3">
+                            <label><span class="mm"></span><span class="eng">Day</span></label>
+                            <input type="number" class="mt-1 form-control" name="impeduDay" id="day${i}">
+                        </div>
+                     
                      </div>
 
  
@@ -94,6 +109,21 @@ $(document).ready(function () {
  
                  </div>
              `);
+            $(`#year${i}`).val(0);
+            $(`#month${i}`).val(0);
+            $(`#day${i}`).val(0);
+            $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).change(function() { 
+                var year = parseInt(document.getElementById(`year${i}`).value);
+                var month = parseInt(document.getElementById(`month${i}`).value);
+                var day = parseInt(document.getElementById(`day${i}`).value);
+                var noOfmonths = (year * 12) + month;
+                dt = new Date(document.getElementById(`startdate${i}`).value);
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1)
+                $(`#enddate${i}`).val(dt.toISOString().split('T')[0]);
+            });
+
     });
 
     document.addEventListener("click", (e) => {

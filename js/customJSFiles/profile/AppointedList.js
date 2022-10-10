@@ -11,6 +11,7 @@ $(document).ready(function () {
 					success: function (response) {
 						//  console.log(response.director)
 						if(response.appointedLabours.length !== 0){
+						let profileStatus = response.profile[0].status;
 						$('#appointedListTable').html("");
                         var i=1;
 						$.each(response.appointedLabours, function (key, item) { 
@@ -20,7 +21,7 @@ $(document).ready(function () {
                             <td>${item.LabourName}</td>
                             <td>${item.PassportNo}</td>
                             <td>${item.NationalityName}</td>
-                            <td><button class="btn btn-warning btn-sm me-2 edit_appointedLabour" type="button" data-bs-toggle="modal" data-bs-target="#appointed_list" value="${item.id}" ><i class="fas fa-edit"></i></button>
+                            <td class="${profileStatus == 2 ? 'd-none' : ''}"><button class="btn btn-warning btn-sm me-2 edit_appointedLabour" type="button" data-bs-toggle="modal" data-bs-target="#appointed_list" value="${item.id}" ><i class="fas fa-edit"></i></button>
 								<button class="btn btn-danger delete_appointedLabour btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button>
 							</td>
                                 </tr>` ; 

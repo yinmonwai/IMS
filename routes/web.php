@@ -917,6 +917,8 @@ Route::controller(AdminController::class)->group(function () {
 
     // land admin
     Route::get('/fetchLandAdmin', 'fetchLandAdmin')->name('fetchLandAdmin');
+
+    // Route::get('/reports', )
 });
 
 //Route::get('/viewProposalItem/{id}/{itemType}', [App\Http\Controllers\AdminController::class, 'viewProposalItem'])->name('viewProposalItem');

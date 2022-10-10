@@ -158,6 +158,7 @@ $(document).ready(function () {
                 }
                 $('#buildingInfo').html("");                        
                 if(res.buildings.length !== 0){
+                    let profileStatus = response.profile[0].status;
                     $.each(res.buildings, function (key, item) {
                         $('#buildingInfo').append('<tr>\
                                <td>'+item.qty+'</td>\
@@ -165,7 +166,7 @@ $(document).ready(function () {
                                <td>'+item.width+'</td>\
                                <td>'+item.height+'</td>\
                                <td>'+item.floor+'</td>\
-                               <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                               <td class="'+profileStatus+'== 2 ? d-none : "" "><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                            </tr>');
                    });
                 }else{
