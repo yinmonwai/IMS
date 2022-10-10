@@ -3605,15 +3605,17 @@
                             </div>
                             <!-- ----------------------------------------------------------------- -->
 
-                            <!-- -------------------------ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း---------------------------------------- -->
-                            <div class="row d-none" id="localForm">
-                                <div class="col-md-12 ">
-                                    <button type="button"
-                                        class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                        data-bs-toggle="modal" data-bs-target="#LocalProductModal" id="tableProduct">
-                                        <i class="fa fa-plus-circle"></i>
-                                        <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
-                                    </button>
+        <!-- -------------------------ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း---------------------------------------- -->
+                <div class="row d-none" id="localForm">
+                           
+                           <div class="col-md-12 ">
+                               
+                               <button type="button"
+                                   class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
+                                   data-bs-toggle="modal" data-bs-target="#LocalProductModal" id="tableProduct">
+                                   <i class="fa fa-plus-circle"></i>
+                                   <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                               </button>
 
                                     <table class="table table-bordered table-responsive display hover cell-border data-table text-center scrollableTable" id="myLocalTableProduct" width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
@@ -3777,12 +3779,21 @@
                                                             class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Tenth End -->
 
+<<<<<<< HEAD
                                                 </tr>
                                             </thead>
                                             <tbody id="exportProduct"></tbody>
                                     </table>
                                 </div>
                             </div>
+=======
+                                       </tr>
+                                   </thead>
+                                   <tbody id="exportProduct"></tbody>
+                               </table>
+                           </div>
+                </div>
+>>>>>>> 900a2b7f4a28490a51cde4b9cb7f52d67249ac40
 
                             <!-- ----------------------------------------------------------------- -->
 
