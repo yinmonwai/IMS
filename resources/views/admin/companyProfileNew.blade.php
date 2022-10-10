@@ -2859,7 +2859,7 @@
                     id="LocalServiceTable" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr class="tr" style="text-align:left;">
-                            <th colspan="54"><span class="eng">Product list</span><span
+                            <th colspan="54"><span class="eng">Local Service list</span><span
                                     class="mm">ပြည်တွင်းဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
                         </tr>
                         <tr>
