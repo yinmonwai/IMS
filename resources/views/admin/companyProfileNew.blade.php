@@ -2455,8 +2455,13 @@
                                                     @foreach ($yearlyProducts as $yearlyProduct)
                                                         @if ($yearlyProduct->product_id == $product_foreigner->id)
                                                             <td>{{ $yearlyProduct->unit}}</td>
+                                                            <td>{{ $yearlyProduct->quantity }}</td>
+                                                            <td>{{ $yearlyProduct->price }}</td>
+                                                            <td>{{ $yearlyProduct->total }}</td>
+                                                            <td>{{ $yearlyProduct->currency_id }}</td>
                                                         @endif
                                                     @endforeach   
+                                                </tr>
                                             @endforeach
                                            
                                         </tbody>
@@ -2481,8 +2486,7 @@
                                                    class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                        </tr>
                                        <tr>
-                                            <th></th>
-                                            <th width="10%"></th>
+                                            
                                             <th></th>
                                             <th></th>
                                             <th colspan="5">First Year</th>
@@ -2498,9 +2502,6 @@
                                             
                                         </tr>
                                        <tr>
-                                           <th>#</th>
-                                           <th width="10%"><span class="eng">Action</span><span
-                                                   class="mm">လုပ်ဆောင်ချက်</span></th>
                                            <th><span class="eng">Product Name/ HS Code</span><span
                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                            <th><span class="eng">Brand</span><span
@@ -2640,7 +2641,21 @@
                                        </tr>
                                    </thead>
                                    <tbody id="exportProduct">
-                                   
+                                        @foreach ($product_local as $product_locate)
+                                            <tr>
+                                                <td>{{ $product_locate->Description}}/{{ $product_foreigner->hscode->code}}</td>
+                                                <td>{{ $product_locate->Brand }}</td>
+                                                @foreach ($yearlyProducts as $yearlyProduct)
+                                                    @if ($yearlyProduct->product_id == $product_locate->id)
+                                                        <td>{{ $yearlyProduct->unit}}</td>
+                                                        <td>{{ $yearlyProduct->quantity }}</td>
+                                                        <td>{{ $yearlyProduct->price }}</td>
+                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->currency_id }}</td>
+                                                    @endif
+                                                @endforeach   
+                                            </tr>
+                                        @endforeach
                                    </tbody>
                                </table>
                            </div>
@@ -2667,8 +2682,6 @@
                             </tr>
                             <tr>
                                 <th></th>
-                                <th width="10%"></th>
-                                <th></th>
                                 <th colspan="5">First Year</th>
                                 <th colspan="5">Second Year</th>
                                 <th colspan="5">Third Year</th>
@@ -2682,9 +2695,6 @@
                                 <th></th>
                             </tr>
                             <tr>
-                                <th>#</th>
-                                <th width="10%"><span class="eng">Action</span><span
-                                                   class="mm">လုပ်ဆောင်ချက်</span></th>
                                 <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
                                 
@@ -2848,12 +2858,27 @@
                                 <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
                                 <!-- Tenth Year End -->
                                 
-                                <th><span class="eng">မှတ်ချက်</span><span
-                                        class="mm">မှတ်ချက်</span></th>
+                               
 
                             </tr>
                         </thead>
-                        <tbody id="exportProduct"></tbody>
+                        <tbody id="exportProduct">
+                            @foreach ($service_foreign as $service_foreigner)
+                                <tr>
+                                    <td>{{ $service_foreigner->Description}}/{{ $service_foreigner->hscode->code }}</td>
+                                    
+                                    @foreach ($yearlyProducts as $yearlyProduct)
+                                        @if ($yearlyProduct->product_id == $service_foreigner->id)
+                                            <td>{{ $yearlyProduct->unit}}</td>
+                                            <td>{{ $yearlyProduct->quantity }}</td>
+                                            <td>{{ $yearlyProduct->price }}</td>
+                                            <td>{{ $yearlyProduct->total }}</td>
+                                            <td>{{ $yearlyProduct->currency_id }}</td>
+                                        @endif
+                                    @endforeach 
+                                </tr> 
+                            @endforeach
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -2878,8 +2903,6 @@
                         </tr>
                         <tr>
                                 <th></th>
-                                <th width="10%"></th>
-                                <th></th>
                                 <th colspan="5">First Year</th>
                                 <th colspan="5">Second Year</th>
                                 <th colspan="5">Third Year</th>
@@ -2893,9 +2916,6 @@
                                 <th></th>
                             </tr>
                         <tr>
-                                <th>#</th>
-                                <th width="10%"><span class="eng">Action</span><span
-                                                   class="mm">လုပ်ဆောင်ချက်</span></th>
                                 <th><span class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
                                         class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
                                 
@@ -3059,12 +3079,25 @@
                                 <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
                                 <!-- Tenth Year End -->
                                 
-                                <th><span class="eng">မှတ်ချက်</span><span
-                                        class="mm">မှတ်ချက်</span></th>
-
                             </tr>
                     </thead>
-                    <tbody id="exportProduct"></tbody>
+                    <tbody id="exportProduct">
+                        @foreach ($service_local as $service_locate)
+                            <tr>
+                                <td>{{ $service_locate->Description}}/{{ $service_locate->hscode->code}}</td>
+                                
+                                @foreach ($yearlyProducts as $yearlyProduct)
+                                    @if ($yearlyProduct->product_id == $service_locate->id)
+                                        <td>{{ $yearlyProduct->unit}}</td>
+                                        <td>{{ $yearlyProduct->quantity }}</td>
+                                        <td>{{ $yearlyProduct->price }}</td>
+                                        <td>{{ $yearlyProduct->total }}</td>
+                                        <td>{{ $yearlyProduct->currency_id }}</td>
+                                    @endif
+                                @endforeach 
+                            </tr> 
+                        @endforeach
+                    </tbody>
                 </table>
             </div>
     </div>
