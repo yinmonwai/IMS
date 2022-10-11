@@ -399,8 +399,8 @@ $(document).ready(function() {
                 var total = 0;
                 var i = 1;
                 var j =1;
-                // console.log("hello raw", res);
-
+                let profileStatus = res.profile[0].status;
+                // console.log(res);
                 $.each(res.data, function (key, val) {
                     // console.log(val);
                     let country = '';
@@ -426,7 +426,24 @@ $(document).ready(function() {
                             isTax = 'yes';
                         else
                             isTax = 'no';
-                        var row = '<tr>\
+                        var row = '';
+                        if (profileStatus == 2) {
+                                row += '<tr>\
+                                <td>'+i+++'</td>\
+                                <td>'+val.Description+'<br>'+val.code+'</td>\
+                                <td>'+val.Unit+'</td>\
+                                <td>'+val.Qty+'</td>\
+                                <td>'+val.UnitPrice+'</td>\
+                                <td>'+val.TotalPrice+' $</td>\
+                                <td>'+country+'</td>\
+                                <td>'+isTax+'</td>\
+                                <td>'+val.ImportQty+'</td>\
+                                <td>'+val.ImportAmount+' $</td>\
+                                <td class="d-none"><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="showRawCountry()"><i class="fas fa-edit"></i></button>\
+                                <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'"><i class="far fa-trash-alt"></i></button></td>\
+                            </tr>'
+                        }else{
+                            row += '<tr>\
                             <td>'+i+++'</td>\
                             <td>'+val.Description+'<br>'+val.code+'</td>\
                             <td>'+val.Unit+'</td>\
@@ -439,7 +456,8 @@ $(document).ready(function() {
                             <td>'+val.ImportAmount+' $</td>\
                             <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="showRawCountry()"><i class="fas fa-edit"></i></button>\
                             <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
+                            </tr>'
+                        }
                         table.row.add( $(row) ).draw();
                         total += val.TotalPrice;
                     }// local raw
@@ -449,7 +467,24 @@ $(document).ready(function() {
                             isTax = 'yes';
                         else
                             isTax = 'no';
-                        var row = '<tr>\
+                        var row = '';
+                        if (profileStatus == 2) {
+                            row += '<tr>\
+                            <td>'+j+++'</td>\
+                            <td>'+val.Description+'<br>'+val.code+'</td>\
+                            <td>'+val.Unit+'</td>\
+                            <td>'+val.Qty+'</td>\
+                            <td>'+val.UnitPrice+'</td>\
+                            <td>'+val.TotalPrice+' $</td>\
+                            <td>'+country+'</td>\
+                            <td>'+isTax+'</td>\
+                            <td>'+val.ImportQty+'</td>\
+                            <td>'+val.ImportAmount+' $</td>\
+                            <td class="d-none"><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="hideRawCountry()"><i class="fas fa-edit"></i></button>\
+                            <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>';
+                        }else{
+                            row += '<tr>\
                             <td>'+j+++'</td>\
                             <td>'+val.Description+'<br>'+val.code+'</td>\
                             <td>'+val.Unit+'</td>\
@@ -463,6 +498,7 @@ $(document).ready(function() {
                             <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="'+val.id+'" onclick="hideRawCountry()"><i class="fas fa-edit"></i></button>\
                             <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                         </tr>';
+                        }
                         table.row.add( $(row) ).draw();
                         total += val.TotalPrice;
                     }      

@@ -21,7 +21,8 @@ $(document).ready(function () {
                 var forSalary = 0;
                 var forPermit = 0;
                 var forIncrease = 0;
-                
+                var profileStatus = response.profile[0].status;
+
                 $.each(response.localEmp, function (key, local) {
                     // console.log (local);
                     $.each(response.foreignEmp, function (key, foreign) {
@@ -29,7 +30,8 @@ $(document).ready(function () {
                             $.each(response.foreignInc, function (key, foreignInc) {
                             //  console.log(foreignInc);
                                 if (local.position_id ==foreign.position_id && local.position_id == localInc.position_id && local.position_id == foreignInc.position_id) {
-                                    html += `
+                                   if (profileStatus != 2) {
+                                        html += `
                                         var
                                         <tr>
                                             <td>
@@ -47,6 +49,22 @@ $(document).ready(function () {
                                             <td colspan="1">${foreign.PermittedList}</td>
                                             <td colspan="1">${foreignInc.quantity}</td>						
                                         </tr>`;
+                                   }else{
+                                        html += `
+                                        var
+                                        <tr>
+                                            <td>${t++}</td>
+                                            <td>${foreign.pname}</td>
+                                            <td colspan="1">${local.quantity}</td>
+                                            <td colspan="1" >${local.amount}</td>	
+                                            <td colspan="1">${local.PermittedList}</td>
+                                            <td colspan="1" >${localInc.quantity}</td>												
+                                            <td colspan="1">${foreign.quantity}</td>
+                                            <td colspan="1">${foreign.amount}</td>		
+                                            <td colspan="1">${foreign.PermittedList}</td>
+                                            <td colspan="1">${foreignInc.quantity}</td>						
+                                        </tr>`;
+                                   }
                                             
                                     mmTotal += parseInt(local.quantity);
                                     mmSalary += parseInt(local.amount);

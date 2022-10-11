@@ -33,8 +33,10 @@
 	<link rel="stylesheet" href="{{ asset('fontawesome/css/all.css') }}">
     <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css" rel="stylesheet"/>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.5.0/sweetalert2.all.css" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.5.0/sweetalert2.all.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.all.min.js"></script>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.min.css'></link>   -->
 
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
@@ -48,7 +50,7 @@
     @yield('script')
 </head>
 <body>
-    @include('sweetalert::alert')
+   
     {{-- Company Logo and Name  --}}
     <x-company-name-logo />
     
@@ -63,11 +65,14 @@
 
     
     {{-- JS File to handle language change --}}
+    
     <script src="{{asset('js/customJSFiles/engMya.js')}}"></script>
 
     <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     @yield('scripts')
     <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
+    
+    @include('sweetalert::alert')
 </body>
 </html>
