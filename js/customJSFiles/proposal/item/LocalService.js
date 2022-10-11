@@ -28,7 +28,7 @@ $(document).ready(function() {
 	//console.log($(".totalPrice").val());
 
 	// insert raw to db
-	$(".btnSaveProduct").click(function (e) {
+	$(".btnSavelocalService").click(function (e) {
         e.preventDefault();
         // var data = {
         //     "description": $(".Pdescription").val(),

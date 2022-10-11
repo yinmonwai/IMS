@@ -706,6 +706,8 @@ Route::delete('/deleteProposalProduct', [App\Http\Controllers\ProposalController
 
 Route::get('/fetchProduct', [App\Http\Controllers\ProposalController::class, 'fetchProduct'])->name('proposal.fetchProduct');
 
+Route::get('/fetchLocalProduct', [App\Http\Controllers\ProposalController::class, 'fetchLocalProduct'])->name('proposal.fetchLocalProduct');
+
 Route::post('addReinvest', [App\Http\Controllers\ProfileController::class, 'addReinvest'])->name('proposal.addReinvest');
 Route::delete('/deleteReinvest', [App\Http\Controllers\ProfileController::class, 'deleteReinvest'])->name('proposal.deleteReinvest');
 Route::get('/fetchReinvest', [App\Http\Controllers\ProfileController::class, 'fetchReinvest'])->name('proposal.fetchReinvest');

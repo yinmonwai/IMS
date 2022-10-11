@@ -28,7 +28,7 @@ $(document).ready(function() {
 	//console.log($(".totalPrice").val());
 
 	// insert raw to db
-	$(".btnSaveProduct").click(function (e) {
+	$(".btnSaveforeignService").click(function (e) {
         e.preventDefault();
         // var data = {
         //     "description": $(".Pdescription").val(),
@@ -43,7 +43,7 @@ $(document).ready(function() {
         // };
         // console.log(data);
 
-        let formData = new FormData($('#productForm')[0]);
+        let formData = new FormData($('#foreign_serviceForm')[0]);
         $.ajax({
             type: "post",
             url: addProduct,

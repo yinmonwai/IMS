@@ -10,6 +10,7 @@ class YearlyProduct extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'profile_id',
         'product_id',
         'quantity',
@@ -17,11 +18,12 @@ class YearlyProduct extends Model
         'price',
         'currency_id',
         'total',
+        'year'
     ];
 
-    public function profile()
+    public function user()
     {
-        return $this->belongsTo(Profile::class, 'id', 'profile_id');
+        return $this->belongsTo(User::class, 'id', 'user_id');
     }
 
     public function product()

@@ -15,6 +15,7 @@ class CreateYearlyProductsTable extends Migration
     {
         Schema::create('yearly_products', function (Blueprint $table) {
             $table->id();
+            $table->integer('user_id');
             $table->integer('profile_id');
             $table->integer('product_id');
             $table->double('quantity')->nullable();
@@ -22,6 +23,7 @@ class CreateYearlyProductsTable extends Migration
             $table->double('price')->nullable();
             $table->integer('currency_id')->nullable();
             $table->double('total')->nullable();
+            $table->integer('year')->nullable();
             $table->timestamps();
         });
     }

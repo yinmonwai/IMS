@@ -26,6 +26,7 @@ use App\Models\ApplicationHead;
 use App\Models\ApplicationType;
 use App\Models\ApplicationDetailMachine;
 use App\Models\ExportCountry;
+use App\Models\YearlyProduct;
 
 class ProposalController extends Controller
 {
@@ -709,11 +710,90 @@ class ProposalController extends Controller
         ]);
     }
 
-    // Product Proposal
+
+
+
+
+
+    // Add Proposal Product and Service
     public function addProposalProduct(Request $request)
     {
+        // return $request->all();
+        // $validator = Validator::make($request->all(), [
+        //     'Description' => 'required',
+        //     'proposalHsCode_id' => 'required',
+        //     'Brand' => 'required',
+        // ]);
 
-        return $request->all();
+        // if ($validator->fails()) {
+        //     return response()->json([
+        //         'status' => 400,
+        //         'errors' => $validator->errors()->all(),
+        //     ]);
+        // }
+
+        $product = SpecificProduct::create([
+            'user_id' => Auth::user()->id,
+            'profile_id' => Auth::user()->profile->id,
+            'Description' => $request->Description,
+            'proposalHsCode_id' => $request->proposalHsCode_id,
+            'Brand' => $request->Brand,
+            'Remark' => $request->Remark,
+            'IsProposal' => 1,
+            'IsActive' => 1,
+            'product_type' => $request->product_type
+        ]);
+        
+        for ($i=0; $i < 10; $i++) { 
+            $y = $i;
+            $year = ++$y;
+            YearlyProduct::create([
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+                'product_id' => $product->id,
+                'quantity' => $request->qty[$i],
+                'unit' => $request->unit[$i],
+                'price' => $request->price[$i],
+                'currency_id' => $request->currency,
+                'total' => $request->total[$i],
+                'year' => $year
+            ]);
+        }
+
+        return response()->json([
+                'success' => true,
+                'message' => 'Data inserted successfully'
+            ]);
+        
+    }
+
+    // Fetch Products And Services
+    public function fetchProduct(Request $request)
+    {
+        $products = SpecificProduct::where('user_id', Auth::user()->id)->with('hscode')->get();
+
+        $yearly_products = YearlyProduct::where('user_id', Auth::user()->id)->get();
+
+        return response()->json([
+            'products' => $products,
+            'yearly_products' => $yearly_products,
+        ]);
+    }
+
+
+    // Call Edit Modal With Data
+    public function editProposalProduct(Request $request)
+    {
+        $product = SpecificProduct::find($request->id);
+        $yearly_products = YearlyProduct::where('product_id', $request->id)->get();
+        return response()->json([
+            'product' => $product,
+            'yearly_products' => $yearly_products
+        ]);
+    }
+    // Update Proposal Product and Service
+    public function updateProposalProduct(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'Description' => 'required',
             'proposalHsCode_id' => 'required',
@@ -726,103 +806,51 @@ class ProposalController extends Controller
                 'errors' => $validator->errors()->all(),
             ]);
         }
-        // $Pcountry = $request->input('Pcountry');
-        // foreach ($Pcountry as $key => $value) {
-        //     ExportCountry::create([
-        //         'country_id' => $value,
-        //         'user_id' => auth()->user()->id,
-        //         'profile_id' => auth()->user()->profile->id
-        //     ]);
-        // }
-        // $Pcountry = implode(',', $Pcountry);
-        SpecificProduct::create([
-            'user_id' => Auth::user()->id,
-            'profile_id' => Auth::user()->profile->id,
+
+        $product = SpecificProduct::find($request->product_id);
+
+        $product->update([
             'Description' => $request->Description,
             'proposalHsCode_id' => $request->proposalHsCode_id,
             'Brand' => $request->Brand,
-            'IsProposal' => 1,
-            'IsActive' => 1,
-        ]);     
-        return response()->json([
-                'success' => true,
-                'message' => 'Data inserted successfully'
-            ]);
-        
-    }
-    // fetch Proposal product
-    public function fetchProduct(Request $request)
-    {                
-        $products = DB::table('specific_products as sp')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'sp.proposalHsCode_id')
-                    ->leftjoin('countries', 'countries.id', 'sp.country_id')
-                    ->leftjoin('form_of_investments as f', 'f.id', 'sp.ExportType')
-                    ->select('sp.*','hs_codes.code as code', 'countries.CountryName', 'f.ExportTypeMM')
-                    ->where('user_id', Auth::user()->id)
-                    ->where('sp.IsActive', '!=', 0)
-                    ->get();
-        $countries = Country::all();
-        return response()->json([
-            'data' => $products,
-            'countries' => $countries,
         ]);
-                                      
-    }
-    public function editProposalProduct(Request $request)
-    {
-        $product = SpecificProduct::find($request->id);
-        $countries = explode(",", $product->country_id);
-        return response()->json([
-            'data' => $product,
-            'countries' => $countries,
-        ]);
-    }
-    // update proposal product
-    public function updateProposalProduct(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
-            'Pdescription' => 'required',
-            'PhsCode_id' => 'required',
-            'PunitPrice' => 'required',
-            'Pqty' => 'required',
-            'brand' => 'required',
-            'exportType' => 'required',
-        ]);
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->errors()->all(),
-            ]);
-        }
-        $product = SpecificProduct::find($request->product_id);
 
-        $Pcountry = $request->input('Pcountry');
-        $Pcountry = implode(',', $Pcountry);
-        $product->update([
-            'Description' => $request->input('Pdescription'),
-            'proposalHsCode_id' => $request->input('PhsCode_id'),
-            'Brand' => $request->input('brand'),
-            'UnitPrice' => $request->input('PunitPrice'),
-            'Unit' => $request->input('Punit'),
-            'Qty' => $request->input('Pqty'),
-            'TotalPrice' => $request->input('PTotal'),
-            'country_id' => $Pcountry,
-            'ExportType' => $request->input('exportType'),
-        ]);       
+        $yearly_products = YearlyProduct::where('product_id', $product->id)->get();
+
+        foreach ($yearly_products as $key => $value) {
+            $value->update([
+                'quantity' => $request->qty[$key],
+                'unit' => $request->unit[$key],
+                'price' => $request->price[$key],
+                'total' => $request->total[$key],
+            ]);
+        };
+
+
         return response()->json([
                 'success' => true,
                 'message' => 'Data updated successfully'
             ]);
     }
-    // delete proposal raw
+
+    // Delete Proposal Product and Service
     public function deleteProposalProduct(Request $request)
     {
         SpecificProduct::where('id', $request->id)->delete();
+        $yearly_products = YearlyProduct::where('product_id', $request->id)->get();
+
+        foreach ($yearly_products as $key => $value) {
+            $value->delete();
+        }
         return response()->json([
                 'success' => true,
                 'message' => 'Data deleted successfully'
             ]);
     }
+
+
+
+
     public function addInvPeriod(Request $request)
     {
         $validator = Validator::make($request->all(), [
