@@ -2285,8 +2285,8 @@
                                                         class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                             </tr>
                                             <tr>
-                                                <th></th>
-                                                <th width="10%"></th>
+                                               
+                                                
                                                 <th></th>
                                                 <th></th>
                                                 <!-- <th><span class="eng">Export Country</span><span
@@ -2304,9 +2304,8 @@
                                                 
                                             </tr>
                                             <tr>
-                                                <th>#</th>
-                                                <th width="10%"><span class="eng">Action</span><span
-                                                        class="mm">လုပ်ဆောင်ချက်</span></th>
+                                               
+                                               
                                                 <th><span class="eng">Product Name/ HS Code</span><span
                                                         class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                                 <th><span class="eng">Brand</span><span
@@ -2447,7 +2446,20 @@
                                                 
                                             </tr>
                                         </thead>
-                                        <tbody id="exportProduct"></tbody>
+                                        <tbody id="exportProduct">
+                                           
+                                            @foreach ($product_foreign as $product_foreigner)
+                                                <tr>
+                                                    <td>{{ $product_foreigner->Description}}/{{ $product_foreigner->hscode->code}}</td>
+                                                    <td>{{ $product_foreigner->Brand }}</td>
+                                                    @foreach ($yearlyProducts as $yearlyProduct)
+                                                        @if ($yearlyProduct->product_id == $product_foreigner->id)
+                                                            <td>{{ $yearlyProduct->unit}}</td>
+                                                        @endif
+                                                    @endforeach   
+                                            @endforeach
+                                           
+                                        </tbody>
                                     </table>
                                 </div>
                             </div>
@@ -2627,7 +2639,9 @@
 
                                        </tr>
                                    </thead>
-                                   <tbody id="exportProduct"></tbody>
+                                   <tbody id="exportProduct">
+                                   
+                                   </tbody>
                                </table>
                            </div>
                 </div>
@@ -3198,6 +3212,7 @@
 						<tbody>
 							@php $i = 1; @endphp
 							@foreach($machineTaxExempts as $val)
+                               {{-- {{ dd($val->machine_type->name)}} --}}
 								<tr>
 									<td>{{$i++}}</td>
 									<td>{{$val->Description}}</td>
@@ -3207,7 +3222,7 @@
 									<td>{{$val->UnitPrice}} $</td>
 									<td>{{$val->TotalPrice}} $</td>
 									{{-- <td>{{$val->country->CountryName}}</td> --}}
-									<td>{{$val->machine_type->name}}</td>
+									{{-- <td>{{$val->machine_type->name}}</td> --}}
 									<td>{{$val->ImportQty}}</td>
 									<td>{{$val->ImportAmount}} $</td>
 								</tr>
