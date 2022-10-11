@@ -2984,16 +2984,18 @@
                                     ->where('finish', 'yes')
                                     ->count();
                             @endphp
-                            <a class="btn btn-success btn-sm {{ $profile->status != 2 || $permittedList <= $appointed ? 'd-none' : '' }}"
-                                style="float: right" href="{{ route('applyOpeningLabour') }}">Add Appointed
-                                Employee</a>
+                            <div class="{{  $profile->status == 2 ? 'd-none' : ''  }}">
+                                <a class="btn btn-success btn-sm {{ $profile->status != 2 || $permittedList <= $appointed ? 'd-none' : '' }}"
+                                    style="float: right" href="{{ route('applyOpeningLabour') }}">Add Appointed
+                                    Employee</a>
+                            </div>
                             <div class="col-md-12" style="overflow-x:scroll;">
                                 <div class="dataTables_wrapper form-inline dt-bootstrap">
                                     <table class="table table-bordered nowrap " id="InitEmpTbl"
                                         style="width: 100%; overflow-x: scroll;">
                                         <thead>
                                             <tr>
-                                                <th rowspan="3" class="sorting sorting_asc">
+                                                <th rowspan="3" class="sorting sorting_asc {{ $profile->status == 2 ? 'd-none' : '' }}">
                                                     <span class="mm">လုပ်ဆောင်ချက်</span> <span
                                                         class="eng">Action</span>
                                                 </th>
@@ -4738,7 +4740,7 @@
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
                                     <th><span class="eng">Import Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%"><span class="eng">Action</span><span
+                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
@@ -4776,7 +4778,7 @@
                                             တင်သွင်းပြီးအရေအတွက်</span></th>
                                     <th><span class="eng">Import Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%"><span class="eng">Action</span><span
+                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span class="eng">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>

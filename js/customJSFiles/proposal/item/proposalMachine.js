@@ -459,70 +459,112 @@ $(document).ready(function() {
             	// foreign machine tax exempt
             	if(val.itemType_id == 1 && val.IsTaxExempted == 1){
             		var table = $('#myTable1').DataTable();
-            		var row = '<tr>\
-                       <td>'+i+++'</td>\
-                       <td>'+val.Description+'<br>'+val.code+'</td>\
-                       <td>'+val.Unit+'</td>\
-                       <td>'+val.Qty+'</td>\
-                       <td>'+val.UnitPrice+' $</td>\
-                       <td>'+val.TotalPrice+' $</td>\
-                       <td>'+country+'</td>\
-                       <td>'+val.machinetype+'</td>\
-                       <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>';
-                       if (profileStatus != 2) {
-                        row += '<td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                            <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                   	    </tr>'
-                       }else{
-                            row += '</tr>'
-                       }
+            		var row = '';
+                    if (profileStatus == 2 ) {
+                        row += '<tr>\
+                        <td>'+i+++'</td>\
+                        <td>'+val.Description+'<br>'+val.code+'</td>\
+                        <td>'+val.Unit+'</td>\
+                        <td>'+val.Qty+'</td>\
+                        <td>'+val.UnitPrice+' $</td>\
+                        <td>'+val.TotalPrice+' $</td>\
+                        <td>'+country+'</td>\
+                        <td>'+val.machinetype+'</td>\
+                        <td>'+val.ImportQty+'</td>\
+                        <td>'+val.ImportAmount+' $</td>\
+                        <td class="d-none"><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>'
+                    }else{
+                        row += '<tr>\
+                        <td>'+i+++'</td>\
+                        <td>'+val.Description+'<br>'+val.code+'</td>\
+                        <td>'+val.Unit+'</td>\
+                        <td>'+val.Qty+'</td>\
+                        <td>'+val.UnitPrice+' $</td>\
+                        <td>'+val.TotalPrice+' $</td>\
+                        <td>'+country+'</td>\
+                        <td>'+val.machinetype+'</td>\
+                        <td>'+val.ImportQty+'</td>\
+                        <td>'+val.ImportAmount+' $</td>\
+                        <td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>'
+                    }
                    	table.row.add( $(row) ).draw();
                     total += val.TotalPrice;
             	}// foreign machien tax 
             	if(val.itemType_id == 1 && val.IsTaxExempted == 0){
             		var table = $('#myTable2').DataTable();
-            		var row = '<tr>\
-                       <td>'+j+++'</td>\
-                       <td>'+val.Description+'<br>'+val.code+'</td>\
-                       <td>'+val.Unit+'</td>\
-                       <td>'+val.Qty+'</td>\
-                       <td>'+val.UnitPrice+' $</td>\
-                       <td>'+val.TotalPrice+' $</td>\
-                       <td>'+country+'</td>\
-                       <td>'+val.machinetype+'</td>\
-                       <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>';
-                       if (profileStatus != 2) {
-                        row +='<td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                                <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                            </tr>'
-                       }else{
-                        row += '</tr>'
-                       }
+            		var row = '';
+                    if (profileStatus == 2) {
+                        row += '<tr>\
+                        <td>'+j+++'</td>\
+                        <td>'+val.Description+'<br>'+val.code+'</td>\
+                        <td>'+val.Unit+'</td>\
+                        <td>'+val.Qty+'</td>\
+                        <td>'+val.UnitPrice+' $</td>\
+                        <td>'+val.TotalPrice+' $</td>\
+                        <td>'+country+'</td>\
+                        <td>'+val.machinetype+'</td>\
+                        <td>'+val.ImportQty+'</td>\
+                        <td>'+val.ImportAmount+' $</td>\
+                        <td class="d-none"><button class="btn btn-warning btn-sm editMachineBtn d-none" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                        <button class="btn btn-danger btn-sm deleteMachineBtn d-none" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>'; 
+                    }else{
+                        row += '<tr>\
+                        <td>'+j+++'</td>\
+                        <td>'+val.Description+'<br>'+val.code+'</td>\
+                        <td>'+val.Unit+'</td>\
+                        <td>'+val.Qty+'</td>\
+                        <td>'+val.UnitPrice+' $</td>\
+                        <td>'+val.TotalPrice+' $</td>\
+                        <td>'+country+'</td>\
+                        <td>'+val.machinetype+'</td>\
+                        <td>'+val.ImportQty+'</td>\
+                        <td>'+val.ImportAmount+' $</td>\
+                        <td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>'; 
+                    }
             		table.row.add( $(row) ).draw();
                     total += val.TotalPrice;
             	}
             	if(val.itemType_id == 2){ // local machine
             		var table = $('#myTable3').DataTable();
-            		var row = '<tr>\
-                       <td>'+k+++'</td>\
-                       <td>'+val.Description+'<br>'+val.code+'</td>\
-                       <td>'+val.Unit+'</td>\
-                       <td>'+val.Qty+'</td>\
-                       <td>'+val.UnitPrice+' $</td>\
-                       <td>'+val.TotalPrice+' $</td>\
-                       <td>'+country+'</td>\
-                       <td>'+val.machinetype+'</td>\
-                       <td>'+val.ImportQty+'</td>\
-                       <td>'+val.ImportAmount+' $</td>';
-                       if (profileStatus != 2) {
-                            row +='<td><button class="btn btn-warning btn-sm editMachineBtn" type="button" value="'+val.id+'" onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                                <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                            </tr>'
-                       }else{
-                        row += '</tr>'
-                       }
+            		var row = '';
+                    if (profileStatus == 2) {
+                        row += '<tr>\
+                        <td>'+k+++'</td>\
+                        <td>'+val.Description+'<br>'+val.code+'</td>\
+                        <td>'+val.Unit+'</td>\
+                        <td>'+val.Qty+'</td>\
+                        <td>'+val.UnitPrice+' $</td>\
+                        <td>'+val.TotalPrice+' $</td>\
+                        <td>'+country+'</td>\
+                        <td>'+val.machinetype+'</td>\
+                        <td>'+val.ImportQty+'</td>\
+                        <td>'+val.ImportAmount+' $</td>\
+                        <td class="d-none"><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>';
+                    }else{
+                        row += '<tr>\
+                        <td>'+k+++'</td>\
+                        <td>'+val.Description+'<br>'+val.code+'</td>\
+                        <td>'+val.Unit+'</td>\
+                        <td>'+val.Qty+'</td>\
+                        <td>'+val.UnitPrice+' $</td>\
+                        <td>'+val.TotalPrice+' $</td>\
+                        <td>'+country+'</td>\
+                        <td>'+val.machinetype+'</td>\
+                        <td>'+val.ImportQty+'</td>\
+                        <td>'+val.ImportAmount+' $</td>\
+                        <td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="'+val.id+'"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
+                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                        </tr>';
+                    }
                    table.row.add( $(row) ).draw();
                    total += val.TotalPrice;
             	}

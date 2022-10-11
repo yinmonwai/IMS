@@ -108,11 +108,13 @@ class ProposalController extends Controller
             ->where('labourType_id', 1)->get();
         $localInc = LabourIncreaseOpening::where('user_id', Auth::user()->id)
             ->where('labourType_id', 2)->get();
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'foreignEmp' => $foreignEmp,
             'localEmp' => $localEmp,
             'foreignInc' => $foreignInc,
             'localInc' => $localInc,
+            'profile' => $profile
         ]);
     }
 
@@ -619,12 +621,13 @@ class ProposalController extends Controller
                     ->select('approved_proposal_raws.*', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'hs_codes.code',)
                     ->where('user_id', Auth::user()->id)
                     ->get();
-
+        $profile = Profile::where('user_id',Auth::user()->id)->get();
         $countries = Country::all();
 
         return  response()->json([
             'data' => $raws,
             'countries' => $countries,
+            'profile' => $profile
         ]);                             
     }
 
