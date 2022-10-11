@@ -51,7 +51,11 @@ function listentLanguageChange() {
 } // Load langauge when document is loaded
 
 
-
+// window.onload = function () {
+//   document.getElementById("myanmar").click();
+//   document.getElementById("myanmar").style.fontWeight = "bold";
+//   document.getElementById("english").style.fontWeight = "normal";
+// };
 
 
 
