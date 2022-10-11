@@ -28,6 +28,7 @@ use App\Models\ApplicationDetailMachine;
 use App\Models\ExportCountry;
 use App\Models\YearlyProduct;
 
+
 class ProposalController extends Controller
 {
 
