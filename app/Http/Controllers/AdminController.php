@@ -156,6 +156,7 @@ use App\Models\SpecificProductHistory;
 use App\Models\ApplicationDetailReturnAndRepair;
 use App\Models\ApplicationDetailMachineAmend;
 use App\Models\ProfileAdditionalAttachment;
+use App\Models\YearlyProduct;
 use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class AdminController extends Controller
@@ -633,6 +634,7 @@ class AdminController extends Controller
                             ->where('itemType_id', 2)
                             ->get();
         $products = SpecificProduct::where('user_id', $profile->user_id)->get();
+        $yearlyProducts = YearlyProduct::all();
         $appointedEmployee=AppointedLabourOpening::where('profile_id',$profile->id)->where('finish','no')->get();
 
 
@@ -642,10 +644,14 @@ class AdminController extends Controller
                                                                 ->where('group', 'contract')->get();
         $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
                                                                 ->where('group', 'other')->get();
-
+        $product_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_foreign')->get();
+        $product_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_local')->get();
+        $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->get();
+        $service_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_local')->get();
+        // dd($yearlyProducts->currency[type]);
         return view('admin.companyProfileNew',compact('profile','companyType','companyStatus','formOfInvest','permitType','currencies'
                     ,'nationality','countries','businessType','businessSystem','reinvest','investPeriod','constPeriod','directors'
-                    ,'affiliate','capitalTransfer','capitalTransfer','exportCountry','shareHolders','foreignEmp','localEmp','foreignIncrease','localIncrease','proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts', 'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products','appointedEmployee', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches'));
+                    ,'affiliate','capitalTransfer','capitalTransfer','exportCountry','shareHolders','foreignEmp','localEmp','foreignIncrease','localIncrease','proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts', 'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products','appointedEmployee', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'yearlyProducts','product_foreign','product_local','service_foreign','service_local'));
     }
 
     public function profileRemarkStore(Request $request){
