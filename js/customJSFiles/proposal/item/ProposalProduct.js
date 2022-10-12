@@ -11,57 +11,16 @@ $(document).ready(function() {
         },
     });
 
-	// auto calculate total price
-    $('.p-1-qty, .p-1-price').on('input',function() {
-        var qty = parseFloat($('.p-1-qty').val());
-        var price = parseFloat($('.p-1-price').val());
-        $('.p-1-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-2-qty, .p-2-price').on('input',function() {
-        var qty = parseFloat($('.p-2-qty').val());
-        var price = parseFloat($('.p-2-price').val());
-        $('.p-2-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-3-qty, .p-3-price').on('input',function() {
-        var qty = parseFloat($('.p-3-qty').val());
-        var price = parseFloat($('.p-3-price').val());
-        $('.p-3-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-4-qty, .p-4-price').on('input',function() {
-        var qty = parseFloat($('.p-4-qty').val());
-        var price = parseFloat($('.p-4-price').val());
-        $('.p-4-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-5-qty, .p-5-price').on('input',function() {
-        var qty = parseFloat($('.p-5-qty').val());
-        var price = parseFloat($('.p-5-price').val());
-        $('.p-5-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-6-qty, .p-6-price').on('input',function() {
-        var qty = parseFloat($('.p-6-qty').val());
-        var price = parseFloat($('.p-6-price').val());
-        $('.p-6-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-7-qty, .p-7-price').on('input',function() {
-        var qty = parseFloat($('.p-7-qty').val());
-        var price = parseFloat($('.p-7-price').val());
-        $('.p-7-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-8-qty, .p-8-price').on('input',function() {
-        var qty = parseFloat($('.p-8-qty').val());
-        var price = parseFloat($('.p-8-price').val());
-        $('.p-8-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-9-qty, .p-9-price').on('input',function() {
-        var qty = parseFloat($('.p-9-qty').val());
-        var price = parseFloat($('.p-9-price').val());
-        $('.p-9-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
-    $('.p-10-qty, .p-10-price').on('input',function() {
-        var qty = parseFloat($('.p-10-qty').val());
-        var price = parseFloat($('.p-10-price').val());
-        $('.p-10-total').val((qty * price ? qty * price : 0).toFixed(4));
-    });
+    // Auto Calculate Total Price
+    for (let i = 1; i <= 10; i++) {
+        $(`.p-${i}-qty, .p-${i}-price`).on('input',function() {
+            var qty = parseFloat($(`.p-${i}-qty`).val());
+            var price = parseFloat($(`.p-${i}-price`).val());
+            $(`.p-${i}-total`).val((qty * price ? qty * price : 0).toFixed(4));
+        });
+        
+    }
+
 
 	$('#addForeignProduct').click(function () {
 		modal.find('input').val('');
@@ -156,6 +115,8 @@ $(document).ready(function() {
 
 
     $(document).on('click','.editProductBtn',function(){
+        btnUpdateProduct.attr('disabled', false);
+
         $('#errorProduct').empty();
         $('#errorProduct').removeClass('alert alert-danger');
 
@@ -187,55 +148,24 @@ $(document).ready(function() {
                 $('.Description').val(res.product.Description);
                 $('.Brand').val(res.product.Brand);
 
-                $('.p-1-qty').val(res.yearly_products[0].quantity)
-                $('.p-1-unit').val(res.yearly_products[0].unit)
-                $('.p-1-price').val(res.yearly_products[0].price)
-                $('.p-1-total').val(res.yearly_products[0].total)
+                // Remove selected value
+                for(let child of document.querySelector('.proposalHsCode_id').children){
+                    child.removeAttribute("selected");
+                }
+                // Set selected value
+                $('.proposalHsCode_id > option').each(function(){
+                    if(this.value == res.product.proposalHsCode_id){
+                        document.getElementById(`Pcode${this.value}`).setAttribute("selected", "");
+                        console.log(document.getElementById(`Pcode${this.value}`));
+                    }
+                })
 
-                $('.p-2-qty').val(res.yearly_products[1].quantity)
-                $('.p-2-unit').val(res.yearly_products[1].unit)
-                $('.p-2-price').val(res.yearly_products[1].price)
-                $('.p-2-total').val(res.yearly_products[1].total)
-
-                $('.p-3-qty').val(res.yearly_products[2].quantity)
-                $('.p-3-unit').val(res.yearly_products[2].unit)
-                $('.p-3-price').val(res.yearly_products[2].price)
-                $('.p-3-total').val(res.yearly_products[2].total)
-
-                $('.p-4-qty').val(res.yearly_products[3].quantity)
-                $('.p-4-unit').val(res.yearly_products[3].unit)
-                $('.p-4-price').val(res.yearly_products[3].price)
-                $('.p-4-total').val(res.yearly_products[3].total)
-
-                $('.p-5-qty').val(res.yearly_products[4].quantity)
-                $('.p-5-unit').val(res.yearly_products[4].unit)
-                $('.p-5-price').val(res.yearly_products[4].price)
-                $('.p-5-total').val(res.yearly_products[4].total)
-
-                $('.p-6-qty').val(res.yearly_products[5].quantity)
-                $('.p-6-unit').val(res.yearly_products[5].unit)
-                $('.p-6-price').val(res.yearly_products[5].price)
-                $('.p-6-total').val(res.yearly_products[5].total)
-
-                $('.p-7-qty').val(res.yearly_products[6].quantity)
-                $('.p-7-unit').val(res.yearly_products[6].unit)
-                $('.p-7-price').val(res.yearly_products[6].price)
-                $('.p-7-total').val(res.yearly_products[6].total)
-
-                $('.p-8-qty').val(res.yearly_products[7].quantity)
-                $('.p-8-unit').val(res.yearly_products[7].unit)
-                $('.p-8-price').val(res.yearly_products[7].price)
-                $('.p-8-total').val(res.yearly_products[7].total)
-
-                $('.p-9-qty').val(res.yearly_products[8].quantity)
-                $('.p-9-unit').val(res.yearly_products[8].unit)
-                $('.p-9-price').val(res.yearly_products[8].price)
-                $('.p-9-total').val(res.yearly_products[8].total)
-
-                $('.p-10-qty').val(res.yearly_products[9].quantity)
-                $('.p-10-unit').val(res.yearly_products[9].unit)
-                $('.p-10-price').val(res.yearly_products[9].price)
-                $('.p-10-total').val(res.yearly_products[9].total)
+                for (let i = 1; i <= 10; i++) {
+                    $(`.p-${i}-qty`).val(res.yearly_products[i-1].quantity)
+                    $(`.p-${i}-unit`).val(res.yearly_products[i-1].unit)
+                    $(`.p-${i}-price`).val(res.yearly_products[i-1].price)
+                    $(`.p-${i}-total`).val(res.yearly_products[i-1].total)
+                }
             },
             error: function(res) {
                 console.log(res);
@@ -243,6 +173,7 @@ $(document).ready(function() {
         });
     })
     btnUpdateProduct.click(function(){
+        $(this).attr('disabled', true);
         var data = {
             "product_id" : $('#product_id').val(),
 
@@ -312,34 +243,41 @@ $(document).ready(function() {
             success: function(res) {
                 $('#foreign_exportProduct').empty();
                 $('#local_exportProduct').empty();
-                var i = 1;
+                var i = 1; // Product Foreign
+                var j = 1; // Product Local
                 $.each(res.products, function(key, val) {
                     var code = val.hscode ? val.hscode.code : '-';
+                    var no;
+                    if(val.product_type == 'product_foreign'){
+                        no = i++;
+                    }else if(val.product_type == 'product_local'){
+                        no = j++;
+                    }
                     var row = '<tr>\
-                            <td>'+i+++'</td>\
+                            <td>'+ no +'</td>\
                             <td><button class="btn btn-warning btn-sm editProductBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
                             <button class="btn btn-danger btn-sm deleteProductBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
                             <td>'+val.Description+'<br>'+code+'</td>\
                             <td>'+val.Brand+'</td>\
                             ';
 
-                        $.each(res.yearly_products, function (ykey, yval) { 
-                            if(val.id == yval.product_id){
-                                var currency = yval.currency_id == 1 ? 'USD' : 'MMK';
-                                var unit = yval.unit ? yval.unit : '-';
-                                var quantity = yval.quantity ? yval.quantity : '-';
-                                var price = yval.price ? yval.price : '-';
-                                var total = yval.total ? yval.total : '-';
-                                row += '<td>'+unit+'</td>\
-                                        <td>'+quantity+'</td>\
-                                        <td>'+price+'</td>\
-                                        <td>'+total+'</td>\
-                                        <td>'+currency+'</td>\
-                                        ';
-                            }
-                        });
+                    $.each(res.yearly_products, function (ykey, yval) { 
+                        if(val.id == yval.product_id){
+                            var currency = yval.currency_id == 1 ? 'USD' : 'MMK';
+                            var unit = yval.unit ? yval.unit : '-';
+                            var quantity = yval.quantity ? yval.quantity : '-';
+                            var price = yval.price ? yval.price : '-';
+                            var total = yval.total ? yval.total : '-';
+                            row += '<td>'+unit+'</td>\
+                                    <td>'+quantity+'</td>\
+                                    <td>'+price+'</td>\
+                                    <td>'+total+'</td>\
+                                    <td>'+currency+'</td>\
+                                    ';
+                        }
+                    });
 
-                        row += '</tr>';
+                    row += '</tr>';
                     if(val.product_type == 'product_foreign'){
                         $('#foreign_exportProduct').append(row);
                     }else if(val.product_type == 'product_local'){
@@ -351,6 +289,8 @@ $(document).ready(function() {
                 console.log(res);
             }
         });
+
+
         
     }
 });

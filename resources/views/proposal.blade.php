@@ -3415,12 +3415,12 @@
                                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
                                         Type</span></label>
-                                    <select class="form-control exportType" name="exportType" autocomplete="off" id="formChange" onchange="ShowHideForm()">
+                                    <select class="form-control PexportType" name="PexportType" autocomplete="off" id="formChange" onchange="ShowHideForm()">
                                         <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
-                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
+                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($product->ExportType == $val->id) selected @endif>
                                                 {{ $val->ExportTypeEN }}</option>
-                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}">
+                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($product->ExportType == $val->id) selected @endif>
                                                 {{ $val->ExportTypeMM }}</option>
                                         @endforeach
                                     </select>
@@ -3435,7 +3435,7 @@
                                         <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                     </button>
                                     <div class="table-responsive">
-                                        <table class="table table-bordered display hover cell-border data-table text-center" id="myTableProduct" width="100%">
+                                        <table class="table table-bordered display hover cell-border data-table text-center" id="ForeignProductTable" width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left"><span class="eng">Product list</span><span
@@ -3616,7 +3616,7 @@
                                             </button>
 
                                             <div class="table-responsive">
-                                                <table class="table table-bordered display hover cell-border data-table text-center scrollableTable" id="myLocalTableProduct" width="100%">
+                                                <table class="table table-bordered display hover cell-border data-table text-center scrollableTable" id="LocalProductTable" width="100%">
                                                     <thead style="vertical-align:middle; text-align:center;">
                                                         <tr class="tr">
                                                             <th colspan="54" style="text-align:left;"><span class="eng">Product list</span><span
@@ -3796,12 +3796,12 @@
 
                     <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span class="eng">Service Country</span></label>
 
-                    <select class="form-control" multiple name="Pcountry[]"
+                    <select class="form-control" multiple id="serviceCountries" name="Scountry[]"
                     multiselect-search="true" 
                     multiselect-max-items="4"
                     multiselect-hide-x = "false">
                         @foreach ($countries as $country)
-                            <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
+                            <option id="serviceCountry{{ $country->id }}" value="{{ $country->id }}">
                                 {{ $country->CountryName }} </option>
                         @endforeach
                     </select>
@@ -3812,12 +3812,12 @@
                         
                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="eng">Service Type</span></label>
 
-                    <select class="form-control exportType" name="exportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
+                    <select class="form-control SexportType" name="SexportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
                         <option value="0">Select</option>
                         @foreach ($formOfInvest as $val)
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
+                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
                                 {{ $val->ExportTypeEN }}</option>
-                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}">
+                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
                                 {{ $val->ExportTypeMM }}</option>
                         @endforeach
                     </select>
@@ -3836,7 +3836,7 @@
                 
                 <div class="table-responsive">
                     <table class="table table-bordered display hover cell-border text-center"
-                    id="ProposalServiceTable" width="100%">
+                    id="ForeignServiceTable" width="100%">
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr" style="text-align:left;">
                                 <th colspan="54"><span class="eng">Product list</span><span
@@ -7549,6 +7549,48 @@
         $.fn.modal.Constructor.prototype.enforceFocus = function() {};
 
         /**
+         * Show Specific Tables Based on Selected Export Type Value (Product & Service)
+         */
+        var PexportType = {{ $product->ExportType }};
+        if(PexportType == 1){
+            $('#foreignForm').removeClass('d-none')
+        }else if(PexportType == 2){
+            $('#localForm').removeClass('d-none')
+        }else if(PexportType == 3){
+            $('#foreignForm').removeClass('d-none')
+        }else if(PexportType == 4){
+            $('#foreignForm').removeClass('d-none')
+            $('#localForm').removeClass('d-none')
+        }
+
+        var SexportType = {{ $service->ExportType }};
+        if(SexportType == 1){
+            $('#foreignServiceForm').removeClass('d-none')
+        }else if(SexportType == 2){
+            $('#localServiceForm').removeClass('d-none')
+        }else if(SexportType == 3){
+            $('#foreignServiceForm').removeClass('d-none')
+        }else if(SexportType == 4){
+            $('#foreignServiceForm').removeClass('d-none')
+            $('#localServiceForm').removeClass('d-none')
+        }
+
+
+        /**
+         * Show Selected Multiple Countires Value (Product & Service)
+         */
+        var Pcountries = [{{ $product->country_id }}];
+        var Scountries = [{{ $service->country_id }}];
+
+        $.each(Pcountries, function(i1, val1) {   
+            document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
+        });
+
+        $.each(Scountries, function(i2, val2) {
+            document.getElementById(`serviceCountry${val2}`).setAttribute("selected", "");
+        });
+
+        /**
          * Investment Location Region (select)
          */
         $('#regionLandSelect').change(function(e) {
@@ -8542,10 +8584,10 @@
                 theme: "bootstrap-5",
                 dropdownParent: $('#RawModal')
             });
-            $('.product_search').select2({
-                theme: "bootstrap-5",
-                dropdownParent: $('#ProposalProductModal')
-            });
+            // $('.product_search').select2({
+            //     theme: "bootstrap-5",
+            //     dropdownParent: $('#ProposalProductModal')
+            // });
             $('.fellow_search').select2({
                 theme: "bootstrap-5",
                 dropdownParent: $('#fellowInvestCom')

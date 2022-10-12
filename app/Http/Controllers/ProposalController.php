@@ -797,18 +797,18 @@ class ProposalController extends Controller
     // Update Proposal Product and Service
     public function updateProposalProduct(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'Description' => 'required',
-            'proposalHsCode_id' => 'required',
-            'Brand' => 'required',
-        ]);
+        // $validator = Validator::make($request->all(), [
+        //     'Description' => 'required',
+        //     'proposalHsCode_id' => 'required',
+        //     'Brand' => 'required',
+        // ]);
 
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->errors()->all(),
-            ]);
-        }
+        // if ($validator->fails()) {
+        //     return response()->json([
+        //         'status' => 400,
+        //         'errors' => $validator->errors()->all(),
+        //     ]);
+        // }
 
         $product = SpecificProduct::find($request->product_id);
 
@@ -816,6 +816,7 @@ class ProposalController extends Controller
             'Description' => $request->Description,
             'proposalHsCode_id' => $request->proposalHsCode_id,
             'Brand' => $request->Brand,
+            'Remark' => $request->Remark
         ]);
 
         $yearly_products = YearlyProduct::where('product_id', $product->id)->get();
