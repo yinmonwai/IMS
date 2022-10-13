@@ -29,6 +29,7 @@ $(document).ready(function() {
 
 	// insert raw to db
 	$(".btnSavelocalService").click(function (e) {
+        $(".btnSavelocalService").attr("disabled", true);
         e.preventDefault();
         // var data = {
         //     "description": $(".Pdescription").val(),
@@ -53,6 +54,7 @@ $(document).ready(function() {
             success:function(response){
                 console.log(response)
                 if(response.status == 400){
+                    $(".btnSavelocalService").attr("disabled", false);
                     $('#errorProduct').empty();
                     $('#errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) { 

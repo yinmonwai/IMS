@@ -3,12 +3,14 @@ $(document).ready(function () {
     
     fetchAffiliateCompany();
             $('.add_affiliate').click(function (e) { 
+                $(".add_affiliate").attr("disabled", true);
                 e.preventDefault();
                 
                 var data = {
                     'affiliateName':$('.affiliateName').val(),
                     'affiliateCountry':$('.affiliateCountry').val()
                 };
+               
                 $.ajaxSetup({
                                 headers: {
                                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -23,7 +25,7 @@ $(document).ready(function () {
                         console.log(e);
                     },
                     success: function (response) {
-
+                        $(".add_affiliate").attr("disabled", false);
                         if(response.status == 400){
                             $('#errorAffiliate').html("");
                             $('#errorAffiliate').addClass("alert alert-danger");

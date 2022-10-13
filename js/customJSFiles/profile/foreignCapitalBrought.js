@@ -80,6 +80,7 @@ $(document).ready(function () {
             
 			// foreign capital brought period add
             $(document).on('submit','#addForeignCapitalBrought', function (e) {
+				$("#foreignCapitalButton").attr("disabled", true);
                 e.preventDefault();
                 let formData=new FormData($('#addForeignCapitalBrought')[0]);
                 $.ajaxSetup({
@@ -95,6 +96,7 @@ $(document).ready(function () {
                     contentType:false,
                     processData:false,
 					success: function (response) {
+					$("#foreignCapitalButton").attr("disabled", false);
 						if(response.status == 400){
 							$('#errorCapitalBrought').html("");
 							$('#errorCapitalBrought').addClass("alert alert-danger");

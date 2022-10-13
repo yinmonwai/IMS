@@ -134,6 +134,7 @@ $(document).ready(function () {
 
     // investor add
     $(".addProposalEmp").click(function (e) {
+		$(".addProposalEmp").attr("disabled", true);
         e.preventDefault();
         var mmPermitList= parseInt($('.mmPermitList').val());
         var forPermitList=parseInt($('.forPermitList').val());
@@ -199,7 +200,7 @@ $(document).ready(function () {
                 data: data,
                 dataType: "json",
                 success: function (response) {
-                    
+		            $(".addProposalEmp").attr("disabled", false);
                     if (response.status == 400) {
                         $("#error").html("");
                         $("#error").addClass("alert alert-danger");

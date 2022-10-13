@@ -26,6 +26,7 @@ $(document).ready(function() {
 	});
 
 	$('.btnSaveProduct').click(function (event) {
+    $(".btnSaveProduct").attr("disabled", true);
 		let formData = new FormData($('#productForm')[0]);
 		$.ajax({
 		  url: addProductAmend,
@@ -35,6 +36,7 @@ $(document).ready(function() {
 		  contentType:false,
       processData:false,
 		  success: function(res) {
+        $(".btnSaveProduct").attr("disabled", false);
 		    if(res.status == 400){
 		    	$('#errorProduct').html("");
 		    	$('#errorProduct').addClass('alert alert-danger');
@@ -248,6 +250,7 @@ $(document).ready(function() {
 	});
 
 	$(".btnSaveRaw").click(function (e) {
+    $(".btnSaveRaw").attr("disabled", true);
     e.preventDefault();
     var data = {
         "description": $(".description1").val(),
@@ -267,6 +270,7 @@ $(document).ready(function() {
         data: data,
         dataType: "json",
         success:function(response){
+          $(".btnSaveRaw").attr("disabled", false);
             if(response.status == 400){
               $('#errorRaw').html("");
               $('#errorRaw').addClass("alert alert-danger");

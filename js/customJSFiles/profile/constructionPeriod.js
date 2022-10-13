@@ -85,6 +85,7 @@ $(document).ready(function () {
 			// construction add
             
             $(document).on('submit','#addConstructionInfo', function (e) {
+				$("#constructionPeriodButton").attr("disabled", true);
                 e.preventDefault();
                 let formData=new FormData($('#addConstructionInfo')[0]);
                 $.ajaxSetup({
@@ -99,6 +100,7 @@ $(document).ready(function () {
                     contentType:false,
                     processData:false,
 					success: function (response) {
+						$("#constructionPeriodButton").attr("disabled", false);
 						if(response.status == 400){
 							$('#errorConstruction').html("");
 							$('#errorConstruction').addClass("alert alert-danger");

@@ -808,7 +808,7 @@
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">ဖုန်း</span>
-                                                    <span class="eng">Phone/span>
+                                                    <span class="eng">Phone</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="government_field" name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -3438,7 +3438,7 @@
                                         <table class="table table-bordered display hover cell-border data-table text-center" id="myTableProduct" width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
-                                                    <th colspan="54" style="text-align:left"><span class="eng">Product list</span><span
+                                                    <th colspan="54" style="text-align:left"><span class="eng">Foreign Product list</span><span
                                                             class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                                 </tr>
                                                 <tr>
@@ -3619,7 +3619,7 @@
                                                 <table class="table table-bordered display hover cell-border data-table text-center scrollableTable" id="myLocalTableProduct" width="100%">
                                                     <thead style="vertical-align:middle; text-align:center;">
                                                         <tr class="tr">
-                                                            <th colspan="54" style="text-align:left;"><span class="eng">Product list</span><span
+                                                            <th colspan="54" style="text-align:left;"><span class="eng">Local Product list</span><span
                                                                     class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                                         </tr>
                                                         <tr>
@@ -6027,7 +6027,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary ">Save</button>
+                        <button type="submit" class="btn btn-primary " id="loanInformationButton">Save</button>
                     </div>
                 </form>
             </div>
@@ -6111,7 +6111,7 @@
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary ">Save</button>
+                        <button type="submit" class="btn btn-primary" id="foreignCapitalButton">Save</button>
                     </div>
                 </form>
             </div>
@@ -7163,7 +7163,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary ">Save</button>
+                        <button type="submit" class="btn btn-primary" id="constructionPeriodButton">Save</button>
                     </div>
                 </form>
             </div>
