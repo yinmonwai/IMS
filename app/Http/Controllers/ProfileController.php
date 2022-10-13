@@ -60,6 +60,7 @@ use App\Models\PermitLand;
 use App\Models\ProfileAttatchment;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppointedLabourOpening;
+use App\Models\Attachment;
 use App\Models\BusinessSystem;
 use App\Models\Currency;
 use App\Models\ForeignCapitalBroughtInfo;
@@ -72,6 +73,8 @@ use App\Models\LoanType;
 use App\Models\OwnerType;
 use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttachDescription;
+use App\Models\ProposalLandArea;
+use App\Models\ProposalLandLease;
 use App\Models\User;
 use App\Models\ProposalLandRightAndArea;
 use App\Models\WorkPermitDuration;
@@ -1467,6 +1470,7 @@ class ProfileController extends Controller
             $buildingInfo->unit = $request->input('unit');
             $buildingInfo->area = $request->input('area');
             $buildingInfo->floor = $request->input('floor');
+            $buildingInfo->land_id = $request->input('land_id');
             $buildingInfo->user_id = Auth::user()->id;
             $buildingInfo->profile_id = Auth::user()->profile->id;
             $buildingInfo->save();
@@ -1479,9 +1483,7 @@ class ProfileController extends Controller
     
     public function fetchBuildingInfo()
     {
-        $buildingInfo = BuildingInformation::where('user_id',Auth::user()->id)
-                        ->where('land_id', NULL)
-                        ->get();
+        $buildingInfo = BuildingInformation::where('user_id',Auth::user()->id)->get();
         return response()->json([
             'buildingInfo' => $buildingInfo,
         ]);
@@ -1495,53 +1497,178 @@ class ProfileController extends Controller
         ]);
     }
 
-    // add land right and area
-    public function addLandRightAndArea(Request $request) {
-        if($request->checkZone == 1){
-            $businessZone = $request['businessZone'];
-        }else{
-            $businessZone = NULL;
+    // add land rent
+    public function addLandRent(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'leaseStartDate' => 'required',
+            'leaseEndDate' => 'required',
+            'leasePeriod' => 'required',
+            'information' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 400,
+                'errors' => $validator->getMessageBag(),
+            ]);
+        } else {
+            $originalLand = ProposalLandLease::where('proposal_land_id', '=', $request['proposal_land_id'])
+                                                ->where('information', '=', 0)->get();
+            if(count($originalLand) != 0 && $request['information'] == '0') {
+                return response()->json([
+                    'status' => 400,
+                    'errors' => "Duplicate Original Land",
+                ]);
+            }
+            $LandRent = ProposalLandLease::create([
+                'leaseStartDate'=>$request['leaseStartDate'],
+                'leaseEndDate'=>$request['leaseEndDate'],
+                'leasePeriod'=>implode(",", $request['leasePeriod']),
+                'information'=>$request['information'],
+                'proposal_land_id'=>$request['proposal_land_id'],
+                'user_id'=>Auth::user()->id,
+                'profile_id'=> Auth::user()->profile->id
+            ]);
+            return response()->json([
+                'status' => 200,
+                'message' => 'Land Rent Added Already',
+            ]);
+        }
+    }
+
+    public function fetchLandRent()
+    {
+        $landRents = ProposalLandLease::where('user_id', Auth::user()->id)->get();
+        $profile = Profile::where('user_id', Auth::user()->id)->get();
+
+        return response()->json([
+            'landRents' => $landRents,
+            'profile' => $profile
+        ]);
+    }
+
+    public function deleteLandRent(Request $req) {
+        ProposalLandLease::find($req['toDelLandRent'])->delete();
+        return response()->json([
+            'status' => 200,
+            'message' => 'Deleted Successfully'
+        ]);
+    }
+
+    // land Area
+    public function addLandArea(Request $req) {
+        $validator = Validator::make($req->all(), [
+            'landAreaAcres' => 'required',
+            'landType' => 'required',
+            'landLeasePrice' => 'required',
+            'information' => 'required',
+        ]);
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 400,
+                'errors' => $validator->getMessageBag(),
+            ]);
+        } else {
+            $originalLand = ProposalLandArea::where('proposal_land_id', '=', $req['proposal_land_id'])
+                                                ->where('information', '=', 0)->get();
+            if(count($originalLand) != 0 && $req['information'] == '0') {
+                return response()->json([
+                    'status' => 400,
+                    'errors' => "Duplicate Original Land Area",
+                ]);
+            }
+            if($req->paymentType == 1){
+                $perYear = $req['landLeasePrice'];
+                $perMonth = NULL;
+            }
+            else{
+                $perYear = NULL;
+                $perMonth = $req['landLeasePrice'];
+            }
+    
+            $newLandArea = ProposalLandArea::create([
+                'landAreaAcres' => $req['landAreaAcres'],
+                'landType' => $req['landType'],
+                'leasePriceOneYear' => $perYear,
+                'leasePriceOneMonth' => $perMonth,
+                'paymentType' => $req['paymentType'],
+                'currency_id' => $req['currency_id'],
+                'information' => $req['information'],
+                'proposal_land_id'=>$req['proposal_land_id'],
+                'user_id'=>Auth::user()->id,
+                'profile_id'=> Auth::user()->profile->id,
+            ]);
+    
+            return response()->json([
+                'status' => 200,
+                'message' => 'Land Area Added Already',
+            ]);
+        }
+    }
+
+    public function fetchLandArea()
+    {
+        $landAreas = ProposalLandArea::where('user_id', Auth::user()->id)->get();
+        $profile = Profile::where('user_id', Auth::user()->id)->get();
+        $landTypes = LandType::all();
+
+        return response()->json([
+            'landAreas' => $landAreas,
+            'landTypes' => $landTypes,
+            'profile' => $profile
+        ]);
+    }
+
+    public function deleteLandArea(Request $req) {
+        ProposalLandArea::find($req['toDelLandArea'])->delete();
+        return response()->json([
+            'status' => 200,
+            'message' => 'Deleted Successfully'
+        ]);
+    }
+
+    public function initialLandInfo() {
+        $newLand = ProposalLand::create([
+            'user_id'=>Auth::user()->id,
+            'profile_id'=> Auth::user()->profile->id,
+        ]);
+        return response()->json([
+            'status' => 200,
+            'newLand' => $newLand
+        ]);
+    }
+
+    public function cancleLandInfo(Request $req) {
+        $land = ProposalLand::find($req->id);
+        $landLeases = ProposalLandLease::where('proposal_land_id', '=', $land->id)->get();
+        $landAreas = ProposalLandArea::where('proposal_land_id', '=', $land->id)->get();
+
+        foreach ($landLeases as $key => $landLease) {
+            $landLease->delete();
         }
 
-        if($request->paymentType == 1){
-            $perYear = $request['leasePriceOneYear'];
-            $perMonth = NULL;
+        foreach ($landAreas as $key => $landArea) {
+            $landArea->delete();
         }
-        else{
-            $perYear = NULL;
-            $perMonth = $request['leasePriceOneYear'];
-        }
-        $LandRightAndArea = ProposalLandRightAndArea::create([
-            'leaseStartDate'=>$request['landRentFrom'],
-            'leaseEndDate'=>$request['landRentTo'],
-            'leasePeriod'=>$request['leasePeriod'],
-            'region_id'=>$request['landRegion'],
-            'district_id'=>$request['landDistrict'],
-            'township_id'=>$request['landTownship'],
-            'DetailAddress'=>$request['landAddress'],
-            'businessZone_id'=>$businessZone,
-            'landAreaAcres'=>$request['landArea'],
-            'landType'=>$request['landType'],
-            'leasePriceOneYear' => $perYear,
-            'leasePriceOneMonth'=> $perMonth,
-            'currency_id'=>$request['currency_id'],
-            'rentTypes'=>$request['rentTypeCheck'],
-            'otherRental' => $request['otherRental'],
-            'user_id'=>Auth::user()->id,
-            'profile_id'=> Auth::user()->profile->id
+
+        $land->delete();
+
+        return response()->json([
+            'landLeases' => $landLeases,
+            'landAreas' => $landAreas,
         ]);
     }
 
     // add land info
     public function addLandInfo(Request $request){
         $validator = Validator::make($request->all(), [
-            'landRentFrom' => 'required',
-            'landRentTo' => 'required',
+            // 'landRentFrom' => 'required',
+            // 'landRentTo' => 'required',
             'landOwnerType' => 'required',
             'landWard' => 'required',
             'landAddress' => 'required',
-            'landArea' => 'required',
-            'landType' => 'required',
+            // 'landArea' => 'required',
+            // 'landType' => 'required',
         ]);
         // dd($request);
         if ($validator->fails()) {
@@ -1556,15 +1683,16 @@ class ProfileController extends Controller
                 $businessZone = NULL;
             }
 
-            if($request->paymentType == 1){
-                $perYear = $request['landLeasePriceYear'];
-                $perMonth = NULL;
-            }
-            else{
-                $perYear = NULL;
-                $perMonth = $request['landLeasePriceYear'];
-            }
-            $land = ProposalLand::create([
+            // if($request->paymentType == 1){
+            //     $perYear = $request['landLeasePriceYear'];
+            //     $perMonth = NULL;
+            // }
+            // else{
+            //     $perYear = NULL;
+            //     $perMonth = $request['landLeasePriceYear'];
+            // }
+
+            $land = ProposalLand::find($request['proposal_land_id'])->update([
                 // 'leaseStartDate'=>$request['landRentFrom'],
                 // 'leaseEndDate'=>$request['landRentTo'],
                 // 'leasePeriod'=>$request['leasePeriod'],
@@ -1581,28 +1709,28 @@ class ProfileController extends Controller
                 'ContactPosition'=>$request['landContactPosition'],
                 'ContactPhone'=>$request['landContactPhone'],
                 'ContactEmail'=>$request['landContactEmail'],
-                // 'region_id'=>$request['landRegion'],
-                // 'district_id'=>$request['landDistrict'],
-                // 'township_id'=>$request['landTownship'],
+                'region_id'=>$request['landRegion'],
+                'district_id'=>$request['landDistrict'],
+                'township_id'=>$request['landTownship'],
                 'ward'=>$request['landWard'],
-                // 'DetailAddress'=>$request['landAddress'],
-                // 'businessZone_id'=>$businessZone,
+                'DetailAddress'=>$request['landAddress'],
+                'businessZone_id'=>$businessZone,
                 // 'landAreaAcres'=>$request['landArea'],
                 // 'landType'=>$request['landType'],
                 // 'leasePriceOneYear' => $perYear,
                 // 'leasePriceOneMonth'=> $perMonth,
                 // 'currency_id'=>$request['currency_id'],
                 // 'rentTypes'=>$request['rentTypeCheck'],
-                // 'otherRental' => $request['otherRental'],
+                'otherRental' => $request['otherRental'],
                 'user_id'=>Auth::user()->id,
                 'profile_id'=> Auth::user()->profile->id,
             ]);
 
-            BuildingInformation::where('user_id', Auth::user()->id)
-                                ->where('land_id', NULL)
-                                ->update([
-                                    'land_id' => $land->id,
-                                ]);
+            // BuildingInformation::where('user_id', Auth::user()->id)
+            //                     ->where('land_id', NULL)
+            //                     ->update([
+            //                         'land_id' => $land->id,
+            //                     ]);
             return response()->json([
                 'status' => 200,
                 'message' => 'Building Infomation Added Already',
@@ -1613,15 +1741,57 @@ class ProfileController extends Controller
     public function fetchLandInfo()
     {
         $lands = ProposalLand::where('user_id', Auth::user()->id)->get();
+        $leaseStartDate = null;
+        $leaseEndDate = [];
+        $firstLand = null;
+        $lastLand = null;
 
+        foreach ($lands as $key => $land) {
+            if($land->DetailAddress == null){
+                $buildings = BuildingInformation::where('land_id', '=', $land->id)->get();
+                foreach ($buildings as $key => $building) {
+                    $building->delete();
+                }
+                $landAreas = ProposalLandArea::where('proposal_land_id', '=', $land->id)->get();
+                foreach ($landAreas as $key => $landArea) {
+                    $landArea->delete();
+                }
+                $landRents = ProposalLandLease::where('proposal_land_id', '=', $land->id)->get();
+                foreach ($landRents as $key => $landRent) {
+                    $landRent->delete();
+                }
+                $land->delete();
+            }
+        }
+
+        $lands = ProposalLand::where('user_id', Auth::user()->id)->get();
+        // foreach ($lands as $key => $land) {
+        $firstLandLeases = ProposalLandLease::select('leaseStartDate', 'leaseEndDate', 'proposal_land_id')->where('information', '=', 0)
+                        ->where('user_id', Auth::user()->id)
+                        ->get();
+        $lastLandLeases = ProposalLandLease::select('leaseEndDate', 'proposal_land_id')->where('information', '=', 3)
+                        ->where('user_id', Auth::user()->id)
+                        ->get();
+        $firstLandAreas = ProposalLandArea::where('information', '=', 0)->where('user_id', Auth::user()->id)
+                        ->get();
+        $lastLandAreas = ProposalLandArea::where('information', '=', 3)->where('user_id', Auth::user()->id)
+                        ->get();
         return response()->json([
             'lands' => $lands,
+            'firstLandLeases' => $firstLandLeases,
+            'lastLandLeases' => $lastLandLeases,
+            'lastLandAreas' => $lastLandAreas,
+            'firstLandAreas' => $firstLandAreas
         ]);
     }
 
     public function viewLandInfo(Request $request)
     {
         $land = ProposalLand::where('id', $request->id)->first();
+        $landAreas = ProposalLandArea::where('proposal_land_id', '=', $land->id)->get();
+        $landRents = ProposalLandLease::where('proposal_land_id', '=', $land->id)->get();
+        $buildings = BuildingInformation::where('land_id', '=', $land->id)->get();
+        $landTypes = LandType::all();
         $buildings = $land->buildings;
         $profile = Profile::where('user_id',Auth::user()->id)->get();
 
@@ -1639,7 +1809,10 @@ class ProfileController extends Controller
             'buildings' => $buildings,
             'zone' => $zone,
             'regionId' => $regionId,
-            'profile' => $profile
+            'profile' => $profile,
+            'landRents' => $landRents,
+            'landAreas' => $landAreas,
+            'landTypes' => $landTypes
         ]);
     }
 
@@ -1647,7 +1820,18 @@ class ProfileController extends Controller
     {
         $land = ProposalLand::find($request->id);
 
-        $building = BuildingInformation::where('land_id', $land->id)->delete();
+        $buildings = BuildingInformation::where('land_id', $land->id)->get();
+        foreach ($buildings as $key => $building) {
+            $building->delete();
+        }
+        $landAreas = ProposalLandArea::where('proposal_land_id', '=', $land->id)->get();
+        foreach ($landAreas as $key => $landArea) {
+            $landArea->delete();
+        }
+        $landRents = ProposalLandLease::where('proposal_land_id', '=', $land->id)->get();
+        foreach ($landRents as $key => $landRent) {
+            $landRent->delete();
+        }
         $land->delete();
 
         return response()->json([

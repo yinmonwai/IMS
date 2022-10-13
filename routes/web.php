@@ -82,10 +82,15 @@ Route::controller(ProfileController::class)->group(function () {
     Route::get('/get-director', 'fetchDirector')->name('getDirector');
     Route::delete('/delete-director', 'deleteDirector')->name('deleteDirector');
 
-    //land right and area
-    Route::post('landRightAndArea', 'addLandRightAndArea')->name('addLandRightAndArea');
-    Route::get('/get-landRightAndArea', 'fetchLandRightAndArea')->name('getLandRightAndArea');
-    Route::delete('/delete-landRightAndArea', 'deleteLandRightAndArea')->name('deleteLandRightAndArea');
+    //land rent
+    Route::post('landRent', 'addLandRent')->name('addLandRent');
+    Route::get('/get-landRent', 'fetchLandRent')->name('getLandRent');
+    Route::delete('/delete-landRent', 'deleteLandRent')->name('deleteLandRent');
+
+    //land rent
+    Route::post('landArea', 'addLandArea')->name('addLandArea');
+    Route::get('/get-landArea', 'fetchLandArea')->name('getLandArea');
+    Route::delete('/delete-landArea', 'deleteLandArea')->name('deleteLandArea');
 
     //shareholder
     Route::post('shareholder',  'addShareholder')->name('addShareholder');
@@ -108,6 +113,8 @@ Route::controller(ProfileController::class)->group(function () {
     Route::delete('/delete-buildingInfo', 'deleteBuildingInfo')->name('deleteBuildingInfo');
 
     // land info
+    Route::get('initialLandInfo', 'initialLandInfo')->name('initialLandInfo');
+    Route::post('cancleLandInfo', 'cancleLandInfo')->name('cancleLandInfo');
     Route::post('addLandInfo',  'addLandInfo')->name('addLandInfo');
     Route::get('fetchLandInfo',  'fetchLandInfo')->name('fetchLandInfo');
     Route::get('viewLandInfo', 'viewLandInfo')->name('viewLandInfo');

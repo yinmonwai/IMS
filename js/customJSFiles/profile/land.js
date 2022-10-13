@@ -9,9 +9,9 @@ $(document).ready(function () {
     $('#landSave').click(function (e) { 
         e.preventDefault();
         var data = {
-            'landRentFrom': $('#landRentFrom').val(),
-            'landRentTo': $('#landRentTo').val(),
-            'leasePeriod': $('#leasePeriod').val(),
+            // 'landRentFrom': $('#landRentFrom').val(),
+            // 'landRentTo': $('#landRentTo').val(),
+            // 'leasePeriod': $('#leasePeriod').val(),
             'landOwnerType': $('#landOwnerType').val(),
             'landIndName': $('#landIndName').val(),
             'landIndNRC': $('#landIndNRC').val(),
@@ -32,14 +32,16 @@ $(document).ready(function () {
             'landAddress': $('#landAddress').val(),
             'checkZone': $('.checkZone').val(),
             'businessZone': $('#businessZone').val(),
-            'landArea': $('#landArea').val(),
-            'landType': $('#landType').val(),
-            'landLeasePriceYear': $('#landLeasePriceYear').val(),
-            'paymentType': $('#paymentType').val(),
-            'currency_id': $('#currency').val(),
-            'rentTypeCheck': document.querySelector('input[name=rentTypeCheck]:checked').value,
+            // 'landArea': $('#landArea').val(),
+            // 'landType': $('#landType').val(),
+            // 'landLeasePriceYear': $('#landLeasePriceYear').val(),
+            // 'paymentType': $('#paymentType').val(),
+            // 'currency_id': $('#currency').val(),
+            // 'rentTypeCheck': document.querySelector('input[name=rentTypeCheck]:checked').value,
             'otherRental': $('#others').val(),
+            'proposal_land_id':$('#land_land_id').val()
         };
+        console.log("land id id ", data);
         $.ajax({
             type: "post",
             url: addLandInfo,
@@ -50,7 +52,7 @@ $(document).ready(function () {
                     $('#landError').html("");
                     $('#landError').addClass("alert alert-danger");
                     $.each(response.errors, function (key, err_values) { 
-                        $("#landError").append('<li>' +err_values+'</li>');
+                        $("#landError").append('<li>' + (err_values || "Duplicate Original Land") +'</li>');
                     });
                 }else{
                     $('#landError').html("");
@@ -72,11 +74,12 @@ $(document).ready(function () {
 
         $('#LandInd').hide();
         $('#buildingActionCol').addClass('d-none');
-        $('#buildingNewBtn').addClass('d-none');
-        $('#landSave').addClass('d-none');
+        // $('#buildingNewBtn').addClass('d-none');
+        // $('#landSave').addClass('d-none');
         //$('#landDiv input[type="text"], select, textarea, input[type="date"], input[type="number"], input[type="email"]').attr("disabled", "disabled");
 
         var data = {'id': $(this).val()};
+        console.log("this is view land btn id ", data);
         
         $.ajax({
             type: "get",
@@ -98,10 +101,10 @@ $(document).ready(function () {
                     $("#otherNo").prop('checked', true);
                     $('#otherRental').addClass('d-none');
                 }
-
-                $('#landRentFrom').val(res.land['leaseStartDate']); 
-                $('#landRentTo').val(res.land['leaseEndDate']);
-                $('#leasePeriod').val(res.land['leasePeriod']);
+                $('#land_land_id').val(res.land['id']);
+                // $('#landRentFrom').val(res.land['leaseStartDate']); 
+                // $('#landRentTo').val(res.land['leaseEndDate']);
+                // $('#leasePeriod').val(res.land['leasePeriod']);
                 $(".landOwnerType option[value='"+res.land['OwnerType']+"']").attr("selected", "selected");
                 $('#landIndName').val(res.land['Name']);
                 $('#landIndNRC').val(res.land['NRC']);
@@ -130,17 +133,17 @@ $(document).ready(function () {
                     $('#zoneDiv').addClass('d-none');
                     $('#zoneNo').prop("checked", true);
                 }
-                $('#landArea').val(res.land['landAreaAcres']);
-                $('#landType').val(res.land['landType']);
-                if(res.land['leasePriceOneYear'] != null){
-                    $('#landLeasePriceYear').val(res.land['leasePriceOneYear']);
-                    $('#paymentType option[value=1]').attr("selected", "selected");
-                }
-                if(res.land['leasePriceOneMonth'] != null){
-                    $('#landLeasePriceYear').val(res.land['leasePriceOneMonth']);
-                    $('#paymentType option[value=2]').attr("selected", "selected");
-                }
-                $('#currency option[value='+res.land["currency_id"]+']').attr('selected', 'selected');
+                // $('#landArea').val(res.land['landAreaAcres']);
+                // $('#landType').val(res.land['landType']);
+                // if(res.land['leasePriceOneYear'] != null){
+                //     $('#landLeasePriceYear').val(res.land['leasePriceOneYear']);
+                //     $('#paymentType option[value=1]').attr("selected", "selected");
+                // }
+                // if(res.land['leasePriceOneMonth'] != null){
+                //     $('#landLeasePriceYear').val(res.land['leasePriceOneMonth']);
+                //     $('#paymentType option[value=2]').attr("selected", "selected");
+                // }
+                // $('#currency option[value='+res.land["currency_id"]+']').attr('selected', 'selected');
                 $('#others').val(res.land['otherRental']);
                 
                 if(res.land['OwnerType'] == '1'){
@@ -163,15 +166,110 @@ $(document).ready(function () {
                         $('#buildingInfo').append('<tr>\
                                <td>'+item.qty+'</td>\
                                <td>'+item.unit+'</td>\
-                               <td>'+item.width+'</td>\
-                               <td>'+item.height+'</td>\
+                               <td>'+item.area+'</td>\
                                <td>'+item.floor+'</td>\
-                               <td class="'+profileStatus+'== 2 ? d-none : "" "><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                               <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" >\
+                               <i class="far fa-trash-alt"></i></button></td>\
                            </tr>');
                    });
                 }else{
                     $('#buildingInfo').append(noDataHTML);
                 }
+
+                $('#LandRentTable').html("");
+
+                $.each(res.landRents, (key, item) => {
+                    let landInform = '';
+                    let periodArr = item.leasePeriod.split(',');
+                    let period = `${periodArr[0]}နှစ် ${periodArr[1]}လ ${periodArr[2]}ရက်`;
+
+                    switch (item.information) {
+                        case 0:
+                            landInform = '<td><span class="mm">မူလ</span><span class="en d-none">As Per Proposal</span></td>';
+                            break;
+
+                        case 1:
+                            landInform = '<td><span class="mm">ပထမအကြိမ်</span><span class="en d-none">First Time Extenstion</span></td>';
+                            break;
+
+                        case 2:
+                            landInform = '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en d-none">Second Times Extenstion</span></td>';
+                            break;
+
+                        case 3:
+                            landInform = '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
+                            break;
+                    }
+
+                    let landRentData = '<tr>'
+                                        + landInform +
+                                        '<td>'+item.leaseStartDate+'</td>\
+                                        <td>'+item.leaseEndDate+'</td>\
+                                        <td>'+period+'</td>';
+                    // if (profileStatus != 2) {
+                        landRentData += '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="'+item.id+'" >\
+                        <i class="far fa-trash-alt"></i></button></td></tr>' 
+                    // } else {
+                    //     landRentData += '</tr>';
+                    // }
+
+                    $('#LandRentTable').append(landRentData);
+                });
+
+                $('#landAreaTable').html("");
+
+                $.each(res.landAreas, function (key, item) {
+                    let landInform = '';
+                    let landTypeText = '';
+                    let currency = item.currency_id == 1 ? 'USD' : 'MMK';
+                    let payment = item.paymentType == 1 ? 'Per Year' : 'Per Month';
+                    console.log("this is land inform data ", item.information);
+                    switch (item.information) {
+                        case 0:
+                            landInform = '<td><span class="mm">မူလ</span><span class="en d-none">As Per Proposal</span></td>';
+                            break;
+
+                        case 1:
+                            landInform = '<td><span class="mm">ပထမအကြိမ်</span><span class="en d-none">First Time Extenstion</span></td>';
+                            break;
+
+                        case 2:
+                            landInform = '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en d-none">Second Times Extenstion</span></td>';
+                            break;
+
+                        case 3:
+                            landInform = '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
+                            break;
+                    }
+                    console.log("this is land inform ", landInform);
+
+                    $.each(res.landTypes, (key, landType) => {
+                        if (landType.id == item.landType) {
+                            landTypeText = `<td><span class="mm">${landType.nameMM}</span>
+                                                <span class="en d-none">${landType.name}</span></td>`;
+                        }
+                    })
+
+                    let landAreaData = 
+                    '<tr>'
+                    + landInform +
+                    '<td>'+ item.landAreaAcres +'</td>' 
+                    + landTypeText +
+                    '<td>'+ (item.leasePriceOneYear || item.leasePriceOneMonth) +'</td>\
+                    <td>'+ payment +'</td>\
+                    <td>'+ currency +'</td>';
+
+                    // if (profileStatus != 2) {
+                        landAreaData += '<td><button class="btn btn-danger delete_landArea btn-sm" type="button" value="'+item.id+'" >\
+                        <i class="far fa-trash-alt"></i></button></td></tr>' 
+                    // } else {
+                    //     landAreaData += '</tr>';
+                    // }
+                    
+
+                    $('#landAreaTable').append(landAreaData);
+                });
+
                 
                 $('#landDiv').hide(400);
                 $('#landDiv').show(600);
@@ -208,29 +306,69 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {   
                 $('#landInfo').empty();
+                console.log("res res res ", response);
                 $.each(response.lands, function (key, item) {
-                    var currency = '';
-                    if(item.currency_id == '1'){
-                        currency = '$';
-                    }else{
-                        currency = 'ကျပ်';
+                    console.log("item.id ", item.id);
+                    let finalLeaseDate = null;
+                    let landInfo = '<tr>\
+                        <td><button class="btn btn-danger btn-sm" type="button" value="'+item.id+'" id="deleteLandBtn"><i class="far fa-trash-alt"></i></button>\
+                        <button class="btn btn-info btn-sm" type="button" value="'+item.id+'" id="viewLandBtn"><i class="fas fa-clipboard"></i></button></td>';
+                    
+                    $.each(response.firstLandLeases , function (key, firstLandLease) {
+                        if (firstLandLease.proposal_land_id == item.id) {
+                            landInfo += `<td>${firstLandLease.leaseStartDate}</td>`;
+                        }
+                    });
+
+                    $.each(response.lastLandLeases , function (key, lastLandLease) {
+                        if (lastLandLease.proposal_land_id == item.id) {
+                            if ((finalLeaseDate == null) || (new Date(lastLandLease.leaseEndDate) > new Date(finalLeaseDate))) {
+                                finalLeaseDate = lastLandLease.leaseEndDate;
+                            }
+                        }
+                    });
+
+                    if(finalLeaseDate == null) {
+                        $.each(response.firstLandLeases , function (key, firstLandLease) {
+                            if (firstLandLease.proposal_land_id == item.id) {
+                                finalLeaseDate = firstLandLease.leaseEndDate;
+                            }
+                        });
                     }
-                    var price = 0;
-                    if(item.leasePriceOneYear != null){
-                        price = item.leasePriceOneYear;
-                    }else if(item.leasePriceOneMonth != null){
-                        price = item.leasePriceOneMonth;
+
+                    console.log("finalLeaseDate",finalLeaseDate);
+
+                    landInfo += `<td>${finalLeaseDate}</td>`;
+                    landInfo += `<td>${item.DetailAddress}</td>`;
+
+                    let finalLandArea = null;
+                    $.each(response.lastLandAreas, function(key, lastLandArea) {
+                        if(lastLandArea.proposal_land_id == item.id) {
+                            console.log("yes it's match in last land area ", item.id, lastLandArea.proposal_land_id);
+                            if ((finalLandArea == null) || (new Date(lastLandArea.created_at) > new Date(finalLandArea.created_at))) {
+                                finalLandArea = lastLandArea;
+                                console.log("and this is land area ", finalLandArea);
+                            }
+                        }
+                    })
+
+                    if (finalLandArea == null) {
+                        $.each(response.firstLandAreas, function(key, firstLandArea) {
+                            if(firstLandArea.proposal_land_id == item.id) {
+                                console.log("yes it's match in first land area ", item.id, firstLandArea.proposal_land_id);
+                                finalLandArea = firstLandArea;
+                            }
+                        })
                     }
-                    $('#landInfo').append('<tr>\
-                           <td><button class="btn btn-danger btn-sm" type="button" value="'+item.id+'" id="deleteLandBtn"><i class="far fa-trash-alt"></i></button>\
-                           <button class="btn btn-info btn-sm" type="button" value="'+item.id+'" id="viewLandBtn"><i class="fas fa-clipboard"></i></button></td>\
-                           <td>'+item.leaseStartDate+'</td>\
-                           <td>'+item.leaseEndDate+'</td>\
-                           <td>'+item.leasePeriod+'</td>\
-                           <td>'+item.DetailAddress+'</td>\
-                           <td>'+item.landAreaAcres+'</td>\
-                           <td>'+price+' '+currency+'</td>\
-                       </tr>');
+
+                    console.log('finalLandArea ', finalLandArea);
+                    
+                    landInfo += `<td>${finalLandArea.landAreaAcres}</td>`;
+                    landInfo += `<td>${finalLandArea.leasePriceOneYear ? finalLandArea.leasePriceOneYear : '-'} </td>`;
+                    landInfo += `<td>${finalLandArea.leasePriceOneMonth ? finalLandArea.leasePriceOneMonth : '-'}</td>`;
+                    landInfo += `<td>${finalLandArea.currency_id == 1 ? 'USD' : 'MMK'}</td>`;
+
+                    $('#landInfo').append(landInfo);
                });
                                
             }
