@@ -3859,9 +3859,17 @@
                         <option value="0">Select</option>
                         @foreach ($formOfInvest as $val)
 
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
+                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" 
+                                @if ($service)
+                                    @if($service->ExportType == $val->id) selected @endif
+                                @endif
+                                >
                                 {{ $val->ExportTypeEN }}</option>
-                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
+                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
+                                @if ($service)
+                                    @if($service->ExportType == $val->id) selected @endif
+                                @endif
+                                >
 
                             <option value="{{ $val->id }}" class="eng export{{ $val->id }}"
                                 {{ $val->ExportTypeMM }}</option>
