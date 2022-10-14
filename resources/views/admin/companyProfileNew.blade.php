@@ -3103,7 +3103,6 @@
                         </div>
                     </div>
                     <!---End------------------------- ပြည်တွင်းဝန်ဆောင်မှု ------------------------------------------>
->>>>>>> 0c0505ef9d6bd7ed8038f9a1e81544f2e83c6dc2
 				</div>
 				
 
@@ -3129,97 +3128,99 @@
 								</div>
 							@endforeach
 						@endif
+
+                        {{-- Show Uploaded Attachments --}}
+					@if (count($profile->profile_additional_attaches))
+                    <div class="additional_attaches">
+                        @if (count($additional_license_attaches))
+                            <div class="row mt-4 mb-3 license">
+                                <p class="fw-bold m-0">
+                                    <span class="mm">
+                                        သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
+                                    </span>
+                                    <span class="eng">
+                                        Licenses/permit issued by relevant ministries
+                                    </span>
+                                </p>
+                                @foreach ($additional_license_attaches as $val)
+                                    <div class="col-6 mb-2">
+                                        <div class="row mt-3">
+                                            <div class="col-md-9">
+                                                <label for="">
+                                                    <span>
+                                                        {{ $val->description }}
+                                                    </span>
+                                                </label>
+                                            </div>
+                                            <div class="col-md-3">
+                                                    <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                    <a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                        @if (count($additional_contract_attaches))
+                            <div class="row mt-4 mb-3 contract">
+                                <p class="fw-bold m-0">
+                                    <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
+                                    <span class="eng">Other Agreements concerning with Investment Project</span>
+                                </p>
+                                @foreach ($additional_contract_attaches as $val)
+                                    @if ($val->group == 'contract')
+                                        <div class="col-6 my-2">
+                                            <div class="row mt-3">
+                                                <div class="col-md-9">
+                                                    <label for="">
+                                                        <span>
+                                                            {{ $val->description }}
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                                <div class="col-md-3">
+                                                        <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                        <a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        @endif
+                        @if (count($additional_other_attaches))
+                            <div class="row mt-4 mb-3 other">
+                                <p class="fw-bold m-0">
+                                    <span class="mm">အခြားဖိုင်တွဲများ</span>
+                                    <span class="eng">Other Attachments</span>
+                                </p>
+                                @foreach ($additional_other_attaches as $val)
+                                    @if ($val->group == 'other')
+                                        <div class="col-6 my-2">
+                                            <div class="row mt-3">
+                                                <div class="col-md-9">
+                                                    <label for="">
+                                                        <span>
+                                                            {{ $val->description }}
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                                <div class="col-md-3">
+                                                        <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                        <a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                @endif
+                <br>
 					</div>
 
-					{{-- Show Uploaded Attachments --}}
-					@if (count($profile->profile_additional_attaches))
-						<div class="additional_attaches">
-							@if (count($additional_license_attaches))
-								<div class="row mt-4 mb-3 license">
-									<p class="fw-bold m-0">
-										<span class="mm">
-											သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
-										</span>
-										<span class="eng">
-											Licenses/permit issued by relevant ministries
-										</span>
-									</p>
-									@foreach ($additional_license_attaches as $val)
-										<div class="col-6 mb-2">
-											<div class="row mt-3">
-												<div class="col-md-9">
-													<label for="">
-														<span>
-															{{ $val->description }}
-														</span>
-													</label>
-												</div>
-												<div class="col-md-3">
-														<a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
-														<a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
-												</div>
-											</div>
-										</div>
-									@endforeach
-								</div>
-							@endif
-							@if (count($additional_contract_attaches))
-								<div class="row mt-4 mb-3 contract">
-									<p class="fw-bold m-0">
-										<span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
-										<span class="eng">Other Agreements concerning with Investment Project</span>
-									</p>
-									@foreach ($additional_contract_attaches as $val)
-										@if ($val->group == 'contract')
-											<div class="col-6 my-2">
-												<div class="row mt-3">
-													<div class="col-md-9">
-														<label for="">
-															<span>
-																{{ $val->description }}
-															</span>
-														</label>
-													</div>
-													<div class="col-md-3">
-															<a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
-															<a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
-													</div>
-												</div>
-											</div>
-										@endif
-									@endforeach
-								</div>
-							@endif
-							@if (count($additional_other_attaches))
-								<div class="row mt-4 mb-3 other">
-									<p class="fw-bold m-0">
-										<span class="mm">အခြားဖိုင်တွဲများ</span>
-										<span class="eng">Other Attachments</span>
-									</p>
-									@foreach ($additional_other_attaches as $val)
-										@if ($val->group == 'other')
-											<div class="col-6 my-2">
-												<div class="row mt-3">
-													<div class="col-md-9">
-														<label for="">
-															<span>
-																{{ $val->description }}
-															</span>
-														</label>
-													</div>
-													<div class="col-md-3">
-															<a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
-															<a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
-													</div>
-												</div>
-											</div>
-										@endif
-									@endforeach
-								</div>
-							@endif
-						</div>
-					@endif
-					<br>
+					
 				</div>
 				
 				@php $machineTotal = 0; @endphp
