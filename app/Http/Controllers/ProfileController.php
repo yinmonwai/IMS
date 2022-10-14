@@ -209,6 +209,65 @@ class ProfileController extends Controller
             
             // dd($request->all());
 
+            $PexportType = null;
+            $Pcountry = null;
+
+            $PexportType = $request->PexportType;
+            if($request->Pcountry){
+                $Pcountry = $request->Pcountry;
+                foreach ($Pcountry as $key => $value) {
+                    ExportCountry::create([
+                        'country_id' => $value,
+                        'user_id' => auth()->user()->id,
+                        'profile_id' => auth()->user()->profile->id
+                    ]);
+                }
+                $Pcountry = implode(',', $Pcountry);
+            }
+
+
+            $products = SpecificProduct::where('user_id', Auth::user()->id)
+                        ->where('product_type', 'product_foreign')
+                        ->orWhere('product_type', 'product_local')
+                        ->get();
+
+            foreach ($products as $key => $value) {
+
+                $value->update([
+                    'ExportType'=>$PexportType,
+                    'country_id' => $Pcountry
+                ]);
+            }
+
+            $SexportType = null;
+            $Scountry = null;
+
+            $SexportType = $request->SexportType;
+            if($request->Scountry){
+                $Scountry = $request->Scountry;
+                foreach ($Scountry as $key => $value) {
+                    ExportCountry::create([
+                        'country_id' => $value,
+                        'user_id' => auth()->user()->id,
+                        'profile_id' => auth()->user()->profile->id
+                    ]);
+                }
+                $Scountry = implode(',', $Scountry);
+            }
+
+            $services = SpecificProduct::where('user_id', Auth::user()->id)
+                        ->where('product_type', 'service_foreign')
+                        ->orWhere('product_type', 'service_local')
+                        ->get();
+
+            foreach ($services as $key => $value) {
+
+                $value->update([
+                    'ExportType'=>$SexportType,
+                    'country_id' => $Scountry
+                ]);
+            }
+
             $investorType = null;
             $phone = null;
             $nrc = null;

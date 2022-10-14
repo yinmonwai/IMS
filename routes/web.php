@@ -34,6 +34,10 @@ use App\Http\Controllers\RawController;
 //     return view('auth.login');
 // });
 
+Route::get('/tt', function(){
+    $phpUnitVersion = \PHPUnit\Runner\Version::id();
+    dd($phpUnitVersion);
+});
 
 Route::get('/clear-route', function() {
     Artisan::call('route:clear');

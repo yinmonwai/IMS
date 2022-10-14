@@ -3790,7 +3790,7 @@
 <!-- ဝန်ဆောင်မှု Start------------------------------------------------------------------------------------------------ -->
 
     <div class="container">
-        <h3 class="text-center "><span class="mm">ဝန်ဆောင်မှု</span><span class="eng">ဝန်ဆောင်မှု</span></h3>
+        <h3 class="text-center "><span class="mm">ဝန်ဆောင်မှု</span><span class="eng">Service</span></h3>
             <div class="row mt-5">
                 <div class="col-md-3">
 

@@ -177,6 +177,8 @@ return [
         Mews\Captcha\CaptchaServiceProvider::class,
         Yajra\DataTables\DataTablesServiceProvider::class,
 
+        Igoshev\Captcha\Providers\CaptchaServiceProvider::class,
+
     ],
 
     /*

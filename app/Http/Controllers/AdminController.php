@@ -648,10 +648,20 @@ class AdminController extends Controller
         $product_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_local')->get();
         $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->get();
         $service_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_local')->get();
-        // dd($yearlyProducts->currency[type]);
+
+        $product_countries = explode(",", $product_foreign[0]->country_id);
+        $product_countries = array_map(function($a){
+            return Country::find($a)->CountryName;
+        }, $product_countries);
+
+        $service_countries = explode(",", $service_foreign[0]->country_id);
+        $service_countries = array_map(function($a){
+            return Country::find($a)->CountryName;
+        }, $service_countries);
+
         return view('admin.companyProfileNew',compact('profile','companyType','companyStatus','formOfInvest','permitType','currencies'
                     ,'nationality','countries','businessType','businessSystem','reinvest','investPeriod','constPeriod','directors'
-                    ,'affiliate','capitalTransfer','capitalTransfer','exportCountry','shareHolders','foreignEmp','localEmp','foreignIncrease','localIncrease','proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts', 'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products','appointedEmployee', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'yearlyProducts','product_foreign','product_local','service_foreign','service_local'));
+                    ,'affiliate','capitalTransfer','capitalTransfer','exportCountry','shareHolders','foreignEmp','localEmp','foreignIncrease','localIncrease','proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts', 'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products','appointedEmployee', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'yearlyProducts','product_foreign','product_local','service_foreign','service_local', 'product_countries', 'service_countries'));
     }
 
     public function profileRemarkStore(Request $request){
