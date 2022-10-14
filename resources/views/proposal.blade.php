@@ -7652,48 +7652,6 @@
         }
 
         /**
-         * Show Specific Tables Based on Selected Export Type Value (Product & Service)
-         */
-        var PexportType = {{ $product->ExportType }};
-        if(PexportType == 1){
-            $('#foreignForm').removeClass('d-none')
-        }else if(PexportType == 2){
-            $('#localForm').removeClass('d-none')
-        }else if(PexportType == 3){
-            $('#foreignForm').removeClass('d-none')
-        }else if(PexportType == 4){
-            $('#foreignForm').removeClass('d-none')
-            $('#localForm').removeClass('d-none')
-        }
-
-        var SexportType = {{ $service->ExportType }};
-        if(SexportType == 1){
-            $('#foreignServiceForm').removeClass('d-none')
-        }else if(SexportType == 2){
-            $('#localServiceForm').removeClass('d-none')
-        }else if(SexportType == 3){
-            $('#foreignServiceForm').removeClass('d-none')
-        }else if(SexportType == 4){
-            $('#foreignServiceForm').removeClass('d-none')
-            $('#localServiceForm').removeClass('d-none')
-        }
-
-
-        /**
-         * Show Selected Multiple Countires Value (Product & Service)
-         */
-        var Pcountries = [{{ $product->country_id }}];
-        var Scountries = [{{ $service->country_id }}];
-
-        $.each(Pcountries, function(i1, val1) {   
-            document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
-        });
-
-        $.each(Scountries, function(i2, val2) {
-            document.getElementById(`serviceCountry${val2}`).setAttribute("selected", "");
-        });
-
-        /**
          * Investment Location Region (select)
          */
         $('#regionLandSelect').change(function(e) {
