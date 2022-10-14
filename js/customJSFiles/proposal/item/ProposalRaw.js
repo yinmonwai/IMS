@@ -236,7 +236,7 @@ $(document).ready(function() {
 
             // select the new ones
             $.each(countriesArr3, function(index, val2) {   
-	            document.getElementById(`rawCountry${val2}`).setAttribute("selected", "");
+                document.getElementById(`rawCountry${val2}`).setAttribute("selected", "");
             });
 
             document.getElementById('exportCountries').loadOptions();

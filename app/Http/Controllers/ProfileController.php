@@ -156,9 +156,15 @@ class ProfileController extends Controller
         $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
                                                                 ->where('group', 'other')->get();
 
+        $product = SpecificProduct::where('profile_id', $profile->id)
+                                            ->where('product_type', 'product_foreign')->first();
+        
+        $service = SpecificProduct::where('profile_id', $profile->id)
+                                            ->where('product_type', 'service_foreign')->first();
+
         $work_permit_durations = WorkPermitDuration::all();
 
-        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations', 'foreignCurrency', 'localCurrency'));
+        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations', 'foreignCurrency', 'localCurrency', 'product', 'service'));
 
     }
 
@@ -530,6 +536,65 @@ class ProfileController extends Controller
 
         }else if($request->btnDraft){
             // dd($request->all());
+
+            $PexportType = null;
+            $Pcountry = null;
+
+            $PexportType = $request->PexportType;
+            if($request->Pcountry){
+                $Pcountry = $request->Pcountry;
+                foreach ($Pcountry as $key => $value) {
+                    ExportCountry::create([
+                        'country_id' => $value,
+                        'user_id' => auth()->user()->id,
+                        'profile_id' => auth()->user()->profile->id
+                    ]);
+                }
+                $Pcountry = implode(',', $Pcountry);
+            }
+
+
+            $products = SpecificProduct::where('user_id', Auth::user()->id)
+                        ->where('product_type', 'product_foreign')
+                        ->orWhere('product_type', 'product_local')
+                        ->get();
+
+            foreach ($products as $key => $value) {
+
+                $value->update([
+                    'ExportType'=>$PexportType,
+                    'country_id' => $Pcountry
+                ]);
+            }
+
+            $SexportType = null;
+            $Scountry = null;
+
+            $SexportType = $request->SexportType;
+            if($request->Scountry){
+                $Scountry = $request->Scountry;
+                foreach ($Scountry as $key => $value) {
+                    ExportCountry::create([
+                        'country_id' => $value,
+                        'user_id' => auth()->user()->id,
+                        'profile_id' => auth()->user()->profile->id
+                    ]);
+                }
+                $Scountry = implode(',', $Scountry);
+            }
+
+            $services = SpecificProduct::where('user_id', Auth::user()->id)
+                        ->where('product_type', 'service_foreign')
+                        ->orWhere('product_type', 'service_local')
+                        ->get();
+
+            foreach ($services as $key => $value) {
+
+                $value->update([
+                    'ExportType'=>$SexportType,
+                    'country_id' => $Scountry
+                ]);
+            }
 
             $investorType = null;
             $phone = null;

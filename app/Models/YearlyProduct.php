@@ -30,4 +30,9 @@ class YearlyProduct extends Model
     {
         return $this->belongsTo(SpecificProduct::class, 'id', 'product_id');
     }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class, 'id', 'currency_id');
+    }
 }
