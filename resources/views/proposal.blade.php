@@ -1957,6 +1957,10 @@
                                             <span class="eng">Lease Price per one month</span>
                                             <span class="mm">တစ်လစာငှားရမ်းမည့်တန်ဖိုး</span>
                                         </td>
+                                        <td rowspan="2" style="text-align:center;font-weight:bold;">
+                                            <span class="eng">Currency</span>
+                                            <span class="mm">ငွေကြေးပုံစံ</span>
+                                        </td>
                                     </tr>
                                     <tr>
                                         <td style="text-align:center;font-weight:bold;width:20%">
@@ -1976,7 +1980,7 @@
                             <div id="landDiv">
                                 <div class="bg-green">
                                     <span class="p-2 text-white">New Location</span>
-                                    <button type="button" id="cancelBtn" class="btn p-2"
+                                    <button type="button" id="cancelBtn" class="btn p-2" value=""
                                         style="margin-left: 55em;"><i class="fa fa-times"></i> </button>
                                 </div>
                                 <div class="p-4" style="border: 1px solid green;">
@@ -2350,6 +2354,10 @@
                                                         <thead>
                                                             <tr>
                                                                 <th>
+                                                                    <span class="mm">အကြောင်းအရာ</span>
+                                                                    <span class="eng">Information</span>
+                                                                </th>
+                                                                <th>
                                                                     <span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
                                                                     <span class="eng">Land rent period Start Date</span>
                                                                 </th>
@@ -2367,7 +2375,7 @@
                                                                 </th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="LandRent">
+                                                        <tbody id="LandRentTable">
 
                                                         </tbody>
                                                     </table>
@@ -2406,7 +2414,7 @@
                                                                 <label><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                                                     </span><span class="eng">Information of Land rights period</span>
                                                                 </label>
-                                                                <select class="form-control" name="constructionType">
+                                                                <select class="form-control" name="landRentInformation" id="landRentInformation">
                                                                     <option value="">Select</option>
                                                                     <option class="eng" value="0">As Per Proposal</option>
                                                                     <option class="mm" value="0">မူလ</option>
@@ -2444,7 +2452,7 @@
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">နှစ်
                                                                     </span><span class="eng">Year</span></label>
-                                                                <input type="text" class="form-control mt-2"
+                                                                <input type="number" class="form-control mt-2"
                                                                     name="leasePeriod_year" id="leasePeriod_year"
                                                                     onchange="calculateLandLeasePeriod()">
                                                             </fieldset>
@@ -2453,7 +2461,7 @@
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">လ
                                                                     </span><span class="eng">Month</span></label>
-                                                                <input type="text" class="form-control mt-2"
+                                                                <input type="number" class="form-control mt-2"
                                                                     name="leasePeriod_month" id="leasePeriod_month"
                                                                     onchange="calculateLandLeasePeriod()">
                                                             </fieldset>
@@ -2462,9 +2470,10 @@
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">ရက်
                                                                     </span><span class="eng">Day</span></label>
-                                                                <input type="text" class="form-control mt-2"
+                                                                <input type="number" class="form-control mt-2"
                                                                     name="leasePeriod_date" id="leasePeriod_date"
                                                                     onchange="calculateLandLeasePeriod()">
+                                                                <input type="hidden" name="land_rent_land_id" id="land_rent_land_id" class="land_id" value="">
                                                             </fieldset>
                                                         </div>
                                                     </div>
@@ -2473,7 +2482,7 @@
                                                     <button type="button" class="btn btn-secondary"
                                                         data-bs-dismiss="modal">Close</button>
                                                     <button type="button"
-                                                        class="btn btn-success addlandRightAndArea">Save</button>
+                                                        class="btn btn-success addlandRent">Save</button>
                                                     <button type="button"
                                                         class="btn btn-success landRightAndAreaUpdate d-none">Update</button>
                                                 </div>
@@ -2646,7 +2655,7 @@
 										</div>
 									</div>
 									<br>
-                                    <div class="modal fade" id="LandAeraModal" tabindex="-1" role="dialog"
+                                    <div class="modal fade" id="LandAreaModal" tabindex="-1" role="dialog"
                                     aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
                                             style="min-width: 70%;">
@@ -2661,7 +2670,7 @@
                                                         aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body row container">
-                                                    <ul id="errorLandAera">
+                                                    <ul id="errorLandArea">
                                                     </ul>
                                                     <div class="row">
                                                         <h5><span class="mm">မြေဧရိယာ</span><span
@@ -2673,7 +2682,7 @@
                                                                 <label><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                                                     </span><span class="eng">Information of Land rights period</span>
                                                                 </label>
-                                                                <select class="form-control" name="constructionType">
+                                                                <select class="form-control" name="landAreaInformation" id="landAeraInformation">
                                                                     <option value="">Select</option>
                                                                     <option class="eng" value="0">As Per Proposal</option>
                                                                     <option class="mm" value="0">မူလ</option>
@@ -2708,7 +2717,8 @@
                                                                     <option value="">Select</option>
                                                                     @foreach ($landType as $result)
                                                                         <option value="{{ $result->id }}"
-                                                                            @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif>
+                                                                            {{-- @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif --}}
+                                                                            >
                                                                             {{ $result->name }}</option>
                                                                     @endforeach
                                                                 </select>
@@ -2724,8 +2734,8 @@
                                                                         Year)</span></label> <b
                                                                     class="text-danger">*</b>
                                                                 <input type="number" class="form-control mt-2"
-                                                                    name="landLeasePriceYear"
-                                                                    id="landLeasePriceYear">
+                                                                    name="landLeasePrice"
+                                                                    id="landLeasePrice">
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-3">
@@ -2739,12 +2749,13 @@
                                                         <div class="col-3">
                                                             <label></label>
                                                             <select class="form-control form-select mt-2"
-                                                                id="currency">
+                                                                id="currency_id">
                                                                 @foreach ($currencies as $val)
                                                                     <option value="{{ $val->id }}">
                                                                         {{ $val->type }}</option>
                                                                 @endforeach
                                                             </select>
+                                                            <input type="hidden" name="land_area_land_id" id="land_area_land_id" class="land_id" value="">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -2752,9 +2763,9 @@
                                                     <button type="button" class="btn btn-secondary"
                                                         data-bs-dismiss="modal">Close</button>
                                                     <button type="button"
-                                                        class="btn btn-success addlandRightAndArea">Save</button>
+                                                        class="btn btn-success addLandArea">Save</button>
                                                     <button type="button"
-                                                        class="btn btn-success landRightAndAreaUpdate d-none">Update</button>
+                                                        class="btn btn-success addLandAreaUpdate d-none">Update</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -2776,7 +2787,7 @@
                                             </h5>
                                             <button type="button"
                                                 class="btn btn-sm btn-success my-1 {{ $profile->status != 0 ? 'd-none' : '' }}"
-                                                data-bs-toggle="modal" data-bs-target="#LandAeraModal" id="landNewBtn"><i
+                                                data-bs-toggle="modal" data-bs-target="#LandAreaModal" id="landNewBtn"><i
                                                     class="fa fa-plus-circle"></i> <span
                                                     class="mm">အသစ်ထည့်ပါ</span><span
                                                     class="eng">Add</span></button>
@@ -2786,6 +2797,10 @@
                                                         <table class="table table-bordered text-center">
                                                             <thead class="align-middle">
                                                                 <tr>
+                                                                    <th class="sorting">
+                                                                        <span class="mm">အကြောင်းအရာ</span> <span
+                                                                            class="eng">Information</span>
+                                                                    </th>
                                                                     <th class="sorting" tabindex="0"
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1">
@@ -2810,6 +2825,14 @@
                                                                         rowspan="1" colspan="1"
                                                                         aria-sort="ascending"
                                                                         id="buildingActionCol">
+                                                                        <span class="mm">ငှားရမ်းမည့်တန်ဖိုး</span>
+                                                                        <span class="eng">Lease Price</span>
+                                                                    </th>
+                                                                    <th class="sorting sorting_asc"
+                                                                        tabindex="0" aria-controls="DirectorTbl"
+                                                                        rowspan="1" colspan="1"
+                                                                        aria-sort="ascending"
+                                                                        id="buildingActionCol">
                                                                         <span class="mm">ငှားရမ်းခအမျိုးအစား</span>
                                                                         <span class="eng">Payment Type</span>
                                                                     </th>
@@ -2821,9 +2844,17 @@
                                                                         <span class="mm">ငွေကြေးပုံစံ</span> <span
                                                                             class="eng">Currency</span>
                                                                     </th>
+                                                                    <th class="sorting sorting_asc"
+                                                                        tabindex="0" aria-controls="DirectorTbl"
+                                                                        rowspan="1" colspan="1"
+                                                                        aria-sort="ascending"
+                                                                        id="buildingActionCol">
+                                                                        <span class="mm">လုပ်ဆောင်ချက်</span> <span
+                                                                            class="eng">Action</span>
+                                                                    </th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody id="landArea">
+                                                            <tbody id="landAreaTable">
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -2868,6 +2899,8 @@
                                         <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
                                         <input type="text" class="form-control mb-2" name="otherRental"
                                             id="others">
+
+                                        <input type="hidden" name="land_land_id" id="land_land_id" class="land_id" value="">
                                     </div>
                                     <!-- finance error no1 -->
                                     <div class="row" id="buildingTable">
@@ -3418,9 +3451,17 @@
                                     <select class="form-control PexportType" name="PexportType" autocomplete="off" id="formChange" onchange="ShowHideForm()">
                                         <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
-                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($product->ExportType == $val->id) selected @endif>
+                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" 
+                                                @if ($product)
+                                                    @if($product->ExportType == $val->id) selected @endif
+                                                @endif
+                                                >
                                                 {{ $val->ExportTypeEN }}</option>
-                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($product->ExportType == $val->id) selected @endif>
+                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
+                                                @if ($product)
+                                                    @if($product->ExportType == $val->id) selected @endif
+                                                @endif
+                                                >
                                                 {{ $val->ExportTypeMM }}</option>
                                         @endforeach
                                     </select>
@@ -3815,9 +3856,16 @@
                     <select class="form-control SexportType" name="SexportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
                         <option value="0">Select</option>
                         @foreach ($formOfInvest as $val)
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
+                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}"
+                                @if ($service)
+                                    @if($service->ExportType == $val->id) selected @endif
+                                @endif>
                                 {{ $val->ExportTypeEN }}</option>
-                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
+                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
+                                @if ($service)
+                                    @if($service->ExportType == $val->id) selected @endif
+                                @endif
+                                >
                                 {{ $val->ExportTypeMM }}</option>
                         @endforeach
                     </select>
@@ -7548,47 +7596,56 @@
     <script>
         $.fn.modal.Constructor.prototype.enforceFocus = function() {};
 
-        /**
-         * Show Specific Tables Based on Selected Export Type Value (Product & Service)
-         */
-        var PexportType = {{ $product->ExportType }};
-        if(PexportType == 1){
-            $('#foreignForm').removeClass('d-none')
-        }else if(PexportType == 2){
-            $('#localForm').removeClass('d-none')
-        }else if(PexportType == 3){
-            $('#foreignForm').removeClass('d-none')
-        }else if(PexportType == 4){
-            $('#foreignForm').removeClass('d-none')
-            $('#localForm').removeClass('d-none')
+        if ("{{ $product }}") {
+            /**
+             * Show Specific Tables Based on Selected Export Type Value (Product & Service)
+             */
+                var PexportType = "{{ $productExportType }}";
+                if(PexportType == "1"){
+                    $('#foreignForm').removeClass('d-none')
+                }else if(PexportType == "2"){
+                    $('#localForm').removeClass('d-none')
+                }else if(PexportType == "3"){
+                    $('#foreignForm').removeClass('d-none')
+                }else if(PexportType == "4"){
+                    $('#foreignForm').removeClass('d-none')
+                    $('#localForm').removeClass('d-none')
+                }
+
+             /**
+             * Show Selected Multiple Countires Value (Product)
+             */
+            var Pcountries = [{{ $PECountryId }}];
+            $.each(Pcountries, function(i1, val1) {   
+                document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
+            });
+
+        } else {
+            console.log("there is no product");
         }
 
-        var SexportType = {{ $service->ExportType }};
-        if(SexportType == 1){
-            $('#foreignServiceForm').removeClass('d-none')
-        }else if(SexportType == 2){
-            $('#localServiceForm').removeClass('d-none')
-        }else if(SexportType == 3){
-            $('#foreignServiceForm').removeClass('d-none')
-        }else if(SexportType == 4){
-            $('#foreignServiceForm').removeClass('d-none')
-            $('#localServiceForm').removeClass('d-none')
-        }
-
-
-        /**
-         * Show Selected Multiple Countires Value (Product & Service)
-         */
-        var Pcountries = [{{ $product->country_id }}];
-        var Scountries = [{{ $service->country_id }}];
-
-        $.each(Pcountries, function(i1, val1) {   
-            document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
-        });
-
-        $.each(Scountries, function(i2, val2) {
+        if("{{ $service }}") {
+                var SexportType = "{{ $serviceExportType }}";
+                if(SexportType == "1"){
+                    $('#foreignServiceForm').removeClass('d-none')
+                }else if(SexportType == "2"){
+                    $('#localServiceForm').removeClass('d-none')
+                }else if(SexportType == "3"){
+                    $('#foreignServiceForm').removeClass('d-none')
+                }else if(SexportType == "4"){
+                    $('#foreignServiceForm').removeClass('d-none')
+                    $('#localServiceForm').removeClass('d-none')
+                }
+            /**
+             * Show Selected Multiple Countires Value (Service)
+             */
+            var Scountries = [{{ $SECountryId }}];
+            $.each(Scountries, function(i2, val2) {
             document.getElementById(`serviceCountry${val2}`).setAttribute("selected", "");
         });
+        } else {
+            console.log("there is no service");
+        }
 
         /**
          * Investment Location Region (select)
@@ -8197,9 +8254,13 @@
         var buildingInfoGet = "{{ URL::route('getBuildingInfo') }}";
         var buildingInfoDel = "{{ URL::route('deleteBuildingInfo') }}";
 
-        var landRightAndAreaAdd = "{{ URL::route('addLandRightAndArea') }}";
-        var landRightAndAreaGet = "{{ URL::route('getLandRightAndArea') }}";
-        var landRightAndAreaDel = "{{ URL::route('deleteLandRightAndArea') }}";
+        var landRentAdd = "{{ URL::route('addLandRent') }}";
+        var landRentGet = "{{ URL::route('getLandRent') }}";
+        var landRentDel = "{{ URL::route('deleteLandRent') }}";
+
+        var landAreaAdd = "{{ URL::route('addLandArea') }}";
+        var landAreaGet = "{{ URL::route('getLandArea') }}";
+        var landAreaDel = "{{ URL::route('deleteLandArea') }}";
 
         var loanInfoAdd = "{{ URL::route('addLoanInfo') }}";
         var loanInfoGet = "{{ URL::route('getLoanInfo') }}";
@@ -8308,6 +8369,7 @@
             var noOfmonths = (year * 12) + month;
 
             dt = new Date($('#landRentFrom').val());
+            console.log(dt.getDate(), dt.getMonth(), dt.getFullYear());
 
             dt.setMonth(dt.getMonth() + noOfmonths);
             dt.setDate(dt.getDate() + day);
@@ -8441,7 +8503,8 @@
     <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/landRightAndArea.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/landRent.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/landAera.js') }}"></script>
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
@@ -8523,8 +8586,32 @@
                 $('#landType').val("");
                 $('#landCheck').prop('checked', true);
                 $('#otherNo').prop('checked', true);
+                $('#LandRentTable').html("");
+                $('#landAreaTable').html("")
+
+                $.ajax({
+                    type: 'get',
+                    url: '{{ URL::route("initialLandInfo") }}',
+                    dataType: "json",
+                    success: function (response) {
+                        for(let land_id of document.getElementsByClassName('land_id')) {
+                            console.log(response.newLand.id);
+                            land_id.value = response.newLand.id;
+                        }
+                        $('#cancelBtn').val(response.newLand.id);
+                    }
+                })
             });
             $('#cancelBtn').click(function() {
+                $.ajax({
+                    type: 'post',
+                    url: '{{ URL::route("cancleLandInfo") }}',
+                    data: {id: $('#cancelBtn').val()},
+                    dataType: "json",
+                    success: function (response) {
+                        console.log(response);
+                    }
+                })
                 $('#landDiv').hide(300);
                 $('#landTable').show(600);
                 $('#permitLandDiv').show(600);

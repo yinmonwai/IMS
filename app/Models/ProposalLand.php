@@ -56,6 +56,14 @@ class ProposalLand extends Model
     {
         return $this->hasMany(BuildingInformation::class, 'land_id', 'id');
     }
+    // public function proposal_land_leases()
+    // {
+    //     return $this->hasMany(ProposalLandLease::class, 'proposal_land_id', 'id');
+    // }
+    // public function proposal_land_areas()
+    // {
+    //     return $this->hasMany(ProposalLandArea::class, 'proposal_land_id', 'id');
+    // }
     public function owner_type()
     {
         return $this->belongsTo(OwnerType::class, 'OwnerType', 'id');

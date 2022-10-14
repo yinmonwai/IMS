@@ -12,8 +12,8 @@ $(document).ready(function () {
 						//  console.log(response.director)
 						if(response.constructionPeriod.length !== 0){
 							let profileStatus = response.profile[0].status;
-						$('#constructionTable').html("");
-                        
+							$('#constructionTable').html("");
+							
 						$.each(response.constructionPeriod, function (key, item) { 
 		
                             constructionTable +=`<tr>`;
@@ -45,7 +45,7 @@ $(document).ready(function () {
 								constructionTable += `<td><button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>` ; 
 							}
-                                $('#constructionTable').html(constructionTable)      	
+                                $('#constructionTable').html(constructionTable)       	
 						});
 					}
 					else{

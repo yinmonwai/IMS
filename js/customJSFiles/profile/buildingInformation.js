@@ -9,6 +9,7 @@ $(document).ready(function () {
             'unit':$('.buildingUnit').val(),
             'area':$('.buildingArea').val(),
             'floor':$('.buildingInfoFloor').val(),
+            'land_id':$('#land_land_id').val()
         };
         console.log(data);
         $.ajaxSetup({
@@ -57,14 +58,19 @@ $(document).ready(function () {
                
                 if(response.buildingInfo.length !== 0){
                     $.each(response.buildingInfo, function (key, item) {
-                        console.log(item.floor)
-                        $('#buildingInfo').append('<tr>\
-                               <td>'+item.qty+'</td>\
-                               <td>'+item.unit+'</td>\
-                               <td>'+item.area+'</td>\
-                               <td>'+item.floor+'</td>\
-                               <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                           </tr>');
+                        console.log("building ", item.area);
+                        if (item.land_id == $('#land_land_id').val()) {
+                            console.log("aaaaa");
+                            let building = '<tr>\
+                                <td>'+item.qty+'</td>\
+                                <td>'+item.unit+'</td>\
+                                <td>'+item.area+'</td>\
+                                <td>'+item.floor+'</td>\
+                                <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+                            </tr>';
+                            console.log("build var ", building);
+                            $('#buildingInfo').append(building);
+                        }
                    });
                 }else{
                     $('#buildingInfo').append(noDataHTML);
