@@ -3451,9 +3451,17 @@
                                     <select class="form-control PexportType" name="PexportType" autocomplete="off" id="formChange" onchange="ShowHideForm()">
                                         <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
-                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($product->ExportType == $val->id) selected @endif>
+                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" 
+                                                @if ($product)
+                                                    @if($product->ExportType == $val->id) selected @endif
+                                                @endif
+                                                >
                                                 {{ $val->ExportTypeEN }}</option>
-                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($product->ExportType == $val->id) selected @endif>
+                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
+                                                @if ($product)
+                                                    @if($product->ExportType == $val->id) selected @endif
+                                                @endif
+                                                >
                                                 {{ $val->ExportTypeMM }}</option>
                                         @endforeach
                                     </select>
@@ -3848,9 +3856,16 @@
                     <select class="form-control SexportType" name="SexportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
                         <option value="0">Select</option>
                         @foreach ($formOfInvest as $val)
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
+                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}"
+                                @if ($service)
+                                    @if($service->ExportType == $val->id) selected @endif
+                                @endif>
                                 {{ $val->ExportTypeEN }}</option>
-                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
+                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
+                                @if ($service)
+                                    @if($service->ExportType == $val->id) selected @endif
+                                @endif
+                                >
                                 {{ $val->ExportTypeMM }}</option>
                         @endforeach
                     </select>
@@ -7581,47 +7596,56 @@
     <script>
         $.fn.modal.Constructor.prototype.enforceFocus = function() {};
 
-        /**
-         * Show Specific Tables Based on Selected Export Type Value (Product & Service)
-         */
-        var PexportType = {{ $product->ExportType }};
-        if(PexportType == 1){
-            $('#foreignForm').removeClass('d-none')
-        }else if(PexportType == 2){
-            $('#localForm').removeClass('d-none')
-        }else if(PexportType == 3){
-            $('#foreignForm').removeClass('d-none')
-        }else if(PexportType == 4){
-            $('#foreignForm').removeClass('d-none')
-            $('#localForm').removeClass('d-none')
+        if ("{{ $product }}") {
+            /**
+             * Show Specific Tables Based on Selected Export Type Value (Product & Service)
+             */
+                var PexportType = "{{ $productExportType }}";
+                if(PexportType == "1"){
+                    $('#foreignForm').removeClass('d-none')
+                }else if(PexportType == "2"){
+                    $('#localForm').removeClass('d-none')
+                }else if(PexportType == "3"){
+                    $('#foreignForm').removeClass('d-none')
+                }else if(PexportType == "4"){
+                    $('#foreignForm').removeClass('d-none')
+                    $('#localForm').removeClass('d-none')
+                }
+
+             /**
+             * Show Selected Multiple Countires Value (Product)
+             */
+            var Pcountries = [{{ $PECountryId }}];
+            $.each(Pcountries, function(i1, val1) {   
+                document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
+            });
+
+        } else {
+            console.log("there is no product");
         }
 
-        var SexportType = {{ $service->ExportType }};
-        if(SexportType == 1){
-            $('#foreignServiceForm').removeClass('d-none')
-        }else if(SexportType == 2){
-            $('#localServiceForm').removeClass('d-none')
-        }else if(SexportType == 3){
-            $('#foreignServiceForm').removeClass('d-none')
-        }else if(SexportType == 4){
-            $('#foreignServiceForm').removeClass('d-none')
-            $('#localServiceForm').removeClass('d-none')
-        }
-
-
-        /**
-         * Show Selected Multiple Countires Value (Product & Service)
-         */
-        var Pcountries = [{{ $product->country_id }}];
-        var Scountries = [{{ $service->country_id }}];
-
-        $.each(Pcountries, function(i1, val1) {   
-            document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
-        });
-
-        $.each(Scountries, function(i2, val2) {
+        if("{{ $service }}") {
+                var SexportType = "{{ $serviceExportType }}";
+                if(SexportType == "1"){
+                    $('#foreignServiceForm').removeClass('d-none')
+                }else if(SexportType == "2"){
+                    $('#localServiceForm').removeClass('d-none')
+                }else if(SexportType == "3"){
+                    $('#foreignServiceForm').removeClass('d-none')
+                }else if(SexportType == "4"){
+                    $('#foreignServiceForm').removeClass('d-none')
+                    $('#localServiceForm').removeClass('d-none')
+                }
+            /**
+             * Show Selected Multiple Countires Value (Service)
+             */
+            var Scountries = [{{ $SECountryId }}];
+            $.each(Scountries, function(i2, val2) {
             document.getElementById(`serviceCountry${val2}`).setAttribute("selected", "");
         });
+        } else {
+            console.log("there is no service");
+        }
 
         /**
          * Investment Location Region (select)

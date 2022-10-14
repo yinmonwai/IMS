@@ -161,7 +161,7 @@ $(document).ready(function () {
                 }
                 $('#buildingInfo').html("");                        
                 if(res.buildings.length !== 0){
-                    let profileStatus = response.profile[0].status;
+                    let profileStatus = res.profile[0].status;
                     $.each(res.buildings, function (key, item) {
                         $('#buildingInfo').append('<tr>\
                                <td>'+item.qty+'</td>\

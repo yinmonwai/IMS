@@ -12,12 +12,8 @@ $(document).ready(function () {
 						//  console.log(response.director)
 						if(response.constructionPeriod.length !== 0){
 							let profileStatus = response.profile[0].status;
-<<<<<<< HEAD
-						$('#constructionTable').html("");
-=======
 							$('#constructionTable').html("");
->>>>>>> f64aac9 (Changed land.js, landRent.js, landArea.js, buildingInformation.js, ProposalController.js, web.php, etc...)
-                        
+							
 						$.each(response.constructionPeriod, function (key, item) { 
 		
                             constructionTable +=`<tr>`;
@@ -49,11 +45,7 @@ $(document).ready(function () {
 								constructionTable += `<td><button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>` ; 
 							}
-<<<<<<< HEAD
-                                $('#constructionTable').html(constructionTable)      	
-=======
                                 $('#constructionTable').html(constructionTable)       	
->>>>>>> f64aac9 (Changed land.js, landRent.js, landArea.js, buildingInformation.js, ProposalController.js, web.php, etc...)
 						});
 					}
 					else{

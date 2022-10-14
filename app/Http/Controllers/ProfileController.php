@@ -161,13 +161,34 @@ class ProfileController extends Controller
 
         $product = SpecificProduct::where('profile_id', $profile->id)
                                             ->where('product_type', 'product_foreign')->first();
+
+        $productExportType = null;
+        $PECountryId = null;
+        if($product) {
+            $productExportType = $product->ExportType;
+            $PECountryId =  $product->country_id;
+        }
         
         $service = SpecificProduct::where('profile_id', $profile->id)
                                             ->where('product_type', 'service_foreign')->first();
 
+        $serviceExportType = null;
+        $SECountryId = null;
+        if($service) {
+            $serviceExportType = $service->ExportType;
+            $SECountryId = $service->country_id;
+        }
+
         $work_permit_durations = WorkPermitDuration::all();
 
-        return view('proposal',compact('region','district','township','nationality','profile','businessType','investDiv','position','hsCode','countries','companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 'businessSystem','formOfInvest','permitType','currencies','loanType', 'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 'work_permit_durations', 'foreignCurrency', 'localCurrency', 'product', 'service'));
+        return view('proposal',compact('region','district','township','nationality',
+        'profile','businessType','investDiv','position','hsCode','countries',
+        'companyType', 'companyStatus','landType', 'ISICBtype', 'reinvest', 
+        'businessSystem','formOfInvest','permitType','currencies','loanType', 
+        'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches', 
+        'additional_contract_attaches', 'additional_other_attaches', 
+        'work_permit_durations', 'foreignCurrency', 'localCurrency', 
+        'product', 'service', 'productExportType', 'serviceExportType', 'PECountryId', 'SECountryId'));
 
     }
 
