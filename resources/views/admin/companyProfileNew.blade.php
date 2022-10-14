@@ -4226,9 +4226,6 @@
         var buildingInfoGet = "{{ URL::route('getBuildingInfo') }}";
         var buildingInfoDel = "{{ URL::route('deleteBuildingInfo') }}";
 
-        var landRightAndAreaAdd = "{{ URL::route('addLandRightAndArea') }}";
-        var landRightAndAreaGet = "{{ URL::route('getLandRightAndArea') }}";
-        var landRightAndAreaDel = "{{ URL::route('deleteLandRightAndArea') }}";
 
         var loanInfoAdd = "{{ URL::route('addLoanInfo') }}";
         var loanInfoGet = "{{ URL::route('getLoanInfo') }}";

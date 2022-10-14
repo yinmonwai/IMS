@@ -748,7 +748,7 @@
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">ဖုန်း</span>
-                                                    <span class="eng">Phone/span>
+                                                    <span class="eng">Phone</span>
                                                 </label>
                                                 <input type="text" id="company_field" class="form-control" name="investor_company_phone" value="{{ $profile->investor_company_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -2609,8 +2609,10 @@
 										</div>
 									</div>
 									<br>
-									<h6 class="mt-3"><span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ
+									<h6 class="mt-3">
+                                        <span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ
 											ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</span>
+                                        <span class="eng">Is location located in specific zone?</span>
 									</h6>
 											
 									<br>
