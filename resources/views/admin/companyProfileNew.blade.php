@@ -4212,7 +4212,6 @@
         var buildingInfoGet = "{{ URL::route('getBuildingInfo') }}";
         var buildingInfoDel = "{{ URL::route('deleteBuildingInfo') }}";
 
-
         var loanInfoAdd = "{{ URL::route('addLoanInfo') }}";
         var loanInfoGet = "{{ URL::route('getLoanInfo') }}";
         var loanInfoDel = "{{ URL::route('deleteLoanInfo') }}";
