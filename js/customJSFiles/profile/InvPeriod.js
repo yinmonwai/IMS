@@ -90,9 +90,9 @@ $(document).ready(function() {
 					<td>'+val.InvestmentEndDate+'</td>\
 					<td>'+period+'</td>';
 					if (profileStatus != 2) {
-						reinvestData +='<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>'
+						perData +='<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>'
 					}else{
-						reinvestData += '</tr>'
+						perData += '</tr>'
 					}
 
 				    $('#invPeriodTable').append(perData);

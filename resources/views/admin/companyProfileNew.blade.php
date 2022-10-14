@@ -2273,219 +2273,227 @@
 				<div id="production" class="tabcontent" >
 					<div>
 						<h3 class="text-center ">ထုတ်ကုန်အချက်အလက်</span></h3>
-			<!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
-						<div class="row" id="foreignForm">
-                                <div class="col-md-12 ">
-                                    
-                                    <table class="table table-bordered display hover cell-border data-table text-center mt-5"
-                                        id="myTableProduct" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
-                                        <thead style="vertical-align:middle; text-align:center;">
-                                            <tr class="tr">
-                                                <th colspan="54" style="text-align:left"><span class="eng">Foreign Product list</span><span
-                                                        class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
-                                            </tr>
-                                            <tr>
-                                               
-                                                
-                                                <th></th>
-                                                <th></th>
-                                                <!-- <th><span class="eng">Export Country</span><span
-                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
-                                                <th colspan="5">First Year</th>
-                                                <th colspan="5">Second Year</th>
-                                                <th colspan="5">Third Year</th>
-                                                <th colspan="5">Fourth Year</th>
-                                                <th colspan="5">Fifth Year</th>
-                                                <th colspan="5">Sixth Year</th>
-                                                <th colspan="5">Seventh Year</th>
-                                                <th colspan="5">Eighth Year</th>
-                                                <th colspan="5">Ninth Year</th>
-                                                <th colspan="5">Tenth Year</th>
-                                                
-                                            </tr>
-                                            <tr>
-                                               
-                                               
-                                                <th><span class="eng">Product Name/ HS Code</span><span
-                                                        class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
-                                                <th><span class="eng">Brand</span><span
-                                                        class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
-                                                <!-- <th><span class="eng">Export Country</span><span
-                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                        <table class="table table-bordered mt-5">
+                            <tr>
+                                <th>တင်ပို့သည့်နိုင်ငံများ</th>
+                                <th>တင်ပို့သည့်ပုံစံ</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    @foreach ($product_countries as $country)
+                                        <span class="badge bg-secondary">{{ $country }}</span>
+                                    @endforeach
+                                </td>
+                                <td>{{ $product_foreign[0]->export->ExportTypeMM }}</td>
+                            </tt>
+                        </table>
+                        <!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
+                        <div class="row" id="foreignForm">
+                            <div class="col-md-12 ">
+                                <table class="table table-bordered display hover cell-border data-table text-center mt-3"
+                                    id="myTableProduct" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
+                                    <thead style="vertical-align:middle; text-align:center;">
+                                        <tr class="tr">
+                                            <th colspan="54" style="text-align:left"><span class="eng">Foreign Product list</span><span
+                                                    class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                        </tr>
+                                        <tr>
+                                            
+                                            <th></th>
+                                            <th></th>
+                                            <!-- <th><span class="eng">Export Country</span><span
+                                                    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                            <th colspan="5">First Year</th>
+                                            <th colspan="5">Second Year</th>
+                                            <th colspan="5">Third Year</th>
+                                            <th colspan="5">Fourth Year</th>
+                                            <th colspan="5">Fifth Year</th>
+                                            <th colspan="5">Sixth Year</th>
+                                            <th colspan="5">Seventh Year</th>
+                                            <th colspan="5">Eighth Year</th>
+                                            <th colspan="5">Ninth Year</th>
+                                            <th colspan="5">Tenth Year</th>
+                                            
+                                        </tr>
+                                        <tr>
+                                            <th><span class="eng">Product Name/ HS Code</span><span
+                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                            <th><span class="eng">Brand</span><span
+                                                    class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                                            <!-- <th><span class="eng">Export Country</span><span
+                                                    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
 
-                                                <!-- First Start -->
+                                            <!-- First Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- First End -->
+
+                                                <!-- Second Start -->
                                                 <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- First End -->
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Second End -->
 
-                                                 <!-- Second Start -->
-                                                 <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Second End -->
+                                                <!-- Third Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Third End -->
 
-                                                 <!-- Third Start -->
-                                                 <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Third End -->
+                                                <!-- Fourth Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fourth End -->
 
-                                                  <!-- Fourth Start -->
-                                                  <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Fourth End -->
+                                                <!-- Fifth Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fifth End -->
 
-                                                  <!-- Fifth Start -->
-                                                  <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Fifth End -->
+                                                <!-- Sixth Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Sixth End -->
 
-                                                  <!-- Sixth Start -->
-                                                  <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Sixth End -->
+                                                <!-- Seventh Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Seventh End -->
 
-                                                  <!-- Seventh Start -->
-                                                  <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Seventh End -->
+                                                <!-- Eighth Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Eighth End -->
 
-                                                  <!-- Eighth Start -->
-                                                  <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Eighth End -->
+                                                <!-- Ninth Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Ninth End -->
 
-                                                  <!-- Ninth Start -->
-                                                  <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Ninth End -->
+                                                <!-- Tenth Start -->
+                                                <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Tenth End -->
 
-                                                  <!-- Tenth Start -->
-                                                  <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-                                                <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                                </th>
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-                                                <th><span class="eng">Currency</span><span
-                                                        class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Tenth End -->
-
-                                                
+                                            
+                                        </tr>
+                                    </thead>
+                                    <tbody id="exportProduct">
+                                        
+                                        @foreach ($product_foreign as $product_foreigner)
+                                            <tr>
+                                                <td>{{ $product_foreigner->Description}}/{{ $product_foreigner->hscode->code}}</td>
+                                                <td>{{ $product_foreigner->Brand }}</td>
+                                                @foreach ($yearlyProducts as $yearlyProduct)
+                                                    @if ($yearlyProduct->product_id == $product_foreigner->id)
+                                                        <td>{{ $yearlyProduct->unit}}</td>
+                                                        <td>{{ $yearlyProduct->quantity }}</td>
+                                                        <td>{{ $yearlyProduct->price }}</td>
+                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                    @endif
+                                                @endforeach   
                                             </tr>
-                                        </thead>
-                                        <tbody id="exportProduct">
-                                           
-                                            @foreach ($product_foreign as $product_foreigner)
-                                                <tr>
-                                                    <td>{{ $product_foreigner->Description}}/{{ $product_foreigner->hscode->code}}</td>
-                                                    <td>{{ $product_foreigner->Brand }}</td>
-                                                    @foreach ($yearlyProducts as $yearlyProduct)
-                                                        @if ($yearlyProduct->product_id == $product_foreigner->id)
-                                                            <td>{{ $yearlyProduct->unit}}</td>
-                                                            <td>{{ $yearlyProduct->quantity }}</td>
-                                                            <td>{{ $yearlyProduct->price }}</td>
-                                                            <td>{{ $yearlyProduct->total }}</td>
-                                                            <td>{{ $yearlyProduct->currency_id }}</td>
-                                                        @endif
-                                                    @endforeach   
-                                                </tr>
-                                            @endforeach
-                                           
-                                        </tbody>
-                                    </table>
-                                </div>
+                                        @endforeach
+                                        
+                                    </tbody>
+                                </table>
                             </div>
-			<!----End---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
+                        </div>
+                        <!----End---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
 
-			<!----Start---------------------------- ပြည်တွင်းထုတ်ကုန် ---------------------------->
+                        <!----Start---------------------------- ပြည်တွင်းထုတ်ကုန် ---------------------------->
 
+                        <div class="row mt-5" id="localForm">
+                            <div class="col-md-12 ">
+                                
 
-			<div class="row mt-5" id="localForm">
-                           
-                           <div class="col-md-12 ">
-                               
-
-                               <table class="table table-bordered display hover cell-border data-table text-center scrollableTable"
-                                   id="myLocalTableProduct" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
-                                   <thead style="vertical-align:middle; text-align:center;">
-                                       <tr class="tr">
-                                           <th colspan="54" style="text-align:left;"><span class="eng">Local Product list</span><span
-                                                   class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
-                                       </tr>
-                                       <tr>
+                                <table class="table table-bordered display hover cell-border data-table text-center scrollableTable"
+                                    id="myLocalTableProduct" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
+                                    <thead style="vertical-align:middle; text-align:center;">
+                                        <tr class="tr">
+                                            <th colspan="54" style="text-align:left;"><span class="eng">Local Product list</span><span
+                                                    class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                        </tr>
+                                        <tr>
                                             
                                             <th></th>
                                             <th></th>
@@ -2501,24 +2509,24 @@
                                             <th colspan="5">Tenth Year</th>
                                             
                                         </tr>
-                                       <tr>
-                                           <th><span class="eng">Product Name/ HS Code</span><span
-                                                   class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
-                                           <th><span class="eng">Brand</span><span
-                                                   class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
-                                          
+                                        <tr>
+                                            <th><span class="eng">Product Name/ HS Code</span><span
+                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                            <th><span class="eng">Brand</span><span
+                                                    class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                                            
 
                                             <!-- First Year Start -->
-                                           <th><span class="eng">Unit</span><span
-                                                   class="mm">ရေတွက်ပုံ</span></th>
-                                           <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
-                                           </th>
-                                           <th><span class="eng">Unit Price</span><span
-                                                   class="mm">ဈေးနှုန်း</span></th>
-                                           <th><span class="eng">Total Price</span><span
-                                                   class="mm">တန်ဖိုး</span></th>
-                                           <th><span class="eng">Currency</span><span
-                                                   class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
+                                            </th>
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+                                            <th><span class="eng">Currency</span><span
+                                                    class="mm">ငွေကြေးပုံစံ</span></th>
                                             <!-- First Year End -->
 
                                             <!-- Second Start -->
@@ -2534,8 +2542,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Second End -->
 
-                                                 <!-- Third Start -->
-                                                 <th><span class="eng">Unit</span><span
+                                                    <!-- Third Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2547,8 +2555,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Third End -->
 
-                                                  <!-- Fourth Start -->
-                                                  <th><span class="eng">Unit</span><span
+                                                    <!-- Fourth Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2560,8 +2568,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Fourth End -->
 
-                                                  <!-- Fifth Start -->
-                                                  <th><span class="eng">Unit</span><span
+                                                    <!-- Fifth Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2573,8 +2581,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Fifth End -->
 
-                                                  <!-- Sixth Start -->
-                                                  <th><span class="eng">Unit</span><span
+                                                    <!-- Sixth Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2586,8 +2594,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Sixth End -->
 
-                                                  <!-- Seventh Start -->
-                                                  <th><span class="eng">Unit</span><span
+                                                    <!-- Seventh Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2599,8 +2607,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Seventh End -->
 
-                                                  <!-- Eighth Start -->
-                                                  <th><span class="eng">Unit</span><span
+                                                    <!-- Eighth Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2612,8 +2620,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Eighth End -->
 
-                                                  <!-- Ninth Start -->
-                                                  <th><span class="eng">Unit</span><span
+                                                    <!-- Ninth Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2625,8 +2633,8 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Ninth End -->
 
-                                                  <!-- Tenth Start -->
-                                                  <th><span class="eng">Unit</span><span
+                                                    <!-- Tenth Start -->
+                                                    <th><span class="eng">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span></th>
                                                 <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2638,12 +2646,12 @@
                                                         class="mm">ငွေကြေးပုံစံ</span></th>
                                                 <!-- Tenth End -->
 
-                                       </tr>
-                                   </thead>
-                                   <tbody id="exportProduct">
+                                        </tr>
+                                    </thead>
+                                    <tbody id="exportProduct">
                                         @foreach ($product_local as $product_locate)
                                             <tr>
-                                                <td>{{ $product_locate->Description}}/{{ $product_foreigner->hscode->code}}</td>
+                                                <td>{{ $product_locate->Description }}/{{ $product_locate->hscode->code}}</td>
                                                 <td>{{ $product_locate->Brand }}</td>
                                                 @foreach ($yearlyProducts as $yearlyProduct)
                                                     @if ($yearlyProduct->product_id == $product_locate->id)
@@ -2651,36 +2659,26 @@
                                                         <td>{{ $yearlyProduct->quantity }}</td>
                                                         <td>{{ $yearlyProduct->price }}</td>
                                                         <td>{{ $yearlyProduct->total }}</td>
-                                                        <td>{{ $yearlyProduct->currency_id }}</td>
+                                                        <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
                                                     @endif
                                                 @endforeach   
                                             </tr>
                                         @endforeach
-                                   </tbody>
-                               </table>
-                           </div>
-                </div>
-			<!-----End----------------- ပြည်တွင်းထုတ်ကုန်--------------------------------------->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <!-----End----------------- ပြည်တွင်းထုတ်ကုန်--------------------------------------->
 					</div>
-				</div>
-				
-				<div class="mt-5">
-				<h3 class="text-center ">ဝန်ဆောင်မှုအချက်အလက်</span></h3>
-				
-				<!---Start------------------------- ပြည်ပဝန်ဆောင်မှု ---------------------------------------->
-				<div class="row mt-5" id="foreignServiceForm">
-                <div class="col-md-12 ">
-
-                    
-                    
-                    <table class="table table-bordered display hover cell-border data-table text-center"
-                        id="ForeignServiceTable" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
-                        <thead style="vertical-align:middle; text-align:center;">
-                            <tr class="tr" style="text-align:left;">
-                                <th colspan="54"><span class="eng">Foreign Service list</span><span
-                                        class="mm">ပြည်ပဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
+                    <div class="mt-5">
+                        <h3 class="text-center ">ဝန်ဆောင်မှုအချက်အလက်</span></h3>
+                        <table class="table table-bordered mt-5">
+                            <tr>
+                                <th>တင်ပို့သည့်နိုင်ငံများ</th>
+                                <th>တင်ပို့သည့်ပုံစံ</th>
                             </tr>
                             <tr>
+
                                 <th></th>
                                 <th colspan="5">First Year</th>
                                 <th colspan="5">Second Year</th>
@@ -2688,428 +2686,431 @@
                                 <th colspan="5">Fourth Year</th>
                                 <th colspan="5">Fifth Year</th>
                                 <th colspan="5">Sixth Year</th>
-                                <th colspan="5">Seventh Year</th>
-                                <th colspan="5">Eighth Year</th>
-                                <th colspan="5">Ninth Year</th>
-                                <th colspan="5">Tenth Year</th>
-                                <th></th>
-                            </tr>
-                            <tr>
-                                <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                        class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
-                                
-                                <!-- First Year Start -->
-                                <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- First Year End -->
-
-                                <!-- Second Year Start -->
-                                <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Second Year End -->
-
-                                 <!-- Third Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Third Year End -->
-
-                                 <!-- Fourth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Fourth Year End -->
-
-                                 <!-- Fifth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Fifth Year End -->
-
-                                 <!-- Sixth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Sixth Year End -->
-
-                                 <!-- Seventh Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Seventh Year End -->
-
-                                 <!-- Eighth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Eighth Year End -->
-
-                                 <!-- Ninth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Ninth Year End -->
-
-                                 <!-- Tenth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Tenth Year End -->
-                                
-                               
-
-                            </tr>
-                        </thead>
-                        <tbody id="exportProduct">
-                            @foreach ($service_foreign as $service_foreigner)
-                                <tr>
-                                    <td>{{ $service_foreigner->Description}}/{{ $service_foreigner->hscode->code }}</td>
-                                    
-                                    @foreach ($yearlyProducts as $yearlyProduct)
-                                        @if ($yearlyProduct->product_id == $service_foreigner->id)
-                                            <td>{{ $yearlyProduct->unit}}</td>
-                                            <td>{{ $yearlyProduct->quantity }}</td>
-                                            <td>{{ $yearlyProduct->price }}</td>
-                                            <td>{{ $yearlyProduct->total }}</td>
-                                            <td>{{ $yearlyProduct->currency_id }}</td>
-                                        @endif
-                                    @endforeach 
-                                </tr> 
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-
-				<!---End------------------------- ပြည်ပဝန်ဆောင်မှု ------------------------------------------>
-
-
-
-		<!---Start------------------------- ပြည်တွင်းဝန်ဆောင်မှု ------------------------------------------>
-		<div class="row mt-5" id="localServiceForm">
-                           
-            <div class="col-md-12 ">
-                
-
-                <table class="table table-bordered display hover cell-border data-table text-center"
-                    id="LocalServiceTable" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
-                    <thead style="vertical-align:middle; text-align:center;">
-                        <tr class="tr" style="text-align:left;">
-                            <th colspan="54"><span class="eng">Local Service list</span><span
-                                    class="mm">ပြည်တွင်းဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
-                        </tr>
-                        <tr>
-                                <th></th>
-                                <th colspan="5">First Year</th>
-                                <th colspan="5">Second Year</th>
-                                <th colspan="5">Third Year</th>
-                                <th colspan="5">Fourth Year</th>
-                                <th colspan="5">Fifth Year</th>
-                                <th colspan="5">Sixth Year</th>
-                                <th colspan="5">Seventh Year</th>
-                                <th colspan="5">Eighth Year</th>
-                                <th colspan="5">Ninth Year</th>
-                                <th colspan="5">Tenth Year</th>
-                                <th></th>
-                            </tr>
-                        <tr>
-                                <th><span class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                        class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
-                                
-                                <!-- First Year Start -->
-                                <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- First Year End -->
-
-                                 <!-- Second Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Second Year End -->
-
-                                 <!-- Third Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Third Year End -->
-
-                                 <!-- Fourth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Fourth Year End -->
-
-                                 <!-- Fifth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Fifth Year End -->
-
-                                 <!-- Sixth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Sixth Year End -->
-
-                                 <!-- Seventh Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Seventh Year End -->
-
-                                 <!-- Eighth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Eighth Year End -->
-
-                                 <!-- Ninth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Ninth Year End -->
-
-                                 <!-- Tenth Year Start -->
-                                 <th><span class="eng">အရေအတွက်</span><span
-                                        class="mm">အရေအတွက်</span></th>
-
-                                <th><span class="eng">Unit</span><span
-                                        class="mm">ရေတွက်ပုံ</span></th>
-
-                                <th><span class="eng">Unit Price</span><span
-                                        class="mm">ဈေးနှုန်း</span></th>
-
-                                <th><span class="eng">Total Price</span><span
-                                        class="mm">တန်ဖိုး</span></th>
-
-                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                <!-- Tenth Year End -->
-                                
-                            </tr>
-                    </thead>
-                    <tbody id="exportProduct">
-                        @foreach ($service_local as $service_locate)
-                            <tr>
-                                <td>{{ $service_locate->Description}}/{{ $service_locate->hscode->code}}</td>
-                                
-                                @foreach ($yearlyProducts as $yearlyProduct)
-                                    @if ($yearlyProduct->product_id == $service_locate->id)
-                                        <td>{{ $yearlyProduct->unit}}</td>
-                                        <td>{{ $yearlyProduct->quantity }}</td>
-                                        <td>{{ $yearlyProduct->price }}</td>
-                                        <td>{{ $yearlyProduct->total }}</td>
-                                        <td>{{ $yearlyProduct->currency_id }}</td>
-                                    @endif
-                                @endforeach 
-                            </tr> 
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-    </div>
-
-	<!---End------------------------- ပြည်တွင်းဝန်ဆောင်မှု ------------------------------------------>
+                                            <th></th>
+                                            <th colspan="5">First Year</th>
+                                            <th colspan="5">Second Year</th>
+                                            <th colspan="5">Third Year</th>
+                                            <th colspan="5">Fourth Year</th>
+                                            <th colspan="5">Fifth Year</th>
+                                            <th colspan="5">Sixth Year</th>
+                                            <th colspan="5">Seventh Year</th>
+                                            <th colspan="5">Eighth Year</th>
+                                            <th colspan="5">Ninth Year</th>
+                                            <th colspan="5">Tenth Year</th>
+                                            <th></th>
+                                        </tr>
+                                        <tr>
+                                            <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                                    class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                            
+                                            <!-- First Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- First Year End -->
+    
+                                            <!-- Second Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Second Year End -->
+    
+                                            <!-- Third Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Third Year End -->
+    
+                                            <!-- Fourth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fourth Year End -->
+    
+                                            <!-- Fifth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fifth Year End -->
+    
+                                            <!-- Sixth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Sixth Year End -->
+    
+                                            <!-- Seventh Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Seventh Year End -->
+    
+                                            <!-- Eighth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Eighth Year End -->
+    
+                                            <!-- Ninth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Ninth Year End -->
+    
+                                            <!-- Tenth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Tenth Year End -->
+                                            
+                                        
+    
+                                        </tr>
+                                    </thead>
+                                    <tbody id="exportProduct">
+                                        @foreach ($service_foreign as $service_foreigner)
+                                            <tr>
+                                                <td>{{ $service_foreigner->Description}}</td>
+                                                
+                                                @foreach ($yearlyProducts as $yearlyProduct)
+                                                    @if ($yearlyProduct->product_id == $service_foreigner->id)
+                                                        <td>{{ $yearlyProduct->unit}}</td>
+                                                        <td>{{ $yearlyProduct->quantity }}</td>
+                                                        <td>{{ $yearlyProduct->price }}</td>
+                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                    @endif
+                                                @endforeach 
+                                            </tr> 
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                        <!---End------------------------- ပြည်ပဝန်ဆောင်မှု ------------------------------------------>
+    
+    
+    
+                    <!---Start------------------------- ပြည်တွင်းဝန်ဆောင်မှု --------------------------------------->
+                    <div class="row mt-5" id="localServiceForm">
+                        <div class="col-md-12 ">
+                            <table class="table table-bordered display hover cell-border data-table text-center"
+                                id="LocalServiceTable" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
+                                <thead style="vertical-align:middle; text-align:center;">
+                                    <tr class="tr" style="text-align:left;">
+                                        <th colspan="54"><span class="eng">Local Service list</span><span
+                                                class="mm">ပြည်တွင်းဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
+                                    </tr>
+                                    <tr>
+                                            <th></th>
+                                            <th colspan="5">First Year</th>
+                                            <th colspan="5">Second Year</th>
+                                            <th colspan="5">Third Year</th>
+                                            <th colspan="5">Fourth Year</th>
+                                            <th colspan="5">Fifth Year</th>
+                                            <th colspan="5">Sixth Year</th>
+                                            <th colspan="5">Seventh Year</th>
+                                            <th colspan="5">Eighth Year</th>
+                                            <th colspan="5">Ninth Year</th>
+                                            <th colspan="5">Tenth Year</th>
+                                            <th></th>
+                                        </tr>
+                                    <tr>
+                                            <th><span class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                                    class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                            
+                                            <!-- First Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- First Year End -->
+    
+                                            <!-- Second Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Second Year End -->
+    
+                                            <!-- Third Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Third Year End -->
+    
+                                            <!-- Fourth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fourth Year End -->
+    
+                                            <!-- Fifth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fifth Year End -->
+    
+                                            <!-- Sixth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Sixth Year End -->
+    
+                                            <!-- Seventh Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Seventh Year End -->
+    
+                                            <!-- Eighth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Eighth Year End -->
+    
+                                            <!-- Ninth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Ninth Year End -->
+    
+                                            <!-- Tenth Year Start -->
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Tenth Year End -->
+                                            
+                                        </tr>
+                                </thead>
+                                <tbody id="exportProduct">
+                                    @foreach ($service_local as $service_locate)
+                                        <tr>
+                                            <td>{{ $service_locate->Description}}</td>
+                                            
+                                            @foreach ($yearlyProducts as $yearlyProduct)
+                                                @if ($yearlyProduct->product_id == $service_locate->id)
+                                                    <td>{{ $yearlyProduct->unit}}</td>
+                                                    <td>{{ $yearlyProduct->quantity }}</td>
+                                                    <td>{{ $yearlyProduct->price }}</td>
+                                                    <td>{{ $yearlyProduct->total }}</td>
+                                                    <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                @endif
+                                            @endforeach 
+                                        </tr> 
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!---End------------------------- ပြည်တွင်းဝန်ဆောင်မှု ------------------------------------------>
+>>>>>>> 0c0505ef9d6bd7ed8038f9a1e81544f2e83c6dc2
 				</div>
+				
 
 				<div id="attachment" class="tabcontent" >
 					<div class="container ">
 						<h3 class="text-center ">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</h3>
 					</div>
-					<div class="attach_show_area row mt-2">
 						@if (count($profile->profile_attaches))
 							@foreach ($profile->profile_attaches as $val)
 								<div class="col-6 my-2">
@@ -3744,18 +3745,35 @@
 			
 		{{-- modal end --}}
 		<?php
-		function en2mmNumber($content)
-		{
-			$en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-			$my = ['၀','၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-	  
-			return str_replace($en, $my, (string) $content);
-		}
-	  ?>
+            function en2mmNumber($content)
+            {
+                $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+                $my = ['၀','၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+            
+                return str_replace($en, $my, (string) $content);
+            }
+        ?>
 <br>
 
 
 <script>
+    var PexportType = {{ $product_foreign[0]->ExportType }};
+    if(PexportType == 1){
+        $('#localForm').addClass('d-none')
+    }else if(PexportType == 2){
+        $('#foreignForm').addClass('d-none')
+    }else if(PexportType == 3){
+        $('#localForm').addClass('d-none')
+    }
+
+    var SexportType = {{ $service_foreign[0]->ExportType }};
+    if(SexportType == 1){
+        $('#localServiceForm').addClass('d-none')
+    }else if(SexportType == 2){
+        $('#foreignServiceForm').addClass('d-none')
+    }else if(SexportType == 3){
+        $('#localServiceForm').addClass('d-none')
+    }    
         /**
          * Investment Location Region (select)
          */
@@ -5024,14 +5042,17 @@
             let str = totalValue.replace("%", "");
             let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
             if (str > 100 ) {
-               $('#overText').html(Over100);
-               $('#button100').prop('disabled', true);
+                $('#overText').html(Over100);
+                $('#button100').prop('disabled', true);
             }else{
                 console.log("Lower the 100");
                 $('#overText').html('');
                 $('#button100').prop('disabled', false);
             }
         });
+        
+    </script>
+    <script>
         
     </script>
 @endsection
