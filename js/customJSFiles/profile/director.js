@@ -72,6 +72,7 @@ $(document).ready(function () {
 
 			// diretor add
 			$('.addDirector').click(function (e) { 
+				$(".addDirector").attr("disabled", true);
 				// console.log($('.directorNationality').val());
 				e.preventDefault();
 				var data = {
@@ -96,6 +97,7 @@ $(document).ready(function () {
 					data: data,
 					dataType: "json",
 					success: function (response) {
+						$(".addDirector").attr("disabled", false);
 						if(response.status == 400){
 							$('#errorDirector').html("");
 							$('#errorDirector').addClass("alert alert-danger");

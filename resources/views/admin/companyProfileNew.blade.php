@@ -2678,29 +2678,14 @@
                                 <th>တင်ပို့သည့်ပုံစံ</th>
                             </tr>
                             <tr>
-                                <td>
-                                    @foreach ($service_countries as $country)
-                                        <span class="badge bg-secondary">{{ $country }}</span>
-                                    @endforeach
-                                </td>
-                                <td>{{ $service_foreign[0]->export->ExportTypeMM }}</td>
-                            </tt>
-                        </table>
-                        
-                        <!---Start------------------------- ပြည်ပဝန်ဆောင်မှု ---------------------------------------->
-                        <div class="row mt-3" id="foreignServiceForm">
-                            <div class="col-md-12 ">
-    
-                                
-                                
-                                <table class="table table-bordered display hover cell-border data-table text-center"
-                                    id="ForeignServiceTable" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
-                                    <thead style="vertical-align:middle; text-align:center;">
-                                        <tr class="tr" style="text-align:left;">
-                                            <th colspan="54"><span class="eng">Foreign Service list</span><span
-                                                    class="mm">ပြည်ပဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
-                                        </tr>
-                                        <tr>
+
+                                <th></th>
+                                <th colspan="5">First Year</th>
+                                <th colspan="5">Second Year</th>
+                                <th colspan="5">Third Year</th>
+                                <th colspan="5">Fourth Year</th>
+                                <th colspan="5">Fifth Year</th>
+                                <th colspan="5">Sixth Year</th>
                                             <th></th>
                                             <th colspan="5">First Year</th>
                                             <th colspan="5">Second Year</th>
@@ -3118,6 +3103,7 @@
                         </div>
                     </div>
                     <!---End------------------------- ပြည်တွင်းဝန်ဆောင်မှု ------------------------------------------>
+>>>>>>> 0c0505ef9d6bd7ed8038f9a1e81544f2e83c6dc2
 				</div>
 				
 
@@ -3125,7 +3111,6 @@
 					<div class="container ">
 						<h3 class="text-center ">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</h3>
 					</div>
-					<div class="attach_show_area row mt-2">
 						@if (count($profile->profile_attaches))
 							@foreach ($profile->profile_attaches as $val)
 								<div class="col-6 my-2">

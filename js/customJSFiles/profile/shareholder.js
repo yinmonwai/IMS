@@ -2,6 +2,7 @@ $(document).ready(function () {
     const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
             fetchShareholder();
             $('.add_shareHolder').click(function (e) { 
+		        $(".add_shareHolder").attr("disabled", true);
                 e.preventDefault();
             
                 var data = {
@@ -38,6 +39,7 @@ $(document).ready(function () {
                     data: data,
                     dataType: "json",
                     success: function (response) {
+		                $(".add_shareHolder").attr("disabled", false);
                         // console.log(response);
                         if(response.status == 400){
                             $('#errorShareholder').html("");

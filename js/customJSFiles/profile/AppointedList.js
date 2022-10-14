@@ -169,6 +169,7 @@ $(document).ready(function () {
 
 			// appointed add
             $(document).on('submit','#addAppointedLabour', function (e) {
+				$("#empSubmit").attr("disabled", true);
                 e.preventDefault();
                 let formData=new FormData($('#addAppointedLabour')[0]);
                 $.ajaxSetup({
@@ -183,6 +184,7 @@ $(document).ready(function () {
                     contentType:false,
                     processData:false,
 					success: function (response) {
+						$("#empSubmit").attr("disabled", false);
 						if(response.status == 400){
 							$('#errorAppointedLabour').html("");
 							$('#errorAppointedLabour').addClass("alert alert-danger");

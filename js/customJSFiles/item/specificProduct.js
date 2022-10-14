@@ -23,6 +23,7 @@ $(document).ready(function() {
         $('.btnUpdateProduct').hide();
     });
     $(".btnSaveProduct").click(function (e) {
+      $(".btnSaveProduct").attr("disabled", true);
         e.preventDefault();
         let formData = new FormData($('#productForm')[0]);      
         $.ajax({
@@ -33,6 +34,7 @@ $(document).ready(function() {
             processData:false,
             success:function(response){
                 if(response.status == 400){
+                  $(".btnSaveProduct").attr("disabled", false);
                     $('#errorProduct').empty();
                     $('#errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) { 

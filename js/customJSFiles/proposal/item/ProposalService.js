@@ -62,6 +62,7 @@ $(document).ready(function() {
 
 	// Insert Foreign Product Into DB
 	btnSaveService.click(function (e) {
+        $(".btnSaveService").attr("disabled", true);
         e.preventDefault();
         var data = {
             "Description": $(".Service_Description").val(),
@@ -86,6 +87,7 @@ $(document).ready(function() {
             dataType: 'json',
             success:function(response){
                 if(response.status == 400){
+                    $(".btnSaveService").attr("disabled", false);
                     $('#errorService').empty();
                     $('#errorService').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) {

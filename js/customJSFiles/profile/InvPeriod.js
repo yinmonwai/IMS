@@ -9,6 +9,7 @@ $(document).ready(function() {
     });
 
 	$('#btnSaveInvPeriod').click(function(event) {
+		$("#btnSaveInvPeriod").attr("disabled", true);
 		event.preventDefault();
 		var data = {
 			'investmentStartDate': $('#investmentStartDate').val(),
@@ -24,6 +25,7 @@ $(document).ready(function() {
 		  dataType: 'json',
 		  data: data,
 		  success: function(res) {
+		$("#btnSaveInvPeriod").attr("disabled", false);
 		  	if(res.status == 400){
 		  		$('#errorInvPeriod').html('');
 		  		$('#errorInvPeriod').addClass("alert alert-danger");

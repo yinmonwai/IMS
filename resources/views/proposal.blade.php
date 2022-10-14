@@ -808,7 +808,7 @@
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">ဖုန်း</span>
-                                                    <span class="eng">Phone/span>
+                                                    <span class="eng">Phone</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="government_field" name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -3481,7 +3481,7 @@
                                         <table class="table table-bordered display hover cell-border data-table text-center" id="ForeignProductTable" width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
-                                                    <th colspan="54" style="text-align:left"><span class="eng">Product list</span><span
+                                                    <th colspan="54" style="text-align:left"><span class="eng">Foreign Product list</span><span
                                                             class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                                 </tr>
                                                 <tr>
@@ -3662,7 +3662,7 @@
                                                 <table class="table table-bordered display hover cell-border data-table text-center scrollableTable" id="LocalProductTable" width="100%">
                                                     <thead style="vertical-align:middle; text-align:center;">
                                                         <tr class="tr">
-                                                            <th colspan="54" style="text-align:left;"><span class="eng">Product list</span><span
+                                                            <th colspan="54" style="text-align:left;"><span class="eng">Local Product list</span><span
                                                                     class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                                                         </tr>
                                                         <tr>
@@ -3858,28 +3858,22 @@
                     <select class="form-control SexportType" name="SexportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
                         <option value="0">Select</option>
                         @foreach ($formOfInvest as $val)
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}"
-                                @if ($service)
-                                    @if($service->ExportType == $val->id) selected @endif
-                                @endif>
+
+                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
                                 {{ $val->ExportTypeEN }}</option>
-                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
-                                @if ($service)
-                                    @if($service->ExportType == $val->id) selected @endif
-                                @endif
-                                >
+                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" @if($service->ExportType == $val->id) selected @endif>
+
+                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}"
                                 {{ $val->ExportTypeMM }}</option>
                         @endforeach
                     </select>
                 </div>
             </div>
-            <hr style="color:black;height:5px;">
     <!--Start ---------------------------------ပြည်ပဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း-------------------------------------------- -->
         <div class="row d-none" id="foreignServiceForm">
             <div class="col-md-12 ">
 
                 <button type="button" class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
-                    data-bs-toggle="modal" data-bs-target="#ProposalServiceModal" id="addForeignService">
                     <i class="fa fa-plus-circle"></i>
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                 </button>
@@ -6077,7 +6071,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary ">Save</button>
+                        <button type="submit" class="btn btn-primary " id="loanInformationButton">Save</button>
                     </div>
                 </form>
             </div>
@@ -6161,7 +6155,7 @@
 
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary ">Save</button>
+                        <button type="submit" class="btn btn-primary" id="foreignCapitalButton">Save</button>
                     </div>
                 </form>
             </div>
@@ -7213,7 +7207,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary ">Save</button>
+                        <button type="submit" class="btn btn-primary" id="constructionPeriodButton">Save</button>
                     </div>
                 </form>
             </div>
@@ -7648,6 +7642,48 @@
         } else {
             console.log("there is no service");
         }
+
+        /**
+         * Show Specific Tables Based on Selected Export Type Value (Product & Service)
+         */
+        var PexportType = {{ $product->ExportType }};
+        if(PexportType == 1){
+            $('#foreignForm').removeClass('d-none')
+        }else if(PexportType == 2){
+            $('#localForm').removeClass('d-none')
+        }else if(PexportType == 3){
+            $('#foreignForm').removeClass('d-none')
+        }else if(PexportType == 4){
+            $('#foreignForm').removeClass('d-none')
+            $('#localForm').removeClass('d-none')
+        }
+
+        var SexportType = {{ $service->ExportType }};
+        if(SexportType == 1){
+            $('#foreignServiceForm').removeClass('d-none')
+        }else if(SexportType == 2){
+            $('#localServiceForm').removeClass('d-none')
+        }else if(SexportType == 3){
+            $('#foreignServiceForm').removeClass('d-none')
+        }else if(SexportType == 4){
+            $('#foreignServiceForm').removeClass('d-none')
+            $('#localServiceForm').removeClass('d-none')
+        }
+
+
+        /**
+         * Show Selected Multiple Countires Value (Product & Service)
+         */
+        var Pcountries = [{{ $product->country_id }}];
+        var Scountries = [{{ $service->country_id }}];
+
+        $.each(Pcountries, function(i1, val1) {   
+            document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
+        });
+
+        $.each(Scountries, function(i2, val2) {
+            document.getElementById(`serviceCountry${val2}`).setAttribute("selected", "");
+        });
 
         /**
          * Investment Location Region (select)

@@ -77,6 +77,7 @@ $(document).ready(function () {
 
 			// loan add
             $(document).on('submit','#addTransferInfo', function (e) {
+				$("#loanInformationButton").attr("disabled", true);
                 e.preventDefault();
                 let formData=new FormData($('#addTransferInfo')[0]);
                 $.ajaxSetup({
@@ -92,6 +93,7 @@ $(document).ready(function () {
                     contentType:false,
                     processData:false,
 					success: function (response) {
+						$("#loanInformationButton").attr("disabled", false);
 						if(response.status == 400){
 							$('#errorLoan').html("");
 							$('#errorLoan').addClass("alert alert-danger");
