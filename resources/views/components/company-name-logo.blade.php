@@ -30,21 +30,21 @@
     
     @if(!$isLoginRegisterPage)
     <div class="px-3 d-flex justify-content-end">
-        <span style="cursor: pointer" data-language-change="mm" id="myanmar">မြန်မာ</span>
+        <!-- <span style="cursor: pointer" data-language-change="mm" id="myanmar">မြန်မာ</span>
         <span>/</span>
-        <span style="cursor: pointer" data-language-change="eng" id="english">Eng</span>
+        <span style="cursor: pointer" data-language-change="eng" id="english">Eng</span> -->
 
         <span style="cursor: pointer">
             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 
             <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"></a>
 
         <span style="cursor: pointer" data-language-change="eng">
-        <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
+        <!-- <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
                             onclick="event.preventDefault();
                                             document.getElementById('logout-form').submit();">
                                 <span class="eng">Logout</span>
                                 <span class="mm">ထွက်မည်</span>
-                            </a>
+                            </a> -->
 
         <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
             @csrf

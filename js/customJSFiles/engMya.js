@@ -12,11 +12,15 @@ function changeLanguage(lang) {
     case "eng":
       $(".mm").hide();
       $(".eng").show();
+      document.getElementById("myanmar").style.opacity = "0.5";
+      document.getElementById("english").style.opacity = "1";
       break;
 
     case "mm":
       $(".mm").show();
       $(".eng").hide();
+      document.getElementById("myanmar").style.opacity = "1"
+      document.getElementById("english").style.opacity = "0.5";
       break;
   }
 }
@@ -26,29 +30,31 @@ function changeLanguage(lang) {
 
 
 function listentLanguageChange() {
-  var mm = document.querySelector("[data-language-change='mm']");
-  var eng = document.querySelector("[data-language-change='eng']");
-
+  var mm = document.getElementById("myanmar");
+  var eng = document.getElementById("english");
+  console.log("eng",eng)
   if (mm && eng) {
     mm.addEventListener("click", function () {
       sessionStorage.setItem("language", "mm");
-      document.getElementById("myanmar").style.fontWeight = "bold";
-      document.getElementById("english").style.fontWeight = "normal";
       changeLanguage("mm");
     });
     eng.addEventListener("click", function () {
       sessionStorage.setItem("language", "eng");
-      document.getElementById("myanmar").style.fontWeight = "normal";
-      document.getElementById("english").style.fontWeight = "bold";
       changeLanguage("eng");
     });
-
-
     
-  
   }
 
 } // Load langauge when document is loaded
+
+document.onreadystatechange = function () {
+  if (document.readyState === "complete") {
+    var data = sessionStorage.getItem("language");
+    changeLanguage(data !== null && data !== void 0 ? data : "eng");
+    
+    listentLanguageChange();
+  }
+};
 
 
 // window.onload = function () {
@@ -64,12 +70,6 @@ function listentLanguageChange() {
 
 
 
-document.onreadystatechange = function () {
-  if (document.readyState === "complete") {
-    var data = sessionStorage.getItem("language");
-    changeLanguage(data !== null && data !== void 0 ? data : "eng");
-    listentLanguageChange();
-  }
-};
+
 /******/ })()
 ;
