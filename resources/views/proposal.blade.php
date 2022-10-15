@@ -927,7 +927,7 @@
                                                 <fieldset class="form-group">
                                                     <label>
                                                         <span class="mm">ဖုန်း</span>
-                                                        <span class="eng">Phone/span>
+                                                        <span class="eng">Phone</span>
                                                     </label>
                                                     <input type="text" id="parentCompanyPhone" class="form-control" name="parent_company_phone" value="{{ $profile->parent_company_phone }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -2594,7 +2594,7 @@
 											<fieldset class="form-group">
 												<label><span class="mm">ရပ်ကွက်
 													</span><span class="eng">Ward</span></label>
-												<input type="text" class="form-control mt-2"
+												<input type="text" class="form-control"
 													name="landWard" id="landWard">
 											</fieldset>
 										</div>
@@ -3870,8 +3870,6 @@
                                     @if($service->ExportType == $val->id) selected @endif
                                 @endif
                                 >
-
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}"
                                 {{ $val->ExportTypeMM }}</option>
                         @endforeach
                     </select>
@@ -4664,7 +4662,7 @@
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table class="table table-bordered hover cell-border data-table text-center" id="myTable2"
-                            width="100%">
+                            width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
@@ -4701,7 +4699,7 @@
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table class="table table-bordered hover cell-border data-table text-center" id="myTable3"
-                            width="100%">
+                            width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
@@ -4752,7 +4750,7 @@
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table class="table table-bordered display hover cell-border data-table text-center"
-                            id="myRawTable1" width="100%">
+                            id="myRawTable1" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
@@ -4790,7 +4788,7 @@
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table class="table table-bordered display hover cell-border data-table text-center"
-                            id="myRawTable2" width="100%">
+                            id="myRawTable2" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>

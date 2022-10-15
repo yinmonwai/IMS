@@ -21,8 +21,8 @@ class ApprovedProposalRaw extends Model
         return $this->belongsTo(RawType::class, 'rawType_id','id');
     }
 
-    public function sec_hs_code()
+    public function hs_code()
     {
-        return $this->belongsTo(SecHsCodeGp::class, 'hsCode_id','id');
+        return $this->belongsTo(HsCode::class, 'proposalHsCode_id','id');
     }
 }
