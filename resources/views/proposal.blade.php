@@ -2594,7 +2594,7 @@
 											<fieldset class="form-group">
 												<label><span class="mm">ရပ်ကွက်
 													</span><span class="eng">Ward</span></label>
-												<input type="text" class="form-control mt-2"
+												<input type="text" class="form-control"
 													name="landWard" id="landWard">
 											</fieldset>
 										</div>
@@ -3870,8 +3870,6 @@
                                     @if($service->ExportType == $val->id) selected @endif
                                 @endif
                                 >
-
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}"
                                 {{ $val->ExportTypeMM }}</option>
                         @endforeach
                     </select>

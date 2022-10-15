@@ -336,27 +336,27 @@
 			
 
 	<!-- ---------------------------Profile End----------------------------------------------------- -->
-		<hr>
-	<!-- Tabs Start------------------------------------------------------------------------------------- -->
-	<div class="tab row">
-				<div class="col-md-12 col-sm-6" style="padding-left: 0px;">
-					<button class="tablinks active profile tabButton" type="button" id="Mytab0" onclick="openCity(event, 'profile')">Investor Info</button>
-					<button class="tablinks businessData tabButton" type="button" id="Mytab3" onclick="openCity(event, 'businessData')">Business Data</button>
-					<button class="tablinks land tabButton" type="button" id="Mytab3" onclick="openCity(event, 'land')">Investment Location </button>
-					<button class="tablinks capital tabButton" type="button" id="Mytab3" onclick="openCity(event, 'capital')">Capital</button>
-					<button class="tablinks Labour tabButton" type="button" id="Mytab1" onclick="openCity(event, 'Labour')">Labour</button>
-					<button class="tablinks machine tabButton" type="button" id="Mytab2" onclick="openCity(event, 'machine')">Machine</button>
-					<button class="tablinks raw tabButton" type="button" id="Mytab2" onclick="openCity(event, 'raw')">Raw</button>
-					<button class="tablinks production tabButton" type="button" id="Mytab2" onclick="openCity(event, 'production')">Production</button>
-					<button class="tablinks attachment tabButton" type="button" id="Mytab2" onclick="openCity(event, 'attachment')">Attachment</button>
-				</div>
-		
-				<hr>
-				
-				<div id="profile" class="tabcontent" style="display: block;">
-					<div class="container">
+                <hr>
+            <!-- Tabs Start------------------------------------------------------------------------------------- -->
+            <div class="tab row">
+                <div class="col-md-12 col-sm-6" style="padding-left: 0px;">
+                    <button class="tablinks active profile tabButton" type="button" id="Mytab0" onclick="openCity(event, 'profile')">Investor Info</button>
+                    <button class="tablinks businessData tabButton" type="button" id="Mytab3" onclick="openCity(event, 'businessData')">Business Data</button>
+                    <button class="tablinks land tabButton" type="button" id="Mytab3" onclick="openCity(event, 'land')">Investment Location </button>
+                    <button class="tablinks capital tabButton" type="button" id="Mytab3" onclick="openCity(event, 'capital')">Capital</button>
+                    <button class="tablinks Labour tabButton" type="button" id="Mytab1" onclick="openCity(event, 'Labour')">Labour</button>
+                    <button class="tablinks machine tabButton" type="button" id="Mytab2" onclick="openCity(event, 'machine')">Machine</button>
+                    <button class="tablinks raw tabButton" type="button" id="Mytab2" onclick="openCity(event, 'raw')">Raw</button>
+                    <button class="tablinks production tabButton" type="button" id="Mytab2" onclick="openCity(event, 'production')">Production</button>
+                    <button class="tablinks attachment tabButton" type="button" id="Mytab2" onclick="openCity(event, 'attachment')">Attachment</button>
+                </div>
 
-						<div class="mt-3">
+                <hr>
+                
+                <div id="profile" class="tabcontent" style="display: block;">
+                    <div class="container">
+
+                        <div class="mt-3">
                             <h3 class="text-center my-4">
                                 <span class="mm">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</span>
                                 <span class="eng">Investor Information</span>
@@ -836,1443 +836,1443 @@
                             </div>
                         </div>
 
-						<div class="row mt-3">
-							<div class="col-md-12 mt-3">
-								အဆိုပြု ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းဆောင်ရွက်ရာတွင် တိုက်ရိုက်ပါဝင်သည့် လက်အောက်ခံကုမ္ပဏီများရှိလျှင် အဆိုပါ ကုမ္ပဏီများ၏ အမည်ကိုဖော်ပြရန် -
-								</span>
-								<br>
-								<div class="form-group mt-3">
-									<div class="col-md-12">
-										<div id="DirectorTbl_wrapper" class=" form-inline dt-bootstrap no-footer">
-											<div class="row">
-												<div class="col-sm-12">
-													<table class="table table-bordered text-center " style="width: 100%; overflow-x: scroll;">
-														<thead>
-															<tr>
-																<th class="sorting"  style="width: 133px;">
-																ကုမ္ပဏီအမည်
-																</th>
-																<th class="sorting"   style="width: 133px;">
-																	ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ
-																</th>
-															</tr>
-														</thead>
-														<tbody>
-															@foreach ($affiliate as $result)
-															<tr>
-																<td>{{$result->name}}</td>
-																<td>{{$result->country->CountryName}}</td>
-															</tr>
-															@endforeach
-															
-														</tbody>
-													</table>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div> 
-					</div>
-				</div>
+                        <div class="row mt-3">
+                            <div class="col-md-12 mt-3">
+                                အဆိုပြု ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းဆောင်ရွက်ရာတွင် တိုက်ရိုက်ပါဝင်သည့် လက်အောက်ခံကုမ္ပဏီများရှိလျှင် အဆိုပါ ကုမ္ပဏီများ၏ အမည်ကိုဖော်ပြရန် -
+                                </span>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="col-md-12">
+                                        <div id="DirectorTbl_wrapper" class=" form-inline dt-bootstrap no-footer">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <table class="table table-bordered text-center " style="width: 100%; overflow-x: scroll;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="sorting"  style="width: 133px;">
+                                                                ကုမ္ပဏီအမည်
+                                                                </th>
+                                                                <th class="sorting"   style="width: 133px;">
+                                                                    ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ
+                                                                </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach ($affiliate as $result)
+                                                            <tr>
+                                                                <td>{{$result->name}}</td>
+                                                                <td>{{$result->country->CountryName}}</td>
+                                                            </tr>
+                                                            @endforeach
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
 
-				<div id="businessData" class="tabcontent" >
-					<div class="container mb-5">
-						<h3 class="text-center mt-4">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</h3>
-						<div class="row">
-							
-							<div class="col-12 mt-3">
-								<fieldset class="form-group">
-									<label >လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား</label> <br>
-									<select name="comBusinessType" class="form-select investmentDiv" disabled>
-										<option value="">Select</option>
-										@foreach ($businessType as $result)
-											<option value="{{$result->id}}" @if($result->id ==$profile->businessActivity_id ) selected @endif>{{$result->code}}-{{$result->name}}</option>
-										@endforeach
-									</select>
-								<label for="" class="modallabel col-md-12 mt-3">Business System</label>
-								<select name="businessSystem" class="form-select mt-1"disabled>
-										@foreach($businessSystem as $val)
-											<option value="{{$val->id}}" {{$val->id == $profile->BusinessSystem ? 'selected':''}}>{{$val->name}}</option>
-										@endforeach
-								</select>
-								<label class="modallabel col-md-12 mt-3" style="padding:0px;">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</label>
-								<input type="text" name="businessTypeDes" class="form-control mt-2"  value="{{$profile->BusinessTypeDes}}" disabled>
-							</fieldset>
-						</div>
-						<div class="col-6 mt-3">
-							<label class="modallabel col-md-12 " style="padding:0px;">ပြည်တွင်းရောင်းချမှုအချိုး  </span></label>
-							<input type="number"  class="form-control mt-2 localBusinessRatio" name="localBusinessRatio"  value="{{$profile->local_sale_ratio}}"  disabled>
-						</div>
-						<div class="col-6 mt-3">
-							<label class="modallabel col-md-12 " style="padding:0px;">ပြည်ပရောင်းချမှုအချိုး </span></label>
-							<input type="number" name="foreignBusinessRatio" class="form-control mt-2 foreignBusinessRatio"   value="{{$profile->foreign_sale_ratio}}"  disabled>
-						</div>
-							<div class="col-md-12 mt-3">
-								ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း 			
-								<br>
-								<div class="form-group mt-3">
-									<div class="row">
-										<div class="col-sm-12">
-											<table class="table table-bordered text-center"  >
-												<thead>
-													<tr>		
-														<th>
-															ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)
-														</th>
-														<th>
-															ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)
-														</th>
-														<th>
-															ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
-														</th>													
-													</tr>
-												</thead>
-												<tbody>
-													@foreach ($investPeriod as $result)
-														<tr>
-															<td>{{en2mmNumber(\Carbon\Carbon::parse($result->InvestmentStartDate)->format('d-m-Y'))}}</td>
-															<td>{{en2mmNumber(\Carbon\Carbon::parse($result->InvestmentEndDate)->format('d-m-Y'))}}</td>
-															@if($result->InvYear !=0 && $result->InvMonth !=0 && $result->InvDay !=0)
-																<td>{{en2mmNumber($result->InvYear)}}နှစ် {{en2mmNumber($result->InvMonth)}}လ {{en2mmNumber($result->InvDay)}}ရက်</td>
-															@elseif($result->InvYear !=0 && $result->InvMonth !=0 && $result->InvDay ==0)
-																<td>{{en2mmNumber($result->InvYear)}}နှစ် {{en2mmNumber($result->InvMonth)}}လ </td>
-															@elseif($result->InvYear !=0 && $result->InvMonth ==0 && $result->InvDay !=0)
-																<td>{{en2mmNumber($result->InvYear)}}နှစ် {{en2mmNumber($result->InvDay)}}ရက်</td>
-															@elseif($result->InvYear ==0 && $result->InvMonth !=0 && $result->InvDay !=0)
-																<td> {{en2mmNumber($result->InvYear)}}လ {{en2mmNumber($result->InvDay)}}ရက်</td>
-															@elseif($result->InvYear !=0 && $result->InvMonth ==0 && $result->InvDay ==0)
-																<td>{{en2mmNumber($result->InvYear)}}နှစ် </td>
-															@elseif($result->InvYear ==0 && $result->InvMonth !=0 && $result->InvDay ==0)
-																<td>{{en2mmNumber($result->InvYear)}}လ </td>
-														@endif
-														</tr>
-													@endforeach
-												</tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>
-								
-							<div class="col-md-12 mt-3">
-								<b>တည်ဆောက်ရေးကာလ</b>
-								<br>
-								<div class="form-group mt-3">
-									<div class="row">
-										<div class="col-sm-12">
-											<table class="table table-bordered text-center"  >
-												<thead>
-													<tr>													
-														<th>
-															အကြောင်းအရာ
-														</th>
-														<th>
-															တည်ဆောက်ရေးကာလ(မှ)
-														</th>
-														<th>
-															တည်ဆောက်ရေးကာလ(အထိ)
-														</th>
-														<th>
-															တည်ဆောက်ရေးကာလသက်တမ်း	
-														</th>												
-													</tr>
-												</thead>
-												<tbody>
-													@foreach ($constPeriod as $result)
-														<tr>
-															<td>
-																@if($result->ApplyTimes == 0 )
-																မူလ
-																@elseif($result->ApplyTimes == 1)
-																ပထမအကြိမ်
-																@elseif($result->ApplyTimes == 2)
-																ဒုတိယအကြိမ်
-																@else
-																ထပ်တိုး
-																@endif
-															</td>
-															<td>{{en2mmNumber(\Carbon\Carbon::parse($result->construction_date_from)->format('d-m-Y'))}}</td>
-															<td>{{en2mmNumber(\Carbon\Carbon::parse($result->construction_date_to)->format('d-m-Y'))}}</td>
-															@if($result->ConstructionYear !=null && $result->ConstructionMonth !=null && $result->ConstructionDay !=null)
-																<td>{{en2mmNumber($result->ConstructionYear)}}နှစ် {{en2mmNumber($result->ConstructionMonth)}}လ {{en2mmNumber($result->ConstructionDay)}}ရက်</td>
-															@elseif($result->ConstructionYear !=null && $result->ConstructionMonth !=null && $result->ConstructionDay ==null)
-																<td>{{en2mmNumber($result->ConstructionYear)}}နှစ် {{en2mmNumber($result->ConstructionMonth)}}လ </td>
-															@elseif($result->ConstructionYear !=null && $result->ConstructionMonth ==null && $result->ConstructionDay !=null)
-																<td>{{en2mmNumber($result->InvYConstructionYear)}}နှစ် {{en2mmNumber($result->ConstructionDay)}}ရက်</td>
-															@elseif($result->ConstructionYear ==null && $result->ConstructionMonth !=null && $result->ConstructionDay !=null)
-																<td> {{en2mmNumber($result->ConstructionYear)}}လ {{en2mmNumber($result->ConstructionDay)}}ရက်</td>
-															@elseif($result->ConstructionYear !=null && $result->ConstructionMonth ==null && $result->ConstructionDay ==null)
-																<td>{{en2mmNumber($result->ConstructionYear)}}နှစ် </td>
-															@elseif($result->ConstructionYear ==null && $result->ConstructionMonth !=null && $result->ConstructionDay ==null)
-																<td>{{en2mmNumber($result->ConstructionYear)}}လ </td>
-														@endif
+                <div id="businessData" class="tabcontent" >
+                    <div class="container mb-5">
+                        <h3 class="text-center mt-4">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</h3>
+                        <div class="row">
+                            
+                            <div class="col-12 mt-3">
+                                <fieldset class="form-group">
+                                    <label >လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား</label> <br>
+                                    <select name="comBusinessType" class="form-select investmentDiv" disabled>
+                                        <option value="">Select</option>
+                                        @foreach ($businessType as $result)
+                                            <option value="{{$result->id}}" @if($result->id ==$profile->businessActivity_id ) selected @endif>{{$result->code}}-{{$result->name}}</option>
+                                        @endforeach
+                                    </select>
+                                <label for="" class="modallabel col-md-12 mt-3">Business System</label>
+                                <select name="businessSystem" class="form-select mt-1"disabled>
+                                        @foreach($businessSystem as $val)
+                                            <option value="{{$val->id}}" {{$val->id == $profile->BusinessSystem ? 'selected':''}}>{{$val->name}}</option>
+                                        @endforeach
+                                </select>
+                                <label class="modallabel col-md-12 mt-3" style="padding:0px;">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</label>
+                                <input type="text" name="businessTypeDes" class="form-control mt-2"  value="{{$profile->BusinessTypeDes}}" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <label class="modallabel col-md-12 " style="padding:0px;">ပြည်တွင်းရောင်းချမှုအချိုး  </span></label>
+                            <input type="number"  class="form-control mt-2 localBusinessRatio" name="localBusinessRatio"  value="{{$profile->local_sale_ratio}}"  disabled>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <label class="modallabel col-md-12 " style="padding:0px;">ပြည်ပရောင်းချမှုအချိုး </span></label>
+                            <input type="number" name="foreignBusinessRatio" class="form-control mt-2 foreignBusinessRatio"   value="{{$profile->foreign_sale_ratio}}"  disabled>
+                        </div>
+                            <div class="col-md-12 mt-3">
+                                ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း 			
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center"  >
+                                                <thead>
+                                                    <tr>		
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)
+                                                        </th>
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)
+                                                        </th>
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
+                                                        </th>													
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($investPeriod as $result)
+                                                        <tr>
+                                                            <td>{{en2mmNumber(\Carbon\Carbon::parse($result->InvestmentStartDate)->format('d-m-Y'))}}</td>
+                                                            <td>{{en2mmNumber(\Carbon\Carbon::parse($result->InvestmentEndDate)->format('d-m-Y'))}}</td>
+                                                            @if($result->InvYear !=0 && $result->InvMonth !=0 && $result->InvDay !=0)
+                                                                <td>{{en2mmNumber($result->InvYear)}}နှစ် {{en2mmNumber($result->InvMonth)}}လ {{en2mmNumber($result->InvDay)}}ရက်</td>
+                                                            @elseif($result->InvYear !=0 && $result->InvMonth !=0 && $result->InvDay ==0)
+                                                                <td>{{en2mmNumber($result->InvYear)}}နှစ် {{en2mmNumber($result->InvMonth)}}လ </td>
+                                                            @elseif($result->InvYear !=0 && $result->InvMonth ==0 && $result->InvDay !=0)
+                                                                <td>{{en2mmNumber($result->InvYear)}}နှစ် {{en2mmNumber($result->InvDay)}}ရက်</td>
+                                                            @elseif($result->InvYear ==0 && $result->InvMonth !=0 && $result->InvDay !=0)
+                                                                <td> {{en2mmNumber($result->InvYear)}}လ {{en2mmNumber($result->InvDay)}}ရက်</td>
+                                                            @elseif($result->InvYear !=0 && $result->InvMonth ==0 && $result->InvDay ==0)
+                                                                <td>{{en2mmNumber($result->InvYear)}}နှစ် </td>
+                                                            @elseif($result->InvYear ==0 && $result->InvMonth !=0 && $result->InvDay ==0)
+                                                                <td>{{en2mmNumber($result->InvYear)}}လ </td>
+                                                        @endif
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                
+                            <div class="col-md-12 mt-3">
+                                <b>တည်ဆောက်ရေးကာလ</b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center"  >
+                                                <thead>
+                                                    <tr>													
+                                                        <th>
+                                                            အကြောင်းအရာ
+                                                        </th>
+                                                        <th>
+                                                            တည်ဆောက်ရေးကာလ(မှ)
+                                                        </th>
+                                                        <th>
+                                                            တည်ဆောက်ရေးကာလ(အထိ)
+                                                        </th>
+                                                        <th>
+                                                            တည်ဆောက်ရေးကာလသက်တမ်း	
+                                                        </th>												
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($constPeriod as $result)
+                                                        <tr>
+                                                            <td>
+                                                                @if($result->ApplyTimes == 0 )
+                                                                မူလ
+                                                                @elseif($result->ApplyTimes == 1)
+                                                                ပထမအကြိမ်
+                                                                @elseif($result->ApplyTimes == 2)
+                                                                ဒုတိယအကြိမ်
+                                                                @else
+                                                                ထပ်တိုး
+                                                                @endif
+                                                            </td>
+                                                            <td>{{en2mmNumber(\Carbon\Carbon::parse($result->construction_date_from)->format('d-m-Y'))}}</td>
+                                                            <td>{{en2mmNumber(\Carbon\Carbon::parse($result->construction_date_to)->format('d-m-Y'))}}</td>
+                                                            @if($result->ConstructionYear !=null && $result->ConstructionMonth !=null && $result->ConstructionDay !=null)
+                                                                <td>{{en2mmNumber($result->ConstructionYear)}}နှစ် {{en2mmNumber($result->ConstructionMonth)}}လ {{en2mmNumber($result->ConstructionDay)}}ရက်</td>
+                                                            @elseif($result->ConstructionYear !=null && $result->ConstructionMonth !=null && $result->ConstructionDay ==null)
+                                                                <td>{{en2mmNumber($result->ConstructionYear)}}နှစ် {{en2mmNumber($result->ConstructionMonth)}}လ </td>
+                                                            @elseif($result->ConstructionYear !=null && $result->ConstructionMonth ==null && $result->ConstructionDay !=null)
+                                                                <td>{{en2mmNumber($result->InvYConstructionYear)}}နှစ် {{en2mmNumber($result->ConstructionDay)}}ရက်</td>
+                                                            @elseif($result->ConstructionYear ==null && $result->ConstructionMonth !=null && $result->ConstructionDay !=null)
+                                                                <td> {{en2mmNumber($result->ConstructionYear)}}လ {{en2mmNumber($result->ConstructionDay)}}ရက်</td>
+                                                            @elseif($result->ConstructionYear !=null && $result->ConstructionMonth ==null && $result->ConstructionDay ==null)
+                                                                <td>{{en2mmNumber($result->ConstructionYear)}}နှစ် </td>
+                                                            @elseif($result->ConstructionYear ==null && $result->ConstructionMonth !=null && $result->ConstructionDay ==null)
+                                                                <td>{{en2mmNumber($result->ConstructionYear)}}လ </td>
+                                                        @endif
 
-														</tr>
-													@endforeach
-												</tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>	
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>	
 
-							<div class="col-md-12 mt-3">
-									<b>ဒါရိုက်တာစာရင်း</b>
-									<br>
-								<div class="form-group mt-3">
-									<div class="row">
-										<div class="col-sm-12">
-											<table class="table table-bordered text-center">
-												<thead>
-													<tr>
-														<th>
-															အမည်
-														</th>                            
-														<th>
-															ဖုန်းနံပါတ်
-														</th>
-														<th>
-															အီးမေးလ်လိပ်စာ
-														</th>
-														<th>
-															ပြည်တွင်း/ပြည်ပလိပ်စာ
-														</th>
-													</tr>
-												</thead>
-												<tbody>
-													@foreach ($directors as $result)
-														<tr>
-															<td>{{$result->name}}</td>
-															<td>{{$result->phone}}</td>
-															<td>{{$result->email}}</td>
-															<td>{{$result->address}}</td>
-														</tr>
-													@endforeach
-												</tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>
+                            <div class="col-md-12 mt-3">
+                                    <b>ဒါရိုက်တာစာရင်း</b>
+                                    <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            အမည်
+                                                        </th>                            
+                                                        <th>
+                                                            ဖုန်းနံပါတ်
+                                                        </th>
+                                                        <th>
+                                                            အီးမေးလ်လိပ်စာ
+                                                        </th>
+                                                        <th>
+                                                            ပြည်တွင်း/ပြည်ပလိပ်စာ
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($directors as $result)
+                                                        <tr>
+                                                            <td>{{$result->name}}</td>
+                                                            <td>{{$result->phone}}</td>
+                                                            <td>{{$result->email}}</td>
+                                                            <td>{{$result->address}}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-							<div class="col-md-12 mt-3">
-								<b>အစုရှယ်ယာရှင်</b>
-								<br>
-								<div class="form-group mt-3">
-									<div class="row">
-										<div class="col-sm-12">
-											<table class="table table-bordered  text-center" >
-												<thead>
-													<tr>													
-														<th>
-															ရင်းနှီးမြှုပ်နံသူအမျိုးအစား:
-														</th>
-														<th>
-															ရှယ်ယာရှင်အမည်
-														</th>
-														<th>
-															တစ်စုနှုန်းထားတစ်စုနှုန်းထား
-														</th>
-														<th>
-															ရှယ်ယာအချိုး
-														<th>
-															စုစုပေါင်းတန်ဖိုး(အမေရိကန်ဒေါ်လာ)
-														</th>
-														<th>
-															စုစုပေါင်းတန်ဖိုး(ကျပ်)
-														</th>			
-														<th>လုပ်ဆောင်ချက်</th>		
-													</tr>
-												</thead>
-												<tbody class="shareHolderTable">
-													@foreach ($shareHolders as $result)
-														<tr>
-															<td>{{$result->type}}</td>
-															<td>@if($result->type == 'Company')
-																{{$result->CompanyName}}
-																@elseif($result->type == 'Individual')
-																{{$result->name}}
-																@else
-																{{$result->GovernmentName}}
-																@endif
-															</td>
-															<td>{{$result->qty}}</td>
-															<td>{{$result->ratio}}</td>
-															<td>{{$result->rate}}</td>
-															<td>{{$result->rateMMK}}</td>
-															<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="{{$result->id}}"  data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button></td>
-														</tr>
-													@endforeach
-												</tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>
+                            <div class="col-md-12 mt-3">
+                                <b>အစုရှယ်ယာရှင်</b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered  text-center" >
+                                                <thead>
+                                                    <tr>													
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နံသူအမျိုးအစား:
+                                                        </th>
+                                                        <th>
+                                                            ရှယ်ယာရှင်အမည်
+                                                        </th>
+                                                        <th>
+                                                            တစ်စုနှုန်းထားတစ်စုနှုန်းထား
+                                                        </th>
+                                                        <th>
+                                                            ရှယ်ယာအချိုး
+                                                        <th>
+                                                            စုစုပေါင်းတန်ဖိုး(အမေရိကန်ဒေါ်လာ)
+                                                        </th>
+                                                        <th>
+                                                            စုစုပေါင်းတန်ဖိုး(ကျပ်)
+                                                        </th>			
+                                                        <th>လုပ်ဆောင်ချက်</th>		
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="shareHolderTable">
+                                                    @foreach ($shareHolders as $result)
+                                                        <tr>
+                                                            <td>{{$result->type}}</td>
+                                                            <td>@if($result->type == 'Company')
+                                                                {{$result->CompanyName}}
+                                                                @elseif($result->type == 'Individual')
+                                                                {{$result->name}}
+                                                                @else
+                                                                {{$result->GovernmentName}}
+                                                                @endif
+                                                            </td>
+                                                            <td>{{$result->qty}}</td>
+                                                            <td>{{$result->ratio}}</td>
+                                                            <td>{{$result->rate}}</td>
+                                                            <td>{{$result->rateMMK}}</td>
+                                                            <td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="{{$result->id}}"  data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button></td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-						</div>
-					</div>
-				</div>
+                        </div>
+                    </div>
+                </div>
 
-				<div id="capital" class="tabcontent" >
-					<div class=" mb-5">
-						<h3 class="text-center">
-							<span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span>
-							<span class="eng">Capital</span>
-						</h3>
-						<h5 class="my-4">
-							<span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
-							<span class="eng">Capital Contribution</span>
-						</h5>
-						<div class="row mt-3">
-							<div class="col-6 row">
-								<div class="col-10">
-									<fieldset class="form-group">
-										<label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း)
-											</span><span class="eng">Total Investment Amount (In Million)</span>
-										</label>
+                <div id="capital" class="tabcontent" >
+                    <div class=" mb-5">
+                        <h3 class="text-center">
+                            <span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span>
+                            <span class="eng">Capital</span>
+                        </h3>
+                        <h5 class="my-4">
+                            <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
+                            <span class="eng">Capital Contribution</span>
+                        </h5>
+                        <div class="row mt-3">
+                            <div class="col-6 row">
+                                <div class="col-10">
+                                    <fieldset class="form-group">
+                                        <label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း)
+                                            </span><span class="eng">Total Investment Amount (In Million)</span>
+                                        </label>
 
-										<input type="text" class="form-control mt-2" min="0"
-											name="TotalInvestmentAmount" value="{{ $profile->capital->TotalInvestmentAmount }}"
-											{{ $profile->status == 1 ? 'disabled' : '' }}>
-									</fieldset>
-								</div>
-								<div class="col-2 align-self-end">
-									<select class="form-control mt-2" name="total_currency_id"
-										{{ $profile->status == 1 ? 'disabled' : '' }}>
-										@foreach ($currencies as $currency)
-											<option value="{{ $currency->id }}"
-												{{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
-												{{ $currency->type }}</option>
-										@endforeach
-									</select>
-								</div>
-							</div>
-						</div>
-						<div class="row mt-2">
-							<div class="col-6 row">
-								<div class="col-10">
-									<fieldset class="form-group">
-										<label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
-											</span><span class="eng">Foreign Capital Amount (In Million)</span>
-										</label>
+                                        <input type="text" class="form-control mt-2" min="0"
+                                            name="TotalInvestmentAmount" value="{{ $profile->capital->TotalInvestmentAmount }}"
+                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    </fieldset>
+                                </div>
+                                <div class="col-2 align-self-end">
+                                    <select class="form-control mt-2" name="total_currency_id"
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        @foreach ($currencies as $currency)
+                                            <option value="{{ $currency->id }}"
+                                                {{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
+                                                {{ $currency->type }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6 row">
+                                <div class="col-10">
+                                    <fieldset class="form-group">
+                                        <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
+                                            </span><span class="eng">Foreign Capital Amount (In Million)</span>
+                                        </label>
 
-										<input type="text" class="form-control mt-2" min="0"
-											name="ForeignCapitalAmount" value="{{ $profile->capital->ForeignCapitalAmount }}"
-											{{ $profile->status == 1 ? 'disabled' : '' }}>
-									</fieldset>
-								</div>
-								<div class="col-2 align-self-end">
-									<select class="form-control mt-2" name="foreign_currency_id"
-										{{ $profile->status == 1 ? 'disabled' : '' }}>
-										@foreach ($currencies as $currency)
-											<option value="{{ $currency->id }}"
-												{{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
-												{{ $currency->type }}</option>
-										@endforeach
-									</select>
-								</div>
-							</div>
+                                        <input type="text" class="form-control mt-2" min="0"
+                                            name="ForeignCapitalAmount" value="{{ $profile->capital->ForeignCapitalAmount }}"
+                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    </fieldset>
+                                </div>
+                                <div class="col-2 align-self-end">
+                                    <select class="form-control mt-2" name="foreign_currency_id"
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        @foreach ($currencies as $currency)
+                                            <option value="{{ $currency->id }}"
+                                                {{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
+                                                {{ $currency->type }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
 
-							<div class="col-6 row">
-								<div class="col-10">
-									<fieldset class="form-group">
-										<label><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
-											</span><span class="eng">Local Capital Amount (In Million)</span>
-										</label>
+                            <div class="col-6 row">
+                                <div class="col-10">
+                                    <fieldset class="form-group">
+                                        <label><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
+                                            </span><span class="eng">Local Capital Amount (In Million)</span>
+                                        </label>
 
-										<input type="text" class="form-control mt-2" min="0"
-											name="LocalCapitalAmount" value="{{ $profile->capital->LocalCapitalAmount }}"
-											{{ $profile->status == 1 ? 'disabled' : '' }}>
-									</fieldset>
-								</div>
-								<div class="col-2 align-self-end">
-									<select class="form-control mt-2" name="local_currency_id"
-										{{ $profile->status == 1 ? 'disabled' : '' }}>
-										@foreach ($currencies as $currency)
-											<option value="{{ $currency->id }}"
-												{{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
-												{{ $currency->type }}</option>
-										@endforeach
-									</select>
-								</div>
-							</div>
-						</div>
+                                        <input type="text" class="form-control mt-2" min="0"
+                                            name="LocalCapitalAmount" value="{{ $profile->capital->LocalCapitalAmount }}"
+                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    </fieldset>
+                                </div>
+                                <div class="col-2 align-self-end">
+                                    <select class="form-control mt-2" name="local_currency_id"
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        @foreach ($currencies as $currency)
+                                            <option value="{{ $currency->id }}"
+                                                {{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
+                                                {{ $currency->type }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
 
-						<div class="row mt-3">
-							<div class="col-md-12">
-								<h6> <b> <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယား </span> <span class="eng">Detail list of Capital to be contributed (Cash) </span> </b> </h6>
-								<table class="table table-bordered text-center mt-3"  >
-									<thead>
-										<tr>													
-											<th rowspan="2" style="width: 20%">
-											
-											</th>
-											<th rowspan="1" colspan="1"  style="width: 40%">
-												<span class="mm">ပြည်တွင်း ငွေကြေးထည့်ဝင်မှု</span> <span class="eng">Local Capital	</span>
-											</th>
-											<th rowspan="1" colspan="1"  style="width: 40%">
-												<span class="mm">ပြည်ပ ငွေကြေးထည့်ဝင်မှု</span> <span class="eng">Foreign Capital</span>
-											</th>	
-																							
-										</tr>
-										<tr>
-											<th colspan="1" >
-												<span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="eng">Amount (In Millions)</span>
-											</th>
-											<th colspan="1">
-												<span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="eng">Amount (In Millions)</span>
-											</th>	
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td> <span class="mm">ငွေသား </span> <span class="eng">Cash</span> </td>
-											<td class="d-flex" >
-												<input type="number" name="cashLocal" class="form-control me-2" step="any" min="0"   value="{{ $profile->capital->cashLocal }}" disabled>
-												<select class="form-control currencyCapital" style="width: 30%"disabled>
-														@foreach ($currencies as $currency)
-															<option value="{{$currency->id}}" {{2 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
-														@endforeach
-													</select>
-											</td>
-											<td  >
-												<div class="d-flex">
-													<input type="number" name="cashForeign" class="form-control me-2" step="any" min="0"   value="{{ $profile->capital->cashForeign }}" disabled>
-													<select class="form-control currencyCapital" style="width: 30%"  disabled>
-															@foreach ($currencies as $currency)
-																<option value="{{$currency->id}}" {{1 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
-															@endforeach
-													</select>
-												</div>
-											</td>
-										</tr>
-										<tr>
-											<td> <span class="mm">ချေးငွေ</span> <span class="eng">Loan</span></td>
-											<td class="d-flex" >
-												<input type="number" name="loanLocal" class="form-control me-2" step="any" min="0" value="{{ $profile->capital->loanLocal }}" disabled>
-												<select class="form-control currencyCapital" style="width: 30%"  disabled>
-														@foreach ($currencies as $currency)
-															<option value="{{$currency->id}}" {{2 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
-														@endforeach
-													</select>
-											</td>
-											<td  >
-												<div class="d-flex">
-													<input type="number" name="loanForeign" class="form-control me-2" step="any" min="0"  value="{{ $profile->capital->loanForeign }}" disabled>
-													<select class="form-control currencyCapital" style="width: 30%"  disabled>
-															@foreach ($currencies as $currency)
-																<option value="{{$currency->id}}" {{1 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
-															@endforeach
-													</select>
-												</div>
-											</td>
-										</tr>
-								
-									</tbody>
-								</table>
-							</div>
-						</div>
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <h6> <b> <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယား </span> <span class="eng">Detail list of Capital to be contributed (Cash) </span> </b> </h6>
+                                <table class="table table-bordered text-center mt-3"  >
+                                    <thead>
+                                        <tr>													
+                                            <th rowspan="2" style="width: 20%">
+                                            
+                                            </th>
+                                            <th rowspan="1" colspan="1"  style="width: 40%">
+                                                <span class="mm">ပြည်တွင်း ငွေကြေးထည့်ဝင်မှု</span> <span class="eng">Local Capital	</span>
+                                            </th>
+                                            <th rowspan="1" colspan="1"  style="width: 40%">
+                                                <span class="mm">ပြည်ပ ငွေကြေးထည့်ဝင်မှု</span> <span class="eng">Foreign Capital</span>
+                                            </th>	
+                                                                                            
+                                        </tr>
+                                        <tr>
+                                            <th colspan="1" >
+                                                <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="eng">Amount (In Millions)</span>
+                                            </th>
+                                            <th colspan="1">
+                                                <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="eng">Amount (In Millions)</span>
+                                            </th>	
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td> <span class="mm">ငွေသား </span> <span class="eng">Cash</span> </td>
+                                            <td class="d-flex" >
+                                                <input type="number" name="cashLocal" class="form-control me-2" step="any" min="0"   value="{{ $profile->capital->cashLocal }}" disabled>
+                                                <select class="form-control currencyCapital" style="width: 30%"disabled>
+                                                        @foreach ($currencies as $currency)
+                                                            <option value="{{$currency->id}}" {{2 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+                                                        @endforeach
+                                                    </select>
+                                            </td>
+                                            <td  >
+                                                <div class="d-flex">
+                                                    <input type="number" name="cashForeign" class="form-control me-2" step="any" min="0"   value="{{ $profile->capital->cashForeign }}" disabled>
+                                                    <select class="form-control currencyCapital" style="width: 30%"  disabled>
+                                                            @foreach ($currencies as $currency)
+                                                                <option value="{{$currency->id}}" {{1 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+                                                            @endforeach
+                                                    </select>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">ချေးငွေ</span> <span class="eng">Loan</span></td>
+                                            <td class="d-flex" >
+                                                <input type="number" name="loanLocal" class="form-control me-2" step="any" min="0" value="{{ $profile->capital->loanLocal }}" disabled>
+                                                <select class="form-control currencyCapital" style="width: 30%"  disabled>
+                                                        @foreach ($currencies as $currency)
+                                                            <option value="{{$currency->id}}" {{2 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+                                                        @endforeach
+                                                    </select>
+                                            </td>
+                                            <td  >
+                                                <div class="d-flex">
+                                                    <input type="number" name="loanForeign" class="form-control me-2" step="any" min="0"  value="{{ $profile->capital->loanForeign }}" disabled>
+                                                    <select class="form-control currencyCapital" style="width: 30%"  disabled>
+                                                            @foreach ($currencies as $currency)
+                                                                <option value="{{$currency->id}}" {{1 == $currency->id ? 'selected':''}}>{{$currency->type}}</option>
+                                                            @endforeach
+                                                    </select>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
-						<div class="row mt-3">
-							<div class="col-md-12">
-								<h6> <b> ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</b> </h6>
-								<table class="table table-bordered text-center mt-3"  >
-									<thead>
-										<tr>
-											<th style="width: 50%">
-												<span class="mm">အမျိုးအစား</span> <span
-													class="eng">Categories</span>
-											</th>
-											<th style="width: 25%">
-												<span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
-													class="eng">Total Amount in Myanmar Kyat</span>
-											</th>
-											<th style="width: 25%">
-												<span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
-													class="eng">Total USD Amount</span>
-											</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td> ငွေသား </td>
-											<td>{{ $profile->capital->cashMMK}}</td>
-											<td>{{ $profile->capital->cashUSD }}</td>
-										</tr>
-										<tr>
-											<td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
-											<td>{{ $profile->capital->machineMMK }}</td>
-											<td>{{ $profile->capital->machineUSD }}</td>
-										</tr>
-										<tr>
-											<td> ကုန်ကြမ်းပစ္စည်းများ</td>
-											<td>{{ $profile->capital->rawMMK }}</td>
-											<td>{{ $profile->capital->rawUSD }}</td>
-										</tr>
-										<tr>
-											<td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
-											<td>{{ $profile->capital->constructionMMK }}</td>
-											<td>{{ $profile->capital->constructionUSD }}</td>
-										</tr>
-										<tr>
-											<td> စက်တပ်ယာဉ်များ </td>
-											<td>{{ $profile->capital->vehicleMMK }}</td>
-											<td>{{ $profile->capital->vehicleUSD }}</td>
-										</tr>
-										<tr>
-											<td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
-											<td>{{ $profile->capital->buildingMMK }}</td>
-											<td>{{ $profile->capital->buildingUSD }}</td>
-										</tr>
-										<tr>
-											<td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
-											<td>{{ $profile->capital->furnitureMMK }}</td>
-											<td>{{ $profile->capital->furnitureUSD }}</td>
-										</tr>
-										<tr>
-											<td> တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့်  စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
-											<td>{{ $profile->capital->intellectualUSD }}</td>
-											<td>{{ $profile->capital->intellectualMMK }}</td>
-											</td>
-										</tr>
-										@if($profile->other_capital !=null)
-											@foreach ($profile->other_capital as $result)
-											<tr>
-												<td>{{$result->description}} </td>
-												<td>{{$result->otherMMK}}</td>
-												<td>{{$result->otherUSD}}</td>
-											</tr>
-											@endforeach
-										@endif
-										<tr>
-											<td>စုစုပေါင်းတန်ဖိုး</td>
-											<td>{{ $profile->capital->totalMMK }}</td>
-											<td>{{ $profile->capital->totalUSD }}</td>
-										</tr>
-									</tbody>
-								</table>
-							</div>
-						</div>
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <h6> <b> ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</b> </h6>
+                                <table class="table table-bordered text-center mt-3"  >
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 50%">
+                                                <span class="mm">အမျိုးအစား</span> <span
+                                                    class="eng">Categories</span>
+                                            </th>
+                                            <th style="width: 25%">
+                                                <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
+                                                    class="eng">Total Amount in Myanmar Kyat</span>
+                                            </th>
+                                            <th style="width: 25%">
+                                                <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
+                                                    class="eng">Total USD Amount</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td> ငွေသား </td>
+                                            <td>{{ $profile->capital->cashMMK}}</td>
+                                            <td>{{ $profile->capital->cashUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
+                                            <td>{{ $profile->capital->machineMMK }}</td>
+                                            <td>{{ $profile->capital->machineUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> ကုန်ကြမ်းပစ္စည်းများ</td>
+                                            <td>{{ $profile->capital->rawMMK }}</td>
+                                            <td>{{ $profile->capital->rawUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
+                                            <td>{{ $profile->capital->constructionMMK }}</td>
+                                            <td>{{ $profile->capital->constructionUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> စက်တပ်ယာဉ်များ </td>
+                                            <td>{{ $profile->capital->vehicleMMK }}</td>
+                                            <td>{{ $profile->capital->vehicleUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
+                                            <td>{{ $profile->capital->buildingMMK }}</td>
+                                            <td>{{ $profile->capital->buildingUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
+                                            <td>{{ $profile->capital->furnitureMMK }}</td>
+                                            <td>{{ $profile->capital->furnitureUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့်  စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
+                                            <td>{{ $profile->capital->intellectualUSD }}</td>
+                                            <td>{{ $profile->capital->intellectualMMK }}</td>
+                                            </td>
+                                        </tr>
+                                        @if($profile->other_capital !=null)
+                                            @foreach ($profile->other_capital as $result)
+                                            <tr>
+                                                <td>{{$result->description}} </td>
+                                                <td>{{$result->otherMMK}}</td>
+                                                <td>{{$result->otherUSD}}</td>
+                                            </tr>
+                                            @endforeach
+                                        @endif
+                                        <tr>
+                                            <td>စုစုပေါင်းတန်ဖိုး</td>
+                                            <td>{{ $profile->capital->totalMMK }}</td>
+                                            <td>{{ $profile->capital->totalUSD }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
-						<div class="row">
-							<div class="col-md-12 mt-3">
-								<b>	ချေးငွေဆိုင်ရာအချက်အလက်	</b>
-								<br>
-								<div class="form-group mt-3">
-									<div class="row">
-										<div class="col-sm-12">
-											<table class="table table-bordered text-center"  >
-												<thead>
-													<tr>													
-														<th>
-															ချေးငွေအမျိုးအစား
-														</th>
-														<th>
-															ပြည်တွင်း/ပြည်ပချေးငွေ
-														</th>
-														<th>
-															ချေးယူမည့်အဖွဲ့အစည်း
-														</th>
-														<th>
-															ချေးငွေပမာဏ
-														</th>
-														<th>
-															အတိုးနှုန်း
-														</th>
-														<th>
-															ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ်
-														</th>												
-													</tr>
-												</thead>
-												<tbody>
-													@foreach ($profile->loan as $result)
-														<tr>
-															<td>{{$result->loan_type->name}}</td>
-															<td>{{$result->LoanInfo}}</td>
-															<td>{{$result->LoanOrganization}}</td>
-															<td>{{$result->LoanAmount}}</td>
-															<td>{{$result->interest}}</td>
+                        <div class="row">
+                            <div class="col-md-12 mt-3">
+                                <b>	ချေးငွေဆိုင်ရာအချက်အလက်	</b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center"  >
+                                                <thead>
+                                                    <tr>													
+                                                        <th>
+                                                            ချေးငွေအမျိုးအစား
+                                                        </th>
+                                                        <th>
+                                                            ပြည်တွင်း/ပြည်ပချေးငွေ
+                                                        </th>
+                                                        <th>
+                                                            ချေးယူမည့်အဖွဲ့အစည်း
+                                                        </th>
+                                                        <th>
+                                                            ချေးငွေပမာဏ
+                                                        </th>
+                                                        <th>
+                                                            အတိုးနှုန်း
+                                                        </th>
+                                                        <th>
+                                                            ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ်
+                                                        </th>												
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($profile->loan as $result)
+                                                        <tr>
+                                                            <td>{{$result->loan_type->name}}</td>
+                                                            <td>{{$result->LoanInfo}}</td>
+                                                            <td>{{$result->LoanOrganization}}</td>
+                                                            <td>{{$result->LoanAmount}}</td>
+                                                            <td>{{$result->interest}}</td>
 
-															<td>@if($result->LoanAttah != null)
-																<a href="{{$result->LoanAttah}}" class="btn btn-info btn-info">View</a>
-																@else
-																-
-																@endif
-															</td>
-														</tr>
-													@endforeach
-												</tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
+                                                            <td>@if($result->LoanAttah != null)
+                                                                <a href="{{$result->LoanAttah}}" class="btn btn-info btn-info">View</a>
+                                                                @else
+                                                                -
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-						<div class="row">
-							<div class="col-md-12 mt-3">
-								<b><span class=""> နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ</span></b>
-								<br>
-								<div class="form-group">
-									<div class="row mt-2">
-										<div class="col-sm-12">
-											<table class="table table-bordered text-center"  >
-												<thead>
-													<tr>
-														<th>
-															အကြောင်းအရာ
-														</th>													
-														<th>
-															နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)						
-														</th>
-														<th>
-														နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)									
-															
-														</th>
-														<th>
-															နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း	
-														</th>													
-													</tr>
-												</thead>
-												<tbody>
-													@foreach ($profile->capital_brought as $result)
-													<tr>
-														<td>
-															@if($result->type == 0)
-															မူလ
-															@else
-															ထပ်တိုး
-															@endif
-														</td>
-														<td>
-															{{\Carbon\Carbon::parse($result->CapitalBroughtDateFrom)->format('d-m-Y')}} 
-														</td>
-														<td>
-															{{\Carbon\Carbon::parse($result->CapitalBroughtDateTo)->format('d-m-Y')}} 
-														</td>
-														<td>
-															@if($result->capital_brought_year != 0 && $result->capital_brought_month != 0)
-																{{$result->capital_brought_year}}နှစ် {{$result->capital_brought_month}}လ
-															@elseif($result->capital_brought_year == 0 && $result->capital_brought_month != 0)
-															{{$result->capital_brought_month}}လ
-															@else
-															{{$result->capital_brought_year}}နှစ်
-															@endif
-														</td>
-													</tr>
-												@endforeach
-												</tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
+                        <div class="row">
+                            <div class="col-md-12 mt-3">
+                                <b><span class=""> နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ</span></b>
+                                <br>
+                                <div class="form-group">
+                                    <div class="row mt-2">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center"  >
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            အကြောင်းအရာ
+                                                        </th>													
+                                                        <th>
+                                                            နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)						
+                                                        </th>
+                                                        <th>
+                                                        နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)									
+                                                            
+                                                        </th>
+                                                        <th>
+                                                            နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း	
+                                                        </th>													
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($profile->capital_brought as $result)
+                                                    <tr>
+                                                        <td>
+                                                            @if($result->type == 0)
+                                                            မူလ
+                                                            @else
+                                                            ထပ်တိုး
+                                                            @endif
+                                                        </td>
+                                                        <td>
+                                                            {{\Carbon\Carbon::parse($result->CapitalBroughtDateFrom)->format('d-m-Y')}} 
+                                                        </td>
+                                                        <td>
+                                                            {{\Carbon\Carbon::parse($result->CapitalBroughtDateTo)->format('d-m-Y')}} 
+                                                        </td>
+                                                        <td>
+                                                            @if($result->capital_brought_year != 0 && $result->capital_brought_month != 0)
+                                                                {{$result->capital_brought_year}}နှစ် {{$result->capital_brought_month}}လ
+                                                            @elseif($result->capital_brought_year == 0 && $result->capital_brought_month != 0)
+                                                            {{$result->capital_brought_month}}လ
+                                                            @else
+                                                            {{$result->capital_brought_year}}နှစ်
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-						{{-- <div class="row">
-							<div class="col-md-12 mt-3">
-								<b>ပေးပို့သူအချက်အလက်</b>
-								<br>
-								<div class="form-group mt-3">
-									<div class="row">
-										<div class="col-sm-12">
-											<table class="table table-bordered text-center"  >
-												<thead>
-													<tr>													
-														<th class="sorting" >
-															ပေးပို့သူအမျိုးအစား
-														</th>
-														<th class="sorting" >
-															အမည်
-														</th>
-														<th class="sorting" >
-															ပမာဏ(အမေရိကန်ဒေါ်လာ)
-														</th>
-																							
-													</tr>
-												</thead>
-												<tbody >
-													@foreach ($capitalTransfer as $result)
-														<tr>
-															<td>{{$result->TransfereeType}}</td>
-															<td>{{$result->TransfereeName}}</td>
-															<td>{{$result->AmountUSD}}</td>
-														</tr>
-													@endforeach
-												</tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div> --}}
-						
-						<div>
-							<p class="text-danger">
-								<span class="eng">Have you ever invested before?</span>
-								<span class="mm">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</span>
-							</p>
-							<div class="form-check form-check-inline ms-2">
-								<input class="form-check-input" type="radio" name="reinvest" id="reinvestYes"
-									value="1" {{ $reinvest != 0 ? 'checked' : '' }} disabled>
-								<label class="form-check-label" for="reinvestYes">
-									Yes
-								</label>
-							</div>
-							<div class="form-check form-check-inline ms-2">
-								<input class="form-check-input" type="radio" name="reinvest" id="reinvestNo"
-									value="0" {{ $reinvest == 0 ? 'checked' : '' }} disabled>
-								<label class="form-check-label" for="reinvestNo">
-									No
-								</label>
-							</div>
-						</div>
+                        {{-- <div class="row">
+                            <div class="col-md-12 mt-3">
+                                <b>ပေးပို့သူအချက်အလက်</b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center"  >
+                                                <thead>
+                                                    <tr>													
+                                                        <th class="sorting" >
+                                                            ပေးပို့သူအမျိုးအစား
+                                                        </th>
+                                                        <th class="sorting" >
+                                                            အမည်
+                                                        </th>
+                                                        <th class="sorting" >
+                                                            ပမာဏ(အမေရိကန်ဒေါ်လာ)
+                                                        </th>
+                                                                                            
+                                                    </tr>
+                                                </thead>
+                                                <tbody >
+                                                    @foreach ($capitalTransfer as $result)
+                                                        <tr>
+                                                            <td>{{$result->TransfereeType}}</td>
+                                                            <td>{{$result->TransfereeName}}</td>
+                                                            <td>{{$result->AmountUSD}}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> --}}
+                        
+                        <div>
+                            <p class="text-danger">
+                                <span class="eng">Have you ever invested before?</span>
+                                <span class="mm">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</span>
+                            </p>
+                            <div class="form-check form-check-inline ms-2">
+                                <input class="form-check-input" type="radio" name="reinvest" id="reinvestYes"
+                                    value="1" {{ $reinvest != 0 ? 'checked' : '' }} disabled>
+                                <label class="form-check-label" for="reinvestYes">
+                                    Yes
+                                </label>
+                            </div>
+                            <div class="form-check form-check-inline ms-2">
+                                <input class="form-check-input" type="radio" name="reinvest" id="reinvestNo"
+                                    value="0" {{ $reinvest == 0 ? 'checked' : '' }} disabled>
+                                <label class="form-check-label" for="reinvestNo">
+                                    No
+                                </label>
+                            </div>
+                        </div>
 
-						<div class="mt-2 {{$reinvest != 0 ? '':'d-none'}}" id="reinvestDiv">
+                        <div class="mt-2 {{$reinvest != 0 ? '':'d-none'}}" id="reinvestDiv">
 
-							<table class="table table-bordered text-center">
-								<thead>
-									<tr>
-										<th>အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</th>
-										<th>ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</th>
-										<th>ဘဏ္ဍာနှစ် (မှ-အထိ)</th>
-										<th>ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</th>
-										<th></th>
-									</tr>
-								</thead>
-								<tbody>
-									@foreach($reinvests as $val)
-										<tr>
-											<td>{{$val->BudgetYear}}</td>
-											<td>{{$val->ReinvestBudgetYear}}</td>
-											<td>{{$val->FromDate}} - {{$val->ToDate}}</td>
-											<td>{{$val->Profit}} $</td>
-										</tr>
-									@endforeach
-								</tbody>
-							</table>
+                            <table class="table table-bordered text-center">
+                                <thead>
+                                    <tr>
+                                        <th>အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</th>
+                                        <th>ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</th>
+                                        <th>ဘဏ္ဍာနှစ် (မှ-အထိ)</th>
+                                        <th>ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($reinvests as $val)
+                                        <tr>
+                                            <td>{{$val->BudgetYear}}</td>
+                                            <td>{{$val->ReinvestBudgetYear}}</td>
+                                            <td>{{$val->FromDate}} - {{$val->ToDate}}</td>
+                                            <td>{{$val->Profit}} $</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
 
-						</div>
+                        </div>
 
-					</div>
-				</div>
+                    </div>
+                </div>
 
-				<div id="land" class="tabcontent" >
-					<div class="mb-5">
-						<h3 class="text-center my-4">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လုပ်ငန်းတည်နေရာ)</h3>
-						<table class="table table-bordered nowrap text-center" id="landTable" style="width: 100%; overflow-x: scroll">
-							<thead>
-								<tr>
-									<td width="10%" rowspan="2" style="text-align:center;font-weight:bold;">
-										Action
-									</td>
-									<td colspan="2" style="text-align:center;font-weight:bold">
-										Period of land grant validity
-									</td>
-									<td rowspan="2" style="text-align:center;font-weight:bold;">
-										Detail Address
-									</td>
-									<td rowspan="2" style="text-align:center;font-weight:bold;">
-										Land Area(Acres)
-									</td>
-									<td rowspan="2" style="text-align:center;font-weight:bold;">
-										Lease Price
-									</td>
-								</tr>
-								<tr>
-									<td style="text-align:center;font-weight:bold;width:20%">
-										Start Date
-									</td>
-									<td style="text-align:center;font-weight:bold;width:20%">End Date</td>
-								</tr>
-							</thead>
-							<tbody>
-								@foreach($proposalLands as $val)
-									<tr>
-										<td>
-											<button class="btn btn-info btn-sm" type="button" value="{{$val->id}}" id="viewLandBtn"><i class="fas fa-clipboard"></i></button>
-										</td>
-										<td>{{Carbon\Carbon::parse($val->leaseStartDate)->format('d M Y')}}</td>
-										<td>{{Carbon\Carbon::parse($val->leaseEndDate)->format('d M Y')}}</td>
-										<td>{{$val->DetailAddress}}</td>
-										<td>{{$val->landAreaAcres}}</td>
-										<td>{{$val->leasePriceOneYear}}{{$val->leasePriceOneMonth}}{{$val->leasePriceOneYear ? 'per one year':'per one month'}}</td>
-									</tr>
-								@endforeach
-							</tbody>
-						</table>
+                <div id="land" class="tabcontent" >
+                    <div class="mb-5">
+                        <h3 class="text-center my-4">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လုပ်ငန်းတည်နေရာ)</h3>
+                        <table class="table table-bordered nowrap text-center" id="landTable" style="width: 100%; overflow-x: scroll">
+                            <thead>
+                                <tr>
+                                    <td width="10%" rowspan="2" style="text-align:center;font-weight:bold;">
+                                        Action
+                                    </td>
+                                    <td colspan="2" style="text-align:center;font-weight:bold">
+                                        Period of land grant validity
+                                    </td>
+                                    <td rowspan="2" style="text-align:center;font-weight:bold;">
+                                        Detail Address
+                                    </td>
+                                    <td rowspan="2" style="text-align:center;font-weight:bold;">
+                                        Land Area(Acres)
+                                    </td>
+                                    <td rowspan="2" style="text-align:center;font-weight:bold;">
+                                        Lease Price
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="text-align:center;font-weight:bold;width:20%">
+                                        Start Date
+                                    </td>
+                                    <td style="text-align:center;font-weight:bold;width:20%">End Date</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($proposalLands as $val)
+                                    <tr>
+                                        <td>
+                                            <button class="btn btn-info btn-sm" type="button" value="{{$val->id}}" id="viewLandBtn"><i class="fas fa-clipboard"></i></button>
+                                        </td>
+                                        <td>{{Carbon\Carbon::parse($val->leaseStartDate)->format('d M Y')}}</td>
+                                        <td>{{Carbon\Carbon::parse($val->leaseEndDate)->format('d M Y')}}</td>
+                                        <td>{{$val->DetailAddress}}</td>
+                                        <td>{{$val->landAreaAcres}}</td>
+                                        <td>{{$val->leasePriceOneYear}}{{$val->leasePriceOneMonth}}{{$val->leasePriceOneYear ? 'per one year':'per one month'}}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
 
-						<div class="row p-3" id="permitLandDiv">	  
-							<label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small></label>
-							<textarea name="permitLand" class="form-control mt-1" disabled>{{$profile->permit_land->LandName}}</textarea>
-							<small class="text-danger">ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</small>
-						</div>
+                        <div class="row p-3" id="permitLandDiv">	  
+                            <label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small></label>
+                            <textarea name="permitLand" class="form-control mt-1" disabled>{{$profile->permit_land->LandName}}</textarea>
+                            <small class="text-danger">ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</small>
+                        </div>
 
-					<div id="landDiv">
-						<div class="bg-green">
-							<span class="p-3 text-white">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသဆိုင်ရာ အသေးစိတ်အချက်အလက်</span>
-							<button type="button" id="cancelBtn" class="btn p-3" style="margin-left: 52%;"><i class="fa fa-times"></i> </button>
-						</div>
+                    <div id="landDiv">
+                        <div class="bg-green">
+                            <span class="p-3 text-white">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသဆိုင်ရာ အသေးစိတ်အချက်အလက်</span>
+                            <button type="button" id="cancelBtn" class="btn p-3" style="margin-left: 52%;"><i class="fa fa-times"></i> </button>
+                        </div>
 
-						<div class="p-4" style="border: 1px solid green;">
-							<ul id="landError">
-								
-							</ul>
+                        <div class="p-4" style="border: 1px solid green;">
+                            <ul id="landError">
+                                
+                            </ul>
 
-							<div class="row">
-								<h5>မြေပိုင်ရှင်</h5>
-								<div class="col-12">
-									<fieldset class="form-group">
-										<label >ပိုင်ရှင်အမျိုးအစား </label>
-											<select class="form-control landOwnerType mt-2" name="landOwnerType" @if($profile->status == 1) disabled @endif id="landOwnerType" disabled>	
-											@foreach($ownerTypes as $val) 
-												<option value="{{$val->id}}">{{$val->name}}</option>
-											@endforeach
-										</select>
-									</fieldset>
-								</div>
-							</div>
-							<div class="row mt-3 landIndividaul" id="LandInd">
-								<div class="col-12 ">
-									<fieldset class="form-group">
-									<label >မြေပိုင်ရှင်အမည်</label>
-									<input type="text" class="form-control mt-2" name="landIndName" id="landIndName" disabled>
-								</div>
-							</div>
+                            <div class="row">
+                                <h5>မြေပိုင်ရှင်</h5>
+                                <div class="col-12">
+                                    <fieldset class="form-group">
+                                        <label >ပိုင်ရှင်အမျိုးအစား </label>
+                                            <select class="form-control landOwnerType mt-2" name="landOwnerType" @if($profile->status == 1) disabled @endif id="landOwnerType" disabled>	
+                                            @foreach($ownerTypes as $val) 
+                                                <option value="{{$val->id}}">{{$val->name}}</option>
+                                            @endforeach
+                                        </select>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row mt-3 landIndividaul" id="LandInd">
+                                <div class="col-12 ">
+                                    <fieldset class="form-group">
+                                    <label >မြေပိုင်ရှင်အမည်</label>
+                                    <input type="text" class="form-control mt-2" name="landIndName" id="landIndName" disabled>
+                                </div>
+                            </div>
 
-							<div class="row landCompany mt-3" >
-								<div class="col-6 ">
-									<fieldset class="form-group">
-										<label >ကုမ္ပဏီအမည်</label>
-										<input type="text" class="form-control mt-2" name="landComName" id="landComName" disabled>
-									</fieldset>
-								</div>
-								<div class="col-6">
-									<fieldset class="form-group">
-										<label >ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</label>
-										<input type="text" class="form-control mt-2" name="landComReg" id="landComReg" disabled>
-									</fieldset>
-								</div>
-							</div>
+                            <div class="row landCompany mt-3" >
+                                <div class="col-6 ">
+                                    <fieldset class="form-group">
+                                        <label >ကုမ္ပဏီအမည်</label>
+                                        <input type="text" class="form-control mt-2" name="landComName" id="landComName" disabled>
+                                    </fieldset>
+                                </div>
+                                <div class="col-6">
+                                    <fieldset class="form-group">
+                                        <label >ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</label>
+                                        <input type="text" class="form-control mt-2" name="landComReg" id="landComReg" disabled>
+                                    </fieldset>
+                                </div>
+                            </div>
 
-							<div class="row landGov mt-3">
-								<div class="col-12">
-									<fieldset class="form-group">
-										<label >အစိုးရဌာနအမည်</label>
-										<input type="text" class="form-control mt-2" name="landGovName" id="landGovName" disabled>
-									</fieldset>
-								</div>
-							</div>
-							
-							<div class="row">
-								<div class="col-12 mt-3">
-									<fieldset class="form-group">
-										<label >နေရပ်လိပ်စာအသေးစိတ်  Detail Address</span></label> 
-										<br/>
-										<textarea class="form-control mt-2" name="landAddress" id="landIndAddress" disabled></textarea>
-									</fieldset>
-								</div>
-							</div>
+                            <div class="row landGov mt-3">
+                                <div class="col-12">
+                                    <fieldset class="form-group">
+                                        <label >အစိုးရဌာနအမည်</label>
+                                        <input type="text" class="form-control mt-2" name="landGovName" id="landGovName" disabled>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-12 mt-3">
+                                    <fieldset class="form-group">
+                                        <label >နေရပ်လိပ်စာအသေးစိတ်  Detail Address</span></label> 
+                                        <br/>
+                                        <textarea class="form-control mt-2" name="landAddress" id="landIndAddress" disabled></textarea>
+                                    </fieldset>
+                                </div>
+                            </div>
 
-							<div class="row landContact mt-3" >
-								<h6 ><span class="mm ">မြေ/အဆောက်အအုံနှင့်စပ်လျဉ်း၍ ဆက်သွယ်ရမည့် ပုဂ္ဂိုလ်</h6>
-								<div class="col-6">
-									<fieldset class="form-group">
-										<label >အမည်</label>
-										<input type="text" class="form-control mt-2" name="landContactName"   id="landContactName" disabled>
-									</fieldset>
-								</div>
-								<div class="col-6">
-									<fieldset class="form-group">
-										<label >ရာထူး</label>
-										<input type="text" class="form-control mt-2" name="landContactPosition" id="landContactPosition" disabled>
-									</fieldset>
-								</div>
-								<div class="col-6 mt-2">
-									<fieldset class="form-group">
-										<label >ဖုန်းနံပါတ်</label>
-										<input type="text" class="form-control mt-2" name="landContactPhone" id="landContactPhone" disabled>
-									</fieldset>
-								</div>
-								<div class="col-6 mt-2">
-									<fieldset class="form-group">
-										<label >အီးမေးလ်လိပ်စာ</label>
-										<input type="text" class="form-control mt-2" name="landContactEmail" id="landContactEmail" disabled>
-									</fieldset>
-								</div>
-							</div>
+                            <div class="row landContact mt-3" >
+                                <h6 ><span class="mm ">မြေ/အဆောက်အအုံနှင့်စပ်လျဉ်း၍ ဆက်သွယ်ရမည့် ပုဂ္ဂိုလ်</h6>
+                                <div class="col-6">
+                                    <fieldset class="form-group">
+                                        <label >အမည်</label>
+                                        <input type="text" class="form-control mt-2" name="landContactName"   id="landContactName" disabled>
+                                    </fieldset>
+                                </div>
+                                <div class="col-6">
+                                    <fieldset class="form-group">
+                                        <label >ရာထူး</label>
+                                        <input type="text" class="form-control mt-2" name="landContactPosition" id="landContactPosition" disabled>
+                                    </fieldset>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <fieldset class="form-group">
+                                        <label >ဖုန်းနံပါတ်</label>
+                                        <input type="text" class="form-control mt-2" name="landContactPhone" id="landContactPhone" disabled>
+                                    </fieldset>
+                                </div>
+                                <div class="col-6 mt-2">
+                                    <fieldset class="form-group">
+                                        <label >အီးမေးလ်လိပ်စာ</label>
+                                        <input type="text" class="form-control mt-2" name="landContactEmail" id="landContactEmail" disabled>
+                                    </fieldset>
+                                </div>
+                            </div>
 
-							<div class="row mt-3">
-								<div class="col-md-12 mt-3">
-									<span class="mm">မြေငှားသက်တမ်းကာလ
-									</span>
-									<span class="eng">Land rent period
-									</span>
-									<br>
-									<div class="form-group">
-										<div class="row">
-											<div class="col-sm-12">
-												<table class="table table-bordered text-center">
-													<thead>
-														<tr>
-															<th>
-																<span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
-																<span class="eng">Land rent period Start Date</span>
-															</th>
-															<th>
-																<span class="mm">မြေငှားသက်တမ်း(အထိ)</span>
-																<span class="eng">Land rent period End Date</span>
-															</th>
-															<th>
-																<span class="mm">မြေငှားသက်တမ်းကာလ</span>
-																<span class="eng">Land rent period</span>
-															</th>
-															<th>
-																<span class="mm">လုပ်ဆောင်ချက်</span>
-																<span class="eng">Action</span>
-															</th>
-														</tr>
-													</thead>
-													<tbody id="LandRent">
+                            <div class="row mt-3">
+                                <div class="col-md-12 mt-3">
+                                    <span class="mm">မြေငှားသက်တမ်းကာလ
+                                    </span>
+                                    <span class="eng">Land rent period
+                                    </span>
+                                    <br>
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <table class="table table-bordered text-center">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>
+                                                                <span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
+                                                                <span class="eng">Land rent period Start Date</span>
+                                                            </th>
+                                                            <th>
+                                                                <span class="mm">မြေငှားသက်တမ်း(အထိ)</span>
+                                                                <span class="eng">Land rent period End Date</span>
+                                                            </th>
+                                                            <th>
+                                                                <span class="mm">မြေငှားသက်တမ်းကာလ</span>
+                                                                <span class="eng">Land rent period</span>
+                                                            </th>
+                                                            <th>
+                                                                <span class="mm">လုပ်ဆောင်ချက်</span>
+                                                                <span class="eng">Action</span>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="LandRent">
 
-													</tbody>
-												</table>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-							<div class="row mt-3">
-								<h5>တည်နေရာ</h5>
-				
-								<div class="col-3">
-									<fieldset class="form-group">
-										<label >ပြည်နယ်/ တိုင်းဒေသကြီး</label>
-										<select name="landRegion" class="form-control abc" id="regionLandSelect" data-val="1" disabled>
-											<option value="">Select</option>
-											@foreach($region as $result) 
-												<option value="{{$result->id}}">{{$result->RegionName}}</option>
-											@endforeach
-										</select>
-									</fieldset>
-								</div>
+                            <div class="row mt-3">
+                                <h5>တည်နေရာ</h5>
+                
+                                <div class="col-3">
+                                    <fieldset class="form-group">
+                                        <label >ပြည်နယ်/ တိုင်းဒေသကြီး</label>
+                                        <select name="landRegion" class="form-control abc" id="regionLandSelect" data-val="1" disabled>
+                                            <option value="">Select</option>
+                                            @foreach($region as $result) 
+                                                <option value="{{$result->id}}">{{$result->RegionName}}</option>
+                                            @endforeach
+                                        </select>
+                                    </fieldset>
+                                </div>
 
-								<div class="col-3">
-									<fieldset class="form-group">
-										<label >ခရိုင်</label>
-										<select disabled name="landDistrict" class="form-control" id="districtLandSelect" disabled>
-											<option value="">Select</option>
-											@foreach($district as $result)
-												<option value="{{$result->id}}">{{$result->DistrictName}}</option>
-											@endforeach
-										</select>
-									</fieldset>
-								</div>
+                                <div class="col-3">
+                                    <fieldset class="form-group">
+                                        <label >ခရိုင်</label>
+                                        <select disabled name="landDistrict" class="form-control" id="districtLandSelect" disabled>
+                                            <option value="">Select</option>
+                                            @foreach($district as $result)
+                                                <option value="{{$result->id}}">{{$result->DistrictName}}</option>
+                                            @endforeach
+                                        </select>
+                                    </fieldset>
+                                </div>
 
-								<div class="col-3">
-									<fieldset class="form-group">
-										<label >မြို့နယ်</label>
-										<select disabled name="landTownship" class="form-control" id="townshipLandSelect" disabled>
-											<option value="">Select</option>
-											@foreach($township as $result)
-												<option value="{{$result->id}}">{{$result->TownshipName}}</option>
-											@endforeach
-										
-										</select>
-									</fieldset>
-								</div>
-								<div class="col-3 ">
-									<fieldset class="form-group">
-										<label >ရပ်ကွက်</label>
-										<input type="text" class="form-control mt-2" name="landWard" id="landWard" disabled>
-									</fieldset>
-								</div>
+                                <div class="col-3">
+                                    <fieldset class="form-group">
+                                        <label >မြို့နယ်</label>
+                                        <select disabled name="landTownship" class="form-control" id="townshipLandSelect" disabled>
+                                            <option value="">Select</option>
+                                            @foreach($township as $result)
+                                                <option value="{{$result->id}}">{{$result->TownshipName}}</option>
+                                            @endforeach
+                                        
+                                        </select>
+                                    </fieldset>
+                                </div>
+                                <div class="col-3 ">
+                                    <fieldset class="form-group">
+                                        <label >ရပ်ကွက်</label>
+                                        <input type="text" class="form-control mt-2" name="landWard" id="landWard" disabled>
+                                    </fieldset>
+                                </div>
 
-								<div class="col-12 mt-3">
-									<fieldset class="form-group">
-										<label >လိပ်စာအသေးစိပ် </label> <b class="text-danger">*</b>
-										<br/>
-										<textarea class="form-control" name="landAddress" id="landAddress" disabled></textarea>
-									</fieldset>
-								</div>
-							</div>	
-									<h6 class="mt-3"><span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</span>
-									<div class="row mt-1">
-										<div class="col-6 mt-2 ">
-											<fieldset class="form-group">
-												<label >ပြည်နယ်/ တိုင်းဒေသကြီး</label>
-												<select  name="businessRegion" class="form-control mt-2 businessRegion" disabled>
-													<option value="">Select</option>
-													@foreach ($region as $result)
-														<option value="{{$result->id}}" >{{$result->RegionName}}</option>
-													@endforeach
-												</select>
-											</fieldset>
-										</div>
+                                <div class="col-12 mt-3">
+                                    <fieldset class="form-group">
+                                        <label >လိပ်စာအသေးစိပ် </label> <b class="text-danger">*</b>
+                                        <br/>
+                                        <textarea class="form-control" name="landAddress" id="landAddress" disabled></textarea>
+                                    </fieldset>
+                                </div>
+                            </div>	
+                                    <h6 class="mt-3"><span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</span>
+                                    <div class="row mt-1">
+                                        <div class="col-6 mt-2 ">
+                                            <fieldset class="form-group">
+                                                <label >ပြည်နယ်/ တိုင်းဒေသကြီး</label>
+                                                <select  name="businessRegion" class="form-control mt-2 businessRegion" disabled>
+                                                    <option value="">Select</option>
+                                                    @foreach ($region as $result)
+                                                        <option value="{{$result->id}}" >{{$result->RegionName}}</option>
+                                                    @endforeach
+                                                </select>
+                                            </fieldset>
+                                        </div>
 
-										<div class="col-6 mt-2 BZone">
-											<fieldset class="form-group">
-												<label >စီးပွားရေး ဇုန်</label>
-												<select  name="businessZone" class="form-control mt-2 businessZone"  disabled id="businessZone">
-												</select>
-											</fieldset>
-										</div>
+                                        <div class="col-6 mt-2 BZone">
+                                            <fieldset class="form-group">
+                                                <label >စီးပွားရေး ဇုန်</label>
+                                                <select  name="businessZone" class="form-control mt-2 businessZone"  disabled id="businessZone">
+                                                </select>
+                                            </fieldset>
+                                        </div>
 
-									</div>
+                                    </div>
 
-									<div class="row mt-2">
-										<div class="row" id="LandAeraTable">
-											<div class="col-md-12 mt-3">
-												<h5>
-													<span class="mm">
-														မြေဧရိယာ
-													</span>
-													<span class="eng">
-														Land Area
-													</span>
-												</h5>
-												<div class="form-group">
-													<div class="row">
-														<div class="col-sm-12">
-															<table class="table table-bordered text-center">
-																<thead class="align-middle">
-																	<tr>
-																		<th class="sorting" tabindex="0"
-																			aria-controls="DirectorTbl" rowspan="1"
-																			colspan="1">
-																			<span class="mm">အကျယ်အဝန်း(ဧက)</span> <span
-																				class="eng">Area(In Acres)</span>
-																		</th>
-																		<th class="sorting">
-																			<span class="mm">မြေအမျိုးအစား</span> <span
-																				class="eng">Type of Land</span>
-																		</th>
-																		<th class="sorting sorting_asc"
-																			tabindex="0" aria-controls="DirectorTbl"
-																			rowspan="1" colspan="1"
-																			aria-sort="ascending"
-																			id="buildingActionCol">
-																			<span class="mm">မြေငှားရမ်းခနှုန်းထား</span>
-																			<span class="eng">Land/Building Lease Rate (Per
-																				Year) </span>
-																		</th>
-																		<th class="sorting sorting_asc"
-																			tabindex="0" aria-controls="DirectorTbl"
-																			rowspan="1" colspan="1"
-																			aria-sort="ascending"
-																			id="buildingActionCol">
-																			<span class="mm">ငှားရမ်းခအမျိုးအစား</span>
-																			<span class="eng">Payment Type</span>
-																		</th>
-																		<th class="sorting sorting_asc"
-																			tabindex="0" aria-controls="DirectorTbl"
-																			rowspan="1" colspan="1"
-																			aria-sort="ascending"
-																			id="buildingActionCol">
-																			<span class="mm">ငွေကြေးပုံစံ</span> <span
-																				class="eng">Currency</span>
-																		</th>
-																	</tr>
-																</thead>
-																<tbody id="landArea">
-																</tbody>
-															</table>
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
+                                    <div class="row mt-2">
+                                        <div class="row" id="LandAeraTable">
+                                            <div class="col-md-12 mt-3">
+                                                <h5>
+                                                    <span class="mm">
+                                                        မြေဧရိယာ
+                                                    </span>
+                                                    <span class="eng">
+                                                        Land Area
+                                                    </span>
+                                                </h5>
+                                                <div class="form-group">
+                                                    <div class="row">
+                                                        <div class="col-sm-12">
+                                                            <table class="table table-bordered text-center">
+                                                                <thead class="align-middle">
+                                                                    <tr>
+                                                                        <th class="sorting" tabindex="0"
+                                                                            aria-controls="DirectorTbl" rowspan="1"
+                                                                            colspan="1">
+                                                                            <span class="mm">အကျယ်အဝန်း(ဧက)</span> <span
+                                                                                class="eng">Area(In Acres)</span>
+                                                                        </th>
+                                                                        <th class="sorting">
+                                                                            <span class="mm">မြေအမျိုးအစား</span> <span
+                                                                                class="eng">Type of Land</span>
+                                                                        </th>
+                                                                        <th class="sorting sorting_asc"
+                                                                            tabindex="0" aria-controls="DirectorTbl"
+                                                                            rowspan="1" colspan="1"
+                                                                            aria-sort="ascending"
+                                                                            id="buildingActionCol">
+                                                                            <span class="mm">မြေငှားရမ်းခနှုန်းထား</span>
+                                                                            <span class="eng">Land/Building Lease Rate (Per
+                                                                                Year) </span>
+                                                                        </th>
+                                                                        <th class="sorting sorting_asc"
+                                                                            tabindex="0" aria-controls="DirectorTbl"
+                                                                            rowspan="1" colspan="1"
+                                                                            aria-sort="ascending"
+                                                                            id="buildingActionCol">
+                                                                            <span class="mm">ငှားရမ်းခအမျိုးအစား</span>
+                                                                            <span class="eng">Payment Type</span>
+                                                                        </th>
+                                                                        <th class="sorting sorting_asc"
+                                                                            tabindex="0" aria-controls="DirectorTbl"
+                                                                            rowspan="1" colspan="1"
+                                                                            aria-sort="ascending"
+                                                                            id="buildingActionCol">
+                                                                            <span class="mm">ငွေကြေးပုံစံ</span> <span
+                                                                                class="eng">Currency</span>
+                                                                        </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody id="landArea">
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
-									<div class="row mt-3">
-										<div class="col-12">
-											<fieldset class="form-group">
-												<label >ငှားရမ်းမည့် ပစ္စည်း  </label> <b class="text-danger">*</b>
-												<input type="text" class="form-control mt-2" name="rentTypes" id="rentTypes" disabled>
-											</fieldset>
-										</div>
-									</div>
+                                    <div class="row mt-3">
+                                        <div class="col-12">
+                                            <fieldset class="form-group">
+                                                <label >ငှားရမ်းမည့် ပစ္စည်း  </label> <b class="text-danger">*</b>
+                                                <input type="text" class="form-control mt-2" name="rentTypes" id="rentTypes" disabled>
+                                            </fieldset>
+                                        </div>
+                                    </div>
 
-									<div class="row">
-										<div class="col-md-12 mt-3">
-											အဆောက်အဦးအချက်အလက်</span>
-											<br>
+                                    <div class="row">
+                                        <div class="col-md-12 mt-3">
+                                            အဆောက်အဦးအချက်အလက်</span>
+                                            <br>
 
-											<div class="form-group">
-												<div class="row">
-													<div class="col-sm-12">
-														<table class="table table-bordered" >
-															<thead>
-																<tr>
-																	<th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 133px;">
-																		အရေအတွက်
-																	</th>                            
-																	<th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 134px;">
-																		ပေ
-																	</th>
-																	<th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 134px;">
-																		မီတာ
-																	</th>
-																	<th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 133px;">
-																		အလွှာ
-																	</th>
-													
-																</tr>
-															</thead>
-															<tbody id="buildingInfo">
-															</tbody>
-														</table>
-													</div>
-												</div>
-											</div>
+                                            <div class="form-group">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <table class="table table-bordered" >
+                                                            <thead>
+                                                                <tr>
+                                                                    <th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 133px;">
+                                                                        အရေအတွက်
+                                                                    </th>                            
+                                                                    <th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 134px;">
+                                                                        ပေ
+                                                                    </th>
+                                                                    <th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 134px;">
+                                                                        မီတာ
+                                                                    </th>
+                                                                    <th class="sorting" tabindex="0"  rowspan="1" colspan="1" style="width: 133px;">
+                                                                        အလွှာ
+                                                                    </th>
+                                                    
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="buildingInfo">
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
 
-										</div>
-									</div>
+                                        </div>
+                                    </div>
 
-								</div>
-							</div>
-						</div>
-				</div>
+                                </div>
+                            </div>
+                        </div>
+                </div>
 
-				<div id="Labour" class="tabcontent" >
-					<h4 class="text-center mt-2" style="text-transform: uppercase;">ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန် စီစဉ်ထားသောဝန်ထမ်းအင်အား</h4>
-					<br />
-		
-					<div class="row">
-						<div class="col-12">
-							@php
-							$permittedList = DB::table('proposal_employees')
-										->where('user_id', Auth::user()->id)
-										->where('labourType_id', 1)
-										->sum('PermittedList');
+                <div id="Labour" class="tabcontent" >
+                    <h4 class="text-center mt-2" style="text-transform: uppercase;">ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန် စီစဉ်ထားသောဝန်ထမ်းအင်အား</h4>
+                    <br />
 
-							$appointed = DB::table('appointed_labour_openings')
-										->where('user_id', Auth::user()->id)
-										->where('finish', 'yes')
-										->count();		 
-							@endphp
-							<div class="form-group">
-								<div class="col-md-12" style="overflow-x:scroll;">
-									<div id="" class=" form-inline dt-bootstrap">
-										<div class="row">
-										<div class="col-sm-12">
-											<table class="table table-bordered nowrap " id="" style="width: 100%; overflow-x: scroll;">
-												<thead>
-													<tr>
-														<th rowspan="3" class="sorting" tabindex="0" aria-controls="" colspan="1"  >
-															စဉ်
-														</th>
-														<th rowspan="3" class="sorting" tabindex="0" aria-controls="" colspan="1" >
-															ဝန်ထမ်းအမျိုးအစား <br> (according to ISCO-08)
-														</th>
-														<th colspan="8" style="text-align:center;" rowspan="1"> ၁၀နှစ်မှာအများဆုံးခန့်ထားမည့် စုစုပေါင်းဝန်ထမ်း</th>
-													</tr>
-													<tr>
-														<th colspan="4" style="text-align:center;" rowspan="1">
-															မြန်မာနိုင်ငံသား
-														</th>
-														<th colspan="4" style="text-align:center;" rowspan="1">
-															နိုင်ငံခြားသား
-														</th>
-													</tr>
-													<tr>
-														<th style="width: 50px;text-align:center;">
-															အဆိုပြုချက်ပါအရေအတွက် 
-														</th>
-														<th style="width: 100px;text-align:center;">
-															လစာနှုန်း ထား <br>(MMK) 
-														</th>
-														<th style="width: 50px;text-align:center;">
-															ခန့်ထားပြီး၀န်ထမ်းအရေအတွက် 
-														</th>
-														<th style="width: 100px;text-align:center;">
-															တိုးထားသည့်၀န်ထမ်းအရေအတွက်
-														</th>
-														<th style="width: 50px;text-align:center;">
-															အဆိုပြုချက်ပါအရေအတွက် 
-														</th>
-														<th style="width: 100px;text-align:center;">
-															တစ်လ လစာနှုန်း ထား <br>(USD) 
-														</th>
-														<th style="width: 50px;text-align:center;">
-															ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်  
-														</th>
-														<th style="width: 100px;text-align:center;">
-															တိုးထားသည့်၀န်ထမ်းအရေအတွက်   
-														</th>
-													</tr>
-												</thead>
-												<tbody >	
-													
-													@php $i=1;
-														$mmTotal = 0;
-														$mmSalary = 0;
-														$mmPermit = 0;
-														$mmIncrease = 0;
+                    <div class="row">
+                        <div class="col-12">
+                            @php
+                            $permittedList = DB::table('proposal_employees')
+                                        ->where('user_id', Auth::user()->id)
+                                        ->where('labourType_id', 1)
+                                        ->sum('PermittedList');
 
-														$forTotal = 0;
-														$forSalary = 0;
-														$forPermit = 0;
-														$forIncrease = 0; 
-													@endphp
-													@foreach ($foreignEmp as $foreign)
-													@foreach ($localEmp as $local)
-														@foreach ($foreignIncrease  as $foreignInc)
-															@foreach ($localIncrease as $localInc)
-																@if($local->position_id ==$foreign->position_id && $local->position_id == $localInc->position_id && $local->position_id == $foreignInc->position_id)
-																<tr>
-																	<td>{{$i++}}</td>
-																	<td>{{$foreign->position->PositionName}}</td>
-																	<td colspan="1">{{$local->quantity}}</td>
-																	<td colspan="1" >{{$local->amount}}</td>	
-																	<td colspan="1">{{$local->PermittedList}}</td>
-																	<td colspan="1" >{{$localInc->quantity}}</td>												
-																	<td colspan="1">{{$foreign->quantity}}</td>
-																	<td colspan="1">{{$foreign->amount}}</td>		
-																	<td colspan="1">{{$foreign->PermittedList}}</td>
-																	<td colspan="1">{{$foreignInc->quantity}}</td>						
-																</tr>
-																@php
-																	$mmTotal += intval($local->quantity);
-																	$mmSalary += intval($local->amount);
-																	$mmPermit += intval($local->PermittedList);
-																	$mmIncrease += intval($localInc->quantity);
-																	
-																	$forTotal += intval($foreign->quantity);
-																	$forSalary += intval($foreign->amount);
-																	$forPermit += intval($foreign->PermittedList);
-																	$forIncrease += intval($foreignInc->quantity);
-																@endphp
-															@endif
-															@endforeach
-														@endforeach
-													@endforeach
-													@endforeach
-												</tbody>
-												<tfoot>
-													<tr>
-														<th colspan="2" rowspan="1"  class="text-center">  
-																စုစုပေါင်း
-														</th>
-														<th rowspan="1" colspan="2" class=" ">{{$mmSalary}}</th>
-														<th rowspan="1" colspan="1" class="">{{$mmPermit}}</th>
-														<th rowspan="1" colspan="1" class="">{{$mmIncrease}}</th>
+                            $appointed = DB::table('appointed_labour_openings')
+                                        ->where('user_id', Auth::user()->id)
+                                        ->where('finish', 'yes')
+                                        ->count();		 
+                            @endphp
+                            <div class="form-group">
+                                <div class="col-md-12" style="overflow-x:scroll;">
+                                    <div id="" class=" form-inline dt-bootstrap">
+                                        <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered nowrap " id="" style="width: 100%; overflow-x: scroll;">
+                                                <thead>
+                                                    <tr>
+                                                        <th rowspan="3" class="sorting" tabindex="0" aria-controls="" colspan="1"  >
+                                                            စဉ်
+                                                        </th>
+                                                        <th rowspan="3" class="sorting" tabindex="0" aria-controls="" colspan="1" >
+                                                            ဝန်ထမ်းအမျိုးအစား <br> (according to ISCO-08)
+                                                        </th>
+                                                        <th colspan="8" style="text-align:center;" rowspan="1"> ၁၀နှစ်မှာအများဆုံးခန့်ထားမည့် စုစုပေါင်းဝန်ထမ်း</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th colspan="4" style="text-align:center;" rowspan="1">
+                                                            မြန်မာနိုင်ငံသား
+                                                        </th>
+                                                        <th colspan="4" style="text-align:center;" rowspan="1">
+                                                            နိုင်ငံခြားသား
+                                                        </th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="width: 50px;text-align:center;">
+                                                            အဆိုပြုချက်ပါအရေအတွက် 
+                                                        </th>
+                                                        <th style="width: 100px;text-align:center;">
+                                                            လစာနှုန်း ထား <br>(MMK) 
+                                                        </th>
+                                                        <th style="width: 50px;text-align:center;">
+                                                            ခန့်ထားပြီး၀န်ထမ်းအရေအတွက် 
+                                                        </th>
+                                                        <th style="width: 100px;text-align:center;">
+                                                            တိုးထားသည့်၀န်ထမ်းအရေအတွက်
+                                                        </th>
+                                                        <th style="width: 50px;text-align:center;">
+                                                            အဆိုပြုချက်ပါအရေအတွက် 
+                                                        </th>
+                                                        <th style="width: 100px;text-align:center;">
+                                                            တစ်လ လစာနှုန်း ထား <br>(USD) 
+                                                        </th>
+                                                        <th style="width: 50px;text-align:center;">
+                                                            ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်  
+                                                        </th>
+                                                        <th style="width: 100px;text-align:center;">
+                                                            တိုးထားသည့်၀န်ထမ်းအရေအတွက်   
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody >	
+                                                    
+                                                    @php $i=1;
+                                                        $mmTotal = 0;
+                                                        $mmSalary = 0;
+                                                        $mmPermit = 0;
+                                                        $mmIncrease = 0;
 
-														<th rowspan="1" colspan="2" class="">{{$forSalary}}</th>
-														<th rowspan="1" colspan="1" class="">{{$forPermit}}</th>
-														<th rowspan="1" colspan="1" class="">{{$forIncrease}}</th>
-														
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-										</div>
-									</div>
-								</div>
-								<div class="col-12 pt-3">
-								<h6 class="mt-2">မူလအဆိုပြုချက်နှင့်ခန့်ထားပြီးစာရင်း</h6>
-								<table class="table table-bordered nowrap mt-3">
-									<thead>
-										<tr>
-											<th> စဉ် </th>
-											<th>ဝန်ထမ်း</th>
-											<th>မူလအဆိုပြု</th>
-											<th>ယခင်တိုးမြှင့်</th>
-											<th>စုစုပေါင်း</th>   
-											<th>ခန့်ထား</th> 
-											<th>ခန့်ရန်ကျန်</th>                                     
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td> (က)</td>
-											<td>ပြည်တွင်း</td>
-											<td class="mmtotal">{{$mmTotal}}</td>
-											<td class="mmIncrease">{{$mmIncrease}}</td>
-											<td class="mmOverallTotal">{{$mmTotal+$mmIncrease}}</td>
-											<td class="mmPermit">{{$mmPermit}}</td>
-											<td class="mmPermitLeft">{{($mmTotal+$mmIncrease)-$mmPermit}}</td>
-										</tr>
-										<tr>
-											<td>(ခ)</td>
-											<td>ပြည်ပ </td>
-											<td class="forTotal">{{$forTotal}}</td>
-											<td class="forIncrease">{{$forIncrease}}</td>
-											<td class="forOverallTotal">{{$forTotal+$forIncrease}}</td>
-											<td class="forPermit">{{$forPermit}}</td>
-											<td class="forPermitLeft">{{($forTotal+$forIncrease)-$forPermit}}</td>
-										</tr>
-									</tbody>
-								</table>
-								</div>
-							</div>
-						</div>   
-					</div>
-					<div class="row">
-						<div class="form-group">
-							<div class="col-md-12">
-								<h6 class="mt-2"><b> ၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</b></h6>
-								<table class="table table-bordered nowrap mt-3 text-center" id="EmpTbl" style="width: 100%">
-									<thead>
-										<tr>
-											<th rowspan="2">
-												နှစ်
-											</th>
-											<th  style="text-align:center;">
-												မြန်မာနိုင်ငံသား
-											</th>
-											<th style="text-align:center;">
-												နိုင်ငံခြားသား
-											</th>
-										</tr>
-								
-									</thead>
-									<tbody>
-										<tr>
-											<td>ပထမနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear1}}</td>
-											<td>{{$profile->proposal_plans->foreignYear1}}</td>
-										</tr>
-										<tr>
-											<td>ဒုတိယနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear2}}</td>
-											<td>{{$profile->proposal_plans->foreignYear2}}</td>
-										</tr>
-										<tr>
-											<td>တတိယနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear3 }}</td>
-											<td>{{$profile->proposal_plans->foreignYear3}}</td>
-										</tr>
-										<tr>
-											<td>စတုထ္ထနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear4}}</td>
-											<td>{{$profile->proposal_plans->foreignYear4}}</td>
-										</tr>
-										<tr>
-											<td>ပဥ္စမနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear5}}</td>
-											<td>{{$profile->proposal_plans->foreignYear5}}</td>
-										</tr>
-										<tr>
-											<td>ဆဌမနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear6}}</td>
-											<td>{{$profile->proposal_plans->foreignYear6}}</td>
-										</tr>
-										<tr>
-											<td>သတ္တမနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear7}}</td>
-											<td>{{$profile->proposal_plans->foreignYear7}}</td>
-										</tr>
-										<tr>
-											<td>အဋ္ဌမနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear8}}</td>
-											<td>{{$profile->proposal_plans->foreignYear8}}</td>
-										</tr>
-										<tr>
-											<td>နဝမနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear9}}</td>
-											<td>{{$profile->proposal_plans->foreignYear9}}</td>
-										</tr>
-										<tr>
-											<td>ဒသမနှစ်</td>
-											<td>{{$profile->proposal_plans->localYear10}}</td>
-											<td>{{$profile->proposal_plans->foreignYear10}}</td>
-										</tr> 
-										<tr>
-											@php
-												$avgLocal=0;
-												$avgForeign=0;
-												for ($i=1; $i < 11; $i++) { 
-													$local='localYear'.$i;
-													$foreign='foreignYear'.$i;
-													$avgLocal += (int)$profile->proposal_plans->$local;
-													$avgForeign += (int)$profile->proposal_plans->$foreign;
-												}
-											@endphp
-											<td><b>ပျမ်းမျှဝန်ထမ်း</b></td>
-											<td>{{$avgLocal/10}}</td>
-											<td>{{$avgForeign/10}}</td>
-										</tr>   
-									</tbody>
-								</table>
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-md-12" style="overflow-x:scroll;">
-							<h6 class="mt-2"><b> လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
-							<table class="table table-bordered nowrap mt-2" style="width: 100%">
-								<thead>
-									<tr>
-										<th>စဉ်</th>
-										<th>အမည်</th>
-										<th>ဖုန်းနံပါတ်</th>
-										<th> အီးမေးလ် </th>
-										<th> နိုင်ငံကူးလက်မှတ်အမှတ် </th>
-										<th> မွေးသက္ကရာဇ် (လရက်နှစ်) </th>
-										<th> ကျား/မ </th>
-										<th> နိုင်ငံသား </th>
-										<th> အလုပ်လုပ်ခွင့်ကာလ </th>
-										<th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </th>
-										<th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)</th>
-										<th>အိမ်ထောင် ရှိ/မရှိ</th>
-										<th>နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</th>
-										<th>ဝန်ထမ်းရာထူး</th>
-										<th>လက်ရှိလစာ</th>
-										<th>ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</th>
-										<th>ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</th>
-										<th>ကော်မရှင်ခွင့်ပြုစာ အမှတ်</th>
-										<th>ကော်မရှင်ခွင့်ပြု ရက်</th>
-										<th>နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ</th>
-										<th>MIC မှ ခန့်အပ်စာ</th>
-										<th>ဝန်ထမ်းဓာတ်ပုံ</th>
-										<th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
-										<th>ကတိဝန်ခံချက် </th>
-									</tr>
-								</thead>
-								<tbody>
-									@php $i=1; @endphp
-									@foreach ($appointedEmployee as $result)
-										<tr>
-											<td>{{$i++}}</td>
-											<td>{{$result->LabourName}}</td>
-											<td>{{$result->phone}}</td>
-											<td>{{$result->email}}</td>
-											<td>{{$result->PassportNo}}</td>
-											<td>{{$result->DateOfBirth}}</td>
-											<td>{{$result->gender == 1 ? 'Male':'Female'}}</td>
-											<td>{{$result->nationality->NationalityName}}</td>
-											<td>{{$result->stay_extension->StayExtensionMM}}</td>
-											<td>{{$result->StartWorkingDate}}</td>
-											<td>{{$result->EndWorkingDate}}</td>
-											<td>{{$result->MartialStatus == 1 ? 'Married':'Unmarried'}}</td>
-											<td>{{$result->country->CountryName}}</td>
-											<td>{{$result->position->PositionName}}</td>
-											<td>{{$result->CurrentSalary}}{{$result->currency_id == 1 ? '$':'MMK'}}</td>
-											<td>{{$result->LocalAddress}}</td>
-											<td>{{$result->ForeignAddress}}</td>
-											<td>{{$result->ApproveLetterNo}}</td>
-											<td>{{$result->ApproveDate}}</td>
-											<td>{{$result->StayExtensionTime}}</td>
-											<td><a href="{{ asset('public/'.$result->MICPermitAttach) }}" class="btn btn-primary ">View</a></td>
-											<td><a href="{{ asset('public/'.$result->LabourPhotoAttach) }}" class="btn btn-primary ">View</a></td>
-											<td><a href="{{ asset('public/'.$result->PassportCopyAttach) }}" class="btn btn-primary ">View</a></td>
-											<td><a href="{{ asset('public/'.$result->PledgeAllegianceAttach) }}" class="btn btn-primary ">View</a></td>
-										</tr>
-									@endforeach
-								</tbody>
-							</table>
-						</div>
-					</div>
-				</div>
+                                                        $forTotal = 0;
+                                                        $forSalary = 0;
+                                                        $forPermit = 0;
+                                                        $forIncrease = 0; 
+                                                    @endphp
+                                                    @foreach ($foreignEmp as $foreign)
+                                                    @foreach ($localEmp as $local)
+                                                        @foreach ($foreignIncrease  as $foreignInc)
+                                                            @foreach ($localIncrease as $localInc)
+                                                                @if($local->position_id ==$foreign->position_id && $local->position_id == $localInc->position_id && $local->position_id == $foreignInc->position_id)
+                                                                <tr>
+                                                                    <td>{{$i++}}</td>
+                                                                    <td>{{$foreign->position->PositionName}}</td>
+                                                                    <td colspan="1">{{$local->quantity}}</td>
+                                                                    <td colspan="1" >{{$local->amount}}</td>	
+                                                                    <td colspan="1">{{$local->PermittedList}}</td>
+                                                                    <td colspan="1" >{{$localInc->quantity}}</td>												
+                                                                    <td colspan="1">{{$foreign->quantity}}</td>
+                                                                    <td colspan="1">{{$foreign->amount}}</td>		
+                                                                    <td colspan="1">{{$foreign->PermittedList}}</td>
+                                                                    <td colspan="1">{{$foreignInc->quantity}}</td>						
+                                                                </tr>
+                                                                @php
+                                                                    $mmTotal += intval($local->quantity);
+                                                                    $mmSalary += intval($local->amount);
+                                                                    $mmPermit += intval($local->PermittedList);
+                                                                    $mmIncrease += intval($localInc->quantity);
+                                                                    
+                                                                    $forTotal += intval($foreign->quantity);
+                                                                    $forSalary += intval($foreign->amount);
+                                                                    $forPermit += intval($foreign->PermittedList);
+                                                                    $forIncrease += intval($foreignInc->quantity);
+                                                                @endphp
+                                                            @endif
+                                                            @endforeach
+                                                        @endforeach
+                                                    @endforeach
+                                                    @endforeach
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr>
+                                                        <th colspan="2" rowspan="1"  class="text-center">  
+                                                                စုစုပေါင်း
+                                                        </th>
+                                                        <th rowspan="1" colspan="2" class=" ">{{$mmSalary}}</th>
+                                                        <th rowspan="1" colspan="1" class="">{{$mmPermit}}</th>
+                                                        <th rowspan="1" colspan="1" class="">{{$mmIncrease}}</th>
 
-				<div id="production" class="tabcontent" >
-					<div>
-						<h3 class="text-center ">ထုတ်ကုန်အချက်အလက်</span></h3>
+                                                        <th rowspan="1" colspan="2" class="">{{$forSalary}}</th>
+                                                        <th rowspan="1" colspan="1" class="">{{$forPermit}}</th>
+                                                        <th rowspan="1" colspan="1" class="">{{$forIncrease}}</th>
+                                                        
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 pt-3">
+                                <h6 class="mt-2">မူလအဆိုပြုချက်နှင့်ခန့်ထားပြီးစာရင်း</h6>
+                                <table class="table table-bordered nowrap mt-3">
+                                    <thead>
+                                        <tr>
+                                            <th> စဉ် </th>
+                                            <th>ဝန်ထမ်း</th>
+                                            <th>မူလအဆိုပြု</th>
+                                            <th>ယခင်တိုးမြှင့်</th>
+                                            <th>စုစုပေါင်း</th>   
+                                            <th>ခန့်ထား</th> 
+                                            <th>ခန့်ရန်ကျန်</th>                                     
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td> (က)</td>
+                                            <td>ပြည်တွင်း</td>
+                                            <td class="mmtotal">{{$mmTotal}}</td>
+                                            <td class="mmIncrease">{{$mmIncrease}}</td>
+                                            <td class="mmOverallTotal">{{$mmTotal+$mmIncrease}}</td>
+                                            <td class="mmPermit">{{$mmPermit}}</td>
+                                            <td class="mmPermitLeft">{{($mmTotal+$mmIncrease)-$mmPermit}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>(ခ)</td>
+                                            <td>ပြည်ပ </td>
+                                            <td class="forTotal">{{$forTotal}}</td>
+                                            <td class="forIncrease">{{$forIncrease}}</td>
+                                            <td class="forOverallTotal">{{$forTotal+$forIncrease}}</td>
+                                            <td class="forPermit">{{$forPermit}}</td>
+                                            <td class="forPermitLeft">{{($forTotal+$forIncrease)-$forPermit}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                </div>
+                            </div>
+                        </div>   
+                    </div>
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <h6 class="mt-2"><b> ၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</b></h6>
+                                <table class="table table-bordered nowrap mt-3 text-center" id="EmpTbl" style="width: 100%">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2">
+                                                နှစ်
+                                            </th>
+                                            <th  style="text-align:center;">
+                                                မြန်မာနိုင်ငံသား
+                                            </th>
+                                            <th style="text-align:center;">
+                                                နိုင်ငံခြားသား
+                                            </th>
+                                        </tr>
+                                
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>ပထမနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear1}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear1}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ဒုတိယနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear2}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear2}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>တတိယနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear3 }}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear3}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>စတုထ္ထနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear4}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear4}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ပဥ္စမနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear5}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear5}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ဆဌမနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear6}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear6}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>သတ္တမနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear7}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear7}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>အဋ္ဌမနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear8}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear8}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>နဝမနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear9}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear9}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ဒသမနှစ်</td>
+                                            <td>{{$profile->proposal_plans->localYear10}}</td>
+                                            <td>{{$profile->proposal_plans->foreignYear10}}</td>
+                                        </tr> 
+                                        <tr>
+                                            @php
+                                                $avgLocal=0;
+                                                $avgForeign=0;
+                                                for ($i=1; $i < 11; $i++) { 
+                                                    $local='localYear'.$i;
+                                                    $foreign='foreignYear'.$i;
+                                                    $avgLocal += (int)$profile->proposal_plans->$local;
+                                                    $avgForeign += (int)$profile->proposal_plans->$foreign;
+                                                }
+                                            @endphp
+                                            <td><b>ပျမ်းမျှဝန်ထမ်း</b></td>
+                                            <td>{{$avgLocal/10}}</td>
+                                            <td>{{$avgForeign/10}}</td>
+                                        </tr>   
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="overflow-x:scroll;">
+                            <h6 class="mt-2"><b> လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
+                            <table class="table table-bordered nowrap mt-2" style="width: 100%">
+                                <thead>
+                                    <tr>
+                                        <th>စဉ်</th>
+                                        <th>အမည်</th>
+                                        <th>ဖုန်းနံပါတ်</th>
+                                        <th> အီးမေးလ် </th>
+                                        <th> နိုင်ငံကူးလက်မှတ်အမှတ် </th>
+                                        <th> မွေးသက္ကရာဇ် (လရက်နှစ်) </th>
+                                        <th> ကျား/မ </th>
+                                        <th> နိုင်ငံသား </th>
+                                        <th> အလုပ်လုပ်ခွင့်ကာလ </th>
+                                        <th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </th>
+                                        <th>ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)</th>
+                                        <th>အိမ်ထောင် ရှိ/မရှိ</th>
+                                        <th>နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</th>
+                                        <th>ဝန်ထမ်းရာထူး</th>
+                                        <th>လက်ရှိလစာ</th>
+                                        <th>ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</th>
+                                        <th>ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</th>
+                                        <th>ကော်မရှင်ခွင့်ပြုစာ အမှတ်</th>
+                                        <th>ကော်မရှင်ခွင့်ပြု ရက်</th>
+                                        <th>နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ</th>
+                                        <th>MIC မှ ခန့်အပ်စာ</th>
+                                        <th>ဝန်ထမ်းဓာတ်ပုံ</th>
+                                        <th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
+                                        <th>ကတိဝန်ခံချက် </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @php $i=1; @endphp
+                                    @foreach ($appointedEmployee as $result)
+                                        <tr>
+                                            <td>{{$i++}}</td>
+                                            <td>{{$result->LabourName}}</td>
+                                            <td>{{$result->phone}}</td>
+                                            <td>{{$result->email}}</td>
+                                            <td>{{$result->PassportNo}}</td>
+                                            <td>{{$result->DateOfBirth}}</td>
+                                            <td>{{$result->gender == 1 ? 'Male':'Female'}}</td>
+                                            <td>{{$result->nationality->NationalityName}}</td>
+                                            <td>{{$result->stay_extension->StayExtensionMM}}</td>
+                                            <td>{{$result->StartWorkingDate}}</td>
+                                            <td>{{$result->EndWorkingDate}}</td>
+                                            <td>{{$result->MartialStatus == 1 ? 'Married':'Unmarried'}}</td>
+                                            <td>{{$result->country->CountryName}}</td>
+                                            <td>{{$result->position->PositionName}}</td>
+                                            <td>{{$result->CurrentSalary}}{{$result->currency_id == 1 ? '$':'MMK'}}</td>
+                                            <td>{{$result->LocalAddress}}</td>
+                                            <td>{{$result->ForeignAddress}}</td>
+                                            <td>{{$result->ApproveLetterNo}}</td>
+                                            <td>{{$result->ApproveDate}}</td>
+                                            <td>{{$result->StayExtensionTime}}</td>
+                                            <td><a href="{{ asset('public/'.$result->MICPermitAttach) }}" class="btn btn-primary ">View</a></td>
+                                            <td><a href="{{ asset('public/'.$result->LabourPhotoAttach) }}" class="btn btn-primary ">View</a></td>
+                                            <td><a href="{{ asset('public/'.$result->PassportCopyAttach) }}" class="btn btn-primary ">View</a></td>
+                                            <td><a href="{{ asset('public/'.$result->PledgeAllegianceAttach) }}" class="btn btn-primary ">View</a></td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="production" class="tabcontent" >
+                    <div>
+                        <h3 class="text-center ">ထုတ်ကုန်အချက်အလက်</span></h3>
                         <table class="table table-bordered mt-5">
                             <tr>
                                 <th>တင်ပို့သည့်နိုင်ငံများ</th>
@@ -2669,7 +2669,7 @@
                             </div>
                         </div>
                         <!-----End----------------- ပြည်တွင်းထုတ်ကုန်--------------------------------------->
-					</div>
+                    </div>
                     <div>
                         <div class="mt-5">
                             <h3 class="text-center ">ဝန်ဆောင်မှုအချက်အလက်</span></h3>
@@ -2679,417 +2679,210 @@
                                     <th>တင်ပို့သည့်ပုံစံ</th>
                                 </tr>
                                 <tr>
-    
-                                    <th></th>
-                                    <th colspan="5">First Year</th>
-                                    <th colspan="5">Second Year</th>
-                                    <th colspan="5">Third Year</th>
-                                    <th colspan="5">Fourth Year</th>
-                                    <th colspan="5">Fifth Year</th>
-                                    <th colspan="5">Sixth Year</th>
-                                                <th></th>
-                                                <th colspan="5">First Year</th>
-                                                <th colspan="5">Second Year</th>
-                                                <th colspan="5">Third Year</th>
-                                                <th colspan="5">Fourth Year</th>
-                                                <th colspan="5">Fifth Year</th>
-                                                <th colspan="5">Sixth Year</th>
-                                                <th colspan="5">Seventh Year</th>
-                                                <th colspan="5">Eighth Year</th>
-                                                <th colspan="5">Ninth Year</th>
-                                                <th colspan="5">Tenth Year</th>
-                                                <th></th>
-                                            </tr>
-                                            <tr>
-                                                <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                                        class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
-                                                
-                                                <!-- First Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- First Year End -->
-        
-                                                <!-- Second Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Second Year End -->
-        
-                                                <!-- Third Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Third Year End -->
-        
-                                                <!-- Fourth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Fourth Year End -->
-        
-                                                <!-- Fifth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Fifth Year End -->
-        
-                                                <!-- Sixth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Sixth Year End -->
-        
-                                                <!-- Seventh Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Seventh Year End -->
-        
-                                                <!-- Eighth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Eighth Year End -->
-        
-                                                <!-- Ninth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Ninth Year End -->
-        
-                                                <!-- Tenth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Tenth Year End -->
-                                                
-                                            
-        
-                                            </tr>
-                                        </thead>
-                                        <tbody id="exportProduct">
-                                            @foreach ($service_foreign as $service_foreigner)
-                                                <tr>
-                                                    <td>{{ $service_foreigner->Description}}</td>
-                                                    
-                                                    @foreach ($yearlyProducts as $yearlyProduct)
-                                                        @if ($yearlyProduct->product_id == $service_foreigner->id)
-                                                            <td>{{ $yearlyProduct->unit}}</td>
-                                                            <td>{{ $yearlyProduct->quantity }}</td>
-                                                            <td>{{ $yearlyProduct->price }}</td>
-                                                            <td>{{ $yearlyProduct->total }}</td>
-                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
-                                                        @endif
-                                                    @endforeach 
-                                                </tr> 
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                            <!---End------------------------- ပြည်ပဝန်ဆောင်မှု ------------------------------------------>
-        
-        
-        
-                        <!---Start------------------------- ပြည်တွင်းဝန်ဆောင်မှု --------------------------------------->
-                        <div class="row mt-5" id="localServiceForm">
-                            <div class="col-md-12 ">
-                                <table class="table table-bordered display hover cell-border data-table text-center"
-                                    id="LocalServiceTable" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
-                                    <thead style="vertical-align:middle; text-align:center;">
-                                        <tr class="tr" style="text-align:left;">
-                                            <th colspan="54"><span class="eng">Local Service list</span><span
-                                                    class="mm">ပြည်တွင်းဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span></th>
+                                    <td>
+                                        @foreach ($service_countries as $country)
+                                            <span class="badge bg-secondary">{{ $country }}</span>
+                                        @endforeach
+                                    </td>
+                                    <td>{{ $service_foreign[0]->export->ExportTypeMM }}</td>
+                                </tt>
+                            </table>
+                            <div class="table-responsive" id="foreignServiceForm">
+                                <table class="table table-bordered mt-5">
+                                    <thead class="text-center">
+                                        <tr class="text-start" style="background-color: #F1F1F1">
+                                            <th colspan="52">ပြည်ပဝန်ဆောင်မှုစာရင်း</th>
                                         </tr>
                                         <tr>
-                                                <th></th>
-                                                <th colspan="5">First Year</th>
-                                                <th colspan="5">Second Year</th>
-                                                <th colspan="5">Third Year</th>
-                                                <th colspan="5">Fourth Year</th>
-                                                <th colspan="5">Fifth Year</th>
-                                                <th colspan="5">Sixth Year</th>
-                                                <th colspan="5">Seventh Year</th>
-                                                <th colspan="5">Eighth Year</th>
-                                                <th colspan="5">Ninth Year</th>
-                                                <th colspan="5">Tenth Year</th>
-                                                <th></th>
-                                            </tr>
+                                            <th></th>
+                                            <th colspan="5">First Year</th>
+                                            <th colspan="5">Second Year</th>
+                                            <th colspan="5">Third Year</th>
+                                            <th colspan="5">Fourth Year</th>
+                                            <th colspan="5">Fifth Year</th>
+                                            <th colspan="5">Sixth Year</th>
+                                            <th colspan="5">Seventh Year</th>
+                                            <th colspan="5">Eighth Year</th>
+                                            <th colspan="5">Ninth Year</th>
+                                            <th colspan="5">Tenth Year</th>
+                                            <th></th>
+                                        </tr>
                                         <tr>
-                                                <th><span class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                                        class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
-                                                
-                                                <!-- First Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- First Year End -->
-        
-                                                <!-- Second Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Second Year End -->
-        
-                                                <!-- Third Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Third Year End -->
-        
-                                                <!-- Fourth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Fourth Year End -->
-        
-                                                <!-- Fifth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Fifth Year End -->
-        
-                                                <!-- Sixth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Sixth Year End -->
-        
-                                                <!-- Seventh Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Seventh Year End -->
-        
-                                                <!-- Eighth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Eighth Year End -->
-        
-                                                <!-- Ninth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Ninth Year End -->
-        
-                                                <!-- Tenth Year Start -->
-                                                <th><span class="eng">အရေအတွက်</span><span
-                                                        class="mm">အရေအတွက်</span></th>
-        
-                                                <th><span class="eng">Unit</span><span
-                                                        class="mm">ရေတွက်ပုံ</span></th>
-        
-                                                <th><span class="eng">Unit Price</span><span
-                                                        class="mm">ဈေးနှုန်း</span></th>
-        
-                                                <th><span class="eng">Total Price</span><span
-                                                        class="mm">တန်ဖိုး</span></th>
-        
-                                                <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
-                                                <!-- Tenth Year End -->
-                                                
-                                            </tr>
+                                            <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                                    class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                            
+                                            <!-- First Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- First Year End -->
+    
+                                            <!-- Second Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Second Year End -->
+    
+                                            <!-- Third Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Third Year End -->
+    
+                                            <!-- Fourth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fourth Year End -->
+    
+                                            <!-- Fifth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fifth Year End -->
+    
+                                            <!-- Sixth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Sixth Year End -->
+    
+                                            <!-- Seventh Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Seventh Year End -->
+    
+                                            <!-- Eighth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Eighth Year End -->
+    
+                                            <!-- Ninth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Ninth Year End -->
+    
+                                            <!-- Tenth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Tenth Year End -->
+                                            <th>Remark</th>
+                                        </tr>
                                     </thead>
                                     <tbody id="exportProduct">
-                                        @foreach ($service_local as $service_locate)
+                                        @foreach ($service_foreign as $service_foreigner)
                                             <tr>
-                                                <td>{{ $service_locate->Description}}</td>
+                                                <td>{{ $service_foreigner->Description}}</td>
                                                 
                                                 @foreach ($yearlyProducts as $yearlyProduct)
-                                                    @if ($yearlyProduct->product_id == $service_locate->id)
+                                                    @if ($yearlyProduct->product_id == $service_foreigner->id)
                                                         <td>{{ $yearlyProduct->unit}}</td>
                                                         <td>{{ $yearlyProduct->quantity }}</td>
                                                         <td>{{ $yearlyProduct->price }}</td>
@@ -3097,81 +2890,263 @@
                                                         <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
                                                     @endif
                                                 @endforeach 
+                                                <td>{{ $service_foreigner->Remark }}</td>
+                                            </tr> 
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="table-responsive" id="localServiceForm">
+                                <table class="table table-bordered mt-5">
+                                    <thead class="text-center">
+                                        <tr class="text-start" style="background-color: #F1F1F1">
+                                            <th colspan="52">ပြည်တွင်းဝန်ဆောင်မှုစာရင်း</th>
+                                        </tr>
+                                        <tr>
+                                            <th></th>
+                                            <th colspan="5">First Year</th>
+                                            <th colspan="5">Second Year</th>
+                                            <th colspan="5">Third Year</th>
+                                            <th colspan="5">Fourth Year</th>
+                                            <th colspan="5">Fifth Year</th>
+                                            <th colspan="5">Sixth Year</th>
+                                            <th colspan="5">Seventh Year</th>
+                                            <th colspan="5">Eighth Year</th>
+                                            <th colspan="5">Ninth Year</th>
+                                            <th colspan="5">Tenth Year</th>
+                                            <th></th>
+                                        </tr>
+                                        <tr>
+                                            <th><span class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                                    class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                            
+                                            <!-- First Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- First Year End -->
+    
+                                            <!-- Second Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Second Year End -->
+    
+                                            <!-- Third Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Third Year End -->
+    
+                                            <!-- Fourth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fourth Year End -->
+    
+                                            <!-- Fifth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Fifth Year End -->
+    
+                                            <!-- Sixth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Sixth Year End -->
+    
+                                            <!-- Seventh Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Seventh Year End -->
+    
+                                            <!-- Eighth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Eighth Year End -->
+    
+                                            <!-- Ninth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Ninth Year End -->
+    
+                                            <!-- Tenth Year Start -->
+                                            <th><span class="eng">Unit</span><span
+                                                    class="mm">ရေတွက်ပုံ</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                    class="mm">အရေအတွက်</span></th>
+    
+                                            <th><span class="eng">Unit Price</span><span
+                                                    class="mm">ဈေးနှုန်း</span></th>
+    
+                                            <th><span class="eng">Total Price</span><span
+                                                    class="mm">တန်ဖိုး</span></th>
+    
+                                            <th><span class="eng">Currency</span><span class="mm">ငွေကြေးပုံစံ</span></th>
+                                            <!-- Tenth Year End -->
+                                            <th>Remark</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="exportProduct">
+                                        @foreach ($service_local as $service_localer)
+                                            <tr>
+                                                <td>{{ $service_localer->Description}}</td>
+                                                
+                                                @foreach ($yearlyProducts as $yearlyProduct)
+                                                    @if ($yearlyProduct->product_id == $service_localer->id)
+                                                        <td>{{ $yearlyProduct->unit}}</td>
+                                                        <td>{{ $yearlyProduct->quantity }}</td>
+                                                        <td>{{ $yearlyProduct->price }}</td>
+                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                    @endif
+                                                @endforeach 
+                                                <td>{{ $service_localer->Remark }}</td>
                                             </tr> 
                                         @endforeach
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-                        <!---End------------------------- ပြည်တွင်းဝန်ဆောင်မှု ------------------------------------------>
                     </div>
-				</div>
-				
+                </div>
 
-				<div id="attachment" class="tabcontent" >
+                <div id="attachment" class="tabcontent" >
 					<div class="container ">
 						<h3 class="text-center ">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</h3>
 					</div>
-						@if (count($profile->profile_attaches))
-							@foreach ($profile->profile_attaches as $val)
-								<div class="col-6 my-2">
-									<div class="row mt-3">
-										<div class="col-md-9">
-											<label for="">
-												<span class="eng">{{ $val->profile_attach_description->name }}</span>
-												<span class="mm">{{ $val->profile_attach_description->nameMM }}</span>
-											</label>
-										</div>
-										<div class="col-md-3">
-											<a href="{{ asset('public/' . $val->FilePath) }}"
-												class="btn btn-primary ">View</a>
-										</div>
-									</div>
-								</div>
-							@endforeach
-						@endif
-
-                        {{-- Show Uploaded Attachments --}}
-					@if (count($profile->profile_additional_attaches))
-                    <div class="additional_attaches">
-                        @if (count($additional_license_attaches))
-                            <div class="row mt-4 mb-3 license">
-                                <p class="fw-bold m-0">
-                                    <span class="mm">
-                                        သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
-                                    </span>
-                                    <span class="eng">
-                                        Licenses/permit issued by relevant ministries
-                                    </span>
-                                </p>
-                                @foreach ($additional_license_attaches as $val)
-                                    <div class="col-6 mb-2">
-                                        <div class="row mt-3">
-                                            <div class="col-md-9">
-                                                <label for="">
-                                                    <span>
-                                                        {{ $val->description }}
-                                                    </span>
-                                                </label>
-                                            </div>
-                                            <div class="col-md-3">
-                                                    <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
-                                                    <a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
-                                            </div>
-                                        </div>
+                    @if (count($profile->profile_attaches))
+                        @foreach ($profile->profile_attaches as $val)
+                            <div class="col-6 my-2">
+                                <div class="row mt-3">
+                                    <div class="col-md-9">
+                                        <label for="">
+                                            <span class="eng">{{ $val->profile_attach_description->name }}</span>
+                                            <span class="mm">{{ $val->profile_attach_description->nameMM }}</span>
+                                        </label>
                                     </div>
-                                @endforeach
+                                    <div class="col-md-3">
+                                        <a href="{{ asset('public/' . $val->FilePath) }}"
+                                            class="btn btn-primary ">View</a>
+                                    </div>
+                                </div>
                             </div>
-                        @endif
-                        @if (count($additional_contract_attaches))
-                            <div class="row mt-4 mb-3 contract">
-                                <p class="fw-bold m-0">
-                                    <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
-                                    <span class="eng">Other Agreements concerning with Investment Project</span>
-                                </p>
-                                @foreach ($additional_contract_attaches as $val)
-                                    @if ($val->group == 'contract')
-                                        <div class="col-6 my-2">
+                        @endforeach
+                    @endif
+                    {{-- Show Uploaded Attachments --}}
+					@if (count($profile->profile_additional_attaches))
+                        <div class="additional_attaches">
+                            @if (count($additional_license_attaches))
+                                <div class="row mt-4 mb-3 license">
+                                    <p class="fw-bold m-0">
+                                        <span class="mm">
+                                            သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
+                                        </span>
+                                        <span class="eng">
+                                            Licenses/permit issued by relevant ministries
+                                        </span>
+                                    </p>
+                                    @foreach ($additional_license_attaches as $val)
+                                        <div class="col-6 mb-2">
                                             <div class="row mt-3">
                                                 <div class="col-md-9">
                                                     <label for="">
@@ -3186,44 +3161,71 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    @endif
-                                @endforeach
-                            </div>
-                        @endif
-                        @if (count($additional_other_attaches))
-                            <div class="row mt-4 mb-3 other">
-                                <p class="fw-bold m-0">
-                                    <span class="mm">အခြားဖိုင်တွဲများ</span>
-                                    <span class="eng">Other Attachments</span>
-                                </p>
-                                @foreach ($additional_other_attaches as $val)
-                                    @if ($val->group == 'other')
-                                        <div class="col-6 my-2">
-                                            <div class="row mt-3">
-                                                <div class="col-md-9">
-                                                    <label for="">
-                                                        <span>
-                                                            {{ $val->description }}
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                                <div class="col-md-3">
-                                                        <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
-                                                        <a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                    @endforeach
+                                </div>
+                            @endif
+                            @if (count($additional_contract_attaches))
+                                <div class="row mt-4 mb-3 contract">
+                                    <p class="fw-bold m-0">
+                                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
+                                        <span class="eng">Other Agreements concerning with Investment Project</span>
+                                    </p>
+                                    @foreach ($additional_contract_attaches as $val)
+                                        @if ($val->group == 'contract')
+                                            <div class="col-6 my-2">
+                                                <div class="row mt-3">
+                                                    <div class="col-md-9">
+                                                        <label for="">
+                                                            <span>
+                                                                {{ $val->description }}
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                            <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                            <a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                @endif
-                <br>
-					</div>
-
-					
+                                        @endif
+                                    @endforeach
+                                </div>
+                            @endif
+                            @if (count($additional_other_attaches))
+                                <div class="row mt-4 mb-3 other">
+                                    <p class="fw-bold m-0">
+                                        <span class="mm">အခြားဖိုင်တွဲများ</span>
+                                        <span class="eng">Other Attachments</span>
+                                    </p>
+                                    @foreach ($additional_other_attaches as $val)
+                                        @if ($val->group == 'other')
+                                            <div class="col-6 my-2">
+                                                <div class="row mt-3">
+                                                    <div class="col-md-9">
+                                                        <label for="">
+                                                            <span>
+                                                                {{ $val->description }}
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                            <a href="{{ asset('public/' . $val->file_path) }}" target="__blank" class="btn btn-primary">View</a>
+                                                            <a class="btn btn-danger @if ($profile->status == 1) d-none @endif" href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            @endif
+                        </div>
+                    @endif
+                    <br>
 				</div>
+            </div>
+    </div>
+
+</div>
 				
 				@php $machineTotal = 0; @endphp
 				<div id="machine" class="tabcontent"> 
@@ -3570,19 +3572,19 @@
 					<div class="form-check form-check-inline">
 						<input class="form-check-input" type="radio" name="confirm" id="inlineRadio1" value="1" checked>
 						<label class="form-check-label" for="inlineRadio1">Approve</label>
-					  </div>
-					  <div class="form-check form-check-inline">
-						<input class="form-check-input" type="radio" name="confirm" id="inlineRadio2" value="0">
-						<label class="form-check-label" for="inlineRadio2">Reject</label>
-					  </div>
-					  <div class="row mt-2">
-						  <div class="col-md-12">
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="confirm" id="inlineRadio2" value="0">
+                        <label class="form-check-label" for="inlineRadio2">Reject</label>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-12">
 							<label >မှတ်ချက်</label> 
 							<br/>
 							<textarea class="form-control mt-2" name="remark" style="height: 300px;" placeholder="မှတ်ချက်ရေးပါ ...." required></textarea>
 		
-						  </div>
-					  </div>
+                        </div>
+                    </div>
 				</div>
 				<div class="modal-footer">
 				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
