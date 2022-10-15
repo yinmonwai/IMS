@@ -2285,7 +2285,7 @@
                                     @endforeach
                                 </td>
                                 <td>{{ $product_foreign[0]->export->ExportTypeMM }}</td>
-                            </tt>
+                            </tr>
                         </table>
                         <!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
                         <div class="row" id="foreignForm">
