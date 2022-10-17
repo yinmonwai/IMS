@@ -105,7 +105,7 @@ $(document).ready(function () {
 							$('#errorConstruction').html("");
 							$('#errorConstruction').addClass("alert alert-danger");
 							$.each(response.errors, function (key, err_values) { 
-								$("#errorConstruction").append('<li>' +err_values+'</li>');
+								$("#errorConstruction").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
 							});
 						}
 						else{

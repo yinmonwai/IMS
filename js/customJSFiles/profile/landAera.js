@@ -31,10 +31,10 @@ $(document).ready(function () {
                     $('#errorLandArea').addClass("alert alert-danger");
                     if (response.err_values != undefined) {
                         $.each(response.errors, function (key, err_values) { 
-                            $("#errorLandArea").append('<li>' +err_values+'</li>');
+                            $("#errorLandArea").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                         });
                     } else {
-                        $("#errorLandArea").append('<li> Duplicate Original Land Area </li>');
+                        $("#errorLandArea").append('<li> Duplicate Original Land Area </li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     }
                     
                 }

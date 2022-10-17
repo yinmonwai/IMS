@@ -41,10 +41,10 @@ $(document).ready(function () {
                     if (response.err_values != undefined) {
                         $.each(response.errors, function (key, err_values) { 
                             console.log(err_values);
-                            $("#errorLandRent").append('<li>' + err_values +'</li>');
+                            $("#errorLandRent").append('<li>' + err_values +'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                         });
                     } else {
-                        $("#errorLandRent").append('<li> Duplicate Original Land Lease </li>');
+                        $("#errorLandRent").append('<li> Duplicate Original Land Lease </li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     }
                 }
                 else{

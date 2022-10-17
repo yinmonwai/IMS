@@ -45,13 +45,14 @@ $(document).ready(function () {
                             $('#errorShareholder').html("");
                             $('#errorShareholder').addClass("alert alert-danger");
                             $.each(response.errors, function (key, err_values) { 
-                                $("#errorShareholder").append('<li>' +err_values+'</li>');
+                                $("#errorShareholder").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+
                             });
                         }
                         else if(response.status == 250){
 							$('#errorShareholder').html("");
 							$('#errorShareholder').addClass("alert alert-danger");
-							$("#errorShareholder").append('<li>' +response.errors+'</li>');
+							$("#errorShareholder").append('<li>' +response.errors+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
 						}
                         else{
                             $('#errorShareholder').html("");

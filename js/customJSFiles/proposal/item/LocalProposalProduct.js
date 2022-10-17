@@ -106,7 +106,7 @@ $(document).ready(function() {
                     $('#local_errorProduct').empty();
                     $('#local_errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) {
-                        $("#local_errorProduct").append('<li>' +error+'</li>');
+                        $("#local_errorProduct").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     });
                 }
                 else if(response.success){
@@ -228,7 +228,7 @@ $(document).ready(function() {
                     $('#local_errorProduct').empty();
                     $('#local_errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) { 
-                        $("#local_errorProduct").append('<li>' +error+'</li>');
+                        $("#local_errorProduct").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     });
                 }
                 else if (response.success) {

@@ -107,7 +107,7 @@ $(document).ready(function() {
                   $('#errorMachine').html("");
                   $('#errorMachine').addClass("alert alert-danger");
                   $.each(response.errors, function (key, error) { 
-                      $("#errorMachine").append('<li>' +error+'</li>');
+                      $("#errorMachine").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                   });
                 }
                 else if(response.message){
@@ -249,7 +249,7 @@ $(document).ready(function() {
                     $('#errorMachine').html("");
                     $('#errorMachine').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) { 
-                        $("#errorMachine").append('<li>' +error+'</li>');
+                        $("#errorMachine").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     });
                 }
                 else if (response.message) {

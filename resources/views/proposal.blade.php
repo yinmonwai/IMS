@@ -5436,8 +5436,9 @@
                 </div>
                 <div class="modal-body ">
                     <ul id="errorShareholder">
-
+                        
                     </ul>
+                    
                     <div class="row">
                         <div class="col form-group">
                             <fieldset class="form-group">
