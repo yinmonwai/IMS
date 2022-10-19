@@ -1872,7 +1872,7 @@ class ProfileController extends Controller
         $landRents = ProposalLandLease::where('proposal_land_id', '=', $land->id)->get();
         $buildings = BuildingInformation::where('land_id', '=', $land->id)->get();
         $landTypes = LandType::all();
-        $buildings = $land->buildings;
+        // $buildings = $land->buildings;
         $profile = Profile::where('user_id',Auth::user()->id)->get();
 
         if($land->businessZone_id != NULL && $land->business_zone != NULL){

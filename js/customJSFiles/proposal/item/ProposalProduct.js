@@ -18,7 +18,6 @@ $(document).ready(function() {
             var price = parseFloat($(`.p-${i}-price`).val());
             $(`.p-${i}-total`).val((qty * price ? qty * price : 0).toFixed(4));
         });
-        
     }
 
 
@@ -289,8 +288,5 @@ $(document).ready(function() {
                 console.log(res);
             }
         });
-
-
-        
     }
 });
