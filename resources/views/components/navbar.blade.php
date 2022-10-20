@@ -2,7 +2,7 @@
 <style>
     nav{
         list-style: none;
-        height: 40px;
+        height: 50px;
         margin: 12px 0 30px 0;
         color: white;
     }
@@ -179,7 +179,7 @@
 
 
 <!-- Navbar -->
-<nav class="navbar bg-green shadow" style="height:50px;margin:0px;margin-bottom:10px;margin-top:10px;">
+<nav class="navbar bg-green shadow" style="height:40px;margin:0px;margin-bottom:10px;margin-top:10px;padding:0px;">
   <!-- Container wrapper -->
   <div class="container-fluid">
 
