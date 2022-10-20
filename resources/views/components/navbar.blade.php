@@ -179,7 +179,7 @@
 
 
 <!-- Navbar -->
-<nav class="navbar bg-green shadow" style="height:40px;margin:0px;margin-bottom:10px;margin-top:10px;padding:0px;">
+<nav class="navbar bg-green shadow" style="height:40px;margin-bottom: 40px;margin-bottom:10px;margin-top:10px;padding:0px;">
   <!-- Container wrapper -->
   <div class="container-fluid">
 
