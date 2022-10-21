@@ -2,7 +2,7 @@
 
 @section('content')
 <link href="{{ captcha_layout_stylesheet_url() }}" type="text/css" rel="stylesheet">
-<div class="container"  style="background-color: #f5f5f0; padding:30px;width:50%; border-radius:20px;">
+<div class="container mt-4"  style="background-color: #f5f5f0; padding:30px;width:60%; border-radius:20px;">
     
     <form method="POST" action="{{ route('register') }}" style="font-size: 18px">
         @csrf
@@ -11,7 +11,7 @@
         <div><!-- Start -->
 
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-5">
                     <!-- Company Registration No -->
                     <div class="form-outline">
                     <label class="form-label" for="">{{ __('Company Registration No') }}</label>
@@ -28,7 +28,7 @@
                         
                     </div>
                 </div>
-                <div class="col-md-8">
+                <div class="col-md-7">
                     <!-- Company Name -->
                     <div class="form-outline">
                     <label class="form-label" for="company_name">{{ __('Company Name') }}</label>
@@ -75,7 +75,7 @@
 
             <!-- ----- -->
 
-            <div class="col-md-6 mt-2">
+            <div class="col-md-4 mt-2">
                 <div class="form-outline">
                         <label class="form-label" for="">{{ __('Contact Person(Investor Name)') }}</label>
                         <input id="name" type="text" class="form-control @error('name') is-invalid @enderror"
@@ -89,7 +89,7 @@
                 </div>
             </div>
 
-            <div class="col-md-6 mt-2">
+            <div class="col-md-4 mt-2">
                 <div class="form-outline">
                     <label class="form-label" for="">{{ __('Company Email') }}</label>
                     <input id="email" type="email" class="form-control @error('email') is-invalid @enderror"
@@ -103,6 +103,13 @@
                 </div>
             </div>
 
+            <div class="col-md-4 mt-2">
+                <div class="form-outline">
+                    <label class="form-label" for="">{{ __('Secondry Email') }}</label>
+                    <input type="email" id="secondaryemail" class="form-control" name="secondaryemail">
+                </div>
+            </div>
+            
             <!-- ----- -->
 
             <div class="col-md-4 mt-2">
@@ -124,7 +131,8 @@
                     <label class="form-label" for="">{{ __('Password') }}</label>
                     <div class="input-group">
                         <input id="password" type="password"
-                        class="form-control @error('password') is-invalid @enderror" name="password" autocomplete="new-password" required>
+                        class="form-control @error('password') is-invalid @enderror" name="password" autocomplete="new-password" required onclick="textShow()">
+                        
                         <div class="btn btn-secondary input-group-text"
                         onmousedown="toggle_pass()">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" id="show_pass_icon" class="bi bi-eye-fill" viewBox="0 0 16 16">
@@ -143,8 +151,9 @@
                         </span>
                     @enderror
                 </div>
+                {{-- <p id="textForPass" class="text-muted" style="font-size: 0.9rem;">password is 8 characters long.</p> --}}
+                <p id="textForPass2" class="text-muted" style="font-size: 0.8rem;">*uppercase,lowercase,digits and special characters.</p>
             </div>
-
 
             <div class="col-md-4 mt-2">
                 <div class="form-outline">
@@ -172,7 +181,7 @@
                 <div class="col-md-3">
                     <div class="form-outline" style="position: relative;float: right;">
                         <div class="captcha mt-4 mb-2">
-                            <span>{!! captcha_img() !!}</span>
+                            <span class="me-4">{!! captcha_img() !!}</span>
                             <button type="button" class="btn-sm btn-danger" class="reload" id="reload">
                                 &#x21bb;
                             </button>
@@ -251,6 +260,17 @@
         pass.type == 'password' ? hide_pass_confirm_icon.classList.remove('d-none'): hide_pass_confirm_icon.classList.add('d-none');
         pass.type == 'password' ? pass.type = 'text': pass.type = 'password';
     };
-
+    // let textForPass = $('#textForPass');
+    let textForPass2 = $('#textForPass2');
+    $(document).ready(function () {
+        
+        // textForPass.hide();
+        textForPass2.hide();
+        
+    });
+    function textShow() {
+        // textForPass.show(300);
+        textForPass2.show(300);
+    }
 </script>
 @endsection

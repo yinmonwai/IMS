@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Mail\PrimaryEmail;
+use App\Mail\SecondaryEmail;
 use App\Providers\RouteServiceProvider;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
@@ -12,6 +14,8 @@ use Auth;
 use App\Models\UserCode;
 use Illuminate\Validation\Rules\Password;
 use App\Models\PermitEndorsementType;
+use GuzzleHttp\Psr7\Request;
+use Illuminate\Support\Facades\Mail;
 
 class RegisterController extends Controller
 {
@@ -92,7 +96,8 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        // dd($data);
+        
+    
         return User::create([
             'registration_no' => $data['registration_no'],
             'permit_type' => $data['permit_type'],
@@ -102,9 +107,26 @@ class RegisterController extends Controller
             'phone' => $data['phone'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'secondary_email' => $data['secondaryemail'],
+            
+            $primaryemail = $data['email'],
+            $secondaryemail = $data['secondaryemail'],
+            // dd($secondaryemail);
+            $mailData = [
+                'secondaryEmail' => $secondaryemail
+            ],
+            $mailDataOne = [
+                'primaryEmail' => $primaryemail
+            ],
+
+            Mail::to($secondaryemail)->send(new SecondaryEmail($mailData)),
+            Mail::to($primaryemail)->send(new PrimaryEmail($mailDataOne))
+
         ]);
+    
     }
 
+    
 
 
 }

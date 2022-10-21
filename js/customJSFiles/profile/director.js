@@ -25,15 +25,15 @@ $(document).ready(function () {
 								<td>'+item.address+'</td>';
 								
 								if(profileStatus != 2){
-									directorData += '<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="'+item.id+'"  data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>';
+									directorData += '<td><button class="btn btn-danger delete_director btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>';
 								}else{
 									directorData += '</tr>';
 								}
 							
 							
-							 $('#directorList').append(
-								directorData
-							 );
+							$('#directorList').append(
+							directorData
+							);
 						});
 					}
 					else{
@@ -117,5 +117,9 @@ $(document).ready(function () {
 					}
 				});
 				
+			});
+
+			$(document).on('click','.show_showDirectorList', function (e) {
+				alert('Director List');
 			});
 });

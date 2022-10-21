@@ -14,6 +14,7 @@ use App\Http\Controllers\AmendmentController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\ReportingController;
@@ -1202,3 +1203,5 @@ Route::get('/IsicDownload', function(){
     );
     return response()->download($file, 'ISIC_Code.xlsx', $header);
 });
+
+// Route::post('secondaryEmail', [RegisterController::class, 'secondaryemail'])->name('secondary.email');

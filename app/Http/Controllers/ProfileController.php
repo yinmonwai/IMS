@@ -216,7 +216,6 @@ class ProfileController extends Controller
                     "InvestorPassport" => null,
                     "NRC" => null,
                     "ForeignAddress" => null,
-
                     "ParentCompanyName" => null,
                     "parentAddress" => null,
                     "parentEstablishCountry" => null,

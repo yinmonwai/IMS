@@ -161,7 +161,13 @@ $(document).ready(function () {
                             $("#shareRate").val(response.shareholder.rate);
                             $("#shareRatio").val(response.shareholder.ratio);
                             $("#shareTotal").val(response.shareholder.total);
-                            $("#currency_id").val(response.shareholder.currency_id);
+                            if (response.shareholder.currency_id == 1) {
+                                $('#currency_idu').val('USD');
+                            }else{
+                                $('#currency_idu').val('MMK');
+                            }
+                            
+                           
                             var nationName='';
                             for (var i = 0; i < nationality.length; i++) {
                                 if(response.shareholder.nationality_id == nationality[i]['id']){
@@ -226,11 +232,11 @@ $(document).ready(function () {
                                                                 <label ><span class="mm">အစိုးရဌာနအမည်</span></label>
                                                                 <input type="text" disabled  class="form-control" value="${response.shareholder.GovernmentName}">
                                                             </fieldset>
-                                                 </div>`;
+                                                </div>`;
                             }
                             
                             if(response.shareholder.name !=null){
-                                second_shareHolder = `<div class="col-4 form-group ">
+                                second_shareHolder = `<div class="col-6 form-group ">
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> နိုင်ငံသား </span></label>
                                                             <select class="form-control" disabled>
@@ -238,17 +244,10 @@ $(document).ready(function () {
                                                             </select> 
                                                         </fieldset>
                                                     </div>
-                                                    <div class="col-4 form-group ">
+                                                
+                                                    <div class="col-6 form-group">
                                                         <fieldset class="form-group">
-                                                            <label ><span class="mm"> နိုင်ငံ</span></label>
-                                                            <select class="form-control" disabled>
-                                                                <option value="">${countryName}</option>            
-                                                            </select> 
-                                                        </fieldset>
-                                                    </div>
-                                                    <div class="col-4 form-group">
-                                                        <fieldset class="form-group">
-                                                            <label ><span class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
+                                                            <label ><span class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ်/ပတ်စ ပို.</span></label>
                                                             <input type="text" disabled  class="form-control" value="${response.shareholder.passport}">
                                                         </fieldset>
                                                     </div>`;
@@ -261,7 +260,6 @@ $(document).ready(function () {
                                                             </fieldset>
                                                         </div>`;
                             }
-
 
                             $('.first_shareHolder').html(first_shareHolder);
                             $('.second_shareHolder').html(second_shareHolder);

@@ -35,7 +35,6 @@
           @php
             $i=1;
           @endphp
-
           {{-- inbox --}}
           @if($id == 1)
             @foreach($app_head_inprocess as $app_inprocess)
@@ -374,6 +373,7 @@
                   @endif
                 </td>
                 <td>{{ $app_head->SectionName }}</td>
+                {{-- {{ dd($app_head) }} --}}
                 <td>
                   @if($app_head->applicationType_id == 1)
                     <a class="btn btn-green" href="{{ route('appDetailLabour', ['id'=> $app_head->id,'formId'=>$id])}}">Show</a>

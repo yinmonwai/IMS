@@ -3679,7 +3679,6 @@
 							<label >မှတ်ချက်</label> 
 							<br/>
 							<textarea class="form-control mt-2" name="remark" style="height: 300px;" placeholder="မှတ်ချက်ရေးပါ ...." required></textarea>
-		
                         </div>
                     </div>
 				</div>
@@ -3836,7 +3835,7 @@
                             </div>                                           
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer"> q
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button type="button" class="btn btn-success btnSaveProduct">Save</button>
                         <button type="button" class="btn btn-success btnUpdateProduct">Update</button>

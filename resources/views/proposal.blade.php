@@ -453,7 +453,7 @@
                                         Investment</span></label>
                                 <select name="comFormOfInvest" id="investmentForm" class="form-control comFormOfInvest"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                    <option value="null">Select</option>
+                                    <option value="0">Select</option>
                                     @foreach ($formOfInvest as $result)
                                         <option value="{{ $result->id }}"
                                             {{ $result->id == $profile->InvestmentType ? 'selected' : '' }}>
@@ -2838,14 +2838,7 @@
                                                                         <span class="mm">ငှားရမ်းခအမျိုးအစား</span>
                                                                         <span class="eng">Payment Type</span>
                                                                     </th>
-                                                                    <th class="sorting sorting_asc"
-                                                                        tabindex="0" aria-controls="DirectorTbl"
-                                                                        rowspan="1" colspan="1"
-                                                                        aria-sort="ascending"
-                                                                        id="buildingActionCol">
-                                                                        <span class="mm">ငွေကြေးပုံစံ</span> <span
-                                                                            class="eng">Currency</span>
-                                                                    </th>
+                                                                    
                                                                     <th class="sorting sorting_asc"
                                                                         tabindex="0" aria-controls="DirectorTbl"
                                                                         rowspan="1" colspan="1"
@@ -2901,7 +2894,6 @@
                                         <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
                                         <input type="text" class="form-control mb-2" name="otherRental"
                                             id="others">
-
                                         <input type="hidden" name="land_land_id" id="land_land_id" class="land_id" value="">
                                     </div>
                                     <!-- finance error no1 -->
@@ -2959,7 +2951,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <button type="button" class="btn btn-success mt-2" id="landSave">Save</button>
+                                    <div class="row">
+                                        <div class="col-md-9"></div>
+                                        <div class="col-md-3 text-end">
+                                            <button type="button" class="btn btn-success mt-2" id="landSave">Save</button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row p-3" id="permitLandDiv">
@@ -4605,6 +4602,9 @@
                             <span class="eng">Detail Value of Machinery & Equipment</span>
                             <span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
                         </label><br>
+                        <div class="valueValidate mt-2 mb-2">
+                            <input type="text" class="form-control w-25">
+                        </div>
                         <label class="text-secondary">
                             <span class="eng">Foreign Purchase</span>
                             <span class="mm">ပြည်ပဝယ်ယူမှု</span>
@@ -4958,7 +4958,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span
                                     class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
-                            <select class="form-control currency_id" name="currency_id" required>
+                            <select class="form-control currency_id" name="currency_id_two" required>
                                 <option class="currency1" value="1">USD</option>
                                 <option class="currency2" value="2">MMK</option>
                             </select>
@@ -5646,7 +5646,7 @@
 
                     </div>
                     <div class="row third_shareHolder  mt-3">
-
+                        
                     </div>
                     <div class="row mt-3">
                         <div class="col-6">
@@ -5685,12 +5685,7 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency
                                     </span></label>
-                                <select class="form-control  mt-2" id="currency_id" disabled>
-                                    <option value="">Select</option>
-                                    @foreach ($currencies as $result)
-                                        <option value="{{ $result->id }}">{{ $result->type }}</option>
-                                    @endforeach
-                                </select>
+                                <input type="text" id="currency_idu" class="form-control mt-2" disabled>
                             </fieldset>
                         </div>
 
@@ -7614,7 +7609,7 @@
                     $('#foreignForm').removeClass('d-none')
                     $('#localForm').removeClass('d-none')
                 }
-
+                
              /**
              * Show Selected Multiple Countires Value (Product)
              */
@@ -9037,12 +9032,12 @@
                 $(".romcInput").val(total - foreign);
             });
 
-
             $('#investmentForm').on('change', function() {
                 $('.romcInput').val('');
                 $('.rofiInput').val('');
                 let investmentFormValue = $('#investmentForm').val()
                 console.log(investmentFormValue);
+
                 if (investmentFormValue == 1) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
@@ -9051,7 +9046,7 @@
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 'null') {
+                if (investmentFormValue == 0) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
