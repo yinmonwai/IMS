@@ -2859,7 +2859,7 @@
                                     </div>
 
                                     <div class="row d-none mt-3">
-                                        <label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း</span><span
+                                        <label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း </span><span
                                                 class="eng"> Rent Types </span></label>
                                         <div class="col-12">
                                             {{-- <div class="form-check">
