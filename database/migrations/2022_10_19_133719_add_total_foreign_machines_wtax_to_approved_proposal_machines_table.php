@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddProductTypeToSpecificProductsTable extends Migration
+class AddTotalForeignMachinesWtaxToApprovedProposalMachinesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class AddProductTypeToSpecificProductsTable extends Migration
      */
     public function up()
     {
-        Schema::table('specific_products', function (Blueprint $table) {
-            $table->text('product_type')->nullable();
+        Schema::table('approved_proposal_machines', function (Blueprint $table) {
+            $table->double("total_foreign_wtax_machines")->nullable();
         });
     }
 
@@ -25,8 +25,8 @@ class AddProductTypeToSpecificProductsTable extends Migration
      */
     public function down()
     {
-        Schema::table('specific_products', function (Blueprint $table) {
-            $table->dropColumn("product_type");
+        Schema::table('approved_proposal_machines', function (Blueprint $table) {
+            $table->dropColumn("total_foreign_wtax_machines");
         });
     }
 }

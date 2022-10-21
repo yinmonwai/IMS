@@ -552,6 +552,8 @@ class ProposalController extends Controller
             $Rcountry = implode(',', $Rcountry);
         }
 
+        $wTaxRaw = $request->isTaxExempt == 1 ? $request->wTaxFRaw : null;
+
         // foreign raw
         if($request->tableNo == 1){
             ApprovedProposalRaw::create([
@@ -576,6 +578,7 @@ class ProposalController extends Controller
                 'ImportAmount' => $amount,
                 'IsProposal' => 1,
                 'IsActive' => 1,
+                'total_foreign_wtax_raws' => $wTaxRaw
             ]);
         }
         // local raw
