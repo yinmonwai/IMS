@@ -1,8 +1,8 @@
 @extends('layouts.customLayout')
 
 @section('content')
-<link href="{{ captcha_layout_stylesheet_url() }}" type="text/css" rel="stylesheet">
-<div class="container mt-4"  style="background-color: #f5f5f0; padding:30px;width:60%; border-radius:20px;">
+{{-- <link href="{{ captcha_layout_stylesheet_url() }}" type="text/css" rel="stylesheet"> --}}
+<div class="container"  style="background-color: #f5f5f0; padding:30px;width:50%; border-radius:20px;">
     
     <form method="POST" action="{{ route('register') }}" style="font-size: 18px">
         @csrf

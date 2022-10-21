@@ -78,7 +78,7 @@ $(document).ready(function () {
                         if (item.proposal_land_id == $('#land_land_id').val()) {
                             let landInform = '<tr>';
                             let periodArr = item.leasePeriod.split(',');
-                            let period = `${periodArr[0]}နှစ် ${periodArr[1]}လ ${periodArr[2]}ရက်`;
+                            let period = `${periodArr[0] || 0}နှစ် ${periodArr[1] || 0}လ ${periodArr[2] || 0}ရက်`;
 
                             switch (item.information) {
                                 case 0:

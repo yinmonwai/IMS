@@ -2434,8 +2434,7 @@
                                                                 <label><span class="mm">မြေငှားသက်တမ်း(စတင်)
                                                                     </span><span class="eng">Land rent period Start Date </span></label>
                                                                 <input type="date" class="form-control mt-2"
-                                                                    name="landRentFrom" id="landRentFrom"
-                                                                    onchange="calculateLandLeasePeriod()">
+                                                                    name="landRentFrom" id="landRentFrom">
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-6">
@@ -2482,7 +2481,7 @@
                                                     <button type="button" class="btn btn-secondary"
                                                         data-bs-dismiss="modal">Close</button>
                                                     <button type="button"
-                                                        class="btn btn-success addlandRent">Save</button>
+                                                        class="btn btn-success addlandRent" onclick="calculateLandLeasePeriod()">Save</button>
                                                     <button type="button"
                                                         class="btn btn-success landRightAndAreaUpdate d-none">Update</button>
                                                 </div>
@@ -2779,7 +2778,7 @@
                                                 <span class="mm">
                                                     မြေဧရိယာ
                                                     <span
-                                                        class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                                                        class="text-danger">(*မြေဧရိယာတိုးချဲ့ခဲ့ပါက ဖော်ပြရန်)</span>
                                                 </span>
                                                 <span class="eng">
                                                     Land Area
@@ -2822,20 +2821,20 @@
                                                                         <span class="eng">Land/Building Lease Rate (Per
                                                                             Year) </span>
                                                                     </th>
-                                                                    <th class="sorting sorting_asc"
+                                                                    {{-- <th class="sorting sorting_asc"
                                                                         tabindex="0" aria-controls="DirectorTbl"
                                                                         rowspan="1" colspan="1"
                                                                         aria-sort="ascending"
                                                                         id="buildingActionCol">
                                                                         <span class="mm">ငှားရမ်းမည့်တန်ဖိုး</span>
                                                                         <span class="eng">Lease Price</span>
-                                                                    </th>
+                                                                    </th> --}}
                                                                     <th class="sorting sorting_asc"
                                                                         tabindex="0" aria-controls="DirectorTbl"
                                                                         rowspan="1" colspan="1"
                                                                         aria-sort="ascending"
                                                                         id="buildingActionCol">
-                                                                        <span class="mm">ငှားရမ်းခအမျိုးအစား</span>
+                                                                        <span class="mm">မြေငှားရမ်းခပေးချေမှု</span>
                                                                         <span class="eng">Payment Type</span>
                                                                     </th>
                                                                     
@@ -8360,9 +8359,9 @@
             // console.log(dt);
             // $('#capitalTo').val(dt.toISOString().split('T')[0]);
 
-            var year = parseInt($('#leasePeriod_year').val());
-            var month = parseInt($('#leasePeriod_month').val());
-            var day = parseInt($('#leasePeriod_date').val());
+            var year = parseInt($('#leasePeriod_year').val()) || 0;
+            var month = parseInt($('#leasePeriod_month').val()) || 0;
+            var day = parseInt($('#leasePeriod_date').val()) || 1;
 
             var noOfmonths = (year * 12) + month;
 

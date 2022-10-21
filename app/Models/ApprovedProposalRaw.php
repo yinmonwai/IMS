@@ -9,7 +9,7 @@ class ApprovedProposalRaw extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['countries_id', 'applicationHead_id', 'status_id', 'user_id', 'profile_id', 'Description', 'proposalHsCode_id','firstHsCode_id', 'hsCode_id', 'Unit', 'UnitPrice', 'currency_id', 'ExchangeRate', 'Qty', 'TotalPrice', 'country_id', 'itemType_id', 'IsTaxExempted', 'IsTaxExemptedCO', 'rawType_id', 'IsProposal', 'IsAmendProposal', 'IsActive', 'IsApplying', 'Action', 'ImportQty', 'ImportPrice', 'ImportAmount'];
+    protected $fillable = ['countries_id', 'applicationHead_id', 'status_id', 'user_id', 'profile_id', 'Description', 'proposalHsCode_id','firstHsCode_id', 'hsCode_id', 'Unit', 'UnitPrice', 'currency_id', 'ExchangeRate', 'Qty', 'TotalPrice', 'country_id', 'itemType_id', 'IsTaxExempted', 'IsTaxExemptedCO', 'rawType_id', 'IsProposal', 'IsAmendProposal', 'IsActive', 'IsApplying', 'Action', 'ImportQty', 'ImportPrice', 'ImportAmount', 'total_foreign_wtax_raws'];
 
     public function country()
     {

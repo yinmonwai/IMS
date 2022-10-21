@@ -31,14 +31,18 @@
 	}
 
 	/* Change background color of buttons on hover */
-	.tab button:hover {
+	#defaultOpen:hover, #remark_btn:hover {
 		background-color: #7a7acf;
 	}
 
 	/* Create an active/current tablink class */
-	.tab button.active {
+	#defaultOpen:active, #remark_btn:active {
 		background-color: #524bef;
 	}
+
+    .tablinks:hover {
+        background-color: #7a7acf;
+    }
 
 	/* Style the tab content */
 	.tabcontent {
@@ -179,7 +183,7 @@
 
 	<div class="tab">
 		<button class="tablinksHead companyProfile btn btn-primary active" onclick="openCityTag(event, 'companyProfile')"   id="defaultOpen" style="opacity: 0.8; border-radius:0;">Company Profile</button>
-		<button class="tablinksHead remark btn btn-primary @if(!Auth::user()->sections->isEmpty()) @if($profile->profile_remark_history->isEmpty()) d-none @endif @endif" onclick="openCityTag(event, 'remark')" style="opacity: 0.8; border-radius:0; margin-left:-6px;">Remark</button>
+		<button class="tablinksHead remark btn btn-primary @if(!Auth::user()->sections->isEmpty()) @if($profile->profile_remark_history->isEmpty()) d-none @endif @endif" onclick="openCityTag(event, 'remark')" id="remark_btn" style="opacity: 0.8; border-radius:0; margin-left:-6px;">Remark</button>
 	</div>
 	<div class=" mb-5 bordercontent tabcontentHead" id="companyProfile">
 		<h3 class="text-center mt-4 ">Company Profile</span></h3>
@@ -1607,20 +1611,32 @@
                                 @endforeach
                             </tbody>
                         </table> --}}
-                        <div class="row p-3" id="permitLandDiv">	  
-                            <label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ် <small class="text-danger">** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **</small></label>
+                        <div class="row p-3 mb-4" id="permitLandDiv">	  
+                            <label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ်</label>
                             <textarea name="permitLand" class="form-control mt-1" disabled>{{$profile->permit_land->LandName}}</textarea>
-                            <small class="text-danger">ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊ ရန်ကုန်တိုင်းဒေသကြီး</small>
                         </div>
+                        <label class="mb-2">အသေးစိတ်ကြည့်ရှုရန်</label>
                         <div id="landDiv" class="accordion">
+                            @php
+                                $mm_nums = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+                                $eng_nums = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+                            @endphp
                             @foreach ($lands as $key=>$land)
                                 <div class="accordion-item">
                                     <div class="p-3 accordion-header">
                                         <button class="accordion-button" type="button" data-bs-toggle="collapse" aria-expanded="false" data-bs-target="#land{{ $key }}" aria-controls="collapse{{ $key }}">
-                                            <span>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသဆိုင်ရာ အသေးစိတ်အချက်အလက်</span>
+                                            @php
+                                                $no = $key + 1;
+                                                $heading = (string)$no;
+                                                $chs = str_split($heading);
+                                                foreach ($chs as $key => $ch) {
+                                                    $heading = str_replace($eng_nums[(int)$ch], $mm_nums[(int)$ch], $heading);
+                                                }
+                                            @endphp
+                                            <span>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသဆိုင်ရာ အသေးစိတ်အချက်အလက် - {{ $heading }}</span>
                                         </button>
                                     </div>
-                                    <div id="land{{ $key }}" class="accordion-collapse collapse p-4" aria-labelledby="land{{ $key }}" data-bs-parent="#landDiv" style="width: 100%;">
+                                    <div id="land{{ $key }}" class="accordion-collapse collapse main-collapse p-4" data-bs-parent="#landDiv" style="width: 100%;">
                                         <div class="row">
                                             <h5>မြေပိုင်ရှင်</h5>
                                             <div class="col-12">
@@ -1671,7 +1687,7 @@
                                         <div class="row">
                                             <div class="col-12 mt-3">
                                                 <fieldset class="form-group">
-                                                    <label >နေရပ်လိပ်စာအသေးစိတ်  Detail Address</span></label> 
+                                                    <label >နေရပ်လိပ်စာအသေးစိတ်</label> 
                                                     <br/>
                                                     <textarea class="form-control mt-2" name="landAddress" id="landIndAddress" disabled>{{ $land->DetailAddress }}</textarea>
                                                 </fieldset>
@@ -1708,10 +1724,8 @@
     
                                         <div class="row mt-3">
                                             <div class="col-md-12 mt-3">
-                                                <span class="mm">မြေငှားသက်တမ်းကာလ
-                                                </span>
-                                                <span class="eng">Land rent period
-                                                </span>
+                                                <label>မြေငှားသက်တမ်းကာလ
+                                                </label>
                                                 <br>
                                                 <div class="form-group">
                                                     <div class="row">
@@ -1720,20 +1734,16 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <span class="mm">အကြောင်းအရာ</span>
-                                                                            <span class="eng">Information</span>
+                                                                            <label>အကြောင်းအရာ</label>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="mm">မြေငှားသက်တမ်း(စတင်)</span>
-                                                                            <span class="eng">Land rent period Start Date</span>
+                                                                            <label>မြေငှားသက်တမ်း(စတင်)</label>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="mm">မြေငှားသက်တမ်း(အထိ)</span>
-                                                                            <span class="eng">Land rent period End Date</span>
+                                                                            <label>မြေငှားသက်တမ်း(အထိ)</label>
                                                                         </th>
                                                                         <th>
-                                                                            <span class="mm">မြေငှားသက်တမ်းကာလ</span>
-                                                                            <span class="eng">Land rent period</span>
+                                                                            <label>မြေငှားသက်တမ်းကာလ</label>
                                                                         </th>
                                                                     </tr>
                                                                 </thead>
@@ -1875,12 +1885,9 @@
                                             <div class="row" id="LandAeraTable">
                                                 <div class="col-md-12 mt-3">
                                                     <h5>
-                                                        <span class="mm">
+                                                        <label>
                                                             မြေဧရိယာ
-                                                        </span>
-                                                        <span class="eng">
-                                                            Land Area
-                                                        </span>
+                                                        </label>
                                                     </h5>
                                                     <div class="form-group">
                                                         <div class="row">
@@ -1889,43 +1896,36 @@
                                                                     <thead class="align-middle">
                                                                         <tr>
                                                                             <th class="sorting">
-                                                                                <span class="mm">အကြောင်းအရာ</span> <span
-                                                                                    class="eng">Information</span>
+                                                                                <label>အကြောင်းအရာ</label>
                                                                             </th>
                                                                             <th class="sorting" tabindex="0"
                                                                                 aria-controls="DirectorTbl" rowspan="1"
                                                                                 colspan="1">
-                                                                                <span class="mm">အကျယ်အဝန်း(ဧက)</span> <span
-                                                                                    class="eng">Area(In Acres)</span>
+                                                                                <label>အကျယ်အဝန်း(ဧက)</label>
                                                                             </th>
                                                                             <th class="sorting">
-                                                                                <span class="mm">မြေအမျိုးအစား</span> <span
-                                                                                    class="eng">Type of Land</span>
+                                                                                <label>မြေအမျိုးအစား</label>
                                                                             </th>
                                                                             <th class="sorting sorting_asc"
                                                                                 tabindex="0" aria-controls="DirectorTbl"
                                                                                 rowspan="1" colspan="1"
                                                                                 aria-sort="ascending"
                                                                                 id="buildingActionCol">
-                                                                                <span class="mm">မြေငှားရမ်းခနှုန်းထား</span>
-                                                                                <span class="eng">Land/Building Lease Rate (Per
-                                                                                    Year) </span>
+                                                                                <label>မြေငှားရမ်းခနှုန်းထား</label>
                                                                             </th>
                                                                             <th class="sorting sorting_asc"
                                                                                 tabindex="0" aria-controls="DirectorTbl"
                                                                                 rowspan="1" colspan="1"
                                                                                 aria-sort="ascending"
                                                                                 id="buildingActionCol">
-                                                                                <span class="mm">ငှားရမ်းခအမျိုးအစား</span>
-                                                                                <span class="eng">Payment Type</span>
+                                                                                <label>မြေငှားရမ်းခပေးချေမှု</label>
                                                                             </th>
                                                                             <th class="sorting sorting_asc"
                                                                                 tabindex="0" aria-controls="DirectorTbl"
                                                                                 rowspan="1" colspan="1"
                                                                                 aria-sort="ascending"
                                                                                 id="buildingActionCol">
-                                                                                <span class="mm">ငွေကြေးပုံစံ</span> <span
-                                                                                    class="eng">Currency</span>
+                                                                                <label>ငွေကြေးပုံစံ</label>
                                                                             </th>
                                                                         </tr>
                                                                     </thead>
@@ -2378,7 +2378,7 @@
                             <tr>
                                 <td>
                                     @foreach ($product_countries as $country)
-                                        <span class="badge bg-secondary">{{ $country }}</span>
+                                        <span class="badge bg-primary">{{ $country }}</span>
                                     @endforeach
                                 </td>
                                 <td>{{ $product_foreign[0]->export->ExportTypeMM }}</td>
@@ -2778,7 +2778,7 @@
                                 <tr>
                                     <td>
                                         @foreach ($service_countries as $country)
-                                            <span class="badge bg-secondary">{{ $country }}</span>
+                                            <span class="badge bg-primary">{{ $country }}</span>
                                         @endforeach
                                     </td>
                                     <td>{{ $service_foreign[0]->export->ExportTypeMM }}</td>
