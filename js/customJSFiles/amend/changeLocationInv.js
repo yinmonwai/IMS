@@ -8,7 +8,8 @@ $(document).ready(function() {
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-    $('.addBuildingInfo').click(function (e) { 
+    $('.addBuildingInfo').click(function (e) {
+        $(".addBuildingInfo").attr("disabled", true); 
         e.preventDefault();
         var data = {
             'qty':$('.buildingInfoQty').val(),
@@ -23,6 +24,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success: function (response) {
+                $(".addBuildingInfo").attr("disabled", false); 
                 if(response.status == 400){
                     $('#errorBuilding').html("");
                     $('#errorBuilding').addClass("alert alert-danger");
@@ -39,6 +41,7 @@ $(document).ready(function() {
                 }
             },
             error: function(response){
+                $(".addBuildingInfo").attr("disabled", false); 
                 console.log(response);
             }
         });

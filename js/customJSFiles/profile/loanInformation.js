@@ -111,7 +111,11 @@ $(document).ready(function () {
 							$('#loan_info').find("select").val("");
 							$(".loanAttach").hide(1000);
 						}
-					}
+					},
+					error: function(response){
+						$("#loanInformationButton").attr("disabled", false);
+                        console.log(response);
+                    }
 				});
             });
 });

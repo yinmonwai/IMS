@@ -222,6 +222,7 @@ $(document).ready(function () {
                     }
                 },
                 error: function (response) {
+                    $(".addProposalEmp").attr("disabled", false);
                     console.log(response);
                 },
             });

@@ -3,6 +3,7 @@ $(document).ready(function () {
     
     fetchLandRent();
     $('.addlandRent').click(function (e) { 
+        $(".addlandRent").attr("disabled", true);
         e.preventDefault();
         var data = {
             'leaseStartDate':$('#landRentFrom').val(),
@@ -33,6 +34,7 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (response) {
+                $(".addlandRent").attr("disabled", false);
                 console.log("this is addLandRent", response);
                 if(response.status == 400){
                     $('#errorLandRent').html("");
@@ -57,6 +59,7 @@ $(document).ready(function () {
                 }
             },
             error: function(response){
+                $(".addlandRent").attr("disabled", false);
                 console.log(response);
             }
         });

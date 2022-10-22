@@ -43,6 +43,7 @@ $(document).ready(function () {
                         }
                     },
                     error: function(response){
+                        $(".add_affiliate").attr("disabled", false);
                         console.log(response);
                     }
                 });

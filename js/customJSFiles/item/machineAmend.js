@@ -83,6 +83,7 @@ $(document).ready(function() {
 
 	// insert machine to db
 	$(".btnSave").click(function (e) {
+        $(".btnSave").attr("disabled", true);
         e.preventDefault();
         var data = {
             "description": $(".description1").val(),
@@ -103,6 +104,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success:function(response){
+                $(".btnSave").attr("disabled", false);
                 if(response.status == 400){
                   $('#errorMachine').html("");
                   $('#errorMachine').addClass("alert alert-danger");
@@ -120,6 +122,7 @@ $(document).ready(function() {
                 }
            },
            error:function(error){
+            $(".btnSave").attr("disabled", false);
               console.log(error)
            }
         });

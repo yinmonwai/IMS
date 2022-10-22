@@ -91,6 +91,7 @@ $(document).ready(function() {
 
 	// insert raw to db
 	$(".btnSaveRaw").click(function (e) {
+        $(".btnSaveRaw").attr("disabled", true);
         e.preventDefault();
         let countries = $(".country_id1 :selected");
         let countries_id = [];
@@ -124,6 +125,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success:function(response){
+                $(".btnSaveRaw").attr("disabled", false);
                 if(response.status == 400){
                     $('#errorRaw').html("");
                     $('#errorRaw').addClass("alert alert-danger");
@@ -142,6 +144,7 @@ $(document).ready(function() {
                 }
            },
            error:function(error){
+            $(".btnSaveRaw").attr("disabled", false);
               console.log(error)
            }
         });

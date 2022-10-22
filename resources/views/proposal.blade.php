@@ -4749,7 +4749,7 @@
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table class="table table-bordered display hover cell-border data-table text-center"
-                            id="myRawTable1" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
+                            id="myRawTable1" width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
@@ -4787,7 +4787,7 @@
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table class="table table-bordered display hover cell-border data-table text-center"
-                            id="myRawTable2" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
+                            id="myRawTable2" width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>

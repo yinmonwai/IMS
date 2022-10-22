@@ -114,7 +114,11 @@ $(document).ready(function () {
 							fetchDirector();
 							
 						}
-					}
+					},
+					error: function(response){
+						$(".addDirector").attr("disabled", false);
+                        console.log(response);
+                    }
 				});
 				
 			});

@@ -51,6 +51,7 @@ $(document).ready(function() {
 		    }
 		  },
 		  error: function(res) {
+        $(".btnSaveProduct").attr("disabled", false);
 		    console.log(res);
 		  }
 		});	
@@ -288,6 +289,7 @@ $(document).ready(function() {
             }
        },
        error:function(error){
+        $(".btnSaveRaw").attr("disabled", false);
           console.log(error)
        }
     });

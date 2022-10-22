@@ -33,8 +33,9 @@ $(document).ready(function() {
             contentType:false,
             processData:false,
             success:function(response){
+              $(".btnSaveProduct").attr("disabled", false);
                 if(response.status == 400){
-                  $(".btnSaveProduct").attr("disabled", false);
+                  
                     $('#errorProduct').empty();
                     $('#errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) { 
@@ -51,6 +52,7 @@ $(document).ready(function() {
                 }
            },
            error:function(response){
+            $(".btnSaveProduct").attr("disabled", false);
               console.log(response)
            }
         });

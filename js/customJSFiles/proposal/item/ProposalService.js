@@ -104,6 +104,7 @@ $(document).ready(function() {
                 }
             },
             error:function(error){
+                $(".btnSaveService").attr("disabled", false);
                 console.log(error)
             }
         });

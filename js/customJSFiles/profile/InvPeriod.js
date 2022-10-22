@@ -41,6 +41,7 @@ $(document).ready(function() {
 		  	}
 		  },
 		  error: function(res) {
+			$("#btnSaveInvPeriod").attr("disabled", false);
 		    console.log(res);
 		  }
 		});

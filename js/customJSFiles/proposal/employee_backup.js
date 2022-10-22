@@ -91,7 +91,7 @@ $(document).ready(function () {
 
 			// investor add
 			$('.addProposalEmp').click(function (e) { 
-               
+                $(".addProposalEmp").attr("disabled", true);
 				e.preventDefault();
 				var data = {
 					'position':$('.position').val(),
@@ -118,6 +118,7 @@ $(document).ready(function () {
 					data: data,
 					dataType: "json",
 					success: function (response) {
+                        $(".addProposalEmp").attr("disabled", false);
                         console.log(response);
 						if(response.status == 400){
 							$('#error').html("");
@@ -136,6 +137,7 @@ $(document).ready(function () {
 						}
 					},
                     error:function(response){
+                        $(".addProposalEmp").attr("disabled", false);
                         console.log(response);
                     }
 				});

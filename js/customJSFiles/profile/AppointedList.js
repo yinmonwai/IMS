@@ -203,6 +203,7 @@ $(document).ready(function () {
 						}
 					},
                     error: function(response){
+						$("#empSubmit").attr("disabled", false);
                         console.log(response);
                     }
 				});

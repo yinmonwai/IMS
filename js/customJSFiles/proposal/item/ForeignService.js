@@ -29,6 +29,7 @@ $(document).ready(function() {
 
 	// insert raw to db
 	$(".btnSaveforeignService").click(function (e) {
+        $(".btnSaveforeignService").attr("disabled", true);
         e.preventDefault();
         // var data = {
         //     "description": $(".Pdescription").val(),
@@ -51,6 +52,7 @@ $(document).ready(function() {
             contentType:false,
             processData:false,
             success:function(response){
+                $(".btnSaveforeignService").attr("disabled", false);
                 console.log(response)
                 if(response.status == 400){
                     $('#errorProduct').empty();
@@ -71,6 +73,7 @@ $(document).ready(function() {
                 }
            },
            error:function(error){
+            $(".btnSaveforeignService").attr("disabled", false);
               console.log(error)
            }
         });

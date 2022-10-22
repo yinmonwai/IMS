@@ -115,6 +115,7 @@ $(document).ready(function() {
 
 	// insert machine to db
 	$(".btnSave").click(function (e) {
+        $(".btnSave").attr("disabled", true);
         e.preventDefault();
         let countries = $(".country_id  :selected");
         let countries_id = [];
@@ -149,6 +150,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success:function(response){
+                $(".btnSave").attr("disabled", false);
                 if(response.status == 400){
 					$('#errorMachine').html("");
 					$('#errorMachine').addClass("alert alert-danger");
@@ -168,6 +170,7 @@ $(document).ready(function() {
                 }
             },
             error:function(error){
+                $(".btnSave").attr("disabled", false);
                 console.log(error)
             }
         });

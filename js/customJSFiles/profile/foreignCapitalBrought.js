@@ -114,6 +114,7 @@ $(document).ready(function () {
 						}
 					},
 					error: function(response){
+						$("#foreignCapitalButton").attr("disabled", false);
 						console.log(response);
 					}
 				});

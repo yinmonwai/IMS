@@ -117,7 +117,11 @@ $(document).ready(function () {
 							$('#construction_info').find("input").val("");
 							$('#construction_info').find("select").val("");
 						}
-					}
+					},
+					error: function(response){
+						$("#constructionPeriodButton").attr("disabled", false);
+                        console.log(response);
+                    }
 				});
             });
 });

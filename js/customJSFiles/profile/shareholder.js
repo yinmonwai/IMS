@@ -65,6 +65,7 @@ $(document).ready(function () {
                         }
                     },
                     error: function(response){
+                        $(".add_shareHolder").attr("disabled", false);
                         console.log(response);
                     }
                 });
