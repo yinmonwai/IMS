@@ -5,6 +5,7 @@
 /storage/*.key
 /vendor
 formBackup.blade.php
+.env
 .env.backup
 .env
 .phpunit.result.cache
