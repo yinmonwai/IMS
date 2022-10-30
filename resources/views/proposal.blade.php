@@ -1667,7 +1667,7 @@
                                                         items</span>
                                                     <button type="button"
                                                         class="btn btn-sm btn-success ms-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                                        onclick="addCapitalOther()"><i class="fa fa-plus-circle"></i>
+                                                        data-bs-toggle="modal" data-bs-target="#other_item_modal"><i class="fa fa-plus-circle"></i>
                                                         <span class="mm">အသစ်ထည့်ပါ</span><span
                                                             class="eng">Add</span></button>
                                                 </td>
@@ -1704,6 +1704,53 @@
                                             </tr>
                                         </tbody>
                                     </table>
+                                </div>
+                            </div>
+                            <div class="modal fade" id="other_item_modal" tabindex="-1" role="dialog"
+                                aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header bg-green text-white">
+                                            <h5 class="modal-title"><span class="mm">အခြားပစ္စည်း
+                                                </span><span class="eng">Other item
+                                                </span></h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body ">
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <fieldset class="form-group">
+                                                        <label><span class="mm">ပစ္စည်းအမည်
+                                                            </span><span class="eng">Item name</span>
+                                                        </label>
+                                                        <input type="text" class="form-control mt-2" id="other_item_dscp">
+                                                    </fieldset>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-2">
+                                                <div class="col-6">
+                                                    <fieldset class="form-group">
+                                                        <label><span class="mm">မြန်မာကျပ်ငွေ
+                                                            </span><span class="eng">Myanmar Kyats</span>
+                                                        </label>
+                                                        <input type="text" class="form-control mt-2 mmk" id="other_item_mmk">
+                                                    </fieldset>
+                                                </div>
+                                                <div class="col-6">
+                                                    <fieldset class="form-group">
+                                                        <label><span class="mm">အမေရိကန်ဒေါ်လာ
+                                                            </span><span class="eng">Total USD</span>
+                                                        </label>
+                                                        <input type="text" class="form-control mt-2 usd" id="other_item_usd">
+                                                    </fieldset>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="button" class="btn btn-primary" onclick="addCapitalOther()" data-bs-dismiss="modal" id="saveItemBtn">Save</button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">
@@ -7320,7 +7367,7 @@
                             <div class="col-md-6">
                                 <label for="empCountry" class="eng mb-2"> Country of Passport Issue </label> <label
                                     for="empCountry" class="mm mb-2"> နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </label>
-                                <select class=" form-control empCountry" name="country_id" id="empCountry">
+                                <select class=" form-control empCountry" name="passport_country_id" id="empCountry">
                                     <option value="">Choose</option>
                                     @foreach ($countries as $c)
                                         <option value="{{ $c->id }}">{{ $c->CountryName }} </option>
@@ -7950,10 +7997,10 @@
         function addCapitalOther() {
             $('#other_items').after(
                 `<tr id='dynamic-attach-input-${i}'>
-                    <td><input type="text" class="form-control "  name="otherDescription[]" > </td>
-                    <td><input type="text" class="form-control mmk" min="0" name="otherMMK[]" ></td>
+                    <td><input type="text" class="form-control text-center" readonly name="otherDescription[]"  value="${document.getElementById('other_item_dscp').value}"> </td>
+                    <td><input type="text" class="form-control" readonly value="${document.getElementById('other_item_mmk').value}" min="0" value="33" name="otherMMK[]" ></td>
                     <td class="d-flex">
-                        <input type="text" class="form-control usd" min="0" name="otherUSD[]">
+                        <input type="text" class="form-control" readonly disabled value="${document.getElementById('other_item_usd').value}" min="0" value="22" name="otherUSD[]">
                         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
                     </td>
                 </tr>`);

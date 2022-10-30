@@ -121,47 +121,54 @@ $(document).ready(function () {
 
 							$("#empStayExtension").val(response.appointedLabour.StayExtensionTime);
 
-							labour_attachment=`<div class="col-6">
-													<div class="row mt-3">
-														<div class="col-md-9">
-															<label for="">MIC မှ ခန့်အပ်စာ</label>
+							labour_attachment=`<div class="border p-3">
+												<div class="row">
+													<div class="col-6">
+														<div class="row">
+															<div class="col-md-9">
+																<label for="">MIC မှ ခန့်အပ်စာ</label>
+															</div>
+															<div class="col-md-3">
+																<a href="public${response.appointedLabour.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>             
+															</div>
 														</div>
-														<div class="col-md-3">
-															<a href="${response.appointedLabour.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>             
+													</div>
+													<div class="col-6">
+														<div class="row">
+															<div class="col-md-9">
+																<label for="">ဝန်ထမ်းဓာတ်ပုံ</label>
+															</div>
+															<div class="col-md-3">
+																<a href="public${response.appointedLabour.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>             
+															</div>
 														</div>
 													</div>
 												</div>
-												<div class="col-6">
-													<div class="row mt-3">
-														<div class="col-md-9">
-															<label for="">ဝန်ထမ်းဓာတ်ပုံ</label>
+												<div class="row mt-3">
+													<div class="col-6">
+														<div class="row">
+															<div class="col-md-9">
+																<label for="">နိုင်ငံကူးလက်မှတ် မိတ္တူ </label>
+															</div>
+															<div class="col-md-3">
+																<a href="public${response.appointedLabour.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>             
+															</div>
 														</div>
-														<div class="col-md-3">
-															<a href="${response.appointedLabour.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>             
+													</div>
+													<div class="col-6">
+														<div class="row">
+															<div class="col-md-9">
+																<label for="">ကတိဝန်ခံချက်</label>
+															</div>
+															<div class="col-md-3">
+																<a href="public${response.appointedLabour.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>             
+															</div>
 														</div>
 													</div>
 												</div>
-												<div class="col-6">
-													<div class="row mt-3">
-														<div class="col-md-9">
-															<label for="">နိုင်ငံကူးလက်မှတ် မိတ္တူ </label>
-														</div>
-														<div class="col-md-3">
-															<a href="${response.appointedLabour.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>             
-														</div>
-													</div>
-												</div>
-												<div class="col-6">
-													<div class="row mt-3">
-														<div class="col-md-9">
-															<label for="">ကတိဝန်ခံချက်</label>
-														</div>
-														<div class="col-md-3">
-															<a href="${response.appointedLabour.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>             
-														</div>
-													</div>
 												</div>`;
-						  $("#labourAttachment").html(labour_attachment);
+							$("#labourAttachment").html('');
+						  $("#labourAttachment").append(labour_attachment);
                         }
                     }
                 });
@@ -184,6 +191,7 @@ $(document).ready(function () {
                     contentType:false,
                     processData:false,
 					success: function (response) {
+						console.log("data ", response);
 						$("#empSubmit").attr("disabled", false);
 						if(response.status == 400){
 							$('#errorAppointedLabour').html("");

@@ -2315,7 +2315,7 @@ class ProfileController extends Controller
             'maritalStatus'=> 'required',
             'currentSalary'=> 'required',
             'currency_id'=> 'required',
-            'country_id'=> 'required',
+            'passport_country_id'=> 'required',
             'workPermit'=> 'required',
             'localAddress'=> 'required',
             'foreignAddress'=> 'required',
@@ -2325,6 +2325,10 @@ class ProfileController extends Controller
             'approveLetterNo'=> 'required',
             'approveDate'=> 'required',
             ]);
+
+            // return response()->json([
+            //     "req" => $request->all()
+            // ]);
             
             if ($validator->fails()) {
                 return response()->json([
@@ -2396,7 +2400,7 @@ class ProfileController extends Controller
                         'MartialStatus' => $request->maritalStatus,
                         'CurrentSalary' => $request->currentSalary,
                         'currency_id' => $request->currency_id,
-                        'country_id' => $request->country_id,
+                        'country_id' => $request->passport_country_id,
                         'StayExtensionTime' => $request->stayExtentionTime,
                         'stayExtension_id' => $request->workPermit,
                         'LocalAddress' => $request->localAddress,
@@ -2492,9 +2496,18 @@ class ProfileController extends Controller
                 $i = 0;
                 $Description=$request->descAttach;
                 
+                $addAttaches = $request->addAttach;
+                // return response()->json([
+                //     "addAttaches" => $addAttaches
+                // ]);
                 $FilePath=$request->file('addAttach');
+                // dd($FilePath);
                 if ($FilePath) {
+                    
                     foreach ($FilePath as $file) {
+                        return response()->json([
+                            "public path" => public_path()
+                        ]);
                         if ($file) {
                             $upload_path =public_path().'/foreign_capital_attach/';
                             $filename = Str::random(40) . 'addAttatchment' . time() .'.' .$file->getClientOriginalExtension();
@@ -2522,7 +2535,7 @@ class ProfileController extends Controller
                     'MartialStatus' => $request->maritalStatus,
                     'CurrentSalary' => $request->currentSalary,
                     'currency_id' => $request->currency_id,
-                    'country_id' => $request->country_id,
+                    'country_id' => $request->passport_country_id,
                     'StayExtensionTime' => $request->stayExtentionTime,
                     'stayExtension_id' => $request->workPermit,
                     'LocalAddress' => $request->localAddress,
