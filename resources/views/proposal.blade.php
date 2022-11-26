@@ -3088,7 +3088,7 @@
                                                 </th>
                                                 <th colspan="8" style="text-align:center;" rowspan="1"><span
                                                         class="eng">Maximum Employees in 10 Years </span> <span
-                                                        class="mm">၁၀နှစ်မှာအများဆုံးခန့်ထားမည့်
+                                                        class="mm">၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့်
                                                         စုစုပေါင်းဝန်ထမ်း</span></th>
                                             </tr>
                                             <tr>
@@ -3116,7 +3116,7 @@
                                                 </th>
                                                 <th style="width: 100px;text-align:center;">
                                                     <span class="eng">Increased Employees </span> <span
-                                                        class="mm">တိုးထားသည့်၀န်ထမ်းအရေအတွက် </span>
+                                                        class="mm">တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက် </span>
                                                 </th>
                                                 <th style="width: 50px;text-align:center;">
                                                     <span class="eng">MIC Approved Quantity </span> <span
@@ -3132,7 +3132,7 @@
                                                 </th>
                                                 <th style="width: 100px;text-align:center;">
                                                     <span class="eng">Increased Employees </span> <span
-                                                        class="mm">တိုးထားသည့်၀န်ထမ်းအရေအတွက် </span>
+                                                        class="mm">တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက် </span>
                                                 </th>
 
                                             </tr>
@@ -3435,7 +3435,7 @@
                             <div class="col-md-12">
                                 <h6 class="mt-2">
                                     <b>
-                                        <span class="mm">လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</span>
+                                        <span class="mm">လက်ရှိခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်းများ</span>
                                         <span class="eng">Appointed Expatriates</span>
                                     </b>
                                 </h6>
@@ -7268,7 +7268,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel"><span
-                            class="mm">ခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်း
+                            class="mm">ခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်း
                         </span><span class="eng">Appointed Labour
                         </span></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -8756,7 +8756,7 @@
             // console.log(maxTotalLocal);
             if (local < maxTotalLocal) {
                 error =
-                    `<span class="text-danger ms-3">* ၁၀နှစ်မှာခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်များနေပါသည် ။</span>`;
+                    `<span class="text-danger ms-3">* ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်များနေပါသည် ။</span>`;
                 $('.errorMsg').removeClass('d-none');
                 $('.errorMsg').addClass('alert alert-danger');
                 $('.errorMsg').html(error);
@@ -8784,7 +8784,7 @@
                 $('.errorMsg').removeClass('d-none');
                 $('.errorMsg').addClass('alert alert-danger');
                 $('.errorMsg').html(
-                    `<span class="text-danger ms-3"> * ၁၀နှစ်မှာခန့်ထားသည့် ပြည်ပလူအ‌ရေအတွက်ထက်များနေပါသည် ။</span>`
+                    `<span class="text-danger ms-3"> * ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်ပလူအ‌ရေအတွက်ထက်များနေပါသည် ။</span>`
                     );
                 $('#btnSubmit').attr('disabled', 'disabled');
                 $('.btnDraft').attr('disabled', 'disabled');
