@@ -1,5 +1,17 @@
 
 <style>
+
+    [lang="en"] .mm,
+    [lang="mm"] .eng {
+        display: none;
+    }
+
+    [lang="en"] [data-language-change="mm"],
+    [lang="mm"] [data-language-change="en"] {
+        opacity: 0.5;
+    }
+
+
     nav{
         list-style: none;
         height: 50px;
@@ -218,13 +230,13 @@
     <!-- Right elements -->
     <div class="d-flex align-items-center">
          <!-- Icon -->
-        <span class="me-3" style="cursor:pointer" data-language-change="mm" id="myanmar">
+        <span class="me-3" style="cursor:pointer" data-language-change="mm">
             <img src="{{asset('images/myanmar.png')}}" width="35" height="35" >
         </span>
         
         <span class="me-3">/</span>
 
-        <span class="me-3" style="cursor:pointer" data-language-change="eng" id="english">
+        <span class="me-3" style="cursor:pointer" data-language-change="en">
             <img src="{{asset('images/uk.png')}}" width="35" height="35" >
         </span>
 
