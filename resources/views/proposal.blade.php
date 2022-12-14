@@ -3934,6 +3934,7 @@
             <div class="col-md-12 ">
 
                 <button type="button" class="btn btn-sm btn-success my-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
+                    data-bs-toggle="modal" data-bs-target="#ProposalServiceModal" id="addForeignService">
                     <i class="fa fa-plus-circle"></i>
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                 </button>
