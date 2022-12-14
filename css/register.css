@@ -112,9 +112,10 @@ a {
 
 }*/
 .logoImg1 {
-    margin-left: 100px;
-    width: 130px;
-    height: 130px;
+    margin-left: 110px;
+    /* width: 130px; */
+    height: 90px;
+    margin-bottom: 1em;
 }
 .logoImg2 {
     margin-left: 150px;
@@ -462,6 +463,11 @@ p.signin.button {
 }
 
 /*styling the links to change from one form to another */
+
+.member_link{
+    background-color:white;
+   
+}
 
 p.change_link {
     position: absolute;
