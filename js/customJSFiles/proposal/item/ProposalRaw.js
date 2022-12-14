@@ -125,7 +125,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success:function(response){
-                $(".btnSaveRaw").attr("disabled", false);
+                $(".btnSaveRaw").attr("disabled", null);
                 if(response.status == 400){
                     $('#errorRaw').html("");
                     $('#errorRaw').addClass("alert alert-danger");
@@ -144,7 +144,7 @@ $(document).ready(function() {
                 }
            },
            error:function(error){
-            $(".btnSaveRaw").attr("disabled", false);
+            $(".btnSaveRaw").attr("disabled", null);
               console.log(error)
            }
         });

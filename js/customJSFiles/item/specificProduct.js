@@ -33,7 +33,7 @@ $(document).ready(function() {
             contentType:false,
             processData:false,
             success:function(response){
-              $(".btnSaveProduct").attr("disabled", false);
+              $(".btnSaveProduct").attr("disabled", null);
                 if(response.status == 400){
                   
                     $('#errorProduct').empty();
@@ -52,7 +52,7 @@ $(document).ready(function() {
                 }
            },
            error:function(response){
-            $(".btnSaveProduct").attr("disabled", false);
+            $(".btnSaveProduct").attr("disabled", null);
               console.log(response)
            }
         });

@@ -54,7 +54,7 @@ $(document).ready(function() {
             success:function(response){
                 console.log(response)
                 if(response.status == 400){
-                    $(".btnSavelocalService").attr("disabled", false);
+                    $(".btnSavelocalService").attr("disabled", null);
                     $('#errorProduct').empty();
                     $('#errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) { 

@@ -192,7 +192,7 @@ $(document).ready(function () {
                     processData:false,
 					success: function (response) {
 						console.log("data ", response);
-						$("#empSubmit").attr("disabled", false);
+						$("#empSubmit").attr("disabled", null);
 						if(response.status == 400){
 							$('#errorAppointedLabour').html("");
 							$('#errorAppointedLabour').addClass("alert alert-danger");
@@ -211,7 +211,7 @@ $(document).ready(function () {
 						}
 					},
                     error: function(response){
-						$("#empSubmit").attr("disabled", false);
+						$("#empSubmit").attr("disabled", null);
                         console.log(response);
                     }
 				});

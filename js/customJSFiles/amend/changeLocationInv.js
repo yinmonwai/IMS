@@ -24,7 +24,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success: function (response) {
-                $(".addBuildingInfo").attr("disabled", false); 
+                $(".addBuildingInfo").attr("disabled", null); 
                 if(response.status == 400){
                     $('#errorBuilding').html("");
                     $('#errorBuilding').addClass("alert alert-danger");
@@ -41,7 +41,7 @@ $(document).ready(function() {
                 }
             },
             error: function(response){
-                $(".addBuildingInfo").attr("disabled", false); 
+                $(".addBuildingInfo").attr("disabled", null); 
                 console.log(response);
             }
         });

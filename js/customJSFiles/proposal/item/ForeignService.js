@@ -52,7 +52,7 @@ $(document).ready(function() {
             contentType:false,
             processData:false,
             success:function(response){
-                $(".btnSaveforeignService").attr("disabled", false);
+                $(".btnSaveforeignService").attr("disabled", null);
                 console.log(response)
                 if(response.status == 400){
                     $('#errorProduct').empty();
@@ -73,7 +73,7 @@ $(document).ready(function() {
                 }
            },
            error:function(error){
-            $(".btnSaveforeignService").attr("disabled", false);
+            $(".btnSaveforeignService").attr("disabled", null);
               console.log(error)
            }
         });

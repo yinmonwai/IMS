@@ -100,7 +100,7 @@ $(document).ready(function () {
                     contentType:false,
                     processData:false,
 					success: function (response) {
-						$("#constructionPeriodButton").attr("disabled", false);
+						$("#constructionPeriodButton").attr("disabled", null);
 						if(response.status == 400){
 							$('#errorConstruction').html("");
 							$('#errorConstruction').addClass("alert alert-danger");
@@ -119,7 +119,7 @@ $(document).ready(function () {
 						}
 					},
 					error: function(response){
-						$("#constructionPeriodButton").attr("disabled", false);
+						$("#constructionPeriodButton").attr("disabled", null);
                         console.log(response);
                     }
 				});

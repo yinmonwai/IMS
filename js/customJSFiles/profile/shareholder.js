@@ -39,7 +39,7 @@ $(document).ready(function () {
                     data: data,
                     dataType: "json",
                     success: function (response) {
-		                $(".add_shareHolder").attr("disabled", false);
+		                $(".add_shareHolder").attr("disabled", null);
                         // console.log(response);
                         if(response.status == 400){
                             $('#errorShareholder').html("");
@@ -65,7 +65,7 @@ $(document).ready(function () {
                         }
                     },
                     error: function(response){
-                        $(".add_shareHolder").attr("disabled", false);
+                        $(".add_shareHolder").attr("disabled", null);
                         console.log(response);
                     }
                 });

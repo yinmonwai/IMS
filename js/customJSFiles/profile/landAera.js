@@ -26,7 +26,7 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (response) {
-                $(".addLandArea").attr("disabled", false);
+                $(".addLandArea").attr("disabled", null);
                 if(response.status == 400){
                     $('#errorLandArea').html("");
                     $('#errorLandArea').addClass("alert alert-danger");
@@ -49,7 +49,7 @@ $(document).ready(function () {
                 }
             },
             error: function(response){
-                $(".addLandArea").attr("disabled", false);
+                $(".addLandArea").attr("disabled", null);
                 console.log(response);
             }
         });

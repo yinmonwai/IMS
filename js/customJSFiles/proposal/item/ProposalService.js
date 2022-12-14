@@ -87,7 +87,7 @@ $(document).ready(function() {
             dataType: 'json',
             success:function(response){
                 if(response.status == 400){
-                    $(".btnSaveService").attr("disabled", false);
+                    $(".btnSaveService").attr("disabled", null);
                     $('#errorService').empty();
                     $('#errorService').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) {
@@ -104,7 +104,7 @@ $(document).ready(function() {
                 }
             },
             error:function(error){
-                $(".btnSaveService").attr("disabled", false);
+                $(".btnSaveService").attr("disabled", null);
                 console.log(error)
             }
         });

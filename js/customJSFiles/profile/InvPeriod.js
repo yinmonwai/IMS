@@ -25,7 +25,7 @@ $(document).ready(function() {
 		  dataType: 'json',
 		  data: data,
 		  success: function(res) {
-		$("#btnSaveInvPeriod").attr("disabled", false);
+		$("#btnSaveInvPeriod").attr("disabled", null);
 		  	if(res.status == 400){
 		  		$('#errorInvPeriod').html('');
 		  		$('#errorInvPeriod').addClass("alert alert-danger");
@@ -41,7 +41,7 @@ $(document).ready(function() {
 		  	}
 		  },
 		  error: function(res) {
-			$("#btnSaveInvPeriod").attr("disabled", false);
+			$("#btnSaveInvPeriod").attr("disabled", null);
 		    console.log(res);
 		  }
 		});

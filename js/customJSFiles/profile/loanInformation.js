@@ -93,7 +93,7 @@ $(document).ready(function () {
                     contentType:false,
                     processData:false,
 					success: function (response) {
-						$("#loanInformationButton").attr("disabled", false);
+						$("#loanInformationButton").attr("disabled", null);
 						if(response.status == 400){
 							$('#errorLoan').html("");
 							$('#errorLoan').addClass("alert alert-danger");
@@ -113,7 +113,7 @@ $(document).ready(function () {
 						}
 					},
 					error: function(response){
-						$("#loanInformationButton").attr("disabled", false);
+						$("#loanInformationButton").attr("disabled", null);
                         console.log(response);
                     }
 				});

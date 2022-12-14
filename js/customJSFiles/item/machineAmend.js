@@ -104,7 +104,7 @@ $(document).ready(function() {
             data: data,
             dataType: "json",
             success:function(response){
-                $(".btnSave").attr("disabled", false);
+                $(".btnSave").attr("disabled", null);
                 if(response.status == 400){
                   $('#errorMachine').html("");
                   $('#errorMachine').addClass("alert alert-danger");
@@ -122,7 +122,7 @@ $(document).ready(function() {
                 }
            },
            error:function(error){
-            $(".btnSave").attr("disabled", false);
+            $(".btnSave").attr("disabled", null);
               console.log(error)
            }
         });

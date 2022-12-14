@@ -200,7 +200,7 @@ $(document).ready(function () {
                 data: data,
                 dataType: "json",
                 success: function (response) {
-		            $(".addProposalEmp").attr("disabled", false);
+		            $(".addProposalEmp").attr("disabled", null);
                     if (response.status == 400) {
                         $("#error").html("");
                         $("#error").addClass("alert alert-danger");
@@ -222,7 +222,7 @@ $(document).ready(function () {
                     }
                 },
                 error: function (response) {
-                    $(".addProposalEmp").attr("disabled", false);
+                    $(".addProposalEmp").attr("disabled", null);
                     console.log(response);
                 },
             });

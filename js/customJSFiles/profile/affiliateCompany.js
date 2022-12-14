@@ -25,7 +25,7 @@ $(document).ready(function () {
                         console.log(e);
                     },
                     success: function (response) {
-                        $(".add_affiliate").attr("disabled", false);
+                        $(".add_affiliate").attr("disabled", null);
                         if(response.status == 400){
                             $('#errorAffiliate').html("");
                             $('#errorAffiliate').addClass("alert alert-danger");
@@ -43,7 +43,7 @@ $(document).ready(function () {
                         }
                     },
                     error: function(response){
-                        $(".add_affiliate").attr("disabled", false);
+                        $(".add_affiliate").attr("disabled", null);
                         console.log(response);
                     }
                 });

@@ -34,7 +34,7 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (response) {
-                $(".addlandRent").attr("disabled", false);
+                $(".addlandRent").attr("disabled", null);
                 console.log("this is addLandRent", response);
                 if(response.status == 400){
                     $('#errorLandRent').html("");
@@ -59,7 +59,7 @@ $(document).ready(function () {
                 }
             },
             error: function(response){
-                $(".addlandRent").attr("disabled", false);
+                $(".addlandRent").attr("disabled", null);
                 console.log(response);
             }
         });
