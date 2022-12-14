@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        {{-- JS File to handle language change --}}
+        {{-- load eagerly --}}
+        <script src="{{ asset('js/customJSFiles/engMya.js') }}"></script>
+        <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
@@ -25,8 +30,6 @@
 
         {{-- Font awesome CSS file link --}}
         <link rel="stylesheet" href="{{ asset('fontawesome/css/all.css') }}">
-        <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
-        <script src="{{asset('js/customJSFiles/engMya.js')}}"></script>   
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css"/>   
 
         <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">

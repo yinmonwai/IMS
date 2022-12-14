@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {{-- JS File to handle language change --}}
+    {{-- load eagerly --}}
+    <script src="{{ asset('js/customJSFiles/engMya.js')}} "></script>
+    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -62,13 +67,6 @@
     @yield('content')
 
     {{-- Javascript script tag --}}
-
-    
-    {{-- JS File to handle language change --}}
-    
-    <script src="{{asset('js/customJSFiles/engMya.js')}}"></script>
-
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     @yield('scripts')
     <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
