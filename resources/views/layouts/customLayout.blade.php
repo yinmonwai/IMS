@@ -49,7 +49,7 @@
     {{-- other js for specific pages --}}
     @yield('script')
 </head>
-<body ">
+<body>
    
     {{-- Company Logo and Name  --}}
     <x-company-name-logo />
