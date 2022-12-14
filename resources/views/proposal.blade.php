@@ -3493,16 +3493,22 @@
                                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
                                         Type</span></label>
-                                    <select class="form-control PexportType" name="PexportType" autocomplete="off" id="formChange" onchange="ShowHideForm()">
+                                    <select class="eng form-control PexportType" name="PexportType" autocomplete="off" onchange="ShowHideForm(this)">
                                         <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
-                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" 
+                                            <option value="{{ $val->id }}" class="export{{ $val->id }}" 
                                                 @if ($product)
                                                     @if($product->ExportType == $val->id) selected @endif
                                                 @endif
                                                 >
                                                 {{ $val->ExportTypeEN }}</option>
-                                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
+                                        @endforeach
+                                    </select>
+
+                                    <select class="mm form-control PexportType" name="PexportType" autocomplete="off" onchange="ShowHideForm(this)">
+                                        <option value="0">Select</option>
+                                        @foreach ($formOfInvest as $val)
+                                            <option value="{{ $val->id }}" class="export{{ $val->id }}" 
                                                 @if ($product)
                                                     @if($product->ExportType == $val->id) selected @endif
                                                 @endif
@@ -3898,17 +3904,22 @@
                         
                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="eng">Service Type</span></label>
 
-                    <select class="form-control SexportType" name="SexportType" autocomplete="off" id="serviceFormChange" onchange="ShowHideServiceForm()">
+                    <select class="eng form-control SexportType" name="SexportType" autocomplete="off" onchange="ShowHideServiceForm(this)">
                         <option value="0">Select</option>
                         @foreach ($formOfInvest as $val)
 
-                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}" 
+                            <option value="{{ $val->id }}" class="export{{ $val->id }}" 
                                 @if ($service)
                                     @if($service->ExportType == $val->id) selected @endif
                                 @endif
                                 >
                                 {{ $val->ExportTypeEN }}</option>
-                            <option value="{{ $val->id }}" class="mm export{{ $val->id }}" 
+                        @endforeach
+                    </select>
+                    <select class="mm form-control SexportType" name="SexportType" autocomplete="off" onchange="ShowHideServiceForm(this)">
+                        <option value="0">Select</option>
+                        @foreach ($formOfInvest as $val)
+                            <option value="{{ $val->id }}" class="export{{ $val->id }}" 
                                 @if ($service)
                                     @if($service->ExportType == $val->id) selected @endif
                                 @endif
@@ -9135,9 +9146,9 @@
 
     <!--  Domestic and foreign products table show hide function -->
     <script>
-        function ShowHideForm()
+        function ShowHideForm(status)
         {
-            var status = document.querySelector('#formChange');
+            document.querySelectorAll('.PexportType').forEach(v => v.value = status.value)
             if(status.value == "0")
             {
                 document.querySelector("#localForm").classList.add("d-none");
@@ -9160,9 +9171,9 @@
 
     <!--  Domestic and foreign Service products table show hide function -->
     <script>
-        function ShowHideServiceForm()
+        function ShowHideServiceForm(status)
         {
-            var status = document.querySelector('#serviceFormChange');
+            document.querySelectorAll('.SexportType').forEach(v => v.value = status.value)
             if(status.value == "0")
             {
                 document.querySelector("#localServiceForm").classList.add("d-none");
