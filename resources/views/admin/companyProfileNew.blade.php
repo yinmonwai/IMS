@@ -2574,6 +2574,50 @@
                                     </tbody>
                                 </table>
                             </div>
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table-bordered display hover cell-border data-table scrollableTable table text-center"
+                                           width="100%">
+                                        <thead style="vertical-align:middle; text-align:center;">
+                                            <tr class="tr">
+                                                <th colspan="54" style="text-align:left;"><span
+                                                          class="eng">Foreign Product List (sold)</span><span
+                                                          class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း (ရောင်းချပြီး)</span></th>
+                                            </tr>
+                                            <tr>
+                                                <th>#</th>
+                                                <th><span class="eng">Product Name/ HS Code</span><span
+                                                          class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                <th><span class="eng">Brand</span><span
+                                                          class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+
+                                                <th><span class="eng">Unit</span><span
+                                                          class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span
+                                                          class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Total Price</span><span
+                                                          class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                          class="mm">ငွေကြေးပုံစံ</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($actual_products['foreign'] ?? [] as $item)
+                                            <tr>
+                                                <td>{{$loop->index + 1}}</td>
+                                                <td>{{$item->desc}} / {{$item->hs_code->code}}</td>
+                                                <td>{{$item->brand}}</td>
+                                                <td>{{$item->unit}}</td>
+                                                <td>{{$item->qty}}</td>
+                                                <td>{{$item->total}}</td>
+                                                <td>{{$item->currency->type}}</td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                         <!----End---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
 
@@ -2763,6 +2807,50 @@
                                         @endforeach
                                     </tbody>
                                 </table>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table-bordered display hover cell-border data-table scrollableTable table text-center"
+                                           width="100%">
+                                        <thead style="vertical-align:middle; text-align:center;">
+                                            <tr class="tr">
+                                                <th colspan="54" style="text-align:left;"><span
+                                                          class="eng">Local Product List (sold)</span><span
+                                                          class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း (ရောင်းချပြီး)</span></th>
+                                            </tr>
+                                            <tr>
+                                                <th>#</th>
+                                                <th><span class="eng">Product Name/ HS Code</span><span
+                                                          class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                <th><span class="eng">Brand</span><span
+                                                          class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+
+                                                <th><span class="eng">Unit</span><span
+                                                          class="mm">ရေတွက်ပုံ</span></th>
+                                                <th><span class="eng">Qty</span><span
+                                                          class="mm">အရေအတွက်</span>
+                                                </th>
+                                                <th><span class="eng">Total Price</span><span
+                                                          class="mm">တန်ဖိုး</span></th>
+                                                <th><span class="eng">Currency</span><span
+                                                          class="mm">ငွေကြေးပုံစံ</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($actual_products['local'] ?? [] as $item)
+                                            <tr>
+                                                <td>{{$loop->index + 1}}</td>
+                                                <td>{{$item->desc}} / {{$item->hs_code->code}}</td>
+                                                <td>{{$item->brand}}</td>
+                                                <td>{{$item->unit}}</td>
+                                                <td>{{$item->qty}}</td>
+                                                <td>{{$item->total}}</td>
+                                                <td>{{$item->currency->type}}</td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                         <!-----End----------------- ပြည်တွင်းထုတ်ကုန်--------------------------------------->
@@ -2994,6 +3082,54 @@
                                 </table>
                             </div>
 
+                            <div class="table-responsive">
+                                <table class="table-bordered display hover cell-border table text-center"
+                                       width="100%">
+                                    <thead style="vertical-align:middle; text-align:center;">
+                                        <tr class="tr" style="text-align:left;">
+                                            <th colspan="54"><span class="eng">Service List (served)</span><span
+                                                      class="mm">ပြည်ပဝန်ဆောင်မှုစာရင်း (ဝန်ဆောင်ပြီး)</span>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th>#</th>
+                                            <th><span class="eng">Service Type</span><span
+                                                      class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                      class="mm">အရေအတွက်</span></th>
+
+                                            <th><span class="eng">Unit</span><span
+                                                      class="mm">ရေတွက်ပုံ</span></th>
+
+
+                                            <th><span class="eng">Total Price</span><span
+                                                      class="mm">တန်ဖိုး</span></th>
+
+                                            <th><span class="eng">Currency</span><span
+                                                      class="mm">ငွေကြေးပုံစံ</span></th>
+
+                                            <th><span class="eng">မှတ်ချက်</span><span
+                                                      class="mm">မှတ်ချက်</span></th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($actual_services['foreign'] ?? [] as $item)
+                                        <tr>
+                                            <td>{{$loop->index + 1}}</td>
+                                            <td>{{$item->desc}}</td>
+                                            <td>{{$item->unit}}</td>
+                                            <td>{{$item->qty}}</td>
+                                            <td>{{$item->total}}</td>
+                                            <td>{{$item->currency->type}}</td>
+                                            <td>{{$item->remark}}</td>
+                                        </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+
                             <div class="table-responsive" id="localServiceForm">
                                 <table class="table table-bordered mt-5">
                                     <thead class="text-center">
@@ -3199,6 +3335,54 @@
                                                 @endforeach 
                                                 <td>{{ $service_localer->Remark }}</td>
                                             </tr> 
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table-bordered display hover cell-border table text-center"
+                                       width="100%">
+                                    <thead style="vertical-align:middle; text-align:center;">
+                                        <tr class="tr" style="text-align:left;">
+                                            <th colspan="54"><span class="eng">Service List (served)</span><span
+                                                      class="mm">ပြည်ပဝန်ဆောင်မှုစာရင်း (ဝန်ဆောင်ပြီး)</span>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th>#</th>
+                                            <th><span class="eng">Service Type</span><span
+                                                      class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+
+                                            <th><span class="eng">အရေအတွက်</span><span
+                                                      class="mm">အရေအတွက်</span></th>
+
+                                            <th><span class="eng">Unit</span><span
+                                                      class="mm">ရေတွက်ပုံ</span></th>
+
+
+                                            <th><span class="eng">Total Price</span><span
+                                                      class="mm">တန်ဖိုး</span></th>
+
+                                            <th><span class="eng">Currency</span><span
+                                                      class="mm">ငွေကြေးပုံစံ</span></th>
+
+                                            <th><span class="eng">မှတ်ချက်</span><span
+                                                      class="mm">မှတ်ချက်</span></th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($actual_services['local'] ?? [] as $item)
+                                        <tr>
+                                            <td>{{$loop->index + 1}}</td>
+                                            <td>{{$item->desc}}</td>
+                                            <td>{{$item->unit}}</td>
+                                            <td>{{$item->qty}}</td>
+                                            <td>{{$item->total}}</td>
+                                            <td>{{$item->currency->type}}</td>
+                                            <td>{{$item->remark}}</td>
+                                        </tr>
                                         @endforeach
                                     </tbody>
                                 </table>

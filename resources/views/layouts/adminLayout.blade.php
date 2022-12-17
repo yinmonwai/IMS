@@ -4,6 +4,7 @@
         {{-- JS File to handle language change --}}
         {{-- load eagerly --}}
         <script src="{{ asset('js/customJSFiles/engMya.js') }}"></script>
+        <link rel="stylesheet" href="{{asset('css/lang.css')}}">
         <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
         <meta charset="UTF-8" />

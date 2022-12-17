@@ -1,0 +1,9 @@
+[lang="en"] .mm,
+[lang="mm"] .eng {
+    display: none;
+}
+
+[lang="en"] [data-language-change="mm"],
+[lang="mm"] [data-language-change="en"] {
+    opacity: 0.5;
+}

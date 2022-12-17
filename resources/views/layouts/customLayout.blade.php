@@ -53,6 +53,8 @@
 
     {{-- other js for specific pages --}}
     @yield('script')
+
+    @routes
 </head>
 <body>
    

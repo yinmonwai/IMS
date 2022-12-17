@@ -87,7 +87,6 @@ $(document).ready(function() {
             dataType: 'json',
             success:function(response){
                 if(response.status == 400){
-                    $(".btnSaveService").attr("disabled", null);
                     $('#errorService').empty();
                     $('#errorService').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) {
@@ -103,8 +102,10 @@ $(document).ready(function() {
                     alert(response)
                 }
             },
-            error:function(error){
+            complete() {
                 $(".btnSaveService").attr("disabled", null);
+            },
+            error:function(error){
                 console.log(error)
             }
         });
@@ -113,7 +114,7 @@ $(document).ready(function() {
 
 
     $(document).on('click','.editServiceBtn',function(){
-        btnUpdateService.attr('disabled', false);
+        btnUpdateService.attr('disabled', null);
 
         $('#errorService').empty();
         $('#errorService').removeClass('alert alert-danger');
@@ -243,12 +244,14 @@ $(document).ready(function() {
                         no = l++;
                     }
                     
-                    var row = '<tr>\
-                            <td>'+ no +'</td>\
-                            <td><button class="btn btn-warning btn-sm editServiceBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
-                            <button class="btn btn-danger btn-sm deleteServiceBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                            <td>'+val.Description+'</td>\
-                            ';
+                    var row = `<tr>
+                            <td>${no}</td>
+                            ${canEdit ? `<td>
+                            <button class="btn btn-warning btn-sm editServiceBtn" type="button" value="${val.id}" ><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-danger btn-sm deleteServiceBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>
+                        </td>` : ''}
+                            <td>${val.Description}</td>
+                            `;
 
                     $.each(res.yearly_products, function (ykey, yval) { 
                         if(val.id == yval.product_id){
@@ -283,3 +286,197 @@ $(document).ready(function() {
         
     }
 });
+
+
+
+let renderServicesFn
+$(function () {
+    const modal = ActualProposalServiceModal;
+    const $modal = $(ActualProposalServiceModal);
+    const form = modal.querySelector('form')
+    const tbody = actual_local_exportService
+
+    modal.addEventListener('hidden.bs.modal', () => form.reset())
+    form.addEventListener('submit', (e) => {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        const data = Object.fromEntries(new FormData(form).entries())
+
+        let ele;
+        if (ele = e.submitter.closest('.save')) save(data, ele);
+        if (ele = e.submitter.closest('.update')) update(data, ele);
+    })
+
+    $.ajaxSetup({ headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") } });
+
+    function save(data, ele) {
+        ele.disabled = true;
+        $.ajax({
+            method: 'POST',
+            data,
+            url: route('actual_services.create'),
+            success(res) {
+                $modal.modal('hide');
+                renderServicesFn()
+            },
+            error(res) {
+                console.log(res);
+            },
+            complete() {
+                ele.disabled = false
+            }
+        })
+    }
+
+    function update(data, ele) {
+        ele.disabled = true
+        $.ajax({
+            method: 'PUT',
+            data,
+            url: route('actual_services.update', { id: ele.value }),
+            success(res) {
+                $modal.modal('hide');
+                renderServicesFn()
+            },
+            error(res) {
+                console.log(res);
+            },
+            complete() {
+                ele.disabled = false
+            }
+        })
+    }
+
+    $(addActualLocalService).click((e) => {
+        renderServicesFn = render
+        text(modal, {
+            '.p_title.mm': 'ပြည်တွင်းဝန်ဆောင်မှုအသစ်ထည့်မည်',
+            '.p_title.eng': 'Add new local service',
+            '.p_label.mm': 'ပြည်တွင်းဝန်ဆောင်မှုအမည်',
+            '.p_label.eng': 'Local Service Name',
+        })
+
+        refill(form, e.currentTarget.dataset)
+
+        $modal.find('.save').show();
+        $modal.find('.update').hide();
+    });
+
+    $(tbody).on('click', '.edit', (e) => {
+        renderServicesFn = render
+        const id = e.currentTarget.value
+        refill(form, data.find(v => v.id == id))
+
+        text(modal, {
+            '.p_title.mm': 'ပြည်တွင်းဝန်ဆောင်မှုကိုပြင်ဆင်မည်',
+            '.p_title.eng': 'Update local service',
+            '.p_label.mm': 'ပြည်တွင်းဝန်ဆောင်မှုအမည်',
+            '.p_label.eng': 'Local Service Name',
+        })
+
+        $modal.find('.update').show().val(id);
+        $modal.find('.save').hide();
+        $modal.modal('show')
+    })
+    $(tbody).on('click', '.delete', (e) => {
+        renderServicesFn = render
+        if (!confirm('Are you sure you want to delete')) return;
+        $.ajax({
+            method: 'DELETE',
+            url: route('actual_services.delete', { id: e.currentTarget.value }),
+            success() {
+                renderServicesFn()
+            }
+        })
+    })
+
+    let data;
+    render();
+    async function render() {
+        data = await renderServices('local', tbody)
+    }
+})
+
+$(function () {
+    const modal = ActualProposalServiceModal;
+    const $modal = $(ActualProposalServiceModal);
+    const form = modal.querySelector('form')
+    const tbody = actual_foreign_exportService
+
+    $(addActualForeignService).click((e) => {
+        renderServicesFn = render
+
+        text(modal, {
+            '.p_title.mm': 'ပြည်ပဝန်ဆောင်မှုအသစ်ထည့်မည်',
+            '.p_title.eng': 'Add new foreign service',
+            '.p_label.mm': 'ပြည်ပဝန်ဆောင်မှုအမည်',
+            '.p_label.eng': 'Foreign Service Name',
+        })
+
+        refill(form, e.currentTarget.dataset)
+
+        $modal.find('.save').show();
+        $modal.find('.update').hide();
+    });
+
+    $(tbody).on('click', '.edit', (e) => {
+        renderServicesFn = render
+
+        const id = e.currentTarget.value
+        refill(form, data.find(v => v.id == id))
+
+        text(modal, {
+            '.p_title.mm': 'ပြည်ပဝန်ဆောင်မှုကိုပြင်ဆင်မည်',
+            '.p_title.eng': 'Update foreign service',
+            '.p_label.mm': 'ပြည်ပဝန်ဆောင်မှုအမည်',
+            '.p_label.eng': 'Foreign Service Name',
+        })
+
+        $modal.find('.update').show().val(id);
+        $modal.find('.save').hide();
+        $modal.modal('show')
+    })
+    $(tbody).on('click', '.delete', (e) => {
+        renderServicesFn = render
+        if (!confirm('Are you sure you want to delete')) return;
+        $.ajax({
+            method: 'DELETE',
+            url: route('actual_services.delete', { id: e.currentTarget.value }),
+            success: render
+        })
+    })
+
+    let data;
+    render()
+    async function render() {
+        data = await renderServices('foreign', tbody)
+    }
+})
+
+async function renderServices(export_type, tbody) {
+    const data = await (await fetch(route('actual_services.all', {
+        _query: { export_type }
+    }))).json()
+
+    const html = data.map((item, index) => `
+    <tr>
+        <td>${index + 1}</td>
+        ${canEdit ? `<td>
+        <button value="${item.id}" class="btn btn-warning btn-sm edit" type="button">
+            <i class="fas fa-edit"></i>
+        </button>
+        <button value="${item.id}" class="btn btn-danger btn-sm delete" type="button">
+            <i class="far fa-trash-alt"></i>
+        </button>
+    </td>` : ''}
+        <td>${item.desc}</td>
+        <td>${item.unit}</td>
+        <td>${item.qty}</td>
+        <td>${item.total}</td>
+        <td>${item.currency.type}</td>
+        <td>${item.remark}</td>
+    </tr>
+    `).join('')
+    tbody.innerHTML = html;
+    return data
+}

@@ -1,11 +1,11 @@
-$(document).ready(function() {
+$(document).ready(function () {
     var modal = $('#ProposalProductModal');
     var btnSaveProduct = $('.btnSaveProduct');
     var btnUpdateProduct = $('.btnUpdateProduct');
 
-	getProduct();
+    getProduct();
 
-	$.ajaxSetup({
+    $.ajaxSetup({
         headers: {
             "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
         },
@@ -13,7 +13,7 @@ $(document).ready(function() {
 
     // Auto Calculate Total Price
     for (let i = 1; i <= 10; i++) {
-        $(`.p-${i}-qty, .p-${i}-price`).on('input',function() {
+        $(`.p-${i}-qty, .p-${i}-price`).on('input', function () {
             var qty = parseFloat($(`.p-${i}-qty`).val());
             var price = parseFloat($(`.p-${i}-price`).val());
             $(`.p-${i}-total`).val((qty * price ? qty * price : 0).toFixed(4));
@@ -21,8 +21,8 @@ $(document).ready(function() {
     }
 
 
-	$('#addForeignProduct').click(function () {
-		modal.find('input').val('');
+    $('#addForeignProduct').click(function () {
+        modal.find('input').val('');
         var product_currency_inputs = document.querySelectorAll('#product_currency');
         for (let i = 0; i < product_currency_inputs.length; i++) {
             product_currency_inputs[i].value = 'USD';
@@ -30,20 +30,20 @@ $(document).ready(function() {
         $('.proposalHsCode_id').val(null).trigger('change');
         $('#errorProduct').empty();
         $('#errorProduct').removeClass('alert alert-danger');
-		modal.find('#p_title_mm').text('ပြည်ပထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်');
-		modal.find('#p_title_eng').text('Add new foreign product');
-		modal.find('#p_label_mm').text('ပြည်ပထုတ်ကုန်ပစ္စည်းအမည်');
-		modal.find('#p_label_eng').text('Foreign Product Name');
+        modal.find('#p_title_mm').text('ပြည်ပထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်');
+        modal.find('#p_title_eng').text('Add new foreign product');
+        modal.find('#p_label_mm').text('ပြည်ပထုတ်ကုန်ပစ္စည်းအမည်');
+        modal.find('#p_label_eng').text('Foreign Product Name');
 
         modal.find('#product_type').val('product_foreign');
         modal.find('#product_currency_id').val(1);
-        
+
         btnSaveProduct.show();
         btnUpdateProduct.hide();
-	});
+    });
 
     $('#addLocalProduct').click(function () {
-		modal.find('input').val('');
+        modal.find('input').val('');
         var product_currency_inputs = document.querySelectorAll('#product_currency');
         for (let i = 0; i < product_currency_inputs.length; i++) {
             product_currency_inputs[i].value = 'MMK';
@@ -52,19 +52,19 @@ $(document).ready(function() {
         $('#errorProduct').empty();
         $('#errorProduct').removeClass('alert alert-danger');
         modal.find('#p_title_mm').text('ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်');
-		modal.find('#p_title_eng').text('Add new local product');
-		modal.find('#p_label_mm').text('ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအမည်');
-		modal.find('#p_label_eng').text('Local Product Name');
+        modal.find('#p_title_eng').text('Add new local product');
+        modal.find('#p_label_mm').text('ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအမည်');
+        modal.find('#p_label_eng').text('Local Product Name');
 
         modal.find('#product_type').val('product_local');
         modal.find('#product_currency_id').val(2);
 
         btnSaveProduct.show();
         btnUpdateProduct.hide();
-	});
+    });
 
-	// Insert Foreign Product Into DB
-	btnSaveProduct.click(function (e) {
+    // Insert Foreign Product Into DB
+    btnSaveProduct.click(function (e) {
         e.preventDefault();
         var data = {
             "Description": $(".Description").val(),
@@ -88,24 +88,24 @@ $(document).ready(function() {
             url: addProduct,
             data: data,
             dataType: 'json',
-            success:function(response){
-                if(response.status == 400){
+            success: function (response) {
+                if (response.status == 400) {
                     $('#errorProduct').empty();
                     $('#errorProduct').addClass("alert alert-danger");
                     $.each(response.errors, function (key, error) {
-                        $("#errorProduct").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                        $("#errorProduct").append('<li>' + error + '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     });
                 }
-                else if(response.success){
+                else if (response.success) {
                     getProduct();
                     alert(response.message);
-					modal.modal('hide');
-                
-                }else{
+                    modal.modal('hide');
+
+                } else {
                     alert(response)
                 }
             },
-            error:function(error){
+            error: function (error) {
                 console.log(error)
             }
         });
@@ -113,7 +113,7 @@ $(document).ready(function() {
 
 
 
-    $(document).on('click','.editProductBtn',function(){
+    $(document).on('click', '.editProductBtn', function () {
         btnUpdateProduct.attr('disabled', false);
 
         $('#errorProduct').empty();
@@ -122,22 +122,22 @@ $(document).ready(function() {
         btnSaveProduct.hide();
         btnUpdateProduct.show();
         modal.find('#p_title_mm').text('ထုတ်ကုန်ပစ္စည်းကိုပြင်ဆင်မည်');
-		modal.find('#p_title_eng').text('Update product info');
-		modal.find('#p_label_mm').text('ထုတ်ကုန်ပစ္စည်းအမည်');
-		modal.find('#p_label_eng').text('Product Name');
+        modal.find('#p_title_eng').text('Update product info');
+        modal.find('#p_label_mm').text('ထုတ်ကုန်ပစ္စည်းအမည်');
+        modal.find('#p_label_eng').text('Product Name');
         modal.modal('show');
-        
+
         $.ajax({
             url: editProposalProduct,
-            data: {id: $(this).val()},
-            success: function(res) {
+            data: { id: $(this).val() },
+            success: function (res) {
                 var currency = res.yearly_products[0].currency_id;
-                if(currency == 1){
+                if (currency == 1) {
                     var product_currency_inputs = document.querySelectorAll('#product_currency');
                     for (let i = 0; i < product_currency_inputs.length; i++) {
                         product_currency_inputs[i].value = 'USD';
                     }
-                }else if(currency == 2){
+                } else if (currency == 2) {
                     var product_currency_inputs = document.querySelectorAll('#product_currency');
                     for (let i = 0; i < product_currency_inputs.length; i++) {
                         product_currency_inputs[i].value = 'MMK';
@@ -148,33 +148,33 @@ $(document).ready(function() {
                 $('.Brand').val(res.product.Brand);
 
                 // Remove selected value
-                for(let child of document.querySelector('.proposalHsCode_id').children){
+                for (let child of document.querySelector('.proposalHsCode_id').children) {
                     child.removeAttribute("selected");
                 }
                 // Set selected value
-                $('.proposalHsCode_id > option').each(function(){
-                    if(this.value == res.product.proposalHsCode_id){
+                $('.proposalHsCode_id > option').each(function () {
+                    if (this.value == res.product.proposalHsCode_id) {
                         document.getElementById(`Pcode${this.value}`).setAttribute("selected", "");
                         console.log(document.getElementById(`Pcode${this.value}`));
                     }
                 })
 
                 for (let i = 1; i <= 10; i++) {
-                    $(`.p-${i}-qty`).val(res.yearly_products[i-1].quantity)
-                    $(`.p-${i}-unit`).val(res.yearly_products[i-1].unit)
-                    $(`.p-${i}-price`).val(res.yearly_products[i-1].price)
-                    $(`.p-${i}-total`).val(res.yearly_products[i-1].total)
+                    $(`.p-${i}-qty`).val(res.yearly_products[i - 1].quantity)
+                    $(`.p-${i}-unit`).val(res.yearly_products[i - 1].unit)
+                    $(`.p-${i}-price`).val(res.yearly_products[i - 1].price)
+                    $(`.p-${i}-total`).val(res.yearly_products[i - 1].total)
                 }
             },
-            error: function(res) {
+            error: function (res) {
                 console.log(res);
             }
         });
     })
-    btnUpdateProduct.click(function(){
+    btnUpdateProduct.click(function () {
         $(this).attr('disabled', true);
         var data = {
-            "product_id" : $('#product_id').val(),
+            "product_id": $('#product_id').val(),
 
             "Description": $(".Description").val(),
             "proposalHsCode_id": $(".proposalHsCode_id").val(),
@@ -196,11 +196,11 @@ $(document).ready(function() {
             data: data,
             dataType: 'json',
             success: function (response) {
-                if(response.status == 400){
+                if (response.status == 400) {
                     $('#errorProduct').empty();
                     $('#errorProduct').addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) { 
-                        $("#errorProduct").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                    $.each(response.errors, function (key, error) {
+                        $("#errorProduct").append('<li>' + error + '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     });
                 }
                 else if (response.success) {
@@ -215,13 +215,13 @@ $(document).ready(function() {
         });
     })
 
-    $(document).on('click','.deleteProductBtn',function(e) {
+    $(document).on('click', '.deleteProductBtn', function (e) {
         e.preventDefault();
         if (confirm("Are you sure you want to delete") == true) {
             $.ajax({
                 type: "delete",
                 url: deleteProposalProduct,
-                data: {'id' : $(this).val()},
+                data: { 'id': $(this).val() },
                 success: function (response) {
                     getProduct();
                     alert(response.message);
@@ -235,58 +235,270 @@ $(document).ready(function() {
     });
 
     // Get Products List
-    function getProduct(){
+    function getProduct() {
         $.ajax({
             url: fetchProduct,
             type: 'GET',
-            success: function(res) {
+            success: function (res) {
                 $('#foreign_exportProduct').empty();
                 $('#local_exportProduct').empty();
                 var i = 1; // Product Foreign
                 var j = 1; // Product Local
-                $.each(res.products, function(key, val) {
+                $.each(res.products, function (key, val) {
                     var code = val.hscode ? val.hscode.code : '-';
                     var no;
-                    if(val.product_type == 'product_foreign'){
+                    if (val.product_type == 'product_foreign') {
                         no = i++;
-                    }else if(val.product_type == 'product_local'){
+                    } else if (val.product_type == 'product_local') {
                         no = j++;
                     }
-                    var row = '<tr>\
-                            <td>'+ no +'</td>\
-                            <td><button class="btn btn-warning btn-sm editProductBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
-                            <button class="btn btn-danger btn-sm deleteProductBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
-                            <td>'+val.Description+'<br>'+code+'</td>\
-                            <td>'+val.Brand+'</td>\
-                            ';
+                    var row = `<tr>
+                            <td>${no}</td>
+                            ${canEdit ? `<td>
+                            <button class="btn btn-warning btn-sm editProductBtn" type="button" value="${val.id}" ><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-danger btn-sm deleteProductBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>
+                        </td>` : ''}
+                            <td>${val.Description}<br>${code}</td>
+                            <td>${val.Brand}</td>
+                            `;
 
-                    $.each(res.yearly_products, function (ykey, yval) { 
-                        if(val.id == yval.product_id){
+                    $.each(res.yearly_products, function (ykey, yval) {
+                        if (val.id == yval.product_id) {
                             var currency = yval.currency_id == 1 ? 'USD' : 'MMK';
                             var unit = yval.unit ? yval.unit : '-';
                             var quantity = yval.quantity ? yval.quantity : '-';
                             var price = yval.price ? yval.price : '-';
                             var total = yval.total ? yval.total : '-';
-                            row += '<td>'+unit+'</td>\
-                                    <td>'+quantity+'</td>\
-                                    <td>'+price+'</td>\
-                                    <td>'+total+'</td>\
-                                    <td>'+currency+'</td>\
+                            row += '<td>' + unit + '</td>\
+                                    <td>'+ quantity + '</td>\
+                                    <td>'+ price + '</td>\
+                                    <td>'+ total + '</td>\
+                                    <td>'+ currency + '</td>\
                                     ';
                         }
                     });
 
                     row += '</tr>';
-                    if(val.product_type == 'product_foreign'){
+                    if (val.product_type == 'product_foreign') {
                         $('#foreign_exportProduct').append(row);
-                    }else if(val.product_type == 'product_local'){
+                    } else if (val.product_type == 'product_local') {
                         $('#local_exportProduct').append(row)
                     }
                 });
             },
-            error: function(res) {
+            error: function (res) {
                 console.log(res);
             }
         });
     }
 });
+
+let renderProductsFn
+$(function () {
+    const modal = ActualProposalProductModal;
+    const $modal = $(ActualProposalProductModal);
+    const form = modal.querySelector('form')
+    const tbody = actual_local_exportProduct
+
+    modal.addEventListener('hidden.bs.modal', () => form.reset())
+    form.addEventListener('submit', (e) => {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        const data = Object.fromEntries(new FormData(form).entries())
+
+        let ele;
+        if (ele = e.submitter.closest('.save')) save(data, ele);
+        if (ele = e.submitter.closest('.update')) update(data, ele);
+    })
+
+    $.ajaxSetup({ headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") } });
+
+    function save(data, ele) {
+        ele.disabled = true;
+        $.ajax({
+            method: 'POST',
+            data,
+            url: route('actual_products.create'),
+            success(res) {
+                $modal.modal('hide');
+                renderProductsFn()
+            },
+            error(res) {
+                console.log(res);
+            },
+            complete() {
+                ele.disabled = false
+            }
+        })
+    }
+
+    function update(data, ele) {
+        ele.disabled = true
+        $.ajax({
+            method: 'PUT',
+            data,
+            url: route('actual_products.update', { id: ele.value }),
+            success(res) {
+                $modal.modal('hide');
+                renderProductsFn()
+            },
+            error(res) {
+                console.log(res);
+            },
+            complete() {
+                ele.disabled = false
+            }
+        })
+    }
+
+    $(addActualLocalProduct).click((e) => {
+        renderProductsFn = render
+        text(modal, {
+            '.p_title.mm': 'ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်',
+            '.p_title.eng': 'Add new local product',
+            '.p_label.mm': 'ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအမည်',
+            '.p_label.eng': 'Local Product Name',
+        })
+
+        refill(form, e.currentTarget.dataset)
+
+        $modal.find('.save').show();
+        $modal.find('.update').hide();
+    });
+
+    $(tbody).on('click', '.edit', (e) => {
+        renderProductsFn = render
+        const id = e.currentTarget.value
+        refill(form, data.find(v => v.id == id))
+
+        text(modal, {
+            '.p_title.mm': 'ပြည်တွင်းထုတ်ကုန်ပစ္စည်းကိုပြင်ဆင်မည်',
+            '.p_title.eng': 'Update local product',
+            '.p_label.mm': 'ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအမည်',
+            '.p_label.eng': 'Local Product Name',
+        })
+
+        $modal.find('.update').show().val(id);
+        $modal.find('.save').hide();
+        $modal.modal('show')
+    })
+    $(tbody).on('click', '.delete', (e) => {
+        renderProductsFn = render
+        if (!confirm('Are you sure you want to delete')) return;
+        $.ajax({
+            method: 'DELETE',
+            url: route('actual_products.delete', { id: e.currentTarget.value }),
+            success() {
+                renderProductsFn()
+            }
+        })
+    })
+
+    let data;
+    render();
+    async function render() {
+        data = await renderProducts('local', tbody)
+    }
+})
+
+$(function () {
+    const modal = ActualProposalProductModal;
+    const $modal = $(ActualProposalProductModal);
+    const form = modal.querySelector('form')
+    const tbody = actual_foreign_exportProduct
+
+    $(addActualForeignProduct).click((e) => {
+        renderProductsFn = render
+
+        text(modal, {
+            '.p_title.mm': 'ပြည်ပထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်',
+            '.p_title.eng': 'Add new foreign product',
+            '.p_label.mm': 'ပြည်ပထုတ်ကုန်ပစ္စည်းအမည်',
+            '.p_label.eng': 'Foreign Product Name',
+        })
+
+        refill(form, e.currentTarget.dataset)
+
+        $modal.find('.save').show();
+        $modal.find('.update').hide();
+    });
+
+    $(tbody).on('click', '.edit', (e) => {
+        renderProductsFn = render
+
+        const id = e.currentTarget.value
+        refill(form, data.find(v => v.id == id))
+
+        text(modal, {
+            '.p_title.mm': 'ပြည်ပထုတ်ကုန်ပစ္စည်းကိုပြင်ဆင်မည်',
+            '.p_title.eng': 'Update foreign product',
+            '.p_label.mm': 'ပြည်ပထုတ်ကုန်ပစ္စည်းအမည်',
+            '.p_label.eng': 'Foreign Product Name',
+        })
+
+        $modal.find('.update').show().val(id);
+        $modal.find('.save').hide();
+        $modal.modal('show')
+    })
+    $(tbody).on('click', '.delete', (e) => {
+        renderProductsFn = render
+        if (!confirm('Are you sure you want to delete')) return;
+        $.ajax({
+            method: 'DELETE',
+            url: route('actual_products.delete', { id: e.currentTarget.value }),
+            success: render
+        })
+    })
+
+    let data;
+    render()
+    async function render() {
+        data = await renderProducts('foreign', tbody)
+    }
+})
+
+async function renderProducts(export_type, tbody) {
+    const data = await (await fetch(route('actual_products.all', {
+        _query: { export_type }
+    }))).json()
+
+    const html = data.map((item, index) => `
+    <tr>
+        <td>${index + 1}</td>
+        ${canEdit ? `<td>
+        <button value="${item.id}" class="btn btn-warning btn-sm edit" type="button">
+            <i class="fas fa-edit"></i>
+        </button>
+        <button value="${item.id}" class="btn btn-danger btn-sm delete" type="button">
+            <i class="far fa-trash-alt"></i>
+        </button>
+    </td>` : ''}
+        <td>${item.desc} / ${item.hs_code.code}</td>
+        <td>${item.brand}</td>
+        <td>${item.unit}</td>
+        <td>${item.qty}</td>
+        <td>${item.total}</td>
+        <td>${item.currency.type}</td>
+    </tr>
+    `).join('')
+    tbody.innerHTML = html;
+    return data
+}
+
+function refill(form, data) {
+    Object.entries(data).forEach(([k, v]) => {
+        const input = form[k]
+        if (!input) return;
+        if (input.forEach) {
+            input.forEach(i => i.value = v)
+        } else {
+            input.value = v
+        }
+    })
+}
+
+function text(root, kv) {
+    Object.entries(kv).forEach(([k, v]) => {
+        root.querySelector(k).innerText = v
+    })
+}

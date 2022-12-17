@@ -279,17 +279,8 @@ toggle between hiding and showing the dropdown content */
         }
     }
 </script>
-
+<link rel="stylesheet" href="{{asset('css/lang.css')}}">
 <style>
-    [lang="en"] .mm,
-    [lang="mm"] .eng {
-        display: none;
-    }
-
-    [lang="en"] [data-language-change="mm"],
-    [lang="mm"] [data-language-change="en"] {
-        opacity: 0.5;
-    }
     .navbar {
         position: sticky;
         top: 0;

@@ -51,6 +51,8 @@ use App\Models\ApplicationDetailFinishedGood;
 use Auth;
 use DB;
 use Alert;
+use App\Models\ActualProduct;
+use App\Models\ActualService;
 use App\Models\ApplicationDetailDrawbackTI;
 use Illuminate\Support\Str;
 use File;
@@ -672,6 +674,8 @@ class AdminController extends Controller
         $landTypes = LandType::all();
         $zones = BusinessZone::all();
         // dd($lands, $landRents, $landAreas, $buildings, $landTypes);
+        $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
+        $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
 
         return view('admin.companyProfileNew',compact('profile','companyType','companyStatus','formOfInvest','permitType','currencies'
                     ,'nationality','countries','businessType','businessSystem','reinvest','investPeriod','constPeriod','directors'
@@ -679,7 +683,7 @@ class AdminController extends Controller
                     'localIncrease','proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts', 
                     'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products','appointedEmployee', 
                     'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches', 
-                    'yearlyProducts','product_foreign','product_local','service_foreign','service_local', 'product_countries', 'service_countries',
+                    'yearlyProducts','product_foreign','product_local','actual_products','service_foreign','service_local','actual_services', 'product_countries', 'service_countries',
                     'lands', 'landRents', 'landAreas', 'buildings', 'landTypes', 'zones'));
     }
 
