@@ -3630,6 +3630,15 @@
                                                        class="eng">No</label> </th>
                                             <th><label for="" class="mm">အမည်</label><label for=""
                                                        class="eng">Name</label></th>
+                                            <th>
+                                                <span class="mm">ဝန်ထမ်းရာထူး</span>
+                                                <span class="eng">Labour Position</span>
+                                            </th>
+                                            <th>
+                                                <span class="mm">အလုပ်လုပ်ခွင့်ကာလ</span>
+                                                <span class="eng">Work Permit</span>
+                                            </th>
+                                            
                                             <th><label for=""
                                                        class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</label><label
                                                        for="" class="eng">Passport No</label></th>
