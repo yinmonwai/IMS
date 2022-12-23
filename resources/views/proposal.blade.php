@@ -9744,7 +9744,6 @@
             $('.countrySelect').style.color = 'red';
         });
     </script>
-    //
     <script>
         // 	$('#InCoGo').on('change', function() {
         // 		let InCoGoVal = $('#InCoGo').val();
