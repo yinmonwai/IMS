@@ -2301,7 +2301,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12" style="overflow-x:scroll;">
-                            <h6 class="mt-2"><b> လက်ရှိခန့်ထားသည့်နိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
+                            <h6 class="mt-2"><b> လက်ရှိခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
                             <table class="table table-bordered nowrap mt-2" style="width: 100%">
                                 <thead>
                                     <tr>
