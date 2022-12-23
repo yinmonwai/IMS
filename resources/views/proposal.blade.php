@@ -3711,7 +3711,7 @@
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left"><span
                                                               class="eng">Foreign Product list</span><span
-                                                              class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                                              class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
                                                 </tr>
                                                 <tr>
                                                     <th></th>
@@ -3902,8 +3902,8 @@
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left;"><span
-                                                              class="eng">Foreign Product List (sold)</span><span
-                                                              class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း(?2)</span></th>
+                                                              class="eng">Foreign Product List</span><span
+                                                              class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
                                                 </tr>
                                                 <tr>
                                                     <th>#</th>
@@ -3952,8 +3952,8 @@
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left;"><span
-                                                              class="eng">Local Product list</span><span
-                                                              class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                                              class="eng">Local Products</span><span
+                                                              class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span></th>
                                                 </tr>
                                                 <tr>
                                                     <th></th>
@@ -4146,8 +4146,8 @@
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left;"><span
-                                                              class="eng">Local Product list(?3)</span><span
-                                                              class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း(?4)</span>
+                                                              class="eng">Sold Products(Local)</span><span
+                                                              class="mm">ရောင်းချပြီးထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span>
                                                     </th>
                                                 </tr>
                                                 <tr>
@@ -4251,8 +4251,9 @@
                                                    width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
-                                                        <th colspan="54"><span class="eng">Product list</span><span
-                                                                  class="mm">ပြည်ပဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span>
+                                                        <th colspan="54">
+                                                            <span class="eng">Foreign Services</span>
+                                                            <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
@@ -4476,8 +4477,8 @@
                                                    width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
-                                                        <th colspan="54"><span class="eng">Service List (served)</span><span
-                                                                  class="mm">ပြည်ပဝန်ဆောင်မှုစာရင်း (ဝန်ဆောင်ပြီး)</span>
+                                                        <th colspan="54"><span class="eng">Sold Services(Foreign)</span><span
+                                                                  class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
@@ -4532,8 +4533,9 @@
                                                    width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
-                                                        <th colspan="54"><span class="eng">Product list</span><span
-                                                                  class="mm">ပြည်တွင်းဝန်ဆောင်မှုပေးမည့်ပစ္စည်းစာရင်း</span>
+                                                        <th colspan="54">
+                                                            <span class="eng">Local Services</span>
+                                                            <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
@@ -4758,8 +4760,9 @@
                                                    width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
-                                                        <th colspan="54"><span class="eng">Service List (served)</span><span
-                                                                  class="mm">ပြည်ပဝန်ဆောင်မှုစာရင်း (ဝန်ဆောင်ပြီး)</span>
+                                                        <th colspan="54">
+                                                            <span class="eng">Sold Services(Local)</span>
+                                                            <span class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>

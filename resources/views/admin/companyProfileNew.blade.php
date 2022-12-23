@@ -2391,8 +2391,8 @@
                                     id="myTableProduct" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                                     <thead style="vertical-align:middle; text-align:center;">
                                         <tr class="tr">
-                                            <th colspan="54" style="text-align:left"><span class="eng">Foreign Product list</span><span
-                                                    class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                            <th colspan="54" style="text-align:left"><span class="eng">Foreign Products</span><span
+                                                    class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
                                         </tr>
                                         <tr>
                                             
@@ -2581,8 +2581,8 @@
                                         <thead style="vertical-align:middle; text-align:center;">
                                             <tr class="tr">
                                                 <th colspan="54" style="text-align:left;"><span
-                                                          class="eng">Foreign Product List (sold)</span><span
-                                                          class="mm">ပြည်ပထုတ်ကုန်ပစ္စည်းစာရင်း (ရောင်းချပြီး)</span></th>
+                                                          class="eng">Exported Products(Foreign)</span><span
+                                                          class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
                                             </tr>
                                             <tr>
                                                 <th>#</th>
@@ -2631,8 +2631,8 @@
                                     id="myLocalTableProduct" width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                                     <thead style="vertical-align:middle; text-align:center;">
                                         <tr class="tr">
-                                            <th colspan="54" style="text-align:left;"><span class="eng">Local Product list</span><span
-                                                    class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
+                                            <th colspan="54" style="text-align:left;"><span class="eng">Local Products</span><span
+                                                    class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span></th>
                                         </tr>
                                         <tr>
                                             
@@ -2815,8 +2815,8 @@
                                         <thead style="vertical-align:middle; text-align:center;">
                                             <tr class="tr">
                                                 <th colspan="54" style="text-align:left;"><span
-                                                          class="eng">Local Product List (sold)</span><span
-                                                          class="mm">ပြည်တွင်းထုတ်ကုန်ပစ္စည်းစာရင်း (ရောင်းချပြီး)</span></th>
+                                                          class="eng">Sold Products(Local)</span><span
+                                                          class="mm">ရောင်းချပြီးထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span></th>
                                             </tr>
                                             <tr>
                                                 <th>#</th>
@@ -2876,7 +2876,10 @@
                                 <table class="table table-bordered mt-5">
                                     <thead class="text-center">
                                         <tr class="text-start" style="background-color: #F1F1F1">
-                                            <th colspan="52">ပြည်ပဝန်ဆောင်မှုစာရင်း</th>
+                                            <th colspan="52">
+                                                <span class="eng">Foreign Services</span>
+                                                <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
+                                            </th>
                                         </tr>
                                         <tr>
                                             <th></th>
@@ -3087,8 +3090,9 @@
                                        width="100%">
                                     <thead style="vertical-align:middle; text-align:center;">
                                         <tr class="tr" style="text-align:left;">
-                                            <th colspan="54"><span class="eng">Service List (served)</span><span
-                                                      class="mm">ပြည်ပဝန်ဆောင်မှုစာရင်း (ဝန်ဆောင်ပြီး)</span>
+                                            <th colspan="54">
+                                                <span class="eng">Sold Services(Foreign)</span>
+                                                <span class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                             </th>
                                         </tr>
                                         <tr>
@@ -3134,7 +3138,10 @@
                                 <table class="table table-bordered mt-5">
                                     <thead class="text-center">
                                         <tr class="text-start" style="background-color: #F1F1F1">
-                                            <th colspan="52">ပြည်တွင်းဝန်ဆောင်မှုစာရင်း</th>
+                                            <th colspan="52">
+                                                <span class="eng">Local Services</span>
+                                                <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
+                                            </th>
                                         </tr>
                                         <tr>
                                             <th></th>
@@ -3345,8 +3352,9 @@
                                        width="100%">
                                     <thead style="vertical-align:middle; text-align:center;">
                                         <tr class="tr" style="text-align:left;">
-                                            <th colspan="54"><span class="eng">Service List (served)</span><span
-                                                      class="mm">ပြည်ပဝန်ဆောင်မှုစာရင်း (ဝန်ဆောင်ပြီး)</span>
+                                            <th colspan="54">
+                                                <span class="eng">Sold Services(Local)</span>
+                                                <span class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                             </th>
                                         </tr>
                                         <tr>
@@ -5238,7 +5246,6 @@
             $('.countrySelect').style.color = 'red';
         });
     </script>
-    //
     <script>
         // 	$('#InCoGo').on('change', function() {
         // 		let InCoGoVal = $('#InCoGo').val();
