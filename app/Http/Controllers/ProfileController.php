@@ -2565,15 +2565,14 @@ class ProfileController extends Controller
     }
 
     public function getAppointedEmployee(){
-        $appointedLabours = AppointedLabourOpening::join('nationalities','nationalities.id','appointed_labour_openings.nationality_id')
-                            ->where('appointed_labour_openings.user_id',Auth::user()->id)
-                            ->select('appointed_labour_openings.*','nationalities.NationalityName')
-                            ->where('appointed_labour_openings.finish','no')->get();
-        $profile = Profile::where('user_id',Auth::user()->id)->get();
-        return response()->json([
-            'appointedLabours' => $appointedLabours,
-            'profile' => $profile
-        ]);
+        $appointedLabours = AppointedLabourOpening::with(['nationality', 'stay_extension', 'position'])
+            ->where('user_id', Auth::user()->id)
+            ->where('finish', 'no')
+            ->get();
+
+        $profile = Profile::where('user_id', Auth::user()->id)->get();
+
+        return compact('appointedLabours', 'profile');
     }
     public function deleteAppointedEmployee(Request $request){
         $appointeLabour = AppointedLabourOpening::find($request->appointedLabour_id);
