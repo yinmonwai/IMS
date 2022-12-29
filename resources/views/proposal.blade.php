@@ -1841,6 +1841,7 @@
                                     </table>
                                 </div>
                             </div>
+                            @push('modal')
                             <div id="other_item_modal" class="modal fade" tabindex="-1" role="dialog"
                                  aria-labelledby="exampleModalLabel" aria-hidden="true">
                                 <div class="modal-dialog" role="document">
@@ -1852,7 +1853,7 @@
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                     aria-label="Close"></button>
                                         </div>
-                                        <div class="modal-body">
+                                        <form class="modal-body">
                                             <div class="row mt-2">
                                                 <div class="col-12">
                                                     <fieldset class="form-group">
@@ -1881,7 +1882,7 @@
                                                     </fieldset>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </form>
                                         <div class="modal-footer">
                                             <button type="button" class="btn btn-secondary"
                                                     data-bs-dismiss="modal">Close</button>
@@ -1891,6 +1892,7 @@
                                     </div>
                                 </div>
                             </div>
+                            @endpush
                             <div class="row">
                                 <div class="col-md-12 mt-3">
                                     <span class="mm">ချေးငွေဆိုင်ရာအချက်အလက်<span
@@ -8349,7 +8351,7 @@
             </div>
         </div>
     </div>
-
+    @stack('modal')
     {{-- modal end --}}
     <br>
 
@@ -8716,7 +8718,7 @@
                     <td><input class="form-control text-center" readonly name="otherDescription[]"  value="${document.getElementById('other_item_dscp').value}"> </td>
                     <td><input class="form-control" readonly value="${document.getElementById('other_item_mmk').value}" min="0" value="33" name="otherMMK[]" ></td>
                     <td class="d-flex">
-                        <input class="form-control" readonly disabled value="${document.getElementById('other_item_usd').value}" min="0" value="22" name="otherUSD[]">
+                        <input class="form-control" readonly value="${document.getElementById('other_item_usd').value}" min="0" value="22" name="otherUSD[]">
                         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
                     </td>
                 </tr>`);
@@ -8764,6 +8766,10 @@
 
             otherCapital.removeChild(childItem);
         }
+        
+        other_item_modal.addEventListener('hidden.bs.modal', function () {
+            this.querySelector('form').reset()
+        })
 
         /**
          * Auto Add Investment Item Total Value When Page Load (Investment Capital)
