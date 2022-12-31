@@ -57,7 +57,7 @@
 
                       <script>
                         $(document).ready(function() {
-                            var letter = <?php echo(json_encode($letter_head)); ?>;
+                            var letter = @json($letter_head);
                             //console.log(letter);
 
                             var al = document.getElementById("approveLetterNo_sourceID").value;

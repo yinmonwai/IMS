@@ -437,8 +437,8 @@
 
 @section('scripts')
 <script>
-        var nationality=<?php echo json_encode($nationality); ?>;
-		var country=<?php echo json_encode($countries); ?>;
+        var nationality=@json($nationality);
+		var country=@json($countries);
         var investComAmendAdd="{{URL::route('addAmendInvestCompany')}}";
 		var investComAmendGet="{{URL::route('getInvestCompanyAmend')}}";
 		var investComAmendDel="{{URL::route('deleteInvestCompanyAmend')}}";

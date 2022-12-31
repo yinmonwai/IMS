@@ -631,8 +631,8 @@
          "scrollY": '60vh',
          "scrollCollapse": true,
       });
-      var products = <?php echo json_encode($products); ?>;
-      var productTax = <?php echo json_encode($productTax); ?>;
+      var products = @json($products);
+      var productTax = @json($productTax);
       
       if(products.length == 0){
         $('#myTable').parents('div.dataTables_wrapper').first().hide();

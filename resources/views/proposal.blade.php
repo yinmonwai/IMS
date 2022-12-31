@@ -8993,8 +8993,8 @@
         var fetchInvPeriod = "{{ URL::route('fetchInvPeriod') }}";
     </script>
     <script>
-        var nationality = <?php echo json_encode($nationality); ?>;
-        var country = <?php echo json_encode($countries); ?>;
+        var nationality = @json($nationality);
+        var country = @json($countries);
         var jointComAdd = "{{ route('addJointCompany') }}";
         var jointComGet = "{{ route('getJointCompany') }}";
         var jointComDel = "{{ route('deleteJointCompany') }}";

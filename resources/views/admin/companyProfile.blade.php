@@ -2606,8 +2606,8 @@
 
 @section('scriptsAdmin')
 	<script>
-		var nationality=<?php echo json_encode($nationality); ?>;
-		var country=<?php echo json_encode($countries); ?>;
+		var nationality=@json($nationality);
+		var country=@json($countries);
 		var shareholderDetail="{{URL::route('detailShareholder')}}";
 
 		var fetchLandAdmin = "{{URL::route('fetchLandAdmin')}}";

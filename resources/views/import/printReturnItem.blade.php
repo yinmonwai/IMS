@@ -366,7 +366,7 @@
 </body>
 <script type="text/javascript">
     $(document).ready(function () {
-      var invoices=<?php echo json_encode($invoices); ?>;
+      var invoices=@json($invoices);
       var count='';
           invoices.forEach(function(element,index){
               var totalAmount='totalAmount'+element.id;

@@ -569,7 +569,7 @@ $('#passport-expire-date').change(function(event) {
 @if(!$isOpening)
 @foreach($appHeads as $appHead)
     <script type="text/javascript">
-        var appDetail = <?php echo(json_encode($appHead->application_detail_labours)); ?>;
+        var appDetail = @json($appHead->application_detail_labours);
 
         function checkApplicant(name, dob, passport){
             var isDisabled = false;

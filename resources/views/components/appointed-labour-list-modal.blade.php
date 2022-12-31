@@ -47,8 +47,8 @@
     $(document).ready(function () {
        let headLabour={{$head}};
        let appLabour={{$approve}};
-       let appointed=<?php echo json_encode($appointedList); ?>;;
-       let headAppointed=<?php echo json_encode($headAppointList); ?>;;
+       let appointed=@json($appointedList);
+       let headAppointed=@json($headAppointList);
 
       // console.log(appointed);
       var i=1;
