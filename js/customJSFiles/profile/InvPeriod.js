@@ -101,7 +101,7 @@ $(document).ready(function () {
                             "</td>";
                         if (profileStatus != 2) {
                             perData +=
-                                '<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="' +
+                                '<td><button class="btn btn-danger deleteInvPeriod btn-sm" type="button" value="' +
                                 val.id +
                                 '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
                         } else {
