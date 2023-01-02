@@ -1275,7 +1275,7 @@
 									<label ><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကဏ္ဍ
 										</span><span class="eng">Investment Sector</span>
 									</label>
-									
+
 									<select name="isicSector" id="isicSector" class="form-control mt-2" disabled>
 										@if ($profile)<option value="" selected> {{$profile->capital->business_sector->sector->name}}</option> @endif
 									</select>
@@ -2517,7 +2517,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div> 
+                                    </div>
 ======= --}}
 
                                     <div class="col-md-12 mt-3">
@@ -3219,7 +3219,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-                                
+
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -3590,7 +3590,7 @@
                                                     $avgLocal += (int) $profile->proposal_plans->$local;
                                                     $avgForeign += (int) $profile->proposal_plans->$foreign;
                                                 }
-                                                
+
                                             @endphp
 
                                             <input value="2" type="hidden">
@@ -3640,7 +3640,7 @@
                                                 <span class="mm">အလုပ်လုပ်ခွင့်ကာလ</span>
                                                 <span class="eng">Work Permit</span>
                                             </th>
-                                            
+
                                             <th><label for=""
                                                        class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</label><label
                                                        for="" class="eng">Passport No</label></th>
@@ -6027,7 +6027,7 @@
 								<option value="{{$result->id}}">{{$result->CountryName}}</option>
 								@endforeach
 							</select>
-							
+
 						</fieldset>
 					</div> --}}
                         <div id="nrcDiv" class="col-6 form-group">
@@ -6354,13 +6354,13 @@
 			<div class="modal-dialog" role="document">
 				<div class="modal-content">
 					<div class="modal-header">
-						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">လုပ်ငန်းနှင့်ပတ်သက်သည့်အချက်အလက်များ			
+						<h5 class="modal-title" id="exampleModalLabel"><span class="mm">လုပ်ငန်းနှင့်ပတ်သက်သည့်အချက်အလက်များ
                             </span><span class="eng">Business Information </span></h5>
 						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 					</div>
 					<div class="modal-body ">
 						<ul id="errorBusiness">
-					
+
 						</ul>
                         <div class="row">
                             <div class="col-6 form-group">
@@ -6381,7 +6381,7 @@
                                 </fieldset>
                             </div>
                         </div>
-                     
+
                             <h6 class="mt-2"><b> ရောင်းချမှုစနစ်နှင့်အချိုး </b></h6>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="checkbox" id="businessLocalCheck"  >
@@ -6396,7 +6396,7 @@
                                     <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ပြည်တွင်းရောင်းချမှုအချိုး</span><span class="eng">ပြည်တွင်းရောင်းချမှုအချိုး </span></label>
                                     <input type="number"  class="form-control mt-2 localBusinessRatio" >
                                 </div>
-                                
+
                                 <div class="col-4  d-none" id="businessForeign">
                                     <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">ပြည်ပရောင်းချမှုအချိုး</span><span class="eng">ပြည်ပရောင်းချမှုအချိုး </span></label>
                                     <input type="number" name="" class="form-control mt-2 foreignBusinessRatio" >
@@ -7760,7 +7760,7 @@
                                           class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control" name="unit" required>
                             </div>
-                           
+
                         </div>
 
                         <div class="row mt-2">
@@ -8759,7 +8759,7 @@
 
             otherCapital.removeChild(childItem);
         }
-        
+
         other_item_modal.addEventListener('hidden.bs.modal', function () {
             this.querySelector('form').reset()
         })
@@ -9136,7 +9136,7 @@
             // var fromDate = document.getElementById('landRentFrom').value;
             // var toDate = document.getElementById('landRentTo').value;
 
-            // try {			
+            // try {
             // 	var result = getDateDifference(new Date(fromDate), new Date(toDate));
             // 	var period = '';
             // 	if(result.years != 0){
@@ -9144,7 +9144,7 @@
             // 	}
             // 	if(result.months != 0){
             // 		period = period.concat(uniConvert(result.months)+'လ ');
-            // 	}				
+            // 	}
             // 	$("#leasePeriod").val(period);
 
             // } catch (e) {
@@ -9156,7 +9156,7 @@
         // 	var fromDate = document.getElementById('investmentStartDate').value;
         // 	var toDate = document.getElementById('investmentEndDate').value;
 
-        // 	try {			
+        // 	try {
         // 		var result = getDateDifference(new Date(fromDate), new Date(toDate));
         // 		var period = '';
         // 		if(result.years != 0){
@@ -9167,7 +9167,7 @@
         // 		}
         // 		if(result.days != 0){
         // 			period = period.concat(uniConvert(result.days)+'ရက်');
-        // 		}				
+        // 		}
         // 		$("#invPeriod").val(period);
 
         // 	} catch (e) {
@@ -9272,7 +9272,7 @@
 
     <script>
         $(document).ready(function() {
-            // $('.comFormOfInvest').change(function (e) { 
+            // $('.comFormOfInvest').change(function (e) {
             // 	e.preventDefault();
             // 		var select=$(this).val();
             // 	if(select == '1'){
@@ -9524,7 +9524,7 @@
 
     {{-- <script>
 		$(document).ready(function () {
-			$('.investmentDiv').change(function (e) { 
+			$('.investmentDiv').change(function (e) {
 				e.preventDefault();
 				if($(this).val()!= ''){
 					var select=$(this).val();
@@ -9534,7 +9534,7 @@
 						data: {select :select },
 						dataType: "json",
 						success: function (response) {
-								
+
 								abc ="<option class='selectBox' value='1'>" + response.data.name + "</option>";
 								$("#investDiv").html(abc);
 						}
@@ -9761,7 +9761,7 @@
         // 			$("#countryNaing").css({ display: "block" });
         // 		}
         // 	});
-        // 
+        //
     </script>
     <script>
         $(document).ready(function() {
