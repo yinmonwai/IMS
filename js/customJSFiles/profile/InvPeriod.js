@@ -80,14 +80,12 @@ $(document).ready(function () {
                     $("#invPeriodTable").html("");
 
                     $.each(res.data, function (key, val) {
-                        var year = "";
-                        var month = "";
-                        var day = "";
-                        if (val.InvYear != 0) year = val.InvYear + " နှစ်၊ ";
-                        if (val.InvMonth != 0) month = val.InvMonth + " လ၊ ";
-                        if (val.InvDay != 0) day = val.InvDay + " ရက်";
+                        const date = [];
+                        if (val.InvYear) date.push(val.InvYear + " နှစ်");
+                        if (val.InvMonth) date.push(val.InvMonth + " လ");
+                        if (val.InvDay) date.push(val.InvDay + " ရက်");
 
-                        var period = year + month + day;
+                        var period = date.join("၊ ");
                         let perData =
                             "<tr>\
 					<td>" +

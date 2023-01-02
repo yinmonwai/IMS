@@ -1,7 +1,7 @@
 $(document).ready(function () {
     const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
     getConstructionInfo();
-			
+
 			function getConstructionInfo(){
                 let constructionTable="";
 				$.ajax({
@@ -13,9 +13,9 @@ $(document).ready(function () {
 						if(response.constructionPeriod.length !== 0){
 							let profileStatus = response.profile[0].status;
 							$('#constructionTable').html("");
-							
-						$.each(response.constructionPeriod, function (key, item) { 
-		
+
+						$.each(response.constructionPeriod, function (key, item) {
+
                             constructionTable +=`<tr>`;
                             if(item.ApplyTimes == '0'){
                                 constructionTable += `<td>မူလ</td>`;
@@ -28,37 +28,32 @@ $(document).ready(function () {
                             }
                             constructionTable += `<td>${item.construction_date_from}</td>
 													<td>${item.construction_date_to}</td>`;
-                            if(item.ConstructionYear !=null && item.ConstructionMonth !=null && item.ConstructionDay !=null){
-                                constructionTable += `<td>${item.ConstructionYear}နှစ် ${item.ConstructionMonth}လ ${item.ConstructionDay} ရက် </td>`;
-                            }else if(item.ConstructionYear !=null && item.ConstructionMonth !=null && item.ConstructionDay ==null){
-                                constructionTable += `<td>${item.ConstructionYear}နှစ် ${item.ConstructionMonth}လ </td>`;
-                            }else if(item.ConstructionYear !=null && item.ConstructionMonth ==null && item.ConstructionDay !=null){
-                                constructionTable += `<td>${item.ConstructionYear}နှစ် ${item.ConstructionDay}ရက် </td>`;
-                            }else if(item.ConstructionYear ==null && item.ConstructionMonth !=null && item.ConstructionDay !=null){
-                                constructionTable += `<td>${item.ConstructionMonth}လ ${item.ConstructionDay}ရက် </td>`;
-                            }else if(item.ConstructionYear !=null && item.ConstructionMonth ==null && item.ConstructionDay ==null){
-                                constructionTable += `<td>${item.ConstructionYear}နှစ် </td>`;
-                            }else if(item.ConstructionYear ==null && item.ConstructionMonth !=null && item.ConstructionDay ==null){
-                                constructionTable += `<td>${item.ConstructionMonth}လ </td>`;
-                            }
+                            const date = [];
+                            if (item.ConstructionYear) date.push(item.ConstructionYear + " နှစ်");
+                            if (item.ConstructionMonth) date.push(item.ConstructionMonth + " လ");
+                            if (item.ConstructionDay) date.push(item.ConstructionDay + " ရက်");
+
+                            var formatted = date.join("၊ ");
+                            constructionTable += `<td>${formatted}</td>`;
+
                             if (profileStatus != 2) {
 								constructionTable += `<td><button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
-								</tr>` ; 
+								</tr>` ;
 							}
-                                $('#constructionTable').html(constructionTable)       	
+                                $('#constructionTable').html(constructionTable)
 						});
 					}
 					else{
                         constructionTable=noDataHTML;
 						$('#constructionTable').html(constructionTable);
-					}  
+					}
 				}
 			})
 			}
 			$(document).on('click','.delete_construction', function (e) {
 				e.preventDefault();
 				var construction_id=$(this).val();
-		
+
 				if(confirm("Are you sure you want to delete")==true){
 					$.ajaxSetup({
 									headers: {
@@ -72,18 +67,18 @@ $(document).ready(function () {
                         success: function (response) {
                             getConstructionInfo();
                             alert(response.message);
-                            
+
                         },
 						error: function(response){
 							console.log(response);
 						}
 					});
-					
+
 				}
 			});
 
 			// construction add
-            
+
             $(document).on('submit','#addConstructionInfo', function (e) {
 				$("#constructionPeriodButton").attr("disabled", true);
                 e.preventDefault();
@@ -104,7 +99,7 @@ $(document).ready(function () {
 						if(response.status == 400){
 							$('#errorConstruction').html("");
 							$('#errorConstruction').addClass("alert alert-danger");
-							$.each(response.errors, function (key, err_values) { 
+							$.each(response.errors, function (key, err_values) {
 								$("#errorConstruction").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
 							});
 						}
