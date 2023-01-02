@@ -255,12 +255,12 @@
         <h4 class="my-2" style="text-align: center;"><span class="eng">Employee's Education (only higher education certificates or degree or diploma) </span><span class="mm">ဝန်ထမ်းပညာရေး (အထက်တန်းပညာရေးလက်မှတ်များ သို့မဟုတ် ဘွဲ့ သို့မဟုတ် ဒီပလိုမာများ)</span>
         </h4>
         <div class="mt-3">
-            <input id="graduate" name="graduated" value="1" type="radio" @if($applicant->Graduated === "1") checked @endif>
-            <label for="graduate">Graduated</label>
+            <input class="form-check-input" disabled id="graduate" name="graduated" value="1" type="radio" @if($applicant->Graduated === "1") checked @endif>
+            <label class="form-check-label" for="graduate">Graduated</label>
         </div>
         <div class="mt-3">
-            <input id="undergrad" name="graduated" type="radio" value="0" @if($applicant->Graduated === "0") checked @endif>
-            <label for="undergrad">Undergraduated</label>
+            <input class="form-check-input" disabled id="undergrad" name="graduated" type="radio" value="0" @if($applicant->Graduated === "0") checked @endif>
+            <label class="form-check-label" for="undergrad">Undergraduated</label>
         </div>
         @php
             $i = 0;
