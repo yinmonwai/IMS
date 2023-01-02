@@ -13,7 +13,7 @@
             <label for="phoneNo"><span class="eng">Phone No</span><span class="mm">ဖုန်းနံပါတ်</span></label>
                 <input type="text" class="form-control" placeholder="Phone No" id="phoneNo" name="phone" value="{{$applicant->phone}}" disabled>
             </div>
-            
+
         </div>
 
         <div class="row mt-3">
@@ -36,7 +36,7 @@
                 <label for="nationality"><span class="eng">Nationality</span><span class="mm">နိုင်ငံသား</span></label>
                 <select class="form-control" name="nationality_id" id="nationality" disabled>
                     <option value="">Choose</option>
-                    @foreach($nationalities as $n)                      
+                    @foreach($nationalities as $n)
                         <option value="{{$n->id}}" {{$n->NationalityName == $applicant->nationality->NationalityName ? 'selected':''}}>{{$n->NationalityName}}</option>
                     @endforeach
                 </select>
@@ -66,7 +66,7 @@
                 </select>
             </div>
         </div>
-        
+
         <select class="form-control d-none" disabled>
 
         </select>
@@ -114,7 +114,7 @@
                 <label for="stayExtentionTime"><span class="eng">Stay Extention Time</span><span class="mm">နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ</span></label>
                 <input type="text" class="form-control" name="stayExtentionTime" id="stayExtentionTime" value="{{$applicant->StayExtensionTime}}" disabled>
             </div>
-            
+
         </div>
 
         <div class="row mt-3">
@@ -150,15 +150,15 @@
                     </div>
                     <div class="col-3">
                         <span>
-                           <select class="form-control text-center" name="currency_id" disabled >                    
+                           <select class="form-control text-center" name="currency_id" disabled >
                                 <option value="1" {{$applicant->currency_id == "1" ? 'selected':''}}>$</option>
                                 <option value="2" {{$applicant->currency_id == "2" ? 'selected':''}}>MMK</option>
-                            </select> 
+                            </select>
                         </span>
                     </div>
-                </div>                              
+                </div>
             </div>
-            
+
         </div>
         <div class="row mt-3">
             <!-- Comission Approval Letter No. -->
@@ -245,11 +245,11 @@
                     <label for=""><span class="eng">Resign Letter</span><span class="mm">နှုတ်ထွက်စာ</span></label>
                 </div>
                 <div class="col-md-3">
-                    <a href="{{ asset('public/'.$applicant->CompanyResignAttach) }}" class="btn btn-sm btn-info">View</a>             
+                    <a href="{{ asset('public/'.$applicant->CompanyResignAttach) }}" class="btn btn-sm btn-info">View</a>
                 </div>
             </div>
         </div>
-        
+
         <hr>
 
         <h4 class="my-2" style="text-align: center;"><span class="eng">Employee's Education (only higher education certificates or degree or diploma) </span><span class="mm">ဝန်ထမ်းပညာရေး (အထက်တန်းပညာရေးလက်မှတ်များ သို့မဟုတ် ဘွဲ့ သို့မဟုတ် ဒီပလိုမာများ)</span>
@@ -289,7 +289,7 @@
                 </div>
 
             </div>
-            
+
             <hr>
             @php
                 $i++;
@@ -307,7 +307,7 @@
                 <label for=""><span class="eng">Degree or Certificate</span><span class="mm">ဘွဲ့ သို့မဟုတ် လက်မှတ်</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/'.$applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>             
+                <a href="{{ asset('public/'.$applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>
             </div>
         </div>
         <hr>
@@ -326,13 +326,13 @@
             </div>
         </div>
         <hr>
-     
+
 
         <div style="float:right;" class="my-5">
             <a href="{{url()->previous()}}" class="btn btn-danger">Back</a>
         </div>
 
-    
+
 </div>
 @endsection
 
