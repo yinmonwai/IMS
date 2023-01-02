@@ -907,20 +907,29 @@ class ProposalController extends Controller
         }
     }
 
-    public function createActualService()
+    public function validateActualService()
     {
-        return ActualService::create(array_merge(request()->validate([
-            'desc' => 'required|string',
-            'remark' => 'required|exists:hs_codes,id',
-            'unit' => 'required|string',
+        return request()->validate([
+            'desc' => 'required',
+            'unit' => 'required',
             'qty' => 'required|integer|min:1',
-            'total' => 'required|integer|min:1',
+            'total' => 'required|numeric|min:1',
             'export_type' => 'required|in:local,foreign',
             'currency_id' => 'required|exists:currencies,id',
-        ]), [
+        ]);
+    }
+
+    public function createActualService()
+    {
+        $validated = $this->validateActualService();
+
+        debug($validated);
+
+        return ActualService::create([
+            ...$validated,
             'user_id' => Auth::user()->id,
             'profile_id' => Auth::user()->profile->id,
-        ]));
+        ]);
     }
 
     public function getActualServices()
@@ -942,13 +951,7 @@ class ProposalController extends Controller
 
     public function updateActualService(ActualService $id)
     {
-        $id->update(request()->validate([
-            'desc' => 'required|string',
-            'remark' => 'required|exists:hs_codes,id',
-            'unit' => 'required|string',
-            'qty' => 'required|integer|min:1',
-            'total' => 'required|integer|min:1',
-        ]));
+        $id->update($this->validateActualService());
 
         return $id;
     }

@@ -293,18 +293,26 @@ let renderServicesFn
 $(function () {
     const modal = ActualProposalServiceModal;
     const $modal = $(ActualProposalServiceModal);
+    const $err = $modal.find('#errorService')
     const form = modal.querySelector('form')
+    const $form = $(form)
     const tbody = actual_local_exportService
 
-    modal.addEventListener('hidden.bs.modal', () => form.reset())
-    form.addEventListener('submit', (e) => {
-        e.preventDefault()
-        e.stopImmediatePropagation()
-        const data = Object.fromEntries(new FormData(form).entries())
+    modal.addEventListener('hidden.bs.modal', () => {
+        form.reset()
+        $err.empty()
+    })
+    
+    $form.find('.update').click(function() {
+        form.reportValidity()
+        if (!form.checkValidity()) return
+        update($form.serialize(), this)
+    })
 
-        let ele;
-        if (ele = e.submitter.closest('.save')) save(data, ele);
-        if (ele = e.submitter.closest('.update')) update(data, ele);
+    $form.find('.save').click(function() {
+        form.reportValidity()
+        if (!form.checkValidity()) return
+        save($form.serialize(), this)
     })
 
     $.ajaxSetup({ headers: { "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content") } });
@@ -320,7 +328,9 @@ $(function () {
                 renderServicesFn()
             },
             error(res) {
-                console.log(res);
+                $err.html(`<ul class="alert alert-danger">${
+                    Object.entries(res.responseJSON.errors).map(([k,v]) => `<li>${k} : ${v.join(' ')}</li>`).join('')
+                }<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">&times;</span></ul>`)
             },
             complete() {
                 ele.disabled = false
@@ -339,7 +349,9 @@ $(function () {
                 renderServicesFn()
             },
             error(res) {
-                console.log(res);
+                $err.html(`<ul class="alert alert-danger">${
+                    Object.entries(res.responseJSON.errors).map(([k,v]) => `<li>${k} : ${v.join(' ')}</li>`).join('')
+                }<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">&times;</span></ul>`)
             },
             complete() {
                 ele.disabled = false
@@ -358,8 +370,8 @@ $(function () {
 
         refill(form, e.currentTarget.dataset)
 
-        $modal.find('.save').show();
-        $modal.find('.update').hide();
+        $modal.find('.save').show().prop('disabled', false);
+        $modal.find('.update').hide().prop('disabled', true);
     });
 
     $(tbody).on('click', '.edit', (e) => {
@@ -374,8 +386,8 @@ $(function () {
             '.p_label.eng': 'Local Service Name',
         })
 
-        $modal.find('.update').show().val(id);
-        $modal.find('.save').hide();
+        $modal.find('.update').show().val(id).prop('disabled', false);
+        $modal.find('.save').hide().prop('disabled', true);
         $modal.modal('show')
     })
     $(tbody).on('click', '.delete', (e) => {
@@ -415,8 +427,8 @@ $(function () {
 
         refill(form, e.currentTarget.dataset)
 
-        $modal.find('.save').show();
-        $modal.find('.update').hide();
+        $modal.find('.save').show().prop('disabled', false);
+        $modal.find('.update').hide().prop('disabled', true);
     });
 
     $(tbody).on('click', '.edit', (e) => {
@@ -432,8 +444,8 @@ $(function () {
             '.p_label.eng': 'Foreign Service Name',
         })
 
-        $modal.find('.update').show().val(id);
-        $modal.find('.save').hide();
+        $modal.find('.update').show().val(id).prop('disabled', false);
+        $modal.find('.save').hide().prop('disabled', true);
         $modal.modal('show')
     })
     $(tbody).on('click', '.delete', (e) => {

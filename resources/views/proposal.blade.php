@@ -7158,7 +7158,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
-                    <h5 class="modal-title-product">
+                    <h5 class="modal-title">
                         <span class="mm p_title"></span>
                         <span class="eng p_title"></span>
                     </h5>
@@ -7168,10 +7168,7 @@
                     @csrf
                     <input type="hidden" name="export_type" />
                     <div class="modal-body row container-fluid m-0">
-                        <ul id="errorProduct">
-
-                        </ul>
-
+                        <div id="errorProduct"></div>
                         <div class="row mt-2">
                             <div class="col-md-4">
                                 <label class="modallabel">
@@ -7183,7 +7180,7 @@
                             <div class="col-md-4">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                         ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                                <select class="form-control product_search" name="hs_code_id" autocomplete="off"
+                                <select class="form-control" name="hs_code_id" autocomplete="off"
                                         required>
                                     <option value="">Select</option>
                                     @foreach ($hsCode as $code)
@@ -7194,7 +7191,7 @@
                             <div class="col-md-4">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
                                           class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="eng">Brands</span></label>
-                                <input class="form-control Brand" name="brand" required>
+                                <input class="form-control" name="brand" required>
                             </div>
                         </div>
 
@@ -7227,15 +7224,15 @@
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
                                           class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
-                                <input type="number" class="form-control p-1-total" name="total" required>
+                                <input type="number" class="form-control" name="total" step="0.01" required>
                             </div>
 
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button class="btn btn-success save">Save</button>
-                        <button class="btn btn-success update">Update</button>
+                        <button type="button" class="btn btn-success save">Save</button>
+                        <button type="button" class="btn btn-success update">Update</button>
                     </div>
                 </form>
             </div>
@@ -7742,10 +7739,7 @@
                     @csrf
                     <input type="hidden" name="export_type" />
                     <div class="modal-body row container-fluid m-0">
-                        <ul id="errorService">
-
-                        </ul>
-
+                        <div id="errorService"></div>
                         <div class="row mt-2">
                             <div class="col">
                                 <label class="modallabel">
@@ -7758,8 +7752,7 @@
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
                                           class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
-                                <input type="number" class="form-control" name="qty" min="0"
-                                       step="any" required>
+                                <input type="number" class="form-control" name="qty" min="0" required>
                             </div>
 
                             <div class="col">
@@ -7786,7 +7779,7 @@
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
                                           class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
-                                <input type="number" class="form-control p-1-total" name="total" required>
+                                <input type="number" step="0.01" class="form-control" name="total" step="0.01" required>
                             </div>
 
                             <div class="col">
@@ -7799,8 +7792,8 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button class="btn btn-success save">Save</button>
-                        <button class="btn btn-success update">Update</button>
+                        <button type="button" class="btn btn-success save">Save</button>
+                        <button type="button" class="btn btn-success update">Update</button>
                     </div>
                 </form>
             </div>
