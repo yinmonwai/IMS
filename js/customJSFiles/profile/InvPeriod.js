@@ -1,110 +1,122 @@
-$(document).ready(function() {
-	const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
-	fetchdata();
+$(document).ready(function () {
+    const noDataHTML =
+        '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+    fetchdata();
 
-	$.ajaxSetup({
+    $.ajaxSetup({
         headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+        },
+    });
+
+    $("#btnSaveInvPeriod").click(function (event) {
+        $("#btnSaveInvPeriod").attr("disabled", true);
+        event.preventDefault();
+        var data = {
+            investmentStartDate: $("#investmentStartDate").val(),
+            investmentEndDate: $("#investmentEndDate").val(),
+            invYear: $("#invYear").val(),
+            invMonth: $("#invMonth").val(),
+            invDay: $("#invDay").val(),
+        };
+
+        $.ajax({
+            url: addInvPeriod,
+            type: "POST",
+            dataType: "json",
+            data: data,
+            success: function (res) {
+                $("#btnSaveInvPeriod").attr("disabled", null);
+                if (res.status == 400) {
+                    $("#errorInvPeriod").html("");
+                    $("#errorInvPeriod").addClass("alert alert-danger");
+                    $.each(response.errors, function (key, err_values) {
+                        $("#errorInvPeriod").append(
+                            "<li>" +
+                                err_values +
+                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        );
+                    });
+                } else {
+                    $("#errorInvPeriod").html("");
+                    alert(res.message);
+                    $("#invPeriod_info").modal("hide");
+                    $("#invPeriod_info").find("input").val("");
+                    fetchdata();
+                }
+            },
+            error: function (res) {
+                $("#btnSaveInvPeriod").attr("disabled", null);
+                console.log(res);
+            },
+        });
+    });
+
+    $(document).on("click", ".deleteInvPeriod", function (event) {
+        event.preventDefault();
+        if (confirm("Are you sure you want to delete") == true) {
+            $.ajax({
+                url: deleteInvPeriod,
+                type: "delete",
+                data: { id: $(this).val() },
+                success: function (res) {
+                    alert(res.message);
+                    fetchdata();
+                },
+                error: function (res) {
+                    console.log(res);
+                },
+            });
         }
     });
 
-	$('#btnSaveInvPeriod').click(function(event) {
-		$("#btnSaveInvPeriod").attr("disabled", true);
-		event.preventDefault();
-		var data = {
-			'investmentStartDate': $('#investmentStartDate').val(),
-			'investmentEndDate': $('#investmentEndDate').val(),
-			'invYear': $('#invYear').val(),
-			'invMonth': $('#invMonth').val(),
-			'invDay': $('#invDay').val(),
-		};
+    function fetchdata() {
+        $.ajax({
+            url: fetchInvPeriod,
+            type: "GET",
+            success: function (res) {
+                if (res.data.length !== 0) {
+                    let profileStatus = res.profile[0].status;
+                    $("#invPeriodTable").html("");
 
-		$.ajax({
-		  url: addInvPeriod,
-		  type: 'POST',
-		  dataType: 'json',
-		  data: data,
-		  success: function(res) {
-		$("#btnSaveInvPeriod").attr("disabled", null);
-		  	if(res.status == 400){
-		  		$('#errorInvPeriod').html('');
-		  		$('#errorInvPeriod').addClass("alert alert-danger");
-                $.each(response.errors, function (key, err_values) { 
-                    $("#errorInvPeriod").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-                });
-		  	}else{
-		  		$('#errorInvPeriod').html('');
-		  		alert(res.message);
-			    $('#invPeriod_info').modal('hide');
-			    $('#invPeriod_info').find("input").val("");
-			    fetchdata();
-		  	}
-		  },
-		  error: function(res) {
-			$("#btnSaveInvPeriod").attr("disabled", null);
-		    console.log(res);
-		  }
-		});
-	});
+                    $.each(res.data, function (key, val) {
+                        var year = "";
+                        var month = "";
+                        var day = "";
+                        if (val.InvYear != 0) year = val.InvYear + " နှစ်၊ ";
+                        if (val.InvMonth != 0) month = val.InvMonth + " လ၊ ";
+                        if (val.InvDay != 0) day = val.InvDay + " ရက်";
 
-	$(document).on('click', '.deleteInvPeriod', function(event) {
-		event.preventDefault();
-		if(confirm("Are you sure you want to delete")==true){
-			$.ajax({
-			  url: deleteInvPeriod,
-			  type: 'delete',
-			  data: {id: $(this).val()},
-			  success: function(res) {
-			    alert(res.message);
-			    fetchdata();
-			  },
-			  error: function(res) {
-			    console.log(res);
-			  }
-			});
-		}
-	});
+                        var period = year + month + day;
+                        let perData =
+                            "<tr>\
+					<td>" +
+                            val.InvestmentStartDate +
+                            "</td>\
+					<td>" +
+                            val.InvestmentEndDate +
+                            "</td>\
+					<td>" +
+                            period +
+                            "</td>";
+                        if (profileStatus != 2) {
+                            perData +=
+                                '<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="' +
+                                val.id +
+                                '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
+                        } else {
+                            perData += "</tr>";
+                        }
 
-	function fetchdata() {
-		$.ajax({
-		  url: fetchInvPeriod,
-		  type: 'GET',
-		  success: function(res) {
-		  	if(res.data.length !== 0){
-				let profileStatus = res.profile[0].status;
-		  		$('#invPeriodTable').html("");
-				
-		  		$.each(res.data, function(key, val) {
-		  			var year = '';
-		  			var month = '';
-		  			var day = '';
-		  			if(val.InvYear != 0)
-		  				year = val.InvYear+ ' နှစ်၊ ';		  			
-		  			if(val.InvMonth != 0)
-		  				month = val.InvMonth+' လ၊ ';
-		  			if(val.InvDay != 0)
-		  				day = val.InvDay+ ' ရက်';
-		  			
-		  			var period = year+month+day;
-					let perData = '<tr>\
-					<td>'+val.InvestmentStartDate+'</td>\
-					<td>'+val.InvestmentEndDate+'</td>\
-					<td>'+period+'</td>';
-					if (profileStatus != 2) {
-						perData +='<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>'
-					}else{
-						perData += '</tr>'
-					}
-
-				    $('#invPeriodTable').append(perData);
-		  		});	
-		  	}else{
-		  		$('#invPeriodTable').html(noDataHTML);
-		  	}
-		  },
-		  error: function(res) {
-		    console.log(res);
-		  }
-		});	
-	}
+                        $("#invPeriodTable").append(perData);
+                    });
+                } else {
+                    $("#invPeriodTable").html(noDataHTML);
+                }
+            },
+            error: function (res) {
+                console.log(res);
+            },
+        });
+    }
 });
