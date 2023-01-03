@@ -3,24 +3,25 @@
 <head>
     {{-- JS File to handle language change --}}
     {{-- load eagerly --}}
-    <script src="{{ asset('js/customJSFiles/engMya.js')}} "></script>
+    <script src="{{ asset('js/customJSFiles/util.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/engMya.js') }} "></script>
     <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Investment Monitoring System</title>
-    
+
     {{-- For Ajax --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     {{-- Pyidaungsu Font --}}
     {{-- <link rel="stylesheet" href="{{asset('css/customCssFiles/font.css')}}"> --}}
-    
+
     {{-- Css file link for login and register screen design --}}
     <link rel="stylesheet" type="text/css" href="css/register.css">
-    
-    {{-- Bootstrap CDN --}}    
+
+    {{-- Bootstrap CDN --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
 
@@ -31,7 +32,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.css">
-  
+
     <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.js"></script>
 
     {{-- Font awesome CSS file link --}}
@@ -57,22 +58,22 @@
     @routes
 </head>
 <body>
-   
+
     {{-- Company Logo and Name  --}}
     <x-company-name-logo />
-    
+
     {{-- Navbar --}}
     @yield("navbar")
 
     {{-- Website body content --}}
-    
+
     @yield('content')
 
     {{-- Javascript script tag --}}
 
     @yield('scripts')
     <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
-    
+
     @include('sweetalert::alert')
 </body>
 </html>
