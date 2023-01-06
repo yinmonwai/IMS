@@ -6518,9 +6518,9 @@
                 </div>
                 <form id="addTransferInfo" method="POST" enctype="multipart/form-data">
                     <div class="modal-body">
-                        <ul id="errorLoan">
+                        <div id="errorLoan">
 
-                        </ul>
+                        </div>
                         <div class="row">
                             <div class="col-6 form-group">
                                 <fieldset class="form-group">

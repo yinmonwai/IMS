@@ -4,6 +4,7 @@ $(document).ready(function () {
 			// // console.log(directorGet);
 			function fetchLoanInfo(){
                 let loanInfoTable="";
+				
 				$.ajax({
 					type: "get",
 					url: loanInfoGet,
@@ -95,11 +96,10 @@ $(document).ready(function () {
 					success: function (response) {
 						$("#loanInformationButton").attr("disabled", null);
 						if(response.status == 400){
-							$('#errorLoan').html("");
-							$('#errorLoan').addClass("alert alert-danger");
-							$.each(response.errors, function (key, err_values) { 
-								$("#errorLoan").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-							});
+							let value = '<ul class="alert alert-danger">'
+							$.each(response.errors, (key, err_values) => value += '<li>'+err_values+'</li>')
+							value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
+							$('#errorLoan').html(value);
 						}
 						else{
 							$('#errorLoan').html("");
