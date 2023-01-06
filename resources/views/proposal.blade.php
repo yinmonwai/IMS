@@ -1389,7 +1389,7 @@
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <table id="DirectorTbl" class="table-bordered table">
+                                                <table id="DirectorTbl" class="table-bordered table text-center">
                                                     <thead>
                                                         <tr>
 
