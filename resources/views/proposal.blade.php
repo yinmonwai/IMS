@@ -2941,7 +2941,7 @@
                                                                           class="mm">မြေငှားရမ်းခနှုန်းထား</span><span
                                                                           class="eng"> Land/Building Lease Rate (Per
                                                                         Year)</span></label> <b class="text-danger">*</b>
-                                                                <input id="landLeasePrice" type="number"
+                                                                <input id="landLeasePrice" type="number" min="0"
                                                                        class="form-control mt-2" name="landLeasePrice">
                                                             </fieldset>
                                                         </div>
