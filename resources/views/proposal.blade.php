@@ -8148,7 +8148,7 @@
                                 <label for="empStayExtension"><span class="eng"> Stay Extension Times </span><span
                                           class="mm"> နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ </span></label>
                                 <input id="empStayExtension" type="number" class="form-control mt-2"
-                                       name="stayExtentionTime">
+                                    min="0" name="stayExtentionTime">
                             </div>
                         </div>
                         <hr class="my-3">
