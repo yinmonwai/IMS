@@ -10,9 +10,9 @@ $(document).ready(function () {
 					dataType: "json",
 					success: function (response) {
 						//  console.log(response.director)
+					$('#directorList').html("");
 					if(response.director.length != 0){
 						let profileStatus = response.profile[0].status;
-						$('#directorList').html("");
 						let localAddress='';
 						let foreignAddress='';
 						$.each(response.director, function (key, item) { 

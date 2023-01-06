@@ -1418,7 +1418,6 @@
                                                                       class="eng">Local/Foreign Address In
                                                                     Details</span>
                                                             </th>
-
                                                             <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
                                                                       class="eng">Action</span>
