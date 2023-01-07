@@ -27,11 +27,10 @@ $(document).ready(function () {
                     success: function (response) {
                         $(".add_affiliate").attr("disabled", null);
                         if(response.status == 400){
-                            $('#errorAffiliate').html("");
-                            $('#errorAffiliate').addClass("alert alert-danger");
-                            $.each(response.errors, function (key, err_values) { 
-                                $("#errorAffiliate").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-                            });
+                            let value = '<ul class="alert alert-danger">'
+							$.each(response.errors, (key, err_values) => value += '<li>'+err_values+'</li>')
+							value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
+							$('#errorAffiliate').html(value);
                         }
                         else{
                             $('#errorAffiliate').html("");

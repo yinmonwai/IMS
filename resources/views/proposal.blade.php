@@ -5774,9 +5774,9 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <ul id="errorAffiliate">
+                    <div id="errorAffiliate">
 
-                    </ul>
+                    </div>
                     <div class="row">
                         <div class="col-6 form-group">
                             <fieldset class="form-group">
