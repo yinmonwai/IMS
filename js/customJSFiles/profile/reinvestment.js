@@ -35,11 +35,10 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 if(response.status == 400){
-                    $('#errorReinvest').html("");
-                    $('#errorReinvest').addClass("alert alert-danger");
-                    $.each(response.errors, function (key, err_values) { 
-                        $("#errorReinvest").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-                    });
+                    let value = '<ul class="alert alert-danger">'
+                        $.each(response.errors, (key, err_values) => value += '<li>'+err_values+'</li>')
+                        value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
+                        $('#errorReinvest').html(value);
                 }
                 else{
                     $('#errorReinvest').html("");

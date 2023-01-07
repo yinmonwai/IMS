@@ -8231,9 +8231,9 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body row container">
-                    <ul id="errorReinvest">
+                    <div id="errorReinvest">
 
-                    </ul>
+                    </div>
                     <div class="row">
                         <div class="col-6">
                             <label><span class="eng">Budget Year</span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့်
