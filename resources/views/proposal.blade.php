@@ -8247,24 +8247,26 @@
                         </div>
                     </div>
                     <div class="row mt-3">
-                        <div class="col-3">
+                        <div class="col-6">
                             <label><span class="eng">Reinvestment Period(From)</span><span
                                       class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(မှ)</span></label>
                             <input type="month" name="fromDate" class="form-control fromDate mt-1">
                         </div>
-                        <div class="col-3 mt-2">
+                        <div class="col-6">
                             <label><span class="eng">Reinvestment Period(To)</span><span
                                       class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(အထိ)</span></label>
                             <input type="month" name="toDate" class="form-control toDate mt-1">
                         </div>
-                        <div class="col-4 mt-4">
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-6">
                             <label><span class="eng">Reinvestment Profit</span><span
-                                      class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></label>
+                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></label>
                             <input type="number" name="profit" class="form-control profit mt-1" step="any">
                         </div>
-                        <div class="col-2 mt-3">
+                        <div class="col-2">
                             <label></label>
-                            <select id="reinvest_currency" class="form-control form-select mt-2">
+                            <select id="reinvest_currency" class="form-control form-select mt-1">
                                 @foreach ($currencies as $val)
                                     <option value="{{ $val->id }}">{{ $val->type }}</option>
                                 @endforeach
