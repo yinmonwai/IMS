@@ -150,6 +150,8 @@ class ProposalController extends Controller
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',
+            'machineType_id' => 'required',
+            'importPrice' => 'required',
         ]);
         if ($validator->fails()) {
             return response()->json([
