@@ -36,7 +36,7 @@ class CreateApprovedProposalItemHistoriesTable extends Migration
             $table->integer('machineType_id')->nullable();
             $table->integer('rawType_id')->nullable();
             $table->double('ImportQty')->nullable();
-            $table->double('ImportQtyPercent')->nullable(); 
+            $table->double('ImportQtyPercent')->nullable();
 
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');

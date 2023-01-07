@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class ProposalLandArea extends Model
 {
     use HasFactory;
-    protected $fillable=['leaseStartDate',
-        'landAreaAcres',    
+
+    protected $fillable = ['leaseStartDate',
+        'landAreaAcres',
         'landType',
         'leasePriceOneYear',
         'leasePriceOneMonth',
@@ -18,7 +19,7 @@ class ProposalLandArea extends Model
         'user_id',
         'information',
         'profile_id',
-        'proposal_land_id'
+        'proposal_land_id',
     ];
     // public function proposal_land()
     // {

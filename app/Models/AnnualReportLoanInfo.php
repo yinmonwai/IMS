@@ -10,18 +10,18 @@ class AnnualReportLoanInfo extends Model
     use HasFactory;
 
     protected $fillable = ['user_id',
-                        'profile_id',
-                        'report_id',
-                        'ProposalLoanPrincipal',
-                        'ProposalLoanInterest',
-                        'ProposalForeignPrincipal',
-                        'ProposalForeignInterest',
-                        'FiscalYearLoanPrincipal',
-                        'FiscalYearLoanInterest',
-                        'FiscalYearForeignPrincipal',
-                        'FiscalYearForeignInterest',
-                        'DebtLoanPrincipal',
-                        'DebtLoanInterest',
-                        'DebtForeignPrincipal',
-                        'DebtForeignInterest'];
+        'profile_id',
+        'report_id',
+        'ProposalLoanPrincipal',
+        'ProposalLoanInterest',
+        'ProposalForeignPrincipal',
+        'ProposalForeignInterest',
+        'FiscalYearLoanPrincipal',
+        'FiscalYearLoanInterest',
+        'FiscalYearForeignPrincipal',
+        'FiscalYearForeignInterest',
+        'DebtLoanPrincipal',
+        'DebtLoanInterest',
+        'DebtForeignPrincipal',
+        'DebtForeignInterest'];
 }

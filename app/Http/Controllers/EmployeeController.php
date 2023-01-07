@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 class EmployeeController extends Controller
 {
     /**
@@ -11,6 +9,6 @@ class EmployeeController extends Controller
      */
     public function index()
     {
-        return view("labour.employeeForm");
+        return view('labour.employeeForm');
     }
 }

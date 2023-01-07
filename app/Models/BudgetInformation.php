@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class BudgetInformation extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'applicationHead_id',
         'profile_id',
@@ -15,10 +16,10 @@ class BudgetInformation extends Model
         'gross',
         'remainProfit',
         'currency_id',
-                    ];
+    ];
+
     public function currency()
     {
         return $this->belongsTo(Currency::class, 'currency_id', 'id');
     }
-
 }

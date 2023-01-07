@@ -2,16 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AppointedLabourOpening;
 use App\Models\LabourIncreaseOpening;
-use App\Models\Position;
 use App\Models\LabourType;
-use Illuminate\Http\Request;
+use App\Models\Position;
 use App\Models\Profile;
-use RealRashid\SweetAlert\Facades\Alert;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
-use Positions;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class LabourIncreaseOpeningController extends Controller
 {
@@ -22,13 +19,13 @@ class LabourIncreaseOpeningController extends Controller
      */
     public function index()
     {
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $position=Position::All();
-        $labourType=LabourType::All();
-        $labourIncreaseOpening=LabourIncreaseOpening::where('finish','no')
-                                ->where('profile_id',$profile->id)->get();
-       
-        return view('labour.increaseOpeningEmployee',compact('position','labourType','labourIncreaseOpening'));
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $position = Position::All();
+        $labourType = LabourType::All();
+        $labourIncreaseOpening = LabourIncreaseOpening::where('finish', 'no')
+                                ->where('profile_id', $profile->id)->get();
+
+        return view('labour.increaseOpeningEmployee', compact('position', 'labourType', 'labourIncreaseOpening'));
     }
 
     /**
@@ -49,7 +46,7 @@ class LabourIncreaseOpeningController extends Controller
      */
     public function store(Request $request)
     {
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
         // dd($request);
         $labourDetailDraft = LabourIncreaseOpening::create([
             'position_id' => $request->position,
@@ -59,6 +56,7 @@ class LabourIncreaseOpeningController extends Controller
             'finish' => 'no',
         ]);
         Alert::success('Congrats', 'You\'ve Successfully Added.');
+
         return redirect()->back();
     }
 
@@ -81,13 +79,14 @@ class LabourIncreaseOpeningController extends Controller
      */
     public function edit($id)
     {
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $labourIncreaseOpening=LabourIncreaseOpening::where('finish','no')
-                                ->where('profile_id',$profile->id)->get();
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $position=Position::All();
-        $labourType=LabourType::All();
-       return view('labour.increaseOpeningEmployee',compact('position','labourType','labourIncreaseOpening'));
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $labourIncreaseOpening = LabourIncreaseOpening::where('finish', 'no')
+                                ->where('profile_id', $profile->id)->get();
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $position = Position::All();
+        $labourType = LabourType::All();
+
+        return view('labour.increaseOpeningEmployee', compact('position', 'labourType', 'labourIncreaseOpening'));
     }
 
     /**
@@ -108,48 +107,52 @@ class LabourIncreaseOpeningController extends Controller
      * @param  \App\Models\LabourIncreaseOpening  $labourIncreaseOpening
      * @return \Illuminate\Http\Response
      */
-    public function destroy( $id)
+    public function destroy($id)
     {
-        $labourIncreaseOpening=LabourIncreaseOpening::find($id);
+        $labourIncreaseOpening = LabourIncreaseOpening::find($id);
         $labourIncreaseOpening->delete();
         Alert::success('Congrats', 'You\'ve Successfully Deleted.');
+
         return redirect()->back();
     }
+
     public function editOpeningLabour(Request $request)
     {
-        $appointLabourOpening=LabourIncreaseOpening::find($request->labourid);
-        if($appointLabourOpening){
+        $appointLabourOpening = LabourIncreaseOpening::find($request->labourid);
+        if ($appointLabourOpening) {
             return response()->json([
                 'status' => 200,
                 'appointLabourOpening' => $appointLabourOpening,
             ]);
-        }else{
+        } else {
             return response()->json([
                 'status' => 404,
                 'appointLabourOpening' => 'Opening Labour NotFound',
             ]);
         }
     }
-    public function updateOpeningLabour(Request $request){
-        $labourIncreaseOpening= LabourIncreaseOpening::find($request->editId);
+
+    public function updateOpeningLabour(Request $request)
+    {
+        $labourIncreaseOpening = LabourIncreaseOpening::find($request->editId);
         $labourIncreaseOpening->update(['labourType_id' => $request->labourtype]);
         $labourIncreaseOpening->update(['position_id' => $request->position]);
         $labourIncreaseOpening->update(['quantity' => $request->qty]);
         Alert::success('Congrats', 'You\'ve Successfully Updated.');
+
         return redirect()->back();
     }
 
     public function storeAll()
     {
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+
         // dd($user_id);
         LabourIncreaseOpening::where('profile_id', $profile->id)
                                 ->where('finish', 'no')
                                 ->update(['finish' => 'yes']);
         Alert::success('Congrats', 'You\'ve Successfully Save .');
-        return redirect()->back();
-        
-    }
 
+        return redirect()->back();
+    }
 }

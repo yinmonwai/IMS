@@ -67,6 +67,6 @@ class ElectricityProduction extends Model
         'CurrentAmtOfElecCommercialQty',
         'CurrentAmtOfElecCommercialAmt',
         'EstimatedAmtOfElecCommercialQty',
-        'EstimatedAmtOfElecCommercialAmt'
+        'EstimatedAmtOfElecCommercialAmt',
     ];
 }

@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Shareholder extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'type',
         'name',
         'nationality_id',
@@ -19,20 +20,22 @@ class Shareholder extends Model
         'GovernmentName',
         'GovernmentAddress',
         'qty',
-        'rate','currency_id',
+        'rate', 'currency_id',
         'ratio',
         'total',
-        'user_id','profile_id','country_id'
-        ];
+        'user_id', 'profile_id', 'country_id',
+    ];
 
     public function country()
     {
         return $this->belongsTo(Country::class, 'country_id', 'id');
     }
+
     public function nationality()
     {
         return $this->belongsTo(Nationality::class, 'nationality_id', 'id');
     }
+
     public function currency()
     {
         return $this->belongsTo(Currency::class, 'currency_id', 'id');

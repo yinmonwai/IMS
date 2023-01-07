@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class ApplicationDetailLabourDraft extends Model
 {
     use HasFactory;
-    
-    protected $fillable=['user_id','LabourName','PassportNo','phone','email','nationality_id','DateOfBirth','gender','MaritalStatus','CurrentSalary','currency_id', 'country_id', 'PassportIssueDate','PassportExpireDate','ArrivalDate','StayExpireDate','StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate','EndWorkingDate','position_id', 'workInMyanmar', 'PreviousCompanyName','previous_position_id', 'PermitNo', 'PermitDate', 'salary','WorkDuration', 'Graduated', 'MICPermitAttach','MICPermitFileSize','CompanyResignAttach','CompanyResignFileSize', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize','CompanyAgreementAttach','CompanyAgreementFileSize','PledgeAllegianceAttach', 'PledgeAllegianceFileSize', 'TaxReturnsAttach', 'TaxReturnsFileSize' , 'listEmploymentAtt', 'listEmployFilesize', 'appointedListAtt','appointedListFilesize', 'cvFormAtt','cvFormFilesize'];
+
+    protected $fillable = ['user_id', 'LabourName', 'PassportNo', 'phone', 'email', 'nationality_id', 'DateOfBirth', 'gender', 'MaritalStatus', 'CurrentSalary', 'currency_id', 'country_id', 'PassportIssueDate', 'PassportExpireDate', 'ArrivalDate', 'StayExpireDate', 'StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate', 'EndWorkingDate', 'position_id', 'workInMyanmar', 'PreviousCompanyName', 'previous_position_id', 'PermitNo', 'PermitDate', 'salary', 'WorkDuration', 'Graduated', 'MICPermitAttach', 'MICPermitFileSize', 'CompanyResignAttach', 'CompanyResignFileSize', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize', 'CompanyAgreementAttach', 'CompanyAgreementFileSize', 'PledgeAllegianceAttach', 'PledgeAllegianceFileSize', 'TaxReturnsAttach', 'TaxReturnsFileSize', 'listEmploymentAtt', 'listEmployFilesize', 'appointedListAtt', 'appointedListFilesize', 'cvFormAtt', 'cvFormFilesize'];
 
     public function nationality()
     {
@@ -28,6 +28,6 @@ class ApplicationDetailLabourDraft extends Model
 
     public function education_drafts()
     {
-        return $this->hasMany(EducationDraft::class, "labourDetailDraft_id", "id");
+        return $this->hasMany(EducationDraft::class, 'labourDetailDraft_id', 'id');
     }
 }

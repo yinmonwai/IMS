@@ -15,11 +15,11 @@ class CreateLabourIncreaseOpeningsTable extends Migration
     {
         Schema::create('labour_increase_openings', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('position_id'); 
-            $table->unsignedBigInteger('profile_id')->nullable(); 
-            $table->unsignedBigInteger('user_id'); 
-            $table->integer('quantity'); 
-            $table->unsignedBigInteger('labourType_id'); 
+            $table->unsignedBigInteger('position_id');
+            $table->unsignedBigInteger('profile_id')->nullable();
+            $table->unsignedBigInteger('user_id');
+            $table->integer('quantity');
+            $table->unsignedBigInteger('labourType_id');
             $table->enum('finish', ['yes', 'no']);
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('labourType_id')->references('id')->on('labour_types');

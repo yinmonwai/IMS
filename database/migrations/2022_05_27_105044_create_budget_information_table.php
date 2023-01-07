@@ -17,9 +17,9 @@ class CreateBudgetInformationTable extends Migration
             $table->id();
             $table->unsignedBigInteger('applicationHead_id')->nullable();
             $table->unsignedBigInteger('profile_id');
-            $table->text('budgetYear'); 
-            $table->double('gross'); 
-            $table->double('remainProfit'); 
+            $table->text('budgetYear');
+            $table->double('gross');
+            $table->double('remainProfit');
             $table->unsignedBigInteger('currency_id');
             $table->foreign('profile_id')->references('id')->on('profiles');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');

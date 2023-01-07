@@ -15,7 +15,7 @@ class CreateLabourTypesTable extends Migration
     {
         Schema::create('labour_types', function (Blueprint $table) {
             $table->id();
-            $table->string('name'); 
+            $table->string('name');
             $table->timestamps();
         });
     }

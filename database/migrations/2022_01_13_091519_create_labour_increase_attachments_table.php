@@ -22,7 +22,7 @@ class CreateLabourIncreaseAttachmentsTable extends Migration
             $table->string('BODPermitFileSize');
             $table->text('IncreasePermitPath')->nullable();
             $table->string('IncreasePermitFileSize')->nullable();
-            $table->unsignedBigInteger('applicationHead_id'); 
+            $table->unsignedBigInteger('applicationHead_id');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->timestamps();
         });

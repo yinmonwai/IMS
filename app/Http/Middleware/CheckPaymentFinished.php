@@ -24,9 +24,10 @@ class CheckPaymentFinished
         // dd($url);
         Session::put('request_uri', $url);
         // dd(Session::get('request_uri'));
-        if(!session('data')){
+        if (! session('data')) {
             return redirect('payment');
         }
+
         return $next($request);
     }
 }

@@ -15,10 +15,10 @@ class CreateDetailLabourIncreaseDraftsTable extends Migration
     {
         Schema::create('detail_labour_increase_drafts', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');      
-            $table->unsignedBigInteger('position_id');        
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('position_id');
             $table->integer('quantity');
-            $table->unsignedBigInteger('labourType_id'); 
+            $table->unsignedBigInteger('labourType_id');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('position_id')->references('id')->on('positions');
             $table->foreign('labourType_id')->references('id')->on('labour_types');

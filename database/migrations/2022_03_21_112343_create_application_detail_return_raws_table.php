@@ -26,7 +26,7 @@ class CreateApplicationDetailReturnRawsTable extends Migration
             $table->text('LetterNo')->nullable();
             $table->text('InvoiceNo')->nullable();
             $table->text('SerialNo')->nullable();
-            
+
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('invoice_raw_id')->references('id')->on('application_detail_raws');

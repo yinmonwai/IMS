@@ -18,7 +18,7 @@ class YearlyProduct extends Model
         'price',
         'currency_id',
         'total',
-        'year'
+        'year',
     ];
 
     public function user()

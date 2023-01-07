@@ -15,9 +15,9 @@ class CreateAppTypeChecklistsTable extends Migration
     {
         Schema::create('app_type_checklists', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('applicationType_id'); 
-            $table->text('checklist');       
-            $table->foreign('applicationType_id')->references('id')->on('application_types'); 
+            $table->unsignedBigInteger('applicationType_id');
+            $table->text('checklist');
+            $table->foreign('applicationType_id')->references('id')->on('application_types');
             $table->timestamps();
         });
     }

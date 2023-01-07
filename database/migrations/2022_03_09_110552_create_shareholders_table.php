@@ -22,7 +22,7 @@ class CreateShareholdersTable extends Migration
             $table->unsignedBigInteger('nationality_id')->nullable();
             $table->unsignedBigInteger('country_id')->nullable();
             $table->text('passport')->nullable();
-            
+
             $table->text('CompanyName')->nullable();
             $table->text('CompanyRegistrationNo')->nullable();
             $table->date('CompanyRegistrationDate')->nullable();
@@ -35,7 +35,7 @@ class CreateShareholdersTable extends Migration
             $table->double('total')->nullable();
             $table->unsignedBigInteger('currency_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users');
-            
+
             $table->timestamps();
         });
     }

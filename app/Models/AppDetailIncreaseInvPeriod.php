@@ -9,6 +9,6 @@ class AppDetailIncreaseInvPeriod extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id','user_id','status_id','InvestmentStartDate','InvestmentEndDate', 'InvestmentPeriod', 'InvYear','InvMonth','InvDay'
+    protected $fillable = ['applicationHead_id', 'user_id', 'status_id', 'InvestmentStartDate', 'InvestmentEndDate', 'InvestmentPeriod', 'InvYear', 'InvMonth', 'InvDay',
     ];
 }

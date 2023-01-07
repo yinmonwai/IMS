@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class AppointedEducation extends Model
 {
     use HasFactory;
-    protected $fillable=['labourOpening_id', 'EducationBackground', 'InstitutionName', 'StartDate', 'EndDate'];
+
+    protected $fillable = ['labourOpening_id', 'EducationBackground', 'InstitutionName', 'StartDate', 'EndDate'];
 }

@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class QuarterlyPeriodReport extends Model
 {
     use HasFactory;
-    protected $fillable = [ 
+
+    protected $fillable = [
         'profile_id',
         'quarterlyPeriod',
         'quarterly_period_from_date',
@@ -46,38 +47,43 @@ class QuarterlyPeriodReport extends Model
         'total_revenue_quarter',
         'total_value_export_quarter',
         'total_value_import_quarter',
-        'value_raw_import_quarter','mic_approve_local_emp',
+        'value_raw_import_quarter', 'mic_approve_local_emp',
         'mic_approve_foreign_emp',
-        'appointed_emp'
+        'appointed_emp',
     ];
 
     public function quarterly_attachments()
     {
-        return $this->hasMany(QuarterlyPeriodAttachment::class, 'quarterly_report_id','id');
+        return $this->hasMany(QuarterlyPeriodAttachment::class, 'quarterly_report_id', 'id');
     }
 
     public function quarterly_share()
     {
-        return $this->hasMany(QuarterlyReportShareholder::class, 'quarterly_report_id','id');
+        return $this->hasMany(QuarterlyReportShareholder::class, 'quarterly_report_id', 'id');
     }
+
     public function quarterly_insurace()
     {
-        return $this->hasMany(QuarterlyReportInsurance::class, 'quarterly_report_id','id');
+        return $this->hasMany(QuarterlyReportInsurance::class, 'quarterly_report_id', 'id');
     }
+
     public function quarterly_localEmployee()
     {
-        return $this->hasMany(QuarterlyReportLocalEmployee::class, 'quarterly_report_id','id');
+        return $this->hasMany(QuarterlyReportLocalEmployee::class, 'quarterly_report_id', 'id');
     }
+
     public function quarterly_product()
     {
-        return $this->hasMany(QuarterlyReportProduct::class, 'quarterly_report_id','id');
+        return $this->hasMany(QuarterlyReportProduct::class, 'quarterly_report_id', 'id');
     }
+
     public function capital_incash()
     {
-        return $this->hasMany(QuarterlyPeriodCapitalInCash::class, 'quarterly_report_id','id');
+        return $this->hasMany(QuarterlyPeriodCapitalInCash::class, 'quarterly_report_id', 'id');
     }
+
     public function loan()
     {
-        return $this->hasMany(QuarterlyPeriodLoan::class, 'quarterly_report_id','id');
+        return $this->hasMany(QuarterlyPeriodLoan::class, 'quarterly_report_id', 'id');
     }
 }

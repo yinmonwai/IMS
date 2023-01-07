@@ -13,12 +13,11 @@ class Regions extends Migration
      */
     public function up()
     {
-         Schema::create('regions', function (Blueprint $table) {
+        Schema::create('regions', function (Blueprint $table) {
             $table->id();
             $table->text('RegionName');
             $table->text('RegionNameMM');
             $table->timestamps();
-          
         });
     }
 

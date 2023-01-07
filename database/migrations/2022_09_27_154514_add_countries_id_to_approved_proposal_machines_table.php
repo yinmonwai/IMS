@@ -26,7 +26,7 @@ class AddCountriesIdToApprovedProposalMachinesTable extends Migration
     public function down()
     {
         Schema::table('approved_proposal_machines', function (Blueprint $table) {
-            $table->dropColumn("countries_id");
+            $table->dropColumn('countries_id');
         });
     }
 }

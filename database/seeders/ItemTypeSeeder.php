@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\ItemType;
+use Illuminate\Database\Seeder;
 
 class ItemTypeSeeder extends Seeder
 {
@@ -15,11 +15,11 @@ class ItemTypeSeeder extends Seeder
     public function run()
     {
         ItemType::create([
-            'name' => 'Foreign'
+            'name' => 'Foreign',
         ]);
 
         ItemType::create([
-            'name' => 'Local'
+            'name' => 'Local',
         ]);
     }
 }

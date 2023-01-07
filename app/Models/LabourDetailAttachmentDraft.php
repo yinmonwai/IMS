@@ -11,5 +11,5 @@ class LabourDetailAttachmentDraft extends Model
 
     // protected $fillable=['labourDetailDraft_id', 'PassportCopyAttach', 'PassportCopyFileSize' 'CertificateAttach', 'CertificateFileSize', 'PermitAttach', 'PermitFileSize', 'AirTicketAttach', 'AirTicketFileSize', 'LabourPhotoAttach', 'LaboutPhotoFileSize', 'LabourSignAttach', 'LabourSignFileSize'];
 
-    protected $fillable=['labourDetailDraft_id', 'FilePath','description','FileSize'];
+    protected $fillable = ['labourDetailDraft_id', 'FilePath', 'description', 'FileSize'];
 }

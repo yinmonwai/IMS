@@ -9,5 +9,5 @@ class JointCompany extends Model
 {
     use HasFactory;
 
-    protected $fillable=['name', 'address', 'phone', 'fax', 'email', 'OrganizationType', 'country_id','profile_id','user_id', 'ShareAmount'];
+    protected $fillable = ['name', 'address', 'phone', 'fax', 'email', 'OrganizationType', 'country_id', 'profile_id', 'user_id', 'ShareAmount'];
 }

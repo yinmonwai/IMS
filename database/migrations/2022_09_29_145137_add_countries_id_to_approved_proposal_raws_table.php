@@ -26,7 +26,7 @@ class AddCountriesIdToApprovedProposalRawsTable extends Migration
     public function down()
     {
         Schema::table('approved_proposal_raws', function (Blueprint $table) {
-            $table->dropColumn("countries_id");
+            $table->dropColumn('countries_id');
         });
     }
 }

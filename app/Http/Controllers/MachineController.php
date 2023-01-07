@@ -2,42 +2,38 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\ApprovedProposalMachine;
-use App\Models\HsCode;
-use App\Models\ProposalMachineEditHistory;
-use App\Models\Country;
-use App\Models\ApplicationHead;
-use App\Models\Profile;
-use App\Models\ApplicationType;
-use App\Models\ItemAttach;
-use App\Models\ApplyItemData;
+use App\Models\ApplicationDetailDrawbackTI;
 use App\Models\ApplicationDetailMachine;
-use App\Models\ReexportItem;
-use App\Models\ApplicationDetailReturnMachine;
-use App\Models\ApplicationDetailReturnRaw;
 use App\Models\ApplicationDetailReexportMachine;
 use App\Models\ApplicationDetailReturnAndRepair;
-use App\Models\Invoice;
-use App\Models\ProposalAmount;
-use Carbon\Carbon;
-use App\Models\ApplicationDetailDrawbackTI;
+use App\Models\ApplicationDetailReturnMachine;
+use App\Models\ApplicationHead;
+use App\Models\ApplicationType;
+use App\Models\ApprovedProposalMachine;
+use App\Models\Country;
 use App\Models\DrawbackTIExport;
+use App\Models\HsCode;
+use App\Models\Invoice;
+use App\Models\ItemAttach;
 use App\Models\MachineType;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Validator;
 use App\Models\MicApproveLetter;
-use App\Models\MICInformation;
+use App\Models\Profile;
+use App\Models\ProposalAmount;
+use App\Models\ProposalMachineEditHistory;
 use App\Traits\AppHeadTrait;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 use Yajra\DataTables\Facades\DataTables;
 
 class MachineController extends Controller
 {
     use AppHeadTrait;
+
     public function applyMachineTaxException($value = '')
     {
         $hsCode = HsCode::all();
@@ -63,10 +59,12 @@ class MachineController extends Controller
 
         if ($request->ajax()) {
             $data = $machines;
+
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
                     $actionBtn = '<a href="javascript:void(0)" class="btn-edit btn btn-warning btn-sm" data-table_id="1"><i class="fas fa-edit"></i></a> '; // table_id used for displaying table correspondin with machineType and Istaxexempted
+
                     return $actionBtn;
                 })
                 ->rawColumns(['action'])
@@ -116,7 +114,6 @@ class MachineController extends Controller
 
         // machine with taxexempted
         if ($request->tableNo == 1) {
-
             $machine->update([
                 'Description' => $request->description,
                 'proposalHsCode_id' => $request->proposalHsCode_id,
@@ -155,7 +152,7 @@ class MachineController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Data updated successfully'
+            'message' => 'Data updated successfully',
         ]);
     }
 
@@ -180,7 +177,7 @@ class MachineController extends Controller
             'status_id' => 1,
             'InvestorApplyTimes' => 1,
             'permitType_id' => $permitType_id,
-            'ReferenceID' => (string)$rId,
+            'ReferenceID' => (string) $rId,
             'user_id' => $user_id,
             'profile_id' => $profile->id,
             'subject' => $subject,
@@ -198,8 +195,8 @@ class MachineController extends Controller
                 'status_id' => 1,
             ]);
         // company application letter
-        $att1 = NULL;
-        $comAppLetterFileSize = NULL;
+        $att1 = null;
+        $comAppLetterFileSize = null;
         if ($request->file('comAppLetter')) {
             $comAppLetter = $request->file('comAppLetter');
             $comAppLetter = $this->storeAttachments($comAppLetter);
@@ -208,8 +205,8 @@ class MachineController extends Controller
         }
         $this->createAttach($att1, $comAppLetterFileSize, 6, $application_head->id);
 
-        $att2 = NULL;
-        $form6FileSize = NULL;
+        $att2 = null;
+        $form6FileSize = null;
         if ($request->file('form6')) {
             $form6 = $request->file('form6');
             $form6 = $this->storeAttachments($form6);
@@ -281,6 +278,7 @@ class MachineController extends Controller
 
         return view('machine.applyMachineInvoice', compact('machineItems', 'buildingItems', 'application_type'));
     }
+
     // submit machine invoice (tax exempted)
     public function submitMachineInvoice(Request $request)
     {
@@ -307,7 +305,7 @@ class MachineController extends Controller
         $returnedTotal = 0;
         // import total
         foreach ($machines as $machine) {
-            if ($request->has('checkbox' . $machine->id)) {
+            if ($request->has('checkbox'.$machine->id)) {
                 $importTotal += $request->qty[$machine->id] * $request->unitPrice[$machine->id];
             }
         }
@@ -388,7 +386,7 @@ class MachineController extends Controller
                 'status_id' => 1,
                 'InvestorApplyTimes' => 1,
                 'permitType_id' => $permitType_id,
-                'ReferenceID' => (string)$rId,
+                'ReferenceID' => (string) $rId,
                 'user_id' => $user_id,
                 'profile_id' => $profile->id,
                 'subject' => $subject,
@@ -397,7 +395,7 @@ class MachineController extends Controller
             ]);
 
             foreach ($machines as $machine) {
-                if ($request->has('checkbox' . $machine->id)) {
+                if ($request->has('checkbox'.$machine->id)) {
                     ApplicationDetailMachine::create([
                         'applicationHead_id' => $application_head->id,
                         'user_id' => $user_id,
@@ -416,15 +414,15 @@ class MachineController extends Controller
             if ($request->hasfile('permit')) {
                 $FilePath = $request->file('permit');
 
-                for ($i = 0; $i < sizeof($FilePath); $i++) {
+                for ($i = 0; $i < count($FilePath); $i++) {
                     // permit attach
                     $permit = $FilePath[$i];
-                    $upload_path = public_path() . '/item_attach/';
-                    $name = Str::random(40) . 'permit' . time() . '.' . $permit->getClientOriginalExtension();
+                    $upload_path = public_path().'/item_attach/';
+                    $name = Str::random(40).'permit'.time().'.'.$permit->getClientOriginalExtension();
                     $permit->move($upload_path, $name);
-                    $permitAttach = '/item_attach/' . $name;
+                    $permitAttach = '/item_attach/'.$name;
 
-                    $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3) . ' MB';
+                    $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3).' MB';
 
                     MicApproveLetter::create([
                         'applicationHead_id' => $application_head->id,
@@ -439,24 +437,24 @@ class MachineController extends Controller
             if ($request->hasfile('invoice')) {
                 $FilePath = $request->file('invoice');
 
-                for ($i = 0; $i < sizeof($FilePath); $i++) {
+                for ($i = 0; $i < count($FilePath); $i++) {
                     // invoice attach
                     $invoice = $FilePath[$i];
-                    $upload_path = public_path() . '/item_attach/';
-                    $name = Str::random(40) . 'invoice' . time() . '.' . $invoice->getClientOriginalExtension();
+                    $upload_path = public_path().'/item_attach/';
+                    $name = Str::random(40).'invoice'.time().'.'.$invoice->getClientOriginalExtension();
                     $invoice->move($upload_path, $name);
-                    $invoiceAttach = '/item_attach/' . $name;
+                    $invoiceAttach = '/item_attach/'.$name;
 
-                    $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3) . ' MB';
+                    $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3).' MB';
 
                     // sale contract attach
                     $saleContract = $request->saleContract[$i];
-                    $upload_path = public_path() . '/item_attach/';
-                    $name = Str::random(40) . 'SaleContract' . time() . '.' . $saleContract->getClientOriginalExtension();
+                    $upload_path = public_path().'/item_attach/';
+                    $name = Str::random(40).'SaleContract'.time().'.'.$saleContract->getClientOriginalExtension();
                     $saleContract->move($upload_path, $name);
-                    $saleContractAttach = '/item_attach/' . $name;
+                    $saleContractAttach = '/item_attach/'.$name;
 
-                    $saleContractSize = number_format(File::size(public_path($saleContractAttach)) / 1048576, 3) . ' MB';
+                    $saleContractSize = number_format(File::size(public_path($saleContractAttach)) / 1048576, 3).' MB';
 
                     Invoice::create([
                         'applicationHead_id' => $application_head->id,
@@ -474,7 +472,6 @@ class MachineController extends Controller
             }
             // Recommendation (additional attach)
             if ($request->hasfile('addatt')) {
-
                 $i = 0;
                 $Description = $request->addDesc;
 
@@ -483,11 +480,11 @@ class MachineController extends Controller
                 if ($FilePath) {
                     foreach ($FilePath as $file) {
                         if ($file) {
-                            $upload_path = public_path() . '/item_attach/';
-                            $filename = Str::random(40) . 'recommendation' . time() . '.' . $file->getClientOriginalExtension();
-                            $name = '/item_attach/' . $filename;
+                            $upload_path = public_path().'/item_attach/';
+                            $filename = Str::random(40).'recommendation'.time().'.'.$file->getClientOriginalExtension();
+                            $name = '/item_attach/'.$filename;
                             $file->move($upload_path, $filename);
-                            $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                            $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                             ItemAttach::create([
                                 'applicationHead_id' => $application_head->id,
@@ -511,11 +508,11 @@ class MachineController extends Controller
                 if ($FilePath) {
                     foreach ($FilePath as $file) {
                         if ($file) {
-                            $upload_path = public_path() . '/item_attach/';
-                            $filename = Str::random(40) . 'OtherApproveLetter' . time() . '.' . $file->getClientOriginalExtension();
-                            $name = '/item_attach/' . $filename;
+                            $upload_path = public_path().'/item_attach/';
+                            $filename = Str::random(40).'OtherApproveLetter'.time().'.'.$file->getClientOriginalExtension();
+                            $name = '/item_attach/'.$filename;
                             $file->move($upload_path, $filename);
-                            $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                            $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                             ItemAttach::create([
                                 'applicationHead_id' => $application_head->id,
@@ -529,8 +526,8 @@ class MachineController extends Controller
                     }
                 }
             }
-            $att1 = NULL;
-            $coverLetterFileSize = NULL;
+            $att1 = null;
+            $coverLetterFileSize = null;
             if ($request->file('coverLetter')) {
                 $coverLetter = $request->file('coverLetter');
                 $coverLetter = $this->storeAttachments($coverLetter);
@@ -539,6 +536,7 @@ class MachineController extends Controller
             }
             $this->createAttach($att1, $coverLetterFileSize, 6, $application_head->id);
             Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
             return redirect()->route('home');
         }
     }
@@ -560,6 +558,7 @@ class MachineController extends Controller
                 $query->where('ah.status_id', 9)
                     ->orWhere('ah.reRegisterStatus', '=', 1); // reregister
             })->get();
+
         return view('export.applyMachineReexport', compact('machines', 'application_type'));
     }
 
@@ -596,7 +595,7 @@ class MachineController extends Controller
             'status_id' => 1,
             'InvestorApplyTimes' => 1,
             'permitType_id' => $permitType_id,
-            'ReferenceID' => (string)$rId,
+            'ReferenceID' => (string) $rId,
             'user_id' => $user_id,
             'profile_id' => $profile->id,
             'subject' => $subject,
@@ -605,7 +604,7 @@ class MachineController extends Controller
         ]);
         // Save reexport data
         foreach ($machines as $machine) {
-            if ($request->has('checkbox' . $machine->id)) {
+            if ($request->has('checkbox'.$machine->id)) {
                 $reexportAmt = $request->reexportQty[$machine->id] * $request->reexportPrice[$machine->id];
                 ApplicationDetailReexportMachine::create([
                     'applicationHead_id' => $application_head->id,
@@ -626,15 +625,15 @@ class MachineController extends Controller
         if ($request->hasfile('permit')) {
             $FilePath = $request->file('permit');
 
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 // permit attach
                 $permit = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'permit' . time() . '.' . $permit->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'permit'.time().'.'.$permit->getClientOriginalExtension();
                 $permit->move($upload_path, $name);
-                $permitAttach = '/item_attach/' . $name;
+                $permitAttach = '/item_attach/'.$name;
 
-                $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3) . ' MB';
+                $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3).' MB';
 
                 MicApproveLetter::create([
                     'applicationHead_id' => $application_head->id,
@@ -649,15 +648,15 @@ class MachineController extends Controller
         if ($request->hasfile('invoice')) {
             $FilePath = $request->file('invoice');
 
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 //dd($request->invoiceNo[0]);
                 $invoice = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'invoice' . time() . '.' . $invoice->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'invoice'.time().'.'.$invoice->getClientOriginalExtension();
                 $invoice->move($upload_path, $name);
-                $invoiceAttach = '/item_attach/' . $name;
+                $invoiceAttach = '/item_attach/'.$name;
 
-                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3) . ' MB';
+                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3).' MB';
                 Invoice::create([
                     'applicationHead_id' => $application_head->id,
                     'user_id' => Auth::user()->id,
@@ -679,11 +678,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'recommendation' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'recommendation'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -707,11 +706,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'OtherApproveLetter' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'OtherApproveLetter'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -725,8 +724,8 @@ class MachineController extends Controller
                 }
             }
         }
-        $att1 = NULL;
-        $coverLetterFileSize = NULL;
+        $att1 = null;
+        $coverLetterFileSize = null;
         if ($request->file('coverLetter')) {
             $coverLetter = $request->file('coverLetter');
             $coverLetter = $this->storeAttachments($coverLetter);
@@ -759,6 +758,7 @@ class MachineController extends Controller
             ->where('am.user_id', '=', Auth::user()->id)
             ->where('am.IsActive', '!=', 0)
             ->get();
+
         return view('import.applyReturnMachine', compact('machines', 'application_type'));
     }
 
@@ -783,7 +783,7 @@ class MachineController extends Controller
             'status_id' => 1,
             'InvestorApplyTimes' => 1,
             'permitType_id' => $permitType_id,
-            'ReferenceID' => (string)$rId,
+            'ReferenceID' => (string) $rId,
             'user_id' => $user_id,
             'profile_id' => $profile->id,
             'subject' => $subject,
@@ -804,7 +804,7 @@ class MachineController extends Controller
             ->where('ad.user_id', $user_id)
             ->get();
         foreach ($machines as $machine) {
-            if ($request->has('checkbox' . $machine->id)) {
+            if ($request->has('checkbox'.$machine->id)) {
                 ApplicationDetailReturnMachine::create([
                     'applicationHead_id' => $application_head->id,
                     'invoice_machine_id' => $machine->id,
@@ -824,15 +824,15 @@ class MachineController extends Controller
         if ($request->hasfile('permit')) {
             $FilePath = $request->file('permit');
 
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 // permit attach
                 $permit = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'permit' . time() . '.' . $permit->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'permit'.time().'.'.$permit->getClientOriginalExtension();
                 $permit->move($upload_path, $name);
-                $permitAttach = '/item_attach/' . $name;
+                $permitAttach = '/item_attach/'.$name;
 
-                $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3) . ' MB';
+                $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3).' MB';
 
                 MicApproveLetter::create([
                     'applicationHead_id' => $application_head->id,
@@ -847,15 +847,15 @@ class MachineController extends Controller
         if ($request->hasfile('invoice')) {
             $FilePath = $request->file('invoice');
 
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 //dd($request->invoiceNo[0]);
                 $invoice = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'invoice' . time() . '.' . $invoice->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'invoice'.time().'.'.$invoice->getClientOriginalExtension();
                 $invoice->move($upload_path, $name);
-                $invoiceAttach = '/item_attach/' . $name;
+                $invoiceAttach = '/item_attach/'.$name;
 
-                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3) . ' MB';
+                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3).' MB';
 
                 Invoice::create([
                     'applicationHead_id' => $application_head->id,
@@ -868,8 +868,8 @@ class MachineController extends Controller
                 ]);
             }
         }
-        $att1 = NULL;
-        $importDeclarationFileSize = NULL;
+        $att1 = null;
+        $importDeclarationFileSize = null;
         if ($request->file('importDeclaration')) {
             $importDeclaration = $request->file('importDeclaration');
             $importDeclaration = $this->storeAttachments($importDeclaration);
@@ -878,8 +878,8 @@ class MachineController extends Controller
         }
         $this->createAttach($att1, $importDeclarationFileSize, 9, $application_head->id);
 
-        $att2 = NULL;
-        $customBalanceFileSize = NULL;
+        $att2 = null;
+        $customBalanceFileSize = null;
         if ($request->file('customBalance')) {
             $customBalance = $request->file('customBalance');
             $customBalance = $this->storeAttachments($customBalance);
@@ -888,8 +888,8 @@ class MachineController extends Controller
         }
         $this->createAttach($att2, $customBalanceFileSize, 79, $application_head->id);
 
-        $att3 = NULL;
-        $budgetTaxFileSize = NULL;
+        $att3 = null;
+        $budgetTaxFileSize = null;
         if ($request->file('budgetTax')) {
             $budgetTax = $request->file('budgetTax');
             $budgetTax = $this->storeAttachments($budgetTax);
@@ -898,8 +898,8 @@ class MachineController extends Controller
         }
         $this->createAttach($att3, $budgetTaxFileSize, 80, $application_head->id);
 
-        $att4 = NULL;
-        $importLicenceFileSize = NULL;
+        $att4 = null;
+        $importLicenceFileSize = null;
         if ($request->file('importLicence')) {
             $importLicence = $request->file('importLicence');
             $importLicence = $this->storeAttachments($importLicence);
@@ -908,8 +908,8 @@ class MachineController extends Controller
         }
         $this->createAttach($att4, $importLicenceFileSize, 81, $application_head->id);
 
-        $att5 = NULL;
-        $coverLetterFileSize = NULL;
+        $att5 = null;
+        $coverLetterFileSize = null;
         if ($request->file('coverLetter')) {
             $coverLetter = $request->file('coverLetter');
             $coverLetter = $this->storeAttachments($coverLetter);
@@ -928,11 +928,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'recommendation' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'recommendation'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -956,11 +956,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'OtherApproveLetter' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'OtherApproveLetter'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -975,16 +975,20 @@ class MachineController extends Controller
             }
         }
         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
         return redirect()->route('home');
     }
+
     public function applyMachineDrawbackTI($value = '')
     {
         $appType_id = 23;
         $hsCode = HsCode::all();
         $countries = Country::all();
         $machineType = MachineType::all();
+
         return view('import.applyMachineDrawbackTI', compact('hsCode', 'countries', 'machineType', 'appType_id'));
     }
+
     public function exportMachineDrawbackTI()
     {
         $appType_id = 27;
@@ -999,8 +1003,10 @@ class MachineController extends Controller
         $hsCode = HsCode::all();
         $countries = Country::all();
         $machineType = MachineType::all();
+
         return view('export.exportMachineDrawTI', compact('hsCode', 'countries', 'machineType', 'importDrawBack', 'appType_id'));
     }
+
     //Raw Proposal
     public function addMachineDrawback(Request $request)
     {
@@ -1036,11 +1042,13 @@ class MachineController extends Controller
             'itemType_id' => $request->importType_id,
             'machineType_id' => $request->importType_id,
         ]);
+
         return response()->json([
             'success' => true,
-            'message' => 'Data inserted successfully'
+            'message' => 'Data inserted successfully',
         ]);
     }
+
     //fetch machine drawback ti
     public function fetchMachineDrawback(Request $request)
     {
@@ -1054,16 +1062,19 @@ class MachineController extends Controller
             ->get();
         if ($request->ajax()) {
             $data = $raws;
+
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('action', function ($row) {
                     $actionBtn = '<a href="javascript:void(0)" class="btn-edit btn btn-warning btn-sm" ><i class="fas fa-edit"></i></a> <a href="javascript:void(0)" class="btn-delete btn btn-danger btn-sm" ><i class="fas fa-trash"></i></a>';
+
                     return $actionBtn;
                 })
                 ->rawColumns(['action'])
                 ->make(true);
         }
     }
+
     public function updateMachineDrawback(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -1098,21 +1109,25 @@ class MachineController extends Controller
             'itemType_id' => $request->importType_id,
             'machineType_id' => $request->importType_id,
         ]);
+
         return response()->json([
             'success' => true,
-            'message' => 'Data inserted successfully'
+            'message' => 'Data inserted successfully',
         ]);
     }
+
     // delete drawback raw
     public function deleteMachineDrawback(Request $request)
     {
         $drawback = ApplicationDetailDrawbackTI::find($request->id);
         $drawback->delete();
+
         return response()->json([
             'success' => true,
-            'message' => 'Data deleted successfully'
+            'message' => 'Data deleted successfully',
         ]);
     }
+
     public function MachineDrawbackTI(Request $request)
     {
         $user_id = Auth::user()->id;
@@ -1133,7 +1148,7 @@ class MachineController extends Controller
             'status_id' => 1,
             'InvestorApplyTimes' => 1,
             'permitType_id' => $permitType_id,
-            'ReferenceID' => (string)$rId,
+            'ReferenceID' => (string) $rId,
             'user_id' => $user_id,
             'profile_id' => $profile->id,
             'subject' => $subject,
@@ -1144,8 +1159,8 @@ class MachineController extends Controller
             ->where('user_id', $user_id)
             ->update(['applicationHead_id' => $application_head->id]);
 
-        $att1 = NULL;
-        $comAppLetterFileSize = NULL;
+        $att1 = null;
+        $comAppLetterFileSize = null;
         if ($request->file('comAppLetter')) {
             $comAppLetter = $request->file('comAppLetter');
             $comAppLetter = $this->storeAttachments($comAppLetter);
@@ -1153,8 +1168,8 @@ class MachineController extends Controller
             $att1 = $comAppLetter->attachPath;
         }
         $this->createAttach($att1, $comAppLetterFileSize, 101, $application_head->id);
-        $att2 = NULL;
-        $coverLetterFileSize = NULL;
+        $att2 = null;
+        $coverLetterFileSize = null;
         if ($request->file('coverLetter')) {
             $coverLetter = $request->file('coverLetter');
             $coverLetter = $this->storeAttachments($coverLetter);
@@ -1166,15 +1181,15 @@ class MachineController extends Controller
         if ($request->hasfile('invoice')) {
             $FilePath = $request->file('invoice');
 
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 //dd($request->invoiceNo[0]);
                 $invoice = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'invoice' . time() . '.' . $invoice->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'invoice'.time().'.'.$invoice->getClientOriginalExtension();
                 $invoice->move($upload_path, $name);
-                $invoiceAttach = '/item_attach/' . $name;
+                $invoiceAttach = '/item_attach/'.$name;
 
-                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3) . ' MB';
+                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3).' MB';
                 Invoice::create([
                     'applicationHead_id' => $application_head->id,
                     'user_id' => Auth::user()->id,
@@ -1196,11 +1211,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'recommendation' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'recommendation'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -1224,11 +1239,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'OtherApproveLetter' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'OtherApproveLetter'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -1243,10 +1258,12 @@ class MachineController extends Controller
             }
         }
         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
         return redirect()->route('home');
     }
+
     //export machine drawback ti
-    public function   exportDrawbackTIStore(Request $request)
+    public function exportDrawbackTIStore(Request $request)
     {
         $user_id = Auth::user()->id;
         $subject = 'စက်ပစ္စည်းများအား Drawback/TI စနစ်ဖြင့် ပြန်လည်တင်ပို့ခွင့်ပြုပါရန်တင်ပြလာခြင်းကိစ္စ';
@@ -1266,7 +1283,7 @@ class MachineController extends Controller
             'status_id' => 1,
             'InvestorApplyTimes' => 1,
             'permitType_id' => $permitType_id,
-            'ReferenceID' => (string)$rId,
+            'ReferenceID' => (string) $rId,
             'user_id' => $user_id,
             'profile_id' => $profile->id,
             'subject' => $subject,
@@ -1281,7 +1298,7 @@ class MachineController extends Controller
             ->select('ad.*')
             ->get();
         foreach ($drawback as $result) {
-            if ($request->has('checkbox' . $result->id)) {
+            if ($request->has('checkbox'.$result->id)) {
                 DrawbackTIExport::create([
                     'applicationHead_id' => $application_head->id,
                     'user_id' => $user_id,
@@ -1290,8 +1307,8 @@ class MachineController extends Controller
                 ]);
             }
         }
-        $att1 = NULL;
-        $importDeclarationFileSize = NULL;
+        $att1 = null;
+        $importDeclarationFileSize = null;
         if ($request->file('importDeclaration')) {
             $importDeclaration = $request->file('importDeclaration');
             $importDeclaration = $this->storeAttachments($importDeclaration);
@@ -1299,8 +1316,8 @@ class MachineController extends Controller
             $att1 = $importDeclaration->attachPath;
         }
         $this->createAttach($att1, $importDeclarationFileSize, 9, $application_head->id);
-        $att2 = NULL;
-        $coverLetterFileSize = NULL;
+        $att2 = null;
+        $coverLetterFileSize = null;
         if ($request->file('coverLetter')) {
             $coverLetter = $request->file('coverLetter');
             $coverLetter = $this->storeAttachments($coverLetter);
@@ -1311,11 +1328,11 @@ class MachineController extends Controller
         if ($request->hasfile('permit')) {
             // permit attach
             $permit = $request->file('permit');
-            $upload_path = public_path() . '/item_attach/';
-            $name = Str::random(40) . 'permit' . time() . '.' . $permit->getClientOriginalExtension();
+            $upload_path = public_path().'/item_attach/';
+            $name = Str::random(40).'permit'.time().'.'.$permit->getClientOriginalExtension();
             $permit->move($upload_path, $name);
-            $permitAttach = '/item_attach/' . $name;
-            $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3) . ' MB';
+            $permitAttach = '/item_attach/'.$name;
+            $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3).' MB';
             MicApproveLetter::create([
                 'applicationHead_id' => $application_head->id,
                 'LetterNo' => $request->permitNo,
@@ -1327,15 +1344,15 @@ class MachineController extends Controller
         // Save invoice data and attach
         if ($request->hasfile('invoice')) {
             $FilePath = $request->file('invoice');
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 //dd($request->invoiceNo[0]);
                 $invoice = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'invoice' . time() . '.' . $invoice->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'invoice'.time().'.'.$invoice->getClientOriginalExtension();
                 $invoice->move($upload_path, $name);
-                $invoiceAttach = '/item_attach/' . $name;
+                $invoiceAttach = '/item_attach/'.$name;
 
-                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3) . ' MB';
+                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3).' MB';
                 Invoice::create([
                     'applicationHead_id' => $application_head->id,
                     'user_id' => Auth::user()->id,
@@ -1357,11 +1374,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'recommendation' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'recommendation'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -1385,11 +1402,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'OtherApproveLetter' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'OtherApproveLetter'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -1404,11 +1421,12 @@ class MachineController extends Controller
             }
         }
         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
         return redirect()->route('home');
     }
 
     // machine repair and repair
-    function applyRepairAndReturn()
+    public function applyRepairAndReturn()
     {
         $application_type = 25;
         $machines = DB::table('application_detail_machines as ad')
@@ -1422,8 +1440,10 @@ class MachineController extends Controller
                 $query->where('ah.status_id', 9)
                     ->orWhere('ah.reRegisterStatus', '=', 1);
             })->get();
+
         return view('export.applyRepairAndReturn', compact('machines', 'application_type'));
     }
+
     public function submitRepairAndReturn(Request $request)
     {
         $user_id = Auth::user()->id;
@@ -1445,7 +1465,7 @@ class MachineController extends Controller
             'status_id' => 1,
             'InvestorApplyTimes' => 1,
             'permitType_id' => $permitType_id,
-            'ReferenceID' => (string)$rId,
+            'ReferenceID' => (string) $rId,
             'user_id' => $user_id,
             'profile_id' => $profile->id,
             'subject' => $subject,
@@ -1465,7 +1485,7 @@ class MachineController extends Controller
             ->select('ad.*')
             ->get();
         foreach ($machines as $machine) {
-            if ($request->has('checkbox' . $machine->id)) {
+            if ($request->has('checkbox'.$machine->id)) {
                 ApplicationDetailReturnAndRepair::create([
                     'applicationHead_id' => $application_head->id,
                     'invoice_machine_id' => $machine->id,
@@ -1482,15 +1502,15 @@ class MachineController extends Controller
         if ($request->hasfile('invoice')) {
             $FilePath = $request->file('invoice');
 
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 //dd($request->invoiceNo[0]);
                 $invoice = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'invoice' . time() . '.' . $invoice->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'invoice'.time().'.'.$invoice->getClientOriginalExtension();
                 $invoice->move($upload_path, $name);
-                $invoiceAttach = '/item_attach/' . $name;
+                $invoiceAttach = '/item_attach/'.$name;
 
-                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3) . ' MB';
+                $invoiceSize = number_format(File::size(public_path($invoiceAttach)) / 1048576, 3).' MB';
                 Invoice::create([
                     'applicationHead_id' => $application_head->id,
                     'user_id' => Auth::user()->id,
@@ -1506,15 +1526,15 @@ class MachineController extends Controller
         if ($request->hasfile('permit')) {
             $FilePath = $request->file('permit');
 
-            for ($i = 0; $i < sizeof($FilePath); $i++) {
+            for ($i = 0; $i < count($FilePath); $i++) {
                 // permit attach
                 $permit = $FilePath[$i];
-                $upload_path = public_path() . '/item_attach/';
-                $name = Str::random(40) . 'permit' . time() . '.' . $permit->getClientOriginalExtension();
+                $upload_path = public_path().'/item_attach/';
+                $name = Str::random(40).'permit'.time().'.'.$permit->getClientOriginalExtension();
                 $permit->move($upload_path, $name);
-                $permitAttach = '/item_attach/' . $name;
+                $permitAttach = '/item_attach/'.$name;
 
-                $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3) . ' MB';
+                $permitSize = number_format(File::size(public_path($permitAttach)) / 1048576, 3).' MB';
 
                 MicApproveLetter::create([
                     'applicationHead_id' => $application_head->id,
@@ -1535,11 +1555,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'recommendation' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'recommendation'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -1555,7 +1575,6 @@ class MachineController extends Controller
         }
         // Other approve letter (additional attach)
         if ($request->hasfile('otheratt')) {
-
             $i = 0;
             $Description = $request->addDesc;
 
@@ -1564,11 +1583,11 @@ class MachineController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path() . '/item_attach/';
-                        $filename = Str::random(40) . 'OtherApproveLetter' . time() . '.' . $file->getClientOriginalExtension();
-                        $name = '/item_attach/' . $filename;
+                        $upload_path = public_path().'/item_attach/';
+                        $filename = Str::random(40).'OtherApproveLetter'.time().'.'.$file->getClientOriginalExtension();
+                        $name = '/item_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3) . ' MB';
+                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
 
                         ItemAttach::create([
                             'applicationHead_id' => $application_head->id,
@@ -1582,8 +1601,8 @@ class MachineController extends Controller
                 }
             }
         }
-        $att1 = NULL;
-        $coverLetterFileSize = NULL;
+        $att1 = null;
+        $coverLetterFileSize = null;
         if ($request->file('coverLetter')) {
             $coverLetter = $request->file('coverLetter');
             $coverLetter = $this->storeAttachments($coverLetter);
@@ -1592,17 +1611,18 @@ class MachineController extends Controller
         }
         $this->createAttach($att1, $coverLetterFileSize, 6, $application_head->id);
         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
         return redirect()->route('home');
     }
 
-
     public function storeAttachments($attach)
     {
-        $path =  public_path() . '/item_attach/';
-        $name =  Str::random(40) . 'item_attach' . time() . '.' . $attach->getClientOriginalExtension();
+        $path = public_path().'/item_attach/';
+        $name = Str::random(40).'item_attach'.time().'.'.$attach->getClientOriginalExtension();
         $attach->move($path, $name);
-        $this->attachPath = '/item_attach/' . $name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3) . ' MB';
+        $this->attachPath = '/item_attach/'.$name;
+        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
+
         return $this;
     }
 
@@ -1613,7 +1633,7 @@ class MachineController extends Controller
                 'applicationHead_id' => $appHead_id,
                 'attach_description_id' => $desc_id,
                 'path' => $path,
-                'FileSize' => $filesize
+                'FileSize' => $filesize,
             ]);
         }
     }

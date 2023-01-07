@@ -26,11 +26,11 @@ class CreateProposalLandAreasTable extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('profile_id')->nullable();
             $table->unsignedBigInteger('proposal_land_id')->nullable();
-            
+
             // $table->foreign('proposal_land_id')->references('id')->on('proposal_lands');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('profile_id')->references('id')->on('profiles');
-            
+
             $table->timestamps();
         });
     }

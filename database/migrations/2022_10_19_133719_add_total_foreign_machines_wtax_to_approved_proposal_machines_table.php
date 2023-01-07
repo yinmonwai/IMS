@@ -14,7 +14,7 @@ class AddTotalForeignMachinesWtaxToApprovedProposalMachinesTable extends Migrati
     public function up()
     {
         Schema::table('approved_proposal_machines', function (Blueprint $table) {
-            $table->double("total_foreign_wtax_machines")->nullable();
+            $table->double('total_foreign_wtax_machines')->nullable();
         });
     }
 
@@ -26,7 +26,7 @@ class AddTotalForeignMachinesWtaxToApprovedProposalMachinesTable extends Migrati
     public function down()
     {
         Schema::table('approved_proposal_machines', function (Blueprint $table) {
-            $table->dropColumn("total_foreign_wtax_machines");
+            $table->dropColumn('total_foreign_wtax_machines');
         });
     }
 }

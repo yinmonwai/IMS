@@ -54,6 +54,6 @@ $response = tap($kernel->handle(
 
 $kernel->terminate($request, $response);
 
-$app->bind('path.public', function() {
+$app->bind('path.public', function () {
     return __DIR__;
 });

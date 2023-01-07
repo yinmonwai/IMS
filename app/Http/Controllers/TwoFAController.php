@@ -1,12 +1,12 @@
 <?php
-  
+
 namespace App\Http\Controllers;
-  
-use Illuminate\Http\Request;
-use Session;
+
 use App\Models\UserCode;
 use Auth;
-  
+use Illuminate\Http\Request;
+use Session;
+
 class TwoFAController extends Controller
 {
     /**
@@ -20,11 +20,9 @@ class TwoFAController extends Controller
         // $code = auth()->user()->generateCode();
         // return view('2fa', compact('phone', 'code'));
 
-
         return redirect()->route('home');
-
     }
-  
+
     /**
      * Write code on Method
      *
@@ -33,21 +31,23 @@ class TwoFAController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'code'=>'required',
+            'code' => 'required',
         ]);
-  
+
         $find = UserCode::where('user_id', auth()->user()->id)
                         ->where('code', $request->code)
                         ->where('updated_at', '>=', now()->subMinutes(2))
                         ->first();
-  
-        if (!is_null($find)) {
+
+        if (! is_null($find)) {
             Session::put('user_2fa', auth()->user()->id);
+
             return redirect()->route('home');
         }
-  
+
         return back()->with('error', 'You entered wrong code.');
     }
+
     /**
      * Write code on Method
      *
@@ -56,7 +56,7 @@ class TwoFAController extends Controller
     public function resend()
     {
         auth()->user()->generateCode();
-  
+
         return back()->with('success', 'We sent you code on your phone.');
     }
 }

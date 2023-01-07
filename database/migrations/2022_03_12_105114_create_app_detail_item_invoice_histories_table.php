@@ -20,7 +20,7 @@ class CreateAppDetailItemInvoiceHistoriesTable extends Migration
             $table->unsignedBigInteger('proposal_machine_id')->nullable();
             $table->unsignedBigInteger('proposal_raw_id')->nullable();
             $table->integer('ApplyTimes');
-            $table->string('status_id');  
+            $table->string('status_id');
             $table->double('ImportQty')->nullable();
             $table->double('ImportPrice')->nullable();
             $table->double('ImportAmount')->nullable();

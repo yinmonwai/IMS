@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class LabourIncreaseReason extends Model
 {
     use HasFactory;
-    protected $fillable=['applicationHead_id','reason'];
 
+    protected $fillable = ['applicationHead_id', 'reason'];
 }

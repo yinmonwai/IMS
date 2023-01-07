@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Section;
+use Illuminate\Database\Seeder;
 
 class SectionSeeder extends Seeder
 {
@@ -16,27 +16,27 @@ class SectionSeeder extends Seeder
     {
         Section::create([
             'SectionName' => 'All Sections',
-            'SectinNameMM' => 'All Sections'
+            'SectinNameMM' => 'All Sections',
         ]);
 
         Section::create([
             'SectionName' => 'Labour Section',
-            'SectinNameMM' => 'Labour Section'
+            'SectinNameMM' => 'Labour Section',
         ]);
 
         Section::create([
             'SectionName' => 'Item Section',
-            'SectinNameMM' => 'Item Section'
+            'SectinNameMM' => 'Item Section',
         ]);
-        
+
         Section::create([
             'SectionName' => 'Finance Section',
-            'SectinNameMM' => 'Finance Section'
+            'SectinNameMM' => 'Finance Section',
         ]);
 
         Section::create([
             'SectionName' => 'Export/Import Section',
-            'SectinNameMM' => 'Export/Import Section'
+            'SectinNameMM' => 'Export/Import Section',
         ]);
     }
 }

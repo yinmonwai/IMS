@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\ApprovedProposalRaw;
+use Illuminate\Database\Seeder;
 
 class ApprovedProposalRawSeeder extends Seeder
 {
@@ -55,7 +55,6 @@ class ApprovedProposalRawSeeder extends Seeder
             'IsTaxExempted' => 1,
             'rawType_id' => 2,
         ]);
-
 
         ApprovedProposalRaw::create([
             'user_id' => 6,

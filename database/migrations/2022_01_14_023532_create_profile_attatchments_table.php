@@ -16,9 +16,9 @@ class CreateProfileAttatchmentsTable extends Migration
         Schema::create('profile_attatchments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('profile_id');
-            $table->text('FilePath'); 
-            $table->text('attach_description_id')->nullable(); 
-            $table->string('FileSize'); 
+            $table->text('FilePath');
+            $table->text('attach_description_id')->nullable();
+            $table->string('FileSize');
             $table->foreign('profile_id')->references('id')->on('profiles');
             $table->timestamps();
         });

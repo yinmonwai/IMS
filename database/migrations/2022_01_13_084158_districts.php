@@ -13,14 +13,13 @@ class Districts extends Migration
      */
     public function up()
     {
-          Schema::create('districts', function (Blueprint $table) {
+        Schema::create('districts', function (Blueprint $table) {
             $table->id();
             $table->text('DistrictName');
             $table->text('DistrictNameMM');
             $table->unsignedBigInteger('region_id');
             $table->foreign('region_id')->references('id')->on('regions');
             $table->timestamps();
-            
         });
     }
 

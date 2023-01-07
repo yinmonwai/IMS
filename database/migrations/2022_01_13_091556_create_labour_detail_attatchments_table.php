@@ -16,13 +16,13 @@ class CreateLabourDetailAttatchmentsTable extends Migration
         Schema::create('labour_detail_attatchments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('labourDetail_id');
-            $table->text('PassportCopyAttach'); 
+            $table->text('PassportCopyAttach');
             $table->text('CertificateAttach');
             $table->text('PermitAttach');
             $table->text('AirTicketAttach');
             $table->text('LabourPhotoAttach');
-            $table->text('LabourSignAttach');  
-            $table->string('FileSize'); 
+            $table->text('LabourSignAttach');
+            $table->string('FileSize');
             $table->foreign('labourDetail_id')->references('id')->on('application_detail_labours');
             $table->timestamps();
         });

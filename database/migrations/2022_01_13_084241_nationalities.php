@@ -13,11 +13,10 @@ class Nationalities extends Migration
      */
     public function up()
     {
-         Schema::create('nationalities', function (Blueprint $table) {
+        Schema::create('nationalities', function (Blueprint $table) {
             $table->id();
             $table->text('NationalityName');
             $table->timestamps();
-           
         });
     }
 

@@ -9,5 +9,5 @@ class StayExtension extends Model
 {
     use HasFactory;
 
-    protected $fillable=['StayExtension', 'StayExtensionMM'];
+    protected $fillable = ['StayExtension', 'StayExtensionMM'];
 }

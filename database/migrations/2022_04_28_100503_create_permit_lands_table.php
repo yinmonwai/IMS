@@ -18,7 +18,7 @@ class CreatePermitLandsTable extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('profile_id')->nullable();
             $table->text('LandName')->nullable();
-            $table->string('TotalAcres')->nullable();           
+            $table->string('TotalAcres')->nullable();
             $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();
         });

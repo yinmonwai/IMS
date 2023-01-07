@@ -11,10 +11,10 @@ class BusinessActivity extends Model
 
     protected $table = 'business_activities';
 
-    protected $fillable=['code', 'name', 'investDiv_id','nameMM'];
+    protected $fillable = ['code', 'name', 'investDiv_id', 'nameMM'];
 
     public function investmentDiv()
     {
-        return $this->hasOne(InvestmentDivision::class,'investDiv_id','id');
+        return $this->hasOne(InvestmentDivision::class, 'investDiv_id', 'id');
     }
 }

@@ -8,11 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class ExportCountry extends Model
 {
     use HasFactory;
+
     protected $fillable = ['country_id',
-    'user_id',
-    'profile_id'];
+        'user_id',
+        'profile_id'];
+
     public function country()
     {
-        return $this->belongsTo(Country::class, 'country_id','id');
+        return $this->belongsTo(Country::class, 'country_id', 'id');
     }
 }

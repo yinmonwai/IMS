@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class ShareTransferHistory extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'type',
         'name',
         'nationality_id',
@@ -26,17 +27,20 @@ class ShareTransferHistory extends Model
         'currency_id',
         'applicationHead_id',
         'profile_id',
-        ];
-        public function country()
-        {
-            return $this->belongsTo(Country::class, 'country_id', 'id');
-        }
-        public function currency()
-        {
-            return $this->belongsTo(Currency::class, 'currency_id', 'id');
-        }
-        public function nationality()
-        {
-            return $this->belongsTo(Nationality::class, 'nationality_id', 'id');
-        }
+    ];
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_id', 'id');
+    }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class, 'currency_id', 'id');
+    }
+
+    public function nationality()
+    {
+        return $this->belongsTo(Nationality::class, 'nationality_id', 'id');
+    }
 }

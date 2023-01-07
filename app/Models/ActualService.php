@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ActualService extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'desc',
         'remark',
@@ -20,7 +21,8 @@ class ActualService extends Model
         'profile_id',
     ];
 
-    function currency() {
+    public function currency()
+    {
         return $this->belongsTo(Currency::class);
     }
 }

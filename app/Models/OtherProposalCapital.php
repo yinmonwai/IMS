@@ -8,12 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class OtherProposalCapital extends Model
 {
     use HasFactory;
+
     protected $fillable = [
-    'profile_id',
-    'description',
-    'otherMMK',
-    'otherUSD',
-    'otherTotal'];
-
-
+        'profile_id',
+        'description',
+        'otherMMK',
+        'otherUSD',
+        'otherTotal'];
 }

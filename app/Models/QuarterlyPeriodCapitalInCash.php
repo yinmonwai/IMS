@@ -9,7 +9,7 @@ class QuarterlyPeriodCapitalInCash extends Model
 {
     use HasFactory;
 
-    protected $fillable=[ 
+    protected $fillable = [
         'quarterly_report_id',
         'profile_id',
         'quarterly_share_id',
@@ -29,14 +29,15 @@ class QuarterlyPeriodCapitalInCash extends Model
         'nonCapitalLastQuarter',
         'nonCapital',
         'totalNonCapital',
-        ];
+    ];
 
     public function share_holder()
     {
-        return $this->belongsTo(QuarterlyReportShareholder::class, 'quarterly_share_id','id');
+        return $this->belongsTo(QuarterlyReportShareholder::class, 'quarterly_share_id', 'id');
     }
+
     public function currency()
     {
-        return $this->belongsTo(Currency::class, 'currency_id','id');
+        return $this->belongsTo(Currency::class, 'currency_id', 'id');
     }
 }

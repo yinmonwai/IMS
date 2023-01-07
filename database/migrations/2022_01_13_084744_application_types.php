@@ -27,9 +27,6 @@ class ApplicationTypes extends Migration
             $table->foreign('section_id')->references('id')->on('sections');
             $table->foreign('category_id')->references('id')->on('categories');
             $table->timestamps();
-          
-            
-
         });
     }
 

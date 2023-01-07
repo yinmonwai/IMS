@@ -3,7 +3,6 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 
@@ -16,7 +15,6 @@ class SecondaryEmail extends Mailable
      *
      * @return void
      */
-
     public $mailData;
 
     public function __construct($mailData)
@@ -32,7 +30,7 @@ class SecondaryEmail extends Mailable
     public function build()
     {
         return $this->markdown('email.secondaryemail')->with([
-            'mailData' => $this->mailData
+            'mailData' => $this->mailData,
         ]);
     }
 }

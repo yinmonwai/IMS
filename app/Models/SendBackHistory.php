@@ -10,6 +10,4 @@ class SendBackHistory extends Model
     use HasFactory;
 
     protected $fillable = ['applicationHead_id', 'ApplyTimes', 'SendBackDate', 'SendBackComment', 'sendbackAdmin_id', 'sendbackRank_id'];
-
-
 }

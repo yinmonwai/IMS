@@ -18,7 +18,9 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     public const HOME = '/home';
+
     public const twofa = '/2fa';
+
     public const profile = '/profile';
 
     /**

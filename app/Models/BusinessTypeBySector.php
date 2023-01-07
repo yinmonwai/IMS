@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class BusinessTypeBySector extends Model
 {
     use HasFactory;
+
     protected $fillable = ['code',
-    'name','nameMM','sector_id'];
+        'name', 'nameMM', 'sector_id'];
 
     public function sector()
     {

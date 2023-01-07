@@ -61,7 +61,7 @@ class ProposalController extends Controller
             ]);
         } else {
             $j = 2;
-            for ($i = 1; $i <= 2; ++$i) {
+            for ($i = 1; $i <= 2; $i++) {
                 $employee = ProposalEmployee::create([
                     'user_id' => Auth::user()->id,
                     'profile_id' => Auth::user()->profile->id,
@@ -80,7 +80,7 @@ class ProposalController extends Controller
                     'quantity' => $request->IncreaseList[$i],
                     'finish' => 'yes',
                 ]);
-                --$j;
+                $j--;
             }
 
             return response()->json([
@@ -747,7 +747,7 @@ class ProposalController extends Controller
             'product_type' => $request->product_type,
         ]);
 
-        for ($i = 0; $i < 10; ++$i) {
+        for ($i = 0; $i < 10; $i++) {
             $y = $i;
             $year = ++$y;
             YearlyProduct::create([

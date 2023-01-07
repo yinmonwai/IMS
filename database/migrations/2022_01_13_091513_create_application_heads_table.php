@@ -15,8 +15,8 @@ class CreateApplicationHeadsTable extends Migration
     {
         Schema::create('application_heads', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('applicationType_id');    
-            $table->unsignedBigInteger('section_id');       
+            $table->unsignedBigInteger('applicationType_id');
+            $table->unsignedBigInteger('section_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('profile_id');
             $table->unsignedBigInteger('permitType_id');
@@ -40,11 +40,11 @@ class CreateApplicationHeadsTable extends Migration
             $table->date('FirstApplyDate')->nullable();
             $table->date('FinalApplyDate')->nullable();
             $table->date('AmendApproveDate')->nullable();
-            
+
             $table->date('ApprovedDate')->nullable();
             $table->unsignedBigInteger('approveLetter_id')->nullable();
             $table->text('ApprovedLetterNo')->nullable()->unique();
-            $table->unsignedBigInteger('approvedAdmin_id')->nullable(); 
+            $table->unsignedBigInteger('approvedAdmin_id')->nullable();
             $table->unsignedBigInteger('approvedAdminRank_id')->nullable();
             $table->unsignedBigInteger('stayExtension_id')->nullable();
             $table->date('AnnualRawStartDate')->nullable();
@@ -55,12 +55,12 @@ class CreateApplicationHeadsTable extends Migration
 
             $table->date('RejectDate')->nullable();
             $table->text('RejectComment')->nullable();
-            $table->unsignedBigInteger('rejectAdmin_id')->nullable(); 
-            $table->unsignedBigInteger('rejectRank_id')->nullable(); 
+            $table->unsignedBigInteger('rejectAdmin_id')->nullable();
+            $table->unsignedBigInteger('rejectRank_id')->nullable();
 
             $table->date('SendBackDate')->nullable();
             $table->text('SendBackComment')->nullable();
-            $table->unsignedBigInteger('sendbackAdmin_id')->nullable(); 
+            $table->unsignedBigInteger('sendbackAdmin_id')->nullable();
             $table->unsignedBigInteger('sendbackRank_id')->nullable();
 
             $table->unsignedBigInteger('requestAdmin_id')->nullable();
@@ -70,8 +70,8 @@ class CreateApplicationHeadsTable extends Migration
             $table->unsignedBigInteger('caseAssignOfficerRank_id')->nullable();
             $table->text('assign_mgs')->nullable();
             $table->unsignedBigInteger('caseOfficer_id')->nullable();
-            $table->unsignedBigInteger('caseOfficerRank_id')->nullable();            
-            $table->text('paymentRemark')->nullable(); 
+            $table->unsignedBigInteger('caseOfficerRank_id')->nullable();
+            $table->text('paymentRemark')->nullable();
 
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('profile_id')->references('id')->on('profiles');
@@ -88,8 +88,8 @@ class CreateApplicationHeadsTable extends Migration
             $table->foreign('caseOfficer_id')->references('id')->on('admins');
             $table->foreign('caseAssignOfficer_id')->references('id')->on('admins');
             $table->foreign('caseAssignOfficerRank_id')->references('id')->on('ranks');
-            $table->foreign('applicationType_id')->references('id')->on('application_types'); 
-            $table->foreign('section_id')->references('id')->on('sections');            
+            $table->foreign('applicationType_id')->references('id')->on('application_types');
+            $table->foreign('section_id')->references('id')->on('sections');
             $table->timestamps();
         });
     }

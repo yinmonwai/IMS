@@ -8,17 +8,17 @@ use Illuminate\Database\Eloquent\Model;
 class OtherInvestmentPlanChangeHistory extends Model
 {
     use HasFactory;
-    protected $fillable=[  
+
+    protected $fillable = [
         'applicationHead_id',
         'profile_id',
         'other_proposal_capital_id',
         'otherMMK',
         'otherUSD',
         'otherTotal'];
-    
-        public function other_capital()
-        {
-            return $this->belongsTo(OtherProposalCapital::class, 'other_proposal_capital_id', 'id');
-        }
 
+    public function other_capital()
+    {
+        return $this->belongsTo(OtherProposalCapital::class, 'other_proposal_capital_id', 'id');
+    }
 }

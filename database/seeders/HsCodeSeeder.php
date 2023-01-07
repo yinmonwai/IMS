@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\HsCode;
+use Illuminate\Database\Seeder;
 
 class HsCodeSeeder extends Seeder
 {
@@ -15,21 +15,21 @@ class HsCodeSeeder extends Seeder
     public function run()
     {
         HsCode::create([
-            'name' => '0101|Live horses, asses, mules and hinnies.'
+            'name' => '0101|Live horses, asses, mules and hinnies.',
         ]);
 
         HsCode::create([
-            'name' => '0102|Electrical energy.'
+            'name' => '0102|Electrical energy.',
         ]);
 
         HsCode::create([
-            'name' => '0103|Hydrogen chloride (hydrochloric acid); chlorosulphuric acid..'
+            'name' => '0103|Hydrogen chloride (hydrochloric acid); chlorosulphuric acid..',
         ]);
         HsCode::create([
-            'name' => '0104|Oxides of boron; boric acids.'
+            'name' => '0104|Oxides of boron; boric acids.',
         ]);
         HsCode::create([
-            'name' => '0105|Ammonia, anhydrous or in aqueous solution.'
+            'name' => '0105|Ammonia, anhydrous or in aqueous solution.',
         ]);
     }
 }

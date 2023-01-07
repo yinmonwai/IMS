@@ -9,7 +9,7 @@ class AppDetailChangeLocationofInv extends Model
 {
     use HasFactory;
 
-    protected $fillable=[
+    protected $fillable = [
         'applicationHead_id',
         'user_id',
         'land_id',
@@ -18,7 +18,7 @@ class AppDetailChangeLocationofInv extends Model
         'leaseEndDate',
         'leasePeriod',
         'OwnerType',
-        'Name', 
+        'Name',
         'NRC',
         'phone',
         'email',
@@ -44,10 +44,12 @@ class AppDetailChangeLocationofInv extends Model
         'rentTypes',
         'otherRental',
     ];
+
     public function land_type()
     {
         return $this->belongsTo(LandType::class, 'landType', 'id');
     }
+
     public function owner_type()
     {
         return $this->belongsTo(OwnerType::class, 'OwnerType', 'id');

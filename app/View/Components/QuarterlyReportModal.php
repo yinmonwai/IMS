@@ -7,11 +7,11 @@ use Illuminate\View\Component;
 class QuarterlyReportModal extends Component
 {
     public $quarterly;
+
     public function __construct($quarterly)
     {
         $this->quarterly = $quarterly;
     }
-
 
     /**
      * Get the view / contents that represent the component.

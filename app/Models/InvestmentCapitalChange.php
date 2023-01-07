@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class InvestmentCapitalChange extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'applicationHead_id',
         'InvestmentType',
@@ -43,7 +44,6 @@ class InvestmentCapitalChange extends Model
         'furnitureTotal',
         'intellectualTotal',
         'currency_id',
-        'ExchangeRate'
+        'ExchangeRate',
     ];
-
 }

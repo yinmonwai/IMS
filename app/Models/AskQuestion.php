@@ -9,5 +9,5 @@ class AskQuestion extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id','user_id','ChangeType','IsChangeRaw','IsChangeMachine','IsChangeInv','IsChangeEmployee','IsChangeShare'];
+    protected $fillable = ['applicationHead_id', 'user_id', 'ChangeType', 'IsChangeRaw', 'IsChangeMachine', 'IsChangeInv', 'IsChangeEmployee', 'IsChangeShare'];
 }

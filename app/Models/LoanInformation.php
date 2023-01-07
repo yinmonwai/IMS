@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class LoanInformation extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'user_id',
         'LoanType',
@@ -17,12 +18,11 @@ class LoanInformation extends Model
         'LoanAttahFilSize',
         'LoanAmount',
         'currency',
-        'LoanInfo'
+        'LoanInfo',
     ];
 
     public function loan_type()
     {
         return $this->belongsTo(LoanType::class, 'LoanType', 'id');
     }
- 
 }

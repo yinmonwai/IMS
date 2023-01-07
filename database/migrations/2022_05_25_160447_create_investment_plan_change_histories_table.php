@@ -33,7 +33,7 @@ class CreateInvestmentPlanChangeHistoriesTable extends Migration
             $table->double('furnitureUSD')->nullable();
             $table->double('intellectualUSD')->nullable();
             $table->double('intellectualMMK')->nullable();
- 
+
             $table->unsignedBigInteger('currency_id')->nullable();
             $table->double('cashTotal')->nullable();
             $table->double('machineTotal')->nullable();

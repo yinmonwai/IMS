@@ -18,10 +18,10 @@ class CreateNotesheetHistoriesTable extends Migration
             $table->unsignedBigInteger('applicationHead_id');
             $table->date('ChecklistDate')->nullable();
             $table->text('ChecklistComment')->nullable();
-            $table->unsignedBigInteger('writtenBy_id')->nullable(); 
-            $table->unsignedBigInteger('writtenBy_rank_id')->nullable(); 
-            $table->unsignedBigInteger('checkBy_id')->nullable(); 
-            $table->unsignedBigInteger('checkBy_rank_id')->nullable(); 
+            $table->unsignedBigInteger('writtenBy_id')->nullable();
+            $table->unsignedBigInteger('writtenBy_rank_id')->nullable();
+            $table->unsignedBigInteger('checkBy_id')->nullable();
+            $table->unsignedBigInteger('checkBy_rank_id')->nullable();
             $table->unsignedBigInteger('manageBy_id')->nullable();
             $table->unsignedBigInteger('manageBy_rank_id')->nullable();
 

@@ -16,9 +16,9 @@ class CreateAppLabourOpeningAttsTable extends Migration
         Schema::create('app_labour_opening_atts', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('appLabourOpening_id');
-            $table->text('FilePath'); 
-            $table->text('description'); 
-            $table->string('FileSize'); 
+            $table->text('FilePath');
+            $table->text('description');
+            $table->string('FileSize');
             $table->foreign('appLabourOpening_id')->references('id')->on('appointed_labour_openings');
             $table->timestamps();
         });

@@ -3,12 +3,9 @@
 namespace App\Http\Controllers\AuthAdmin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Http\Request;
 use Auth;
-use App\Providers\RouteServiceProvider;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -42,28 +39,25 @@ class LoginController extends Controller
     // }
 
     public function adminLogin(Request $request)
-    {   
+    {
         $input = $request->all();
-  
+
         $this->validate($request, [
             'username' => 'required',
             'password' => 'required',
         ]);
-    
+
         // $fieldType = filter_var($request->username, FILTER_VALIDATE_BOOLEAN) ? 'email' : 'UserID';
-        if(Auth::guard('admin')->attempt(array('UserID' => $input['username'], 'password' => $input['password'])))
-        {
-            if(auth()->guard('admin')->user()->rank_id == 9){
+        if (Auth::guard('admin')->attempt(['UserID' => $input['username'], 'password' => $input['password']])) {
+            if (auth()->guard('admin')->user()->rank_id == 9) {
                 return redirect()->route('checkLabourCase');
-            }else{
+            } else {
                 return redirect()->route('dashboard');
             }
-
-        }else{
+        } else {
             return redirect()->back()
-                ->with('error','These credentials do not match our records.');
+                ->with('error', 'These credentials do not match our records.');
         }
-          
     }
 
     public function logout(Request $request)

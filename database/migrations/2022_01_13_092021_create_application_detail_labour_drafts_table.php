@@ -15,17 +15,17 @@ class CreateApplicationDetailLabourDraftsTable extends Migration
     {
         Schema::create('application_detail_labour_drafts', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id'); 
+            $table->unsignedBigInteger('user_id');
             $table->text('LabourName');
             $table->text('PassportNo');
             $table->text('phone');
             $table->text('email');
-            $table->unsignedBigInteger('nationality_id'); 
+            $table->unsignedBigInteger('nationality_id');
             $table->date('DateOfBirth');
             $table->string('gender');
             $table->string('MaritalStatus');
             $table->string('CurrentSalary');
-            $table->unsignedBigInteger('currency_id'); 
+            $table->unsignedBigInteger('currency_id');
             $table->unsignedBigInteger('country_id');
             $table->date('PassportIssueDate');
             $table->date('PassportExpireDate');
@@ -46,7 +46,7 @@ class CreateApplicationDetailLabourDraftsTable extends Migration
             $table->double('salary')->nullable();
             $table->string('WorkDuration')->nullable();
             $table->string('Graduated')->nullable();
-            
+
             $table->text('MICPermitAttach')->nullable();
             $table->string('MICPermitFileSize')->nullable();
             $table->text('CompanyResignAttach')->nullable();
@@ -62,7 +62,7 @@ class CreateApplicationDetailLabourDraftsTable extends Migration
             $table->string('LabourPhotoFileSize');
             $table->text('CompanyAgreementAttach')->nullable();
             $table->string('CompanyAgreementFileSize')->nullable();
-            
+
             $table->foreign('position_id')->references('id')->on('positions');
             $table->foreign('nationality_id')->references('id')->on('nationalities');
             $table->foreign('user_id')->references('id')->on('users');

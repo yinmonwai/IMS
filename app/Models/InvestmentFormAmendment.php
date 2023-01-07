@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class InvestmentFormAmendment extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'InvestmentType',
         'applicationHead_id',
         'checkFormOfInvest',

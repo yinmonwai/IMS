@@ -42,10 +42,10 @@ class CreateQuarterlyPeriodReportsTable extends Migration
             $table->integer('mic_approve_foreign_emp')->nullable();
             $table->integer('appointed_emp')->nullable();
 
-            $table->text('total_revenue_quarter')->nullable();;
-            $table->text('total_value_export_quarter')->nullable();;
-            $table->text('total_value_import_quarter')->nullable();;
-            $table->text('value_raw_import_quarter')->nullable();;
+            $table->text('total_revenue_quarter')->nullable();
+            $table->text('total_value_export_quarter')->nullable();
+            $table->text('total_value_import_quarter')->nullable();
+            $table->text('value_raw_import_quarter')->nullable();
 
             $table->foreign('profile_id')->references('id')->on('profiles');
             $table->timestamps();

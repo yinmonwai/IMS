@@ -10,6 +10,4 @@ class ApproveLetterNo extends Model
     use HasFactory;
 
     protected $fillable = ['LetterNo'];
-
-    
 }

@@ -7,6 +7,7 @@ use Illuminate\View\Component;
 class ModalBox extends Component
 {
     public $applicationHead;
+
     public function __construct($applicationHead)
     {
         $this->applicationHead = $applicationHead;

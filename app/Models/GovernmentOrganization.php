@@ -9,5 +9,5 @@ class GovernmentOrganization extends Model
 {
     use HasFactory;
 
-    protected $fillable=['name','MinistryName', 'address', 'phone', 'fax', 'email'];
+    protected $fillable = ['name', 'MinistryName', 'address', 'phone', 'fax', 'email'];
 }

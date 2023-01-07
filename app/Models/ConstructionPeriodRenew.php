@@ -8,12 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class ConstructionPeriodRenew extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'construction_date_from',
         'construction_date_to',
         'ConstructionYear',
         'ConstructionMonth',
         'ConstructionDay',
         'applicationHead_id',
-        ];
+    ];
 }

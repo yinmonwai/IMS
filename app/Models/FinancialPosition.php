@@ -60,6 +60,6 @@ class FinancialPosition extends Model
         'FinancialCurrentTotalKyat',
         'FinancialCurrentTotalUS',
         'FinancialEstimatedTotalKyat',
-        'FinancialEstimatedTotalUS'
+        'FinancialEstimatedTotalUS',
     ];
 }

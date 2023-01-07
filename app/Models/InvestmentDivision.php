@@ -11,5 +11,5 @@ class InvestmentDivision extends Model
 
     protected $table = 'investment_divisions';
 
-    protected $fillable=['name'];
+    protected $fillable = ['name'];
 }

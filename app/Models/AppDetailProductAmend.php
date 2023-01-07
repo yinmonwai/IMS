@@ -13,14 +13,16 @@ class AppDetailProductAmend extends Model
 
     public function hscode()
     {
-        return $this->belongsTo(FirstHsCodeGp::class, "proposalHsCode_id", "id");
+        return $this->belongsTo(FirstHsCodeGp::class, 'proposalHsCode_id', 'id');
     }
+
     public function country()
     {
-        return $this->belongsTo(Country::class, "country_id", "id");
+        return $this->belongsTo(Country::class, 'country_id', 'id');
     }
+
     public function export()
     {
-        return $this->belongsTo(FormOfInvestment::class, "ExportType", "id");
+        return $this->belongsTo(FormOfInvestment::class, 'ExportType', 'id');
     }
 }

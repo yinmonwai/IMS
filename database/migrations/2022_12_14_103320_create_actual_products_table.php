@@ -26,7 +26,7 @@ class CreateActualProductsTable extends Migration
             $table->double('qty')->nullable();
             $table->double('total')->nullable();
             $table->string('export_type')->nullable();
-            
+
             $table->foreignIdFor(HsCode::class)->nullable();
             $table->foreignIdFor(Currency::class)->nullable();
             $table->foreignIdFor(Profile::class);

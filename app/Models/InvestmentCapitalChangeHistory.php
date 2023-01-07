@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class InvestmentCapitalChangeHistory extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'applicationHead_id',
         'currency_id',
@@ -15,7 +16,7 @@ class InvestmentCapitalChangeHistory extends Model
         'InvestmentType',
         'ApproveInvestAmountUSD',
         'ApproveInvestAmountMMK',
-        'TotalApproveAmount', 
+        'TotalApproveAmount',
         'cashMMK',
         'cashUSD',
         'machineMMK',

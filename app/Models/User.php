@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -26,7 +25,7 @@ class User extends Authenticatable
         'phone',
         'email',
         'password',
-        'secondary_email'
+        'secondary_email',
     ];
 
     /**
@@ -56,10 +55,10 @@ class User extends Authenticatable
     public function generateCode()
     {
         $code = rand(1000, 9999);
-  
+
         UserCode::updateOrCreate(
-            [ 'user_id' => auth()->user()->id ],
-            [ 'code' => $code ]
+            ['user_id' => auth()->user()->id],
+            ['code' => $code]
         );
 
         return $code;

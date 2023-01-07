@@ -39,7 +39,7 @@ class CreateAppDetailLandLeaseContractsTable extends Migration
             $table->text('DetailAddress')->nullable();
             $table->integer('currency_id')->nullable();
             $table->text('otherRental')->nullable();
-            
+
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('land_id')->references('id')->on('proposal_lands');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');

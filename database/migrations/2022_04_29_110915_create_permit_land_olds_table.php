@@ -19,7 +19,7 @@ class CreatePermitLandOldsTable extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->text('LandName');
             $table->string('TotalAcres')->nullable();
-            $table->foreign('applicationHead_id')->references('id')->on('application_heads');           
+            $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();
         });

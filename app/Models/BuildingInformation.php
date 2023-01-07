@@ -8,13 +8,14 @@ use Illuminate\Database\Eloquent\Model;
 class BuildingInformation extends Model
 {
     use HasFactory;
+
     protected $fillable = [
-    'user_id',
-    'profile_id',
-    'land_id',
-    'qty',
-    'dimension',
-    'unit',
-    'area',
-    'floor'];
+        'user_id',
+        'profile_id',
+        'land_id',
+        'qty',
+        'dimension',
+        'unit',
+        'area',
+        'floor'];
 }

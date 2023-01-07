@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class ParentCompany extends Model
 {
     use HasFactory;
-    protected $fillable=['CompanyName','address','EstablishCountry','ContactName','position','phone','email'];
+
+    protected $fillable = ['CompanyName', 'address', 'EstablishCountry', 'ContactName', 'position', 'phone', 'email'];
 }

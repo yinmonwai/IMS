@@ -9,5 +9,5 @@ class ProposalInvPeriod extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id','profile_id','InvestmentStartDate','InvestmentEndDate','InvYear','InvMonth','InvDay'];
+    protected $fillable = ['user_id', 'profile_id', 'InvestmentStartDate', 'InvestmentEndDate', 'InvYear', 'InvMonth', 'InvDay'];
 }

@@ -8,16 +8,17 @@ use Illuminate\Database\Eloquent\Model;
 class ParentCompanyAmendment extends Model
 {
     use HasFactory;
-    protected $fillable=[
-    'ParentCompanyName',
-    'parentEstablishCountry',
-    'ParentRegistrationNo',
-    'parentAddress',
-    'applicationHead_id',
-    'checkParentCompanyName',
-    'checkParentCompanyRegNo',
-    'checkParentCountry',
-    'checkParentAddress',
+
+    protected $fillable = [
+        'ParentCompanyName',
+        'parentEstablishCountry',
+        'ParentRegistrationNo',
+        'parentAddress',
+        'applicationHead_id',
+        'checkParentCompanyName',
+        'checkParentCompanyRegNo',
+        'checkParentCountry',
+        'checkParentAddress',
     ];
 
     public function country()

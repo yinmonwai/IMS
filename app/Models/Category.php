@@ -11,5 +11,5 @@ class Category extends Model
 
     protected $table = 'categories';
 
-    protected $fillable=['CategoryName', 'CategoryNameMM'];
+    protected $fillable = ['CategoryName', 'CategoryNameMM'];
 }

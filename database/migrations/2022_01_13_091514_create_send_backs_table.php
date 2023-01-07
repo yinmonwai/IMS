@@ -15,7 +15,7 @@ class CreateSendBacksTable extends Migration
     {
         Schema::create('send_backs', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('applicationHead_id'); 
+            $table->unsignedBigInteger('applicationHead_id');
             $table->date('SendBackDate');
             $table->text('SendBackLetterNo');
             $table->text('SendBackComment');

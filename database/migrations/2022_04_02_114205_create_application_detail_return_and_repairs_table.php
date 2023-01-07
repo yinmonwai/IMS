@@ -23,7 +23,7 @@ class CreateApplicationDetailReturnAndRepairsTable extends Migration
             $table->double('ReturnQty')->nullable();
             $table->double('ReturnPrice')->nullable();
             $table->double('ReturnAmount')->nullable();
-            
+
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();

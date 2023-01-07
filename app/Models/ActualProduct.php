@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ActualProduct extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'desc',
         'unit',
@@ -21,10 +22,13 @@ class ActualProduct extends Model
         'profile_id',
     ];
 
-    function hs_code() {
+    public function hs_code()
+    {
         return $this->belongsTo(HsCode::class);
     }
-    function currency() {
+
+    public function currency()
+    {
         return $this->belongsTo(Currency::class);
     }
 }

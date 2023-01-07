@@ -33,7 +33,7 @@ class CreateProposalMachinesTable extends Migration
             $table->integer('IsTaxExempted');
             $table->integer('IsTaxExemptedCO')->nullable();
             $table->integer('machineType_id')->nullable();
-            
+
             $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();
         });

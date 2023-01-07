@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\FirstHsCodeGp;
+use Illuminate\Database\Seeder;
 
 class FirstHsCodeGpSeeder extends Seeder
 {

@@ -25,7 +25,7 @@ class CreateProposalCapitalsTable extends Migration
             $table->double('cashForeign')->nullable();
             $table->double('loanLocal')->nullable();
             $table->double('loanForeign')->nullable();
-        
+
             $table->double('cashMMK')->nullable();
             $table->double('cashUSD')->nullable();
             $table->double('machineMMK')->nullable();
@@ -42,7 +42,7 @@ class CreateProposalCapitalsTable extends Migration
             $table->double('furnitureUSD')->nullable();
             $table->double('intellectualUSD')->nullable();
             $table->double('intellectualMMK')->nullable();
-    
+
             $table->double('cashTotal')->nullable();
             $table->double('machineTotal')->nullable();
             $table->double('vehicleTotal')->nullable();
@@ -51,7 +51,7 @@ class CreateProposalCapitalsTable extends Migration
             $table->double('constructionTotal')->nullable();
             $table->double('furnitureTotal')->nullable();
             $table->double('intellectualTotal')->nullable();
-      
+
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('profile_id')->nullable();
             $table->foreign('user_id')->references('id')->on('users');

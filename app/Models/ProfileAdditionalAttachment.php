@@ -15,6 +15,6 @@ class ProfileAdditionalAttachment extends Model
         'description',
         'file_path',
         'file_size',
-        'group'
+        'group',
     ];
 }

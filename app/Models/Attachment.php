@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Attachment extends Model
 {
     use HasFactory;
-    protected $fillable = ['status_id', 'path','description','FileSize','applicationHead_id'];
+
+    protected $fillable = ['status_id', 'path', 'description', 'FileSize', 'applicationHead_id'];
 }

@@ -9,7 +9,7 @@ class ApplicationDetailLabour extends Model
 {
     use HasFactory;
 
-     protected $fillable=['applicationHead_id','status_id','LabourName','PassportNo','phone','email','nationality_id','DateOfBirth','gender','MaritalStatus','CurrentSalary','currency_id', 'country_id', 'PassportIssueDate','PassportExpireDate','ArrivalDate','StayExpireDate','StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate','EndWorkingDate','position_id', 'workInMyanmar', 'PreviousCompanyName', 'previous_position_id', 'PermitNo', 'PermitDate', 'salary','WorkDuration', 'Graduated', 'ResignStatus','CompanyResignDate','SystemResignDate','MICPermitAttach','MICPermitFileSize', 'CompanyResignAttach','CompanyResignFileSize', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize','SystemResignFileSize','SystemResignAttach','MICPermitResign','MICResignFileSize','CompanyAgreementAttach','CompanyAgreementFileSize', 'PledgeAllegianceAttach', 'PledgeAllegianceFileSize'];
+    protected $fillable = ['applicationHead_id', 'status_id', 'LabourName', 'PassportNo', 'phone', 'email', 'nationality_id', 'DateOfBirth', 'gender', 'MaritalStatus', 'CurrentSalary', 'currency_id', 'country_id', 'PassportIssueDate', 'PassportExpireDate', 'ArrivalDate', 'StayExpireDate', 'StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate', 'EndWorkingDate', 'position_id', 'workInMyanmar', 'PreviousCompanyName', 'previous_position_id', 'PermitNo', 'PermitDate', 'salary', 'WorkDuration', 'Graduated', 'ResignStatus', 'CompanyResignDate', 'SystemResignDate', 'MICPermitAttach', 'MICPermitFileSize', 'CompanyResignAttach', 'CompanyResignFileSize', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize', 'SystemResignFileSize', 'SystemResignAttach', 'MICPermitResign', 'MICResignFileSize', 'CompanyAgreementAttach', 'CompanyAgreementFileSize', 'PledgeAllegianceAttach', 'PledgeAllegianceFileSize'];
 
     public function nationality()
     {
@@ -25,14 +25,14 @@ class ApplicationDetailLabour extends Model
     {
         return $this->belongsTo(Country::class);
     }
-    
+
     public function education()
     {
-        return $this->hasMany(Education::class, "labourDetail_id", "id");
+        return $this->hasMany(Education::class, 'labourDetail_id', 'id');
     }
 
     public function application_head()
     {
-        return $this->belongsTo(ApplicationHead::class,"applicationHead_id",'');
+        return $this->belongsTo(ApplicationHead::class, 'applicationHead_id', '');
     }
 }

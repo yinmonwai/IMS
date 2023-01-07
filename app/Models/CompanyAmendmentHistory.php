@@ -9,8 +9,8 @@ class CompanyAmendmentHistory extends Model
 {
     use HasFactory;
 
-    protected $fillable=[ 
-    'CompanyName',
-    'applicationHead_id',
-    'profile_id'];
+    protected $fillable = [
+        'CompanyName',
+        'applicationHead_id',
+        'profile_id'];
 }

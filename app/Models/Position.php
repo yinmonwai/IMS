@@ -11,8 +11,7 @@ class Position extends Model
 
     protected $table = 'positions';
 
-
     protected $fillable = [
-        'PositionName', 'PositionNameMM'
+        'PositionName', 'PositionNameMM',
     ];
 }

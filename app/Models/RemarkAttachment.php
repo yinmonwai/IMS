@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class RemarkAttachment extends Model
 {
     use HasFactory;
-    protected $fillable=['remark_id','path','description','FileSize'];
 
-    
+    protected $fillable = ['remark_id', 'path', 'description', 'FileSize'];
 }

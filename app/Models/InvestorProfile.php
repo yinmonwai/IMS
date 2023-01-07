@@ -9,5 +9,5 @@ class InvestorProfile extends Model
 {
     use HasFactory;
 
-    protected $fillable=['name', 'phone', 'email', 'nationality_id', 'position','user_id','profile_id'];
+    protected $fillable = ['name', 'phone', 'email', 'nationality_id', 'position', 'user_id', 'profile_id'];
 }

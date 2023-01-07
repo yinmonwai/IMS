@@ -15,9 +15,9 @@ class ApplicationDetailRaw extends Model
     {
         return $this->belongsTo(Country::class, 'country_id', 'id');
     }
-    
+
     public function hs_code()
     {
-        return $this->belongsTo(HsCode::class, 'hsCode_id','id');
+        return $this->belongsTo(HsCode::class, 'hsCode_id', 'id');
     }
 }

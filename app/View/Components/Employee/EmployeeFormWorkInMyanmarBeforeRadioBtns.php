@@ -7,6 +7,7 @@ use Illuminate\View\Component;
 class EmployeeFormWorkInMyanmarBeforeRadioBtns extends Component
 {
     public String $workInMyanmar; // "1" or "0"
+
     public bool $isEdit;
 
     public function __construct($workInMyanmar, $isEdit)
@@ -14,7 +15,6 @@ class EmployeeFormWorkInMyanmarBeforeRadioBtns extends Component
         $this->workInMyanmar = $workInMyanmar;
         $this->isEdit = $isEdit;
     }
-
 
     /**
      * Get the view / contents that represent the component.

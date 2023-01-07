@@ -13,12 +13,11 @@ class Positions extends Migration
      */
     public function up()
     {
-         Schema::create('positions', function (Blueprint $table) {
+        Schema::create('positions', function (Blueprint $table) {
             $table->id();
             $table->text('PositionName');
             $table->text('PositionNameMM');
             $table->timestamps();
-            
         });
     }
 

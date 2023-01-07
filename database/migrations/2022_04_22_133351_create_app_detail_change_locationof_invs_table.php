@@ -48,7 +48,7 @@ class CreateAppDetailChangeLocationofInvsTable extends Migration
             $table->integer('currency_id')->nullable();
             $table->text('rentTypes')->nullable();
             $table->text('otherRental')->nullable();
-            
+
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->foreign('user_id')->references('id')->on('users');
             $table->timestamps();

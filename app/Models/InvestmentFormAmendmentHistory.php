@@ -8,9 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class InvestmentFormAmendmentHistory extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'InvestmentType',
         'applicationHead_id',
-        'profile_id'
+        'profile_id',
     ];
 }

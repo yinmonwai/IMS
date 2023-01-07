@@ -7,10 +7,12 @@ use Illuminate\View\Component;
 class LocalAppointedLabourListModal extends Component
 {
     public $proposalLocalAppointed;
+
     public function __construct($proposalLocalAppointed)
     {
         $this->proposalLocalAppointed = $proposalLocalAppointed;
     }
+
     /**
      * Get the view / contents that represent the component.
      *

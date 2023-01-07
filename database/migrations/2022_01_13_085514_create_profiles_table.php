@@ -21,8 +21,8 @@ class CreateProfilesTable extends Migration
             $table->text('PermitNo')->nullable();
             $table->date('PermitDate')->nullable();
             $table->text('CompanyRegistrationNo')->nullable();
-            $table->date('CompanyRegistrationDate')->nullable()   ;
-            $table->date('CommercialDate')->nullable();     
+            $table->date('CompanyRegistrationDate')->nullable();
+            $table->date('CommercialDate')->nullable();
             $table->unsignedBigInteger('InvestmentType');
             $table->unsignedBigInteger('formOfInvestment')->nullable();
             $table->unsignedBigInteger('companyType_id')->nullable();
@@ -39,7 +39,7 @@ class CreateProfilesTable extends Migration
             $table->text('InvestorPassport')->nullable();
             $table->text('LocalAddress')->nullable();
             $table->text('ForeignAddress')->nullable();
-            
+
             $table->text('ParentOrganizationType')->nullable();
             $table->text('ParentCompanyName')->nullable();
             $table->text('ParentRegistrationNo')->nullable();
@@ -49,20 +49,19 @@ class CreateProfilesTable extends Migration
 
             $table->double('local_sale_ratio')->nullable();
             $table->double('foreign_sale_ratio')->nullable();
-    
+
             $table->unsignedBigInteger('businessActivity_id')->nullable();
             $table->text('BusinessTypeDes')->nullable();
             $table->string('BusinessSystem')->nullable();
             $table->unsignedBigInteger('approved_by')->nullable();
             $table->text('remark')->nullable();
             $table->date('ApproveDate')->nullable();
-            
+
             $table->foreign('parentEstablishCountry')->references('id')->on('countries');
             $table->foreign('InvestorNationality_id')->references('id')->on('nationalities');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('businessActivity_id')->references('id')->on('business_activities');
             $table->timestamps();
-
         });
     }
 

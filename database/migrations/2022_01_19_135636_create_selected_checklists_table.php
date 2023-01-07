@@ -15,9 +15,9 @@ class CreateSelectedChecklistsTable extends Migration
     {
         Schema::create('selected_checklists', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('applicationHead_id'); 
+            $table->unsignedBigInteger('applicationHead_id');
             $table->unsignedBigInteger('app_type_checklist_id');
-            $table->string('isChecked');   
+            $table->string('isChecked');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->foreign('app_type_checklist_id')->references('id')->on('app_type_checklists');
             $table->timestamps();

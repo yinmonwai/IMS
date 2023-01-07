@@ -19,7 +19,7 @@ class CreateApplicationDetailFinishedGoodsTable extends Migration
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('product_id');
             $table->integer('ApplyTimes');
-            $table->string('status_id');  
+            $table->string('status_id');
             $table->double('ExportQty')->nullable();
             $table->double('ExportPrice')->nullable();
             $table->double('ExportAmount')->nullable();

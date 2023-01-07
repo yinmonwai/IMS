@@ -16,9 +16,9 @@ class CreateRemarkAttachmentsTable extends Migration
         Schema::create('remark_attachments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('remark_id');
-            $table->text('path'); 
-            $table->text('description'); 
-            $table->string('FileSize'); 
+            $table->text('path');
+            $table->text('description');
+            $table->string('FileSize');
             $table->foreign('remark_id')->references('id')->on('remarks');
             $table->timestamps();
         });

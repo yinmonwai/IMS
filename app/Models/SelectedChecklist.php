@@ -16,5 +16,3 @@ class SelectedChecklist extends Model
         return $this->belongsTo(AppTypeChecklist::class);
     }
 }
-
-

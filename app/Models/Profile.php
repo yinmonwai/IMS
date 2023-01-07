@@ -17,6 +17,7 @@ class Profile extends Model
     //                     'OfficeAddress','CompanyLogo','CompanyLogoFileSize','investorType','local_sale_ratio','foreign_sale_ratio', 'BusinessTypeDes', 'BusinessSystem', 'phoneNo','emailAddress','status','remark','approved_by','ApproveDate'];
 
     protected $guarded = [];
+
     public function user()
     {
         return $this->hasOne(User::class);
@@ -24,69 +25,84 @@ class Profile extends Model
 
     public function businessActivity()
     {
-        return $this->belongsTo(BusinessActivity::class,'businessActivity_id', 'id');
+        return $this->belongsTo(BusinessActivity::class, 'businessActivity_id', 'id');
     }
 
     public function proposal_plans()
     {
         return $this->hasOne(ProposalEmploymentPlan::class, 'profile_id', 'id');
     }
+
     public function nationality()
     {
         return $this->belongsTo(Nationality::class, 'InvestorNationality_id', 'id');
     }
+
     public function establishCountry()
     {
         return $this->belongsTo(Country::class, 'parentEstablishCountry', 'id');
     }
+
     public function land()
     {
         return $this->hasOne(ProposalLand::class, 'profile_id', 'id');
     }
+
     public function capital()
     {
         return $this->hasOne(ProposalCapital::class, 'profile_id', 'id');
     }
+
     public function share_holder()
     {
         return $this->hasMany(Shareholder::class, 'profile_id', 'id');
     }
+
     public function quarterly_report()
     {
         return $this->hasMany(QuarterlyPeriodReport::class, 'profile_id', 'id');
     }
+
     public function construction_period()
     {
         return $this->hasMany(ConstructionPeriodInformation::class, 'profile_id', 'id');
     }
+
     public function permit_land()
     {
         return $this->hasOne(PermitLand::class, 'profile_id', 'id');
     }
+
     public function other_capital()
     {
         return $this->hasMany(OtherProposalCapital::class, 'profile_id', 'id');
     }
+
     public function investment_type()
     {
         return $this->belongsTo(FormOfInvestment::class, 'InvestmentType', 'id');
     }
+
     public function profile_remark()
     {
         return $this->hasMany(ProfileRemark::class, 'profile_id', 'id');
     }
+
     public function profile_remark_history()
     {
         return $this->hasMany(ProfileRemarkHistory::class, 'profile_id', 'id');
     }
+
     public function capital_brought()
     {
         return $this->hasMany(ForeignCapitalBroughtInfo::class, 'profile_id', 'id');
     }
+
     public function loan()
     {
         return $this->hasMany(LoanInformation::class, 'profile_id', 'id');
     }
+
     public function proposal_inv_period()
     {
         return $this->hasMany(ProposalInvPeriod::class, 'profile_id', 'id');

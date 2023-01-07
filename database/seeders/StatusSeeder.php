@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Status;
 use Illuminate\Support\Facades\DB;
+
 class StatusSeeder extends Seeder
 {
     /**
@@ -44,6 +44,5 @@ class StatusSeeder extends Seeder
         DB::table('status')->insert([
             'name' => 'ReApply',
         ]);
-        
     }
 }

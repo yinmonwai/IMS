@@ -41,7 +41,7 @@ class CreateApplicationDetailAnnualRawForm6sTable extends Migration
             $table->integer('Action')->nullable();
 
             $table->double('ImportQty')->nullable();
-            $table->double('ImportPrice')->nullable(); 
+            $table->double('ImportPrice')->nullable();
             $table->double('ImportAmount')->nullable();
 
             $table->foreign('user_id')->references('id')->on('users');

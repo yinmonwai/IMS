@@ -9,7 +9,7 @@ class ApplicationDetailLabourIncrease extends Model
 {
     use HasFactory;
 
-    protected $fillable=['applicationHead_id','profile_id','position_id','quantity','old_quantity','labourType_id'];
+    protected $fillable = ['applicationHead_id', 'profile_id', 'position_id', 'quantity', 'old_quantity', 'labourType_id'];
 
     public function position()
     {
@@ -18,6 +18,6 @@ class ApplicationDetailLabourIncrease extends Model
 
     public function labourtype()
     {
-        return $this->belongsTo(LabourType::class,'labourType_id');
+        return $this->belongsTo(LabourType::class, 'labourType_id');
     }
 }

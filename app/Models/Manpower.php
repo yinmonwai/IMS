@@ -52,6 +52,6 @@ class Manpower extends Model
         'ProposalLocalTotal',
         'ProposalExpatriateTotal',
         'AppointedLocalTotal',
-        'AppointedExpatriateTotal'
+        'AppointedExpatriateTotal',
     ];
 }

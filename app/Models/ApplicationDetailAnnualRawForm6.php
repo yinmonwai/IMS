@@ -9,7 +9,7 @@ class ApplicationDetailAnnualRawForm6 extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id', 'user_id', 'proposal_id', 'profile_id','status_id','Description','proposalHsCode_id','firstHsCode_id','hsCode_id','Unit','UnitPrice','currency_id','Qty','TotalPrice','country_id','itemType_id','IsTaxExempted','IsTaxExemptedCO','rawType_id','IsProposal','IsAmendProposal','IsActive', 'IsApplying', 'Action', 'ImportQty', 'ImportPrice', 'ImportAmount'];
+    protected $fillable = ['applicationHead_id', 'user_id', 'proposal_id', 'profile_id', 'status_id', 'Description', 'proposalHsCode_id', 'firstHsCode_id', 'hsCode_id', 'Unit', 'UnitPrice', 'currency_id', 'Qty', 'TotalPrice', 'country_id', 'itemType_id', 'IsTaxExempted', 'IsTaxExemptedCO', 'rawType_id', 'IsProposal', 'IsAmendProposal', 'IsActive', 'IsApplying', 'Action', 'ImportQty', 'ImportPrice', 'ImportAmount'];
 
     public function country()
     {
@@ -18,6 +18,6 @@ class ApplicationDetailAnnualRawForm6 extends Model
 
     public function sec_hs_code()
     {
-        return $this->belongsTo(SecHsCodeGp::class, 'hsCode_id','id');
+        return $this->belongsTo(SecHsCodeGp::class, 'hsCode_id', 'id');
     }
 }

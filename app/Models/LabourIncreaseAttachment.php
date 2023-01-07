@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class LabourIncreaseAttachment extends Model
 {
     use HasFactory;
-    protected $fillable=['reason','companyLetterPath','companyLetterFileSize','BODPermitPath','BODPermitFileSize','applicationHead_id','IncreasePermitPath', 'IncreasePermitFileSize'];
+
+    protected $fillable = ['reason', 'companyLetterPath', 'companyLetterFileSize', 'BODPermitPath', 'BODPermitFileSize', 'applicationHead_id', 'IncreasePermitPath', 'IncreasePermitFileSize'];
 }

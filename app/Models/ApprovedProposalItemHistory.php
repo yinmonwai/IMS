@@ -18,11 +18,11 @@ class ApprovedProposalItemHistory extends Model
 
     public function raw_type()
     {
-        return $this->belongsTo(RawType::class, 'rawType_id','id');
+        return $this->belongsTo(RawType::class, 'rawType_id', 'id');
     }
 
     public function sec_hs_code()
     {
-        return $this->belongsTo(SecHsCodeGp::class, 'hsCode_id','id');
+        return $this->belongsTo(SecHsCodeGp::class, 'hsCode_id', 'id');
     }
 }

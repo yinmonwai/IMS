@@ -8,14 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class ParentCompanyAmendmentHistory extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'ParentCompanyName',
         'parentEstablishCountry',
         'ParentRegistrationNo',
         'parentAddress',
         'applicationHead_id',
         'profile_id',
-        ];
+    ];
+
     public function country()
     {
         return $this->belongsTo(Country::class, 'parentEstablishCountry', 'id');

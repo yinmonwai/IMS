@@ -1,24 +1,23 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AmendmentController;
 use App\Http\Controllers\ApplicationDetailLabourIncreaseController;
 use App\Http\Controllers\AppointedLabourOpeningController;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\EmployeeController;
-use App\Http\Controllers\LabourIncreaseOpeningController;
-use App\Http\Controllers\ProposalController;
-use Illuminate\Support\Facades\Artisan;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\AmendmentController;
-use App\Http\Controllers\InspectionController;
-use App\Http\Controllers\FinanceController;
-use App\Http\Controllers\AdminController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\FormController;
-use App\Http\Controllers\SuperAdminController;
-use App\Http\Controllers\ReportingController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InspectionController;
+use App\Http\Controllers\LabourIncreaseOpeningController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\RawController;
+use App\Http\Controllers\ReportingController;
+use App\Http\Controllers\SuperAdminController;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -42,27 +41,24 @@ Route::get('/tt', function () {
 
 Route::get('/clear-route', function () {
     Artisan::call('route:clear');
+
     return 'cleared';
 });
 
 Route::get('/clear-cache', function () {
     Artisan::call('cache:clear');
-    return ("success clear");
+
+    return 'success clear';
 });
-
-
 
 // Route::view('/applyForms', 'applyForms')->name('applyForms');
 
-
-Route::get("/home", [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/applyForms', [HomeController::class, 'applyForms'])->name('applyForms');
 
 Route::view('/', 'main');
 
 //Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home')->middleware('2fa');
-
-
 
 // backend
 Route::post('/imsPaymentRequest', [App\Http\Controllers\PaymentController::class, 'imsPaymentRequest'])->name('imsPaymentRequest');
@@ -70,13 +66,11 @@ Route::post('/imsPaymentRequest', [App\Http\Controllers\PaymentController::class
 // frontend
 Route::post('/imsPaymentResponse', [App\Http\Controllers\PaymentController::class, 'imsPaymentResponse'])->name('imsPaymentResponse');
 
-
 Route::get('/applyMachineTaxException', [App\Http\Controllers\MachineController::class, 'applyMachineTaxException'])->name('applyMachineTaxException');
 Route::get('/applyLabour', [App\Http\Controllers\LabourApplicationController::class, 'applyLabour'])->name('applyLabour');
 
 Route::post('/getKeyGenerate', [App\Http\Controllers\PaymentController::class, 'getKeyGenerate'])->name('getKeyGenerate');
 Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'apiFormShow'])->name('apiFormShow');
-
 
 Route::resource('profile', ProfileController::class);
 Route::controller(ProfileController::class)->group(function () {
@@ -98,12 +92,12 @@ Route::controller(ProfileController::class)->group(function () {
     Route::delete('/delete-landArea', 'deleteLandArea')->name('deleteLandArea');
 
     //shareholder
-    Route::post('shareholder',  'addShareholder')->name('addShareholder');
-    Route::get('/get-shareholder',  'fetchShareholder')->name('getShareholder');
-    Route::delete('/delete-shareholder',  'deleteShareholder')->name('deleteShareholder');
-    Route::get('/detail-shareholder',  'detailShareholder')->name('detailShareholder');
+    Route::post('shareholder', 'addShareholder')->name('addShareholder');
+    Route::get('/get-shareholder', 'fetchShareholder')->name('getShareholder');
+    Route::delete('/delete-shareholder', 'deleteShareholder')->name('deleteShareholder');
+    Route::get('/detail-shareholder', 'detailShareholder')->name('detailShareholder');
 
-    Route::get('/detail-investCom',  'detailInvestCom')->name('detailInvestCom');
+    Route::get('/detail-investCom', 'detailInvestCom')->name('detailInvestCom');
 
     Route::get('/otherCapitalDelete/{capitalId}', 'otherCapitalDelete')->name('otherCapitalDelete');
 
@@ -113,48 +107,47 @@ Route::controller(ProfileController::class)->group(function () {
     Route::delete('/delete-exportCountry', 'deleteExportCountry')->name('deleteExportCountry');
 
     //building info
-    Route::post('buildingInfo',  'addBuildingInfo')->name('addBuildingInfo');
+    Route::post('buildingInfo', 'addBuildingInfo')->name('addBuildingInfo');
     Route::get('/get-buildingInfo', 'fetchBuildingInfo')->name('getBuildingInfo');
     Route::delete('/delete-buildingInfo', 'deleteBuildingInfo')->name('deleteBuildingInfo');
 
     // land info
     Route::get('initialLandInfo', 'initialLandInfo')->name('initialLandInfo');
     Route::post('cancleLandInfo', 'cancleLandInfo')->name('cancleLandInfo');
-    Route::post('addLandInfo',  'addLandInfo')->name('addLandInfo');
-    Route::get('fetchLandInfo',  'fetchLandInfo')->name('fetchLandInfo');
+    Route::post('addLandInfo', 'addLandInfo')->name('addLandInfo');
+    Route::get('fetchLandInfo', 'fetchLandInfo')->name('fetchLandInfo');
     Route::get('viewLandInfo', 'viewLandInfo')->name('viewLandInfo');
     Route::delete('/deleteLandInfo', 'deleteLandInfo')->name('deleteLandInfo');
 
     //jointcompany
-    Route::post('jointCompany',  'addjointComapany')->name('addJointCompany');
-    Route::get('/get-jointCompany',  'fetchJointCompany')->name('getJointCompany');
+    Route::post('jointCompany', 'addjointComapany')->name('addJointCompany');
+    Route::get('/get-jointCompany', 'fetchJointCompany')->name('getJointCompany');
     Route::delete('/delete-jointCom', 'deleteJointCom')->name('deleteJointCompany');
 
     //affiliateCompany
     Route::post('/affiliate', 'addAffiliateCompany')->name('addAffiliateCompany');
-    Route::get('/get-affiliateCompany',  'fetchAffiliateCompany')->name('getAffiliateCompany');
+    Route::get('/get-affiliateCompany', 'fetchAffiliateCompany')->name('getAffiliateCompany');
     Route::delete('/delete-affiliateCom', 'deleteAffiliateCom')->name('deleteAffiliateCom');
 
     //appointed employee
     Route::post('/addAppointedEmployee', 'addAppointedEmployee')->name('addAppointedEmployee');
-    Route::get('/getAppointedEmployee',  'getAppointedEmployee')->name('getAppointedEmployee');
+    Route::get('/getAppointedEmployee', 'getAppointedEmployee')->name('getAppointedEmployee');
     Route::delete('/deleteAppointedEmployee', 'deleteAppointedEmployee')->name('deleteAppointedEmployee');
-    Route::get('/getIndividualEmployee',  'getIndividualEmployee')->name('getIndividualEmployee');
-
+    Route::get('/getIndividualEmployee', 'getIndividualEmployee')->name('getIndividualEmployee');
 
     //loan info
-    Route::post('loanInfo',  'addLoanInfo')->name('addLoanInfo');
-    Route::get('/get-loanInfo',  'fetchLoanInfo')->name('getLoanInfo');
+    Route::post('loanInfo', 'addLoanInfo')->name('addLoanInfo');
+    Route::get('/get-loanInfo', 'fetchLoanInfo')->name('getLoanInfo');
     Route::delete('/delete-loanInfo', 'deleteLoanInfo')->name('deleteLoanInfo');
 
     //foreign capital brought info
-    Route::post('addForeignCapitalBrought',  'addForeignCapitalBrought')->name('addForeignCapitalBrought');
-    Route::get('/getForeignCapitalBrought',  'getForeignCapitalBrought')->name('getForeignCapitalBrought');
+    Route::post('addForeignCapitalBrought', 'addForeignCapitalBrought')->name('addForeignCapitalBrought');
+    Route::get('/getForeignCapitalBrought', 'getForeignCapitalBrought')->name('getForeignCapitalBrought');
     Route::delete('/delForeignCapitalBrought', 'delForeignCapitalBrought')->name('delForeignCapitalBrought');
 
     //constuction period info
     Route::post('constructionInfo', 'addConstructionInfo')->name('addConstructionInfo');
-    Route::get('/get-constructionInfo',  'fetchConstructionInfo')->name('fetchConstructionInfo');
+    Route::get('/get-constructionInfo', 'fetchConstructionInfo')->name('fetchConstructionInfo');
     Route::delete('/delete-constructionInfo', 'deleteConstructionInfo')->name('deleteConstructionInfo');
 
     //form of investment company info
@@ -163,17 +156,17 @@ Route::controller(ProfileController::class)->group(function () {
     Route::delete('/delete-InvestCompany', 'deleteInvestCompany')->name('deleteInvestCompany');
 
     //amend form of investment company info
-    Route::post('amendInvestCompany',  'addAmendInvestCompany')->name('addAmendInvestCompany');
+    Route::post('amendInvestCompany', 'addAmendInvestCompany')->name('addAmendInvestCompany');
     Route::get('/get-InvestCompanyAmend', 'fetchInvestCompanyAmend')->name('getInvestCompanyAmend');
-    Route::delete('/delete-InvestCompanyAmend',  'deleteInvestCompanyAmend')->name('deleteInvestCompanyAmend');
+    Route::delete('/delete-InvestCompanyAmend', 'deleteInvestCompanyAmend')->name('deleteInvestCompanyAmend');
 
     //capital transfer info
-    Route::post('capitalInfo',  'addCapitalInfo')->name('addCapitalInfo');
-    Route::get('/get-capitalInfo',  'fetchCapitalInfo')->name('getCapitalInfo');
+    Route::post('capitalInfo', 'addCapitalInfo')->name('addCapitalInfo');
+    Route::get('/get-capitalInfo', 'fetchCapitalInfo')->name('getCapitalInfo');
     Route::delete('/delete-capitalInfo', 'deleteCapital')->name('deleteCapitalInfo');
 
     //profile
-    Route::get('InvestmentDivision',  'investmentDivision')->name('investmentDivision');
+    Route::get('InvestmentDivision', 'investmentDivision')->name('investmentDivision');
 
     //business zone with region select
     Route::get('BusinessZone', 'fetchBusinessZone')->name('fetchBusinessZone');
@@ -186,7 +179,7 @@ Route::controller(ProfileController::class)->group(function () {
 Route::controller(ProposalController::class)->group(function () {
     //employee
     Route::post('employee', 'addEmployee')->name('employee.add');
-    Route::get('/get-employee',  'fetchEmployee')->name('employee.get');
+    Route::get('/get-employee', 'fetchEmployee')->name('employee.get');
     Route::delete('/delete-employee', 'deleteEmployee')->name('employee.delete');
 
     // maybe extract this into a resource controller
@@ -206,7 +199,6 @@ Route::controller(ProposalController::class)->group(function () {
 
 Auth::routes();
 
-
 Route::get('2fa', [App\Http\Controllers\TwoFAController::class, 'index'])->name('2fa.index');
 Route::post('2fa', [App\Http\Controllers\TwoFAController::class, 'store'])->name('2fa.post');
 Route::get('2fa/reset', [App\Http\Controllers\TwoFAController::class, 'resend'])->name('2fa.resend');
@@ -223,7 +215,6 @@ Route::post('/applyLabour/update/{id}', [App\Http\Controllers\LabourApplicationC
 Route::delete('/applyLabour/delete/{id}', [App\Http\Controllers\LabourApplicationController::class, 'delete'])->name('applyLabour.delete');
 Route::get('/applyLabour/storeAllForm/{id}', [App\Http\Controllers\LabourApplicationController::class, 'storeAllForm'])->name('applyLabour.storeAllForm');
 Route::delete('applyLabour/education/{id}', [App\Http\Controllers\LabourApplicationController::class, 'educationDelete'])->name('education.delete');
-
 
 Route::get('/applyOpeningLabour', [App\Http\Controllers\LabourApplicationController::class, 'applyOpeningLabour'])->name('applyOpeningLabour');
 
@@ -258,14 +249,12 @@ Route::get('/resignLabour', [App\Http\Controllers\AppointedLabourOpeningControll
 // Investor(user)
 // home
 
-
 // Investor (Laboour Detail | Approve/show detail/sendback)
 Route::get('labourApprove/{id}', [App\Http\Controllers\HomeController::class, 'labourApprove'])->name('labourApprove');
 Route::get('labourIncreaseApprove/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseApprove'])->name('labourIncreaseApprove');
 
 Route::get('labourShow/{id}', [App\Http\Controllers\HomeController::class, 'labourShow'])->name('labourShow');
 Route::get('printLabourReply/{id}', [App\Http\Controllers\FormController::class, 'printLabourReply'])->name('labour.print');
-
 
 //labour incrase show home blade
 Route::get('labourSendBack/{id}', [App\Http\Controllers\HomeController::class, 'labourSendBack'])->name('labourSendBack');
@@ -278,7 +267,6 @@ Route::get('/appInvestorAttach/{id}', [App\Http\Controllers\HomeController::clas
 
 //proposal not ajax data
 Route::post('proposal/store', [App\Http\Controllers\ProposalController::class, 'storeEmployee'])->name('proposalStore.employee');
-
 
 Route::get('labourIncreaseShow/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseShow'])->name('labourIncreaseShow');
 Route::get('increaseLabourSendBack/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseSendback'])->name('increaseLabourSendBack');
@@ -366,12 +354,10 @@ Route::get('printMachineReexport/{id}', [App\Http\Controllers\FormController::cl
 Route::get('printMachineReturn/{id}', [App\Http\Controllers\FormController::class, 'printMachineReturn'])->name('machineReturn.print');
 Route::get('printMachineAmend/{id}', [App\Http\Controllers\FormController::class, 'printMachineAmend'])->name('machineAmend.print');
 
-
 Route::get('/printDrawBackTI/{id}', [App\Http\Controllers\FormController::class, 'printDrawBackTI'])->name('drawBack.print');
 Route::get('/printDrawBackTIExport/{id}', [App\Http\Controllers\FormController::class, 'printDrawBackTIExport'])->name('exportDrawBack.print');
 
 Route::get('printRepairAndReturn/{id}', [App\Http\Controllers\FormController::class, 'printRepairAndReturn'])->name('repair.print');
-
 
 // Annual Raw Material with form 6
 Route::get('/applyAnnualRaw/{id}', [App\Http\Controllers\RawController::class, 'applyAnnualRaw'])->name('applyAnnualRaw');
@@ -522,7 +508,7 @@ Route::controller(FinanceController::class)->group(function () {
     Route::get('/searchLand', 'searchLand')->name('searchLand');
 
     // building save with land id
-    Route::post('addBuilding',  'addBuilding')->name('addBuilding');
+    Route::post('addBuilding', 'addBuilding')->name('addBuilding');
     Route::get('/getBuilding', 'getBuilding')->name('getBuilding');
     Route::delete('/deleteBuilding', 'deleteBuilding')->name('deleteBuilding');
 
@@ -555,7 +541,6 @@ Route::controller(FinanceController::class)->group(function () {
     Route::get('fundInfoGet', 'fundInfoGet')->name('fundInfoGet');
     Route::delete('fundDelete', 'fundDelete')->name('fundDelete');
 });
-
 
 Route::controller(HomeController::class)->group(function () {
     //apporval for loan
@@ -664,7 +649,6 @@ Route::controller(AmendmentController::class)->group(function () {
     Route::post('/submitInvoiceAmend', 'submitInvoiceAmend')->name('submitInvoiceAmend');
 });
 
-
 Route::get('/appDetailInvestmentCapitalChange/{id}/{formId}', [App\Http\Controllers\AdminController::class, 'appDetailInvestmentCapitalChange'])->name('appDetailInvestmentCapitalChange');
 
 //construction period renewal
@@ -678,7 +662,6 @@ Route::controller(HomeController::class)->group(function () {
     Route::get('/constructionPeriodRenewApprove/{id}', 'constructionPeriodRenewApprove')->name('constructionPeriodRenewApprove');
 });
 Route::get('/appDetailConstructionPeriodRenew/{id}/{formId}', [App\Http\Controllers\AdminController::class, 'appDetailConstructionPeriodRenew'])->name('appDetailConstructionPeriodRenew');
-
 
 //commercial date
 Route::get('/applyCommercialDate', [App\Http\Controllers\InspectionController::class, 'applyCommercialDate'])->name('applyCommercialDate');
@@ -827,8 +810,8 @@ Route::get('/quarterlyReportAdmin/{id}', [App\Http\Controllers\AdminController::
 Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class, 'showApplication'])->name('showApplication');
 
 // AdminProfile
-Route::get("/adminProfile", function () {
-    return view("admin.adminProfile");
+Route::get('/adminProfile', function () {
+    return view('admin.adminProfile');
 })->name('Admin-Profile');
 
 // Admin application detail
@@ -839,7 +822,6 @@ Route::get('/appDetailLabourAttach/{id}', [App\Http\Controllers\AdminController:
 Route::get('/applicantDetail/{id}', [App\Http\Controllers\AdminController::class, 'applicantDetail'])->name('applicantDetail');
 
 Route::post('/requestPaymentAmend/{id}', [App\Http\Controllers\AdminController::class, 'RequestPaymentAmend'])->name('RequestPaymentAmend');
-
 
 // Admin Item detail
 Route::get('/appDetailMachineForm6/{id}/{formId}', [App\Http\Controllers\AdminController::class, 'appDetailMachineForm6'])->name('appDetailMachineForm6');
@@ -948,8 +930,6 @@ Route::controller(AdminController::class)->group(function () {
 
 //Route::get('/viewProposalItem/{id}/{itemType}', [App\Http\Controllers\AdminController::class, 'viewProposalItem'])->name('viewProposalItem');
 
-
-
 // ajax data
 Route::post('toname', [App\Http\Controllers\AdminController::class, 'toName'])->name('toAdminName');
 
@@ -963,24 +943,23 @@ Route::post('/application/instructionRequest/{id}', [App\Http\Controllers\AdminC
 Route::post('/application/instructionReturn/{id}', [App\Http\Controllers\AdminController::class, 'instructionReturn'])->name('instructionReturn');
 Route::post('/replyLetter/sendTo/{id}', [App\Http\Controllers\AdminController::class, 'replyLetterSendTo'])->name('replyLetterSendTo');
 
-
 Route::controller(SuperAdminController::class)->group(function () {
     // Super admin
     Route::get('/rankCaseOfficerRelation', 'rankCaseOfficerRelation')->name('rankCaseOfficerRelation');
     Route::post('/rankCheck', 'rankCheck')->name('rankCheck');
-    Route::get('/superAdmin/adminManagement',  'adminManagement')->name('adminManagement');
+    Route::get('/superAdmin/adminManagement', 'adminManagement')->name('adminManagement');
     Route::get('/superAdmin/adminManagementCreate/{id}', 'adminManagementCreate')->name('adminManagementCreate');
-    Route::post('/superAdmin/adminCreateEdit',  'adminCreateEdit')->name('adminCreateEdit');
-    Route::get('/superAdmin/adminManagementDelete/{id}',  'adminManagementDelete')->name('adminManagementDelete');
+    Route::post('/superAdmin/adminCreateEdit', 'adminCreateEdit')->name('adminCreateEdit');
+    Route::get('/superAdmin/adminManagementDelete/{id}', 'adminManagementDelete')->name('adminManagementDelete');
     Route::get('/superAdmin/changePassword', 'changePassword')->name('changePassword');
-    Route::post('/superAdmin/changePasswordStore',  'changePasswordStore')->name('changePasswordStore');
+    Route::post('/superAdmin/changePasswordStore', 'changePasswordStore')->name('changePasswordStore');
 
-    Route::get('/superAdmin/formManagement',  'formManagement')->name('formManagement');
+    Route::get('/superAdmin/formManagement', 'formManagement')->name('formManagement');
     Route::get('/superAdmin/formManagementCreate/{id}', 'formManagementCreate')->name('formManagementCreate');
-    Route::post('/superAdmin/formCreateEdit',  'formCreateEdit')->name('formCreateEdit');
+    Route::post('/superAdmin/formCreateEdit', 'formCreateEdit')->name('formCreateEdit');
     Route::get('/superAdmin/formManagementDelete/{id}', 'formManagementDelete')->name('formManagementDelete');
 
-    Route::get('/superAdmin/adminSection',  'adminSection')->name('adminSection');
+    Route::get('/superAdmin/adminSection', 'adminSection')->name('adminSection');
     Route::get('/superAdmin/adminSectionEdit/{id}', 'adminSectionEdit')->name('adminSectionEdit');
     Route::post('/superAdmin/adminSectionStore', 'adminSectionStore')->name('adminSectionStore');
 });
@@ -1114,78 +1093,72 @@ Route::controller(RawController::class)->group(function () {
 /**
  * UI Url (Only for development, delete after backend complete)
  */
-Route::get("/admin/inbox", function () {
-    return view("admin.inbox");
+Route::get('/admin/inbox', function () {
+    return view('admin.inbox');
 });
 
 Route::post('/fetchPhaseIData', [App\Http\Controllers\AdminController::class, 'fetchPhaseIData'])->name('fetchPhaseIData');
 Route::get('/myinoAPI', [App\Http\Controllers\AdminController::class, 'myinoAPI'])->name('myinoAPI');
 
-Route::get("/newreplyletter", function () {
-    return view("newreplyletter");
+Route::get('/newreplyletter', function () {
+    return view('newreplyletter');
 });
 
-Route::get("/replyLetterIncrease", function () {
-    return view("replyLetterIncrease");
+Route::get('/replyLetterIncrease', function () {
+    return view('replyLetterIncrease');
 });
 
 // Reply Letters
-Route::get("/replyProposalAmend", function () {
-    return view("admin.replyLetter.replyProposalAmend");
+Route::get('/replyProposalAmend', function () {
+    return view('admin.replyLetter.replyProposalAmend');
 });
 
-Route::get("/replyLabourTemplate", function () {
-    return view("admin.replyLetter.replyLabourTemplate");
+Route::get('/replyLabourTemplate', function () {
+    return view('admin.replyLetter.replyLabourTemplate');
 });
 
-Route::get("/replyPermitAmend", function () {
-    return view("admin.replyLetter.replyPermitAmend");
+Route::get('/replyPermitAmend', function () {
+    return view('admin.replyLetter.replyPermitAmend');
 });
 
-Route::get("/replyLaboutPrint", function () {
-    return view("admin.Print.replyLaboutPrint");
+Route::get('/replyLaboutPrint', function () {
+    return view('admin.Print.replyLaboutPrint');
 });
 
 //Quarterly Performance Report
-Route::get("/QuarterlyPerformanceReport", function () {
-    return view("QuarterlyPerformanceReport");
+Route::get('/QuarterlyPerformanceReport', function () {
+    return view('QuarterlyPerformanceReport');
 });
 
 // Machienry
-Route::get("/machineryIncreasement", function () {
-    return view("Machinery.machineryIncreasement");
-})->name("machineryIncreasement.home");
+Route::get('/machineryIncreasement', function () {
+    return view('Machinery.machineryIncreasement');
+})->name('machineryIncreasement.home');
 
-Route::get("/machineryIncreasementAdd", function () {
-    return view("Machinery.machineryIncreasementAdd");
-})->name("machineryIncreasement.Add");
+Route::get('/machineryIncreasementAdd', function () {
+    return view('Machinery.machineryIncreasementAdd');
+})->name('machineryIncreasement.Add');
 
-Route::get("/machinery", function () {
-    return view("Machinery.machinery");
+Route::get('/machinery', function () {
+    return view('Machinery.machinery');
 });
 
-Route::get("/machineryImport", function () {
-    return view("Machinery.machineryImport");
-})->name("machinery.import");
+Route::get('/machineryImport', function () {
+    return view('Machinery.machineryImport');
+})->name('machinery.import');
 
-
-
-Route::get("/machineProposalDesign", function () {
-    return view("Machinery.machineryProposal");
+Route::get('/machineProposalDesign', function () {
+    return view('Machinery.machineryProposal');
 });
-
-
 
 // Form15
-Route::get("/form15", function () {
-    return view("form15");
+Route::get('/form15', function () {
+    return view('form15');
 });
 
-
-Route::get("/payment", function () {
-    return view("payment/payment");
+Route::get('/payment', function () {
+    return view('payment/payment');
 })->name('payment');
-
 
 // Blacklist Checker Routes
 Route::get('/check_labour_case', [AdminController::class, 'checkLabourCase'])->name('checkLabourCase');
@@ -1196,20 +1169,19 @@ Route::get('/send_to_check/{id}', [AdminController::class, 'sendToCheck'])->name
 Route::get('/blacklist/{id}/approve', [AdminController::class, 'blacklistApprove'])->name('blacklist.approve');
 Route::post('/blacklsit/{id}/reject', [AdminController::class, 'blacklistReject'])->name('blacklist.reject');
 
-
 // Region, District Dependent Dropdown
 Route::get('/getDistrict', [ProfileController::class, 'getDistrict'])->name('getDistrict');
 Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('getTownship');
 
 Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
 
-
 // ISIC Download
 Route::get('/IsicDownload', function () {
-    $file = public_path() . "/isicCode/ISIC_Code.xlsx";
-    $header = array(
+    $file = public_path().'/isicCode/ISIC_Code.xlsx';
+    $header = [
         'Content-Type: application/xlsx',
-    );
+    ];
+
     return response()->download($file, 'ISIC_Code.xlsx', $header);
 });
 

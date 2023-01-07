@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class QuarterlyPeriodLoan extends Model
 {
     use HasFactory;
-    protected $fillable=[ 
+
+    protected $fillable = [
         'quarterly_report_id',
         'profile_id',
         'quarterly_share_id',
@@ -26,18 +27,20 @@ class QuarterlyPeriodLoan extends Model
         'totalNewDebt',
         'totalDebtExt',
         'totalDebt',
-        ];
+    ];
 
-        public function share_holder()
-        {
-            return $this->belongsTo(QuarterlyReportShareholder::class, 'quarterly_share_id','id');
-        }
-        public function loan_type()
-        {
-            return $this->belongsTo(LoanType::class, 'loanType_id','id');
-        }
-        public function currency()
-        {
-            return $this->belongsTo(Currency::class, 'currency_id','id');
-        }
+    public function share_holder()
+    {
+        return $this->belongsTo(QuarterlyReportShareholder::class, 'quarterly_share_id', 'id');
+    }
+
+    public function loan_type()
+    {
+        return $this->belongsTo(LoanType::class, 'loanType_id', 'id');
+    }
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class, 'currency_id', 'id');
+    }
 }

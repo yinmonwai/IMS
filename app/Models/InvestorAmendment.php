@@ -8,22 +8,23 @@ use Illuminate\Database\Eloquent\Model;
 class InvestorAmendment extends Model
 {
     use HasFactory;
-    protected $fillable=[ 
-    'InvestorName',
-    'InvestorNationality_id',
-    'applicationHead_id',
-    'LocalAddress',
-    'checkInvestorName',
-    'checkNationality',
-    'checkAddress',
-    'ForeignAddress',
-    'InvestorPassport',
-    'NRC',
-    'phoneNo'
+
+    protected $fillable = [
+        'InvestorName',
+        'InvestorNationality_id',
+        'applicationHead_id',
+        'LocalAddress',
+        'checkInvestorName',
+        'checkNationality',
+        'checkAddress',
+        'ForeignAddress',
+        'InvestorPassport',
+        'NRC',
+        'phoneNo',
     ];
+
     public function nationality()
     {
         return $this->belongsTo(Nationality::class, 'InvestorNationality_id', 'id');
     }
- 
 }

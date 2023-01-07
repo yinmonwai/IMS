@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class ConstructionPeriodExtendHistory extends Model
 {
     use HasFactory;
-    protected $fillable=[
+
+    protected $fillable = [
         'ApplyTimes',
         'construction_date_from',
         'construction_date_to',
@@ -16,7 +17,6 @@ class ConstructionPeriodExtendHistory extends Model
         'ConstructionMonth',
         'ConstructionDay',
         'applicationHead_id',
-        'profile_id'
-        ];
-
+        'profile_id',
+    ];
 }

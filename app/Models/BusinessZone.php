@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class BusinessZone extends Model
 {
     use HasFactory;
+
     protected $fillable = ['name',
-    'nameMM','region_id'];
+        'nameMM', 'region_id'];
 
     public function region()
     {

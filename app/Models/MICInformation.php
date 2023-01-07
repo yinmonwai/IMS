@@ -8,15 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class MICInformation extends Model
 {
     use HasFactory;
-    protected $fillable = ['phone', 
-    'fax',
-    'government',
-    'minestry',
-    'address
+
+    protected $fillable = ['phone',
+        'fax',
+        'government',
+        'minestry',
+        'address
     adminPosition',
-    'adminName',
+        'adminName',
     ];
-
 }
-
-

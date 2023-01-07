@@ -14,7 +14,7 @@ class AddTotalForeignRawsWtaxToApprovedProposalRawsTable extends Migration
     public function up()
     {
         Schema::table('approved_proposal_raws', function (Blueprint $table) {
-            $table->double("total_foreign_wtax_raws")->nullable();
+            $table->double('total_foreign_wtax_raws')->nullable();
         });
     }
 
@@ -26,7 +26,7 @@ class AddTotalForeignRawsWtaxToApprovedProposalRawsTable extends Migration
     public function down()
     {
         Schema::table('approved_proposal_raws', function (Blueprint $table) {
-            $table->dropColumn("total_foreign_wtax_raws")->nullable();
+            $table->dropColumn('total_foreign_wtax_raws')->nullable();
         });
     }
 }

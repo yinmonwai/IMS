@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class SaleRatioAmendmentHistory extends Model
 {
     use HasFactory;
-    protected $fillable = [ 
+
+    protected $fillable = [
         'local_sale_ratio',
         'foreign_sale_ratio',
         'applicationHead_id',
         'profile_id',
-        ];
+    ];
 }

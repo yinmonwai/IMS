@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\AppTypeChecklist;
+use Illuminate\Database\Seeder;
 
 class ChecklistSeeder extends Seeder
 {

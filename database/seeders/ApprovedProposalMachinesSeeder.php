@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\ApprovedProposalMachine;
+use Illuminate\Database\Seeder;
 
 class ApprovedProposalMachinesSeeder extends Seeder
 {
@@ -27,7 +27,7 @@ class ApprovedProposalMachinesSeeder extends Seeder
             'IsTaxExempted' => 1,
             'machineType_id' => 3,
         ]);
-        
+
         ApprovedProposalMachine::create([
             'user_id' => 6,
             'Description' => 'Product 2',
@@ -223,6 +223,5 @@ class ApprovedProposalMachinesSeeder extends Seeder
             'IsTaxExempted' => 1,
             'machineType_id' => 3,
         ]);
-
     }
 }

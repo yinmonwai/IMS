@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class SendBack extends Model
 {
     use HasFactory;
-    protected $fillable=['applicationHead_id','SendBackDate','SendBackLetterNo','SendBackComment'];
+
+    protected $fillable = ['applicationHead_id', 'SendBackDate', 'SendBackLetterNo', 'SendBackComment'];
 }

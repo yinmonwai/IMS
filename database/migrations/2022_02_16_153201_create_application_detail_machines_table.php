@@ -18,7 +18,7 @@ class CreateApplicationDetailMachinesTable extends Migration
             $table->unsignedBigInteger('applicationHead_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('proposal_machine_id');
-            $table->string('status_id');  
+            $table->string('status_id');
             $table->double('ImportQty')->nullable();
             $table->double('ImportPrice')->nullable();
             $table->double('ImportAmount')->nullable();

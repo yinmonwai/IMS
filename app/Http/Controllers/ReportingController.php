@@ -2,169 +2,169 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AgricultureOilAndGasProduction;
+use App\Models\AnnualReport;
+use App\Models\AnnualReportLoanInfo;
 use App\Models\AppointedLabourOpening;
 use App\Models\BusinessActivity;
+use App\Models\ConstructionReceipt;
+use App\Models\CostofOperation;
 use App\Models\Country;
 use App\Models\District;
+use App\Models\ElectricityProduction;
+use App\Models\FinancialPosition;
+use App\Models\FiscalYearAnnualEquity;
+use App\Models\HotelTourismReceipt;
+use App\Models\LoanType;
+use App\Models\Manpower;
 use App\Models\Position;
 use App\Models\Profile;
+use App\Models\ProposalAnnualEquity;
 use App\Models\ProposalEmployee;
 use App\Models\QuarterlyPeriodAttachment;
+use App\Models\QuarterlyPeriodCapitalInCash;
+use App\Models\QuarterlyPeriodLoan;
 use App\Models\QuarterlyPeriodReport;
 use App\Models\QuarterlyReportInsurance;
 use App\Models\QuarterlyReportLocalEmployee;
 use App\Models\QuarterlyReportProduct;
 use App\Models\QuarterlyReportShareholder;
 use App\Models\Region;
-use App\Models\Shareholder;
+use App\Models\TotalAnnualEquity;
 use App\Models\Township;
-use Illuminate\Http\Request;
+use App\Models\TypeofBusiness;
 use Auth;
+use File;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use RealRashid\SweetAlert\Facades\Alert;
-use File;
 use Illuminate\Support\Str;
-use App\Models\TypeofBusiness;
-use App\Models\AnnualReport;
-use App\Models\ProposalAnnualEquity;
-use App\Models\FiscalYearAnnualEquity;
-use App\Models\TotalAnnualEquity;
-use App\Models\AnnualReportLoanInfo;
-use App\Models\ConstructionReceipt;
-use App\Models\HotelTourismReceipt;
-use App\Models\CostofOperation;
-use App\Models\AgricultureOilAndGasProduction;
-use App\Models\ElectricityProduction;
-use App\Models\Manpower;
-use App\Models\FinancialPosition;
-use App\Models\LoanType;
-use App\Models\QuarterlyPeriodCapitalInCash;
-use App\Models\QuarterlyPeriodLoan;            
+use RealRashid\SweetAlert\Facades\Alert;
+
 class ReportingController extends Controller
 {
-    public function quarterlyReportList(){
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $quarterlyReport=QuarterlyPeriodReport::where('profile_id',$profile->id) 
-                         ->orderBy('id','desc')->get();
-    
-        return view('quarterlyReportList',compact('quarterlyReport','profile'));
+    public function quarterlyReportList()
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $quarterlyReport = QuarterlyPeriodReport::where('profile_id', $profile->id)
+                         ->orderBy('id', 'desc')->get();
+
+        return view('quarterlyReportList', compact('quarterlyReport', 'profile'));
     }
 
-    public function quarterlyReport(){
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $region=Region::all();
-        $district=District::all();
-        $township=Township::all();
-        $businessType=BusinessActivity::all();
+    public function quarterlyReport()
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $region = Region::all();
+        $district = District::all();
+        $township = Township::all();
+        $businessType = BusinessActivity::all();
         $countries = Country::all();
-        $position=Position::all();
-         //labour_increase_openings
-         $local =DB::table('labour_increase_openings')
-                ->select(DB::raw('SUM(quantity) as qty'))
-                ->where('profile_id',$profile->id)
-                ->where('labourType_id',2)
-                ->where('finish','yes')
-                ->groupBy('labourType_id')
-                ->first();
+        $position = Position::all();
+        //labour_increase_openings
+        $local = DB::table('labour_increase_openings')
+               ->select(DB::raw('SUM(quantity) as qty'))
+               ->where('profile_id', $profile->id)
+               ->where('labourType_id', 2)
+               ->where('finish', 'yes')
+               ->groupBy('labourType_id')
+               ->first();
 
-        $foreign =DB::table('labour_increase_openings')
+        $foreign = DB::table('labour_increase_openings')
                     ->select(DB::raw('SUM(quantity) as qty'))
-                    ->where('profile_id',$profile->id)
-                    ->where('labourType_id',1)
-                    ->where('finish','yes')
+                    ->where('profile_id', $profile->id)
+                    ->where('labourType_id', 1)
+                    ->where('finish', 'yes')
                     ->groupBy('labourType_id')
                     ->first();
     //    dd($foreign);
-       
-        
-        $proposalLocal=ProposalEmployee::where('profile_id',$profile->id)
+
+        $proposalLocal = ProposalEmployee::where('profile_id', $profile->id)
                      ->select(DB::raw('SUM(quantity) as qty'))
-                     ->where('labourType_id',2)
+                     ->where('labourType_id', 2)
                      ->groupBy('labourType_id')->first();
-        
-        $proposalForeign=ProposalEmployee::where('profile_id',$profile->id)
+
+        $proposalForeign = ProposalEmployee::where('profile_id', $profile->id)
                                         ->select(DB::raw('SUM(quantity) as qty'))
-                                        ->where('labourType_id',1)
+                                        ->where('labourType_id', 1)
                                         ->groupBy('labourType_id')->first();
-        
-        $labourIncreaseForeign=DB::table('application_heads as appHead')
+
+        $labourIncreaseForeign = DB::table('application_heads as appHead')
                                     ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                                    ->select( DB::raw('SUM(appIncrese.quantity) as qty'))
-                                    ->where('appHead.profile_id',$profile->id)
-                                    ->where('appIncrese.labourType_id',1)
-                                    ->where('appHead.status_id',9)
+                                    ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+                                    ->where('appHead.profile_id', $profile->id)
+                                    ->where('appIncrese.labourType_id', 1)
+                                    ->where('appHead.status_id', 9)
                                     ->groupBy('appIncrese.labourType_id')
                                     ->first();
-            
+
         //application_heads and  application_detail_labour_increases and labour id=2
-        $labourIncreaseLocal=DB::table('application_heads as appHead')
+        $labourIncreaseLocal = DB::table('application_heads as appHead')
                             ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                            ->select( DB::raw('SUM(appIncrese.quantity) as qty'))
-                            ->where('appHead.profile_id',$profile->id)
-                            ->where('appIncrese.labourType_id',2)
-                            ->where('appHead.status_id',9)
+                            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+                            ->where('appHead.profile_id', $profile->id)
+                            ->where('appIncrese.labourType_id', 2)
+                            ->where('appHead.status_id', 9)
                             ->groupBy('appIncrese.labourType_id')
                             ->first();
-        $detailLabour=DB::table('application_heads as appHead')
+        $detailLabour = DB::table('application_heads as appHead')
                             ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
                             ->select(DB::raw('count(*) as qty'))
-                            ->where('appHead.user_id',$profile->user_id)
-                            ->where('appHead.status_id',9)
-                            ->where('appLabour.ResignStatus','no')
+                            ->where('appHead.user_id', $profile->user_id)
+                            ->where('appHead.status_id', 9)
+                            ->where('appLabour.ResignStatus', 'no')
                             ->first();
 
-        $appointedLabour=AppointedLabourOpening::where('user_id',$profile->user_id)
-                        ->where('finish','yes')
-                        ->where('ResignStatus','no')->count();
-        
-        $finishLabour=0;                
-        if($detailLabour || $appointedLabour){
-            $finishLabour=$detailLabour->qty+$appointedLabour;
-        }
-        
-    
-        if($foreign !=null){
-                    $foreign=$foreign->qty;
-                }else{
-                    $foreign=0;
-                }
-                if($local !=null){
-                    $local=$local->qty;
-                }else{
-                    $local=0;
-                }
-        if($proposalLocal !=null){
-                    $proposalLocal=$proposalLocal->qty;
+        $appointedLabour = AppointedLabourOpening::where('user_id', $profile->user_id)
+                        ->where('finish', 'yes')
+                        ->where('ResignStatus', 'no')->count();
 
-                }else{
-                    $proposalLocal=0;
-                }
-                if($proposalForeign !=null){
-                    $proposalForeign=$proposalForeign->qty;
-                }else{
-                    $proposalForeign=0;
-                }
-        if($labourIncreaseForeign !=null){
-                    $labourIncreaseForeign=$labourIncreaseForeign->qty;
-                }else{
-                    $labourIncreaseForeign=0;
-                }
-                if($labourIncreaseLocal !=null){
-                    $labourIncreaseLocal=$labourIncreaseLocal->qty;
-                }else{
-                    $labourIncreaseLocal=0;
-                }
-        $totalLocalInc=$local+$labourIncreaseLocal;
-        $totalForeignInc=$foreign+$labourIncreaseForeign;
-        $totalForeign=$totalForeignInc  +$proposalForeign;
-        $totalLocal=$totalLocalInc+$proposalLocal;
-            
-        return view('QuarterlyPerformanceReport',compact('profile','region','district','township','businessType','countries','position','totalForeign','totalLocal','finishLabour'));
+        $finishLabour = 0;
+        if ($detailLabour || $appointedLabour) {
+            $finishLabour = $detailLabour->qty + $appointedLabour;
+        }
+
+        if ($foreign != null) {
+            $foreign = $foreign->qty;
+        } else {
+            $foreign = 0;
+        }
+        if ($local != null) {
+            $local = $local->qty;
+        } else {
+            $local = 0;
+        }
+        if ($proposalLocal != null) {
+            $proposalLocal = $proposalLocal->qty;
+        } else {
+            $proposalLocal = 0;
+        }
+        if ($proposalForeign != null) {
+            $proposalForeign = $proposalForeign->qty;
+        } else {
+            $proposalForeign = 0;
+        }
+        if ($labourIncreaseForeign != null) {
+            $labourIncreaseForeign = $labourIncreaseForeign->qty;
+        } else {
+            $labourIncreaseForeign = 0;
+        }
+        if ($labourIncreaseLocal != null) {
+            $labourIncreaseLocal = $labourIncreaseLocal->qty;
+        } else {
+            $labourIncreaseLocal = 0;
+        }
+        $totalLocalInc = $local + $labourIncreaseLocal;
+        $totalForeignInc = $foreign + $labourIncreaseForeign;
+        $totalForeign = $totalForeignInc + $proposalForeign;
+        $totalLocal = $totalLocalInc + $proposalLocal;
+
+        return view('QuarterlyPerformanceReport', compact('profile', 'region', 'district', 'township', 'businessType', 'countries', 'position', 'totalForeign', 'totalLocal', 'finishLabour'));
     }
 
-    public function quarterlyReportShare(Request $request){
+    public function quarterlyReportShare(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'shareHolderName' => 'required',
             'shareRatio' => 'required',
@@ -176,36 +176,37 @@ class ReportingController extends Controller
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
-
         } else {
-            $profile=Profile::where('user_id',Auth::user()->id)->first();
+            $profile = Profile::where('user_id', Auth::user()->id)->first();
             $shareholder = new QuarterlyReportShareholder();
             $shareholder->country_id = $request->input('country');
             $shareholder->name = $request->input('shareHolderName');
             $shareholder->ratio = $request->input('shareRatio');
             $shareholder->profile_id = $profile->id;
             $shareholder->save();
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Success',
             ]);
         }
     }
-    public function updateIndividualShareHolder(Request $request){
+
+    public function updateIndividualShareHolder(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'shareName' => 'required',
             'shareRatio' => 'required',
             'country' => 'required',
-            'share_id' => 'required'
+            'share_id' => 'required',
         ]);
-        
+
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
-
         } else {
             $shareholder = QuarterlyReportShareholder::find($request->share_id);
             $shareholder->update([
@@ -213,7 +214,7 @@ class ReportingController extends Controller
                 'name' => $request->shareName,
                 'ratio' => $request->shareRatio,
             ]);
-          
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Update Success',
@@ -221,38 +222,44 @@ class ReportingController extends Controller
         }
     }
 
-    public function fetchQuarterlyReportShare(){
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $shareholder = QuarterlyReportShareholder::join('countries', 'countries.id', '=', 'quarterly_report_shareholders.country_id' )
-                        ->select('quarterly_report_shareholders.*','countries.CountryName')
-                        ->where('profile_id',$profile->id)
-                        ->where('quarterly_report_id',null)->get();
-        $loanTypes=LoanType::all();
+    public function fetchQuarterlyReportShare()
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $shareholder = QuarterlyReportShareholder::join('countries', 'countries.id', '=', 'quarterly_report_shareholders.country_id')
+                        ->select('quarterly_report_shareholders.*', 'countries.CountryName')
+                        ->where('profile_id', $profile->id)
+                        ->where('quarterly_report_id', null)->get();
+        $loanTypes = LoanType::all();
+
         return response()->json([
             'shareholder' => $shareholder,
-            'loanTypes'=>$loanTypes
+            'loanTypes' => $loanTypes,
         ]);
     }
 
-    public function deleteQuarterlyReportShare(Request $request){
+    public function deleteQuarterlyReportShare(Request $request)
+    {
         $shareholder = QuarterlyReportShareholder::find($request->share_id);
         $shareholder->delete();
+
         return response()->json([
             'status' => 200,
-            'message' => 'Deleted Successfully'
+            'message' => 'Deleted Successfully',
         ]);
     }
 
-    public function getIndividualShareHolder(Request $request){
+    public function getIndividualShareHolder(Request $request)
+    {
         $shareholder = QuarterlyReportShareholder::find($request->share_id);
+
         return response()->json([
             'shareholder' => $shareholder,
         ]);
     }
-    
-    
-    //insurance add 
-    public function quarterlyReportInsurance(Request $request){
+
+    //insurance add
+    public function quarterlyReportInsurance(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'insuranceType' => 'required',
             'insuranceCom' => 'required',
@@ -263,91 +270,102 @@ class ReportingController extends Controller
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
-
         } else {
-            $profile=Profile::where('user_id',Auth::user()->id)->first();
+            $profile = Profile::where('user_id', Auth::user()->id)->first();
             $insurance = new QuarterlyReportInsurance();
             $insurance->insuranceType = $request->input('insuranceType');
             $insurance->insuranceName = $request->input('insuranceCom');
             $insurance->profile_id = $profile->id;
             $insurance->save();
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Success',
             ]);
         }
     }
-    //insurance show 
-    public function fetchQuarterlyReportInsurance(){
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $insurance = QuarterlyReportInsurance::where('profile_id',$profile->id)
-                        ->where('quarterly_report_id',null)->get();
+
+    //insurance show
+    public function fetchQuarterlyReportInsurance()
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $insurance = QuarterlyReportInsurance::where('profile_id', $profile->id)
+                        ->where('quarterly_report_id', null)->get();
+
         return response()->json([
             'insurance' => $insurance,
         ]);
     }
 
     //insurance delete
-    public function deleteQuarterlyReportInsurance(Request $request){
+    public function deleteQuarterlyReportInsurance(Request $request)
+    {
         $insurance = QuarterlyReportInsurance::find($request->insurance_id);
         $insurance->delete();
+
         return response()->json([
             'status' => 200,
-            'message' => 'Deleted Successfully'
+            'message' => 'Deleted Successfully',
         ]);
     }
-    
-      //local emp add 
-      public function quarterlyReportLocalEmp(Request $request){
-        $validator = Validator::make($request->all(), [
-            'position' => 'required',
-            'appointedEmp' => 'required',
-        ]);
-        // dd($request);
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->getMessageBag(),
-            ]);
 
-        } else {
-            $profile=Profile::where('user_id',Auth::user()->id)->first();
-            $localEmp = new QuarterlyReportLocalEmployee();
-            $localEmp->position_id = $request->input('position');
-            $localEmp->appointedQty = $request->input('appointedEmp');
-            $localEmp->profile_id = $profile->id;
-            $localEmp->save();
-            return response()->json([
-                'status' => 200,
-                'message' => 'Success',
-            ]);
-        }
-    }
+      //local emp add
+      public function quarterlyReportLocalEmp(Request $request)
+      {
+          $validator = Validator::make($request->all(), [
+              'position' => 'required',
+              'appointedEmp' => 'required',
+          ]);
+          // dd($request);
+          if ($validator->fails()) {
+              return response()->json([
+                  'status' => 400,
+                  'errors' => $validator->getMessageBag(),
+              ]);
+          } else {
+              $profile = Profile::where('user_id', Auth::user()->id)->first();
+              $localEmp = new QuarterlyReportLocalEmployee();
+              $localEmp->position_id = $request->input('position');
+              $localEmp->appointedQty = $request->input('appointedEmp');
+              $localEmp->profile_id = $profile->id;
+              $localEmp->save();
 
-    //local emp show 
-    public function fetchQuarterlyReportLocalEmp(){
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $localEmp = QuarterlyReportLocalEmployee::join('positions', 'positions.id', '=', 'quarterly_report_local_employees.position_id' )
-                        ->select('quarterly_report_local_employees.*','positions.PositionName')
-                        ->where('profile_id',$profile->id)
-                        ->where('quarterly_report_id',null)->get();
+              return response()->json([
+                  'status' => 200,
+                  'message' => 'Success',
+              ]);
+          }
+      }
+
+    //local emp show
+    public function fetchQuarterlyReportLocalEmp()
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $localEmp = QuarterlyReportLocalEmployee::join('positions', 'positions.id', '=', 'quarterly_report_local_employees.position_id')
+                        ->select('quarterly_report_local_employees.*', 'positions.PositionName')
+                        ->where('profile_id', $profile->id)
+                        ->where('quarterly_report_id', null)->get();
+
         return response()->json([
             'localEmp' => $localEmp,
         ]);
-    } 
-      //local emp delete
-      public function deleteQuarterlyReportLocalEmp(Request $request){
-        $localEmp = QuarterlyReportLocalEmployee::find($request->localEmp_id);
-        $localEmp->delete();
-        return response()->json([
-            'status' => 200,
-            'message' => 'Deleted Successfully'
-        ]);
     }
 
-    //store quarterly product 
-    public function quarterlyReportPrduct(Request $request){
-        
+      //local emp delete
+      public function deleteQuarterlyReportLocalEmp(Request $request)
+      {
+          $localEmp = QuarterlyReportLocalEmployee::find($request->localEmp_id);
+          $localEmp->delete();
+
+          return response()->json([
+              'status' => 200,
+              'message' => 'Deleted Successfully',
+          ]);
+      }
+
+    //store quarterly product
+    public function quarterlyReportPrduct(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'productName' => 'required',
             'brand' => 'required',
@@ -362,18 +380,18 @@ class ReportingController extends Controller
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
-
         } else {
-            $profile=Profile::where('user_id',Auth::user()->id)->first();
+            $profile = Profile::where('user_id', Auth::user()->id)->first();
             QuarterlyReportProduct::create([
-                'profile_id'=>$profile->id,
-                'country_id'=>$request->exportCountry,
-                'product_description'=>$request->productName,
-                'brand'=>$request->brand,
-                'market_type'=>$request->productMarket,
-                'qty'=>$request->productQty,
-                'unitPrice'=>$request->productUnit,
+                'profile_id' => $profile->id,
+                'country_id' => $request->exportCountry,
+                'product_description' => $request->productName,
+                'brand' => $request->brand,
+                'market_type' => $request->productMarket,
+                'qty' => $request->productQty,
+                'unitPrice' => $request->productUnit,
             ]);
+
             return response()->json([
                 'status' => 200,
                 'message' => 'Success',
@@ -382,273 +400,277 @@ class ReportingController extends Controller
     }
 
     //show product quarterly
-    public function fetchQuarterlyReportProduct(){
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-        $product = QuarterlyReportProduct::join('countries', 'countries.id', '=', 'quarterly_report_products.country_id' )
-                        ->select('quarterly_report_products.*','countries.CountryName')
-                        ->where('profile_id',$profile->id)
-                        ->where('quarterly_report_id',null)->get();
+    public function fetchQuarterlyReportProduct()
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $product = QuarterlyReportProduct::join('countries', 'countries.id', '=', 'quarterly_report_products.country_id')
+                        ->select('quarterly_report_products.*', 'countries.CountryName')
+                        ->where('profile_id', $profile->id)
+                        ->where('quarterly_report_id', null)->get();
+
         return response()->json([
             'product' => $product,
         ]);
     }
 
       //product delete
-      public function deleteQuarterlyReportProduct(Request $request){
-        $product = QuarterlyReportProduct::find($request->product_id);
-        $product->delete();
-        return response()->json([
-            'status' => 200,
-            'message' => 'Deleted Successfully'
-        ]);
-    }
+      public function deleteQuarterlyReportProduct(Request $request)
+      {
+          $product = QuarterlyReportProduct::find($request->product_id);
+          $product->delete();
+
+          return response()->json([
+              'status' => 200,
+              'message' => 'Deleted Successfully',
+          ]);
+      }
 
     //store quarterly report
-    public function storeQuarterlyReport(Request $request){
+    public function storeQuarterlyReport(Request $request)
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
 
-        $profile=Profile::where('user_id',Auth::user()->id)->first();
-
-        $oldQuarterly=QuarterlyPeriodReport::where('profile_id',$profile->id)->get();
+        $oldQuarterly = QuarterlyPeriodReport::where('profile_id', $profile->id)->get();
 
         // dd($request->all());
-        $from_date='';
-        $to_date='';
-        $due_date='';
+        $from_date = '';
+        $to_date = '';
+        $due_date = '';
 
-        if($request->quarterlyPeriod == '1'){
-            $from_date=Carbon::now()->format('Y').'-01-01';
-            $to_date=Carbon::now()->format('Y').'-03-31';
-            $due_date=Carbon::now()->format('Y').'-04-30';
-        }else if($request->quarterlyPeriod == '2'){
-            $from_date=Carbon::now()->format('Y').'-04-01';
-            $to_date=Carbon::now()->format('Y').'-06-30';
-            $due_date=Carbon::now()->format('Y').'-07-31';
-        }else if($request->quarterlyPeriod == '3'){
-            $from_date=Carbon::now()->format('Y').'-07-01';
-            $to_date=Carbon::now()->format('Y').'-09-30';
-            $due_date=Carbon::now()->format('Y').'-10-31';
-        }else if($request->quarterlyPeriod == '4'){
-            if(Carbon::now()->format('m') != '12'){
-                $from_date=Carbon::now()->subYear()->format('Y').'-10-01';
-                $to_date=Carbon::now()->subYear()->format('Y').'-12-31';
-                $due_date=Carbon::now()->format('Y').'-01-31'; 
-            }else{
-                $from_date=Carbon::now()->subYear()->format('Y').'-10-01';
-                $to_date=Carbon::now()->subYear()->format('Y').'-12-31';
-                $due_date=Carbon::now()->format('Y').'-01-31'; 
-            } 
+        if ($request->quarterlyPeriod == '1') {
+            $from_date = Carbon::now()->format('Y').'-01-01';
+            $to_date = Carbon::now()->format('Y').'-03-31';
+            $due_date = Carbon::now()->format('Y').'-04-30';
+        } elseif ($request->quarterlyPeriod == '2') {
+            $from_date = Carbon::now()->format('Y').'-04-01';
+            $to_date = Carbon::now()->format('Y').'-06-30';
+            $due_date = Carbon::now()->format('Y').'-07-31';
+        } elseif ($request->quarterlyPeriod == '3') {
+            $from_date = Carbon::now()->format('Y').'-07-01';
+            $to_date = Carbon::now()->format('Y').'-09-30';
+            $due_date = Carbon::now()->format('Y').'-10-31';
+        } elseif ($request->quarterlyPeriod == '4') {
+            if (Carbon::now()->format('m') != '12') {
+                $from_date = Carbon::now()->subYear()->format('Y').'-10-01';
+                $to_date = Carbon::now()->subYear()->format('Y').'-12-31';
+                $due_date = Carbon::now()->format('Y').'-01-31';
+            } else {
+                $from_date = Carbon::now()->subYear()->format('Y').'-10-01';
+                $to_date = Carbon::now()->subYear()->format('Y').'-12-31';
+                $due_date = Carbon::now()->format('Y').'-01-31';
+            }
         }
 
-        if($oldQuarterly->count() > 0){
-            foreach($oldQuarterly as $result){
-                if($result->quarterly_period_from_date == $from_date ){
-                    return redirect('quarterlyReport')->with('error','ရွေးချယ်ထားသော Quarterly Period သည်တင်ထားပြီးသားဖြစ်နေသောကြောင့်ထပ်မံလျှောက်ထား၍မရပါ။');
+        if ($oldQuarterly->count() > 0) {
+            foreach ($oldQuarterly as $result) {
+                if ($result->quarterly_period_from_date == $from_date) {
+                    return redirect('quarterlyReport')->with('error', 'ရွေးချယ်ထားသော Quarterly Period သည်တင်ထားပြီးသားဖြစ်နေသောကြောင့်ထပ်မံလျှောက်ထား၍မရပါ။');
                 }
             }
         }
         // dd($request->all());
-    
-        $quarterlyPeriod=QuarterlyPeriodReport::create([
-        'profile_id'=>$profile->id,
-        'quarterlyPeriod'=>$request->quarterlyPeriod,
-        'quarterly_period_from_date'=>$from_date,
-        'quarterly_period_to_date'=>$to_date,
-        'quarterly_period_due_date'=>$due_date,
-        'CompanyName'=>$request->comName,
-        'PermitNo'=>$request->permitNo,
-        'PermitDate'=>$request->permitDate,
-        'CompanyRegistrationNo'=>$request->comRegNo,
-        'office_region_id'=>$request->officeRegion,
-        'office_district_id'=>$request->officeDistrict,
-        'office_township_id'=>$request->officeTownship,
-        'OfficeAddress'=>$request->officeAddress,
-        'formOfInvestment'=>$request->comFormOfInvest,
-        'businessActivity_id'=>$request->businessType,
-        'CommencementDate'=>$request->commencement,
-        'expected_commence_date'=>$request->expectedCommencement,
-        'landProgress'=>$request->land,
-        'buildingProgress'=>$request->factoryBuilding,
-        'building_progress_date'=>$request->constructionCommence,
-        'machineProgress'=>$request->machinery,
-        'machine_progress_date'=>$request->machCommenceDate,
-     
-        'total_revenue_quarter'=>$request->totalRevenue,
-        'total_value_export_quarter'=>$request->totalExportQuarter,
-        'total_value_import_quarter'=>$request->totalImportQuarter,
-        'value_raw_import_quarter'=>$request->rawImportQuarter,
-        'mic_approve_local_emp'=>$request->localEmpMICApprove,
-        'mic_approve_foreign_emp'=>$request->foreignEmpMICApprove,
-        'appointed_emp'=>$request->appointedForeign
-        ]);
-        
-        $shareHolders=QuarterlyReportShareholder::where('profile_id',$profile->id)
-                                                ->whereNull('quarterly_report_id')->get();
-      
-        foreach($shareHolders as $shareHolder){
-            $currency_id='currencyCapital'.$shareHolder->id;
 
-            $capitalLastQuarter='capitalLastQuarter'.$shareHolder->id;
-            $NonCapitalLastQuarter='NonCapitalLastQuarter'.$shareHolder->id;
-            $retainLastQuarter='retainLastQuarter'.$shareHolder->id;
-            $reserveLastQuarter='reserveLastQuarter'.$shareHolder->id;
-            $totalEquityLastQuarter='totalEquityLastQuarter'.$shareHolder->id;
-            
-            $capital='capital'.$shareHolder->id;
-            $nonCapital='nonCapital'.$shareHolder->id;
-            $retain='retain'.$shareHolder->id;
-            $reserve='reserve'.$shareHolder->id;
-            $equity='equity'.$shareHolder->id;
+        $quarterlyPeriod = QuarterlyPeriodReport::create([
+            'profile_id' => $profile->id,
+            'quarterlyPeriod' => $request->quarterlyPeriod,
+            'quarterly_period_from_date' => $from_date,
+            'quarterly_period_to_date' => $to_date,
+            'quarterly_period_due_date' => $due_date,
+            'CompanyName' => $request->comName,
+            'PermitNo' => $request->permitNo,
+            'PermitDate' => $request->permitDate,
+            'CompanyRegistrationNo' => $request->comRegNo,
+            'office_region_id' => $request->officeRegion,
+            'office_district_id' => $request->officeDistrict,
+            'office_township_id' => $request->officeTownship,
+            'OfficeAddress' => $request->officeAddress,
+            'formOfInvestment' => $request->comFormOfInvest,
+            'businessActivity_id' => $request->businessType,
+            'CommencementDate' => $request->commencement,
+            'expected_commence_date' => $request->expectedCommencement,
+            'landProgress' => $request->land,
+            'buildingProgress' => $request->factoryBuilding,
+            'building_progress_date' => $request->constructionCommence,
+            'machineProgress' => $request->machinery,
+            'machine_progress_date' => $request->machCommenceDate,
+
+            'total_revenue_quarter' => $request->totalRevenue,
+            'total_value_export_quarter' => $request->totalExportQuarter,
+            'total_value_import_quarter' => $request->totalImportQuarter,
+            'value_raw_import_quarter' => $request->rawImportQuarter,
+            'mic_approve_local_emp' => $request->localEmpMICApprove,
+            'mic_approve_foreign_emp' => $request->foreignEmpMICApprove,
+            'appointed_emp' => $request->appointedForeign,
+        ]);
+
+        $shareHolders = QuarterlyReportShareholder::where('profile_id', $profile->id)
+                                                ->whereNull('quarterly_report_id')->get();
+
+        foreach ($shareHolders as $shareHolder) {
+            $currency_id = 'currencyCapital'.$shareHolder->id;
+
+            $capitalLastQuarter = 'capitalLastQuarter'.$shareHolder->id;
+            $NonCapitalLastQuarter = 'NonCapitalLastQuarter'.$shareHolder->id;
+            $retainLastQuarter = 'retainLastQuarter'.$shareHolder->id;
+            $reserveLastQuarter = 'reserveLastQuarter'.$shareHolder->id;
+            $totalEquityLastQuarter = 'totalEquityLastQuarter'.$shareHolder->id;
+
+            $capital = 'capital'.$shareHolder->id;
+            $nonCapital = 'nonCapital'.$shareHolder->id;
+            $retain = 'retain'.$shareHolder->id;
+            $reserve = 'reserve'.$shareHolder->id;
+            $equity = 'equity'.$shareHolder->id;
 
             QuarterlyPeriodCapitalInCash::create([
-                'quarterly_report_id'=>$quarterlyPeriod->id,
-                'profile_id'=>$profile->id,
-                'quarterly_share_id'=>$shareHolder->id,
-                'currency_id'=>$request->$currency_id,
-                'capitalLastQuarter'=>$request->$capitalLastQuarter,
-                'nonCapitalLastQuarter'=>$request->$NonCapitalLastQuarter,
-                'retainLastQuarter'=>$request->$retainLastQuarter,
-                'reserveLastQuarter'=>$request->$reserveLastQuarter,
-                'totalEquityLastQuarter'=>$request->$totalEquityLastQuarter,
-                'capital'=>$request->$capital,
-                'nonCapital'=>$request->$nonCapital,
-                'retain'=>$request->$retain,
-                'reserve'=>$request->$reserve,
-                'equity'=>$request->$equity,
-                'totalCapital'=>$request->$capitalLastQuarter+$request->$capital,
-                'totalNonCapital'=>$request->$NonCapitalLastQuarter+$request->$nonCapital,
-                'totalRetain'=>$request->$retainLastQuarter+$request->$retain,
-                'totalReserve'=>$request->$reserveLastQuarter+$request->$reserve,
-                'totalEquity'=>$request->$totalEquityLastQuarter+$request->$equity,
-            ]);  
-            
-            $currency_loan='currencyLoan'.$shareHolder->id;
-            $loanType_id='loanType'.$shareHolder->id;
+                'quarterly_report_id' => $quarterlyPeriod->id,
+                'profile_id' => $profile->id,
+                'quarterly_share_id' => $shareHolder->id,
+                'currency_id' => $request->$currency_id,
+                'capitalLastQuarter' => $request->$capitalLastQuarter,
+                'nonCapitalLastQuarter' => $request->$NonCapitalLastQuarter,
+                'retainLastQuarter' => $request->$retainLastQuarter,
+                'reserveLastQuarter' => $request->$reserveLastQuarter,
+                'totalEquityLastQuarter' => $request->$totalEquityLastQuarter,
+                'capital' => $request->$capital,
+                'nonCapital' => $request->$nonCapital,
+                'retain' => $request->$retain,
+                'reserve' => $request->$reserve,
+                'equity' => $request->$equity,
+                'totalCapital' => $request->$capitalLastQuarter + $request->$capital,
+                'totalNonCapital' => $request->$NonCapitalLastQuarter + $request->$nonCapital,
+                'totalRetain' => $request->$retainLastQuarter + $request->$retain,
+                'totalReserve' => $request->$reserveLastQuarter + $request->$reserve,
+                'totalEquity' => $request->$totalEquityLastQuarter + $request->$equity,
+            ]);
 
-            $debtInsLast='debtInsLast'.$shareHolder->id;
-            $newDebtLast='newDebtLast'.$shareHolder->id;
-            $debtExtLast='debtExtLast'.$shareHolder->id;
-            $totalDebtLast='totalDebtLast'.$shareHolder->id;
+            $currency_loan = 'currencyLoan'.$shareHolder->id;
+            $loanType_id = 'loanType'.$shareHolder->id;
 
-            $debtIns='debtIns'.$shareHolder->id;
-            $newDebt='newDebt'.$shareHolder->id;
-            $debtExt='debtExt'.$shareHolder->id;
-            $debt='debt'.$shareHolder->id;
-    
+            $debtInsLast = 'debtInsLast'.$shareHolder->id;
+            $newDebtLast = 'newDebtLast'.$shareHolder->id;
+            $debtExtLast = 'debtExtLast'.$shareHolder->id;
+            $totalDebtLast = 'totalDebtLast'.$shareHolder->id;
+
+            $debtIns = 'debtIns'.$shareHolder->id;
+            $newDebt = 'newDebt'.$shareHolder->id;
+            $debtExt = 'debtExt'.$shareHolder->id;
+            $debt = 'debt'.$shareHolder->id;
+
             QuarterlyPeriodLoan::create([
-                'quarterly_report_id'=>$quarterlyPeriod->id,
-                'profile_id'=>$profile->id,
-                'quarterly_share_id'=>$shareHolder->id,
-                'loanType_id'=>$request->$loanType_id,
-                'currency_id'=>$request->$currency_loan,
-                'debtInsLast'=>$request->$debtInsLast,
-                'newDebtLast'=>$request->$newDebtLast,
-                'debtExtLast'=>$request->$debtExtLast,
-                'totalDebtLast'=>$request->$totalDebtLast,
-                'debtIns'=>$request->$debtIns,
-                'newDebt'=>$request->$newDebt,
-                'debtExt'=>$request->$debtExt,
-                'debt'=>$request->$debt,
-                'totalDebtIns'=>$request->$loanType_id + $request->$debtIns, 
-                'totalNewDebt'=>$request->$newDebtLast + $request->$newDebt,
-                'totalDebtExt'=>$request->$debtExtLast + $request->$debtExt,
-                'totalDebt'=>$request->$totalDebtLast + $request->$debt,
+                'quarterly_report_id' => $quarterlyPeriod->id,
+                'profile_id' => $profile->id,
+                'quarterly_share_id' => $shareHolder->id,
+                'loanType_id' => $request->$loanType_id,
+                'currency_id' => $request->$currency_loan,
+                'debtInsLast' => $request->$debtInsLast,
+                'newDebtLast' => $request->$newDebtLast,
+                'debtExtLast' => $request->$debtExtLast,
+                'totalDebtLast' => $request->$totalDebtLast,
+                'debtIns' => $request->$debtIns,
+                'newDebt' => $request->$newDebt,
+                'debtExt' => $request->$debtExt,
+                'debt' => $request->$debt,
+                'totalDebtIns' => $request->$loanType_id + $request->$debtIns,
+                'totalNewDebt' => $request->$newDebtLast + $request->$newDebt,
+                'totalDebtExt' => $request->$debtExtLast + $request->$debtExt,
+                'totalDebt' => $request->$totalDebtLast + $request->$debt,
             ]);
         }
         // for store in quarterly_period_attachments
-        $att1 = NULL;
-        $LastCapitalFileSize = NULL;
-        if($request->file('lastQuarterCapital')){
-            $lastCapital= $request->file('lastQuarterCapital');
-            $lastCapital= $this->storeAttachments($lastCapital);
-            $LastCapitalFileSize=$lastCapital->fileSize;
-            $att1=$lastCapital->attachPath;
+        $att1 = null;
+        $LastCapitalFileSize = null;
+        if ($request->file('lastQuarterCapital')) {
+            $lastCapital = $request->file('lastQuarterCapital');
+            $lastCapital = $this->storeAttachments($lastCapital);
+            $LastCapitalFileSize = $lastCapital->fileSize;
+            $att1 = $lastCapital->attachPath;
         }
-        $this->createAttach($att1,$LastCapitalFileSize,15,$quarterlyPeriod->id);
+        $this->createAttach($att1, $LastCapitalFileSize, 15, $quarterlyPeriod->id);
 
-        $att2 = NULL;
-        $CapitalFileSize = NULL;
-        if($request->file('QuarterCapital')){
-            $capital= $request->file('QuarterCapital');
-            $capital= $this->storeAttachments($capital);
-            $CapitalFileSize=$capital->fileSize;
-            $att2=$capital->attachPath;
+        $att2 = null;
+        $CapitalFileSize = null;
+        if ($request->file('QuarterCapital')) {
+            $capital = $request->file('QuarterCapital');
+            $capital = $this->storeAttachments($capital);
+            $CapitalFileSize = $capital->fileSize;
+            $att2 = $capital->attachPath;
         }
-        $this->createAttach($att2,$CapitalFileSize,16,$quarterlyPeriod->id);
+        $this->createAttach($att2, $CapitalFileSize, 16, $quarterlyPeriod->id);
 
-        $att3 = NULL;
-        $LastNonCapitalFileSize = NULL;
-        if($request->file('lastQuarterNonCapital')){
-            $lastNonCapital= $request->file('lastQuarterNonCapital');
-            $lastNonCapital= $this->storeAttachments($lastNonCapital);
-            $LastNonCapitalFileSize=$lastNonCapital->fileSize;
-            $att3=$lastNonCapital->attachPath;
+        $att3 = null;
+        $LastNonCapitalFileSize = null;
+        if ($request->file('lastQuarterNonCapital')) {
+            $lastNonCapital = $request->file('lastQuarterNonCapital');
+            $lastNonCapital = $this->storeAttachments($lastNonCapital);
+            $LastNonCapitalFileSize = $lastNonCapital->fileSize;
+            $att3 = $lastNonCapital->attachPath;
         }
-        $this->createAttach($att3,$LastNonCapitalFileSize,13,$quarterlyPeriod->id);
+        $this->createAttach($att3, $LastNonCapitalFileSize, 13, $quarterlyPeriod->id);
 
-        $att4 = NULL;
-        $NonCapitalFileSize = NULL;
-        if($request->file('QuarterNonCapital')){
-            $NonCapital= $request->file('QuarterNonCapital');
-            $NonCapital= $this->storeAttachments($NonCapital);
-            $NonCapitalFileSize=$NonCapital->fileSize;
-            $att4=$NonCapital->attachPath;
+        $att4 = null;
+        $NonCapitalFileSize = null;
+        if ($request->file('QuarterNonCapital')) {
+            $NonCapital = $request->file('QuarterNonCapital');
+            $NonCapital = $this->storeAttachments($NonCapital);
+            $NonCapitalFileSize = $NonCapital->fileSize;
+            $att4 = $NonCapital->attachPath;
         }
-        $this->createAttach($att4,$NonCapitalFileSize,14,$quarterlyPeriod->id);
+        $this->createAttach($att4, $NonCapitalFileSize, 14, $quarterlyPeriod->id);
 
-        $att5 = NULL;
-        $lastLocalLoanFileSize = NULL;
-        if($request->file('lastQuarterLocalLoan')){
-            $lastLocalLoan= $request->file('lastQuarterLocalLoan');
-            $lastLocalLoan= $this->storeAttachments($lastLocalLoan);
-            $lastLocalLoanFileSize=$lastLocalLoan->fileSize;
-            $att5=$lastLocalLoan->attachPath;
+        $att5 = null;
+        $lastLocalLoanFileSize = null;
+        if ($request->file('lastQuarterLocalLoan')) {
+            $lastLocalLoan = $request->file('lastQuarterLocalLoan');
+            $lastLocalLoan = $this->storeAttachments($lastLocalLoan);
+            $lastLocalLoanFileSize = $lastLocalLoan->fileSize;
+            $att5 = $lastLocalLoan->attachPath;
         }
-        $this->createAttach($att5,$lastLocalLoanFileSize,17,$quarterlyPeriod->id);
-        
-        $att6 = NULL;
-        $LocalLoanFileSize = NULL;
-        if($request->file('QuarterLocalLoan')){
-            $LocalLoan= $request->file('QuarterLocalLoan');
-            $LocalLoan= $this->storeAttachments($LocalLoan);
-            $LocalLoanFileSize=$LocalLoan->fileSize;
-            $att6=$LocalLoan->attachPath;
-        }
-        $this->createAttach($att6,$LocalLoanFileSize,18,$quarterlyPeriod->id);
+        $this->createAttach($att5, $lastLocalLoanFileSize, 17, $quarterlyPeriod->id);
 
-        $att7 = NULL;
-        $lastForeignLoanFileSize = NULL;
-        if($request->file('lastQuarterForeignLoan')){
-            $lastForeignLoan= $request->file('lastQuarterForeignLoan');
-            $lastForeignLoan= $this->storeAttachments($lastForeignLoan);
-            $lastForeignLoanFileSize=$lastForeignLoan->fileSize;
-            $att7=$lastForeignLoan->attachPath;
+        $att6 = null;
+        $LocalLoanFileSize = null;
+        if ($request->file('QuarterLocalLoan')) {
+            $LocalLoan = $request->file('QuarterLocalLoan');
+            $LocalLoan = $this->storeAttachments($LocalLoan);
+            $LocalLoanFileSize = $LocalLoan->fileSize;
+            $att6 = $LocalLoan->attachPath;
         }
-        $this->createAttach($att7,$lastForeignLoanFileSize,19,$quarterlyPeriod->id);
-        
-        $att8 = NULL;
-        $ForeignLoanFileSize = NULL;
-        if($request->file('QuarterForeignLoan')){
-            $ForeignLoan= $request->file('QuarterForeignLoan');
-            $ForeignLoan= $this->storeAttachments($ForeignLoan);
-            $ForeignLoanFileSize=$ForeignLoan->fileSize;
-            $att8=$ForeignLoan->attachPath;
+        $this->createAttach($att6, $LocalLoanFileSize, 18, $quarterlyPeriod->id);
+
+        $att7 = null;
+        $lastForeignLoanFileSize = null;
+        if ($request->file('lastQuarterForeignLoan')) {
+            $lastForeignLoan = $request->file('lastQuarterForeignLoan');
+            $lastForeignLoan = $this->storeAttachments($lastForeignLoan);
+            $lastForeignLoanFileSize = $lastForeignLoan->fileSize;
+            $att7 = $lastForeignLoan->attachPath;
         }
-        $this->createAttach($att8,$ForeignLoanFileSize,20,$quarterlyPeriod->id);
-        
-        QuarterlyReportInsurance::where('profile_id',$profile->id)
-            ->where('quarterly_report_id',null)
-            ->update(['quarterly_report_id' => $quarterlyPeriod->id]);
-        
-        QuarterlyReportShareholder::where('profile_id',$profile->id)
-            ->where('quarterly_report_id',null)
+        $this->createAttach($att7, $lastForeignLoanFileSize, 19, $quarterlyPeriod->id);
+
+        $att8 = null;
+        $ForeignLoanFileSize = null;
+        if ($request->file('QuarterForeignLoan')) {
+            $ForeignLoan = $request->file('QuarterForeignLoan');
+            $ForeignLoan = $this->storeAttachments($ForeignLoan);
+            $ForeignLoanFileSize = $ForeignLoan->fileSize;
+            $att8 = $ForeignLoan->attachPath;
+        }
+        $this->createAttach($att8, $ForeignLoanFileSize, 20, $quarterlyPeriod->id);
+
+        QuarterlyReportInsurance::where('profile_id', $profile->id)
+            ->where('quarterly_report_id', null)
             ->update(['quarterly_report_id' => $quarterlyPeriod->id]);
 
-        QuarterlyReportLocalEmployee::where('profile_id',$profile->id)
-            ->where('quarterly_report_id',null)
+        QuarterlyReportShareholder::where('profile_id', $profile->id)
+            ->where('quarterly_report_id', null)
             ->update(['quarterly_report_id' => $quarterlyPeriod->id]);
 
-        QuarterlyReportProduct::where('profile_id',$profile->id)
-            ->where('quarterly_report_id',null)
+        QuarterlyReportLocalEmployee::where('profile_id', $profile->id)
+            ->where('quarterly_report_id', null)
+            ->update(['quarterly_report_id' => $quarterlyPeriod->id]);
+
+        QuarterlyReportProduct::where('profile_id', $profile->id)
+            ->where('quarterly_report_id', null)
             ->update(['quarterly_report_id' => $quarterlyPeriod->id]);
 
         Alert::success('Congrats', 'Successfully Created.');
@@ -658,34 +680,37 @@ class ReportingController extends Controller
         return redirect()->route('quarterlyReportList');
     }
 
-    public function showQuarterlyReport($id){
-        $quarterlyReport=QuarterlyPeriodReport::find($id);
-        $region=Region::all();
-        $district=District::all();
-        $township=Township::all();
-        $businessType=BusinessActivity::all();
+    public function showQuarterlyReport($id)
+    {
+        $quarterlyReport = QuarterlyPeriodReport::find($id);
+        $region = Region::all();
+        $district = District::all();
+        $township = Township::all();
+        $businessType = BusinessActivity::all();
         $countries = Country::all();
-        $position=Position::all();
-        return view('QuarterlyPerformanceReport',compact('quarterlyReport','region','district','township','businessType','countries','position'));
+        $position = Position::all();
+
+        return view('QuarterlyPerformanceReport', compact('quarterlyReport', 'region', 'district', 'township', 'businessType', 'countries', 'position'));
     }
 
-    public function annualReportList($value='')
-    {       
+    public function annualReportList($value = '')
+    {
         $reports = AnnualReport::where('user_id', Auth::user()->id)
-                    ->where('profile_id', '!=', NULL)
+                    ->where('profile_id', '!=', null)
                     ->get();
+
         return view('annualReportList', compact('reports'));
     }
 
-    public function createAnnualReport($value='')
+    public function createAnnualReport($value = '')
     {
         $typeOfBusiness = TypeofBusiness::all();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         // firstly pre save Annual report data one time when user create report
         $annualReport = AnnualReport::where('user_id', Auth::user()->id)
-                        ->where('profile_id', NULL)->count();
-        if($annualReport == 0){
+                        ->where('profile_id', null)->count();
+        if ($annualReport == 0) {
             AnnualReport::create(['user_id' => Auth::user()->id]);
             ProposalAnnualEquity::create(['user_id' => Auth::user()->id]);
             FiscalYearAnnualEquity::create(['user_id' => Auth::user()->id]);
@@ -698,31 +723,31 @@ class ReportingController extends Controller
             ElectricityProduction::create(['user_id' => Auth::user()->id]);
             Manpower::create(['user_id' => Auth::user()->id]);
             FinancialPosition::create(['user_id' => Auth::user()->id]);
-        }  
+        }
 
         $annualReport = AnnualReport::where('user_id', Auth::user()->id)
-                        ->where('profile_id', NULL)->first();
+                        ->where('profile_id', null)->first();
         $proposalEquity = ProposalAnnualEquity::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $yearEquity = FiscalYearAnnualEquity::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $totalEquity = TotalAnnualEquity::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $annualLoan = AnnualReportLoanInfo::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $constructionReceipt = ConstructionReceipt::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $hotelReceipt = HotelTourismReceipt::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $costOfOperation = CostofOperation::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
-        $oilAgriculture = AgricultureOilAndGasProduction::where('user_id', Auth::user()->id)->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
+        $oilAgriculture = AgricultureOilAndGasProduction::where('user_id', Auth::user()->id)->where('profile_id', null)->first();
         $electricProduct = ElectricityProduction::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $manPower = Manpower::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
         $financialPosition = FinancialPosition::where('user_id', Auth::user()->id)
-                                ->where('profile_id', NULL)->first();
+                                ->where('profile_id', null)->first();
 
         return view('annualReport', compact('profile', 'typeOfBusiness', 'annualReport', 'proposalEquity', 'yearEquity', 'totalEquity', 'annualLoan', 'constructionReceipt', 'hotelReceipt', 'costOfOperation', 'oilAgriculture', 'electricProduct', 'manPower', 'financialPosition'));
     }
@@ -730,7 +755,7 @@ class ReportingController extends Controller
     public function submitAnnualReport(Request $request)
     {
         AnnualReport::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'InvestorName' => $request->investorName,
                 'businessType_id' => $request->typeOfBusiness,
                 'FromDate' => $request->fromDate,
@@ -787,7 +812,7 @@ class ReportingController extends Controller
                 'Others' => $request->others,
             ]);
         ProposalAnnualEquity::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'PaidUpLocal' => $request->PaidUpLocal,
                 'PaidUpForeignKyat' => $request->PaidUpForeignKyat,
                 'PaidUpForeignUS' => $request->PaidUpForeignUS,
@@ -824,7 +849,7 @@ class ReportingController extends Controller
                 'TotalAmount' => $request->TotalProposalAmount,
             ]);
         FiscalYearAnnualEquity::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'PaidUpLocal' => $request->PaidUpLocal_Y,
                 'PaidUpForeignKyat' => $request->PaidUpForeignKyat_Y,
                 'PaidUpForeignUS' => $request->PaidUpForeignUS_Y,
@@ -861,7 +886,7 @@ class ReportingController extends Controller
                 'TotalAmount' => $request->TotalAmount_Y,
             ]);
         TotalAnnualEquity::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'PaidUpLocal' => $request->PaidUpLocal_T,
                 'PaidUpForeignKyat' => $request->PaidUpForeignKyat_T,
                 'PaidUpForeignUS' => $request->PaidUpForeignUS_T,
@@ -898,22 +923,22 @@ class ReportingController extends Controller
                 'TotalAmount' => $request->TotalAmount_T,
             ]);
         AnnualReportLoanInfo::where('user_id', Auth::user()->id)
-                ->where('profile_id', NULL)->update([
-                'ProposalLoanPrincipal' => $request->ProposalLoanPrincipal,
-                'ProposalLoanInterest' => $request->ProposalLoanInterest,
-                'ProposalForeignPrincipal' => $request->ProposalForeignPrincipal,
-                'ProposalForeignInterest' => $request->ProposalForeignInterest,
-                'FiscalYearLoanPrincipal' => $request->FiscalYearLoanPrincipal,
-                'FiscalYearLoanInterest' => $request->FiscalYearLoanInterest,
-                'FiscalYearForeignPrincipal' => $request->FiscalYearForeignPrincipal,
-                'FiscalYearForeignInterest' => $request->FiscalYearForeignInterest,
-                'DebtLoanPrincipal' => $request->DebtLoanPrincipal,
-                'DebtLoanInterest' => $request->DebtLoanInterest,
-                'DebtForeignPrincipal' => $request->DebtForeignPrincipal,
-                'DebtForeignInterest' => $request->DebtForeignInterest,
-            ]);
+                ->where('profile_id', null)->update([
+                    'ProposalLoanPrincipal' => $request->ProposalLoanPrincipal,
+                    'ProposalLoanInterest' => $request->ProposalLoanInterest,
+                    'ProposalForeignPrincipal' => $request->ProposalForeignPrincipal,
+                    'ProposalForeignInterest' => $request->ProposalForeignInterest,
+                    'FiscalYearLoanPrincipal' => $request->FiscalYearLoanPrincipal,
+                    'FiscalYearLoanInterest' => $request->FiscalYearLoanInterest,
+                    'FiscalYearForeignPrincipal' => $request->FiscalYearForeignPrincipal,
+                    'FiscalYearForeignInterest' => $request->FiscalYearForeignInterest,
+                    'DebtLoanPrincipal' => $request->DebtLoanPrincipal,
+                    'DebtLoanInterest' => $request->DebtLoanInterest,
+                    'DebtForeignPrincipal' => $request->DebtForeignPrincipal,
+                    'DebtForeignInterest' => $request->DebtForeignInterest,
+                ]);
         ConstructionReceipt::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'LastYearStart' => $request->LastYearStart_C,
                 'LastYearEnd' => $request->LastYearEnd_C,
                 'CurrentYearStart' => $request->CurrentYearStart_C,
@@ -949,7 +974,7 @@ class ReportingController extends Controller
                 'EstimatedOthers' => $request->EstimatedOthers_C,
             ]);
         HotelTourismReceipt::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'LastYearStart' => $request->LastYearStart_H,
                 'LastYearEnd' => $request->LastYearEnd_H,
                 'CurrentYearStart' => $request->CurrentYearStart_H,
@@ -973,7 +998,7 @@ class ReportingController extends Controller
                 'EstimatedOthers' => $request->EstimatedOthers_H,
             ]);
         AgricultureOilAndGasProduction::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'LastYearStart' => $request->LastYearStart_AO,
                 'LastYearEnd' => $request->LastYearEnd_AO,
                 'CurrentYearStart' => $request->CurrentYearStart_AO,
@@ -1010,7 +1035,7 @@ class ReportingController extends Controller
                 'EstimatedSaleAmtKyat' => $request->EstimatedSaleAmtKyat,
             ]);
         ElectricityProduction::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'LastYearStart' => $request->LastYearStart_E,
                 'LastYearEnd' => $request->LastYearEnd_E,
                 'CurrentYearStart' => $request->CurrentYearStart_E,
@@ -1068,7 +1093,7 @@ class ReportingController extends Controller
                 'EstimatedAmtOfElecCommercialAmt' => $request->EstimatedAmtOfElecCommercialAmt,
             ]);
         CostofOperation::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'LastYearStart' => $request->LastYearStart_Cost,
                 'LastYearEnd' => $request->LastYearEnd_Cost,
                 'CurrentYearStart' => $request->CurrentYearStart_Cost,
@@ -1233,7 +1258,7 @@ class ReportingController extends Controller
                 'EstimatedTotalUS' => $request->EstimatedTotalUS,
             ]);
         Manpower::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'ExecutiveSalary' => $request->ExecutiveSalary,
                 'ExecutiveProposalLocal' => $request->ExecutiveProposalLocal,
                 'ExecutiveProposalExpatriate' => $request->ExecutiveProposalExpatriate,
@@ -1276,7 +1301,7 @@ class ReportingController extends Controller
                 'AppointedExpatriateTotal' => $request->AppointedExpatriateTotal,
             ]);
         FinancialPosition::where('user_id', Auth::user()->id)
-            ->where('profile_id', NULL)->update([
+            ->where('profile_id', null)->update([
                 'LastYearStart' => $request->LastYearStart_F,
                 'LastYearEnd' => $request->LastYearEnd_F,
                 'CurrentYearStart' => $request->CurrentYearStart_F,
@@ -1325,75 +1350,75 @@ class ReportingController extends Controller
                 'FinancialCurrentTotalUS' => $request->FinancialCurrentTotalUS,
                 'FinancialEstimatedTotalKyat' => $request->FinancialEstimatedTotalKyat,
                 'FinancialEstimatedTotalUS' => $request->FinancialEstimatedTotalUS,
-            ]);    
-        if($request->btnSubmit){
+            ]);
+        if ($request->btnSubmit) {
             $profile = Profile::where('user_id', Auth::user()->id)->first();
             $profile_id = $profile->id;
             AnnualReport::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             ProposalAnnualEquity::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             FiscalYearAnnualEquity::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             TotalAnnualEquity::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             AnnualReportLoanInfo::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             ConstructionReceipt::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             HotelTourismReceipt::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             CostofOperation::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             AgricultureOilAndGasProduction::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             ElectricityProduction::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             Manpower::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
             FinancialPosition::where('user_id', Auth::user()->id)
-                            ->where('profile_id', NULL)
+                            ->where('profile_id', null)
                             ->update(['profile_id' => $profile_id]);
 
-            Alert::success('Your annual report/ve been submited');                
+            Alert::success('Your annual report/ve been submited');
+
             return redirect('annualReportList');
-        }else{
+        } else {
             return redirect('/createAnnualReport');
         }
     }
 
     public function storeAttachments($attach)
     {
-        $path =  public_path() . '/report_attach/';
-        $name =  Str::random(40) . 'report_attach' . time() . '.' . $attach->getClientOriginalExtension();
+        $path = public_path().'/report_attach/';
+        $name = Str::random(40).'report_attach'.time().'.'.$attach->getClientOriginalExtension();
         $attach->move($path, $name);
-        $this->attachPath ='/report_attach/' . $name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3) . ' MB';
-        return $this;
+        $this->attachPath = '/report_attach/'.$name;
+        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
 
+        return $this;
     }
 
-    public function createAttach($path,$filesize,$desc_id,$quarterly_report_id)
+    public function createAttach($path, $filesize, $desc_id, $quarterly_report_id)
     {
-        if($path !=null && $filesize !=null){
+        if ($path != null && $filesize != null) {
             QuarterlyPeriodAttachment::create([
-                'quarterly_report_id'=>$quarterly_report_id,
-                'attach_description_id'=>$desc_id,
-                'path'=>$path,
-                'FileSize'=>$filesize
+                'quarterly_report_id' => $quarterly_report_id,
+                'attach_description_id' => $desc_id,
+                'path' => $path,
+                'FileSize' => $filesize,
             ]);
         }
     }
-       
 }

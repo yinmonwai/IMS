@@ -17,8 +17,8 @@ return [
     |
     */
     'routes' => [
-        'image'     => 'captcha/image',
-        'image_tag' => 'captcha/image_tag'
+        'image' => 'captcha/image',
+        'image_tag' => 'captcha/image_tag',
     ],
 
     /*
@@ -119,7 +119,7 @@ return [
     |
     |
     */
-    'width'  => 180,
+    'width' => 180,
     'height' => 50,
 
     /*

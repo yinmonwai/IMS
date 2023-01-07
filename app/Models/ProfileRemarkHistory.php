@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ProfileRemarkHistory extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'profile_id',
         'status',
@@ -18,10 +19,11 @@ class ProfileRemarkHistory extends Model
 
     public function caseOfficer_name()
     {
-        return $this->hasOne(Admin::class, "id", "submitted_by");
+        return $this->hasOne(Admin::class, 'id', 'submitted_by');
     }
+
     public function section()
     {
-        return $this->hasOne(Section::class, "id", "submitted_section_id");
+        return $this->hasOne(Section::class, 'id', 'submitted_section_id');
     }
 }

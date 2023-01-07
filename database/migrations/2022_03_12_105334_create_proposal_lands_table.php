@@ -44,10 +44,10 @@ class CreateProposalLandsTable extends Migration
             $table->integer('currency_id')->nullable();
             $table->text('rentTypes')->nullable();
             $table->text('otherRental')->nullable();
-            
+
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('profile_id')->nullable();
-            
+
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('profile_id')->references('id')->on('profiles');
             $table->timestamps();

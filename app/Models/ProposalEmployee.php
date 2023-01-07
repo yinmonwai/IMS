@@ -2,27 +2,25 @@
 
 namespace App\Models;
 
+use DB;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use DB;
+
 class ProposalEmployee extends Model
 {
     use HasFactory;
 
-    protected $fillable=['user_id','profile_id','position_id', 'currency_id','quantity','amount','PermittedList','labourType_id'];
+    protected $fillable = ['user_id', 'profile_id', 'position_id', 'currency_id', 'quantity', 'amount', 'PermittedList', 'labourType_id'];
 
     public function position()
     {
         return $this->belongsTo(Position::class, 'position_id', 'id');
     }
 
-    public function scopeProposalLabour($query,$profile_id){
-
+    public function scopeProposalLabour($query, $profile_id)
+    {
         return $query->select(DB::raw('SUM(quantity) as qty,SUM(PermittedList) as list'))
                     ->groupBy('labourType_id')
-                    ->where('profile_id',$profile_id);
-                    
+                    ->where('profile_id', $profile_id);
     }
-      
-
 }

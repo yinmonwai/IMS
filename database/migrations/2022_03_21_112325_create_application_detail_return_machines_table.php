@@ -26,7 +26,7 @@ class CreateApplicationDetailReturnMachinesTable extends Migration
             $table->text('LetterNo')->nullable();
             $table->text('InvoiceNo')->nullable();
             $table->text('SerialNo')->nullable();
-            
+
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('proposal_machine_id')->references('id')->on('approved_proposal_machines');

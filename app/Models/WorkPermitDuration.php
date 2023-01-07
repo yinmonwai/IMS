@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class WorkPermitDuration extends Model
 {
     use HasFactory;
+
     protected $fillable = [
-        'duration'
+        'duration',
     ];
 }

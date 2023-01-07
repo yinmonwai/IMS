@@ -9,7 +9,5 @@ class Education extends Model
 {
     use HasFactory;
 
-    protected $fillable=['labourDetail_id', 'EducationBackground', 'InstitutionName', 'StartDate', 'EndDate'];
-
-    
+    protected $fillable = ['labourDetail_id', 'EducationBackground', 'InstitutionName', 'StartDate', 'EndDate'];
 }

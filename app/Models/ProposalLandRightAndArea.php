@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class ProposalLandRightAndArea extends Model
 {
     use HasFactory;
-    protected $fillable=['leaseStartDate',
+
+    protected $fillable = ['leaseStartDate',
         'leaseEndDate',
         'leaseStartDate',
         'leasePeriod',
@@ -25,24 +26,29 @@ class ProposalLandRightAndArea extends Model
         'rentTypes',
         'otherRental',
         'user_id',
-        'profile_id'
+        'profile_id',
     ];
+
     public function business_zone()
     {
         return $this->belongsTo(BusinessZone::class, 'businessZone_id', 'id');
     }
+
     public function currency()
     {
         return $this->belongsTo(Currency::class, 'currency_id', 'id');
     }
+
     public function land_type()
     {
         return $this->belongsTo(LandType::class, 'landType', 'id');
     }
+
     public function buildings()
     {
         return $this->hasMany(BuildingInformation::class, 'land_id', 'id');
     }
+
     public function owner_type()
     {
         return $this->belongsTo(OwnerType::class, 'OwnerType', 'id');

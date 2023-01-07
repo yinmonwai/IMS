@@ -40,9 +40,9 @@ class CreateApprovedProposalMachinesTable extends Migration
             $table->integer('Action')->nullable();
 
             $table->double('ImportQty')->nullable();
-            $table->double('ImportPrice')->nullable(); 
-            $table->double('ImportAmount')->nullable();          
-            
+            $table->double('ImportPrice')->nullable();
+            $table->double('ImportAmount')->nullable();
+
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->timestamps();

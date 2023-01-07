@@ -13,6 +13,6 @@ class ProfileAttachDescription extends Model
         'name',
         'nameMM',
         'group',
-        'tag_name'
+        'tag_name',
     ];
 }

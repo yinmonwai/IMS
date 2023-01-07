@@ -9,5 +9,5 @@ class AppDetailReinvestmentAmount extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id', 'user_id', 'BudgetYear', 'ReinvestBudgetYear', 'FromDate','ToDate', 'Profit', 'ApprovedYear', 'ApprovedYearFrom', 'ApprovedYearTo', 'TaxIncentiveYear', 'TaxYearFrom', 'TaxYearTo', 'TaxIncentiveProfit', 'ReinvestCurrency', 'TaxCurrency', 'reinvest_tax_exempt'];
+    protected $fillable = ['applicationHead_id', 'user_id', 'BudgetYear', 'ReinvestBudgetYear', 'FromDate', 'ToDate', 'Profit', 'ApprovedYear', 'ApprovedYearFrom', 'ApprovedYearTo', 'TaxIncentiveYear', 'TaxYearFrom', 'TaxYearTo', 'TaxIncentiveProfit', 'ReinvestCurrency', 'TaxCurrency', 'reinvest_tax_exempt'];
 }

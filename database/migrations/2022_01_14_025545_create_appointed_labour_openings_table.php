@@ -15,18 +15,18 @@ class CreateAppointedLabourOpeningsTable extends Migration
     {
         Schema::create('appointed_labour_openings', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id'); 
+            $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('profile_id');
             $table->text('LabourName');
             $table->text('PassportNo');
             $table->text('phone');
             $table->text('email');
-            $table->unsignedBigInteger('nationality_id'); 
+            $table->unsignedBigInteger('nationality_id');
             $table->date('DateOfBirth');
             $table->string('gender');
             $table->string('MartialStatus');
             $table->double('CurrentSalary');
-            $table->unsignedBigInteger('currency_id'); 
+            $table->unsignedBigInteger('currency_id');
             $table->unsignedBigInteger('country_id');
             $table->date('PassportIssueDate')->nullable();
             $table->date('PassportExpireDate')->nullable();
@@ -37,8 +37,8 @@ class CreateAppointedLabourOpeningsTable extends Migration
             $table->text('ForeignAddress')->nullable();
             $table->date('StartWorkingDate')->nullable();
             $table->date('EndWorkingDate')->nullable();
-            $table->unsignedBigInteger('position_id'); 
-            $table->unsignedBigInteger('stayExtension_id')->nullable(); 
+            $table->unsignedBigInteger('position_id');
+            $table->unsignedBigInteger('stayExtension_id')->nullable();
             $table->text('ApproveLetterNo');
             $table->date('ApproveDate');
             $table->string('PermitNo')->nullable();

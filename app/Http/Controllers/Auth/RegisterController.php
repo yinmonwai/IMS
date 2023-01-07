@@ -5,17 +5,15 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Mail\PrimaryEmail;
 use App\Mail\SecondaryEmail;
-use App\Providers\RouteServiceProvider;
+use App\Models\PermitEndorsementType;
 use App\Models\User;
+use App\Providers\RouteServiceProvider;
+use GuzzleHttp\Psr7\Request;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
-use Auth;
-use App\Models\UserCode;
-use Illuminate\Validation\Rules\Password;
-use App\Models\PermitEndorsementType;
-use GuzzleHttp\Psr7\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
@@ -39,7 +37,6 @@ class RegisterController extends Controller
      */
     protected $redirectTo = RouteServiceProvider::twofa;
 
-
     /**
      * Create a new controller instance.
      *
@@ -56,13 +53,13 @@ class RegisterController extends Controller
      * @param  array  $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
-     
     public function showRegistrationForm()
     {
         $permit_types = PermitEndorsementType::where('id', '<>', 18)->get();
+
         return view('auth.register', compact('permit_types'));
     }
-    
+
     protected function validator(array $data)
     {
         return Validator::make($data, [
@@ -71,22 +68,20 @@ class RegisterController extends Controller
             'permit_no' => ['required', 'unique:users,permit_no'],
             'company_name' => ['required'],
             'name' => ['required', 'string', 'max:255'],
-            'phone' => ['required','regex:/^([0-9\s\-\+\(\)]*)$/','min:6'],
+            'phone' => ['required', 'regex:/^([0-9\s\-\+\(\)]*)$/', 'min:6'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => [
                 'required', 'string', 'confirmed',
-                Password::min(8)->letters()->numbers()->mixedCase()->symbols()
+                Password::min(8)->letters()->numbers()->mixedCase()->symbols(),
             ],
-            'captcha' => 'required|captcha'
+            'captcha' => 'required|captcha',
         ]);
     }
 
-
     public function reloadCaptcha()
     {
-        return response()->json(['captcha'=> captcha_img()]);
+        return response()->json(['captcha' => captcha_img()]);
     }
-
 
     /**
      * Create a new user instance after a valid registration.
@@ -96,8 +91,6 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        
-    
         return User::create([
             'registration_no' => $data['registration_no'],
             'permit_type' => $data['permit_type'],
@@ -108,25 +101,20 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'secondary_email' => $data['secondaryemail'],
-            
+
             $primaryemail = $data['email'],
             $secondaryemail = $data['secondaryemail'],
             // dd($secondaryemail);
             $mailData = [
-                'secondaryEmail' => $secondaryemail
+                'secondaryEmail' => $secondaryemail,
             ],
             $mailDataOne = [
-                'primaryEmail' => $primaryemail
+                'primaryEmail' => $primaryemail,
             ],
 
             Mail::to($secondaryemail)->send(new SecondaryEmail($mailData)),
-            Mail::to($primaryemail)->send(new PrimaryEmail($mailDataOne))
+            Mail::to($primaryemail)->send(new PrimaryEmail($mailDataOne)),
 
         ]);
-    
     }
-
-    
-
-
 }

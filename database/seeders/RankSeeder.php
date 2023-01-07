@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Rank;
+use Illuminate\Database\Seeder;
 
 class RankSeeder extends Seeder
 {
@@ -16,42 +16,42 @@ class RankSeeder extends Seeder
     {
         Rank::create([
             'RankName' => 'SuperAdmin',
-            'RankNameMM' => 'SuperAdmin'
+            'RankNameMM' => 'SuperAdmin',
         ]);
 
         Rank::create([
             'RankName' => 'SO',
-            'RankNameMM' => 'တာဝန်ခံ'
+            'RankNameMM' => 'တာဝန်ခံ',
         ]);
 
         Rank::create([
             'RankName' => 'DSO',
-            'RankNameMM' => 'တာဝန်ခံ'
+            'RankNameMM' => 'တာဝန်ခံ',
         ]);
 
         Rank::create([
             'RankName' => 'AD',
-            'RankNameMM' => 'လက်ထောက်ညွှန်ကြားရေးမှူး'
+            'RankNameMM' => 'လက်ထောက်ညွှန်ကြားရေးမှူး',
         ]);
 
         Rank::create([
             'RankName' => 'DD',
-            'RankNameMM' => 'ဒုတိယညွှန်ကြားရေးမှူး'
+            'RankNameMM' => 'ဒုတိယညွှန်ကြားရေးမှူး',
         ]);
 
         Rank::create([
             'RankName' => 'Director',
-            'RankNameMM' => 'ညွှန်ကြားရေးမှူး'
+            'RankNameMM' => 'ညွှန်ကြားရေးမှူး',
         ]);
 
         Rank::create([
             'RankName' => 'DDG',
-            'RankNameMM' => 'ဒု-ညွှန်ချုပ်'
+            'RankNameMM' => 'ဒု-ညွှန်ချုပ်',
         ]);
 
         Rank::create([
             'RankName' => 'DG',
-            'RankNameMM' => 'ညွှန်ချုပ်'
-        ]);         
+            'RankNameMM' => 'ညွှန်ချုပ်',
+        ]);
     }
 }

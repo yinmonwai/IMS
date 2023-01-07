@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Country extends Model
 {
     use HasFactory;
-    protected $fillable=['CountryName','CountryNameMM'];
+
+    protected $fillable = ['CountryName', 'CountryNameMM'];
 }

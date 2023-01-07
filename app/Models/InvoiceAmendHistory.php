@@ -9,5 +9,5 @@ class InvoiceAmendHistory extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id', 'user_id', 'invoice_id', 'status_id', 'InvoiceNo', 'InvoiceDate','Amount', 'Shipment', 'PortOfLoading', 'CountryOfOrigin', 'PortOfDestination', 'ModeOfTransport', 'TermOfPayment', 'Buyer', 'Seller', 'InvoiceAttach', 'FileSize'];
+    protected $fillable = ['applicationHead_id', 'user_id', 'invoice_id', 'status_id', 'InvoiceNo', 'InvoiceDate', 'Amount', 'Shipment', 'PortOfLoading', 'CountryOfOrigin', 'PortOfDestination', 'ModeOfTransport', 'TermOfPayment', 'Buyer', 'Seller', 'InvoiceAttach', 'FileSize'];
 }

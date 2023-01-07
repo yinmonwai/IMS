@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class CompanyAmendment extends Model
 {
     use HasFactory;
-    protected $fillable=[ 
-    'CompanyName',
-    'applicationHead_id',
-    'checkCompanyName'];
+
+    protected $fillable = [
+        'CompanyName',
+        'applicationHead_id',
+        'checkCompanyName'];
 }

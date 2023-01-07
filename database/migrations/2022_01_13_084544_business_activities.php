@@ -21,7 +21,6 @@ class BusinessActivities extends Migration
             $table->unsignedBigInteger('investDiv_id');
             $table->foreign('investDiv_id')->references('id')->on('investment_divisions');
             $table->timestamps();
-     
         });
     }
 

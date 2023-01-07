@@ -16,10 +16,10 @@ class CreateItemAttachesTable extends Migration
         Schema::create('item_attaches', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('applicationHead_id');
-            $table->unsignedBigInteger('status_id')->nullable(); 
-            $table->text('path'); 
-            $table->unsignedBigInteger('attach_description_id'); 
-            $table->string('FileSize');             
+            $table->unsignedBigInteger('status_id')->nullable();
+            $table->text('path');
+            $table->unsignedBigInteger('attach_description_id');
+            $table->string('FileSize');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->timestamps();
         });

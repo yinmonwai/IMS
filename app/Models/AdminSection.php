@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class AdminSection extends Model
 {
     use HasFactory;
-    protected $fillable=['admin_id','section_id'];
 
+    protected $fillable = ['admin_id', 'section_id'];
 }

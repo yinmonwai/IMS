@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class LoanApproval extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'loan_info_id',
         'applicationHead_id',
@@ -35,6 +36,4 @@ class LoanApproval extends Model
     {
         return $this->belongsTo(LoanType::class, 'loanType_id', 'id');
     }
-    
-
 }

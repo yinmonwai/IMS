@@ -13,6 +13,6 @@ class TypeofBusinessAmendHistory extends Model
 
     public function businessActivity()
     {
-        return $this->belongsTo(BusinessActivity::class,'businessActivity_id', 'id');
+        return $this->belongsTo(BusinessActivity::class, 'businessActivity_id', 'id');
     }
 }

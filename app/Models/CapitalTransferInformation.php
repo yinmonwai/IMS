@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class CapitalTransferInformation extends Model
 {
     use HasFactory;
-    protected $fillable=[    
-        'user_id',
-    'profile_id',
-    'TransfereeType',
-    'TransfereeName',
-    'AmountUSD' ];
 
+    protected $fillable = [
+        'user_id',
+        'profile_id',
+        'TransfereeType',
+        'TransfereeName',
+        'AmountUSD'];
 }

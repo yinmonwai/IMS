@@ -16,6 +16,6 @@ class ChangeBuildingofLocationHistory extends Model
         'qty',
         'unit',
         'area',
-        'floor'
+        'floor',
     ];
 }

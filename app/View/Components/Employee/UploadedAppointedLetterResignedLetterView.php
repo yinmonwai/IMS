@@ -7,6 +7,7 @@ use Illuminate\View\Component;
 class UploadedAppointedLetterResignedLetterView extends Component
 {
     public String|null $appointedLetterAttachLink;
+
     public String|null $resignedLetterAttachLink;
 
     public function __construct($appointedLetterAttachLink, $resignedLetterAttachLink)

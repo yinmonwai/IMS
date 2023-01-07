@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class LandType extends Model
 {
     use HasFactory;
+
     protected $fillable = [
-        'name','nameMM'
+        'name', 'nameMM',
     ];
 }

@@ -1,0 +1,6 @@
+{
+    "exclude": [
+        "DOC",
+        "resources"
+    ]
+}

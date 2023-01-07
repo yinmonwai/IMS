@@ -23,7 +23,7 @@ class CreateInvestmentCapitalChangesTable extends Migration
             $table->double('investAmountUSD');
             $table->double('investAmountMMK');
             $table->double('TotalApproveAmount');
-            
+
             $table->integer('check_machine_increase')->nullable();
             $table->integer('check_loan_increase')->nullable();
             $table->double('cashMMK')->nullable();
@@ -55,6 +55,7 @@ class CreateInvestmentCapitalChangesTable extends Migration
             $table->timestamps();
         });
     }
+
     /**
      * Reverse the migrations.
      *

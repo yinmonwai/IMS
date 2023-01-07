@@ -7,20 +7,25 @@ use Illuminate\View\Component;
 class EmployeeFormUploadedAttachments extends Component
 {
     public String $passportCopyAttachLink;
+
     public String $degreeCertificateAttachLink;
+
     public String $notryAttachLink;
+
     public String $labourPhotoAttachLink;
+
     public String $companyAgreementAttachLink;
+
     public String $pledgeAllegianceAttachLink;
 
-    public function __construct($passportCopyAttachLink, $degreeCertificateAttachLink, $notryAttachLink, $labourPhotoAttachLink,$companyAgreementAttachLink,$pledgeAllegianceAttachLink)
+    public function __construct($passportCopyAttachLink, $degreeCertificateAttachLink, $notryAttachLink, $labourPhotoAttachLink, $companyAgreementAttachLink, $pledgeAllegianceAttachLink)
     {
         $this->passportCopyAttachLink = $passportCopyAttachLink;
-        $this->degreeCertificateAttachLink =  $degreeCertificateAttachLink;
+        $this->degreeCertificateAttachLink = $degreeCertificateAttachLink;
         $this->notryAttachLink = $notryAttachLink;
-        $this->labourPhotoAttachLink =  $labourPhotoAttachLink;
-        $this->companyAgreementAttachLink =  $companyAgreementAttachLink;
-        $this->pledgeAllegianceAttachLink =  $pledgeAllegianceAttachLink;
+        $this->labourPhotoAttachLink = $labourPhotoAttachLink;
+        $this->companyAgreementAttachLink = $companyAgreementAttachLink;
+        $this->pledgeAllegianceAttachLink = $pledgeAllegianceAttachLink;
     }
 
     /**

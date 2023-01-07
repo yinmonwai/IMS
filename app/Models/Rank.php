@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Rank extends Model
 {
     use HasFactory;
-    protected $fillable=['name', 'IsCaseAssignmentOfficer', 'IsCaseOfficer'];
+
+    protected $fillable = ['name', 'IsCaseAssignmentOfficer', 'IsCaseOfficer'];
 }

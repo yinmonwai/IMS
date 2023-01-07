@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class ChangeLocationofInvAmendHistory extends Model
 {
     use HasFactory;
-    
-    protected $fillable=[
+
+    protected $fillable = [
         'applicationHead_id',
         'user_id',
         'land_id',
@@ -18,7 +18,7 @@ class ChangeLocationofInvAmendHistory extends Model
         'leaseEndDate',
         'leasePeriod',
         'OwnerType',
-        'Name', 
+        'Name',
         'NRC',
         'phone',
         'email',

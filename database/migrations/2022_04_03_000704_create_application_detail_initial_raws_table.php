@@ -36,8 +36,8 @@ class CreateApplicationDetailInitialRawsTable extends Migration
             $table->integer('rawType_id')->nullable();
             $table->integer('IsActive')->nullable();
 
-            $table->double('ImportQty')->nullable();            
-            
+            $table->double('ImportQty')->nullable();
+
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('applicationHead_id')->references('id')->on('application_heads');
             $table->timestamps();

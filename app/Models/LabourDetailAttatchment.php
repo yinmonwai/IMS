@@ -11,6 +11,5 @@ class LabourDetailAttatchment extends Model
 
     // protected $fillable=['labourDetail_id', 'PassportCopyAttach', 'CertificateAttach', 'PermitAttach', 'AirTicketAttach', 'LabourPhotoAttach', 'LabourSignAttach', 'FileSize'];
 
-    protected $fillable=['labourDetail_id', 'FilePath','description','FileSize'];
-
+    protected $fillable = ['labourDetail_id', 'FilePath', 'description', 'FileSize'];
 }

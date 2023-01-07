@@ -15,18 +15,18 @@ class CreateApplicationDetailLaboursTable extends Migration
     {
         Schema::create('application_detail_labours', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('applicationHead_id'); 
-            $table->string('status_id');           
+            $table->unsignedBigInteger('applicationHead_id');
+            $table->string('status_id');
             $table->text('LabourName');
             $table->text('PassportNo');
             $table->text('phone');
             $table->text('email');
-            $table->string('nationality_id'); 
+            $table->string('nationality_id');
             $table->date('DateOfBirth');
             $table->string('gender');
             $table->string('MaritalStatus');
             $table->string('CurrentSalary');
-            $table->string('currency_id'); 
+            $table->string('currency_id');
             $table->string('country_id');
             $table->date('PassportIssueDate');
             $table->date('PassportExpireDate');
@@ -37,7 +37,7 @@ class CreateApplicationDetailLaboursTable extends Migration
             $table->text('ForeignAddress');
             $table->date('StartWorkingDate');
             $table->date('EndWorkingDate');
-            $table->unsignedBigInteger('position_id')->nullable(); 
+            $table->unsignedBigInteger('position_id')->nullable();
 
             $table->string('workInMyanmar')->nullable();
             $table->text('PreviousCompanyName')->nullable();
@@ -50,8 +50,7 @@ class CreateApplicationDetailLaboursTable extends Migration
             $table->enum('ResignStatus', ['yes', 'no']);
             $table->date('CompanyResignDate')->nullable();
             $table->date('SystemResignDate')->nullable();
-            
-    
+
             $table->text('SystemResignAttach')->nullable();
             $table->string('SystemResignFileSize')->nullable();
             $table->text('MICPermitResign')->nullable();
@@ -70,7 +69,7 @@ class CreateApplicationDetailLaboursTable extends Migration
             $table->string('NotryFileSize');
             $table->text('LabourPhotoAttach');
             $table->string('LabourPhotoFileSize');
-             
+
             $table->text('CompanyAgreementAttach')->nullable();
             $table->string('CompanyAgreementFileSize')->nullable();
 

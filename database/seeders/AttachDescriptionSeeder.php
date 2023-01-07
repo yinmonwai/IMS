@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\AttachDescription;
+use Illuminate\Database\Seeder;
 
 class AttachDescriptionSeeder extends Seeder
 {

@@ -13,7 +13,7 @@ class Status extends Migration
      */
     public function up()
     {
-         Schema::create('status', function (Blueprint $table) {
+        Schema::create('status', function (Blueprint $table) {
             $table->id();
             $table->text('name');
             $table->timestamps();
