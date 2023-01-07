@@ -2651,7 +2651,7 @@
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">နှစ်
                                                                     </span><span class="eng">Year</span></label>
-                                                                <input id="leasePeriod_year" type="number"
+                                                                <input id="leasePeriod_year" type="number" min="0"
                                                                        class="form-control mt-2" name="leasePeriod_year"
                                                                        onchange="calculateLandLeasePeriod()">
                                                             </fieldset>
@@ -2660,7 +2660,7 @@
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">လ
                                                                     </span><span class="eng">Month</span></label>
-                                                                <input id="leasePeriod_month" type="number"
+                                                                <input id="leasePeriod_month" type="number" min="0"
                                                                        class="form-control mt-2"
                                                                        name="leasePeriod_month"
                                                                        onchange="calculateLandLeasePeriod()">
@@ -2670,7 +2670,7 @@
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">ရက်
                                                                     </span><span class="eng">Day</span></label>
-                                                                <input id="leasePeriod_date" type="number"
+                                                                <input id="leasePeriod_date" type="number" min="0"
                                                                        class="form-control mt-2" name="leasePeriod_date"
                                                                        onchange="calculateLandLeasePeriod()">
                                                                 <input id="land_rent_land_id" type="hidden"
