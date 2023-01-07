@@ -1160,7 +1160,7 @@
                                                  class="dataTables_wrapper form-inline dt-bootstrap no-footer">
                                                 <div class="row">
                                                     <div class="col-sm-12">
-                                                        <table id="DirectorTbl" class="table-bordered nowrap table"
+                                                        <table id="DirectorTbl" class="table-bordered nowrap table text-center"
                                                                style="width: 100%; overflow-x: scroll;">
                                                             <thead>
                                                                 <tr>
