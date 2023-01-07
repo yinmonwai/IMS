@@ -5789,7 +5789,7 @@
                                 <label class="mb-2"><span class="mm"> ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ </span><span
                                           class="eng"> Incorporated Country </span></label>
                                 <select class="form-control affiliateCountry fellow_search" name="affiliateCountry">
-                                    <option>Select</option>
+                                    <option value="">Select</option>
                                     @foreach ($countries as $result)
                                         <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
                                     @endforeach

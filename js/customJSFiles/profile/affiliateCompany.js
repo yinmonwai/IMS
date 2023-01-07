@@ -36,6 +36,7 @@ $(document).ready(function () {
                             $('#errorAffiliate').html("");
                             alert(response.message);
                             $('#fellowInvestCom').modal("hide");
+                            $('.affiliateCountry').val("").trigger('change');
                             $('#fellowInvestCom').find("input").val("");
                             fetchAffiliateCompany();
                             
