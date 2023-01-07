@@ -6306,13 +6306,12 @@
                 </div>
                 <div class="modal-body row">
                     <div id="errorBuilding">
-                        
                     </div>
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
                             <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="eng">Building
                                     Quantity</span></label>
-                            <input type="number" min="0" step="any"
+                            <input type="number" min="1" step="any"
                                    class="form-control buildingInfoQty">
                         </fieldset>
                     </div>
@@ -6320,7 +6319,7 @@
                         <fieldset class="form-group">
                             <label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="eng">Dimensions
                                     (layers)</span></label>
-                            <input type="number" class="form-control buildingInfoFloor">
+                            <input type="number" min="0" class="form-control buildingInfoFloor">
                         </fieldset>
                     </div>
                     <div class="col-6 form-group mt-3">
