@@ -1853,13 +1853,16 @@
                                                     aria-label="Close"></button>
                                         </div>
                                         <form class="modal-body">
+                                            <div id="otherItemError">
+
+                                            </div>
                                             <div class="row mt-2">
                                                 <div class="col-12">
                                                     <fieldset class="form-group">
                                                         <label><span class="mm">ပစ္စည်းအမည်
                                                             </span><span class="eng">Item name</span>
                                                         </label>
-                                                        <input id="other_item_dscp" class="form-control mt-2">
+                                                        <input id="other_item_dscp" class="form-control mt-2" required>
                                                     </fieldset>
                                                 </div>
                                             </div>
@@ -1869,7 +1872,7 @@
                                                         <label><span class="mm">မြန်မာကျပ်ငွေ
                                                             </span><span class="eng">Myanmar Kyats</span>
                                                         </label>
-                                                        <input id="other_item_mmk" class="form-control mmk mt-2">
+                                                        <input id="other_item_mmk" class="form-control mmk mt-2" required>
                                                     </fieldset>
                                                 </div>
                                                 <div class="col-6">
@@ -1877,7 +1880,7 @@
                                                         <label><span class="mm">အမေရိကန်ဒေါ်လာ
                                                             </span><span class="eng">Total USD</span>
                                                         </label>
-                                                        <input id="other_item_usd" class="form-control usd mt-2">
+                                                        <input id="other_item_usd" class="form-control usd mt-2" required>
                                                     </fieldset>
                                                 </div>
                                             </div>
@@ -1886,7 +1889,7 @@
                                             <button type="button" class="btn btn-secondary"
                                                     data-bs-dismiss="modal">Close</button>
                                             <button id="saveItemBtn" type="button" class="btn btn-primary"
-                                                    onclick="addCapitalOther()" data-bs-dismiss="modal">Save</button>
+                                                    onclick="addCapitalOther()">Save</button>
                                         </div>
                                     </div>
                                 </div>
@@ -8706,7 +8709,30 @@
         const otherCapital = document.getElementById("otherCapital");
 
         function addCapitalOther() {
-            $('#other_items').after(
+
+            let itemName = $('#other_item_dscp').val();
+            let mmk = $('#other_item_mmk').val();
+            let usd = $('#other_item_usd').val();
+            if (itemName == '' && mmk == '' && usd == '') {
+                $('#other_item_modal').modal('show');
+                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError ul').append('<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+            }else if(itemName == ''){
+                $('#other_item_modal').modal('show');
+                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError ul').append('<li>Item name is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+            }else if (mmk == '') {
+                $('#other_item_modal').modal('show');
+                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError ul').append('<li>Myanmar kyat is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+            }else if (usd == '') {
+                $('#other_item_modal').modal('show');
+                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError ul').append('<li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+            }else{
+                $('#otherItemError').html('');
+                $('#other_item_modal').modal('hide');
+                $('#other_items').after(
                 `<tr id='dynamic-attach-input-${i}'>
                     <td><input class="form-control text-center" readonly name="otherDescription[]"  value="${document.getElementById('other_item_dscp').value}"> </td>
                     <td><input class="form-control" readonly value="${document.getElementById('other_item_mmk').value}" min="0" value="33" name="otherMMK[]" ></td>
@@ -8716,31 +8742,33 @@
                     </td>
                 </tr>`);
 
-            i++;
+                i++;
 
 
-            // Auto Add Investment Item Value When User Click Other Button and Enter Value (Investment Capital)
-            $('.mmk').on('input', function() {
-                var totalMMK = 0;
-                $('.mmk').each(function() {
-                    var value = $(this).val();
-                    if ($.isNumeric(value)) {
-                        totalMMK += parseFloat(value);
-                    }
+                // Auto Add Investment Item Value When User Click Other Button and Enter Value (Investment Capital)
+                $('.mmk').on('input', function() {
+                    var totalMMK = 0;
+                    $('.mmk').each(function() {
+                        var value = $(this).val();
+                        if ($.isNumeric(value)) {
+                            totalMMK += parseFloat(value);
+                        }
+                    })
+                    $('.totalMMK').val(totalMMK);
                 })
-                $('.totalMMK').val(totalMMK);
-            })
 
-            $('.usd').on('input', function() {
-                var totalUSD = 0;
-                $('.usd').each(function() {
-                    var value = $(this).val();
-                    if ($.isNumeric(value)) {
-                        totalUSD += parseFloat(value);
-                    }
+                $('.usd').on('input', function() {
+                    var totalUSD = 0;
+                    $('.usd').each(function() {
+                        var value = $(this).val();
+                        if ($.isNumeric(value)) {
+                            totalUSD += parseFloat(value);
+                        }
+                    })
+                    $('.totalUSD').val(totalUSD);
                 })
-                $('.totalUSD').val(totalUSD);
-            })
+            }
+            
         }
 
         function deleteDyanmicAttach2(id) {
@@ -8759,7 +8787,6 @@
 
             otherCapital.removeChild(childItem);
         }
-
         other_item_modal.addEventListener('hidden.bs.modal', function () {
             this.querySelector('form').reset()
         })
