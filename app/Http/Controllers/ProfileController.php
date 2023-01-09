@@ -1131,7 +1131,7 @@ class ProfileController extends Controller
             'phone' => 'required|max:191',
             'address' => 'required',
             'nationality' => 'required',
-            'nrcandpassport' => 'required'
+            'nrcandpassport' => 'required',
         ]);
 
         if ($validator->fails()) {
@@ -1243,7 +1243,7 @@ class ProfileController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'affiliateName' => 'required|max:191',
-            'country' => 'required'
+            'country' => 'required',
         ]);
         // dd($request);
         if ($validator->fails()) {
