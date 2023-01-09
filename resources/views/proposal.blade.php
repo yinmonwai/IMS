@@ -6633,7 +6633,7 @@
                                           class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                     </span><span class="eng">Information of foreign capital to be brought </span>
                                 </label>
-                                <select class="form-control mt-2" name="foreignCapitalType">
+                                <select class="form-control mt-2" id="foreigncapitalselect" name="foreignCapitalType">
                                     <option value="">Select</option>
                                     <option class="eng" value="0">As Per Proposal</option>
                                     <option class="mm" value="0">မူလ</option>

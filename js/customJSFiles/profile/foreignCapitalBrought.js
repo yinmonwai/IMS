@@ -111,6 +111,7 @@ $(document).ready(function () {
                             fetchForeignCapital();
 							alert(response.message);
 							$('#foreignCapital_info').find("input").val("");
+							$('#foreigncapitalselect').val("");
 						}
 					},
 					error: function(response){
