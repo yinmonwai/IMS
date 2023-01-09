@@ -7812,9 +7812,7 @@
                 </div>
                 <form method="POST" enctype="multipart/form-data">
                     <div class="modal-body">
-                        <ul id="errorInvPeriod">
-
-                        </ul>
+                        <div id="errorInvPeriod"></div>
                         <div class="row">
                             <div class="col-6 mt-3">
                                 <fieldset class="form-group">

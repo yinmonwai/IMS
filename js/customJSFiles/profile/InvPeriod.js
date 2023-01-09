@@ -28,20 +28,19 @@ $(document).ready(function () {
             success: function (res) {
                 $("#btnSaveInvPeriod").attr("disabled", null);
                 if (res.status == 400) {
-                    $("#errorInvPeriod").html("");
-                    $("#errorInvPeriod").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, err_values) {
-                        $("#errorInvPeriod").append(
-                            "<li>" +
-                                err_values +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                    $("#errorInvPeriod").html("<ul class='alert alert-danger'></ul>");
+                    $.each(res.errors, function (key, err_values) {
+                        $("#errorInvPeriod ul").append(
+                            "<li>" + err_values +'</li>'
                         );
+
+                        $('#errorInvPeriod ul').append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>')
                     });
                 } else {
                     $("#errorInvPeriod").html("");
                     alert(res.message);
                     $("#invPeriod_info").modal("hide");
-                    // $("#invPeriod_info").find("input").val("");
+                    $("#invPeriod_info").find("input").val("");
                     $("#investmentStartDate").val("");
                     $("#investmentEndDate").val("");
 
