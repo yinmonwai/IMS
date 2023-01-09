@@ -5967,9 +5967,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <ul id="errorShareholder">
-
-                    </ul>
+                    <div id="errorShareholder"></div>
 
                     <div class="row">
                         <div class="col form-group">
@@ -6721,7 +6719,7 @@
                         <input id="product_type" type="hidden" name="product_type">
                         <input id="product_currency_id" type="hidden" name="product_currency_id">
                         <div id="errorProduct">
-                            
+
                         </div>
                         <input type="hidden" class="profile_id" value='{{ $profile->id }}'>
                         <div class="row mt-2">
@@ -8768,7 +8766,7 @@
                     $('.totalUSD').val(totalUSD);
                 })
             }
-            
+
         }
 
         function deleteDyanmicAttach2(id) {

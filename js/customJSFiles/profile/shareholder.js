@@ -1,10 +1,10 @@
 $(document).ready(function () {
     const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
             fetchShareholder();
-            $('.add_shareHolder').click(function (e) { 
+            $('.add_shareHolder').click(function (e) {
 		        $(".add_shareHolder").attr("disabled", true);
                 e.preventDefault();
-            
+
                 var data = {
                     'country1':$('#country1').val(),
                     'country2':$('#country2').val(),
@@ -42,17 +42,18 @@ $(document).ready(function () {
 		                $(".add_shareHolder").attr("disabled", null);
                         // console.log(response);
                         if(response.status == 400){
-                            $('#errorShareholder').html("");
-                            $('#errorShareholder').addClass("alert alert-danger");
-                            $.each(response.errors, function (key, err_values) { 
-                                $("#errorShareholder").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-
+                            const ul = $('#errorShareholder').html('<ul class="alert alert-danger"></ul>').find('ul');
+                            $.each(response.errors, function (key, err_values) {
+                                ul.append('<li>' +err_values+'</li>');
                             });
+                            ul.append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>')
                         }
                         else if(response.status == 250){
-							$('#errorShareholder').html("");
-							$('#errorShareholder').addClass("alert alert-danger");
-							$("#errorShareholder").append('<li>' +response.errors+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                            const ul = $('#errorShareholder').html('<ul class="alert alert-danger"></ul>').find('ul');
+                            ul.append(
+                                `<li>${response.errors}</li>`,
+                                '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                            )
 						}
                         else{
                             $('#errorShareholder').html("");
@@ -61,7 +62,7 @@ $(document).ready(function () {
                             $('#shareholder_info').find("input").val("");
                             $('#shareholder_info').find("textarea").val("");
                             fetchShareholder();
-                            
+
                         }
                     },
                     error: function(response){
@@ -69,22 +70,22 @@ $(document).ready(function () {
                         console.log(response);
                     }
                 });
-                
+
             });
-          
+
 			function fetchShareholder(){
 				$.ajax({
 					type: "get",
 					url: shareholderGet,
 					dataType: "json",
-					success: function (response) {  
+					success: function (response) {
 
-                        $('.shareHolderTable').html(""); 
+                        $('.shareHolderTable').html("");
                         $('#errorShareholder').html("");
                         if(response.shareholder.length !== 0){
                             var shareName="";
                             let profileStatus = response.profile[0].status;
-                            $.each(response.shareholder, function (key, item) { 
+                            $.each(response.shareholder, function (key, item) {
                                 if(item.type == 'Individual'){
                                     shareName= item.name;
                                 }else if (item.type == 'Company'){
@@ -100,7 +101,7 @@ $(document).ready(function () {
                                 <td>'+item.ratio+'</td>\
                                 <td>'+item.total+'</td>\
                                 <td>'+item.currency+'</td>';
-                           
+
                                 if(profileStatus != 2){
                                     sharedata += '<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="'+item.id+'"  data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="'+item.id+'" ><i class="far fa-trash-alt"></i></button></td> </tr>';
                                 }else{
@@ -112,7 +113,7 @@ $(document).ready(function () {
                            });
                         }else{
                             $('.shareHolderTable').append(noDataHTML);
-                        }   
+                        }
 
 					}
 				});
@@ -136,8 +137,8 @@ $(document).ready(function () {
                         }
                     });
                 }
-                
-                
+
+
             });
 
             $(document).on('click','.show_shareHolder', function (e) {
@@ -167,28 +168,28 @@ $(document).ready(function () {
                             }else{
                                 $('#currency_idu').val('MMK');
                             }
-                            
-                           
+
+
                             var nationName='';
                             for (var i = 0; i < nationality.length; i++) {
                                 if(response.shareholder.nationality_id == nationality[i]['id']){
                                     nationName =  nationality[i]['NationalityName'];
-                                    break;                                  
+                                    break;
                                 }
                             }
                             var countryName='';
                             for (var i = 0; i < country.length; i++) {
                                 if(response.shareholder.country_id == country[i]['id']){
                                     countryName =  country[i]['CountryName'];
-                                    break;                                  
+                                    break;
                                 }
                             }
                             first_shareHolder +=` <div class="col form-group">
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span></label>
-                                                            <select class="form-control " disabled>	 
+                                                            <select class="form-control " disabled>
                                                                 <option >${response.shareholder.type}</option>
-                                                            </select>                                                           
+                                                            </select>
                                                         </fieldset>
                                                 </div>`;
                             if(response.shareholder.name !=null){
@@ -223,8 +224,8 @@ $(document).ready(function () {
                                                         <fieldset class="form-group">
                                                             <label ><span class=""> နိုင်ငံ</span></label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${countryName}</option>            
-                                                            </select> 
+                                                                <option value="">${countryName}</option>
+                                                            </select>
                                                         </fieldset>
                                                 </div>`;
                             }else if (response.shareholder.GovernmentName !=null) {
@@ -235,17 +236,17 @@ $(document).ready(function () {
                                                             </fieldset>
                                                 </div>`;
                             }
-                            
+
                             if(response.shareholder.name !=null){
                                 second_shareHolder = `<div class="col-6 form-group ">
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> နိုင်ငံသား </span></label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${nationName}</option>            
-                                                            </select> 
+                                                                <option value="">${nationName}</option>
+                                                            </select>
                                                         </fieldset>
                                                     </div>
-                                                
+
                                                     <div class="col-6 form-group">
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ်/ပတ်စ ပို.</span></label>
@@ -271,4 +272,3 @@ $(document).ready(function () {
             });
         });
 
-       
