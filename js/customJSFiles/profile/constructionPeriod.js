@@ -114,10 +114,6 @@ $(document).ready(function () {
                     alert(response.message);
                     $("#construction_info").find("input").val("");
                     $("#construction_info").find("select").val("");
-                    $("#conYear").val(0);
-                    $('#conMonth').val(0);
-                    $('#conDay').val(0);
-
                 }
             },
             error: function (response) {

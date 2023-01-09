@@ -9195,9 +9195,9 @@
         $('#conDay').val(0);
 
         function calculateConLastDate() {
-            var year = parseInt($('#conYear').val());
-            var month = parseInt($('#conMonth').val());
-            var day = parseInt($('#conDay').val());
+            var year = parseInt($('#conYear').val()) || 0;
+            var month = parseInt($('#conMonth').val()) || 0;
+            var day = parseInt($('#conDay').val()) || 1;
 
             var noOfmonths = (year * 12) + month;
 
