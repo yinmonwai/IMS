@@ -7883,9 +7883,9 @@
                 </div>
                 <form id="addConstructionInfo" method="POST" enctype="multipart/form-data">
                     <div class="modal-body">
-                        <ul id="errorConstruction">
+                        <div id="errorConstruction">
 
-                        </ul>
+                        </div>
                         <div class="row">
                             <div class="col-12 mt-3">
                                 <fieldset class="form-group">
