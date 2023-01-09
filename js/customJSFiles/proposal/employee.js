@@ -54,25 +54,25 @@ $(document).ready(function () {
                                             }</td>
                                             <td colspan="1" >${
                                                 local.amount
-                                            }</td>	
+                                            }</td>
                                             <td colspan="1">${
                                                 local.PermittedList
                                             }</td>
                                             <td colspan="1" >${
                                                 localInc.quantity
-                                            }</td>												
+                                            }</td>
                                             <td colspan="1">${
                                                 foreign.quantity
                                             }</td>
                                             <td colspan="1">${
                                                 foreign.amount
-                                            }</td>		
+                                            }</td>
                                             <td colspan="1">${
                                                 foreign.PermittedList
                                             }</td>
                                             <td colspan="1">${
                                                 foreignInc.quantity
-                                            }</td>						
+                                            }</td>
                                         </tr>`;
                                         } else {
                                             html += `
@@ -85,25 +85,25 @@ $(document).ready(function () {
                                             }</td>
                                             <td colspan="1" >${
                                                 local.amount
-                                            }</td>	
+                                            }</td>
                                             <td colspan="1">${
                                                 local.PermittedList
                                             }</td>
                                             <td colspan="1" >${
                                                 localInc.quantity
-                                            }</td>												
+                                            }</td>
                                             <td colspan="1">${
                                                 foreign.quantity
                                             }</td>
                                             <td colspan="1">${
                                                 foreign.amount
-                                            }</td>		
+                                            }</td>
                                             <td colspan="1">${
                                                 foreign.PermittedList
                                             }</td>
                                             <td colspan="1">${
                                                 foreignInc.quantity
-                                            }</td>						
+                                            }</td>
                                         </tr>`;
                                         }
 
@@ -258,15 +258,21 @@ $(document).ready(function () {
                 success: function (response) {
                     $(".addProposalEmp").attr("disabled", null);
                     if (response.status == 400) {
-                        $("#error").html("");
-                        $("#error").addClass("alert alert-danger");
-                        $.each(response.errors, function (key, err_values) {
-                            $("#error").append("<li>" + err_values + "</li>");
-                        });
+                        let value = '<ul class="alert alert-danger">';
+                        $.each(
+                            response.errors,
+                            (key, err_values) =>
+                                (value += "<li>" + err_values + "</li>")
+                        );
+                        value +=
+                            '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        $("#error").html(value);
                     } else if (response.status == 300) {
-                        $("#error").html("");
-                        $("#error").addClass("alert alert-danger");
-                        $("#error").append("<li>" + response.errors + "</li>");
+                        let value = '<ul class="alert alert-danger">';
+                        value += "<li>" + response.errors + "</li>";
+                        value +=
+                            '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        $("#error").html(value);
                     } else {
                         $("#error").html("");
                         alert(response.message);

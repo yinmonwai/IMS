@@ -5821,10 +5821,7 @@
                 </div>
                 <div class="modal-body row container">
                     <div>
-                        <ul id="error">
-
-                        </ul>
-
+                        <div id="error"></div>
                     </div>
                     <div class="form-group col-md-12">
                         <div class="col-md-12">

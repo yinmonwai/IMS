@@ -28,13 +28,17 @@ $(document).ready(function () {
             success: function (res) {
                 $("#btnSaveInvPeriod").attr("disabled", null);
                 if (res.status == 400) {
-                    $("#errorInvPeriod").html("<ul class='alert alert-danger'></ul>");
+                    $("#errorInvPeriod").html(
+                        "<ul class='alert alert-danger'></ul>"
+                    );
                     $.each(res.errors, function (key, err_values) {
                         $("#errorInvPeriod ul").append(
-                            "<li>" + err_values +'</li>'
+                            "<li>" + err_values + "</li>"
                         );
 
-                        $('#errorInvPeriod ul').append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>')
+                        $("#errorInvPeriod ul").append(
+                            '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        );
                     });
                 } else {
                     $("#errorInvPeriod").html("");
