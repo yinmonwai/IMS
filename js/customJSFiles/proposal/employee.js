@@ -218,6 +218,7 @@ $(document).ready(function () {
                         alert(response.message);
                         $("#emp_list").modal("hide");
                         $("#emp_list").find("input").val("");
+                        $('#employeeposition').val("");
                         fetchEmployee();
                     }
                 },

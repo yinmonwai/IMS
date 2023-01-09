@@ -5831,7 +5831,7 @@
                             <label class="modallabel">
                                 <span class="eng">Positions</span> <span class="mm">ရာထူး </span>
                             </label>
-                            <select class="form-control position" name="position">
+                            <select id="employeeposition" class="form-control position" name="position">
                                 <option value="">---select---</option>
                                 @foreach ($position as $result)
                                     <option value="{{ $result->id }}">{{ $result->PositionName }}</option>
