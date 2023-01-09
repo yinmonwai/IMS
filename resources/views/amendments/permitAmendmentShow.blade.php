@@ -1,10 +1,10 @@
 @php
-    $isCompany = Request::route()->getName() === "companyAmendShow" ;
-    $isInvestor = Request::route()->getName() === "investorAmendShow" ;
-    $isParent = Request::route()->getName() === "parentComAmendShow" ;
-    $isFormOfInvest = Request::route()->getName() === "formofInvestShow" ;
-    $increaseInvPeriod = Request::route()->getName() === "increaseInvPeriodShow";
-    $changeBusinessShow = Request::route()->getName() === "changeBusinessShow";
+    $isCompany = Request::route()->getName() === 'companyAmendShow';
+    $isInvestor = Request::route()->getName() === 'investorAmendShow';
+    $isParent = Request::route()->getName() === 'parentComAmendShow';
+    $isFormOfInvest = Request::route()->getName() === 'formofInvestShow';
+    $increaseInvPeriod = Request::route()->getName() === 'increaseInvPeriodShow';
+    $changeBusinessShow = Request::route()->getName() === 'changeBusinessShow';
 @endphp
 
 @extends('layouts.customLayout')
@@ -16,350 +16,360 @@
 
 
 @section('content')
-<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
-<script src="{{asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
+    <!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+    <script src="{{ asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
 
-<style>
-    .tabcontent {
-        padding: 6px 12px;
-        border: 1px solid #ccc;
-    }
+    <style>
+        .tabcontent {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+        }
 
-    .button1 {
-        background-color: blue;
-        color: white;
-    }
+        .button1 {
+            background-color: blue;
+            color: white;
+        }
 
-    .button2 {
-        background-color: green;
-        color: white;
-    }
+        .button2 {
+            background-color: green;
+            color: white;
+        }
 
-    .button3 {
-        background-color: purple;
-        color: white;
-    }
+        .button3 {
+            background-color: purple;
+            color: white;
+        }
 
-    .deletebutton {
-        width: 100px;
-        background-color: red;
-        color: white;
-        border: none;
-        margin-bottom: 5px;
-    }
+        .deletebutton {
+            width: 100px;
+            background-color: red;
+            color: white;
+            border: none;
+            margin-bottom: 5px;
+        }
+    </style>
+    <div class="container" style="margin-top: 100px;">
+        <div id="NoteSheet" class="tabcontent mb-5">
 
-</style>
-<div class="container" style="margin-top: 100px;">
-    <div id="NoteSheet" class="tabcontent mb-5">
-        
-        <div class="container mt-3">
-            <div class="row">
-                <div class="col-md-10">
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-md-10">
 
+                    </div>
+
+                    <div class="col-md-2">
+                        <p>
+                            ရက်စွဲ : <span id="date1"></span>
+                        </p>
+                    </div>
+
+                    <input type="text" hidden id="date_sourceID"
+                        value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
+                    <script>
+                        $(document).ready(function() {
+                            var dd = document.getElementById("date_sourceID").value;
+
+                            document.getElementById("date1").innerHTML = uniConvert(dd);
+                        });
+                    </script>
                 </div>
 
-                <div class="col-md-2">
-                    <p>
-                        ရက်စွဲ : <span id="date1"></span>
-                    </p>
+                <div class="row mt-3">
+                    <div class="col-md-2">
+                        <p>အကြောင်းအရာ ။</p>
+                    </div>
+                    <div class="col-md-10">
+                        <span style="line-height:200%;">
+                            <strong>{{ $application_head->profile->CompanyName }} က
+                                {{ $application_head->subject }}</strong>
+                        </span>
+                    </div>
                 </div>
-
-                <input type="text" hidden id="date_sourceID" value="{{\Carbon\Carbon::parse(now())->format('d-m-Y')}}" /> 
-                <script>
-                    $(document).ready(function() {                        
-                        var dd = document.getElementById("date_sourceID").value;  
-
-                        document.getElementById("date1").innerHTML = uniConvert(dd);
-                    });
-                  </script> 
-            </div>
-
-            <div class="row mt-3">
-                <div class="col-md-2">
-                    <p>အကြောင်းအရာ ။</p>
-                </div>
-                <div class="col-md-10">
-                    <span style="line-height:200%;">
-                      <strong>{{$application_head->profile->CompanyName}} က {{$application_head->subject}}</strong>
-                    </span>
-                </div>
-            </div>
-            @if($application_head->status_id == 11)
-            <div class="row mt-3">
-              <div class="col-md-2">
-                  <p> MIC မှတ်ချက်။</p>
-              </div>
-                <div class="col-md-10">
-                    <span style="line-height:200%;color: red" >
-                      <strong>{{$application_head->paymentRemark}}</strong>
-                    </span>
-                </div>
-            </div>
-            @endif
-            <br>
-            <div class="row">
-              <div class="col-md-12">
-                  <label>ပြင်ဆင်သည့်အကြောင်းအရာ</label>
-              </div>
-             </div>
-            <div class="row mt-3 ">
-                <table class="table table-bordered table-responsive text-center" id="TableHeader">
-                    <thead>
-                      <tr>
-                        <th></th>
-                        <th>မူလ</th>
-                        <th>ယခုပြင်ဆင်ချက်</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                {{-- investor amend --}}
-              @if($isInvestor)
-                      <tr >
-                        <td>
-                            ရင်းနှီးမြှုပ်နှံသူအမည်
-                        </td>
-                        <td>
-                          {{$investorAmendHistory->InvestorName}}
-                        </td>
-                        <td>
-                          {{$investorAmend->InvestorName}}
-                        </td>
-                      </tr>
-                      <tr >
-                        <td>
-                            မှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်
-                        </td>
-                        <td>
-                          @if($investorAmendHistory->InvestorNationality_id == 119)
-                          {{$investorAmendHistory->NRC}}
-                          @else
-                          {{$investorAmendHistory->InvestorPassport}}
-                          @endif
-                        </td>
-                        <td>
-                          @if($investorAmend->InvestorNationality_id == 119)
-                          {{$investorAmend->NRC}}
-                          @else
-                          {{$investorAmend->InvestorPassport}}
-                          @endif
-                        </td>
-                      </tr>
-                    <tr>
-                      <td>
-                          နိုင်ငံသား
-                      </td>
-                      <td>
-                        {{$investorAmendHistory->nationality->NationalityName}}
-                      </td>
-                      <td>
-                        {{$investorAmend->nationality->NationalityName}}
-                      </td>
-                    </tr>
-              @if($investorAmend->InvestorNationality_id == 119)
-                      <tr  >
-                        <td>
-                         လိပ်စာ
-                        </td>
-                        <td>
-                          {{$investorAmendHistory->LocalAddress}}
-                        </td>
-                        <td>
-                          {{$investorAmend->LocalAddress}}
-                        </td>
-                      </tr>
-              
-              @else
-                    <tr >
-                      <td>
-                      ပြည်တွင်းလိပ်စာ
-                      </td>
-                      <td>
-                        {{$investorAmendHistory->LocalAddress}}
-                      </td>
-                      <td>
-                        {{$investorAmend->LocalAddress}}
-                      </td>
-                    </tr>
-                    <tr >
-                      <td>
-                      ပြည်ပလိပ်စာ
-                      </td>
-                      <td>
-                        {{$investorAmendHistory->ForeignAddress}}
-                      </td>
-                      <td>
-                        {{$investorAmend->ForeignAddress}}
-                      </td>
-                    </tr>     
-
-              @endif
-                 
-                {{-- company amend --}}
-                @elseif($isCompany)
-                  <tr >
-                  <td>
-                    ကုမ္ပဏီအမည်
-                  </td>
-                  <td>
-                    {{$companyAmendHistory->CompanyName}}
-                  </td>
-                  <td>
-                    {{$companyAmend->CompanyName}}
-                  </td>
-                  </tr>
-                @elseif($isParent)
-                  <tr >
-                    <td>
-                      ပင်မအဖွဲ့အစည်းအမည်
-                    </td>
-                    <td>
-                      {{$parentComAmendHistory->ParentCompanyName}}
-                    </td>
-                    <td>
-                      {{$parentComAmend->ParentCompanyName}}
-                    </td>
-                  </tr>
-            
-                  <tr >
-                    <td>
-                      လိပ်စာ
-                    </td>
-                    <td>
-                      {{$parentComAmendHistory->parentAddress}}
-                    </td>
-                    <td>
-                      {{$parentComAmend->parentAddress}}
-                    </td>
-                  </tr>`
-                  <tr >
-                    <td>
-                      ဖွဲ့စည်းရာအရပ်
-                    </td>
-                    <td>
-                      {{$parentComAmendHistory->country->CountryName}}
-                    </td>
-                    <td>
-                      {{$parentComAmend->country->CountryName}}
-                    </td>
-                  </tr>
-                  <tr >
-                    <td>
-                      ပင်မအဖွဲ့အစည်း၏ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
-                    </td>
-                    <td>
-                      {{$parentComAmendHistory->ParentRegistrationNo}}
-                    </td>
-                    <td>
-                      {{$parentComAmend->ParentRegistrationNo}}
-                    </td>
-                  </tr>
-                @elseif($isFormOfInvest)
-                  <tr>
-                  <td>
-                    ရင်းနှီးမြှုပ်နှံမှုပုံစံ
-                  </td>
-                  <td>
-                    {{$investFormHistory->InvestmentType}}
-                  </td>
-                  <td>
-                    {{$investForm->InvestmentType}}
-                  </td>
-                </tr>
-                
+                @if ($application_head->status_id == 11)
+                    <div class="row mt-3">
+                        <div class="col-md-2">
+                            <p> MIC မှတ်ချက်။</p>
+                        </div>
+                        <div class="col-md-10">
+                            <span style="line-height:200%;color: red">
+                                <strong>{{ $application_head->paymentRemark }}</strong>
+                            </span>
+                        </div>
+                    </div>
                 @endif
-                @if($increaseInvPeriod)
-                  <input type="text" hidden id="oldStartDate_Y" value="{{\Carbon\Carbon::parse($history->InvestmentStartDate)->format('Y')}}" />
-                  <input type="text" hidden id="oldStartDate_M" value="{{\Carbon\Carbon::parse($history->InvestmentStartDate)->format('m')}}" />
-                  <input type="text" hidden id="oldStartDate_D" value="{{\Carbon\Carbon::parse($history->InvestmentStartDate)->format('d')}}" />
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>ပြင်ဆင်သည့်အကြောင်းအရာ</label>
+                    </div>
+                </div>
+                <div class="row mt-3 ">
+                    <table class="table table-bordered table-responsive text-center" id="TableHeader">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>မူလ</th>
+                                <th>ယခုပြင်ဆင်ချက်</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{-- investor amend --}}
+                            @if ($isInvestor)
+                                <tr>
+                                    <td>
+                                        ရင်းနှီးမြှုပ်နှံသူအမည်
+                                    </td>
+                                    <td>
+                                        {{ $investorAmendHistory->InvestorName }}
+                                    </td>
+                                    <td>
+                                        {{ $investorAmend->InvestorName }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        မှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်
+                                    </td>
+                                    <td>
+                                        @if ($investorAmendHistory->InvestorNationality_id == 119)
+                                            {{ $investorAmendHistory->NRC }}
+                                        @else
+                                            {{ $investorAmendHistory->InvestorPassport }}
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if ($investorAmend->InvestorNationality_id == 119)
+                                            {{ $investorAmend->NRC }}
+                                        @else
+                                            {{ $investorAmend->InvestorPassport }}
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        နိုင်ငံသား
+                                    </td>
+                                    <td>
+                                        {{ $investorAmendHistory->nationality->NationalityName }}
+                                    </td>
+                                    <td>
+                                        {{ $investorAmend->nationality->NationalityName }}
+                                    </td>
+                                </tr>
+                                @if ($investorAmend->InvestorNationality_id == 119)
+                                    <tr>
+                                        <td>
+                                            လိပ်စာ
+                                        </td>
+                                        <td>
+                                            {{ $investorAmendHistory->LocalAddress }}
+                                        </td>
+                                        <td>
+                                            {{ $investorAmend->LocalAddress }}
+                                        </td>
+                                    </tr>
+                                @else
+                                    <tr>
+                                        <td>
+                                            ပြည်တွင်းလိပ်စာ
+                                        </td>
+                                        <td>
+                                            {{ $investorAmendHistory->LocalAddress }}
+                                        </td>
+                                        <td>
+                                            {{ $investorAmend->LocalAddress }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            ပြည်ပလိပ်စာ
+                                        </td>
+                                        <td>
+                                            {{ $investorAmendHistory->ForeignAddress }}
+                                        </td>
+                                        <td>
+                                            {{ $investorAmend->ForeignAddress }}
+                                        </td>
+                                    </tr>
+                                @endif
 
-                  <input type="text" hidden id="oldEndDate_Y" value="{{\Carbon\Carbon::parse($history->InvestmentEndDate)->format('Y')}}" />
-                  <input type="text" hidden id="oldEndDate_M" value="{{\Carbon\Carbon::parse($history->InvestmentEndDate)->format('m')}}" />
-                  <input type="text" hidden id="oldEndDate_D" value="{{\Carbon\Carbon::parse($history->InvestmentEndDate)->format('d')}}" />
+                                {{-- company amend --}}
+                            @elseif($isCompany)
+                                <tr>
+                                    <td>
+                                        ကုမ္ပဏီအမည်
+                                    </td>
+                                    <td>
+                                        {{ $companyAmendHistory->CompanyName }}
+                                    </td>
+                                    <td>
+                                        {{ $companyAmend->CompanyName }}
+                                    </td>
+                                </tr>
+                            @elseif($isParent)
+                                <tr>
+                                    <td>
+                                        ပင်မအဖွဲ့အစည်းအမည်
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmendHistory->ParentCompanyName }}
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmend->ParentCompanyName }}
+                                    </td>
+                                </tr>
 
-                  <input type="text" hidden id="newStartDate_Y" value="{{\Carbon\Carbon::parse($amend->InvestmentStartDate)->format('Y')}}" />
-                  <input type="text" hidden id="newStartDate_M" value="{{\Carbon\Carbon::parse($amend->InvestmentStartDate)->format('m')}}" /> 
-                  <input type="text" hidden id="newStartDate_D" value="{{\Carbon\Carbon::parse($amend->InvestmentStartDate)->format('d')}}" /> 
+                                <tr>
+                                    <td>
+                                        လိပ်စာ
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmendHistory->parentAddress }}
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmend->parentAddress }}
+                                    </td>
+                                </tr>`
+                                <tr>
+                                    <td>
+                                        ဖွဲ့စည်းရာအရပ်
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmendHistory->country->CountryName }}
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmend->country->CountryName }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        ပင်မအဖွဲ့အစည်း၏ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmendHistory->ParentRegistrationNo }}
+                                    </td>
+                                    <td>
+                                        {{ $parentComAmend->ParentRegistrationNo }}
+                                    </td>
+                                </tr>
+                            @elseif($isFormOfInvest)
+                                <tr>
+                                    <td>
+                                        ရင်းနှီးမြှုပ်နှံမှုပုံစံ
+                                    </td>
+                                    <td>
+                                        {{ $investFormHistory->InvestmentType }}
+                                    </td>
+                                    <td>
+                                        {{ $investForm->InvestmentType }}
+                                    </td>
+                                </tr>
+                            @endif
+                            @if ($increaseInvPeriod)
+                                <input type="text" hidden id="oldStartDate_Y"
+                                    value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate)->format('Y') }}" />
+                                <input type="text" hidden id="oldStartDate_M"
+                                    value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate)->format('m') }}" />
+                                <input type="text" hidden id="oldStartDate_D"
+                                    value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate)->format('d') }}" />
 
-                  <input type="text" hidden id="newEndDate_Y" value="{{\Carbon\Carbon::parse($amend->InvestmentEndDate)->format('Y')}}" /> 
-                  <input type="text" hidden id="newEndDate_M" value="{{\Carbon\Carbon::parse($amend->InvestmentEndDate)->format('m')}}" /> 
-                  <input type="text" hidden id="newEndDate_D" value="{{\Carbon\Carbon::parse($amend->InvestmentEndDate)->format('d')}}" />
-                  <input type="hidden" name="" id="newStart1">
-                  <input type="hidden" name="" id="newEnd1">
-                  <tr>
-                    <td>
-                      ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
-                    </td>
-                    <td>
-                      {{$history->InvestmentPeriod}}
-                    </td>
-                    <td>
-                      {{$history->InvestmentPeriod}} + {{$amend->InvestmentPeriod}}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>
-                      ရင်းနှီးမြှုပ်နှံမှုကာလ
-                    </td>
-                    <td>
-                      <span id="oldStart"></span> မှ <span id="oldEnd"></span> အထိ
-                    </td>
-                    <td>
-                      <span id="newStart"></span> မှ <span id="newEnd"></span> အထိ
-                    </td>
-                  </tr>
-                @endif
-                @if($changeBusinessShow)
-                  @if($amend->ChangeType == 0)
-                    <tr>
-                      <td>လုပ်ငန်းအမျိုးအစား</td>
-                      <td>{{$history->businessActivity->code}}|{{$history->businessActivity->name}}</td>
-                      <td>{{$amend->businessActivity->code}}|{{$amend->businessActivity->name}}</td>
-                    </tr>
-                  @endif
-                  <tr>
-                    <td>လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</td>
-                    <td>{{$history->BusinessTypeDes}}</td>
-                    <td>{{$amend->BusinessTypeDes}}</td>
-                  </tr>
-                @endif
-                    </tbody>
-                  </table>
-                  <div class="col-md-6" style="align">
-                      @if($application_head->status_id == 11)
-                        <a href="{{route('amendment.payment',$application_head->id)}}"class="btn btn-success">Make A Payment</a>
-                      @endif
-                  </div>
+                                <input type="text" hidden id="oldEndDate_Y"
+                                    value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('Y') }}" />
+                                <input type="text" hidden id="oldEndDate_M"
+                                    value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('m') }}" />
+                                <input type="text" hidden id="oldEndDate_D"
+                                    value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('d') }}" />
+
+                                <input type="text" hidden id="newStartDate_Y"
+                                    value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('Y') }}" />
+                                <input type="text" hidden id="newStartDate_M"
+                                    value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('m') }}" />
+                                <input type="text" hidden id="newStartDate_D"
+                                    value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('d') }}" />
+
+                                <input type="text" hidden id="newEndDate_Y"
+                                    value="{{ \Carbon\Carbon::parse($amend->InvestmentEndDate)->format('Y') }}" />
+                                <input type="text" hidden id="newEndDate_M"
+                                    value="{{ \Carbon\Carbon::parse($amend->InvestmentEndDate)->format('m') }}" />
+                                <input type="text" hidden id="newEndDate_D"
+                                    value="{{ \Carbon\Carbon::parse($amend->InvestmentEndDate)->format('d') }}" />
+                                <input type="hidden" name="" id="newStart1">
+                                <input type="hidden" name="" id="newEnd1">
+                                <tr>
+                                    <td>
+                                        ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
+                                    </td>
+                                    <td>
+                                        {{ $history->InvestmentPeriod }}
+                                    </td>
+                                    <td>
+                                        {{ $history->InvestmentPeriod }} + {{ $amend->InvestmentPeriod }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        ရင်းနှီးမြှုပ်နှံမှုကာလ
+                                    </td>
+                                    <td>
+                                        <span id="oldStart"></span> မှ <span id="oldEnd"></span> အထိ
+                                    </td>
+                                    <td>
+                                        <span id="newStart"></span> မှ <span id="newEnd"></span> အထိ
+                                    </td>
+                                </tr>
+                            @endif
+                            @if ($changeBusinessShow)
+                                @if ($amend->ChangeType == 0)
+                                    <tr>
+                                        <td>လုပ်ငန်းအမျိုးအစား</td>
+                                        <td>{{ $history->businessActivity->code }}|{{ $history->businessActivity->name }}
+                                        </td>
+                                        <td>{{ $amend->businessActivity->code }}|{{ $amend->businessActivity->name }}</td>
+                                    </tr>
+                                @endif
+                                <tr>
+                                    <td>လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</td>
+                                    <td>{{ $history->BusinessTypeDes }}</td>
+                                    <td>{{ $amend->BusinessTypeDes }}</td>
+                                </tr>
+                            @endif
+                        </tbody>
+                    </table>
+                    <div class="col-md-6" style="align">
+                        @if ($application_head->status_id == 11)
+                            <a href="{{ route('amendment.payment', $application_head->id) }}"class="btn btn-success">Make A
+                                Payment</a>
+                        @endif
+                    </div>
+                </div>
+                <h4 class="my-4">Attachments</h4>
+                @foreach ($attaches as $attach)
+                    <div class="row border-bottom p-2">
+
+                        <div class="col">
+                            <p>{{ $attach->attach_description->nameMM }}</p>
+                        </div>
+                        <div class="col">
+                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                        </div>
+                    </div>
+                @endforeach
             </div>
-            <h4 class="my-4">Attachments</h4>
-            @foreach($attaches as $attach)        
-              <div class="row border-bottom p-2">
-                
-                <div class="col">
-                  <p>{{$attach->attach_description->nameMM}}</p>
-                </div>
-                <div class="col">
-                  <a href="{{URL::to($attach->path)}}" class="btn btn-outline-green">View</a>
-                </div>
-              </div>
-            @endforeach
+
         </div>
-     
     </div>
-</div>
-<?php
-  function en2mmNumber($content)
-  {
-      $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-      $my = ['၀','၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-
-      return str_replace($en, $my, (string) $content);
-  }
-?>
-<script src="{{ asset('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
-<!-- ------------------------------------------------------------------------------------------------------------------------------ -->
+    <?php
+    function en2mmNumber($content)
+    {
+        $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+    
+        return str_replace($en, $my, (string) $content);
+    }
+    ?>
+    <script src="{{ asset('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
+    <!-- ------------------------------------------------------------------------------------------------------------------------------ -->
 @endsection
-
-

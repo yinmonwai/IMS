@@ -1,9 +1,11 @@
-<div class="modal fade" id="local-machine-tax-free" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="local-machine-tax-free" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header text-white" style="background-color: #00ab46;">
                 <h4 class="modal-title" id="exampleModalLabel">
-                    <i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">New Machinery & equipment (Local Purchase)</span><span class="eng">New Machinery & equipment (Local Purchase) </span>
+                    <i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">New Machinery & equipment (Local
+                        Purchase)</span><span class="eng">New Machinery & equipment (Local Purchase) </span>
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -29,7 +31,8 @@
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">တစ်ခုချင်းတန်ဖိုး </span><span class="eng">Unit Price (1 item)</span></label>
+                        <label><span class="mm">တစ်ခုချင်းတန်ဖိုး </span><span class="eng">Unit Price (1
+                                item)</span></label>
                         <input type="number" value="" class="form-control" name="CompanyRegistrationNo">
                     </fieldset>
                 </div>
@@ -41,7 +44,8 @@
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">စုစုပေါင်း တန်ဖိုး</span><span class="eng">Total Value</span></label>
+                        <label><span class="mm">စုစုပေါင်း တန်ဖိုး</span><span class="eng">Total
+                                Value</span></label>
                         <input type="number" value="" class="form-control" name="CompanyRegistrationNo">
                     </fieldset>
                 </div>

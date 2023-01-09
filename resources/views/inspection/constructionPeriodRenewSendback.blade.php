@@ -1,5 +1,3 @@
-
-
 @extends('layouts.customLayout')
 
 
@@ -9,120 +7,121 @@
 
 
 @section('content')
-<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
-<script src="{{asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
+    <!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+    <script src="{{ asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
 
-<style>
-    .tabcontent {
-        padding: 6px 12px;
-        border: 1px solid #ccc;
-    }
+    <style>
+        .tabcontent {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+        }
 
-    .button1 {
-        background-color: blue;
-        color: white;
-    }
+        .button1 {
+            background-color: blue;
+            color: white;
+        }
 
-    .button2 {
-        background-color: green;
-        color: white;
-    }
+        .button2 {
+            background-color: green;
+            color: white;
+        }
 
-    .button3 {
-        background-color: purple;
-        color: white;
-    }
+        .button3 {
+            background-color: purple;
+            color: white;
+        }
 
-    .deletebutton {
-        width: 100px;
-        background-color: red;
-        color: white;
-        border: none;
-        margin-bottom: 5px;
-    }
+        .deletebutton {
+            width: 100px;
+            background-color: red;
+            color: white;
+            border: none;
+            margin-bottom: 5px;
+        }
+    </style>
+    <div class="container" style="margin-top: 100px;">
 
-</style>
-<div class="container" style="margin-top: 100px;">
+        <div id="NoteSheet" class="tabcontent mb-5">
 
-    <div id="NoteSheet" class="tabcontent mb-5">
-        
-        <div class="container mt-3">
-            <div class="row">
-                <div class="col-md-10">
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-md-10">
 
+                    </div>
+
+                    <div class="col-md-2">
+                        <p>
+                            ရက်စွဲ : <span id="date1"></span>
+                        </p>
+                    </div>
+
+                    <input type="text" hidden id="date_sourceID"
+                        value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
+                    <script>
+                        $(document).ready(function() {
+                            var dd = document.getElementById("date_sourceID").value;
+                            document.getElementById("date1").innerHTML = uniConvert(dd);
+                        });
+                    </script>
                 </div>
 
-                <div class="col-md-2">
-                    <p>
-                        ရက်စွဲ : <span id="date1"></span>
-                    </p>
+                <div class="row mt-3">
+                    <div class="col-md-2">
+                        <p>အကြောင်းအရာ ။</p>
+                    </div>
+                    <div class="col-md-10">
+                        <span style="line-height:200%;">
+                            <strong>{{ $application_head->profile->CompanyName }} မှ
+                                {{ $application_head->subject }}</strong>
+                        </span>
+                    </div>
                 </div>
 
-                <input type="text" hidden id="date_sourceID" value="{{\Carbon\Carbon::parse(now())->format('d-m-Y')}}" /> 
-                <script>
-                    $(document).ready(function() {                        
-                        var dd = document.getElementById("date_sourceID").value;  
-                        document.getElementById("date1").innerHTML = uniConvert(dd);
-                    });
-                  </script> 
-            </div>
-
-            <div class="row mt-3">
-                <div class="col-md-2">
-                    <p>အကြောင်းအရာ ။</p>
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</label>
+                    </div>
                 </div>
-                <div class="col-md-10">
-                    <span style="line-height:200%;">
-                      <strong>{{$application_head->profile->CompanyName}} မှ {{$application_head->subject}}</strong>
-                    </span>
-                </div>
-            </div>
-
-            <br>
-            <div class="row">
-            <div class="col-md-12">
-                <label>ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</label>
-            </div>
-             </div>
-            <h5></h5>
-            <div class="container formborder">
-                <form action="{{route('inspectionUpdate',$application_head->id)}} " enctype="multipart/form-data" method="POST" >
-                    @csrf
-                    <label class="my-2 text-danger">ပြန်လည်ပြင်ဆင်ရမည့်ဖိုင်များ</label>
-                        @foreach($attaches as $attach)        
-                        <div class="row mb-2 border-bottom p-2">
-                            <div class="col">
-                            <label>{{$attach->attach_description->name}}</label>
-                            <div class="row">
-                                <div class="col-md-6">
-                                <input type="file" class="form-control" required name="attach{{$attach->id}}" accept=".pdf">
-                                </div>
-                                <div class="col-md-2">
-                                <a href="{{URL::to($attach->path)}}" class="btn btn-outline-green">View Old File</a>
+                <h5></h5>
+                <div class="container formborder">
+                    <form action="{{ route('inspectionUpdate', $application_head->id) }} " enctype="multipart/form-data"
+                        method="POST">
+                        @csrf
+                        <label class="my-2 text-danger">ပြန်လည်ပြင်ဆင်ရမည့်ဖိုင်များ</label>
+                        @foreach ($attaches as $attach)
+                            <div class="row mb-2 border-bottom p-2">
+                                <div class="col">
+                                    <label>{{ $attach->attach_description->name }}</label>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <input type="file" class="form-control" required
+                                                name="attach{{ $attach->id }}" accept=".pdf">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old
+                                                File</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            </div>              
-                        </div>           
                         @endforeach
-                    <!-- Name -->
-                    <div class=" d-flex justify-content-end mt-5">
-                        <button class="btn btn-green me-2">Submit</button>
-                        <a href="{{route('home')}}" class="btn btn-outline-danger">Cancle</a>
-                    </div>
-                </form>
+                        <!-- Name -->
+                        <div class=" d-flex justify-content-end mt-5">
+                            <button class="btn btn-green me-2">Submit</button>
+                            <a href="{{ route('home') }}" class="btn btn-outline-danger">Cancle</a>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- ------------------------------------------------------------------------------------------------------------------------------ -->
+    <!-- ------------------------------------------------------------------------------------------------------------------------------ -->
 @endsection
 
 @section('scripts')
-
 @endsection
-
-

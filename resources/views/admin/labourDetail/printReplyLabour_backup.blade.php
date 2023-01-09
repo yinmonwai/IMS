@@ -9,8 +9,7 @@
     </script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}">
-    </script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
 
@@ -22,9 +21,11 @@
         body {
             background: rgb(204, 204, 204);
         }
+
         #main-window[chromehidden*="toolbar"] #nav-bar {
-          visibility: collapse;
+            visibility: collapse;
         }
+
         page {
             background: white;
             display: block;
@@ -117,20 +118,22 @@
         .margin_l_1 {
             margin-left: 5%;
         }
-        .margin_left{
+
+        .margin_left {
             margin-left: 6%;
         }
-
     </style>
 </head>
 
 <body>
-    
+
     <page size="A4">
 
         <div class="pad_left" style="position: relative;">
-            <p style="position:absolute; top:3px; right:1px; width:150px; font-size: 1.15rem; text-align:center;  padding:8px;">
-                <b>Work Permit</b> </p>
+            <p
+                style="position:absolute; top:3px; right:1px; width:150px; font-size: 1.15rem; text-align:center;  padding:8px;">
+                <b>Work Permit</b>
+            </p>
 
             <table id="tb">
                 <tr>
@@ -151,16 +154,23 @@
                 </tr>
             </table>
 
-            <input type="text" hidden id="approveLetterNo_sourceID" value="{{$application_head->ApprovedLetterNo}}" /> 
-            <input type="hidden" id="approveLetterNo" value="{{$letter_head}}">
+            <input type="text" hidden id="approveLetterNo_sourceID"
+                value="{{ $application_head->ApprovedLetterNo }}" />
+            <input type="hidden" id="approveLetterNo" value="{{ $letter_head }}">
 
-            <input type="text" hidden id="approveDate_Y" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />
-            <input type="text" hidden id="approveDate_M" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
-            <input type="text" hidden id="approveDate_D" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
+            <input type="text" hidden id="approveDate_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />
+            <input type="text" hidden id="approveDate_M"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
+            <input type="text" hidden id="approveDate_D"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
 
-            <input type="text" hidden id="permit_Y" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('Y') }}" />
-            <input type="text" hidden id="permit_M" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('m') }}" />
-            <input type="text" hidden id="permit_D" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" />
+            <input type="text" hidden id="permit_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('Y') }}" />
+            <input type="text" hidden id="permit_M"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('m') }}" />
+            <input type="text" hidden id="permit_D"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" />
 
             <table class="list_table" id="pad_left" style="margin-left:30px;font-size:1.1em;">
 
@@ -184,8 +194,10 @@
 
                 <tr class="list_table">
                     <td class="list_table" style="width: 50px;">၄။</td>
-                    <td class="list_table alignLeft" style="width: 200px;">ခွင့်ပြုမိန့်/အတည်ပြုမိန့် အမှတ် နှင့်ရက်စွဲ</td>
-                    <td class="list_table" style="width: 470px;">{{ $application_head->PermitNo }} <span id="PermitDate">
+                    <td class="list_table alignLeft" style="width: 200px;">ခွင့်ပြုမိန့်/အတည်ပြုမိန့် အမှတ် နှင့်ရက်စွဲ
+                    </td>
+                    <td class="list_table" style="width: 470px;">{{ $application_head->PermitNo }} <span
+                            id="PermitDate">
                     </td>
                 </tr>
 
@@ -210,10 +222,11 @@
 
 
             </table>
-            
+
             <p>
                 <span style="margin-left: 35px;">၈။</span>
-                <span style="margin-left: 40px; text-align: justify; text-justify: inter-word;">နိုင်ငံခြားသားကျွမ်းကျင်သူ၏အချက်အလက်များ
+                <span
+                    style="margin-left: 40px; text-align: justify; text-justify: inter-word;">နိုင်ငံခြားသားကျွမ်းကျင်သူ၏အချက်အလက်များ
                     -
                 </span>
             </p>
@@ -229,14 +242,13 @@
                     <th class="list_table" style="width:100px;">ခန့်ထားမည့်ကာလ</th>
                 </tr>
                 @php
-                    $i=1;
+                    $i = 1;
                 @endphp
 
-                @foreach($application_details as $ad)
-                
+                @foreach ($application_details as $ad)
                     <tr>
 
-                        <td class="" style="width:60px;" id="no{{$i}}"></td>
+                        <td class="" style="width:60px;" id="no{{ $i }}"></td>
                         <td class=" alignLeft" style="width:150px;">{{ $ad->LabourName }}</td>
                         <td class="" style="width:180px;">{{ $ad->PassportNo }}</td>
                         <td class="" style="width:180px;">{{ $ad->nationality->NationalityName }}</td>
@@ -245,12 +257,11 @@
                             {{ $application_head->stay_extension->StayExtensionMM }}</td>
 
                         <script type="text/javascript">
-                                            
-                            var i = <?php echo($i); ?> ;
-                                $('#no'+i+'').text(MMWord(i));
+                            var i = <?php echo $i; ?>;
+                            $('#no' + i + '').text(MMWord(i));
 
-                            function MMWord(n){
-                                switch(n) {
+                            function MMWord(n) {
+                                switch (n) {
                                     case 1:
                                         return "(က)"
                                         break;
@@ -266,25 +277,24 @@
                                     case 5:
                                         return "(င)"
                                         break;
-                                    
-                                } 
-                            }                               
+
+                                }
+                            }
                         </script>
 
                     </tr>
-                    
                 @endforeach
 
             </table>
 
             <br><br>
 
-           
-                <span style="margin-left: 35px; fontsize:1.1em;">၉။</span>
-                <span
-                    style="margin-left: 40px; text-align: justify; text-justify: inter-word;">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ
-                    ၅၁(က)နှင့်အညီ ခန့်ထားခွင့်ပြုပါသည်။
-                </span></p>
+
+            <span style="margin-left: 35px; fontsize:1.1em;">၉။</span>
+            <span
+                style="margin-left: 40px; text-align: justify; text-justify: inter-word;">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ
+                ၅၁(က)နှင့်အညီ ခန့်ထားခွင့်ပြုပါသည်။
+            </span></p>
             <br><br><br><br>
 
             <div class="margin_l_2">
@@ -294,7 +304,7 @@
                     (အမည်၊ အတွင်းရေးမှူး)
                 </span>
             </div>
-           
+
             <div class="margin_l_1">
                 <span>ဖြန့်ဝေခြင်း</span><br>
                 <span class="margin_left">လူဝင်မှုကြီးကြပ်ရေးနှင့် ပြည်သူ့အင်အားဝန်ကြီးဌာန</span><br>
@@ -302,13 +312,14 @@
                 <span class="margin_left">ညွှန်ကြားရေးမှူးချုပ်၊ လူဝင်မှုကြီးကြပ်ရေးဦးစီးဌာန</span><br>
                 <span class="margin_left">ညွှန်ကြားရေးမှူးချုပ်၊ အလုပ်သမားညွှန်ကြားရေးဦးစီးဌာန</span><br>
                 <span class="margin_left">ဌာနဆိုင်ရင်ပူးပေါင်းလုပ်ငန်းအဖွဲ့</span><br>
-                <span class="margin_left">ရန်ကုန်တိုင်းဒေသကြီး ဦးစီးမှူးရုံး၊ ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများ ညွှန်ကြားမှုဦးစီးဌာန</span>
+                <span class="margin_left">ရန်ကုန်တိုင်းဒေသကြီး ဦးစီးမှူးရုံး၊ ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများ
+                    ညွှန်ကြားမှုဦးစီးဌာန</span>
             </div>
             <div class="margin_l_1">
                 <span>မိတ္တူကို</span><br>
                 <span class="margin_left">ရုံးလက်ခံ</span><br>
                 <span class="margin_left">မျှောစာတွဲ</span><br>
-                
+
             </div>
         </div>
     </page>

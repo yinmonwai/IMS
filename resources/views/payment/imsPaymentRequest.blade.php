@@ -2,11 +2,10 @@
 
 
 @section('navbar')
-<x-navbar />
+    <x-navbar />
 @endsection
 
 
 @section('content')
-	<h2>Hi IMS...</h2>
-
+    <h2>Hi IMS...</h2>
 @endsection

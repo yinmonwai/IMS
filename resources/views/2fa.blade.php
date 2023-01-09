@@ -23,7 +23,6 @@
             width: 600px !important;
             justify-content: center;
         }
-
     </style>
     <script type="text/javascript">
         function changeLanguage(val) {
@@ -47,24 +46,22 @@
                 changeLanguage("eng");
             }
         }
-
     </script>
 </head>
 
 <body>
     @php
-   
-        $token = "12kEqRagWUfTJ1G5MbEgI8gRSfaNXFf0n4VXGxFptBKkBoDe-ox-ZgSIgBxh8UwN";
-       
+        
+        $token = '12kEqRagWUfTJ1G5MbEgI8gRSfaNXFf0n4VXGxFptBKkBoDe-ox-ZgSIgBxh8UwN';
+        
         $data = [
-            "to"        =>      $phone,
-            "message"   =>      "Hello Your verification code is $code",
-            "sender"    =>      "Unity"
+            'to' => $phone,
+            'message' => "Hello Your verification code is $code",
+            'sender' => 'Unity',
         ];
-
+        
         //print_r($data);
-
-
+        
         // $ch = curl_init("https://smspoh.com/api/v2/send");
         // curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
         // curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
@@ -73,16 +70,16 @@
         //         'Authorization: Bearer ' . $token,
         //         'Content-Type: application/json'
         //     ]);
-
+        
         // $result = curl_exec($ch);
-
+        
         // echo $result;
-
+        
     @endphp
     <div
         style="background: #1a944e; opacity: 0.9; font-family: tahoma; font-size: 1.2em; font-weight: bold;line-height: 2em;">
-        <img src="{{ asset('images/DICAYangonLogo.jpg') }}" class="img-responsive" height="70"
-            width="70" style="float: left; opicity: 1 !important;">
+        <img src="{{ asset('images/DICAYangonLogo.jpg') }}" class="img-responsive" height="70" width="70"
+            style="float: left; opicity: 1 !important;">
         <p style="color: white;">&nbsp;&nbsp;Directorate of Investment and Company Administration</p>
         <p style="color: gold;">&nbsp;&nbsp;Investment Monitoring System(Post-permit Activity)</p>
     </div>
@@ -94,38 +91,40 @@
                 <div id="wrapper">
                     <div id="login" class="animate form">
                         <h1>SMS verification</h1>
-                        
+
                         <form method="POST" action="{{ route('2fa.post') }}">
                             @csrf
                             @if ($message = Session::get('success'))
                                 <div class="row">
-                                  <div class="col-md-12">
-                                      <div class="alert alert-success alert-block">
-                                        <button type="button" class="close" data-dismiss="alert">×</button> 
-                                          <strong>{{ $message }}</strong>
-                                      </div>
-                                  </div>
+                                    <div class="col-md-12">
+                                        <div class="alert alert-success alert-block">
+                                            <button type="button" class="close" data-dismiss="alert">×</button>
+                                            <strong>{{ $message }}</strong>
+                                        </div>
+                                    </div>
                                 </div>
                             @endif
-      
+
                             @if ($message = Session::get('error'))
                                 <div class="row">
-                                  <div class="col-md-12">
-                                      <div class="alert alert-danger alert-block">
-                                        <button type="button" class="close" data-dismiss="alert">×</button> 
-                                          <strong>{{ $message }}</strong>
-                                      </div>
-                                  </div>
+                                    <div class="col-md-12">
+                                        <div class="alert alert-danger alert-block">
+                                            <button type="button" class="close" data-dismiss="alert">×</button>
+                                            <strong>{{ $message }}</strong>
+                                        </div>
+                                    </div>
                                 </div>
                             @endif
-                            <p class="text-center">We sent code to phone : {{ $phone }}</p> 
+                            <p class="text-center">We sent code to phone : {{ $phone }}</p>
 
                             <div class="row">
                                 <div class="col-2">
-                                    
+
                                 </div>
                                 <div class="col-8">
-                                    <input id="code" type="number" class="form-control @error('code') is-invalid @enderror" name="code" value="{{ old('code') }}" required placeholder="Enter Code">
+                                    <input id="code" type="number"
+                                        class="form-control @error('code') is-invalid @enderror" name="code"
+                                        value="{{ old('code') }}" required placeholder="Enter Code">
 
                                     @error('code')
                                         <span class="invalid-feedback" role="alert">
@@ -146,16 +145,15 @@
                     </div>
                 </div>
             </div>
-        </div> <!-- end row --> 
+        </div> <!-- end row -->
 
-   
-    <br>
+
+        <br>
     </div>
 
 
     <script type="text/javascript">
         checkLan();
-
     </script>
 
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"

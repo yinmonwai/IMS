@@ -1,7 +1,7 @@
 @extends('layouts.customLayout')
 
 @section('navbar')
-    <x-navbar/>
+    <x-navbar />
 @endsection
 
 @section('content')
@@ -19,14 +19,14 @@
         <p class="my-3">
             <span class="mm">သို့</span>
             <span class="eng">To </span>
-            
-                <strong> <br/> &nbsp; &nbsp; &nbsp; &nbsp;
+
+            <strong> <br /> &nbsp; &nbsp; &nbsp; &nbsp;
                 <span class="mm "> ဥက္ကဋ္ဌ</span>
-                 
+
                 <span class="eng">Chairman </span>
 
-                <br/> &nbsp; &nbsp; &nbsp; &nbsp;
-                
+                <br /> &nbsp; &nbsp; &nbsp; &nbsp;
+
                 <span class="eng"> Myanmar Investment Commission</span>
                 <span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
             </strong>
@@ -52,142 +52,153 @@
             <input type="radio" id="quarterYes" name="quarter" value="1">
             <label for="quarterYes" style="margin-right: 20px;">
                 Yes
-            </label> 
+            </label>
             <input type="radio" id="quarterNo" name="quarter" value="1">
             <label for="quarterNo">
                 No
             </label>
         </div>
         <label class="fst-italic d-none" style="color: red;" id="quarterAlert">
-            Note: You can submit the Quarterly Report online in the Reporting section of the Investor Portal 
-            <a href="{{route('quarterlyReportList')}}">here</a>
+            Note: You can submit the Quarterly Report online in the Reporting section of the Investor Portal
+            <a href="{{ route('quarterlyReportList') }}">here</a>
         </label>
     </div>
-    <div class="text-center mt-3  {{$totalProposal != $totalNow ? 'd-none':''}}">
-        <label class="text-danger">မူလအဆိုပြုချက်တွင်ဖော်ပြထားသောလူအရေအတွက်ကျော်လွန်၍မရပါ။ထက်မံလျှောက်ထားလိုပါကလူအရေအတွက်တိုးမြှင့်ပြီးမှသာပြန်လည်လျှောက်ထားပါရန်။</label>
+    <div class="text-center mt-3  {{ $totalProposal != $totalNow ? 'd-none' : '' }}">
+        <label
+            class="text-danger">မူလအဆိုပြုချက်တွင်ဖော်ပြထားသောလူအရေအတွက်ကျော်လွန်၍မရပါ။ထက်မံလျှောက်ထားလိုပါကလူအရေအတွက်တိုးမြှင့်ပြီးမှသာပြန်လည်လျှောက်ထားပါရန်။</label>
     </div>
     <div id="buttons-section" class="mt-5 d-flex mx-auto justify-content-end" style="width: 80%; max-width:1200px;">
         <div class="me-3 d-inline">
-            <a href="" class="btn btn-green {{$details->count() == 0 ? 'd-none':''}}" data-bs-toggle="modal" data-bs-target="#applyForm" >Apply</a>
+            <a href="" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
+                data-bs-target="#applyForm">Apply</a>
         </div>
         {{-- Backend Modify - * Add url to to employee form --}}
-        <a href="{{route('applyNewLabours')}}" class="btn btn-outline-green {{$totalProposal == $totalNow ? 'd-none':''}}">Create New Form</a>
+        <a href="{{ route('applyNewLabours') }}"
+            class="btn btn-outline-green {{ $totalProposal == $totalNow ? 'd-none' : '' }}">Create New Form</a>
     </div>
 
     <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
         <table class="table table-bordered table-sm" style="text-align:center;">
             <thead>
-              <tr>
-                <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဥ်</span></th>
-                <th scope="col" style="width: 30%;"><span class="eng">Name</span><span class="mm">နာမည်</span></th>
-                <th scope="col" style="width: 30%;"><span class="eng">Passport No.</span><span class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
-                <th scope="col" style="width: 20%;"><span class="eng">Nationality</span><span class="mm">နိုင်ငံသား</span></th>
-                <th scope="col"></th>
-              </tr>
+                <tr>
+                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဥ်</span>
+                    </th>
+                    <th scope="col" style="width: 30%;"><span class="eng">Name</span><span class="mm">နာမည်</span>
+                    </th>
+                    <th scope="col" style="width: 30%;"><span class="eng">Passport No.</span><span
+                            class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
+                    <th scope="col" style="width: 20%;"><span class="eng">Nationality</span><span
+                            class="mm">နိုင်ငံသား</span></th>
+                    <th scope="col"></th>
+                </tr>
             </thead>
             <tbody>
                 @php
                     $i = 1;
                 @endphp
-                @foreach($details as $detail)
+                @foreach ($details as $detail)
                     <tr>
                         <th scope="row">{{ $i++ }}</th>
                         <td>{{ $detail->LabourName }}</td>
                         <td>{{ $detail->PassportNo }}</td>
                         <td>{{ $detail->nationality->NationalityName }}</td>
                         <td>
-                            <button class="btn btn-green rounded-pill action-button" type="button" id="btn_" data-bs-toggle="dropdown" aria-expanded="false">
+                            <button class="btn btn-green rounded-pill action-button" type="button" id="btn_"
+                                data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-ellipsis-h"></i>
                             </button>
                             <ul class="dropdown-menu" aria-labelledby="btn_">
-                                <li><a href="{{ route('applyLabour.edit', $detail->id) }}" class="dropdown-item">Edit</a></li>
+                                <li><a href="{{ route('applyLabour.edit', $detail->id) }}" class="dropdown-item">Edit</a>
+                                </li>
                                 <li>
-                                    <form action="{{route('applyLabour.delete', $detail->id)}}" method="post" class="dropdown-item">
+                                    <form action="{{ route('applyLabour.delete', $detail->id) }}" method="post"
+                                        class="dropdown-item">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="p-0 text-danger" style="border:none;background:transparent;" onclick="return confirm('Are you sure to delete?');">Delete</button>
+                                        <button type="submit" class="p-0 text-danger"
+                                            style="border:none;background:transparent;"
+                                            onclick="return confirm('Are you sure to delete?');">Delete</button>
                                     </form>
                                 </li>
-                            </ul>  
+                            </ul>
                         </td>
-                      </tr>
+                    </tr>
                 @endforeach
-              
-              
+
+
             </tbody>
-          </table>
-          <br>
-          <br>
-          <br>
-          <br>
+        </table>
+        <br>
+        <br>
+        <br>
+        <br>
     </div>
 
-    <div class="modal fade" id="applyForm" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal fade" id="applyForm" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="staticBackdropLabel"><b> ကတိပြုဝန်ခံချက် </b></h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel"><b> ကတိပြုဝန်ခံချက် </b></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('applyLabour.storeAllForm', $application_type) }}">
+                    @csrf
+                    <div class="modal-body">
+                        <h6>လျှောက်ထားသည့် နိုင်ငံခြားသားများနှင့် စပ်လျဉ်း၍ရင်းနှီးမြုပ်နှံသူမှ အောက်ပါအတိုင်း
+                            ဝန်ခံကတိပြုပါသည်။</h6>
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" value="" id="name" required>
+                            <label class="form-check-label" for="name">
+                                အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်းမရှိပါ။
+                            </label>
+                        </div>
+                        <div class="form-check  mt-3">
+                            <input class="form-check-input" type="checkbox" value="" id="politics" required>
+                            <label class="form-check-label" for="politics">
+                                ပါတီနိုင်ငံရေးကင်းရှင်းပါသည်။
+                            </label>
+                        </div>
+                        <div class="form-check  mt-3">
+                            <input class="form-check-input" type="checkbox" value="" id="myanmarLaw" required>
+                            <label class="form-check-label" for="myanmarLaw">
+                                မြန်မာနိုင်ငံ၏တည်ဆဲဥပဒေများအား လေးစားလိုက်နာပါမည်။
+                            </label>
+                        </div>
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" value="" id="investLaaw" required>
+                            <label class="form-check-label" for="investLaaw">
+                                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေပါပြဌာန်းချက်များကိုလေးစားလိုက်နာပါမည်။
+                            </label>
+                        </div>
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" value="" id="contract" required>
+                            <label class="form-check-label" for="contract">
+                                အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်ချုပ်ဆိုပြီးဖြစ်ပါသည်။
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-primary">Confirm</button>
+                    </div>
+                </form>
             </div>
-            <form action="{{route('applyLabour.storeAllForm',$application_type)}}">
-                @csrf
-                <div class="modal-body">
-                    <h6>လျှောက်ထားသည့် နိုင်ငံခြားသားများနှင့် စပ်လျဉ်း၍ရင်းနှီးမြုပ်နှံသူမှ အောက်ပါအတိုင်း ဝန်ခံကတိပြုပါသည်။</h6>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input" type="checkbox" value="" id="name" required>
-                        <label class="form-check-label" for="name">
-                        အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်းမရှိပါ။
-                        </label>
-                    </div>
-                    <div class="form-check  mt-3">
-                        <input class="form-check-input" type="checkbox" value="" id="politics" required>
-                        <label class="form-check-label" for="politics">
-                        ပါတီနိုင်ငံရေးကင်းရှင်းပါသည်။
-                        </label>
-                    </div>
-                    <div class="form-check  mt-3">
-                        <input class="form-check-input" type="checkbox" value="" id="myanmarLaw" required>
-                        <label class="form-check-label" for="myanmarLaw">
-                        မြန်မာနိုင်ငံ၏တည်ဆဲဥပဒေများအား လေးစားလိုက်နာပါမည်။
-                        </label>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input" type="checkbox" value="" id="investLaaw" required>
-                        <label class="form-check-label" for="investLaaw">
-                        မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေပါပြဌာန်းချက်များကိုလေးစားလိုက်နာပါမည်။
-                        </label>
-                    </div>
-                    <div class="form-check mt-3">
-                        <input class="form-check-input" type="checkbox" value="" id="contract" required>
-                        <label class="form-check-label" for="contract">
-                        အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်ချုပ်ဆိုပြီးဖြစ်ပါသည်။
-                        </label>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary">Confirm</button>
-                </div>
-            </form>
-          </div>
         </div>
-      </div>
-
-  
+    </div>
 @endsection
 @section('scripts')
-<script>
-    $(document).ready(function () {
+    <script>
+        $(document).ready(function() {
 
-        $("input[name='quarter']").click(function() {
-          if ($("#quarterYes").is(":checked")) {
-            console.log('abc');
-            $("#quarterAlert").addClass('d-none');
-          } else {
-            $("#quarterAlert").removeClass('d-none');
-          }
-      });
-    });
-</script>
+            $("input[name='quarter']").click(function() {
+                if ($("#quarterYes").is(":checked")) {
+                    console.log('abc');
+                    $("#quarterAlert").addClass('d-none');
+                } else {
+                    $("#quarterAlert").removeClass('d-none');
+                }
+            });
+        });
+    </script>
 @endsection
-

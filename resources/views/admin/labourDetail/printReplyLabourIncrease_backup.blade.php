@@ -9,8 +9,7 @@
     </script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}">
-    </script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
 
@@ -22,9 +21,11 @@
         body {
             background: rgb(204, 204, 204);
         }
+
         #main-window[chromehidden*="toolbar"] #nav-bar {
-          visibility: collapse;
+            visibility: collapse;
         }
+
         page {
             background: white;
             display: block;
@@ -117,19 +118,19 @@
         .margin_l_1 {
             margin-left: 5%;
         }
-        .margin_left{
+
+        .margin_left {
             margin-left: 6%;
         }
-
     </style>
 </head>
 
 <body>
-    
+
     <page size="A4">
 
         <div class="pad_left" style="position: relative;">
-            
+
             <table id="tb">
                 <tr>
                     <th>
@@ -149,17 +150,24 @@
                 </tr>
             </table>
 
-            <input type="text" hidden id="approveLetterNo_sourceID" value="{{$application_head->ApprovedLetterNo}}" /> 
+            <input type="text" hidden id="approveLetterNo_sourceID"
+                value="{{ $application_head->ApprovedLetterNo }}" />
 
-            <input type="text" hidden id="approveDate_Y" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />
-            <input type="text" hidden id="approveDate_M" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
-            <input type="text" hidden id="approveDate_D" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
+            <input type="text" hidden id="approveDate_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />
+            <input type="text" hidden id="approveDate_M"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
+            <input type="text" hidden id="approveDate_D"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
 
-            <input type="text" hidden id="permit_Y" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('Y') }}" />
-            <input type="text" hidden id="permit_M" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('m') }}" />
-            <input type="text" hidden id="permit_D" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" />
+            <input type="text" hidden id="permit_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('Y') }}" />
+            <input type="text" hidden id="permit_M"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('m') }}" />
+            <input type="text" hidden id="permit_D"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" />
 
-            
+
             <table class="list_table" id="pad_left" style="margin-left:40px;font-size:1.1em;">
 
                 <tr class="list_table top">
@@ -184,7 +192,8 @@
                     <td class="list_table" style="width: 50px;">၄။</td>
                     <td class="list_table alignLeft" style="width: 200px;">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်
                         အမှတ် နှင့်ရက်စွဲ</td>
-                    <td class="list_table" style="width: 470px;">{{ $application_head->PermitNo }} <span id="PermitDate">
+                    <td class="list_table" style="width: 470px;">{{ $application_head->PermitNo }} <span
+                            id="PermitDate">
                     </td>
                 </tr>
 
@@ -208,12 +217,13 @@
                 </tr>
 
             </table>
-             <p style="font-size: 1.1em;">
+            <p style="font-size: 1.1em;">
                 <span style="margin-left: 45px;">၈။</span>
-                <span style="margin-left: 38px; text-align: justify; text-justify: inter-word;">အောက်ပါအတိုင်း ဝန်ထမ်းတိုးမြှင့်ခွင့်ပြုကြောင်း အကြောင်းကြားပါသည်။
+                <span style="margin-left: 38px; text-align: justify; text-justify: inter-word;">အောက်ပါအတိုင်း
+                    ဝန်ထမ်းတိုးမြှင့်ခွင့်ပြုကြောင်း အကြောင်းကြားပါသည်။
                 </span>
             </p>
-            
+
 
             <table class="list_table" id="pad_left" style="text-align: center; margin-left: 70px;">
 
@@ -241,7 +251,7 @@
                     <td id="localIncrease"></td>
                     <td id="localTotal"></td>
                 </tr>
-              
+
 
             </table>
 
@@ -254,29 +264,31 @@
                     (အမည် အတွင်းရေးမှူး)
                 </span>
             </div>
-            
+
             <div class="margin_l_1">
                 <span>မိတ္တူကို</span><br>
                 <span class="margin_left">ရုံးလက်ခံ</span><br>
                 <span class="margin_left">မျှောစာတွဲ</span><br>
-                
+
             </div>
 
         </div>
     </page>
-<script>
-    $(document).ready(function () {
-    $('#foreignProposal').text(myanmarNumToWord.convertToBurmeseNumber({{$proposalForeign}})+' ဦး');          
-    $('#foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{$foreignIncreaseNow}})+' ဦး');
-    $('#foreignPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{$totalForeignInc}})+' ဦး');
-    $('#foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{$totalForeign}})+' ဦး');
+    <script>
+        $(document).ready(function() {
+            $('#foreignProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalForeign }}) + ' ဦး');
+            $('#foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $foreignIncreaseNow }}) + ' ဦး');
+            $('#foreignPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeignInc }}) +
+                ' ဦး');
+            $('#foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }}) + ' ဦး');
 
-    $('#localPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{$totalLocalInc}})+' ဦး');
-    $('#localIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{$localIncreaseNow}})+' ဦး');
-    $('#localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{$proposalLocal}})+' ဦး');
-    $('#localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{$totalLocal}})+' ဦး');    
-  });
-</script>
+            $('#localPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocalInc }}) +
+                ' ဦး');
+            $('#localIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $localIncreaseNow }}) + ' ဦး');
+            $('#localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }}) + ' ဦး');
+            $('#localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
+        });
+    </script>
 </body>
 
 </html>

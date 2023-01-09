@@ -1,5 +1,3 @@
-
-
 @extends('layouts.customLayout')
 
 
@@ -9,140 +7,149 @@
 
 
 @section('content')
-<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
-<script src="{{asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
-<script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
+    <!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+    <script src="{{ asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
 
-<style>
-    .tabcontent {
-        padding: 6px 12px;
-        border: 1px solid #ccc;
-    }
+    <style>
+        .tabcontent {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+        }
 
-    .button1 {
-        background-color: blue;
-        color: white;
-    }
+        .button1 {
+            background-color: blue;
+            color: white;
+        }
 
-    .button2 {
-        background-color: green;
-        color: white;
-    }
+        .button2 {
+            background-color: green;
+            color: white;
+        }
 
-    .button3 {
-        background-color: purple;
-        color: white;
-    }
+        .button3 {
+            background-color: purple;
+            color: white;
+        }
 
-    .deletebutton {
-        width: 100px;
-        background-color: red;
-        color: white;
-        border: none;
-        margin-bottom: 5px;
-    }
+        .deletebutton {
+            width: 100px;
+            background-color: red;
+            color: white;
+            border: none;
+            margin-bottom: 5px;
+        }
+    </style>
+    <div class="container" style="margin-top: 100px;">
 
-</style>
-<div class="container" style="margin-top: 100px;">
+        <div id="NoteSheet" class="tabcontent mb-5">
 
-    <div id="NoteSheet" class="tabcontent mb-5">
-        
-        <div class="container mt-3">
-            <div class="row">
-                <div class="col-md-10">
+            <div class="container mt-3">
+                <div class="row">
+                    <div class="col-md-10">
 
+                    </div>
+
+                    <div class="col-md-2">
+                        <p>
+                            ရက်စွဲ : <span id="date1"></span>
+                        </p>
+                    </div>
+
+                    <input type="text" hidden id="date_sourceID"
+                        value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
+                    <script>
+                        $(document).ready(function() {
+                            var dd = document.getElementById("date_sourceID").value;
+                            document.getElementById("date1").innerHTML = uniConvert(dd);
+                        });
+                    </script>
                 </div>
 
-                <div class="col-md-2">
-                    <p>
-                        ရက်စွဲ : <span id="date1"></span>
-                    </p>
+                <div class="row mt-3">
+                    <div class="col-md-2">
+                        <p>အကြောင်းအရာ ။</p>
+                    </div>
+                    <div class="col-md-10">
+                        <span style="line-height:200%;">
+                            <strong>{{ $application_head->profile->CompanyName }} မှ
+                                {{ $application_head->subject }}</strong>
+                        </span>
+                    </div>
                 </div>
 
-                <input type="text" hidden id="date_sourceID" value="{{\Carbon\Carbon::parse(now())->format('d-m-Y')}}" /> 
-                <script>
-                    $(document).ready(function() {                        
-                        var dd = document.getElementById("date_sourceID").value;  
-                        document.getElementById("date1").innerHTML = uniConvert(dd);
-                    });
-                  </script> 
-            </div>
-
-            <div class="row mt-3">
-                <div class="col-md-2">
-                    <p>အကြောင်းအရာ ။</p>
+                <br>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</label>
+                    </div>
                 </div>
-                <div class="col-md-10">
-                    <span style="line-height:200%;">
-                      <strong>{{$application_head->profile->CompanyName}} မှ {{$application_head->subject}}</strong>
-                    </span>
+                <h5></h5>
+                <div class="container formborder">
+                    <form action="{{ route('amendment.update', $application_head->id) }} " enctype="multipart/form-data"
+                        method="POST">
+                        @csrf
+                        @if ($saleRatioAmend->checkCV == 1)
+                            <div class="row mt-3 ms-5">
+                                <label for=""><span class="mm">လျှောက်ထားသည့်စာ
+                                        (အသေးစိတ်အကြောင်းအရာဖော်ပြထားသည့်)</span><span class="eng">Cover letter (describe
+                                        the specific reasons)</span></label>
+                                <div class="col-md-6">
+                                    <input type="file" class="form-control mt-1" name="CVAttach" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <a href="{{ URL::to($saleRatioAmend->CVAttach) }}" class="btn btn-outline-green">View
+                                        Old File</a>
+                                </div>
+                            </div>
+                        @endif
+                        @if ($saleRatioAmend->checkBOD == 1)
+                            <div class="row mt-3 ms-5">
+                                <label for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း)</span><span
+                                        class="eng">Board of Directors’ Resolution (Original)</span></label>
+                                <div class="col-md-6 ">
+                                    <input type="file" class="form-control mt-1" name="bod" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <a href="{{ URL::to($saleRatioAmend->BODAttach) }}" class="btn btn-outline-green">View
+                                        Old File</a>
+                                </div>
+                            </div>
+                        @endif
+                        @if ($saleRatioAmend->checkCapital == 1)
+                            <div class="row mt-3 ms-5">
+                                <label for=""><span
+                                        class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာမည့်ကာလမူလနှင့်ပြင်ဆင်ချက်ဇယား
+                                    </span><span class="eng">Original and revised plan of Foreign Capital Brought In
+                                    </span></label>
+                                <div class="col-md-6">
+                                    <input type="file" class="form-control mt-1" name="foreignInvestAtt" required>
+                                    <small style="color: red;"><span class="mm">(အချိန်ကာလဖော်ပြရန်)</span><span
+                                            class="eng">(with time period)</span></small>
+                                </div>
+                                <div class="col-md-2">
+                                    <a href="{{ URL::to($saleRatioAmend->CapitalBroughtAtt) }}"
+                                        class="btn btn-outline-green">View Old File</a>
+                                </div>
+                            </div>
+                        @endif
+                        <!-- Name -->
+                        <div class=" d-flex justify-content-end mt-5">
+                            <button class="btn btn-green me-2">Submit</button>
+                            <button class="btn btn-outline-danger">Cancle</button>
+                        </div>
+                    </form>
                 </div>
-            </div>
 
-            <br>
-            <div class="row">
-            <div class="col-md-12">
-                <label>ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</label>
-            </div>
-             </div>
-            <h5></h5>
-            <div class="container formborder">
-                <form action="{{route('amendment.update',$application_head->id)}} " enctype="multipart/form-data" method="POST" >
-                    @csrf
-                    @if($saleRatioAmend->checkCV == 1)
-                    <div class="row mt-3 ms-5"> 
-                        <label for=""><span class="mm">လျှောက်ထားသည့်စာ (အသေးစိတ်အကြောင်းအရာဖော်ပြထားသည့်)</span><span class="eng">Cover letter (describe the specific reasons)</span></label>
-                        <div class="col-md-6">
-                            <input type="file" class="form-control mt-1" name="CVAttach" required>
-                        </div>
-                        <div class="col-md-2">
-                            <a href="{{URL::to($saleRatioAmend->CVAttach)}}" class="btn btn-outline-green">View Old File</a>
-                        </div>
-                    </div>
-                    @endif
-                    @if($saleRatioAmend->checkBOD == 1)
-                    <div class="row mt-3 ms-5">
-                        <label for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း)</span><span class="eng">Board of Directors’ Resolution (Original)</span></label>
-                        <div class="col-md-6 ">
-                            <input type="file" class="form-control mt-1" name="bod" required>
-                        </div>
-                        <div class="col-md-2">
-                            <a href="{{URL::to($saleRatioAmend->BODAttach)}}" class="btn btn-outline-green">View Old File</a>
-                        </div>
-                    </div>
-                    @endif
-                    @if($saleRatioAmend->checkCapital == 1)
-                    <div class="row mt-3 ms-5">
-                        <label for=""><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာမည့်ကာလမူလနှင့်ပြင်ဆင်ချက်ဇယား </span><span class="eng">Original and revised plan of Foreign Capital Brought In </span></label>
-                        <div class="col-md-6">
-                            <input type="file" class="form-control mt-1" name="foreignInvestAtt" required>
-                            <small style="color: red;"><span class="mm">(အချိန်ကာလဖော်ပြရန်)</span><span class="eng">(with time period)</span></small>
-                       </div>
-                       <div class="col-md-2">
-                            <a href="{{URL::to($saleRatioAmend->CapitalBroughtAtt)}}" class="btn btn-outline-green">View Old File</a>
-                       </div>
-                    </div>
-                    @endif
-                    <!-- Name -->
-                    <div class=" d-flex justify-content-end mt-5">
-                        <button class="btn btn-green me-2">Submit</button>
-                        <button class="btn btn-outline-danger">Cancle</button>
-                    </div>
-                </form>
-            </div>
 
-           
+            </div>
         </div>
     </div>
-</div>
 
-<!-- ------------------------------------------------------------------------------------------------------------------------------ -->
+    <!-- ------------------------------------------------------------------------------------------------------------------------------ -->
 @endsection
 
 @section('scripts')
-
 @endsection
-
-

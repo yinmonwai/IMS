@@ -185,7 +185,7 @@
 
 <!-- Navbar -->
 <nav class="navbar bg-green shadow"
-     style="height:40px;margin-bottom: 40px;margin-bottom:10px;margin-top:10px;padding:0px;">
+    style="height:40px;margin-bottom: 40px;margin-bottom:10px;margin-top:10px;padding:0px;">
     <!-- Container wrapper -->
     <div class="container-fluid">
 
@@ -238,11 +238,11 @@
 
             <div class="dropdown" style="padding-left:20px;">
                 <button onclick="myFunction()" class="dropbtn"
-                        style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
-                         src="{{ asset('images/arrow-204-48.png') }}" width="15" height="15"></button>
+                    style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
+                        src="{{ asset('images/arrow-204-48.png') }}" width="15" height="15"></button>
                 <div id="myDropdown" class="dropdown-content">
                     <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
-                       onclick="event.preventDefault();
+                        onclick="event.preventDefault();
                                                 document.getElementById('logout-form').submit();">
                         <span class="eng" style="color:black">Logout</span>
                         <span class="mm" style="color:black">ထွက်မည်</span>
@@ -279,7 +279,7 @@ toggle between hiding and showing the dropdown content */
         }
     }
 </script>
-<link rel="stylesheet" href="{{asset('css/lang.css')}}">
+<link rel="stylesheet" href="{{ asset('css/lang.css') }}">
 <style>
     .navbar {
         position: sticky;

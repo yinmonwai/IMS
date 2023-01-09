@@ -250,12 +250,12 @@
         @else
             <div class="tab">
                 <button id="defaultOpen" class="tablinksHead companyProfile btn btn-primary active"
-                        onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">
+                    onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">
                     <span class="eng">Company Profile</span>
                     <span class="mm">ကုမ္ပဏီ အချက်အလက်</span>
                 </button>
                 <button class="tablinksHead remark btn btn-primary {{ $profile->remark == null ? 'd-none' : '' }}"
-                        onclick="openCityTag(event, 'remark')" style="opacity: 0.8; border-radius:0; margin-left:-6px;">
+                    onclick="openCityTag(event, 'remark')" style="opacity: 0.8; border-radius:0; margin-left:-6px;">
                     <span class="eng">Remark</span>
                     <span class="mm">မှတ်ချက်</span>
                 </button>
@@ -271,7 +271,7 @@
                         PROFILE‌</span></h3>
                 <hr>
                 <form id="myForm" class="form-inline" method="POST" action="{{ route('profile.store') }}"
-                      enctype="multipart/form-data">
+                    enctype="multipart/form-data">
                     @csrf
                     <!-- --------------------------Profile Start------------------------------------------ -->
                     <div class="row">
@@ -280,7 +280,7 @@
                                 <label><span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span><span class="eng">Company
                                         Name</span></label>
                                 <input class="form-control" value="{{ $profile->CompanyName }}" name="CompanyName"
-                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div class="col-4">
@@ -288,7 +288,7 @@
                                 <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span><span class="eng"> Registeration
                                         No</span></label>
                                 <input class="form-control" value="{{ $profile->CompanyRegistrationNo }}"
-                                       name="comRegisterNo" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    name="comRegisterNo" {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div class="col-4">
@@ -296,7 +296,7 @@
                                 <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span class="eng">
                                         Registered Date</span></label>
                                 <input type="date" class="form-control" value="{{ $profile->CompanyRegistrationDate }}"
-                                       name="comRegisterDate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    name="comRegisterDate" {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                     </div>
@@ -306,7 +306,7 @@
                                 <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span><span class="eng">Commercial
                                         Date</span></label>
                                 <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                                       name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div class="col-6">
@@ -317,7 +317,7 @@
                                     <option value="">Select</option>
                                     @foreach ($companyType as $result)
                                         <option value="{{ $result->id }}"
-                                                {{ $result->id == $profile->companyType_id ? 'selected' : '' }}>
+                                            {{ $result->id == $profile->companyType_id ? 'selected' : '' }}>
                                             {{ $result->name }}</option>
                                     @endforeach
                                 </select>
@@ -330,11 +330,11 @@
                                 <label><span class="mm">ကုမ္ပဏီအခြေအနေ</span><span class="eng">Company
                                         Status</span></label>
                                 <select name="comStatus" class="form-control"
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <option value="">Select</option>
                                     @foreach ($companyStatus as $result)
                                         <option value="{{ $result->id }}"
-                                                {{ $result->id == $profile->companyStatus_id ? 'selected' : '' }}>
+                                            {{ $result->id == $profile->companyStatus_id ? 'selected' : '' }}>
                                             {{ $result->name }}</option>
                                     @endforeach
                                 </select>
@@ -345,7 +345,7 @@
                                 <label><span class="mm">နိုင်ငံခြားကုမ္ပဏီ</span><span class="eng">Foregin
                                         Company</span></label>
                                 <select name="comForeign" class="form-control"
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <option value="No" {{ 'No' == $profile->ForeginCompany ? 'selected' : '' }}>No
                                     </option>
                                     <option value="Yes" {{ 'Yes' == $profile->ForeginCompany ? 'selected' : '' }}>Yes
@@ -420,17 +420,17 @@
                         <div class="col-6">
                             <fieldset class="form-group">
                                 <label><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</span><span
-                                          class="eng">Permit / Endorsement No.</span></label>
+                                        class="eng">Permit / Endorsement No.</span></label>
                                 <input class="form-control" value="{{ $profile->PermitNo }}" name="comPermitno"
-                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div class="col-6">
                             <fieldset class="form-group">
                                 <label><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ</span><span
-                                          class="eng">Permit / Endorsement Date</span></label>
+                                        class="eng">Permit / Endorsement Date</span></label>
                                 <input type="date" class="form-control" value="{{ $profile->PermitDate }}"
-                                       name="comPermitdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    name="comPermitdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                     </div>
@@ -440,11 +440,11 @@
                                 <label><span class="mm">ခွင့်ပြုမိန့် /အတည်ပြုမိန့် </span><span class="eng">
                                         Permit/Endorsement Type</span></label>
                                 <select name="comInvestmentType" class="form-control"
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <option value="">Select</option>
                                     @foreach ($permitType as $result)
                                         <option class="" value="{{ $result->id }}"
-                                                {{ $result->id == $profile->formOfInvestment ? 'selected' : '' }}>
+                                            {{ $result->id == $profile->formOfInvestment ? 'selected' : '' }}>
                                             {{ $result->nameENG }}</option>
                                     @endforeach
                                 </select>
@@ -455,11 +455,11 @@
                                 <label><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ</span><span class="eng">Form of
                                         Investment</span></label>
                                 <select id="investmentForm" name="comFormOfInvest" class="form-control comFormOfInvest"
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <option value="0">Select</option>
                                     @foreach ($formOfInvest as $result)
                                         <option value="{{ $result->id }}"
-                                                {{ $result->id == $profile->InvestmentType ? 'selected' : '' }}>
+                                            {{ $result->id == $profile->InvestmentType ? 'selected' : '' }}>
                                             {{ $result->descriptionNameMM }} ( {{ $result->descriptionNameENG }})
                                         </option>
                                     @endforeach
@@ -472,17 +472,17 @@
                                 <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
                                     <span class="eng">Ratio Of Myanmar Citizen</span></label>
                                 <input type="number" name="romc" class="form-control romcInput"
-                                       value="{{ $profile->romc }}" min="1" max="100"
-                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    value="{{ $profile->romc }}" min="1" max="100"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div id="RofiDiv" class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
-                                          class="eng">Ratio Of Foreign Investment</span></label>
+                                        class="eng">Ratio Of Foreign Investment</span></label>
                                 <input type="number" name="rofi" class="form-control rofiInput"
-                                       value="{{ $profile->rofi }}" min="1" max="100"
-                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    value="{{ $profile->rofi }}" min="1" max="100"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                     </div>
@@ -492,47 +492,47 @@
                     <div class="tab row">
                         <div class="col-md-12 col-sm-6" style="padding-left: 0px;">
                             <button id="Mytab0" class="tablinks active profile tabButton" type="button"
-                                    onclick="openCity(event, 'profile')">
+                                onclick="openCity(event, 'profile')">
                                 <span class="eng">Investor Info</span>
                                 <span class="mm">ရင်းနှီးမြှုပ်နှံသူ အချက်အလက်</span>
                             </button>
                             <button id="Mytab3" class="tablinks businessData tabButton" type="button"
-                                    onclick="openCity(event, 'businessData')">
+                                onclick="openCity(event, 'businessData')">
                                 <span class="eng">Business Data</span>
                                 <span class="mm">စီးပွားရေး အချက်အလက်</span>
                             </button>
                             <button id="Mytab3" class="tablinks land tabButton" type="button"
-                                    onclick="openCity(event, 'land')">
+                                onclick="openCity(event, 'land')">
                                 <span class="eng">Investment Location</span>
                                 <span class="mm">ရင်းနှီးမြှုပ်နှံသည့် အရပ်ဒေသ</span>
                             </button>
                             <button id="Mytab3" class="tablinks capital tabButton" type="button"
-                                    onclick="openCity(event, 'capital')">
+                                onclick="openCity(event, 'capital')">
                                 <span class="eng">Capital</span>
                                 <span class="mm">ငွေကြေးအရင်းအနှီး</span>
                             </button>
                             <button id="Mytab1" class="tablinks Labour tabButton" type="button"
-                                    onclick="openCity(event, 'Labour')">
+                                onclick="openCity(event, 'Labour')">
                                 <span class="eng">Labour</span>
                                 <span class="mm">အလုပ်သမား</span>
                             </button>
                             <button id="Mytab2" class="tablinks machine tabButton" type="button"
-                                    onclick="openCity(event, 'machine')">
+                                onclick="openCity(event, 'machine')">
                                 <span class="eng">Machine</span>
                                 <span class="mm">စက်ပစ္စည်း</span>
                             </button>
                             <button id="Mytab2" class="tablinks raw tabButton" type="button"
-                                    onclick="openCity(event, 'raw')">
+                                onclick="openCity(event, 'raw')">
                                 <span class="eng">Raw</span>
                                 <span class="mm">ကုန်ကြမ်း</span>
                             </button>
                             <button id="Mytab2" class="tablinks production tabButton" type="button"
-                                    onclick="openCity(event, 'production')">
+                                onclick="openCity(event, 'production')">
                                 <span class="eng">Production/Service</span>
                                 <span class="mm">ထုတ်ကုန်/ဝန်ဆောင်မှု</span>
                             </button>
                             <button id="Mytab2" class="tablinks attachment tabButton" type="button"
-                                    onclick="openCity(event, 'attachment')">
+                                onclick="openCity(event, 'attachment')">
                                 <span class="eng">Attachment</span>
                                 <span class="mm">ဖိုင်တွဲများ</span>
                             </button>
@@ -556,7 +556,7 @@
                                             <span class="eng">Investor Type</span>
                                         </label>
                                         <select id="investor_type" class="form-select" name="main_investor_type"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             <option selected value="">Choose Investor Type</option>
                                             <option value="1" @if ($profile->main_investor_type == 1) selected @endif>
                                                 Individual</option>
@@ -570,9 +570,9 @@
                                 <div id="inv_individual">
                                     <div class="form-check form-check-inline mt-3">
                                         <input id="investorLocal" class="form-check-input" type="radio"
-                                               name="investorRadio" value="1" checked
-                                               @if ($profile->investorType == 'local') checked @endif
-                                               {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            name="investorRadio" value="1" checked
+                                            @if ($profile->investorType == 'local') checked @endif
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                         <label class="form-check-label" for="investorLocal">
                                             <span class="eng">Myanmar Citizen</span>
                                             <span class="mm">မြန်မာနိုင်ငံသား</span>
@@ -580,9 +580,9 @@
                                     </div>
                                     <div class="form-check form-check-inline mt-3">
                                         <input id="investorForeign" class="form-check-input" type="radio"
-                                               name="investorRadio" value="0"
-                                               @if ($profile->investorType == 'foreign') checked @endif
-                                               {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            name="investorRadio" value="0"
+                                            @if ($profile->investorType == 'foreign') checked @endif
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                         <label class="form-check-label" for="investorForeign">
                                             <span class="eng">Foreign</span>
                                             <span class="mm">နိုင်ငံခြားသား</span>
@@ -596,59 +596,59 @@
                                                     <span class="eng">Investor/ Promoter Name</span>
                                                 </label>
                                                 <input id="individual_field" class="form-control" name="comInvestorName"
-                                                       value="{{ $profile->InvestorName }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    value="{{ $profile->InvestorName }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div
-                                             class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
+                                            class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">မှတ်ပုံတင်နံပတ်</span>
                                                     <span class="eng">NRC No</span>
                                                 </label>
                                                 <input id="individual_field" class="form-control" name="localInvestorNRC"
-                                                       value="{{ $profile->NRC }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    value="{{ $profile->NRC }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div
-                                             class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
+                                            class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="eng">Fax</span>
                                                 </label>
                                                 <input id="individual_field" class="form-control"
-                                                       name="investor_individual_local_fax"
-                                                       value="{{ $profile->investor_individual_local_fax }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_individual_local_fax"
+                                                    value="{{ $profile->investor_individual_local_fax }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div
-                                             class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
+                                            class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
                                                     <span class="eng">Email Address</span>
                                                 </label>
                                                 <input id="individual_field" class="form-control" name="emailLocal"
-                                                       value="{{ $profile->emailAddress }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    value="{{ $profile->emailAddress }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div
-                                             class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
+                                            class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">ဖုန်းနံပါတ်</span>
                                                     <span class="eng">Phone No</span>
                                                 </label>
                                                 <input id="individual_field" class="form-control" name="phoneNoLocal"
-                                                       value="{{ $profile->phoneNo }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    value="{{ $profile->phoneNo }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                     </div>
@@ -661,9 +661,8 @@
                                                         <span class="eng">Passport No</span>
                                                     </label>
                                                     <input id="individual_field" class="form-control"
-                                                           name="investorPassport"
-                                                           value="{{ $profile->InvestorPassport }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="investorPassport" value="{{ $profile->InvestorPassport }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -673,12 +672,12 @@
                                                         <span class="eng">Nationality</span>
                                                     </label>
                                                     <select id="individual_field" name="investorNationality"
-                                                            class="form-control search individual_field"
-                                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        class="form-control search individual_field"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                         <option value="">Select</option>
                                                         @foreach ($nationality as $result)
                                                             <option value="{{ $result->id }}"
-                                                                    {{ $result->id == $profile->InvestorNationality_id ? 'selected' : '' }}>
+                                                                {{ $result->id == $profile->InvestorNationality_id ? 'selected' : '' }}>
                                                                 {{ $result->NationalityName }}
                                                             </option>
                                                         @endforeach
@@ -692,9 +691,9 @@
                                                         <span class="eng">Fax</span>
                                                     </label>
                                                     <input id="individual_field" class="form-control"
-                                                           name="investor_individual_foreign_fax"
-                                                           value="{{ $profile->investor_individual_foreign_fax }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="investor_individual_foreign_fax"
+                                                        value="{{ $profile->investor_individual_foreign_fax }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -704,8 +703,8 @@
                                                         <span class="eng">Emial Address</span>
                                                     </label>
                                                     <input id="individual_field" class="form-control" name="emailForeign"
-                                                           value="{{ $profile->emailAddress }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        value="{{ $profile->emailAddress }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -715,8 +714,8 @@
                                                         <span class="eng">Phone No</span>
                                                     </label>
                                                     <input id="individual_field" class="form-control"
-                                                           name="phoneNoForeign" value="{{ $profile->phoneNo }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="phoneNoForeign" value="{{ $profile->phoneNo }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                         </div>
@@ -729,7 +728,7 @@
                                                 <b class="text-danger">*</b>
                                                 <br />
                                                 <textarea id="individual_field" class="form-control" name="comIncorporateAddress"
-                                                          {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
@@ -742,7 +741,7 @@
                                             <b class="text-danger">*</b>
                                             <br />
                                             <textarea id="individual_field" class="form-control" name="comLocalAddress"
-                                                      {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
+                                                {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
                                         </fieldset>
                                     </div>
                                 </div>
@@ -755,9 +754,9 @@
                                                     <span class="eng">Company Name</span>
                                                 </label>
                                                 <input id="company_field" class="form-control"
-                                                       name="investor_company_name"
-                                                       value="{{ $profile->investor_company_name }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_company_name"
+                                                    value="{{ $profile->investor_company_name }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-6 mt-3">
@@ -767,9 +766,9 @@
                                                     <span class="eng">Company Registration No</span>
                                                 </label>
                                                 <input id="company_field" class="form-control"
-                                                       name="investor_company_registration_no"
-                                                       value="{{ $profile->investor_company_registration_no }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_company_registration_no"
+                                                    value="{{ $profile->investor_company_registration_no }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-6 mt-3">
@@ -779,9 +778,9 @@
                                                     <span class="eng">Company Registration Date</span>
                                                 </label>
                                                 <input id="company_field" type="date" class="form-control"
-                                                       name="investor_company_registration_date"
-                                                       value="{{ $profile->investor_company_registration_date }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_company_registration_date"
+                                                    value="{{ $profile->investor_company_registration_date }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-6 mt-3">
@@ -791,12 +790,12 @@
                                                     <span class="eng">Country</span>
                                                 </label>
                                                 <select name="investor_company_country_id"
-                                                        class="form-control company_field search"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    class="form-control company_field search"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <option value="">Select</option>
                                                     @foreach ($countries as $result)
                                                         <option value="{{ $result->id }}"
-                                                                {{ $result->id == $profile->investor_company_country_id ? 'selected' : '' }}>
+                                                            {{ $result->id == $profile->investor_company_country_id ? 'selected' : '' }}>
                                                             {{ $result->CountryName }}
                                                         </option>
                                                     @endforeach
@@ -810,9 +809,9 @@
                                                     <span class="eng">Phone</span>
                                                 </label>
                                                 <input id="company_field" class="form-control"
-                                                       name="investor_company_phone"
-                                                       value="{{ $profile->investor_company_phone }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_company_phone"
+                                                    value="{{ $profile->investor_company_phone }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-4 mt-3">
@@ -822,9 +821,9 @@
                                                     <span class="eng">Fax</span>
                                                 </label>
                                                 <input id="company_field" class="form-control"
-                                                       name="investor_company_fax"
-                                                       value="{{ $profile->investor_company_fax }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_company_fax"
+                                                    value="{{ $profile->investor_company_fax }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-4 mt-3">
@@ -834,9 +833,9 @@
                                                     <span class="eng">Email</span>
                                                 </label>
                                                 <input id="company_field" class="form-control"
-                                                       name="investor_company_email"
-                                                       value="{{ $profile->investor_company_email }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_company_email"
+                                                    value="{{ $profile->investor_company_email }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-12 mt-3">
@@ -848,7 +847,7 @@
                                                 <b class="text-danger">*</b>
                                                 <br />
                                                 <textarea id="company_field" class="form-control" name="investor_company_address"
-                                                          {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
@@ -862,9 +861,9 @@
                                                     <span class="eng">Government Department Name</span>
                                                 </label>
                                                 <input id="government_field" class="form-control"
-                                                       name="investor_gov_department_name"
-                                                       value="{{ $profile->investor_gov_department_name }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_gov_department_name"
+                                                    value="{{ $profile->investor_gov_department_name }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-6 mt-3">
@@ -874,9 +873,9 @@
                                                     <span class="eng">Ministry Name</span>
                                                 </label>
                                                 <input id="government_field" class="form-control"
-                                                       name="investor_gov_ministry_name"
-                                                       value="{{ $profile->investor_gov_ministry_name }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_gov_ministry_name"
+                                                    value="{{ $profile->investor_gov_ministry_name }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-4 mt-3">
@@ -886,9 +885,8 @@
                                                     <span class="eng">Phone</span>
                                                 </label>
                                                 <input id="government_field" class="form-control"
-                                                       name="investor_gov_phone"
-                                                       value="{{ $profile->investor_gov_phone }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-4 mt-3">
@@ -898,8 +896,8 @@
                                                     <span class="eng">Fax</span>
                                                 </label>
                                                 <input id="government_field" class="form-control" name="investor_gov_fax"
-                                                       value="{{ $profile->investor_gov_fax }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    value="{{ $profile->investor_gov_fax }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-4 mt-3">
@@ -909,9 +907,8 @@
                                                     <span class="eng">Email</span>
                                                 </label>
                                                 <input id="government_field" class="form-control"
-                                                       name="investor_gov_email"
-                                                       value="{{ $profile->investor_gov_email }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    name="investor_gov_email" value="{{ $profile->investor_gov_email }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
                                         <div class="col-12 mt-3">
@@ -923,7 +920,7 @@
                                                 <b class="text-danger">*</b>
                                                 <br />
                                                 <textarea id="government_field" class="form-control" name="investor_gov_address"
-                                                          {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
@@ -937,15 +934,15 @@
 
                                 <div class="form-check form-check-inline">
                                     <input id="parentYes" class="form-check-input" type="radio" name="parentRadio"
-                                           value="1"
-                                           {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }}
-                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        value="1"
+                                        {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }}
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <label class="form-check-label" for="parentYes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline">
                                     <input id="parentNo" class="form-check-input" type="radio" name="parentRadio"
-                                           value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }}
-                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }}
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <label class="form-check-label" for="parentNo">No</label>
                                 </div>
                                 <div class="parentInfo {{ $profile->ParentOrganizationType == 0 ? 'd-none' : '' }} my-3">
@@ -957,13 +954,13 @@
                                                     <span class="eng">Organization Type</span>
                                                 </label>
                                                 <select class="form-control parentType" name="parentType"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <option value="Company"
-                                                            {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
+                                                        {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
                                                         Company
                                                     </option>
                                                     <option value="Government"
-                                                            {{ $profile->ParentOrganizationType == 'Government' ? 'selected' : '' }}>
+                                                        {{ $profile->ParentOrganizationType == 'Government' ? 'selected' : '' }}>
                                                         Government
                                                     </option>
                                                 </select>
@@ -979,9 +976,9 @@
                                                         <span class="eng">Company Name</span>
                                                     </label>
                                                     <input id="parentCompanyName" class="form-control"
-                                                           name="parentCompanyName"
-                                                           value="{{ $profile->ParentCompanyName }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="parentCompanyName"
+                                                        value="{{ $profile->ParentCompanyName }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -991,9 +988,9 @@
                                                         <span class="eng">Company Registration No</span>
                                                     </label>
                                                     <input id="parentRegistrationNo" class="form-control"
-                                                           name="ParentRegistrationNo"
-                                                           value="{{ $profile->ParentRegistrationNo }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="ParentRegistrationNo"
+                                                        value="{{ $profile->ParentRegistrationNo }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -1003,9 +1000,9 @@
                                                         <span class="eng">Company Registration Date</span>
                                                     </label>
                                                     <input id="parentCompanyRegistrationDate" type="date"
-                                                           class="form-control" name="parent_company_registration_date"
-                                                           value="{{ $profile->parent_company_registration_date }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        class="form-control" name="parent_company_registration_date"
+                                                        value="{{ $profile->parent_company_registration_date }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -1015,12 +1012,12 @@
                                                         <span class="eng">Country</span>
                                                     </label>
                                                     <select name="parentCountry"
-                                                            class="form-control parent_company_country parentCountry search"
-                                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        class="form-control parent_company_country parentCountry search"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                         <option value="">Select</option>
                                                         @foreach ($countries as $result)
                                                             <option value="{{ $result->id }}"
-                                                                    {{ $result->id == $profile->parentEstablishCountry ? 'selected' : '' }}>
+                                                                {{ $result->id == $profile->parentEstablishCountry ? 'selected' : '' }}>
                                                                 {{ $result->CountryName }}
                                                             </option>
                                                         @endforeach
@@ -1034,9 +1031,9 @@
                                                         <span class="eng">Phone</span>
                                                     </label>
                                                     <input id="parentCompanyPhone" class="form-control"
-                                                           name="parent_company_phone"
-                                                           value="{{ $profile->parent_company_phone }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="parent_company_phone"
+                                                        value="{{ $profile->parent_company_phone }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -1046,9 +1043,9 @@
                                                         <span class="eng">Fax</span>
                                                     </label>
                                                     <input id="parentCompanyFax" class="form-control"
-                                                           name="parent_company_fax"
-                                                           value="{{ $profile->parent_company_fax }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="parent_company_fax"
+                                                        value="{{ $profile->parent_company_fax }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -1058,9 +1055,9 @@
                                                         <span class="eng">Email</span>
                                                     </label>
                                                     <input id="parentCompanyEmail" class="form-control"
-                                                           name="parent_company_email"
-                                                           value="{{ $profile->parent_company_email }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="parent_company_email"
+                                                        value="{{ $profile->parent_company_email }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                         </div>
@@ -1074,8 +1071,8 @@
                                                         <span class="eng">Government Department Name</span>
                                                     </label>
                                                     <input id="parentGovName" class="form-control" name="parentGovName"
-                                                           value="{{ $profile->ParentGovName }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        value="{{ $profile->ParentGovName }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -1085,9 +1082,9 @@
                                                         <span class="eng">Ministry Name</span>
                                                     </label>
                                                     <input id="parentMinistryName" class="form-control"
-                                                           name="parent_gov_ministry_name"
-                                                           value="{{ $profile->parent_gov_ministry_name }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="parent_gov_ministry_name"
+                                                        value="{{ $profile->parent_gov_ministry_name }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -1097,9 +1094,8 @@
                                                         <span class="eng">Phone/span>
                                                     </label>
                                                     <input id="parentGovPhone" class="form-control"
-                                                           name="parent_gov_phone"
-                                                           value="{{ $profile->parent_gov_phone }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -1109,8 +1105,8 @@
                                                         <span class="eng">Fax</span>
                                                     </label>
                                                     <input id="parentGovFax" class="form-control" name="parent_gov_fax"
-                                                           value="{{ $profile->parent_gov_fax }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        value="{{ $profile->parent_gov_fax }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -1120,9 +1116,8 @@
                                                         <span class="eng">Email</span>
                                                     </label>
                                                     <input id="parentGovEmail" class="form-control"
-                                                           name="parent_gov_email"
-                                                           value="{{ $profile->parent_gov_email }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        name="parent_gov_email" value="{{ $profile->parent_gov_email }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
                                         </div>
@@ -1151,17 +1146,18 @@
                                     </span>
                                     <br>
                                     <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mt-3"
-                                       data-bs-toggle="modal" data-bs-target="#fellowInvestCom"><i
-                                           class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                              class="eng">Add</span></a>
+                                        data-bs-toggle="modal" data-bs-target="#fellowInvestCom"><i
+                                            class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                            class="eng">Add</span></a>
                                     <div class="form-group">
                                         <div class="col-md-12">
                                             <div id="DirectorTbl_wrapper"
-                                                 class="dataTables_wrapper form-inline dt-bootstrap no-footer">
+                                                class="dataTables_wrapper form-inline dt-bootstrap no-footer">
                                                 <div class="row">
                                                     <div class="col-sm-12">
-                                                        <table id="DirectorTbl" class="table-bordered nowrap table text-center"
-                                                               style="width: 100%; overflow-x: scroll;">
+                                                        <table id="DirectorTbl"
+                                                            class="table-bordered nowrap table text-center"
+                                                            style="width: 100%; overflow-x: scroll;">
                                                             <thead>
                                                                 <tr>
 
@@ -1169,13 +1165,13 @@
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1" style="width: 133px;">
                                                                         <span class="mm">ကုမ္ပဏီအမည်</span> <span
-                                                                              class="eng">Company Name</span>
+                                                                            class="eng">Company Name</span>
                                                                     </th>
                                                                     <th class="sorting" tabindex="0"
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1" style="width: 133px;">
                                                                         <span
-                                                                              class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span>
+                                                                            class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span>
                                                                         <span class="eng">Incorporated Country</span>
                                                                     </th>
 
@@ -1185,7 +1181,7 @@
                                                                         rowspan="1" colspan="1"
                                                                         aria-sort="ascending" style="width: 48px;">
                                                                         <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                              class="eng">Action</span>
+                                                                            class="eng">Action</span>
                                                                     </th>
                                                                 </tr>
                                                             </thead>
@@ -1205,13 +1201,13 @@
                     <div id="businessData" class="tabcontent">
                         <div class="container mb-5">
                             <h3 class="mt-4 text-center"><span class="mm">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</span><span
-                                      class="eng">Business Data</span></h3>
+                                    class="eng">Business Data</span></h3>
                             <div class="row">
                                 <div class="col-9">
                                 </div>
                                 <div class="col-3 mt-2 text-center" style=" width:260px ;">
                                     <a href="{{ url('/IsicDownload') }}" class="fw-bold mt-2"
-                                       style="font-size:1.2rem;">Download ICSC code pdf</a>
+                                        style="font-size:1.2rem;">Download ICSC code pdf</a>
                                 </div>
                             </div>
                             <div class="row">
@@ -1219,55 +1215,55 @@
                                 <div class="col-12 mt-3">
                                     <fieldset class="form-group">
                                         <label><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား*</span><span
-                                                  class="eng">Type of Business</span></label> <br>
+                                                class="eng">Type of Business</span></label> <br>
                                         <select name="comBusinessType" class="form-select search"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             <option value="">Select</option>
                                             @foreach ($businessType as $result)
                                                 <option value="{{ $result->id }}"
-                                                        @if ($result->id == $profile->businessActivity_id) selected @endif>
+                                                    @if ($result->id == $profile->businessActivity_id) selected @endif>
                                                     {{ $result->code }}-{{ $result->name }}</option>
                                             @endforeach
                                         </select>
                                         <label for="" class="modallabel col-md-12 mt-3"><span
-                                                  class="eng">Business System</span><span
-                                                  class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></label>
+                                                class="eng">Business System</span><span
+                                                class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></label>
                                         <select name="businessSystem" class="form-select mt-1"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             <option value="">Select</option>
                                             @foreach ($businessSystem as $val)
                                                 <option value="{{ $val->id }}"
-                                                        {{ $val->id == $profile->BusinessSystem ? 'selected' : '' }}>
+                                                    {{ $val->id == $profile->BusinessSystem ? 'selected' : '' }}>
                                                     {{ $val->name }}</option>
                                             @endforeach
                                         </select>
 
                                         <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
-                                                  class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span><span class="eng">
+                                                class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span><span class="eng">
                                                 Bushiness Type (Detail) </span></label>
                                         <input name="businessTypeDes" class="form-control mt-2"
-                                               value="{{ $profile->BusinessTypeDes }}"
-                                               {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            value="{{ $profile->BusinessTypeDes }}"
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     </fieldset>
                                 </div>
                                 <div class="col-6 mt-3">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ပြည်တွင်းရောင်းချမှု/ ဝန်ဆောင်မှူအချိုး</span><span
-                                              class="eng"> Domestic
+                                            class="mm">ပြည်တွင်းရောင်းချမှု/ ဝန်ဆောင်မှူအချိုး</span><span
+                                            class="eng"> Domestic
                                             market sales / Total sales (%) </span></label>
                                     <input type="number" class="form-control localBusinessRatio mt-2"
-                                           name="localBusinessRatio" value="{{ $profile->local_sale_ratio }}"
-                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        name="localBusinessRatio" value="{{ $profile->local_sale_ratio }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                 </div>
                                 <div class="col-6 mt-3">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ပြည်ပရောင်းချမှု/ ဝန်ဆောင်မှုအချိုး</span><span
-                                              class="eng"> Export
+                                            class="mm">ပြည်ပရောင်းချမှု/ ဝန်ဆောင်မှုအချိုး</span><span class="eng">
+                                            Export
                                             market sales / Total sales (%) </span></label>
                                     <input type="number" name="foreignBusinessRatio"
-                                           class="form-control foreignBusinessRatio mt-2"
-                                           value="{{ $profile->foreign_sale_ratio }}"
-                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        class="form-control foreignBusinessRatio mt-2"
+                                        value="{{ $profile->foreign_sale_ratio }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                 </div>
 
                                 {{-- <div class="col-6 mt-3">
@@ -1283,16 +1279,16 @@
 							</div> --}}
                                 <div class="col-md-12 mt-3">
                                     <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း <span
-                                              class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                                            class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                                     </span>
                                     <span class="eng">Investment Period<span class="text-danger">(*Including previous
                                             investment period)</span>
                                     </span>
                                     <br>
                                     <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mt-1"
-                                       data-bs-toggle="modal" data-bs-target="#invPeriod_info"><i
-                                           class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                              class="eng">Add</span></a>
+                                        data-bs-toggle="modal" data-bs-target="#invPeriod_info"><i
+                                            class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                            class="eng">Add</span></a>
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-sm-12">
@@ -1306,17 +1302,17 @@
                                                             </th>
                                                             <th>
                                                                 <span
-                                                                      class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)</span><span
-                                                                      class="eng">Investment End Date</span>
+                                                                    class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)</span><span
+                                                                    class="eng">Investment End Date</span>
                                                             </th>
                                                             <th>
                                                                 <span
-                                                                      class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span
-                                                                      class="eng">Validity of Permit/Endorsement</span>
+                                                                    class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span
+                                                                    class="eng">Validity of Permit/Endorsement</span>
                                                             </th>
                                                             <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                      class="eng">Action</span>
+                                                                    class="eng">Action</span>
                                                             </th>
                                                         </tr>
                                                     </thead>
@@ -1331,16 +1327,16 @@
 
                                 <div class="col-md-12 mt-3">
                                     <span class="mm">တည်ဆောက်ရေးကာလ <span
-                                              class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                                            class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                                     </span>
                                     <span class="eng">Construction Period<span class="text-danger">(*Including previous
                                             construction extend)</span>
                                     </span>
                                     <br>
                                     <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                       data-bs-toggle="modal" data-bs-target="#construction_info"><i
-                                           class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                              class="eng">Add</span></a>
+                                        data-bs-toggle="modal" data-bs-target="#construction_info"><i
+                                            class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                            class="eng">Add</span></a>
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-sm-12">
@@ -1349,23 +1345,23 @@
                                                         <tr>
                                                             <th>
                                                                 <span class="mm">အကြောင်းအရာ</span> <span
-                                                                      class="eng">Information</span>
+                                                                    class="eng">Information</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">တည်ဆောက်ရေးကာလ(မှ)</span> <span
-                                                                      class="eng">Construction Period Date(From)</span>
+                                                                    class="eng">Construction Period Date(From)</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">တည်ဆောက်ရေးကာလ(အထိ)</span> <span
-                                                                      class="eng">Construction Period Date(To)</span>
+                                                                    class="eng">Construction Period Date(To)</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">တည်ဆောက်ရေးကာလသက်တမ်း </span> <span
-                                                                      class="eng">Construction Period</span>
+                                                                    class="eng">Construction Period</span>
                                                             </th>
                                                             <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                      class="eng">Action</span>
+                                                                    class="eng">Action</span>
                                                             </th>
                                                         </tr>
                                                     </thead>
@@ -1382,10 +1378,10 @@
                                             List</span></b>
                                     <br>
                                     <button type="button"
-                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                            data-bs-toggle="modal" data-bs-target="#director_list"><i
-                                           class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                              class="eng">Add</span></button>
+                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
+                                        data-bs-toggle="modal" data-bs-target="#director_list"><i
+                                            class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                            class="eng">Add</span></button>
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-sm-12">
@@ -1395,32 +1391,32 @@
 
                                                             <th class="sorting">
                                                                 <span class="mm">အမည်</span> <span
-                                                                      class="eng">Name</span>
+                                                                    class="eng">Name</span>
                                                             </th>
                                                             <th class="sorting">
                                                                 <span class="mm">ဖုန်းနံပါတ်</span> <span
-                                                                      class="eng">Phone number</span>
+                                                                    class="eng">Phone number</span>
                                                             </th>
                                                             <th class="sorting">
                                                                 <span class="mm">အီးမေးလ်လိပ်စာ</span> <span
-                                                                      class="eng">Email</span>
+                                                                    class="eng">Email</span>
                                                             </th>
                                                             <th class="sorting">
                                                                 <span class="mm">နိုင်ငံသား</span><span
-                                                                      class="eng">Nationality</span>
+                                                                    class="eng">Nationality</span>
                                                             </th>
                                                             <th class="sorting">
                                                                 <span class="mm">မှတ်ပုံတင်နံပတ်/ပတ်စ်ပို့</span><span
-                                                                      class="eng">NRC/Passport</span>
+                                                                    class="eng">NRC/Passport</span>
                                                             </th>
                                                             <th class="sorting">
                                                                 <span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာ</span> <span
-                                                                      class="eng">Local/Foreign Address In
+                                                                    class="eng">Local/Foreign Address In
                                                                     Details</span>
                                                             </th>
                                                             <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                      class="eng">Action</span>
+                                                                    class="eng">Action</span>
                                                             </th>
                                                         </tr>
                                                     </thead>
@@ -1437,9 +1433,9 @@
                                         </span></b>
                                     <br>
                                     <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                       data-bs-toggle="modal" data-bs-target="#shareholder_info"><i
-                                           class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                              class="eng">Add</span></a>
+                                        data-bs-toggle="modal" data-bs-target="#shareholder_info"><i
+                                            class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                            class="eng">Add</span></a>
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-sm-12">
@@ -1510,16 +1506,16 @@
                                             </label>
 
                                             <input class="form-control mt-2" min="0" name="TotalInvestmentAmount"
-                                                   value="{{ $profile->capital->TotalInvestmentAmount }}"
-                                                   {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                value="{{ $profile->capital->TotalInvestmentAmount }}"
+                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
                                         <select class="form-control mt-2" name="total_currency_id"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                        {{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1535,16 +1531,16 @@
                                             </label>
 
                                             <input class="form-control mt-2" min="0" name="ForeignCapitalAmount"
-                                                   value="{{ $profile->capital->ForeignCapitalAmount }}"
-                                                   {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                value="{{ $profile->capital->ForeignCapitalAmount }}"
+                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
                                         <select class="form-control mt-2" name="foreign_currency_id"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                        {{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1559,16 +1555,16 @@
                                             </label>
 
                                             <input class="form-control mt-2" min="0" name="LocalCapitalAmount"
-                                                   value="{{ $profile->capital->LocalCapitalAmount }}"
-                                                   {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                value="{{ $profile->capital->LocalCapitalAmount }}"
+                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
                                         <select class="form-control mt-2" name="local_currency_id"
-                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                        {{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1578,7 +1574,7 @@
                             <div class="row mt-3">
                                 <div class="col-md-12">
                                     <h6> <b> <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယားများ </span> <span
-                                                  class="eng">Detail list of Capital to be contributed (Cash) </span>
+                                                class="eng">Detail list of Capital to be contributed (Cash) </span>
                                         </b>
                                     </h6>
                                     <table class="table-bordered mt-3 table text-center">
@@ -1589,22 +1585,22 @@
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
                                                     <span class="mm">ပြည်တွင်း ငွေကြေးထည့်ဝင်မှု</span> <span
-                                                          class="eng">Local Capital </span>
+                                                        class="eng">Local Capital </span>
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
                                                     <span class="mm">ပြည်ပ ငွေကြေးထည့်ဝင်မှု</span> <span
-                                                          class="eng">Foreign Capital</span>
+                                                        class="eng">Foreign Capital</span>
                                                 </th>
 
                                             </tr>
                                             <tr>
                                                 <th colspan="1">
                                                     <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span
-                                                          class="eng">Amount (In Millions)</span>
+                                                        class="eng">Amount (In Millions)</span>
                                                 </th>
                                                 <th colspan="1">
                                                     <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span
-                                                          class="eng">Amount (In Millions)</span>
+                                                        class="eng">Amount (In Millions)</span>
                                                 </th>
                                             </tr>
                                         </thead>
@@ -1614,13 +1610,13 @@
                                                 </td>
                                                 <td class="d-flex">
                                                     <input name="cashLocal" class="form-control me-2" step="any"
-                                                           min="0" value="{{ $profile->capital->cashLocal }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        min="0" value="{{ $profile->capital->cashLocal }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <select class="form-control" style="width: 30%"
-                                                            {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
                                                         @foreach ($currencies as $currency)
                                                             <option value="{{ $currency->id }}"
-                                                                    {{ 2 == $currency->id ? 'selected' : '' }}>
+                                                                {{ 2 == $currency->id ? 'selected' : '' }}>
                                                                 {{ $currency->type }}</option>
                                                         @endforeach
                                                     </select>
@@ -1628,14 +1624,14 @@
                                                 <td>
                                                     <div class="d-flex">
                                                         <input name="cashForeign" class="form-control me-2"
-                                                               step="any" min="0"
-                                                               value="{{ $profile->capital->cashForeign }}"
-                                                               {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                            step="any" min="0"
+                                                            value="{{ $profile->capital->cashForeign }}"
+                                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                         <select class="form-control" style="width: 30%"
-                                                                {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                                            {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
                                                             @foreach ($currencies as $currency)
                                                                 <option value="{{ $currency->id }}"
-                                                                        {{ 1 == $currency->id ? 'selected' : '' }}>
+                                                                    {{ 1 == $currency->id ? 'selected' : '' }}>
                                                                     {{ $currency->type }}</option>
                                                             @endforeach
                                                         </select>
@@ -1647,13 +1643,13 @@
                                                 </td>
                                                 <td class="d-flex">
                                                     <input name="loanLocal" class="form-control me-2" step="any"
-                                                           min="0" value="{{ $profile->capital->loanLocal }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        min="0" value="{{ $profile->capital->loanLocal }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <select class="form-control" style="width: 30%"
-                                                            {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
                                                         @foreach ($currencies as $currency)
                                                             <option value="{{ $currency->id }}"
-                                                                    {{ 2 == $currency->id ? 'selected' : '' }}>
+                                                                {{ 2 == $currency->id ? 'selected' : '' }}>
                                                                 {{ $currency->type }}</option>
                                                         @endforeach
                                                     </select>
@@ -1661,14 +1657,14 @@
                                                 <td>
                                                     <div class="d-flex">
                                                         <input name="loanForeign" class="form-control me-2"
-                                                               step="any" min="0"
-                                                               value="{{ $profile->capital->loanForeign }}"
-                                                               {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                            step="any" min="0"
+                                                            value="{{ $profile->capital->loanForeign }}"
+                                                            {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                         <select class="form-control" style="width: 30%"
-                                                                {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
+                                                            {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
                                                             @foreach ($currencies as $currency)
                                                                 <option value="{{ $currency->id }}"
-                                                                        {{ 1 == $currency->id ? 'selected' : '' }}>
+                                                                    {{ 1 == $currency->id ? 'selected' : '' }}>
                                                                     {{ $currency->type }}</option>
                                                             @endforeach
                                                         </select>
@@ -1683,21 +1679,21 @@
                             <div class="row mt-3">
                                 <div class="col-md-12">
                                     <h6> <b> <span class="mm">ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span> <span
-                                                  class="eng">Investment Amount as approved by MIC </span> </b> </h6>
+                                                class="eng">Investment Amount as approved by MIC </span> </b> </h6>
                                     <table class="table-bordered mt-3 table text-center">
                                         <thead>
                                             <tr>
                                                 <th style="width: 50%">
                                                     <span class="mm">အမျိုးအစား</span> <span
-                                                          class="eng">Categories</span>
+                                                        class="eng">Categories</span>
                                                 </th>
                                                 <th style="width: 25%">
                                                     <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
-                                                          class="eng">Total Amount in Myanmar Kyat</span>
+                                                        class="eng">Total Amount in Myanmar Kyat</span>
                                                 </th>
                                                 <th style="width: 25%">
                                                     <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
-                                                          class="eng">Total USD Amount</span>
+                                                        class="eng">Total USD Amount</span>
                                                 </th>
                                             </tr>
                                         </thead>
@@ -1706,103 +1702,104 @@
                                                 <td> <span class="mm">ငွေသား </span> <span class="eng">Cash and
                                                         Equivalents</span> </td>
                                                 <td><input class="form-control mmk" min="0" name="cashMMK"
-                                                           value="{{ $profile->capital->cashMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->cashMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0" name="cashUSD"
-                                                           value="{{ $profile->capital->cashUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->cashUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span
-                                                          class="eng"> Machinery and Equipment</span></td>
+                                                        class="eng"> Machinery and Equipment</span></td>
                                                 <td><input class="form-control mmk" min="0" name="machineMMK"
-                                                           value="{{ $profile->capital->machineMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->machineMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0" name="machineUSD"
-                                                           value="{{ $profile->capital->machineUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->machineUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span
-                                                          class="eng"> Raw Materials</span></td>
+                                                        class="eng"> Raw Materials</span></td>
                                                 <td><input class="form-control mmk" min="0" name="rawMMK"
-                                                           value="{{ $profile->capital->rawMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->rawMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0" name="rawUSD"
-                                                           value="{{ $profile->capital->rawUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->rawUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
-                                                          class="eng">Construction Materials</span> </td>
+                                                        class="eng">Construction Materials</span> </td>
                                                 <td><input class="form-control mmk" min="0"
-                                                           name="constructionMMK"
-                                                           value="{{ $profile->capital->constructionMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        name="constructionMMK"
+                                                        value="{{ $profile->capital->constructionMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0"
-                                                           name="constructionUSD"
-                                                           value="{{ $profile->capital->constructionUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        name="constructionUSD"
+                                                        value="{{ $profile->capital->constructionUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span
-                                                          class="eng">Vehicles</span> </td>
+                                                        class="eng">Vehicles</span> </td>
                                                 <td><input class="form-control mmk" min="0" name="vehicleMMK"
-                                                           value="{{ $profile->capital->vehicleMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->vehicleMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0" name="vehicleUSD"
-                                                           value="{{ $profile->capital->vehicleUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->vehicleUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span>
                                                     <span class="eng">Land and Building</span>
                                                 </td>
                                                 <td><input class="form-control mmk" min="0" name="buildingMMK"
-                                                           value="{{ $profile->capital->buildingMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->buildingMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0" name="buildingUSD"
-                                                           value="{{ $profile->capital->buildingUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->buildingUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span>
-                                                    <span class="eng">Furniture and Fixtures</span> </td>
+                                                    <span class="eng">Furniture and Fixtures</span>
+                                                </td>
                                                 <td><input class="form-control mmk" min="0" name="furnitureMMK"
-                                                           value="{{ $profile->capital->furnitureMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->furnitureMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0" name="furnitureUSD"
-                                                           value="{{ $profile->capital->furnitureUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        value="{{ $profile->capital->furnitureUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr>
                                                 <td> <span class="mm">တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊
                                                         ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့်
                                                         စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                                         (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
-                                                          class="eng">Value of license, intellectual property,
+                                                        class="eng">Value of license, intellectual property,
                                                         industrial design, trade make, patent, technical know-how and
                                                         etc.</span>
                                                 </td>
                                                 <td><input class="form-control mmk" min="0"
-                                                           name="intellectualUSD"
-                                                           value="{{ $profile->capital->intellectualUSD }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        name="intellectualUSD"
+                                                        value="{{ $profile->capital->intellectualUSD }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                 <td><input class="form-control usd" min="0"
-                                                           name="intellectualMMK"
-                                                           value="{{ $profile->capital->intellectualMMK }}"
-                                                           {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                        name="intellectualMMK"
+                                                        value="{{ $profile->capital->intellectualMMK }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                             </tr>
                                             <tr id="other_items">
                                                 <td>
                                                     <span class="mm">အခြား</span> <span class="eng">Other
                                                         items</span>
                                                     <button type="button"
-                                                            class="btn btn-sm btn-success ms-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                                            data-bs-toggle="modal" data-bs-target="#other_item_modal"><i
-                                                           class="fa fa-plus-circle"></i>
+                                                        class="btn btn-sm btn-success ms-3 {{ $profile->status == 2 ? 'd-none' : '' }}"
+                                                        data-bs-toggle="modal" data-bs-target="#other_item_modal"><i
+                                                            class="fa fa-plus-circle"></i>
                                                         <span class="mm">အသစ်ထည့်ပါ</span><span
-                                                              class="eng">Add</span></button>
+                                                            class="eng">Add</span></button>
                                                 </td>
                                                 <td colspan="2">
 
@@ -1813,16 +1810,16 @@
                                                     <tr>
                                                         <td>{{ $result->description }} </td>
                                                         <td><input class="form-control mmk" min="0"
-                                                                   value="{{ $result->otherMMK }}"
-                                                                   name="otherCapitalMMK{{ $result->id }}"
-                                                                   {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                                value="{{ $result->otherMMK }}"
+                                                                name="otherCapitalMMK{{ $result->id }}"
+                                                                {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                                         <td class="d-flex"><input class="form-control usd"
-                                                                   min="0" value="{{ $result->otherUSD }}"
-                                                                   name="otherCapitalUSD{{ $result->id }}"
-                                                                   {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                                min="0" value="{{ $result->otherUSD }}"
+                                                                name="otherCapitalUSD{{ $result->id }}"
+                                                                {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                             <a href="{{ route('otherCapitalDelete', $result->id) }}"
-                                                               onclick="return confirm('Are you sure you want to delete?')"
-                                                               class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}">Delete</a>
+                                                                onclick="return confirm('Are you sure you want to delete?')"
+                                                                class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}">Delete</a>
                                                         </td>
                                                     </tr>
                                                 @endforeach
@@ -1832,81 +1829,83 @@
                                                     <span class="eng">Total Value</span>
                                                 </td>
                                                 <td><input class="form-control totalMMK" min="0"
-                                                           name="totalMMK" readonly></td>
+                                                        name="totalMMK" readonly></td>
                                                 <td><input class="form-control totalUSD" min="0"
-                                                           name="totalUSD" readonly></td>
+                                                        name="totalUSD" readonly></td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
                             @push('modal')
-                            <div id="other_item_modal" class="modal fade" tabindex="-1" role="dialog"
-                                 aria-labelledby="exampleModalLabel" aria-hidden="true">
-                                <div class="modal-dialog" role="document">
-                                    <div class="modal-content">
-                                        <div class="modal-header bg-green text-white">
-                                            <h5 class="modal-title"><span class="mm">အခြားပစ္စည်း
-                                                </span><span class="eng">Other item
-                                                </span></h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                <div id="other_item_modal" class="modal fade" tabindex="-1" role="dialog"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-green text-white">
+                                                <h5 class="modal-title"><span class="mm">အခြားပစ္စည်း
+                                                    </span><span class="eng">Other item
+                                                    </span></h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                     aria-label="Close"></button>
-                                        </div>
-                                        <form class="modal-body">
-                                            <div id="otherItemError">
+                                            </div>
+                                            <form class="modal-body">
+                                                <div id="otherItemError">
 
-                                            </div>
-                                            <div class="row mt-2">
-                                                <div class="col-12">
-                                                    <fieldset class="form-group">
-                                                        <label><span class="mm">ပစ္စည်းအမည်
-                                                            </span><span class="eng">Item name</span>
-                                                        </label>
-                                                        <input id="other_item_dscp" class="form-control mt-2" required>
-                                                    </fieldset>
                                                 </div>
-                                            </div>
-                                            <div class="row mt-2">
-                                                <div class="col-6">
-                                                    <fieldset class="form-group">
-                                                        <label><span class="mm">မြန်မာကျပ်ငွေ
-                                                            </span><span class="eng">Myanmar Kyats</span>
-                                                        </label>
-                                                        <input id="other_item_mmk" class="form-control mmk mt-2" required>
-                                                    </fieldset>
+                                                <div class="row mt-2">
+                                                    <div class="col-12">
+                                                        <fieldset class="form-group">
+                                                            <label><span class="mm">ပစ္စည်းအမည်
+                                                                </span><span class="eng">Item name</span>
+                                                            </label>
+                                                            <input id="other_item_dscp" class="form-control mt-2" required>
+                                                        </fieldset>
+                                                    </div>
                                                 </div>
-                                                <div class="col-6">
-                                                    <fieldset class="form-group">
-                                                        <label><span class="mm">အမေရိကန်ဒေါ်လာ
-                                                            </span><span class="eng">Total USD</span>
-                                                        </label>
-                                                        <input id="other_item_usd" class="form-control usd mt-2" required>
-                                                    </fieldset>
+                                                <div class="row mt-2">
+                                                    <div class="col-6">
+                                                        <fieldset class="form-group">
+                                                            <label><span class="mm">မြန်မာကျပ်ငွေ
+                                                                </span><span class="eng">Myanmar Kyats</span>
+                                                            </label>
+                                                            <input id="other_item_mmk" class="form-control mmk mt-2"
+                                                                required>
+                                                        </fieldset>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <fieldset class="form-group">
+                                                            <label><span class="mm">အမေရိကန်ဒေါ်လာ
+                                                                </span><span class="eng">Total USD</span>
+                                                            </label>
+                                                            <input id="other_item_usd" class="form-control usd mt-2"
+                                                                required>
+                                                        </fieldset>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </form>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary"
+                                            </form>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
                                                     data-bs-dismiss="modal">Close</button>
-                                            <button id="saveItemBtn" type="button" class="btn btn-primary"
+                                                <button id="saveItemBtn" type="button" class="btn btn-primary"
                                                     onclick="addCapitalOther()">Save</button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                             @endpush
                             <div class="row">
                                 <div class="col-md-12 mt-3">
                                     <span class="mm">ချေးငွေဆိုင်ရာအချက်အလက်<span
-                                              class="text-danger">(*ချေးငွေများယူထားခြင်းများရှိပါကဖြည့်သွင်းရန်လိုပါသည်)</span>
+                                            class="text-danger">(*ချေးငွေများယူထားခြင်းများရှိပါကဖြည့်သွင်းရန်လိုပါသည်)</span>
                                     </span><span class="eng">Loan Information<span class="text-danger">(*Must fill if
                                             you get loan)</span>
                                     </span>
                                     <br>
                                     <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                       data-bs-toggle="modal" data-bs-target="#loan_info"><i
-                                           class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                              class="eng">Add</span></a>
+                                        data-bs-toggle="modal" data-bs-target="#loan_info"><i
+                                            class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                            class="eng">Add</span></a>
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-sm-12">
@@ -1915,27 +1914,27 @@
                                                         <tr>
                                                             <th>
                                                                 <span class="mm">ချေးငွေအမျိုးအစား</span> <span
-                                                                      class="eng">Loan Type</span>
+                                                                    class="eng">Loan Type</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span
-                                                                      class="eng">Foreign /Local Loan</span>
+                                                                    class="eng">Foreign /Local Loan</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span
-                                                                      class="eng">Name of Lender</span>
+                                                                    class="eng">Name of Lender</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">ချေးငွေပမာဏ</span> <span
-                                                                      class="eng">Loan Amount</span>
+                                                                    class="eng">Loan Amount</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">အတိုးနှုန်း</span> <span
-                                                                      class="eng">Interest Rate per annum</span>
+                                                                    class="eng">Interest Rate per annum</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">ငွေကြေး</span><span
-                                                                      class="eng">currency</span>
+                                                                    class="eng">currency</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့်
@@ -1944,7 +1943,7 @@
                                                             </th>
                                                             <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                      class="eng">Action</span>
+                                                                    class="eng">Action</span>
                                                             </th>
                                                         </tr>
                                                     </thead>
@@ -1963,9 +1962,9 @@
                                         <span class="eng">Period for foreign capital to be brought in</span></b>
                                     <br>
                                     <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mt-2"
-                                       data-bs-toggle="modal" data-bs-target="#foreignCapital_info"><i
-                                           class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                              class="eng">Add</span></a>
+                                        data-bs-toggle="modal" data-bs-target="#foreignCapital_info"><i
+                                            class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                            class="eng">Add</span></a>
                                     <div class="form-group">
                                         <div class="row">
                                             <div class="col-sm-12">
@@ -1974,32 +1973,32 @@
                                                         <tr>
                                                             <th>
                                                                 <span class="mm">အကြောင်းအရာ</span><span
-                                                                      class="eng">Information</span>
+                                                                    class="eng">Information</span>
                                                             </th>
                                                             <th>
                                                                 <span
-                                                                      class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ
+                                                                    class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ
                                                                     (မှ)
                                                                 </span><span class="eng">Foreign capital to be
                                                                     brought(From)</span>
                                                             </th>
                                                             <th>
                                                                 <span
-                                                                      class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ
+                                                                    class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ
                                                                     (ထိ)
                                                                 </span><span class="eng">Foreign capital to be
                                                                     brought(To)</span>
                                                             </th>
                                                             <th>
                                                                 <span class="mm"><span
-                                                                          class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း
+                                                                        class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း
                                                                     </span>
                                                                     <span class="eng">Foreign capital to be brought
                                                                         period</span></span>
                                                             </th>
                                                             <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                      class="eng">Action</span>
+                                                                    class="eng">Action</span>
                                                             </th>
                                                         </tr>
                                                     </thead>
@@ -2063,14 +2062,14 @@
                                 </p>
                                 <div class="form-check form-check-inline ms-2">
                                     <input id="reinvestYes" class="form-check-input" type="radio" name="reinvest"
-                                           value="1" {{ $reinvest != 0 ? 'checked' : '' }}>
+                                        value="1" {{ $reinvest != 0 ? 'checked' : '' }}>
                                     <label class="form-check-label" for="reinvestYes">
                                         Yes
                                     </label>
                                 </div>
                                 <div class="form-check form-check-inline ms-2">
                                     <input id="reinvestNo" class="form-check-input" type="radio" name="reinvest"
-                                           value="0" {{ $reinvest == 0 ? 'checked' : '' }}>
+                                        value="0" {{ $reinvest == 0 ? 'checked' : '' }}>
                                     <label class="form-check-label" for="reinvestNo">
                                         No
                                     </label>
@@ -2078,8 +2077,8 @@
                             </div>
                             <div id="reinvestDiv" class="{{ $reinvest != 0 ? '' : 'd-none' }} mt-2">
                                 <button type="button"
-                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                        data-bs-toggle="modal" data-bs-target="#ReinvestModal">
+                                    class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                    data-bs-toggle="modal" data-bs-target="#ReinvestModal">
                                     <i class="fa fa-plus-circle"></i>
                                     <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                 </button>
@@ -2087,11 +2086,11 @@
                                     <thead>
                                         <tr>
                                             <th><span class="eng">Budget Year</span><span
-                                                      class="mm">အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                                    class="mm">အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
                                             <th><span class="eng">Reinvestment Budget Year</span><span
-                                                      class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
                                             <th><span class="eng">Reinvestment Profit</span><span
-                                                      class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
+                                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
                                             {{-- <th><span class="eng">Tax-incentive approved budget year</span><span
                                                     class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span>
                                             </th>
@@ -2112,15 +2111,15 @@
                     <div id="land" class="tabcontent">
                         <div class="container mb-5">
                             <h3 class="my-4 text-center"><span
-                                      class="mm">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လုပ်ငန်းတည်နေရာ)</span><span
-                                      class="eng">Land Data</span></h3>
+                                    class="mm">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လုပ်ငန်းတည်နေရာ)</span><span
+                                    class="eng">Land Data</span></h3>
 
                             <button id="btnAdd" type="button"
-                                    class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mb-1"><i
-                                   class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
-                                      class="eng">Add</span></button>
+                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mb-1"><i
+                                    class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span
+                                    class="eng">Add</span></button>
                             <table id="landTable" class="table-bordered nowrap table text-center"
-                                   style="width: 100%; overflow-x: scroll">
+                                style="width: 100%; overflow-x: scroll">
                                 <thead>
                                     <tr>
                                         <td width="10%" rowspan="2" style="text-align:center;font-weight:bold;">
@@ -2171,7 +2170,7 @@
                                 <div class="bg-green">
                                     <span class="p-2 text-white">New Location</span>
                                     <button id="cancelBtn" type="button" class="btn p-2" value=""
-                                            style="margin-left: 55em;"><i class="fa fa-times"></i> </button>
+                                        style="margin-left: 55em;"><i class="fa fa-times"></i> </button>
                                 </div>
                                 <div class="p-4" style="border: 1px solid green;">
                                     <ul id="landError">
@@ -2184,8 +2183,8 @@
                                                 <label><span class="mm">ပိုင်ရှင်အမျိုးအစား
                                                     </span><span class="eng">Owner of Land</span></label>
                                                 <select id="landOwnerType" class="form-control landOwnerType mt-2"
-                                                        name="landOwnerType"
-                                                        @if ($profile->status == 2) disabled @endif>
+                                                    name="landOwnerType"
+                                                    @if ($profile->status == 2) disabled @endif>
                                                     @foreach ($ownerTypes as $val)
                                                         <option value="{{ $val->id }}">{{ $val->name }}
                                                         </option>
@@ -2236,7 +2235,7 @@
                                                 <label><span class="mm">အမည်
                                                     </span><span class="eng">Name</span></label>
                                                 <input id="landContactName" class="form-control mt-2"
-                                                       name="landContactName">
+                                                    name="landContactName">
                                             </fieldset>
                                         </div>
                                         <div class="col-6">
@@ -2244,7 +2243,7 @@
                                                 <label><span class="mm">အလုပ်အကိုင်
                                                     </span><span class="eng">Job</span></label>
                                                 <input id="landContactPosition" class="form-control mt-2"
-                                                       name="landContactPosition">
+                                                    name="landContactPosition">
                                             </fieldset>
                                         </div>
                                         <div class="col-6 mt-2">
@@ -2252,7 +2251,7 @@
                                                 <label><span class="mm">ဖုန်းနံပါတ်
                                                     </span><span class="eng">Phone Number</span></label>
                                                 <input id="landContactPhone" class="form-control mt-2"
-                                                       name="landContactPhone">
+                                                    name="landContactPhone">
                                             </fieldset>
                                         </div>
                                         <div class="col-6 mt-2">
@@ -2260,7 +2259,7 @@
                                                 <label><span class="mm">အီးမေးလ်လိပ်စာ
                                                     </span><span class="eng">Email</span></label>
                                                 <input id="landContactEmail" class="form-control mt-2"
-                                                       name="landContactEmail">
+                                                    name="landContactEmail">
                                             </fieldset>
                                         </div>
                                     </div>
@@ -2525,7 +2524,7 @@
                                     <div class="col-md-12 mt-3">
                                         <span class="mm">မြေငှားသက်တမ်းကာလ
                                             <span
-                                                  class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                                                class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                                         </span>
                                         <span class="eng">Land rent period<span class="text-danger">(*Including
                                                 previous
@@ -2533,9 +2532,9 @@
                                         </span>
                                         <br>
                                         <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mt-1"
-                                           data-bs-toggle="modal" data-bs-target="#LandRentModal"><i
-                                               class="fa fa-plus-circle"></i> <span
-                                                  class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
+                                            data-bs-toggle="modal" data-bs-target="#LandRentModal"><i
+                                                class="fa fa-plus-circle"></i> <span
+                                                class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></a>
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-sm-12">
@@ -2574,9 +2573,9 @@
                                         </div>
                                     </div>
                                     <div id="LandRentModal" class="modal fade" tabindex="-1" role="dialog"
-                                         aria-labelledby="LandModalLabel" aria-hidden="true">
+                                        aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
-                                             style="min-width: 70%;">
+                                            style="min-width: 70%;">
                                             <div class="modal-content">
                                                 <div class="modal-header text-white" style="background-color: #00ab46;">
                                                     <h5 id="exampleModalLabel" class="modal-title-machine">
@@ -2585,7 +2584,7 @@
                                                         <span class="eng">Land rent period</span>
                                                     </h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                            aria-label="Close"></button>
+                                                        aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body row container">
                                                     <div id="errorLandRent">
@@ -2602,12 +2601,12 @@
                                                         <div class="col-12">
                                                             <fieldset class="form-group">
                                                                 <label><span
-                                                                          class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                                                                        class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                                                     </span><span class="eng">Information of Land rights
                                                                         period</span>
                                                                 </label>
                                                                 <select id="landRentInformation" class="form-control"
-                                                                        name="landRentInformation">
+                                                                    name="landRentInformation">
                                                                     <option value="">Select</option>
                                                                     <option class="eng" value="0">As Per
                                                                         Proposal</option>
@@ -2635,7 +2634,7 @@
                                                                     </span><span class="eng">Land rent period Start
                                                                         Date </span></label>
                                                                 <input id="landRentFrom" type="date"
-                                                                       class="form-control mt-2" name="landRentFrom">
+                                                                    class="form-control mt-2" name="landRentFrom">
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-6">
@@ -2644,8 +2643,8 @@
                                                                     </span><span class="eng">Land rent period End
                                                                         Date</span></label>
                                                                 <input id="landRentTo" type="date"
-                                                                       class="form-control mt-2" name="landRentTo"
-                                                                       readonly>
+                                                                    class="form-control mt-2" name="landRentTo"
+                                                                    readonly>
                                                             </fieldset>
                                                         </div>
                                                     </div>
@@ -2654,42 +2653,44 @@
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">နှစ်
                                                                     </span><span class="eng">Year</span></label>
-                                                                <input id="leasePeriod_year" type="number" min="0"
-                                                                       class="form-control mt-2" name="leasePeriod_year"
-                                                                       onchange="calculateLandLeasePeriod()">
+                                                                <input id="leasePeriod_year" type="number"
+                                                                    min="0" class="form-control mt-2"
+                                                                    name="leasePeriod_year"
+                                                                    onchange="calculateLandLeasePeriod()">
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-4">
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">လ
                                                                     </span><span class="eng">Month</span></label>
-                                                                <input id="leasePeriod_month" type="number" min="0"
-                                                                       class="form-control mt-2"
-                                                                       name="leasePeriod_month"
-                                                                       onchange="calculateLandLeasePeriod()">
+                                                                <input id="leasePeriod_month" type="number"
+                                                                    min="0" class="form-control mt-2"
+                                                                    name="leasePeriod_month"
+                                                                    onchange="calculateLandLeasePeriod()">
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-4">
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">ရက်
                                                                     </span><span class="eng">Day</span></label>
-                                                                <input id="leasePeriod_date" type="number" min="0"
-                                                                       class="form-control mt-2" name="leasePeriod_date"
-                                                                       onchange="calculateLandLeasePeriod()">
+                                                                <input id="leasePeriod_date" type="number"
+                                                                    min="0" class="form-control mt-2"
+                                                                    name="leasePeriod_date"
+                                                                    onchange="calculateLandLeasePeriod()">
                                                                 <input id="land_rent_land_id" type="hidden"
-                                                                       name="land_rent_land_id" class="land_id"
-                                                                       value="">
+                                                                    name="land_rent_land_id" class="land_id"
+                                                                    value="">
                                                             </fieldset>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-secondary"
-                                                            data-bs-dismiss="modal">Close</button>
+                                                        data-bs-dismiss="modal">Close</button>
                                                     <button type="button" class="btn btn-success addlandRent"
-                                                            onclick="calculateLandLeasePeriod()">Save</button>
+                                                        onclick="calculateLandLeasePeriod()">Save</button>
                                                     <button type="button"
-                                                            class="btn btn-success landRightAndAreaUpdate d-none">Update</button>
+                                                        class="btn btn-success landRightAndAreaUpdate d-none">Update</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -2758,9 +2759,9 @@
                                             <fieldset class="form-group">
                                                 <label><span class="mm">ပြည်နယ်/
                                                         တိုင်းဒေသကြီး</span><span
-                                                          class="eng">Region/State</span></label>
+                                                        class="eng">Region/State</span></label>
                                                 <select id="regionLandSelect" name="landRegion"
-                                                        class="form-control abc" data-val="1">
+                                                    class="form-control abc" data-val="1">
                                                     <option disabled selected>Select Region/State</option>
                                                     @foreach ($region as $result)
                                                         <option value="{{ $result->id }}">
@@ -2774,7 +2775,7 @@
                                                 <label><span class="mm">ခရိုင် </span><span class="eng">District
                                                     </span></label>
                                                 <select id="districtLandSelect" name="landDistrict"
-                                                        class="form-control" required>
+                                                    class="form-control" required>
                                                     <option disabled selected>Select District</option>
                                                     {{-- @foreach ($district as $result)
 											<option value="{{$result->id}}">{{$result->DistrictName}}</option>
@@ -2785,9 +2786,9 @@
                                         <div class="col-3">
                                             <fieldset class="form-group">
                                                 <label><span class="mm">မြို့နယ်</span><span
-                                                          class="eng">Township</span></label>
+                                                        class="eng">Township</span></label>
                                                 <select id="townshipLandSelect" name="landTownship"
-                                                        class="form-control" required>
+                                                    class="form-control" required>
                                                     <option disabled selected>Select Township</option>
                                                     {{-- @foreach ($township as $result)
 											<option value="{{$result->id}}">{{$result->TownshipName}}</option>
@@ -2822,12 +2823,12 @@
                                     <br>
                                     <div class="form-check form-check-inline mb-2">
                                         <input id="zoneYes" class="form-check-input checkZone" type="radio"
-                                               name="checkZone" value="1">
+                                            name="checkZone" value="1">
                                         <label class="form-check-label" for="zoneYes">Yes</label>
                                     </div>
                                     <div class="form-check form-check-inline mb-2">
                                         <input id="zoneNo" class="form-check-input checkZone" type="radio"
-                                               name="checkZone" checked value="0">
+                                            name="checkZone" checked value="0">
                                         <label class="form-check-label" for="zoneNo">No</label>
                                     </div>
                                     <div id="zoneDiv" class="row d-none mt-1">
@@ -2835,7 +2836,7 @@
                                             <fieldset class="form-group">
                                                 <label><span class="mm">ပြည်နယ်/
                                                         တိုင်းဒေသကြီး</span><span
-                                                          class="eng">Region/State</span></label>
+                                                        class="eng">Region/State</span></label>
                                                 <select name="businessRegion" class="form-control businessRegion mt-2">
                                                     <option value="">Select</option>
                                                     @foreach ($region as $result)
@@ -2851,7 +2852,7 @@
                                                         ဇုန်</span><span class="eng">Zoning
                                                         Area</span></label>
                                                 <select id="businessZone" name="businessZone"
-                                                        class="form-control businessZone mt-2" disabled>
+                                                    class="form-control businessZone mt-2" disabled>
 
                                                 </select>
                                             </fieldset>
@@ -2859,9 +2860,9 @@
                                     </div>
                                     <br>
                                     <div id="LandAreaModal" class="modal fade" tabindex="-1" role="dialog"
-                                         aria-labelledby="LandModalLabel" aria-hidden="true">
+                                        aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
-                                             style="min-width: 70%;">
+                                            style="min-width: 70%;">
                                             <div class="modal-content">
                                                 <div class="modal-header text-white" style="background-color: #00ab46;">
                                                     <h5 id="exampleModalLabel" class="modal-title-machine">
@@ -2870,7 +2871,7 @@
                                                         <span class="eng">Land Aera</span>
                                                     </h5>
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                                            aria-label="Close"></button>
+                                                        aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body row container">
                                                     <div id="errorLandArea">
@@ -2878,18 +2879,18 @@
                                                     </div>
                                                     <div class="row">
                                                         <h5><span class="mm">မြေဧရိယာ</span><span
-                                                                  class="eng">Land Area</span></h5>
+                                                                class="eng">Land Area</span></h5>
                                                     </div>
                                                     <div class="row mt-3">
                                                         <div class="col-12">
                                                             <fieldset class="form-group">
                                                                 <label><span
-                                                                          class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                                                                        class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                                                     </span><span class="eng">Information of Land rights
                                                                         period</span>
                                                                 </label>
                                                                 <select id="landAeraInformation" class="form-control"
-                                                                        name="landAreaInformation">
+                                                                    name="landAreaInformation">
                                                                     <option value=" ">Select</option>
                                                                     <option class="eng" value="0">As Per
                                                                         Proposal</option>
@@ -2914,24 +2915,24 @@
                                                         <div class="col-6">
                                                             <fieldset class="form-group">
                                                                 <label><span
-                                                                          class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span
-                                                                          class="eng"> Land Area(In Acres)
+                                                                        class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span
+                                                                        class="eng"> Land Area(In Acres)
                                                                     </span></label> <b class="text-danger">*</b>
                                                                 <input id="landArea" class="form-control mt-2"
-                                                                       name="landArea">
+                                                                    name="landArea">
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-6">
                                                             <fieldset class="form-group">
                                                                 <label><span class="mm">မြေအမျိုးအစား</span><span
-                                                                          class="eng"> Type of Land </span></label>
+                                                                        class="eng"> Type of Land </span></label>
                                                                 <b class="text-danger">*</b>
                                                                 <select id="landType" name="landType"
-                                                                        class="form-control mt-2">
+                                                                    class="form-control mt-2">
                                                                     <option value=" ">Select</option>
                                                                     @foreach ($landType as $result)
                                                                         <option value="{{ $result->id }}"
-                                                                                {{-- @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif --}}>
+                                                                            {{-- @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif --}}>
                                                                             {{ $result->name }}</option>
                                                                     @endforeach
                                                                 </select>
@@ -2942,17 +2943,18 @@
                                                         <div class="col-6">
                                                             <fieldset class="form-group">
                                                                 <label><span
-                                                                          class="mm">မြေငှားရမ်းခနှုန်းထား</span><span
-                                                                          class="eng"> Land/Building Lease Rate (Per
+                                                                        class="mm">မြေငှားရမ်းခနှုန်းထား</span><span
+                                                                        class="eng"> Land/Building Lease Rate (Per
                                                                         Year)</span></label> <b class="text-danger">*</b>
-                                                                <input id="landLeasePrice" type="number" min="0"
-                                                                       class="form-control mt-2" name="landLeasePrice">
+                                                                <input id="landLeasePrice" type="number"
+                                                                    min="0" class="form-control mt-2"
+                                                                    name="landLeasePrice">
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-3">
                                                             <label></label>
                                                             <select id="paymentType" class="form-select mt-2"
-                                                                    name="paymentType">
+                                                                name="paymentType">
                                                                 <option value="1">Per Year</option>
                                                                 <option value="2">Per Month</option>
                                                             </select>
@@ -2960,25 +2962,25 @@
                                                         <div class="col-3">
                                                             <label></label>
                                                             <select id="currency_id"
-                                                                    class="form-control form-select mt-2">
+                                                                class="form-control form-select mt-2">
                                                                 @foreach ($currencies as $val)
                                                                     <option value="{{ $val->id }}">
                                                                         {{ $val->type }}</option>
                                                                 @endforeach
                                                             </select>
                                                             <input id="land_area_land_id" type="hidden"
-                                                                   name="land_area_land_id" class="land_id"
-                                                                   value="">
+                                                                name="land_area_land_id" class="land_id"
+                                                                value="">
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="modal-footer">
                                                     <button type="button" class="btn btn-secondary"
-                                                            data-bs-dismiss="modal">Close</button>
+                                                        data-bs-dismiss="modal">Close</button>
                                                     <button type="button"
-                                                            class="btn btn-success addLandArea">Save</button>
+                                                        class="btn btn-success addLandArea">Save</button>
                                                     <button type="button"
-                                                            class="btn btn-success addLandAreaUpdate d-none">Update</button>
+                                                        class="btn btn-success addLandAreaUpdate d-none">Update</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -2998,11 +3000,11 @@
                                                 </span>
                                             </h5>
                                             <button id="landNewBtn" type="button"
-                                                    class="btn btn-sm btn-success {{ $profile->status != 0 ? 'd-none' : '' }} my-1"
-                                                    data-bs-toggle="modal" data-bs-target="#LandAreaModal"><i
-                                                   class="fa fa-plus-circle"></i> <span
-                                                      class="mm">အသစ်ထည့်ပါ</span><span
-                                                      class="eng">Add</span></button>
+                                                class="btn btn-sm btn-success {{ $profile->status != 0 ? 'd-none' : '' }} my-1"
+                                                data-bs-toggle="modal" data-bs-target="#LandAreaModal"><i
+                                                    class="fa fa-plus-circle"></i> <span
+                                                    class="mm">အသစ်ထည့်ပါ</span><span
+                                                    class="eng">Add</span></button>
                                             <div class="form-group">
                                                 <div class="row">
                                                     <div class="col-sm-12">
@@ -3011,17 +3013,17 @@
                                                                 <tr>
                                                                     <th class="sorting">
                                                                         <span class="mm">အကြောင်းအရာ</span> <span
-                                                                              class="eng">Information</span>
+                                                                            class="eng">Information</span>
                                                                     </th>
                                                                     <th class="sorting" tabindex="0"
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1">
                                                                         <span class="mm">အကျယ်အဝန်း(ဧက)</span> <span
-                                                                              class="eng">Area(In Acres)</span>
+                                                                            class="eng">Area(In Acres)</span>
                                                                     </th>
                                                                     <th class="sorting">
                                                                         <span class="mm">မြေအမျိုးအစား</span> <span
-                                                                              class="eng">Type of Land</span>
+                                                                            class="eng">Type of Land</span>
                                                                     </th>
                                                                     <th id="buildingActionCol"
                                                                         class="sorting sorting_asc" tabindex="0"
@@ -3052,7 +3054,7 @@
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1" aria-sort="ascending">
                                                                         <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                              class="eng">Action</span>
+                                                                            class="eng">Action</span>
                                                                     </th>
                                                                 </tr>
                                                             </thead>
@@ -3067,7 +3069,7 @@
 
                                     <div class="row d-none mt-3">
                                         <label class="mb-2"><span class="mm">ငှားရမ်းမည့် ပစ္စည်း </span><span
-                                                  class="eng"> Rent Types </span></label>
+                                                class="eng"> Rent Types </span></label>
                                         <div class="col-12">
                                             {{-- <div class="form-check">
                                                 <input class="form-check-input" type="radio" value="1" id="landCheck" name="rentTypeCheck">
@@ -3077,43 +3079,43 @@
                                             </div> --}}
                                             <div class="form-check">
                                                 <input id="buildingCheck" class="form-check-input" type="radio"
-                                                       value="2" name="rentTypeCheck" checked>
+                                                    value="2" name="rentTypeCheck" checked>
                                                 <label class="form-check-label" for="buildingCheck">
                                                     <span class="eng">Land and Building</span><span
-                                                          class="mm">မြေနှင့်အဆောက်အဦး</span>
+                                                        class="mm">မြေနှင့်အဆောက်အဦး</span>
                                                 </label>
                                             </div>
                                         </div>
                                     </div>
                                     <label class="text-danger mt-2"> <span class="eng">Others</span><span
-                                              class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား</span></label><br>
+                                            class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား</span></label><br>
                                     <div class="form-check form-check-inline my-2">
                                         <input id="otherYes" class="form-check-input" type="radio"
-                                               name="otherCheck">
+                                            name="otherCheck">
                                         <label class="form-check-label" for="otherYes">Yes</label>
                                     </div>
                                     <div class="form-check form-check-inline my-2">
                                         <input id="otherNo" class="form-check-input" type="radio"
-                                               name="otherCheck" checked>
+                                            name="otherCheck" checked>
                                         <label class="form-check-label" for="otherNo">No</label>
                                     </div><br>
                                     <div id="otherRental" class="row d-none">
                                         <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
                                         <input id="others" class="form-control mb-2" name="otherRental">
                                         <input id="land_land_id" type="hidden" name="land_land_id" class="land_id"
-                                               value="">
+                                            value="">
                                     </div>
                                     <!-- finance error no1 -->
                                     <div id="buildingTable" class="row">
                                         <div class="col-md-12 mt-3">
                                             <h5><span class="mm"> အဆောက်အဦးအချက်အလက်</span><span
-                                                      class="eng">Building Information</span></h5>
+                                                    class="eng">Building Information</span></h5>
                                             <button id="buildingNewBtn" type="button"
-                                                    class="btn btn-sm btn-success {{ $profile->status != 0 ? 'd-none' : '' }} my-1"
-                                                    data-bs-toggle="modal" data-bs-target="#building_info"><i
-                                                   class="fa fa-plus-circle"></i> <span
-                                                      class="mm">အသစ်ထည့်ပါ</span><span
-                                                      class="eng">Add</span></button>
+                                                class="btn btn-sm btn-success {{ $profile->status != 0 ? 'd-none' : '' }} my-1"
+                                                data-bs-toggle="modal" data-bs-target="#building_info"><i
+                                                    class="fa fa-plus-circle"></i> <span
+                                                    class="mm">အသစ်ထည့်ပါ</span><span
+                                                    class="eng">Add</span></button>
                                             <div class="form-group">
                                                 <div class="row">
                                                     <div class="col-sm-12">
@@ -3122,23 +3124,23 @@
                                                                 <tr>
                                                                     <th class="sorting">
                                                                         <span class="mm">အရေအတွက်</span> <span
-                                                                              class="eng">Quantity</span>
+                                                                            class="eng">Quantity</span>
                                                                     </th>
                                                                     <th class="sorting" tabindex="0"
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1" style="width: 134px;">
                                                                         <span class="mm">အတိုင်းအတာ</span> <span
-                                                                              class="eng">Dimension</span>
+                                                                            class="eng">Dimension</span>
                                                                     </th>
                                                                     <th class="sorting" tabindex="0"
                                                                         aria-controls="DirectorTbl" rowspan="1"
                                                                         colspan="1" style="width: 134px;">
                                                                         <span class="mm">ဧရိယာ</span> <span
-                                                                              class="eng">Area</span>
+                                                                            class="eng">Area</span>
                                                                     </th>
                                                                     <th class="sorting">
                                                                         <span class="mm">အလွှာ</span> <span
-                                                                              class="eng">Floor</span>
+                                                                            class="eng">Floor</span>
                                                                     </th>
                                                                     <th id="buildingActionCol" width="10%"
                                                                         class="sorting sorting_asc" tabindex="0"
@@ -3146,7 +3148,7 @@
                                                                         colspan="1" aria-sort="ascending"
                                                                         style="width: 48px;">
                                                                         <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                                              class="eng">Action</span>
+                                                                            class="eng">Action</span>
                                                                     </th>
                                                                 </tr>
                                                             </thead>
@@ -3162,7 +3164,7 @@
                                         <div class="col-md-9"></div>
                                         <div class="col-md-3 text-end">
                                             <button id="landSave" type="button"
-                                                    class="btn btn-success mt-2">Save</button>
+                                                class="btn btn-success mt-2">Save</button>
                                         </div>
                                     </div>
                                 </div>
@@ -3202,7 +3204,7 @@
                     </div>
                     <div id="Labour" class="tabcontent">
                         <h4 class="mt-2 text-center" style="text-transform: uppercase;"><span
-                                  class="mm">ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန်
+                                class="mm">ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန်
                                 စီစဉ်ထားသောဝန်ထမ်းအင်အား</span>
                             <span class="eng"> Employment plan for the first initial 10 years of investment</span>
                         </h4>
@@ -3210,8 +3212,8 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <button id="btnemp" type="button"
-                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
-                                        data-bs-toggle="modal" data-bs-target="#emp_list">
+                                    class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
+                                    data-bs-toggle="modal" data-bs-target="#emp_list">
                                     <i class="fa fa-plus-circle"></i>
                                     <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                 </button>
@@ -3222,7 +3224,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-
+                                
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -3230,19 +3232,19 @@
                             @endphp
                             <div class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                 <a class="btn btn-success btn-sm {{ $profile->status != 2 || $permittedList <= $appointed ? 'd-none' : '' }}"
-                                   style="float: right" href="{{ route('applyOpeningLabour') }}">Add Appointed
+                                    style="float: right" href="{{ route('applyOpeningLabour') }}">Add Appointed
                                     Employee</a>
                             </div>
                             <div class="col-md-12" style="overflow-x:scroll;">
                                 <div class="dataTables_wrapper form-inline dt-bootstrap">
                                     <table id="InitEmpTbl" class="table-bordered nowrap table"
-                                           style="width: 100%; overflow-x: scroll;">
+                                        style="width: 100%; overflow-x: scroll;">
                                         <thead>
                                             <tr>
                                                 <th rowspan="3"
                                                     class="sorting sorting_asc {{ $profile->status == 2 ? 'd-none' : '' }}">
                                                     <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                          class="eng">Action</span>
+                                                        class="eng">Action</span>
                                                 </th>
                                                 <th rowspan="3" class="sorting" colspan="1">
                                                     <span class="mm">စဉ်</span> <span class="eng">No</span>
@@ -3254,52 +3256,52 @@
                                                         <br>(according to ISCO-08)</span>
                                                 </th>
                                                 <th colspan="8" style="text-align:center;" rowspan="1"><span
-                                                          class="eng">Maximum Employees in 10 Years </span> <span
-                                                          class="mm">၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့်
+                                                        class="eng">Maximum Employees in 10 Years </span> <span
+                                                        class="mm">၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့်
                                                         စုစုပေါင်းဝန်ထမ်း</span></th>
                                             </tr>
                                             <tr>
                                                 <th colspan="4" style="text-align:center;" rowspan="1">
                                                     <span class="eng">Local Staff </span> <span
-                                                          class="mm">မြန်မာနိုင်ငံသား</span>
+                                                        class="mm">မြန်မာနိုင်ငံသား</span>
                                                 </th>
                                                 <th colspan="4" style="text-align:center;" rowspan="1">
                                                     <span class="eng">Expatriates</span> <span
-                                                          class="mm">နိုင်ငံခြားသား</span>
+                                                        class="mm">နိုင်ငံခြားသား</span>
                                                 </th>
                                             </tr>
                                             <tr>
                                                 <th style="width: 50px;text-align:center;">
                                                     <span class="eng">MIC Approved Quantity </span> <span
-                                                          class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
+                                                        class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                                                 </th>
                                                 <th style="width: 100px;text-align:center;">
                                                     <span class="eng">Rate of Salary Per Month <br>(MMK)</span> <span
-                                                          class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(MMK) </span>
+                                                        class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(MMK) </span>
                                                 </th>
                                                 <th style="width: 50px;text-align:center;">
                                                     <span class="eng">Appointed Employees </span> <span
-                                                          class="mm">ခန့်ထားပြီး၀န်ထမ်းအရေအတွက် </span>
+                                                        class="mm">ခန့်ထားပြီး၀န်ထမ်းအရေအတွက် </span>
                                                 </th>
                                                 <th style="width: 100px;text-align:center;">
                                                     <span class="eng">Increased Employees </span> <span
-                                                          class="mm">တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက် </span>
+                                                        class="mm">တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက် </span>
                                                 </th>
                                                 <th style="width: 50px;text-align:center;">
                                                     <span class="eng">MIC Approved Quantity </span> <span
-                                                          class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
+                                                        class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                                                 </th>
                                                 <th style="width: 100px;text-align:center;">
                                                     <span class="eng">Rate of Salary Per Month <br>(USD)</span> <span
-                                                          class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(USD) </span>
+                                                        class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(USD) </span>
                                                 </th>
                                                 <th style="width: 50px;text-align:center;">
                                                     <span class="eng">Appointed Employees </span> <span
-                                                          class="mm">ခန့်ထားပြီး၀န်ထမ်းအရေအတွက် </span>
+                                                        class="mm">ခန့်ထားပြီး၀န်ထမ်းအရေအတွက် </span>
                                                 </th>
                                                 <th style="width: 100px;text-align:center;">
                                                     <span class="eng">Increased Employees </span> <span
-                                                          class="mm">တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက် </span>
+                                                        class="mm">တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက် </span>
                                                 </th>
 
                                             </tr>
@@ -3336,7 +3338,7 @@
                                         <tr>
                                             <th> <span class="mm">စဉ်</span> <span class="eng">No</span> </th>
                                             <th><span class="mm">ဝန်ထမ်း</span> <span
-                                                      class="eng">Employees</span></th>
+                                                    class="eng">Employees</span></th>
                                             <th><span class="mm">မူလအဆိုပြု</span> <span class="eng">MIC
                                                     Approved</span></th>
                                             <th><span class="mm">ယခင်တိုးမြှင့်</span> <span class="eng">Previous
@@ -3344,7 +3346,7 @@
                                             <th><span class="mm">စုစုပေါင်း</span> <span class="eng">Total</span>
                                             </th>
                                             <th><span class="mm">ခန့်ထား</span> <span
-                                                      class="eng">Appointed</span></th>
+                                                    class="eng">Appointed</span></th>
                                             <th><span class="mm">ခန့်ရန်ကျန်</span> <span class="eng">Appointed
                                                     Left</span></th>
                                         </tr>
@@ -3364,7 +3366,7 @@
                                         <tr>
                                             <td><span class="mm">(ခ)</span> <span class="eng">2</span></td>
                                             <td><span class="mm">ပြည်ပ</span> <span
-                                                      class="eng">Expatriates</span> </td>
+                                                    class="eng">Expatriates</span> </td>
                                             <td class="forTotal"></td>
                                             <td class="forIncrease"></td>
                                             <td class="forOverallTotal"></td>
@@ -3394,11 +3396,11 @@
                                                 <span class="mm">နှစ်</span><span class="eng">Year</span>
                                             </th>
                                             <th style="text-align:center;"><span
-                                                      class="mm">မြန်မာနိုင်ငံသား</span><span class="eng">Myanmar
+                                                    class="mm">မြန်မာနိုင်ငံသား</span><span class="eng">Myanmar
                                                     citizens</span></th>
                                             <th style="text-align:center;">
                                                 <span class="mm">နိုင်ငံခြားသား</span><span
-                                                      class="eng">Foreigners</span>
+                                                    class="eng">Foreigners</span>
                                             </th>
                                         </tr>
 
@@ -3412,14 +3414,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM1" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear1 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear1 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor1" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear1 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear1 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3430,14 +3431,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM2" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear2 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear2 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor2" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear2 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear2 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3447,14 +3447,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM3" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear3 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear3 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor3" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear3 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear3 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3464,14 +3463,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM4" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear4 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear4 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor4" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear4 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear4 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3481,14 +3479,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM5" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear5 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear5 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor5" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear5 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear5 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3498,14 +3495,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM6" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear6 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear6 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor6" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear6 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear6 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3515,14 +3511,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM7" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear7 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear7 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor7" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear7 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear7 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3532,14 +3527,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM8" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear8 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear8 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor8" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear8 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}> </td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear8 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}> </td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3549,14 +3543,13 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM9" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear9 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear9 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                             </td>
                                             <td><input class="form-control foreign" name="yearFor9" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear9 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear9 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                                         </tr>
                                         <tr>
                                             <input value="2" type="hidden">
@@ -3566,18 +3559,17 @@
                                             </td>
                                             <td>
                                                 <input class="form-control local" name="yearMM10" tabindex="40"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->localYear10 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number" value="{{ $profile->proposal_plans->localYear10 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 {{-- <input class="form-control" name="yearMM10" tabindex="40"
                                                     type="number" id="yearMM10"
                                                     value="{{ $profile->proposal_plans->localYear10 }}"> --}}
                                             </td>
                                             <td>
                                                 <input class="form-control foreign" name="yearFor10" tabindex="43"
-                                                       type="number"
-                                                       value="{{ $profile->proposal_plans->foreignYear10 }}"
-                                                       {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    type="number"
+                                                    value="{{ $profile->proposal_plans->foreignYear10 }}"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                 {{-- <input class="form-control" name="yearFor10" id="yearFor10"
                                                     tabindex="43" type="number"
                                                     value="{{ $profile->proposal_plans->foreignYear10 }}"> --}}
@@ -3593,7 +3585,7 @@
                                                     $avgLocal += (int) $profile->proposal_plans->$local;
                                                     $avgForeign += (int) $profile->proposal_plans->$foreign;
                                                 }
-
+                                                
                                             @endphp
 
                                             <input value="2" type="hidden">
@@ -3605,10 +3597,10 @@
                                             </td>
                                             <td>
                                                 <input id="avgLocal" class="form-control" tabindex="40"
-                                                       type="number" value="{{ $avgLocal / 10 }}" disabled>
+                                                    type="number" value="{{ $avgLocal / 10 }}" disabled>
                                             </td>
                                             <td><input id="avgForeign" class="form-control" tabindex="43"
-                                                       type="number" value="{{ $avgForeign / 10 }}" disabled></td>
+                                                    type="number" value="{{ $avgForeign / 10 }}" disabled></td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -3623,8 +3615,8 @@
                                     </b>
                                 </h6>
                                 <button id="btnemp" type="button"
-                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} empCreate"
-                                        value="0" data-bs-toggle="modal" data-bs-target="#appointed_list">
+                                    class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} empCreate"
+                                    value="0" data-bs-toggle="modal" data-bs-target="#appointed_list">
                                     <i class="fa fa-plus-circle"></i>
                                     <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                 </button>
@@ -3632,9 +3624,9 @@
                                     <thead>
                                         <tr>
                                             <th><label for="" class="mm">စဉ်</label><label for=""
-                                                       class="eng">No</label> </th>
+                                                    class="eng">No</label> </th>
                                             <th><label for="" class="mm">အမည်</label><label for=""
-                                                       class="eng">Name</label></th>
+                                                    class="eng">Name</label></th>
                                             <th>
                                                 <span class="mm">ဝန်ထမ်းရာထူး</span>
                                                 <span class="eng">Labour Position</span>
@@ -3645,13 +3637,13 @@
                                             </th>
 
                                             <th><label for=""
-                                                       class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</label><label
-                                                       for="" class="eng">Passport No</label></th>
+                                                    class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</label><label for=""
+                                                    class="eng">Passport No</label></th>
                                             <th><label for="" class="mm">နိုင်ငံသား</label><label
-                                                       for="" class="eng">Nationality</label></th>
+                                                    for="" class="eng">Nationality</label></th>
                                             <th class="{{ $profile->status == 2 ? 'd-none' : '' }}"><label
-                                                       for="" class="mm">လုပ်ဆောင်ချက်</label><label
-                                                       for="" class="eng">Action</label></th>
+                                                    for="" class="mm">လုပ်ဆောင်ချက်</label><label
+                                                    for="" class="eng">Action</label></th>
                                         </tr>
                                     </thead>
                                     <tbody id="appointedListTable">
@@ -3664,44 +3656,44 @@
                     <div id="production" class="tabcontent">
                         <div class="container">
                             <h3 class="text-center"><span class="mm">ထုတ်ကုန်အချက်အလက်</span><span
-                                      class="eng">Production</span></h3>
+                                    class="eng">Production</span></h3>
                             <div class="row mt-5">
                                 <div class="col-md-3">
                                     <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span
-                                              class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="eng">Export
+                                            class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="eng">Export
                                             Country</span></label>
                                     <select id="productCountries" class="form-control" multiple name="Pcountry[]"
-                                            multiselect-search="true" multiselect-max-items="4"
-                                            multiselect-hide-x="false">
+                                        multiselect-search="true" multiselect-max-items="4"
+                                        multiselect-hide-x="false">
                                         @foreach ($countries as $country)
                                             <option id="productCountry{{ $country->id }}"
-                                                    value="{{ $country->id }}">
+                                                value="{{ $country->id }}">
                                                 {{ $country->CountryName }} </option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="col-md-3">
                                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
-                                              class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
+                                            class="mm">တင်ပို့မည့်ပုံစံ</span><span class="eng">Export
                                             Type</span></label>
                                     <select class="eng form-control PexportType" name="PexportType" autocomplete="off"
-                                            onchange="ShowHideForm(this)">
+                                        onchange="ShowHideForm(this)">
                                         <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
                                             <option value="{{ $val->id }}" class="export{{ $val->id }}"
-                                                    @if ($product) @if ($product->ExportType == $val->id) selected @endif
-                                                    @endif>
+                                                @if ($product) @if ($product->ExportType == $val->id) selected @endif
+                                                @endif>
                                                 {{ $val->ExportTypeEN }}</option>
                                         @endforeach
                                     </select>
 
                                     <select class="mm form-control PexportType" name="PexportType" autocomplete="off"
-                                            onchange="ShowHideForm(this)">
+                                        onchange="ShowHideForm(this)">
                                         <option value="0">Select</option>
                                         @foreach ($formOfInvest as $val)
                                             <option value="{{ $val->id }}" class="export{{ $val->id }}"
-                                                    @if ($product) @if ($product->ExportType == $val->id) selected @endif
-                                                    @endif>
+                                                @if ($product) @if ($product->ExportType == $val->id) selected @endif
+                                                @endif>
                                                 {{ $val->ExportTypeMM }}</option>
                                         @endforeach
                                     </select>
@@ -3712,20 +3704,20 @@
                             <div id="foreignForm" class="row d-none">
                                 <div class="col-md-12">
                                     <button id="addForeignProduct" type="button"
-                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                            data-bs-toggle="modal" data-bs-target="#ProposalProductModal">
+                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                        data-bs-toggle="modal" data-bs-target="#ProposalProductModal">
                                         <i class="fa fa-plus-circle"></i>
                                         <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                     </button>
                                     <div class="table-responsive">
                                         <table id="ForeignProductTable"
-                                               class="table-bordered display hover cell-border data-table table text-center"
-                                               width="100%">
+                                            class="table-bordered display hover cell-border data-table table text-center"
+                                            width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left"><span
-                                                              class="eng">Foreign Product list</span><span
-                                                              class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
+                                                            class="eng">Foreign Product list</span><span
+                                                            class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
                                                 </tr>
                                                 <tr>
                                                     <th></th>
@@ -3746,152 +3738,152 @@
                                                 </tr>
                                                 <tr>
                                                     <th>#</th>
-                                                    @unless ($profile->status == 2)
-                                                    <th width="10%"><span class="eng">Action</span><span
-                                                        class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                    @unless($profile->status == 2)
+                                                        <th width="10%"><span class="eng">Action</span><span
+                                                                class="mm">လုပ်ဆောင်ချက်</span></th>
                                                     @endunless
                                                     <th><span class="eng">Product Name/ HS Code</span><span
-                                                              class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                            class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                                     <th><span class="eng">Brand</span><span
-                                                              class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                                                            class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                                     <!-- First Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- First End -->
 
                                                     <!-- Second Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Second End -->
 
                                                     <!-- Third Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Third End -->
 
                                                     <!-- Fourth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Fourth End -->
 
                                                     <!-- Fifth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Fifth End -->
 
                                                     <!-- Sixth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Sixth End -->
 
                                                     <!-- Seventh Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Seventh End -->
 
                                                     <!-- Eighth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Eighth End -->
 
                                                     <!-- Ninth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Ninth End -->
 
                                                     <!-- Tenth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Tenth End -->
 
                                                 </tr>
@@ -3903,42 +3895,43 @@
                                 <div class="col-md-12">
 
                                     <button id="addActualForeignProduct" type="button" data-currency_id="1"
-                                            data-export_type="foreign"
-                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                            data-bs-toggle="modal" data-bs-target="#ActualProposalProductModal">
+                                        data-export_type="foreign"
+                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                        data-bs-toggle="modal" data-bs-target="#ActualProposalProductModal">
                                         <i class="fa fa-plus-circle"></i>
                                         <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                     </button>
 
                                     <div class="table-responsive">
-                                        <table class="table-bordered display hover cell-border data-table scrollableTable table text-center"
-                                               width="100%">
+                                        <table
+                                            class="table-bordered display hover cell-border data-table scrollableTable table text-center"
+                                            width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left;"><span
-                                                              class="eng">Foreign Product List</span><span
-                                                              class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
+                                                            class="eng">Foreign Product List</span><span
+                                                            class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
                                                 </tr>
                                                 <tr>
                                                     <th>#</th>
-                                                    @unless ($profile->status == 2)
-                                                    <th width="10%"><span class="eng">Action</span><span
-                                                              class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                    @unless($profile->status == 2)
+                                                        <th width="10%"><span class="eng">Action</span><span
+                                                                class="mm">လုပ်ဆောင်ချက်</span></th>
                                                     @endunless
                                                     <th><span class="eng">Product Name/ HS Code</span><span
-                                                              class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                            class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                                     <th><span class="eng">Brand</span><span
-                                                              class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                                                            class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
 
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                 </tr>
                                             </thead>
                                             <tbody id="actual_foreign_exportProduct"></tbody>
@@ -3953,21 +3946,22 @@
                                 <div class="col-md-12">
 
                                     <button id="addLocalProduct" type="button"
-                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                            data-bs-toggle="modal" data-bs-target="#ProposalProductModal">
+                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                        data-bs-toggle="modal" data-bs-target="#ProposalProductModal">
                                         <i class="fa fa-plus-circle"></i>
                                         <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                     </button>
 
                                     <div class="table-responsive">
                                         <table id="LocalProductTable"
-                                               class="table-bordered display hover cell-border data-table scrollableTable table text-center"
-                                               width="100%">
+                                            class="table-bordered display hover cell-border data-table scrollableTable table text-center"
+                                            width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left;"><span
-                                                              class="eng">Local Products</span><span
-                                                              class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span></th>
+                                                            class="eng">Local Products</span><span
+                                                            class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span>
+                                                    </th>
                                                 </tr>
                                                 <tr>
                                                     <th></th>
@@ -3988,153 +3982,153 @@
                                                 </tr>
                                                 <tr>
                                                     <th>#</th>
-                                                    @unless ($profile->status == 2)
-                                                    <th width="10%"><span class="eng">Action</span><span
-                                                              class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                    @unless($profile->status == 2)
+                                                        <th width="10%"><span class="eng">Action</span><span
+                                                                class="mm">လုပ်ဆောင်ချက်</span></th>
                                                     @endunless
                                                     <th><span class="eng">Product Name/ HS Code</span><span
-                                                              class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                            class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                                     <th><span class="eng">Brand</span><span
-                                                              class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                                                            class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
 
                                                     <!-- First Year Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- First Year End -->
 
                                                     <!-- Second Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Second End -->
 
                                                     <!-- Third Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Third End -->
 
                                                     <!-- Fourth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Fourth End -->
 
                                                     <!-- Fifth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Fifth End -->
 
                                                     <!-- Sixth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Sixth End -->
 
                                                     <!-- Seventh Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Seventh End -->
 
                                                     <!-- Eighth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Eighth End -->
 
                                                     <!-- Ninth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Ninth End -->
 
                                                     <!-- Tenth Start -->
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Unit Price</span><span
-                                                              class="mm">ဈေးနှုန်း</span></th>
+                                                            class="mm">ဈေးနှုန်း</span></th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                     <!-- Tenth End -->
 
                                                 </tr>
@@ -4147,43 +4141,44 @@
                                 <div class="col-md-12">
 
                                     <button id="addActualLocalProduct" type="button" data-currency_id="2"
-                                            data-export_type="local"
-                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                            data-bs-toggle="modal" data-bs-target="#ActualProposalProductModal">
+                                        data-export_type="local"
+                                        class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                        data-bs-toggle="modal" data-bs-target="#ActualProposalProductModal">
                                         <i class="fa fa-plus-circle"></i>
                                         <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                     </button>
 
                                     <div class="table-responsive">
-                                        <table class="table-bordered display hover cell-border data-table scrollableTable table text-center"
-                                               width="100%">
+                                        <table
+                                            class="table-bordered display hover cell-border data-table scrollableTable table text-center"
+                                            width="100%">
                                             <thead style="vertical-align:middle; text-align:center;">
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left;"><span
-                                                              class="eng">Sold Products(Local)</span><span
-                                                              class="mm">ရောင်းချပြီးထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span>
+                                                            class="eng">Sold Products(Local)</span><span
+                                                            class="mm">ရောင်းချပြီးထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span>
                                                     </th>
                                                 </tr>
                                                 <tr>
                                                     <th>#</th>
-                                                    @unless ($profile->status == 2)
-                                                    <th width="10%"><span class="eng">Action</span><span
-                                                              class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                    @unless($profile->status == 2)
+                                                        <th width="10%"><span class="eng">Action</span><span
+                                                                class="mm">လုပ်ဆောင်ချက်</span></th>
                                                     @endunless
                                                     <th><span class="eng">Product Name/ HS Code</span><span
-                                                              class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                            class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                                     <th><span class="eng">Brand</span><span
-                                                              class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                                                            class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
 
                                                     <th><span class="eng">Unit</span><span
-                                                              class="mm">ရေတွက်ပုံ</span></th>
+                                                            class="mm">ရေတွက်ပုံ</span></th>
                                                     <th><span class="eng">Qty</span><span
-                                                              class="mm">အရေအတွက်</span>
+                                                            class="mm">အရေအတွက်</span>
                                                     </th>
                                                     <th><span class="eng">Total Price</span><span
-                                                              class="mm">တန်ဖိုး</span></th>
+                                                            class="mm">တန်ဖိုး</span></th>
                                                     <th><span class="eng">Currency</span><span
-                                                              class="mm">ငွေကြေးပုံစံ</span></th>
+                                                            class="mm">ငွေကြေးပုံစံ</span></th>
                                                 </tr>
                                             </thead>
                                             <tbody id="actual_local_exportProduct"></tbody>
@@ -4197,21 +4192,21 @@
 
                             <div class="container">
                                 <h3 class="text-center"><span class="mm">ဝန်ဆောင်မှု</span><span
-                                          class="eng">Service</span></h3>
+                                        class="eng">Service</span></h3>
                                 <div class="row mt-5">
                                     <div class="col-md-3">
 
                                         <label for="" class="modallabel col-md-12 mb-1"
-                                               style="padding:0px;"><span
-                                                  class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span
-                                                  class="eng">Service Country</span></label>
+                                            style="padding:0px;"><span
+                                                class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span
+                                                class="eng">Service Country</span></label>
 
                                         <select id="serviceCountries" class="form-control" multiple name="Scountry[]"
-                                                multiselect-search="true" multiselect-max-items="4"
-                                                multiselect-hide-x="false">
+                                            multiselect-search="true" multiselect-max-items="4"
+                                            multiselect-hide-x="false">
                                             @foreach ($countries as $country)
                                                 <option id="serviceCountry{{ $country->id }}"
-                                                        value="{{ $country->id }}">
+                                                    value="{{ $country->id }}">
                                                     {{ $country->CountryName }} </option>
                                             @endforeach
                                         </select>
@@ -4221,28 +4216,28 @@
                                     <div class="col-md-3">
 
                                         <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
-                                                  class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span
-                                                  class="eng">Service Type</span></label>
+                                                class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span
+                                                class="eng">Service Type</span></label>
 
                                         <select class="eng form-control SexportType" name="SexportType"
-                                                autocomplete="off" onchange="ShowHideServiceForm(this)">
+                                            autocomplete="off" onchange="ShowHideServiceForm(this)">
                                             <option value="0">Select</option>
                                             @foreach ($formOfInvest as $val)
                                                 <option value="{{ $val->id }}"
-                                                        class="export{{ $val->id }}"
-                                                        @if ($service) @if ($service->ExportType == $val->id) selected @endif
-                                                        @endif>
+                                                    class="export{{ $val->id }}"
+                                                    @if ($service) @if ($service->ExportType == $val->id) selected @endif
+                                                    @endif>
                                                     {{ $val->ExportTypeEN }}</option>
                                             @endforeach
                                         </select>
                                         <select class="mm form-control SexportType" name="SexportType"
-                                                autocomplete="off" onchange="ShowHideServiceForm(this)">
+                                            autocomplete="off" onchange="ShowHideServiceForm(this)">
                                             <option value="0">Select</option>
                                             @foreach ($formOfInvest as $val)
                                                 <option value="{{ $val->id }}"
-                                                        class="export{{ $val->id }}"
-                                                        @if ($service) @if ($service->ExportType == $val->id) selected @endif
-                                                        @endif>
+                                                    class="export{{ $val->id }}"
+                                                    @if ($service) @if ($service->ExportType == $val->id) selected @endif
+                                                    @endif>
                                                     {{ $val->ExportTypeMM }}</option>
                                             @endforeach
                                         </select>
@@ -4253,21 +4248,22 @@
                                     <div class="col-md-12">
 
                                         <button id="addForeignService" type="button"
-                                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                                data-bs-toggle="modal" data-bs-target="#ProposalServiceModal">
+                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                            data-bs-toggle="modal" data-bs-target="#ProposalServiceModal">
                                             <i class="fa fa-plus-circle"></i>
                                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                         </button>
 
                                         <div class="table-responsive">
                                             <table id="ForeignServiceTable"
-                                                   class="table-bordered display hover cell-border table text-center"
-                                                   width="100%">
+                                                class="table-bordered display hover cell-border table text-center"
+                                                width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
                                                         <th colspan="54">
                                                             <span class="eng">Foreign Services</span>
-                                                            <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
+                                                            <span
+                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
@@ -4288,185 +4284,185 @@
                                                     </tr>
                                                     <tr>
                                                         <th>#</th>
-                                                        @unless ($profile->status == 2)
-                                                        <th width="10%"><span class="eng">Action</span><span
-                                                                  class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                        @unless($profile->status == 2)
+                                                            <th width="10%"><span class="eng">Action</span><span
+                                                                    class="mm">လုပ်ဆောင်ချက်</span></th>
                                                         @endunless
                                                         <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                                                  class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                                                class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
                                                         <!-- First Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- First Year End -->
 
                                                         <!-- Second Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Second Year End -->
 
                                                         <!-- Third Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Third Year End -->
 
                                                         <!-- Fourth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Fourth Year End -->
 
                                                         <!-- Fifth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Fifth Year End -->
 
                                                         <!-- Sixth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Sixth Year End -->
 
                                                         <!-- Seventh Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Seventh Year End -->
 
                                                         <!-- Eighth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Eighth Year End -->
 
                                                         <!-- Ninth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Ninth Year End -->
 
                                                         <!-- Tenth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Tenth Year End -->
 
                                                         <th><span class="eng">မှတ်ချက်</span><span
-                                                                  class="mm">မှတ်ချက်</span></th>
+                                                                class="mm">မှတ်ချက်</span></th>
 
                                                     </tr>
                                                 </thead>
@@ -4477,48 +4473,48 @@
 
                                     <div class="col-md-12">
 
-                                        <button id="addActualForeignService" type="button"
-                                        data-currency_id="1"
+                                        <button id="addActualForeignService" type="button" data-currency_id="1"
                                             data-export_type="foreign"
-                                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                                data-bs-toggle="modal" data-bs-target="#ActualProposalServiceModal">
+                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                            data-bs-toggle="modal" data-bs-target="#ActualProposalServiceModal">
                                             <i class="fa fa-plus-circle"></i>
                                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                         </button>
 
                                         <div class="table-responsive">
                                             <table class="table-bordered display hover cell-border table text-center"
-                                                   width="100%">
+                                                width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
-                                                        <th colspan="54"><span class="eng">Sold Services(Foreign)</span><span
-                                                                  class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
+                                                        <th colspan="54"><span class="eng">Sold
+                                                                Services(Foreign)</span><span
+                                                                class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
                                                         <th>#</th>
-                                                        @unless ($profile->status == 2)
-                                                        <th width="10%"><span class="eng">Action</span><span
-                                                                  class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                        @unless($profile->status == 2)
+                                                            <th width="10%"><span class="eng">Action</span><span
+                                                                    class="mm">လုပ်ဆောင်ချက်</span></th>
                                                         @endunless
                                                         <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                                                  class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                                                class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
 
                                                         <th><span class="eng">မှတ်ချက်</span><span
-                                                                  class="mm">မှတ်ချက်</span></th>
+                                                                class="mm">မှတ်ချက်</span></th>
 
                                                     </tr>
                                                 </thead>
@@ -4535,21 +4531,22 @@
                                     <div class="col-md-12">
 
                                         <button id="addLocalService" type="button"
-                                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                                data-bs-toggle="modal" data-bs-target="#ProposalServiceModal">
+                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                            data-bs-toggle="modal" data-bs-target="#ProposalServiceModal">
                                             <i class="fa fa-plus-circle"></i>
                                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                         </button>
 
                                         <div class="table-responsive">
                                             <table id="LocalServiceTable"
-                                                   class="table-bordered display hover cell-border data-table table text-center"
-                                                   width="100%">
+                                                class="table-bordered display hover cell-border data-table table text-center"
+                                                width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
                                                         <th colspan="54">
                                                             <span class="eng">Local Services</span>
-                                                            <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
+                                                            <span
+                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
@@ -4570,187 +4567,187 @@
                                                     </tr>
                                                     <tr>
                                                         <th>#</th>
-                                                        @unless ($profile->status == 2)
-                                                        <th width="10%"><span class="eng">Action</span><span
-                                                                  class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                        @unless($profile->status == 2)
+                                                            <th width="10%"><span class="eng">Action</span><span
+                                                                    class="mm">လုပ်ဆောင်ချက်</span></th>
                                                         @endunless
                                                         <th><span
-                                                                  class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                                                  class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
+                                                                class="eng">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                                                class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
                                                         </th>
 
                                                         <!-- First Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- First Year End -->
 
                                                         <!-- Second Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Second Year End -->
 
                                                         <!-- Third Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Third Year End -->
 
                                                         <!-- Fourth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Fourth Year End -->
 
                                                         <!-- Fifth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Fifth Year End -->
 
                                                         <!-- Sixth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Sixth Year End -->
 
                                                         <!-- Seventh Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Seventh Year End -->
 
                                                         <!-- Eighth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Eighth Year End -->
 
                                                         <!-- Ninth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Ninth Year End -->
 
                                                         <!-- Tenth Year Start -->
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
                                                         <th><span class="eng">Unit Price</span><span
-                                                                  class="mm">ဈေးနှုန်း</span></th>
+                                                                class="mm">ဈေးနှုန်း</span></th>
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
                                                         <!-- Tenth Year End -->
 
                                                         <th><span class="eng">မှတ်ချက်</span><span
-                                                                  class="mm">မှတ်ချက်</span></th>
+                                                                class="mm">မှတ်ချက်</span></th>
 
                                                     </tr>
                                                 </thead>
@@ -4760,49 +4757,49 @@
                                     </div>
                                     <div class="col-md-12">
 
-                                        <button id="addActualLocalService" type="button"
-                                        data-currency_id="2"
+                                        <button id="addActualLocalService" type="button" data-currency_id="2"
                                             data-export_type="local"
-                                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                                data-bs-toggle="modal" data-bs-target="#ActualProposalServiceModal">
+                                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                            data-bs-toggle="modal" data-bs-target="#ActualProposalServiceModal">
                                             <i class="fa fa-plus-circle"></i>
                                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                         </button>
 
                                         <div class="table-responsive">
                                             <table class="table-bordered display hover cell-border table text-center"
-                                                   width="100%">
+                                                width="100%">
                                                 <thead style="vertical-align:middle; text-align:center;">
                                                     <tr class="tr" style="text-align:left;">
                                                         <th colspan="54">
                                                             <span class="eng">Sold Services(Local)</span>
-                                                            <span class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
+                                                            <span
+                                                                class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
                                                         <th>#</th>
-                                                        @unless ($profile->status == 2)
-                                                        <th width="10%"><span class="eng">Action</span><span
-                                                                  class="mm">လုပ်ဆောင်ချက်</span></th>
+                                                        @unless($profile->status == 2)
+                                                            <th width="10%"><span class="eng">Action</span><span
+                                                                    class="mm">လုပ်ဆောင်ချက်</span></th>
                                                         @endunless
                                                         <th><span class="eng">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
-                                                                  class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                                                class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
                                                         <th><span class="eng">အရေအတွက်</span><span
-                                                                  class="mm">အရေအတွက်</span></th>
+                                                                class="mm">အရေအတွက်</span></th>
 
                                                         <th><span class="eng">Unit</span><span
-                                                                  class="mm">ရေတွက်ပုံ</span></th>
+                                                                class="mm">ရေတွက်ပုံ</span></th>
 
 
                                                         <th><span class="eng">Total Price</span><span
-                                                                  class="mm">တန်ဖိုး</span></th>
+                                                                class="mm">တန်ဖိုး</span></th>
 
                                                         <th><span class="eng">Currency</span><span
-                                                                  class="mm">ငွေကြေးပုံစံ</span></th>
+                                                                class="mm">ငွေကြေးပုံစံ</span></th>
 
                                                         <th><span class="eng">မှတ်ချက်</span><span
-                                                                  class="mm">မှတ်ချက်</span></th>
+                                                                class="mm">မှတ်ချက်</span></th>
 
                                                     </tr>
                                                 </thead>
@@ -4902,7 +4899,7 @@
                                                 <span class="eng">{{ $attch->name }}</span>
                                             </label>
                                             <input type="file" accept="application/pdf" class="form-control mt-2"
-                                                   name="{{ $attch->tag_name }}">
+                                                name="{{ $attch->tag_name }}">
                                         </fieldset>
                                     </div>
                                 @endforeach
@@ -4920,18 +4917,18 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <input class="form-control" placeholder="Description"
-                                                   name="addLicenseAtt[][desc]">
+                                                name="addLicenseAtt[][desc]">
                                         </div>
                                         <div class="col-md-6">
                                             <input type="file" class="form-control" accept="application/pdf"
-                                                   name="addLicenseAtt[][attach]" />
+                                                name="addLicenseAtt[][attach]" />
                                         </div>
                                     </div>
                                 </div>
                                 <div>
                                     <button id="dynamic-attach-add-more-btn" type="button"
-                                            onclick="addDynamicAttach('license-dynamic-attach-area', 'license')"
-                                            class="btn btn-outline-green">+ Add More</button>
+                                        onclick="addDynamicAttach('license-dynamic-attach-area', 'license')"
+                                        class="btn btn-outline-green">+ Add More</button>
                                 </div>
                             </div>
 
@@ -4951,7 +4948,7 @@
                                                     <span class="eng">{{ $attchOne->name }}</span>
                                                 </label>
                                                 <input type="file" accept="application/pdf"
-                                                       class="form-control mt-2" name="{{ $attchOne->tag_name }}">
+                                                    class="form-control mt-2" name="{{ $attchOne->tag_name }}">
                                             </fieldset>
                                         </div>
                                     @endforeach
@@ -4966,19 +4963,19 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <input class="form-control" placeholder="Description"
-                                                   name="addContractAtt[][desc]">
+                                                name="addContractAtt[][desc]">
                                         </div>
                                         <div class="col-md-6">
                                             <input type="file" class="form-control" accept="application/pdf"
-                                                   name="addContractAtt[][attach]" />
+                                                name="addContractAtt[][attach]" />
                                         </div>
                                     </div>
                                 </div>
 
                                 <div>
                                     <button id="dynamic-attach-add-more-btn" type="button"
-                                            onclick="addDynamicAttach('contract-dynamic-attach-area', 'contract')"
-                                            class="btn btn-outline-green">+ Add More</button>
+                                        onclick="addDynamicAttach('contract-dynamic-attach-area', 'contract')"
+                                        class="btn btn-outline-green">+ Add More</button>
                                 </div>
                             </div>
 
@@ -4992,18 +4989,18 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <input class="form-control" placeholder="Description"
-                                                   name="addOtherAtt[][desc]">
+                                                name="addOtherAtt[][desc]">
                                         </div>
                                         <div class="col-md-6">
                                             <input type="file" class="form-control" accept="application/pdf"
-                                                   name="addOtherAtt[][attach]" />
+                                                name="addOtherAtt[][attach]" />
                                         </div>
                                     </div>
                                 </div>
                                 <div>
                                     <button id="dynamic-attach-add-more-btn" type="button"
-                                            onclick="addDynamicAttach('other-dynamic-attach-area', 'other')"
-                                            class="btn btn-outline-green">+ Add More</button>
+                                        onclick="addDynamicAttach('other-dynamic-attach-area', 'other')"
+                                        class="btn btn-outline-green">+ Add More</button>
                                 </div>
                             </div>
                         </div>
@@ -5016,14 +5013,14 @@
                                             <div class="col-md-9">
                                                 <label for="">
                                                     <span
-                                                          class="eng">{{ $val->profile_attach_description->name }}</span>
+                                                        class="eng">{{ $val->profile_attach_description->name }}</span>
                                                     <span
-                                                          class="mm">{{ $val->profile_attach_description->nameMM }}</span>
+                                                        class="mm">{{ $val->profile_attach_description->nameMM }}</span>
                                                 </label>
                                             </div>
                                             <div class="col-md-3">
                                                 <a href="{{ asset('public/' . $val->FilePath) }}" target="__blank"
-                                                   class="btn btn-primary">View</a>
+                                                    class="btn btn-primary">View</a>
                                             </div>
                                         </div>
                                     </div>
@@ -5056,9 +5053,9 @@
                                                     </div>
                                                     <div class="col-md-3">
                                                         <a href="{{ asset('public/' . $val->file_path) }}"
-                                                           target="__blank" class="btn btn-primary">View</a>
+                                                            target="__blank" class="btn btn-primary">View</a>
                                                         <a class="btn btn-danger @if ($profile->status == 2) d-none @endif"
-                                                           href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                            href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -5085,9 +5082,9 @@
                                                         </div>
                                                         <div class="col-md-3">
                                                             <a href="{{ asset('public/' . $val->file_path) }}"
-                                                               target="__blank" class="btn btn-primary">View</a>
+                                                                target="__blank" class="btn btn-primary">View</a>
                                                             <a class="btn btn-danger @if ($profile->status == 2) d-none @endif"
-                                                               href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                                href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -5114,9 +5111,9 @@
                                                         </div>
                                                         <div class="col-md-3">
                                                             <a href="{{ asset('public/' . $val->file_path) }}"
-                                                               target="__blank" class="btn btn-primary">View</a>
+                                                                target="__blank" class="btn btn-primary">View</a>
                                                             <a class="btn btn-danger @if ($profile->status == 2) d-none @endif"
-                                                               href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
+                                                                href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -5151,18 +5148,18 @@
                                 စက်ကိရိယာများစာရင်း</span>
                         </label><br>
                         <button id="table1" type="button"
-                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                data-bs-toggle="modal" data-bs-target="#MachineModal">
+                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                            data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table id="myTable1" class="table-bordered hover cell-border data-table table text-center"
-                               width="100%">
+                            width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
                                     <th><span class="eng">Item Name/HS Code</span><span
-                                              class="mm">ပစ္စည်းအမည်</span></th>
+                                            class="mm">ပစ္စည်းအမည်</span></th>
                                     <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
                                     <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
                                     <th><span class="eng">Unit Price in USD</span><span class="mm">
@@ -5178,7 +5175,7 @@
                                     <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                              class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
                             <tbody id="taxExemptMachine"></tbody>
@@ -5186,23 +5183,23 @@
                         </table>
                         <br>
                         <label class="text-secondary"><span class="eng">Foreign Purchase</span><span
-                                  class="mm">ပြည်ပဝယ်ယူမှု</span></label><br>
+                                class="mm">ပြည်ပဝယ်ယူမှု</span></label><br>
                         <label class="text-secondary"><span class="eng">List of machines and equipment to be imported
                                 with tax </span><span class="mm">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
                                 စက်ကိရိယာများစာရင်း </span></label><br>
                         <button id="table2" type="button"
-                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                data-bs-toggle="modal" data-bs-target="#MachineModal">
+                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                            data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table id="myTable2" class="table-bordered hover cell-border data-table table text-center"
-                               width="100%">
+                            width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
                                     <th><span class="eng">Item Name/HS Code</span><span
-                                              class="mm">ပစ္စည်းအမည်</span></th>
+                                            class="mm">ပစ္စည်းအမည်</span></th>
                                     <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
                                     <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
                                     <th><span class="eng">Unit Price in USD</span><span class="mm">
@@ -5218,7 +5215,7 @@
                                     <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                              class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
                             <tbody id="taxMachine"></tbody>
@@ -5226,20 +5223,20 @@
                         </table>
                         <br>
                         <label class="text-secondary"><span class="eng">Local Purchase</span><span
-                                  class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br>
+                                class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br>
                         <button id="table3" type="button"
-                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                data-bs-toggle="modal" data-bs-target="#MachineModal">
+                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                            data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table id="myTable3" class="table-bordered hover cell-border data-table table text-center"
-                               width="100%">
+                            width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
                                     <th><span class="eng">Item Name/HS Code</span><span
-                                              class="mm">ပစ္စည်းအမည်</span></th>
+                                            class="mm">ပစ္စည်းအမည်</span></th>
                                     <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
                                     <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
                                     <th><span class="eng">Unit Price in USD</span><span class="mm">
@@ -5255,7 +5252,7 @@
                                     <th><span class="eng">Imported Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                              class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
                             <tbody id="localMachine"></tbody>
@@ -5264,7 +5261,7 @@
                         <br>
                         <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
                             <span class="eng">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
-                                  id="machineTotal"></span> $
+                                id="machineTotal"></span> $
                         </span>
                     </div>
                     {{-- Raw Proposal --}}
@@ -5275,23 +5272,23 @@
                                 ထည့်သွင်းရပါမည်။</span>
                         </p>
                         <label style="font-weight: bold;"><span class="eng">Detail Value of Raw Materials</span><span
-                                  class="mm">ကုန်ကြမ်းပစ္စည်းများ၏ အသေးစိတ်စာရင်း</span></label><br>
+                                class="mm">ကုန်ကြမ်းပစ္စည်းများ၏ အသေးစိတ်စာရင်း</span></label><br>
                         <label class="text-secondary"><span class="eng">Foreign Purchase</span><span
-                                  class="mm">ပြည်ပဝယ်ယူမှု</span></label><br><br>
+                                class="mm">ပြည်ပဝယ်ယူမှု</span></label><br><br>
                         <button id="rawTable1" type="button"
-                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                data-bs-toggle="modal" data-bs-target="#RawModal">
+                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                            data-bs-toggle="modal" data-bs-target="#RawModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table id="myRawTable1"
-                               class="table-bordered display hover cell-border data-table table text-center"
-                               width="100%">
+                            class="table-bordered display hover cell-border data-table table text-center"
+                            width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
                                     <th><span class="eng">Raw Material Name/HS Code</span><span
-                                              class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
+                                            class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
                                     <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
                                     <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
                                     <th><span class="eng">Unit Price in USD</span><span class="mm">
@@ -5307,7 +5304,7 @@
                                     <th><span class="eng">Import Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                              class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
 
@@ -5316,21 +5313,21 @@
                         </table>
                         <br>
                         <label class="text-secondary"><span class="eng">Local Purchase</span><span
-                                  class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br><br>
+                                class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br><br>
                         <button id="rawTable2" type="button"
-                                class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                                data-bs-toggle="modal" data-bs-target="#RawModal">
+                            class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                            data-bs-toggle="modal" data-bs-target="#RawModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
                         <table id="myRawTable2"
-                               class="table-bordered display hover cell-border data-table table text-center"
-                               width="100%">
+                            class="table-bordered display hover cell-border data-table table text-center"
+                            width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr>
                                     <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
                                     <th><span class="eng">Raw Material Name/HS Code</span><span
-                                              class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
+                                            class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
                                     <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
                                     <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
                                     <th><span class="eng">Unit Price in USD</span><span class="mm">
@@ -5346,7 +5343,7 @@
                                     <th><span class="eng">Import Amount</span><span class="mm">
                                             တင်သွင်းပြီးတန်ဖိုး</span></th>
                                     <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                              class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
                                 </tr>
                             </thead>
 
@@ -5356,36 +5353,37 @@
                         <br>
                         <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
                             <span class="eng">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
-                                  id="rawTotal"></span> $
+                                id="rawTotal"></span> $
                         </span>
                         <!-- Raw Modal -->
                     </div>
                     <div class="d-flex justify-content-end mt-3">
-                        <button class="bg-secondary {{ $profile->status == 0 ? '' : 'd-none' }} btn btn-green button btnDraft"
-                                name="btnDraft" value="1" type="submit"
-                                style="margin-right: 10px;height:40px;!important">Save Draft</button>
+                        <button
+                            class="bg-secondary {{ $profile->status == 0 ? '' : 'd-none' }} btn btn-green button btnDraft"
+                            name="btnDraft" value="1" type="submit"
+                            style="margin-right: 10px;height:40px;!important">Save Draft</button>
                         <button id="btnSubmit"
-                                class="bg-success {{ $profile->status == 0 ? '' : 'd-none' }} btn btn-green button"
-                                type="button" style="margin-right: 30px;height:40px;!important"
-                                data-bs-toggle="modal" data-bs-target="#submit">Submit</button>
+                            class="bg-success {{ $profile->status == 0 ? '' : 'd-none' }} btn btn-green button"
+                            type="button" style="margin-right: 30px;height:40px;!important" data-bs-toggle="modal"
+                            data-bs-target="#submit">Submit</button>
                     </div>
                     <br><br><br>
                     <div id="submit" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false"
-                         tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" style="width: 478px;height: 370px!important">
                             <div class="modal-content">
                                 <div class="modal-body text-center">
 
                                     <img src="{{ asset('images/warning.png') }}" alt="" width="100px"
-                                         height="100px"><br>
+                                        height="100px"><br>
                                     <label style="font-size: 25px;"> <b>Are you sure ?</b> </label> <br>
                                     <span class="mt-4">လျှောက်ထားသူမှပေးအပ်သည့် ဖြည်သွင်းထားသော အချက်အလက်အားလုံးသည်
                                         မှန်ကန်မှုရှိကြောင်းအာမခံပါသလား Submit လုပ်ပီးပါက ပြင်ဆင်၍ မရတော့ပါ ။</span><br>
                                     <div class="mt-3">
                                         <button type="button" class="btn btn-secondary btn-lg me-3"
-                                                data-bs-dismiss="modal">Cancle</button>
+                                            data-bs-dismiss="modal">Cancle</button>
                                         <button type="submit" name="btnApprove" value="1" class="btn btn-lg"
-                                                style="color: white;background-color:  orangered">Yes</button>
+                                            style="color: white;background-color:  orangered">Yes</button>
                                     </div>
                                 </div>
                             </div>
@@ -5419,13 +5417,13 @@
 
     {{-- Modal Only --}}
     <div id="MachineModal" class="modal fade" role="dialog" aria-labelledby="MachineModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h5 id="exampleModalLabel" class="modal-title-machine">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
-                              class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information</span>
+                            class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information</span>
 
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -5453,7 +5451,7 @@
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control hsCode_id machine_search" name="hsCode_id" required
-                                    autocomplete="off">
+                                autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -5465,7 +5463,7 @@
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control first_hsCode_id" name="first_hsCode_id" required disabled
-                                    autocomplete="off">
+                                autocomplete="off">
                                 <option value="">Select</option>
                             </select>
                         </div>
@@ -5487,15 +5485,15 @@
                         </div>
                         <div class="col-md-6">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                    class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                             <input class="form-control unitPrice" name="unitPrice" required min="0"
-                                   step="any">
+                                step="any">
                         </div>
                     </div>
                     <div class="row mt-2">
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
                             <select class="form-control currency_id" name="currency_id_two" required>
                                 <option class="currency1" value="1">USD</option>
                                 <option class="currency2" value="2">MMK</option>
@@ -5503,7 +5501,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">ငွေလဲလှယ်နှုန်း</span><span class="eng">Exchange Rate
+                                    class="mm">ငွေလဲလှယ်နှုန်း</span><span class="eng">Exchange Rate
                                 </span></label>
                             <input type="number" name="exchangeRate" disabled class="form-control exchangeRate">
                         </div>
@@ -5511,20 +5509,20 @@
                     <div class="row mt-2">
                         <div class="col-md-6">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
+                                    class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
                             <input id="mQty" class="form-control qty" name="qty" required min="0"
-                                   step="any" onchange="checkImportQty()">
+                                step="any" onchange="checkImportQty()">
                         </div>
                         <div class="col-md-6">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
+                                    class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
                             <input class="form-control totalPrice" name="totalPrice" disabled>
                         </div>
                     </div>
                     <div class="row mt-2">
                         <div id="m_type_container" class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">ပစ္စည်းအမျိုးအစား</span><span class="eng">Type of Machine
+                                    class="mm">ပစ္စည်းအမျိုးအစား</span><span class="eng">Type of Machine
                                 </span></label>
                             <select class="form-control machineType_id" name="machineType_id" required>
                                 <option value="">Select</option>
@@ -5535,12 +5533,12 @@
                         </div>
                         <div id="importCtryContainer" class="col-md-6">
                             <label id="country_label" class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
+                                    class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
 
                             {{-- new --}}
                             <select id="importCountries" class="form-control country_id" multiple name="country_id[]"
-                                    multiselect-search="true" multiselect-max-items="4" multiselect-hide-x="false">
+                                multiselect-search="true" multiselect-max-items="4" multiselect-hide-x="false">
                                 @foreach ($countries as $country)
                                     <option id="importCountry{{ $country->id }}" value="{{ $country->id }}">
                                         {{ $country->CountryName }} </option>
@@ -5559,26 +5557,26 @@
                         </label>
                         <div class="col-md-4">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
+                                    class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
                                     Quantity</span></label>
                             <input id="mImportQty" class="form-control importQty" name="importQty" required
-                                   min="0" step="any" onchange="checkImportQty()">
+                                min="0" step="any" onchange="checkImportQty()">
                             <small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက်
                                 ကျော်လွန်၍မရပါ။</small>
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
+                                    class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
                                     Price</span></label>
                             <input class="form-control importPrice" name="importPrice" required min="0"
-                                   step="any">
+                                step="any">
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported
+                                    class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported
                                     Amount</span></label>
                             <input class="form-control importAmt" name="importAmt" required min="0"
-                                   step="any" readonly>
+                                step="any" readonly>
                         </div>
                     </div>
                 </div>
@@ -5591,13 +5589,13 @@
         </div>
     </div>
     <div id="RawModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h5 id="exampleModalLabel" class="modal-title-raw">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
-                              class="mm">ကုန်ကြမ်းအချက်အလက်</span><span class="eng">New Raw Information </span>
+                            class="mm">ကုန်ကြမ်းအချက်အလက်</span><span class="eng">New Raw Information </span>
 
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -5625,7 +5623,7 @@
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control hsCode_id1 raw_search" name="hsCode_id1" required
-                                    autocomplete="off">
+                                autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -5637,7 +5635,7 @@
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                             <select class="form-control first_hsCode_id1" name="first_hsCode_id1" required disabled
-                                    autocomplete="off">
+                                autocomplete="off">
                                 <option value="">Select</option>
                             </select>
                         </div>
@@ -5659,15 +5657,15 @@
                         </div>
                         <div class="col-md-6">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                    class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                             <input class="form-control unitPrice1" name="unitPrice1" required min="0"
-                                   step="any">
+                                step="any">
                         </div>
                     </div>
                     <div class="row mt-2">
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency </span></label>
                             <select class="form-control currency_id1" name="currency_id1" required>
                                 <option class="currency1" value="1">USD</option>
                                 <option class="currency2" value="2">MMK</option>
@@ -5675,7 +5673,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">ငွေလဲလှယ်နှုန်း</span><span class="eng">Exchange Rate
+                                    class="mm">ငွေလဲလှယ်နှုန်း</span><span class="eng">Exchange Rate
                                 </span></label>
                             <input type="number" name="exchangeRate1" disabled class="form-control exchangeRate1">
                         </div>
@@ -5683,21 +5681,20 @@
                     <div class="row mt-2">
                         <div class="col-md-6">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
+                                    class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
                             <input id="rawQty" class="form-control qty1" name="qty1" required min="0"
-                                   step="any" onchange="checkRawImportQty()">
+                                step="any" onchange="checkRawImportQty()">
                         </div>
                         <div class="col-md-6">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
+                                    class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
                             <input class="form-control totalPrice1" name="totalPrice1" disabled>
                         </div>
                     </div>
                     <div class="row mt-2">
                         <div id="r_type_container" class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span
-                                      class="eng">Tax
+                                    class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="eng">Tax
                                     incentive or Tax</span></label>
                             <select class="form-control isTaxExempt" name="isTaxExempt">
                                 <option class="isTaxExempt1" value="1">အခွန်ကင်းလွတ်</option>
@@ -5706,11 +5703,11 @@
                         </div>
                         <div id="exportCtryContainer" class="col-md-6">
                             <label id="country_label1" class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
+                                    class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Country of
                                     Origin</span></label>
                             <select id="exportCountries" class="form-control country_id1" multiple
-                                    name="country_id1[]" multiselect-search="true" multiselect-max-items="4"
-                                    multiselect-hide-x="false">
+                                name="country_id1[]" multiselect-search="true" multiselect-max-items="4"
+                                multiselect-hide-x="false">
                                 @foreach ($countries as $country)
                                     <option id="rawCountry{{ $country->id }}" value="{{ $country->id }}">
                                         {{ $country->CountryName }}</option>
@@ -5734,26 +5731,26 @@
                         </label>
                         <div class="col-md-4">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
+                                    class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
                                     Quantity</span></label>
                             <input id="rawImportQty" class="form-control importQty1" name="importQty" required
-                                   min="0" step="any" onchange="checkRawImportQty()">
+                                min="0" step="any" onchange="checkRawImportQty()">
                             <small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက်
                                 ကျော်လွန်၍မရပါ။</small>
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
+                                    class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
                                     Price</span></label>
                             <input class="form-control importPrice1" name="importPrice" required min="0"
-                                   step="any">
+                                step="any">
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
-                                      class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported
+                                    class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported
                                     Amount</span></label>
                             <input type="number" class="form-control importAmt1" name="importAmt" required
-                                   min="0" step="any" readonly>
+                                min="0" step="any" readonly>
                         </div>
                     </div>
                 </div>
@@ -5767,7 +5764,7 @@
     </div>
     {{-- fellow company --}}
     <div id="fellowInvestCom" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -5791,7 +5788,7 @@
                         <div class="col-6 form-group">
                             <fieldset class="form-group">
                                 <label class="mb-2"><span class="mm"> ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ </span><span
-                                          class="eng"> Incorporated Country </span></label>
+                                        class="eng"> Incorporated Country </span></label>
                                 <select class="form-control affiliateCountry fellow_search" name="affiliateCountry">
                                     <option value="">Select</option>
                                     @foreach ($countries as $result)
@@ -5817,7 +5814,7 @@
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h4 id="exampleModalLabel" class="modal-title">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
-                              class="mm">ဝန်ထမ်းအချက်အလက်</span><span class="eng"> Employee Information </span>
+                            class="mm">ဝန်ထမ်းအချက်အလက်</span><span class="eng"> Employee Information </span>
 
                     </h4>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -5858,7 +5855,7 @@
                     <div class="col-md-3 form-group">
                         <div class="row">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">တိုးမြှင့်အရေအတွက်
+                                    class="mm">တိုးမြှင့်အရေအတွက်
                                 </span>
                                 <span class="eng">Increased Employees </span></label>
 
@@ -5911,7 +5908,7 @@
                     <div class="col-md-3 form-group">
                         <div class="row">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">တိုးမြှင့်အရေအတွက်
+                                    class="mm">တိုးမြှင့်အရေအတွက်
                                 </span>
                                 <span class="eng">Increased Employees </span></label>
 
@@ -5958,7 +5955,7 @@
     </div>
     {{-- share holder information --}}
     <div id="shareholder_info" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6034,7 +6031,7 @@
                         <div id="nrcDiv" class="col-6 form-group">
                             <fieldset class="form-group">
                                 <label><span class="mm"> နိုင်ငံသားမှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span><span
-                                          class="eng">NRC No./Passport No.</span></label>
+                                        class="eng">NRC No./Passport No.</span></label>
                                 <input class="form-control sharePassport" name="sharePassport">
                             </fieldset>
                         </div>
@@ -6050,9 +6047,9 @@
                         <div class="col-4 form-group">
                             <fieldset class="form-group">
                                 <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span
-                                          class="eng">Company Registration Date </span></label>
+                                        class="eng">Company Registration Date </span></label>
                                 <input type="date" class="form-control shareCompanyRegDate"
-                                       name="shareCompanyRegDate">
+                                    name="shareCompanyRegDate">
                             </fieldset>
                         </div>
                         <div class="col-4 form-group">
@@ -6072,7 +6069,7 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">နေရပ်လိပ်စာအသေးစိတ် (အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်၊ မြို့၊
                                         နိုင်ငံ)</span><span class="eng"> Detail Address</span></label> <b
-                                   class="text-danger">*</b>
+                                    class="text-danger">*</b>
                                 <br />
                                 <textarea class="form-control shareGovAddress" name="shareGovAddress"></textarea>
                             </fieldset>
@@ -6138,14 +6135,14 @@
                         <div class="col-3 mt-3">
                             <fieldset class="form-group totalForm">
                                 <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
-                                          class="eng">Loan</span></label>
+                                        class="eng">Loan</span></label>
                                 <input id="loan" class="form-control amout" name="loan">
                             </fieldset>
                         </div>
                         <div class="col-3 mt-3">
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံမှု</span><span
-                                          class="eng">Total</span></label>
+                                        class="eng">Total</span></label>
                                 <input id="ckltotal" class="form-control total" readonly name="ckltotal">
                             </fieldset>
                         </div>
@@ -6164,7 +6161,7 @@
     </div>
     {{-- share holder information show --}}
     <div id="shareholderDetail" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6234,7 +6231,7 @@
 
     {{-- director list --}}
     <div id="director_list" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6298,7 +6295,7 @@
     </div>
     {{-- building information --}}
     <div id="building_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6314,7 +6311,7 @@
                             <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="eng">Building
                                     Quantity</span></label>
                             <input type="number" min="1" step="any"
-                                   class="form-control buildingInfoQty">
+                                class="form-control buildingInfoQty">
                         </fieldset>
                     </div>
                     <div class="col-6 form-group">
@@ -6420,7 +6417,7 @@
 		</div> --}}
     {{-- export country --}}
     <div id="export_country" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6435,7 +6432,7 @@
                     <div class="row mt-2">
                         <div class="col-12">
                             <label class="modallabel col-md-12" style="padding:0px;"><span
-                                      class="mm">တင်ပို့သည့်နိုင်ငံ</span><span class="eng">Export Country
+                                    class="mm">တင်ပို့သည့်နိုင်ငံ</span><span class="eng">Export Country
                                 </span></label>
                             <select class="form-control exportCountry mt-2">
                                 <option value="">Select</option>
@@ -6455,7 +6452,7 @@
     </div>
     {{-- transfer information --}}
     <div id="transfer_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6508,7 +6505,7 @@
 
     {{-- loan information --}}
     <div id="loan_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6537,7 +6534,7 @@
                             <div class="col-6 form-group">
                                 <fieldset class="form-group">
                                     <label><span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span
-                                              class="eng">Foreign/Local Loan</span></label>
+                                            class="eng">Foreign/Local Loan</span></label>
                                     <select class="form-control" name="loanInfo">
                                         <option value="">Select</option>
                                         <option value="Local">Local</option>
@@ -6586,12 +6583,12 @@
                             </h6>
                             <div class="form-check form-check-inline">
                                 <input id="loanYes" class="form-check-input" type="radio" name="loanRadio"
-                                       value="option1">
+                                    value="option1">
                                 <label class="form-check-label" for="loanYes">Yes</label>
                             </div>
                             <div class="form-check form-check-inline">
                                 <input id="loanNo" class="form-check-input" type="radio" name="loanRadio"
-                                       value="option2" checked>
+                                    value="option2" checked>
                                 <label class="form-check-label" for="loanNo">No</label>
                             </div>
                             <div class="row loanAttach">
@@ -6617,7 +6614,7 @@
 
     {{-- foreign capital brought information --}}
     <div id="foreignCapital_info" class="modal fade" tabindex="-1" role="dialog"
-         aria-labelledby="exampleModalLabel" aria-hidden="true">
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -6633,7 +6630,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label><span
-                                          class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                                        class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                     </span><span class="eng">Information of foreign capital to be brought </span>
                                 </label>
                                 <select class="form-control mt-2" id="foreigncapitalselect" name="foreignCapitalType">
@@ -6652,8 +6649,8 @@
                                         </span><span class="eng">Foreign capital to be brought(From)</span>
                                     </label>
                                     <input id="capitalFrom" type="date" class="form-control mt-2"
-                                           onchange="calculate()" name="capitalFrom"
-                                           value="{{ $profile->capital->CapitalBroughtDateFrom }}">
+                                        onchange="calculate()" name="capitalFrom"
+                                        value="{{ $profile->capital->CapitalBroughtDateFrom }}">
                                 </fieldset>
                             </div>
                             <div class="col-6">
@@ -6662,7 +6659,7 @@
                                         </span><span class="eng">Foreign capital to be brought(To)</span>
                                     </label>
                                     <input id="capitalTo" type="date" class="form-control mt-2" name="capitalTo"
-                                           value="{{ $profile->capital->CapitalBroughtDateTo }}" readonly>
+                                        value="{{ $profile->capital->CapitalBroughtDateTo }}" readonly>
                                 </fieldset>
                             </div>
                         </div>
@@ -6672,8 +6669,9 @@
                                     <label><span class="mm">နှစ်
                                         </span><span class="eng">Year</span>
                                     </label>
-                                    <input id="year" type="number" class="form-control mt-2" onchange="calculate()"
-                                           name="capitalYear" value="{{ $profile->capital->capital_brought_year }}">
+                                    <input id="year" type="number" class="form-control mt-2"
+                                        onchange="calculate()" name="capitalYear"
+                                        value="{{ $profile->capital->capital_brought_year }}">
                                 </fieldset>
                             </div>
                             <div class="col-6">
@@ -6681,8 +6679,9 @@
                                     <label><span class="mm">လ
                                         </span><span class="eng">Month</span>
                                     </label>
-                                    <input id="month" class="form-control mt-2" onchange="calculate()" type="number"
-                                           name="capitalMonth" value="{{ $profile->capital->capital_brought_month }}">
+                                    <input id="month" class="form-control mt-2" onchange="calculate()"
+                                        type="number" name="capitalMonth"
+                                        value="{{ $profile->capital->capital_brought_month }}">
                                 </fieldset>
                             </div>
                         </div>
@@ -6702,7 +6701,7 @@
 
     <!-- Start-----------------------Proposal Product Model--------------------------------------------------------------- -->
     <div id="ProposalProductModal" class="modal fade" tabindex="-1" role="dialog"
-         aria-labelledby="ProductModalLabel" aria-hidden="true">
+        aria-labelledby="ProductModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
@@ -6734,7 +6733,7 @@
                                 <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                         ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
                                 <select class="form-control proposalHsCode_id product_search" name="proposalHsCode_id"
-                                        required autocomplete="off">
+                                    required autocomplete="off">
                                     <option value="">Select</option>
                                     @foreach ($hsCode as $code)
                                         <option id="Pcode{{ $code->id }}" value="{{ $code->id }}">
@@ -6744,9 +6743,9 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="eng">Brands</span></label>
+                                        class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="eng">Brands</span></label>
                                 <input class="form-control Brand" name="Brand" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
                         </div>
 
@@ -6755,34 +6754,34 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">First Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-1-qty" name="product[qty][]" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-1-unit" name="product[unit][]" min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-1-price" name="product[price][]" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-1-total" name="PTotal" readonly>
                             </div>
@@ -6795,33 +6794,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Second Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-2-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-2-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-2-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-2-total" name="PTotal" readonly>
                             </div>
@@ -6834,33 +6833,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Third Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-3-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-3-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-3-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-3-total" name="PTotal" readonly>
                             </div>
@@ -6873,33 +6872,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Fourth Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-4-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-4-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-4-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-4-total" name="PTotal" readonly>
                             </div>
@@ -6912,33 +6911,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Fifth Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-5-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-5-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-5-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-5-total" name="PTotal" readonly>
                             </div>
@@ -6951,33 +6950,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Sixth Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-6-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-6-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-6-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-6-total" name="PTotal" readonly>
                             </div>
@@ -6990,33 +6989,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Seventh Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-7-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-7-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-7-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-7-total" name="PTotal" readonly>
                             </div>
@@ -7029,33 +7028,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Eighth Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-8-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-8-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-8-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-8-total" name="PTotal" readonly>
                             </div>
@@ -7068,33 +7067,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Ninth Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-9-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-9-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-9-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-9-total" name="PTotal" readonly>
                             </div>
@@ -7107,33 +7106,33 @@
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Tenth Year</span>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input class="form-control p-10-qty" name="Pqty" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control p-10-unit" name="Punit" min="0" step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
                                 <input class="form-control p-10-price" name="PunitPrice" required min="0"
-                                       step="any">
+                                    step="any">
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <input id="product_currency" class="form-control" disabled>
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input class="form-control p-10-total" name="PTotal" readonly>
                             </div>
@@ -7179,8 +7178,7 @@
                             <div class="col-md-4">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                         ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                                <select class="form-control" name="hs_code_id" autocomplete="off"
-                                        required>
+                                <select class="form-control" name="hs_code_id" autocomplete="off" required>
                                     <option value="">Select</option>
                                     @foreach ($hsCode as $code)
                                         <option value="{{ $code->id }}">{{ $code->name }}</option>
@@ -7189,7 +7187,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="eng">Brands</span></label>
+                                        class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="eng">Brands</span></label>
                                 <input class="form-control" name="brand" required>
                             </div>
                         </div>
@@ -7197,20 +7195,20 @@
                         <div class="row mt-5">
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input type="number" class="form-control" name="qty" min="0"
-                                       step="any" required>
+                                    step="any" required>
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control" name="unit" required>
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <select name="currency_id" class="form-control" disabled>
                                     @foreach ($currencies as $currency)
@@ -7221,7 +7219,7 @@
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
                                 <input type="number" class="form-control" name="total" step="0.01" required>
                             </div>
@@ -7241,7 +7239,7 @@
 
     <!-- Start---------------------------------------Proposal Service Model-------------------------------------------- -->
     <div id="ProposalServiceModal" class="modal fade" tabindex="-1" role="dialog"
-         aria-labelledby="ProductModalLabel" aria-hidden="true">
+        aria-labelledby="ProductModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
@@ -7277,36 +7275,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-1-qty" name="product[qty][]" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-1-unit" name="product[unit][]" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-1-price" name="product[price][]" required
-                                           min="0" step="any">
+                                        min="0" step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-1-total" name="PTotal" readonly>
                                 </div>
@@ -7320,36 +7318,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-2-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-2-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-2-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-2-total" name="PTotal" readonly>
                                 </div>
@@ -7363,36 +7361,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-3-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-3-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-3-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-3-total" name="PTotal" readonly>
                                 </div>
@@ -7406,36 +7404,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-4-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-4-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-4-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-4-total" name="PTotal" readonly>
                                 </div>
@@ -7449,36 +7447,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-5-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-5-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-5-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-5-total" name="PTotal" readonly>
                                 </div>
@@ -7492,36 +7490,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-6-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-6-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-6-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-6-total" name="PTotal" readonly>
                                 </div>
@@ -7535,36 +7533,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-7-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-7-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-7-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-7-total" name="PTotal" readonly>
                                 </div>
@@ -7578,36 +7576,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-8-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-8-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-8-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-8-total" name="PTotal" readonly>
                                 </div>
@@ -7621,36 +7619,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-9-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-9-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-9-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-9-total" name="PTotal" readonly>
                                 </div>
@@ -7664,36 +7662,36 @@
                                     Year</span>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                            class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                     <input class="form-control s-10-qty" name="Pqty" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                            class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                     <input class="form-control s-10-unit" name="Punit" min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">ဈေးနှုန်း</span><span class="eng">Unit
+                                            class="mm">ဈေးနှုန်း</span><span class="eng">Unit
                                             Price</span></label>
                                     <input class="form-control s-10-price" name="PunitPrice" required min="0"
-                                           step="any">
+                                        step="any">
                                 </div>
 
                                 <div class="col">
                                     <label class="modallabel col-md-12" style="padding:0px;"><span
-                                              class="mm">ငွေကြေးပုံစံ</span><span
-                                              class="eng">Currency</span></label>
+                                            class="mm">ငွေကြေးပုံစံ</span><span
+                                            class="eng">Currency</span></label>
 
                                     <input id="service_currency" class="form-control" disabled>
                                 </div>
                                 <div class="col">
                                     <label class="modallabel col-md-6" style="padding:0px;"><span
-                                              class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                            class="mm">စုစုပေါင်း</span><span class="eng">Total
                                             Price</span></label>
                                     <input class="form-control s-10-total" name="PTotal" readonly>
                                 </div>
@@ -7706,7 +7704,7 @@
                         <div class="row mt-4">
                             <div class="col-md-12">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">မှတ်ချက်</span><span class="eng">Remark</span></label>
+                                        class="mm">မှတ်ချက်</span><span class="eng">Remark</span></label>
                                 <textarea id="" name="remark" cols="30" rows="1" class="form-control Remark"></textarea>
                             </div>
                         </div>
@@ -7750,13 +7748,13 @@
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                        class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
                                 <input type="number" class="form-control" name="qty" min="0" required>
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                                        class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
                                 <input class="form-control" name="unit" required>
                             </div>
 
@@ -7765,7 +7763,7 @@
                         <div class="row mt-2">
                             <div class="col">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span
-                                          class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
+                                        class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency</span></label>
 
                                 <select name="currency_id" class="form-control" disabled>
                                     @foreach ($currencies as $currency)
@@ -7776,14 +7774,15 @@
                             </div>
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">စုစုပေါင်း</span><span class="eng">Total
+                                        class="mm">စုစုပေါင်း</span><span class="eng">Total
                                         Price</span></label>
-                                <input type="number" step="0.01" class="form-control" name="total" step="0.01" required>
+                                <input type="number" step="0.01" class="form-control" name="total"
+                                    step="0.01" required>
                             </div>
 
                             <div class="col">
                                 <label class="modallabel col-md-6" style="padding:0px;"><span
-                                          class="mm">မှတ်ချက်</span><span class="eng">Remark</span></label>
+                                        class="mm">မှတ်ချက်</span><span class="eng">Remark</span></label>
                                 <textarea id="" name="remark" cols="30" rows="1" class="form-control"></textarea>
                             </div>
 
@@ -7802,7 +7801,7 @@
 
     {{-- Investment period --}}
     <div id="invPeriod_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -7823,8 +7822,8 @@
                                         </span><span class="eng">Investment Start Date</span>
                                     </label>
                                     <input id="investmentStartDate" type="date" class="form-control mt-2"
-                                           min="0" max="100" name="investmentStartDate"
-                                           onchange="calculateInvLastDate()">
+                                        min="0" max="100" name="investmentStartDate"
+                                        onchange="calculateInvLastDate()">
                                 </fieldset>
                             </div>
                             <div class="col-6 mt-3">
@@ -7833,17 +7832,17 @@
                                         </span><span class="eng">Investment End Date</span>
                                     </label>
                                     <input id="investmentEndDate" type="date" class="form-control mt-2"
-                                           min="0" max="100" name="investmentEndDate" readonly>
+                                        min="0" max="100" name="investmentEndDate" readonly>
                                 </fieldset>
                             </div>
                             <p class="mt-3"><span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span
-                                      class="eng">Validity of Permit/Endorsement</span></p>
+                                    class="eng">Validity of Permit/Endorsement</span></p>
                             <div class="col-4">
                                 <fieldset class="form-group">
                                     <label><span class="mm">နှစ်</span><span class="eng">Year</span>
                                     </label>
                                     <input id="invYear" type="number" class="form-control mt-2" name="invYear"
-                                           onchange="calculateInvLastDate()">
+                                        onchange="calculateInvLastDate()">
                                 </fieldset>
                             </div>
                             <div class="col-4">
@@ -7851,7 +7850,7 @@
                                     <label><span class="mm">လ</span><span class="eng">Month</span>
                                     </label>
                                     <input id="invMonth" type="number" class="form-control mt-2" name="invMonth"
-                                           onchange="calculateInvLastDate()">
+                                        onchange="calculateInvLastDate()">
                                 </fieldset>
                             </div>
                             <div class="col-4">
@@ -7859,7 +7858,7 @@
                                     <label><span class="mm">ရက်</span><span class="eng">Day</span>
                                     </label>
                                     <input id="invDay" type="number" class="form-control mt-2" name="invDay"
-                                           onchange="calculateInvLastDate()">
+                                        onchange="calculateInvLastDate()">
                                 </fieldset>
                             </div>
                         </div>
@@ -7874,7 +7873,7 @@
     </div>
     {{-- construction period modal  --}}
     <div id="construction_info" class="modal fade" tabindex="-1" role="dialog"
-         aria-labelledby="exampleModalLabel" aria-hidden="true">
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -7915,7 +7914,7 @@
                                         </span><span class="eng">Construction Period (Start Date)</span>
                                     </label>
                                     <input id="conStartDate" type="date" class="form-control mt-2"
-                                           name="conStartDate" onchange="calculateConLastDate()">
+                                        name="conStartDate" onchange="calculateConLastDate()">
                                 </fieldset>
                             </div>
                             <div class="col-6 mt-3">
@@ -7924,7 +7923,7 @@
                                         </span><span class="eng">Construction Period (End Date)</span>
                                     </label>
                                     <input id="conEndDate" type="date" class="form-control mt-2" readonly
-                                           name="conEndDate">
+                                        name="conEndDate">
                                 </fieldset>
                             </div>
 
@@ -7936,7 +7935,7 @@
                                         </span><span class="eng">Construction Period (In Year)</span>
                                     </label>
                                     <input id="conYear" type="number" class="form-control mt-2" min="0"
-                                           max="100" name="conYear" onchange="calculateConLastDate()">
+                                        max="100" name="conYear" onchange="calculateConLastDate()">
                                 </fieldset>
                             </div>
                             <div class="col-4 mt-3">
@@ -7945,7 +7944,7 @@
                                         </span><span class="eng">Construction Period (In Month)</span>
                                     </label>
                                     <input id="conMonth" type="number" class="form-control mt-2" min="0"
-                                           max="12" name="conMonth" onchange="calculateConLastDate()">
+                                        max="12" name="conMonth" onchange="calculateConLastDate()">
                                 </fieldset>
                             </div>
                             <div class="col-4 mt-3">
@@ -7954,7 +7953,7 @@
                                         </span><span class="eng">Construction Period (In Days)</span>
                                     </label>
                                     <input id="conDay" type="number" class="form-control mt-2" min="0"
-                                           max="31" name="conDay" onchange="calculateConLastDate()">
+                                        max="31" name="conDay" onchange="calculateConLastDate()">
                                 </fieldset>
                             </div>
                         </div>
@@ -7970,12 +7969,12 @@
     </div>
     {{-- appointed list  modal  --}}
     <div id="appointed_list" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 id="exampleModalLabel" class="modal-title"><span
-                              class="mm">ခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်း
+                            class="mm">ခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်း
                         </span><span class="eng">Appointed Labour
                         </span></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -7988,36 +7987,36 @@
                         <div class="row mx-auto">
                             <div class="col-md-6">
                                 <label for="empName" class="eng">Name</label> <label for="empName"
-                                       class="mm">အမည်</label>
+                                    class="mm">အမည်</label>
                                 <input id="empName" type="text " class="form-control" name="name">
                             </div>
                             <div class="col-md-6">
                                 <label for="phoneNo" class="eng"> Phone No. </label> <label for="phoneNo"
-                                       class="mm"> ဖုန်းနံပါတ် </label>
+                                    class="mm"> ဖုန်းနံပါတ် </label>
                                 <input id="phoneNo" class="form-control" name="phone">
                             </div>
                         </div>
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empEmail" class="eng">Email</label> <label for="empEmail"
-                                       class="mm"> အီးမေးလ် </label>
+                                    class="mm"> အီးမေးလ် </label>
                                 <input id="empEmail" type="email " class="form-control" name="email">
                             </div>
                             <div class="col-md-6">
                                 <label for="empPassport" class="eng"> Passport No </label> <label for="empPassport"
-                                       class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ် </label>
+                                    class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ် </label>
                                 <input id="empPassport" class="form-control" name="passportNo">
                             </div>
                         </div>
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empDob" class="eng"> Date of Birth </label> <label for="empDob"
-                                       class="mm"> မွေးသက္ကရာဇ် (လရက်နှစ်) </label>
+                                    class="mm"> မွေးသက္ကရာဇ် (လရက်နှစ်) </label>
                                 <input id="empDob" type="date" class="form-control" name="dateOfBirth">
                             </div>
                             <div class="col-md-6">
                                 <label for="empGender" class="eng"> Gender </label> <label for="empPassport"
-                                       class="mm"> ကျား/မ </label>
+                                    class="mm"> ကျား/မ </label>
                                 <select id="empGender" class="form-control mt-2" name="gender">
                                     <option value="">Choose</option>
                                     <option value="1">Male</option>
@@ -8028,7 +8027,7 @@
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empNationality" class="eng mb-2"> Nationality </label> <label
-                                       for="empNationality" class="mm mb-2"> နိုင်ငံသား </label>
+                                    for="empNationality" class="mm mb-2"> နိုင်ငံသား </label>
                                 <select id="empNationality" class="form-control" name="nationality_id">
                                     <option value="">Choose</option>
                                     @foreach ($nationality as $n)
@@ -8038,9 +8037,9 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="empWorkPermit" class="eng"> Work Permit </label> <label
-                                       for="empPassport" class="mm"> အလုပ်လုပ်ခွင့်ကာလ </label>
+                                    for="empPassport" class="mm"> အလုပ်လုပ်ခွင့်ကာလ </label>
                                 <select id="empWorkPermit" onchange="workDurationApproveDate()"
-                                        class="form-control mt-2" name="workPermit">
+                                    class="form-control mt-2" name="workPermit">
                                     <option value="">Choose</option>
                                     @foreach ($work_permit_durations as $duration)
                                         <option value="{{ $duration->id }}">{{ $duration->duration }}</option>
@@ -8051,22 +8050,22 @@
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empMicFrom" class="eng"> MIC Aprrove Duration (From) </label> <label
-                                       for="empMicFrom" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </label>
+                                    for="empMicFrom" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </label>
                                 <input id="empMicFrom" type="date" onchange="workDurationApproveDate()"
-                                       class="form-control" name="startWorkingDate">
+                                    class="form-control" name="startWorkingDate">
                             </div>
                             <div class="col-md-6">
                                 <label for="empMicTo" class="eng"> MIC Aprrove Duration (To) </label> <label
-                                       for="empMicTo" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ) </label>
+                                    for="empMicTo" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ) </label>
                                 <input id="empMicTo" type="date" class="form-control" name="endWorkingDate"
-                                       readonly>
+                                    readonly>
                             </div>
                         </div>
 
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empMarital" class="eng"> Marital Status </label> <label
-                                       for="empMarital" class="mm"> အိမ်ထောင် ရှိ/မရှိ </label>
+                                    for="empMarital" class="mm"> အိမ်ထောင် ရှိ/မရှိ </label>
                                 <select id="empMarital" class="form-control mt-2" name="maritalStatus">
                                     <option value="">Choose</option>
                                     <option value="1">Married</option>
@@ -8075,7 +8074,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="empCountry" class="eng mb-2"> Country of Passport Issue </label> <label
-                                       for="empCountry" class="mm mb-2"> နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </label>
+                                    for="empCountry" class="mm mb-2"> နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </label>
                                 <select id="empCountry" class="form-control empCountry" name="passport_country_id">
                                     <option value="">Choose</option>
                                     @foreach ($countries as $c)
@@ -8087,7 +8086,7 @@
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empPosition" class="eng mb-2"> Labour Position </label> <label
-                                       for="empPosition" class="mm mb-2"> ဝန်ထမ်းရာထူး </label>
+                                    for="empPosition" class="mm mb-2"> ဝန်ထမ်းရာထူး </label>
                                 <select id="empPosition" class="form-control" name="position_id">
                                     <option value="">Choose</option>
                                     @foreach ($position as $p)
@@ -8097,16 +8096,16 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="empSalary" class="eng"> Current Salary </label> <label for="empSalary"
-                                       class="mm"> လက်ရှိလစာ </label>
+                                    class="mm"> လက်ရှိလစာ </label>
                                 <div class="row mt-2">
                                     <div class="col-9">
                                         <input id="empSalary" class="form-control" name="currentSalary"
-                                               min="0">
+                                            min="0">
                                     </div>
                                     <div class="col-3">
                                         <span>
                                             <select id="empCurrency" class="form-control text-center"
-                                                    name="currency_id">
+                                                name="currency_id">
                                                 <option value="1">$</option>
                                                 <option value="2">MMK</option>
                                             </select>
@@ -8118,13 +8117,13 @@
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label class="mb-2"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span
-                                          class="eng"> Address in Local</span></label>
+                                        class="eng"> Address in Local</span></label>
                                 <br />
                                 <textarea id="empLocalAddress" class="form-control" name="localAddress"></textarea>
                             </div>
                             <div class="col-md-6">
                                 <label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span
-                                          class="eng"> Address in Foreign</span></label>
+                                        class="eng"> Address in Foreign</span></label>
                                 <br />
                                 <textarea id="empForeignAddress" class="form-control" name="foreignAddress"></textarea>
                             </div>
@@ -8139,16 +8138,15 @@
                                 <label for="comission-approval-date"><span class="eng">MIC Approval
                                         Date</span><span class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
                                 <input id="comission-approval-date" type="date"
-                                       onchange="workDurationApproveDate()" class="form-control mt-2"
-                                       name="approveDate">
+                                    onchange="workDurationApproveDate()" class="form-control mt-2" name="approveDate">
                             </div>
                         </div>
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empStayExtension"><span class="eng"> Stay Extension Times </span><span
-                                          class="mm"> နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ </span></label>
-                                <input id="empStayExtension" type="number" class="form-control mt-2"
-                                    min="0" name="stayExtentionTime">
+                                        class="mm"> နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ </span></label>
+                                <input id="empStayExtension" type="number" class="form-control mt-2" min="0"
+                                    name="stayExtentionTime">
                             </div>
                         </div>
                         <hr class="my-3">
@@ -8158,43 +8156,43 @@
                         <div class="row mx-auto mt-2">
                             {{-- Attachments Section --}}
                             <h5 class="text-secondary"><span class="eng">Labour's Attachments</span><span
-                                      class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h5>
+                                    class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h5>
                             <div class="col-md-6">
                                 <label for="appointed-letter-attach"><span class="eng">Appointed Letter (MIC Permit)
                                     </span><span class="mm"> MIC မှ ခန့်အပ်စာ </span></label>
                                 <input id="appointed-letter-attach" type="file" accept="application/pdf"
-                                       class="form-control mt-2" name="appointed_letter" required>
+                                    class="form-control mt-2" name="appointed_letter" required>
                             </div>
                             <div class="col-md-6">
                                 <label for="labour-notry-attach"><span class="eng"> Labour's Photo </span><span
-                                          class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
+                                        class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
                                 <input id="labour-notry-attach" type="file" type="file" accept="image/*"
-                                       class="form-control mt-2" name="labourPhoto_attach" required>
+                                    class="form-control mt-2" name="labourPhoto_attach" required>
                             </div>
                             <div class="col-md-12 my-2">
                                 <label for="passportAtt"><span class="eng"> Passport Copy (Including Final Arrival
                                         Date) </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ
                                         (နောက်ဆုံးရောက်ရှိသည့်နေ့ ကိုပါပူးတွဲတင်ပြရမည်) </span></label>
                                 <input id="passportAtt" type="file" accept="application/pdf"
-                                       class="form-control mt-2" name="passport_attach" required>
+                                    class="form-control mt-2" name="passport_attach" required>
                             </div>
                             <div class="col-md-12">
                                 <label for="pledge-allegiance-attach"><span class="eng">Pledge of
                                         Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
                                 <input type="file" id="pledge-allegiance-attach" accept="application/pdf""
-                                       class="form-control mt-2" name="PledgeAllegianceAttach" required>
+                                    class="form-control mt-2" name="PledgeAllegianceAttach" required>
                             </div>
                             <input id="labourId" name="labourId" class="form-control mt-2" hidden>
                             <div class="d-flex mt-3">
                                 <label>Any Additional Attachments ?</label>
                                 <div class="ms-3">
                                     <input name="add-more-attach" onclick="return showHideMoreAttach(true)"
-                                           type="radio">
+                                        type="radio">
                                     <label for="">Yes</label>
                                 </div>
                                 <div class="ms-3">
                                     <input id="more-attach-no" name="add-more-attach"
-                                           onclick="return showHideMoreAttach(false)" type="radio" checked>
+                                        onclick="return showHideMoreAttach(false)" type="radio" checked>
                                     <label for="">No</label>
                                 </div>
                             </div>
@@ -8204,12 +8202,12 @@
                                     <div class="d-flex mt-2 px-1">
                                         <input class="form-control" type="file" name="addAttach[]">
                                         <input placeholder="description" class="form-control ms-2"
-                                               name="descAttach[]">
+                                            name="descAttach[]">
                                     </div>
                                 </div>
                                 <div id="add-more-attachs-btn" class="d-flex justify-content-center mt-3">
                                     <button type="button" onclick="addMoreAttachment()"
-                                            class="btn btn-outline-green btn-sm">+ Add More</button>
+                                        class="btn btn-outline-green btn-sm">+ Add More</button>
                                 </div>
 
                             </div>
@@ -8226,7 +8224,7 @@
 
     {{-- reinvestment modal --}}
     <div id="ReinvestModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="ReinvestModalLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
@@ -8244,19 +8242,19 @@
                         </div>
                         <div class="col-6">
                             <label><span class="eng">Reinvestment Budget Year</span><span
-                                      class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
+                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
                             <input name="reinvestYear" class="form-control reinvestYear mt-1" placeholder="၂၀၁၉-၂၀၂၀">
                         </div>
                     </div>
                     <div class="row mt-3">
                         <div class="col-6">
                             <label><span class="eng">Reinvestment Period(From)</span><span
-                                      class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(မှ)</span></label>
+                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(မှ)</span></label>
                             <input type="month" name="fromDate" class="form-control fromDate mt-1">
                         </div>
                         <div class="col-6">
                             <label><span class="eng">Reinvestment Period(To)</span><span
-                                      class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(အထိ)</span></label>
+                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့်ဘဏ္ဍာနှစ်(အထိ)</span></label>
                             <input type="month" name="toDate" class="form-control toDate mt-1">
                         </div>
                     </div>
@@ -8280,12 +8278,12 @@
                             ဝင်ငွေခွန်ကင်းလွတ်ခွင့်(သို့မဟုတ်) သက်သာခွင့်ခံစားခဲ့ခြင်းရှိပါသလား။</label><br>
                         <div class="form-check form-check-inline ms-2">
                             <input id="taxYes" class="form-check-input" type="radio" name="reinvestTaxExempt"
-                                   value="1">
+                                value="1">
                             <label class="form-check-label" for="taxYes"> Yes </label>
                         </div>
                         <div class="form-check form-check-inline ms-2">
                             <input id="taxNo" class="form-check-input" type="radio" name="reinvestTaxExempt"
-                                   value="0" checked>
+                                value="0" checked>
                             <label class="form-check-label" for="taxNo"> No </label>
                         </div>
                     </div>
@@ -8714,24 +8712,32 @@
             if (itemName == '' && mmk == '' && usd == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
-                $('#otherItemError ul').append('<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-            }else if(itemName == ''){
+                $('#otherItemError ul').append(
+                    '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                );
+            } else if (itemName == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
-                $('#otherItemError ul').append('<li>Item name is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-            }else if (mmk == '') {
+                $('#otherItemError ul').append(
+                    '<li>Item name is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                );
+            } else if (mmk == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
-                $('#otherItemError ul').append('<li>Myanmar kyat is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-            }else if (usd == '') {
+                $('#otherItemError ul').append(
+                    '<li>Myanmar kyat is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                );
+            } else if (usd == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
-                $('#otherItemError ul').append('<li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
-            }else{
+                $('#otherItemError ul').append(
+                    '<li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                );
+            } else {
                 $('#otherItemError').html('');
                 $('#other_item_modal').modal('hide');
                 $('#other_items').after(
-                `<tr id='dynamic-attach-input-${i}'>
+                    `<tr id='dynamic-attach-input-${i}'>
                     <td><input class="form-control text-center" readonly name="otherDescription[]"  value="${document.getElementById('other_item_dscp').value}"> </td>
                     <td><input class="form-control" readonly value="${document.getElementById('other_item_mmk').value}" min="0" value="33" name="otherMMK[]" ></td>
                     <td class="d-flex">
@@ -8785,7 +8791,7 @@
 
             otherCapital.removeChild(childItem);
         }
-        other_item_modal.addEventListener('hidden.bs.modal', function () {
+        other_item_modal.addEventListener('hidden.bs.modal', function() {
             this.querySelector('form').reset()
         })
 

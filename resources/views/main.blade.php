@@ -25,15 +25,14 @@
     </script>
 
     {{-- Custom color CSS File Link --}}
-    <link rel="stylesheet" href="{{ asset("css/customCssFiles/colors.css") }}">
+    <link rel="stylesheet" href="{{ asset('css/customCssFiles/colors.css') }}">
 
     {{-- JQUERY CDN --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.4/css/jquery.dataTables.css">
 
-    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.js">
-    </script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.4/js/jquery.dataTables.js"></script>
 
     {{-- Font awesome CSS file link --}}
     <link rel="stylesheet" href="{{ asset('fontawesome/css/all.css') }}">
@@ -44,8 +43,7 @@
 
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}">
-    </script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
     <link rel="stylesheet"
@@ -53,13 +51,12 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <style>
-
-        .card{
+        .card {
             box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 3px 10px 0 rgba(0, 0, 0, 0.19);
             background-image: url("{{ asset('images/dica-logo.jpg') }}");
         }
 
-        .card:hover{
+        .card:hover {
             box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
         }
 
@@ -68,9 +65,10 @@
             justify-content: center;
             align-items: center;
             margin: 10px;
-            height:70%;
+            height: 70%;
         }
-/* 
+
+        /*
         .designButton {
             position: relative;
             background: #444;
@@ -143,7 +141,6 @@
             width: 20px;
             left: 90%;
         } */
-
     </style>
 
 </head>
@@ -155,9 +152,8 @@
     </div>
     {{-- Logo, Company Name and Eng/Mya Button --}}
     <div class="py-3 d-flex justify-content-center bd-highlight">
-        <a target="_blank" href="https://www.dica.gov.mm/"><img
-                src="{{ asset('images/dica-logo.jpg') }}" class="img-responsive" height="90"
-                width="90"></a>
+        <a target="_blank" href="https://www.dica.gov.mm/"><img src="{{ asset('images/dica-logo.jpg') }}"
+                class="img-responsive" height="90" width="90"></a>
         <div style="width:800px;">
             <h6 class="text-dark fw-normal text-center" id="headText"><span class="eng">The Republic of The Union of
                     Myanmar</span><span class="mm">ပြည်ထောင်စုသမ္မတမြန်မာနိုင်ငံတော်</span></h6>
@@ -168,8 +164,8 @@
                     Administration</span><span
                     class="mm">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</span></h5>
         </div>
-        <a target="_blank" href="http://www.mifer.gov.mm/"><img
-                src="{{ asset('images/mifer_logo.jpg') }}" height="90" alt=""></a>
+        <a target="_blank" href="http://www.mifer.gov.mm/"><img src="{{ asset('images/mifer_logo.jpg') }}"
+                height="90" alt=""></a>
     </div>
 
     <!-- <div class="row justify-content-center my-5" id="buttonArea">
@@ -179,28 +175,32 @@
             <a href="" class="designButton" style="--clr:#6eff3e"><span>After Permit</span><i></i></a>
         </div>
     </div> -->
-    
+
     <div id="buttonArea">
         <div class="row" style="justify-content:center;gap:30px;">
-           
+
 
             <div class="col-md-4">
                 <a href="">
-                    <div class="card" style="text-align: center;height:200px;border-radius:20px;"><span style="margin: 0;position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);font-size: 2rem; font-weight: bold;color:#00A652;">BEFORE PERMIT</span></div>
+                    <div class="card" style="text-align: center;height:200px;border-radius:20px;"><span
+                            style="margin: 0;position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);font-size: 2rem; font-weight: bold;color:#00A652;">BEFORE
+                            PERMIT</span></div>
                 </a>
             </div>
 
             <div class="col-md-4">
                 <a href="{{ route('home') }}">
-                    <div class="card" style="text-align: center;height:200px;border-radius:20px;"><span style="margin: 0;position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);font-size: 2rem; font-weight: bold;color:#00A652">AFTER PERMIT</span></div>
+                    <div class="card" style="text-align: center;height:200px;border-radius:20px;"><span
+                            style="margin: 0;position: absolute;top: 50%;left: 50%;transform: translate(-50%, -50%);font-size: 2rem; font-weight: bold;color:#00A652">AFTER
+                            PERMIT</span></div>
                 </a>
             </div>
 
-            
+
         </div>
     </div>
 
-    
+
 
 
     {{-- JS File to handle language change --}}

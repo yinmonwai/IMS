@@ -7,8 +7,7 @@
     </script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}">
-    </script>
+    <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
     <title></title>
@@ -64,7 +63,7 @@
             font-size: 15px;
         }
 
-       
+
 
         /* price table */
         .tb_price {
@@ -74,25 +73,28 @@
             border: 1px solid black;
             border-collapse: collapse;
         }
-        .tb_price th, .tb_price td{
+
+        .tb_price th,
+        .tb_price td {
             border: 1px solid black;
-            border-collapse: collapse;            
+            border-collapse: collapse;
             padding: 5px;
         }
-        
+
 
         .margin_l_2 {
             margin-left: 70%;
             text-align: center;
             margin-top: 30px;
         }
+
         .margin_l_1 {
             margin-left: 5%;
         }
-        .margin_left{
+
+        .margin_left {
             margin-left: 6%;
         }
-
     </style>
 </head>
 
@@ -109,135 +111,173 @@
                     </th>
                     <th>
                         <p style="margin-left:70px;font-size:17px;">
-                            {{$micInfo->government}}
+                            {{ $micInfo->government }}
                             <br>
-                            {{$micInfo->minestry}}
+                            {{ $micInfo->minestry }}
                             <br>
-                            {{$micInfo->address}}
+                            {{ $micInfo->address }}
                         </p>
                     </th>
                 </tr>
             </table>
 
-            <input type="text" hidden id="approveLetterNo" value="{{ $letter_head}}" />
-            <input type="text" hidden id="approveLetterNo_sourceID" value="{{$application_head->ApprovedLetterNo}}" /> 
+            <input type="text" hidden id="approveLetterNo" value="{{ $letter_head }}" />
+            <input type="text" hidden id="approveLetterNo_sourceID"
+                value="{{ $application_head->ApprovedLetterNo }}" />
 
-            <input type="text" hidden id="approveDate_Y" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />
-            <input type="text" hidden id="approveDate_M" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
-            <input type="text" hidden id="approveDate_D" value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
+            <input type="text" hidden id="approveDate_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />
+            <input type="text" hidden id="approveDate_M"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
+            <input type="text" hidden id="approveDate_D"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
 
-            <input type="text" hidden id="permit_Y" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('Y') }}" />
-            <input type="text" hidden id="permit_M" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('m') }}" />
-            <input type="text" hidden id="permit_D" value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" />
+            <input type="text" hidden id="permit_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('Y') }}" />
+            <input type="text" hidden id="permit_M"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('m') }}" />
+            <input type="text" hidden id="permit_D"
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" />
 
-            <input type="text" hidden id="final_Y" value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('Y') }}" />
-            <input type="text" hidden id="final_M" value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('m') }}" />
-            <input type="text" hidden id="final_D" value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('d') }}" />
+            <input type="text" hidden id="final_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('Y') }}" />
+            <input type="text" hidden id="final_M"
+                value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('m') }}" />
+            <input type="text" hidden id="final_D"
+                value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('d') }}" />
 
-            <input type="text" hidden id="commercialDate_Y" value="{{ \Carbon\Carbon::parse($commercialDate->CommercialDate)->format('Y') }}" />
-            <input type="text" hidden id="commercialDate_M" value="{{ \Carbon\Carbon::parse($commercialDate->CommercialDate)->format('m') }}" />
-            <input type="text" hidden id="commercialDate_D" value="{{ \Carbon\Carbon::parse($commercialDate->CommercialDate)->format('d') }}" />
+            <input type="text" hidden id="commercialDate_Y"
+                value="{{ \Carbon\Carbon::parse($commercialDate->CommercialDate)->format('Y') }}" />
+            <input type="text" hidden id="commercialDate_M"
+                value="{{ \Carbon\Carbon::parse($commercialDate->CommercialDate)->format('m') }}" />
+            <input type="text" hidden id="commercialDate_D"
+                value="{{ \Carbon\Carbon::parse($commercialDate->CommercialDate)->format('d') }}" />
 
             <table class="" id="pad_left">
                 <tr class=" ">
-                    <td style="width: 500px;padding-left:20px;">တယ်လီဖုန်း &nbsp;-{{$micInfo->phone}}</td>
-                    <td style="width: 500px;text-align:right;">စာအမှတ်၊ <span id="ApproveLetterNo" style="padding-right:40px;"></span></td>
+                    <td style="width: 500px;padding-left:20px;">တယ်လီဖုန်း &nbsp;-{{ $micInfo->phone }}</td>
+                    <td style="width: 500px;text-align:right;">စာအမှတ်၊ <span id="ApproveLetterNo"
+                            style="padding-right:40px;"></span></td>
                 </tr>
 
                 <tr class=" ">
-                    <td style="width: 500px;padding-left:20px;">ဖက်(စ်)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-{{$micInfo->fax}}</td>
-                    <td style="text-align: right;padding-right:40px;">ရက်စွဲ၊ <span id="ApproveDate" ></span></td>
+                    <td style="width: 500px;padding-left:20px;">
+                        ဖက်(စ်)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-{{ $micInfo->fax }}</td>
+                    <td style="text-align: right;padding-right:40px;">ရက်စွဲ၊ <span id="ApproveDate"></span></td>
                 </tr>
             </table>
             <p style="margin-left: 30px;margin-bottom: 0px;">သို့</p>
             <p style="margin-left: 93px;margin-top: 0px;margin-bottom: 0px;">မန်နေဂျင်းဒါရိုက်တာ</p>
-            @if($application_head->status_id == 9)
-                <p style="margin-left: 93px;margin-top: 0px;margin-bottom: 0px;"> {{$application_head->CompanyName}}</p>
+            @if ($application_head->status_id == 9)
+                <p style="margin-left: 93px;margin-top: 0px;margin-bottom: 0px;"> {{ $application_head->CompanyName }}
+                </p>
             @else
-                <p style="margin-left: 93px;margin-top: 0px;margin-bottom: 0px;"> {{$application_head->profile->CompanyName}}</p>
+                <p style="margin-left: 93px;margin-top: 0px;margin-bottom: 0px;">
+                    {{ $application_head->profile->CompanyName }}</p>
             @endif
             <br>
             <p>
                 <span style="margin-left: 30px;">အကြောင်းအရာ။</span>
                 <span style="margin-left: 30px; text-align: justify; text-justify: inter-word;">
-                    <b>{{$application_head->subject}}</b>
-                </span></p>
+                    <b>{{ $application_head->subject }}</b>
+                </span>
+            </p>
 
             <p>
                 <span style="margin-left: 30px;">ရည်ညွှန်းချက် ။ </span>
                 <span style="margin-left: 40px; text-align: justify; text-justify: inter-word;">
-                    ကုမ္ပဏီ၏ <span class="finalApplyDate"></span> ရက်စွဲပါစာအမှတ် {{$application_head->ReferenceID}}
-                </span></p>
+                    ကုမ္ပဏီ၏ <span class="finalApplyDate"></span> ရက်စွဲပါစာအမှတ် {{ $application_head->ReferenceID }}
+                </span>
+            </p>
 
 
             <p>
                 <span style="margin-left: 30px;">၁။</span>
                 <span style="margin-left: 40px; text-align: justify; text-justify: inter-word;">
                     ကုမ္ပဏီ၏ အချက်အလက်များမှာ အောက်ပါအတိုင်းဖြစ်ပါသည်-
-                </span></p>
-            @if($application_head->status_id == 9)
+                </span>
+            </p>
+            @if ($application_head->status_id == 9)
                 <table style="margin-left: 85px;line-height:30px;">
                     <tr>
                         <td style="width: 200px;">(က) ကုမ္ပဏီအမည်</td>
-                        <td>{{$application_head->CompanyName}}</td>
+                        <td>{{ $application_head->CompanyName }}</td>
                     </tr>
                     <tr>
-                        <td style="width: 200px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့် <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ်နှင့် ရက်စွဲ</td>
-                        <td>{{$application_head->PermitNo}} <span id="PermitDate"></span></td>
+                        <td style="width: 200px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့်
+                            <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ်နှင့် ရက်စွဲ
+                        </td>
+                        <td>{{ $application_head->PermitNo }} <span id="PermitDate"></span></td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(ဂ) ရင်းနှီးမြှုပ်နှံမှုပုံစံ</td>
-                        <td>{{$application_head->InvestmentType}}</td>
+                        <td>{{ $application_head->InvestmentType }}</td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(ဃ) လုပ်ငန်းတည်နေရာ</td>
-                        <td>{{$application_head->LocalAddress}}</td>
+                        <td>{{ $application_head->LocalAddress }}</td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(င) လုပ်ငန်းအမျိုးအစား</td>
-                        <td>{{$application_head->business_activity->nameMM}}</td>
+                        <td>{{ $application_head->business_activity->nameMM }}</td>
                     </tr>
                 </table>
             @else
                 <table style="margin-left: 85px;line-height:30px;">
                     <tr>
                         <td style="width: 200px;">(က) ကုမ္ပဏီအမည်</td>
-                        <td>{{$application_head->profile->CompanyName}}</td>
+                        <td>{{ $application_head->profile->CompanyName }}</td>
                     </tr>
                     <tr>
-                        <td style="width: 200px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့် <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ်နှင့် ရက်စွဲ</td>
-                        <td>{{$application_head->profile->PermitNo}} <span id="PermitDate"></span></td>
+                        <td style="width: 200px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့်
+                            <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ်နှင့် ရက်စွဲ
+                        </td>
+                        <td>{{ $application_head->profile->PermitNo }} <span id="PermitDate"></span></td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(ဂ) ရင်းနှီးမြှုပ်နှံမှုပုံစံ</td>
-                        <td>{{$application_head->profile->InvestmentType}}</td>
+                        <td>{{ $application_head->profile->InvestmentType }}</td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(ဃ) လုပ်ငန်းတည်နေရာ</td>
-                        <td>{{$application_head->profile->LocalAddress}}</td>
+                        <td>{{ $application_head->profile->LocalAddress }}</td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(င) လုပ်ငန်းအမျိုးအစား</td>
-                        <td>{{$application_head->profile->businessActivity->nameMM}}</td>
+                        <td>{{ $application_head->profile->businessActivity->nameMM }}</td>
                     </tr>
                 </table>
             @endif
             <br>
             <p style="padding-left:30px;">
-            <span>၂၊၊</span><span style="margin-left: 40px; text-align: justify; text-justify: inter-word;">ကုမ္ပဏီမှ တင်ပြလာခြင်းကိစ္စနှင့် စပ်လျဉ်း၍ စီးပွားဖြစ်စတင်သည့်နေ့ကို <span class="{{$commercialDate->Law == NULL ? 'd-none':''}}">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှု နည်းဥပဒေ {{$commercialDate->Law}} အရ </span> <span id="CommercialDate"></span> အဖြစ် အတည်ပြုသတ်မှတ်ပါသည်။</span></p>
+                <span>၂၊၊</span><span
+                    style="margin-left: 40px; text-align: justify; text-justify: inter-word;">ကုမ္ပဏီမှ
+                    တင်ပြလာခြင်းကိစ္စနှင့် စပ်လျဉ်း၍ စီးပွားဖြစ်စတင်သည့်နေ့ကို <span
+                        class="{{ $commercialDate->Law == null ? 'd-none' : '' }}">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှု
+                        နည်းဥပဒေ {{ $commercialDate->Law }} အရ </span> <span id="CommercialDate"></span> အဖြစ်
+                    အတည်ပြုသတ်မှတ်ပါသည်။</span>
+            </p>
             <p style="padding-left:30px;">
-            <span>၃၊၊</span><span style="margin-left: 40px; text-align: justify; text-justify: inter-word;">သို့ဖြစ်ပါ၍ <span class="{{$commercialDate->TaxExemptedLaw == NULL ? 'd-none':''}}"> မြန်မာနိုင်ငံနည်းဥပဒေပုဒ်မ {{$commercialDate->TaxExemptedLaw}} အရ စီးပွားဖြစ်စတင်သည့်နေ့မှစ၍ ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ကာလ {{$commercialDate->TaxExemptedTerm}} ခံစားခွင့်ပြုသဖြင့် </span> သက်ဆိုင်ရာဌာနများနှင့် ဆက်သွယ်ဆောင်ရွက်နိုင်ရန် အကြောင်းကြားပါသည်။</span></p>
+                <span>၃၊၊</span><span
+                    style="margin-left: 40px; text-align: justify; text-justify: inter-word;">သို့ဖြစ်ပါ၍ <span
+                        class="{{ $commercialDate->TaxExemptedLaw == null ? 'd-none' : '' }}">
+                        မြန်မာနိုင်ငံနည်းဥပဒေပုဒ်မ
+                        {{ $commercialDate->TaxExemptedLaw }} အရ စီးပွားဖြစ်စတင်သည့်နေ့မှစ၍ ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ကာလ
+                        {{ $commercialDate->TaxExemptedTerm }} ခံစားခွင့်ပြုသဖြင့် </span> သက်ဆိုင်ရာဌာနများနှင့်
+                    ဆက်သွယ်ဆောင်ရွက်နိုင်ရန် အကြောင်းကြားပါသည်။</span>
+            </p>
             <div class="margin_l_2">
                 <span>
-                    {{$micInfo->adminPosition}}
+                    {{ $micInfo->adminPosition }}
                     <br>
-                    ({{$micInfo->adminName}})
+                    ({{ $micInfo->adminName }})
                 </span>
             </div>
             <div class="margin_l_1">
                 <span>မိတ္တူကို</span><br>
                 <span class="margin_left">ပြည်ထောင်စုဝန်ကြီးရုံး၊ စီမံကိန်းနှင့် ဘဏ္ဍာရေးဝန်ကြီးဌာန</span><br>
-                <span class="margin_left">ပြည်ထောင်စုဝန်ကြီးရုံး၊ စီးပွားရေးနှင့်ကူးသန်းရောင်းဝယ်ရေးဝန်ကြီးဌာန</span><br>
+                <span class="margin_left">ပြည်ထောင်စုဝန်ကြီးရုံး၊
+                    စီးပွားရေးနှင့်ကူးသန်းရောင်းဝယ်ရေးဝန်ကြီးဌာန</span><br>
                 <span class="margin_left">ညွှန်ကြားရေးမှူးချုပ်၊ ပြည်တွင်းအခွန်များဦးစီးဌာန</span><br>
                 <span class="margin_left">ညွှန်ကြားရေးမှူးချုပ်၊ အကောက်ခွန်ဦးစီးဌာန</span><br>
                 <span class="margin_left">ညွှန်ကြားရေးမှူးချုပ်၊ ကုန်သွယ်ရေးဦးစီးဌာန</span><br>

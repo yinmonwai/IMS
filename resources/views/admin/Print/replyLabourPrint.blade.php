@@ -68,14 +68,14 @@
 
 
         .list_table {
-            
+
             border-collapse: collapse;
             padding: 4px;
             text-align: center;
             margin-left: 10px;
             margin-top: 20px;
             height: 55px;
-            
+
         }
 
         .list_table_head {
@@ -102,11 +102,6 @@
             margin-left: 77%;
             text-align: center;
         }
-
-
-       
-     
-
     </style>
 </head>
 
@@ -159,7 +154,7 @@
 
                 <tr class="list_table top">
                     <td class="list_table" style="width: 50px;">၂။</td>
-                    <td class="list_table alignLeft" style="width: 200px;">	ခွင့်ပြုရက်စွဲ</td>
+                    <td class="list_table alignLeft" style="width: 200px;"> ခွင့်ပြုရက်စွဲ</td>
                     <td class="list_table" style="width: 470px;"></td>
                 </tr>
 
@@ -172,7 +167,7 @@
                 <tr class="list_table">
                     <td class="list_table" style="width: 50px;">၄။</td>
                     <td class="list_table alignLeft" style="width: 200px;">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်
-အမှတ် နှင့်ရက်စွဲ</td>
+                        အမှတ် နှင့်ရက်စွဲ</td>
                     <td class="list_table" style="width: 470px;"></td>
                 </tr>
 
@@ -190,7 +185,7 @@
 
                 <tr class="list_table">
                     <td class="list_table" style="width: 50px;">၇။</td>
-                    <td class="list_table alignLeft" style="width: 200px;">	လုပ်ငန်းအမျိုးအစား</td>
+                    <td class="list_table alignLeft" style="width: 200px;"> လုပ်ငန်းအမျိုးအစား</td>
                     <td class="list_table" style="width: 470px;"></td>
                 </tr>
 
@@ -206,7 +201,8 @@
                 <span
                     style="margin-left: 50px; text-align: justify; text-justify: inter-word;">နိုင်ငံခြားသားကျွမ်းကျင်သူ၏အချက်အလက်များ
                     -
-                </span></p>
+                </span>
+            </p>
 
             <table class="list_table" id="pad_left">
 
