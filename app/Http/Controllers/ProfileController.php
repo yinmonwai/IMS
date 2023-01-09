@@ -1129,6 +1129,9 @@ class ProfileController extends Controller
             'name' => 'required|max:191',
             'email' => 'required|email|max:191',
             'phone' => 'required|max:191',
+            'address' => 'required',
+            'nationality' => 'required',
+            'nrcandpassport' => 'required'
         ]);
 
         if ($validator->fails()) {

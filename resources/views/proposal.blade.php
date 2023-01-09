@@ -6241,9 +6241,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body row">
-                    <ul id="errorDirector">
-
-                    </ul>
+                    <div id="errorDirector"></div>
                     <div class="col-4 form-group">
                         <fieldset class="form-group">
                             <label><span class="mm">အမည်</span><span class="eng">Name </span></label>
@@ -6277,7 +6275,7 @@
                     <div class="col-6 form-group mt-2">
                         <fieldset class="form-group">
                             <label><span class="mm">မှတ်ပုံတင်နံပတ်/ပတ်စ်ပို့</span><span
-                                      class="eng">NRC/Passport</span></label>
+                                    class="eng">NRC/Passport</span></label>
                             <input type="email" class="form-control directorNrcandPass" name="directorNrcandPass">
                         </fieldset>
                     </div>
