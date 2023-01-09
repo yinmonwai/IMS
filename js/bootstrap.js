@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
 window._ = require('lodash');
 
 try {
@@ -32,9 +30,7 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 //     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
 //     forceTLS: true
 // });
-=======
-=======
->>>>>>> 8fac48c429f9666a164b595540cec1fb7cc204b4
+
 /*!
   * Bootstrap v5.0.1 (https://getbootstrap.com/)
   * Copyright 2011-2021 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
@@ -5030,10 +5026,6 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
 })));
 //# sourceMappingURL=bootstrap.js.map
-<<<<<<< HEAD
->>>>>>> e347bc34d43886cfaf6b0716956b7531368eb39d
-=======
-=======
 window._ = require('lodash');
 
 try {
@@ -5066,5 +5058,3 @@ window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 //     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
 //     forceTLS: true
 // });
->>>>>>> 607099614dcd9bd2bfce775b39c3d01b4a64e716
->>>>>>> 8fac48c429f9666a164b595540cec1fb7cc204b4

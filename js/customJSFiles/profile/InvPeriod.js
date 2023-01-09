@@ -42,8 +42,8 @@ $(document).ready(function () {
                     alert(res.message);
                     $("#invPeriod_info").modal("hide");
                     // $("#invPeriod_info").find("input").val("");
-                    $('#investmentStartDate').val('');
-                    $('#investmentEndDate').val('');
+                    $("#investmentStartDate").val("");
+                    $("#investmentEndDate").val("");
 
                     fetchdata();
                 }

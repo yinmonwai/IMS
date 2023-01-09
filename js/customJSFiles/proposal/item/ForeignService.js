@@ -1,34 +1,34 @@
-$(document).ready(function() {
-	var token = '';
-    var modal = $('#ForeignServiceModal');
-    btnSaveProduct = $('.btnSaveProduct');
-    btnUpdateProduct = $('.btnUpdateProduct');
-	getProduct();
-	$.ajaxSetup({
+$(document).ready(function () {
+    var token = "";
+    var modal = $("#ForeignServiceModal");
+    btnSaveProduct = $(".btnSaveProduct");
+    btnUpdateProduct = $(".btnUpdateProduct");
+    getProduct();
+    $.ajaxSetup({
         headers: {
             "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
         },
     });
-	// auto calculate total price
-    $('.Pqty, .PunitPrice').on('input',function() {
-        var qty = parseFloat($('.Pqty').val());
-        var price = parseFloat($('.PunitPrice').val());
-        $('.PTotal').val((qty * price ? qty * price : 0).toFixed(4));
+    // auto calculate total price
+    $(".Pqty, .PunitPrice").on("input", function () {
+        var qty = parseFloat($(".Pqty").val());
+        var price = parseFloat($(".PunitPrice").val());
+        $(".PTotal").val((qty * price ? qty * price : 0).toFixed(4));
         //console.log(price);
-    });	
-	$('#tableProduct').click(function () {
-		modal.find('input').val(''); // reset form
-		modal.find('select').val('');
-        $('#errorProduct').empty();
-        $('#errorProduct').removeClass('alert alert-danger');
-		modal.find('.modal-title-product').text('Add New Product Information');
+    });
+    $("#tableProduct").click(function () {
+        modal.find("input").val(""); // reset form
+        modal.find("select").val("");
+        $("#errorProduct").empty();
+        $("#errorProduct").removeClass("alert alert-danger");
+        modal.find(".modal-title-product").text("Add New Product Information");
         btnSaveProduct.show();
         btnUpdateProduct.hide();
-	});
-	//console.log($(".totalPrice").val());
+    });
+    //console.log($(".totalPrice").val());
 
-	// insert raw to db
-	$(".btnSaveforeignService").click(function (e) {
+    // insert raw to db
+    $(".btnSaveforeignService").click(function (e) {
         $(".btnSaveforeignService").attr("disabled", true);
         e.preventDefault();
         // var data = {
@@ -44,76 +44,83 @@ $(document).ready(function() {
         // };
         // console.log(data);
 
-        let formData = new FormData($('#foreign_serviceForm')[0]);
+        let formData = new FormData($("#foreign_serviceForm")[0]);
         $.ajax({
             type: "post",
             url: addProduct,
             data: formData,
-            contentType:false,
-            processData:false,
-            success:function(response){
+            contentType: false,
+            processData: false,
+            success: function (response) {
                 $(".btnSaveforeignService").attr("disabled", null);
-                console.log(response)
-                if(response.status == 400){
-                    $('#errorProduct').empty();
-                    $('#errorProduct').addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) { 
-                        $("#errorProduct").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                console.log(response);
+                if (response.status == 400) {
+                    $("#errorProduct").empty();
+                    $("#errorProduct").addClass("alert alert-danger");
+                    $.each(response.errors, function (key, error) {
+                        $("#errorProduct").append(
+                            "<li>" +
+                                error +
+                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        );
                     });
-                }
-                else if(response.success){      
-                    $('#ForeignServiceTable').DataTable().clear();
+                } else if (response.success) {
+                    $("#ForeignServiceTable").DataTable().clear();
                     getProduct();
                     alert(response.message);
-					modal.modal('hide');
-
-                   
-                }else{
-                  alert(response)
+                    modal.modal("hide");
+                } else {
+                    alert(response);
                 }
-           },
-           error:function(error){
-            $(".btnSaveforeignService").attr("disabled", null);
-              console.log(error)
-           }
+            },
+            error: function (error) {
+                $(".btnSaveforeignService").attr("disabled", null);
+                console.log(error);
+            },
         });
     });
-    $(document).on('click','.editBtn',function(){
-    	$('#errorProduct').empty();
-        $('#errorProduct').removeClass('alert alert-danger');
+    $(document).on("click", ".editBtn", function () {
+        $("#errorProduct").empty();
+        $("#errorProduct").removeClass("alert alert-danger");
 
         btnSaveProduct.hide();
         btnUpdateProduct.show();
-        modal.find('.modal-title-product').text('Update Product Information');
-        
+        modal.find(".modal-title-product").text("Update Product Information");
+
         $.ajax({
-          url: editProposalProduct,
-          data: {id: $(this).val()},
-          success: function(res) {
-            $('.PhsCode_id option').removeAttr('selected');
-            modal.find('.modal-body #product_id').val(res.data.id);
-            modal.find('.modal-body .Pdescription').val(res.data.Description);
-            modal.find('#Pcode'+res.data.proposalHsCode_id).attr('selected', true);
-            modal.find('.modal-body .PBrand').val(res.data.Brand);
-            $.each(res.countries, function(index, val) {
-              modal.find('#productCountry'+val).attr('selected', true);
-            });
-            modal.find('.modal-body .Punit').val(res.data.Unit);
-            modal.find('.modal-body .Pqty').val(res.data.Qty);
-            modal.find('.modal-body .PunitPrice').val(res.data.UnitPrice);
-            modal.find('.modal-body .PTotal').val(res.data.TotalPrice);
-            modal.find('.export'+res.data.ExportType).attr('selected', true);
-          },
-          error: function(res) {
-            console.log(res);
-          }
+            url: editProposalProduct,
+            data: { id: $(this).val() },
+            success: function (res) {
+                $(".PhsCode_id option").removeAttr("selected");
+                modal.find(".modal-body #product_id").val(res.data.id);
+                modal
+                    .find(".modal-body .Pdescription")
+                    .val(res.data.Description);
+                modal
+                    .find("#Pcode" + res.data.proposalHsCode_id)
+                    .attr("selected", true);
+                modal.find(".modal-body .PBrand").val(res.data.Brand);
+                $.each(res.countries, function (index, val) {
+                    modal.find("#productCountry" + val).attr("selected", true);
+                });
+                modal.find(".modal-body .Punit").val(res.data.Unit);
+                modal.find(".modal-body .Pqty").val(res.data.Qty);
+                modal.find(".modal-body .PunitPrice").val(res.data.UnitPrice);
+                modal.find(".modal-body .PTotal").val(res.data.TotalPrice);
+                modal
+                    .find(".export" + res.data.ExportType)
+                    .attr("selected", true);
+            },
+            error: function (res) {
+                console.log(res);
+            },
         });
-        modal.modal('show');
-    })
-    btnUpdateProduct.click(function(){          
+        modal.modal("show");
+    });
+    btnUpdateProduct.click(function () {
         // var data = {
         // 	"id" : $("#product_id").val(),
-        //     "description": $(".Pdescription").val(), 
+        //     "description": $(".Pdescription").val(),
         //     "proposalHsCode_id": $(".PhsCode_id").val(),
         //     "unit": $(".Punit").val(),
         //     "qty": $(".Pqty").val(),
@@ -124,45 +131,48 @@ $(document).ready(function() {
         //     "export": $(".exportType").val(),
         // };
 
-        let formData = new FormData($('#productForm')[0]);
+        let formData = new FormData($("#productForm")[0]);
         $.ajax({
             type: "POST",
             url: updateProduct,
             data: formData,
-            contentType:false,
-            processData:false,
+            contentType: false,
+            processData: false,
             success: function (response) {
-                if(response.status == 400){
-                    $('#errorProduct').empty();
-                    $('#errorProduct').addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) { 
-                        $("#errorProduct").append('<li>' +error+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                if (response.status == 400) {
+                    $("#errorProduct").empty();
+                    $("#errorProduct").addClass("alert alert-danger");
+                    $.each(response.errors, function (key, error) {
+                        $("#errorProduct").append(
+                            "<li>" +
+                                error +
+                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        );
                     });
-                }
-                else if (response.success) {           	    
-					$('#ForeignServiceTable').DataTable().clear();
+                } else if (response.success) {
+                    $("#ForeignServiceTable").DataTable().clear();
                     getProduct();
                     alert(response.message);
-                    modal.modal('hide');
+                    modal.modal("hide");
                 }
             },
             error: function (response) {
                 console.log(response);
             },
         });
-    })
-    $(document).on('click','.deleteBtn',function(e) {
+    });
+    $(document).on("click", ".deleteBtn", function (e) {
         e.preventDefault();
         if (confirm("Are you sure you want to delete") == true) {
             $.ajax({
                 type: "delete",
                 url: deleteProposalProduct,
-                data: {'id' : $(this).val()},
+                data: { id: $(this).val() },
                 success: function (response) {
-                    $('#ForeignServiceTable').DataTable().clear();
+                    $("#ForeignServiceTable").DataTable().clear();
                     getProduct();
                     alert(response.message);
-                    modal.modal('hide');
+                    modal.modal("hide");
                 },
                 error: function (response) {
                     console.log(response);
@@ -170,53 +180,80 @@ $(document).ready(function() {
             });
         }
     });
-    function getProduct(){
+    function getProduct() {
         $.ajax({
-          url: fetchProduct,
-          type: 'GET',
-          success: function(res) {
-            $('#exportProduct').empty();
-            var table = $('#ForeignServiceTable').DataTable();
-            var i = 1;
-            $.each(res.data, function(key, val) {
-                var country = '';
-                if(val.country_id != null){
-                    console.log("This is hello", val.country_id);
-                    var countryArr = val.country_id.split(",");
-                    $.each(countryArr, function(index, val) {
-                        //console.log(val);
-                        //console.log($('#productCountry'+val+'').text());
-                        //console.log($('.productCountry'+val+'').text());
-                        country = country+$('#productCountry'+val+'').text()+',';
-                        //console.log(country);
-                    });
-                }else{
-                    country = '-';
-                }
-                
-                var row = '<tr>\
-                       <td>'+i+++'</td>\
-                       <td>'+val.Description+'<br>'+val.code+'</td>\
-                       <td>'+val.Brand+'</td>\
-                       <td>'+country+'</td>\
-                       <td>'+val.Unit+'</td>\
-                       <td>'+val.Qty+'</td>\
-                       <td>'+val.UnitPrice+' $</td>\
-                       <td>'+val.TotalPrice+' $</td>\
-                       <td>'+val.ExportTypeMM+'</td>\
-                       <td><button class="btn btn-warning btn-sm editBtn" type="button" value="'+val.id+'" ><i class="fas fa-edit"></i></button>\
-                       <button class="btn btn-danger btn-sm deleteBtn" type="button" value="'+val.id+'" ><i class="far fa-trash-alt"></i></button></td>\
+            url: fetchProduct,
+            type: "GET",
+            success: function (res) {
+                $("#exportProduct").empty();
+                var table = $("#ForeignServiceTable").DataTable();
+                var i = 1;
+                $.each(res.data, function (key, val) {
+                    var country = "";
+                    if (val.country_id != null) {
+                        console.log("This is hello", val.country_id);
+                        var countryArr = val.country_id.split(",");
+                        $.each(countryArr, function (index, val) {
+                            //console.log(val);
+                            //console.log($('#productCountry'+val+'').text());
+                            //console.log($('.productCountry'+val+'').text());
+                            country =
+                                country +
+                                $("#productCountry" + val + "").text() +
+                                ",";
+                            //console.log(country);
+                        });
+                    } else {
+                        country = "-";
+                    }
+
+                    var row =
+                        "<tr>\
+                       <td>" +
+                        i++ +
+                        "</td>\
+                       <td>" +
+                        val.Description +
+                        "<br>" +
+                        val.code +
+                        "</td>\
+                       <td>" +
+                        val.Brand +
+                        "</td>\
+                       <td>" +
+                        country +
+                        "</td>\
+                       <td>" +
+                        val.Unit +
+                        "</td>\
+                       <td>" +
+                        val.Qty +
+                        "</td>\
+                       <td>" +
+                        val.UnitPrice +
+                        " $</td>\
+                       <td>" +
+                        val.TotalPrice +
+                        " $</td>\
+                       <td>" +
+                        val.ExportTypeMM +
+                        '</td>\
+                       <td><button class="btn btn-warning btn-sm editBtn" type="button" value="' +
+                        val.id +
+                        '" ><i class="fas fa-edit"></i></button>\
+                       <button class="btn btn-danger btn-sm deleteBtn" type="button" value="' +
+                        val.id +
+                        '" ><i class="far fa-trash-alt"></i></button></td>\
                     </tr>';
-                table.row.add( $(row) ).draw();
-            });
-          },
-          error: function(res) {
-            console.log(res);
-          }
+                    table.row.add($(row)).draw();
+                });
+            },
+            error: function (res) {
+                console.log(res);
+            },
         });
-        
-    } 
-    $('#ForeignServiceTable').DataTable({
+    }
+    $("#ForeignServiceTable").DataTable({
         scrollX: true,
     });
 });

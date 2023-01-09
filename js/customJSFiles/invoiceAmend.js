@@ -1,99 +1,101 @@
-function invoiceNumberShow(){
+function invoiceNumberShow() {
     var invoiceNumberCheck = document.querySelector("#invoiceNumberCheck");
     var invoiceNumberBox = document.querySelector("#invoiceNumberBox");
-    if (invoiceNumberCheck.checked == true){
+    if (invoiceNumberCheck.checked == true) {
         invoiceNumberBox.style.display = "block";
-    }else{
+    } else {
         invoiceNumberBox.style.display = "none";
     }
 }
 
-function invoiceDateShow(){
+function invoiceDateShow() {
     var invoiceDateCheck = document.querySelector("#invoiceDateCheck");
     var invoiceDateBox = document.querySelector("#invoiceDateBox");
-    if (invoiceDateCheck.checked == true){
+    if (invoiceDateCheck.checked == true) {
         invoiceDateBox.style.display = "block";
-    }else{
+    } else {
         invoiceDateBox.style.display = "none";
     }
 }
 
-function portOfLoadingShow(){
+function portOfLoadingShow() {
     var portOfLoadingCheck = document.querySelector("#portOfLoadingCheck");
     var portOfLoadingBox = document.querySelector("#portOfLoadingBox");
-    if (portOfLoadingCheck.checked == true){
+    if (portOfLoadingCheck.checked == true) {
         portOfLoadingBox.style.display = "block";
-    }else{
+    } else {
         portOfLoadingBox.style.display = "none";
     }
 }
 
-function countryOfOriginShow(){
+function countryOfOriginShow() {
     var countryOfOriginCheck = document.querySelector("#countryOfOriginCheck");
     var countryOfOriginBox = document.querySelector("#countryOfOriginBox");
-    if (countryOfOriginCheck.checked == true){
+    if (countryOfOriginCheck.checked == true) {
         countryOfOriginBox.style.display = "block";
-    }else{
+    } else {
         countryOfOriginBox.style.display = "none";
     }
 }
 
-function portOfDestinationShow(){
-    var portOfDestinationCheck = document.querySelector("#portOfDestinationCheck");
+function portOfDestinationShow() {
+    var portOfDestinationCheck = document.querySelector(
+        "#portOfDestinationCheck"
+    );
     var portOfDestinationBox = document.querySelector("#portOfDestinationBox");
-    if (portOfDestinationCheck.checked == true){
+    if (portOfDestinationCheck.checked == true) {
         portOfDestinationBox.style.display = "block";
-    }else{
+    } else {
         portOfDestinationBox.style.display = "none";
     }
 }
 
-function modeOfTransportShow(){
+function modeOfTransportShow() {
     var modeOfTransportCheck = document.querySelector("#modeOfTransportCheck");
     var modeOfTransportBox = document.querySelector("#modeOfTransportBox");
-    if (modeOfTransportCheck.checked == true){
+    if (modeOfTransportCheck.checked == true) {
         modeOfTransportBox.style.display = "block";
-    }else{
+    } else {
         modeOfTransportBox.style.display = "none";
     }
 }
 
-function termsOfPaymentShow(){
+function termsOfPaymentShow() {
     var termsOfPaymentCheck = document.querySelector("#termsOfPaymentCheck");
     var termsOfPaymentBox = document.querySelector("#termsOfPaymentBox");
-    if (termsOfPaymentCheck.checked == true){
+    if (termsOfPaymentCheck.checked == true) {
         termsOfPaymentBox.style.display = "block";
-    }else{
+    } else {
         termsOfPaymentBox.style.display = "none";
     }
 }
 
-function timeOfPaymentShow(){
+function timeOfPaymentShow() {
     var timeOfPaymentCheck = document.querySelector("#timeOfPaymentCheck");
     var timeOfPaymentBox = document.querySelector("#timeOfPaymentBox");
-    if (timeOfPaymentCheck.checked == true){
+    if (timeOfPaymentCheck.checked == true) {
         timeOfPaymentBox.style.display = "block";
-    }else{
+    } else {
         timeOfPaymentBox.style.display = "none";
     }
 }
 
-function shipmentShow(){
+function shipmentShow() {
     var shipmentCheck = document.querySelector("#shipmentCheck");
     var shipmentBox = document.querySelector("#shipmentBox");
-    if (shipmentCheck.checked == true){
+    if (shipmentCheck.checked == true) {
         shipmentBox.style.display = "block";
-    }else{
+    } else {
         shipmentBox.style.display = "none";
     }
 }
 
-function bankNameShow(){
+function bankNameShow() {
     var bankNameCheck = document.querySelector("#bankNameCheck");
     var bankNameBox = document.querySelector("#bankNameBox");
-    if (bankNameCheck.checked == true){
+    if (bankNameCheck.checked == true) {
         bankNameBox.style.display = "block";
-    }else{
+    } else {
         bankNameBox.style.display = "none";
     }
 }

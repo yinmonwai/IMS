@@ -109,21 +109,24 @@ $(document).ready(function () {
  
                  </div>
              `);
-            $(`#year${i}`).val(0);
-            $(`#month${i}`).val(0);
-            $(`#day${i}`).val(0);
-            $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).change(function() { 
+        $(`#year${i}`).val(0);
+        $(`#month${i}`).val(0);
+        $(`#day${i}`).val(0);
+        $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).change(
+            function () {
                 var year = parseInt(document.getElementById(`year${i}`).value);
-                var month = parseInt(document.getElementById(`month${i}`).value);
+                var month = parseInt(
+                    document.getElementById(`month${i}`).value
+                );
                 var day = parseInt(document.getElementById(`day${i}`).value);
-                var noOfmonths = (year * 12) + month;
+                var noOfmonths = year * 12 + month;
                 dt = new Date(document.getElementById(`startdate${i}`).value);
                 dt.setMonth(dt.getMonth() + noOfmonths);
                 dt.setDate(dt.getDate() + day);
-                dt.setDate(dt.getDate() - 1)
-                $(`#enddate${i}`).val(dt.toISOString().split('T')[0]);
-            });
-
+                dt.setDate(dt.getDate() - 1);
+                $(`#enddate${i}`).val(dt.toISOString().split("T")[0]);
+            }
+        );
     });
 
     document.addEventListener("click", (e) => {

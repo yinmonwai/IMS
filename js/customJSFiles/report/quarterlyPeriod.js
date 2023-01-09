@@ -1,38 +1,42 @@
 $(document).ready(function () {
-	fetchQuarterlyShare();
-	fetchQuarterlyInsurace();
-	fetchQuarterlyLocalEmp();
-	fetchQuarterlyProduct();
-    const noDataHTML = ' <td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="15">No Data Added</td>';
-		
-			function fetchQuarterlyShare(){
-                let quarterlyShareTable="";
-				let quarterlyCapitalTable="";
-				let quarterlyLoanTable="";
-				var shareRatio=0;
-				$.ajax({
-					type: "get",
-					url: fetchQuarterlyReportShare,
-					dataType: "json",
-					success: function (response) {
-						//  console.log(response.director)
-						if(response.shareholder.length !== 0){
-						$('#quarterlyShare').html("");
-						$('#capitalAmt').html("");
-						$('#loanAmt').html("");
-						var i=1;
-						$.each(response.shareholder, function (key, item) { 
-		
-                            quarterlyShareTable +=`<tr>
+    fetchQuarterlyShare();
+    fetchQuarterlyInsurace();
+    fetchQuarterlyLocalEmp();
+    fetchQuarterlyProduct();
+    const noDataHTML =
+        ' <td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="15">No Data Added</td>';
+
+    function fetchQuarterlyShare() {
+        let quarterlyShareTable = "";
+        let quarterlyCapitalTable = "";
+        let quarterlyLoanTable = "";
+        var shareRatio = 0;
+        $.ajax({
+            type: "get",
+            url: fetchQuarterlyReportShare,
+            dataType: "json",
+            success: function (response) {
+                //  console.log(response.director)
+                if (response.shareholder.length !== 0) {
+                    $("#quarterlyShare").html("");
+                    $("#capitalAmt").html("");
+                    $("#loanAmt").html("");
+                    var i = 1;
+                    $.each(response.shareholder, function (key, item) {
+                        quarterlyShareTable += `<tr>
 											<td>${i++}</td>
                                             <td>${item.name}</td>
                                             <td>${item.ratio}%</td>
                                             <td>${item.CountryName}</td>
-                                            <td><button class="btn btn-warning edit_shareQuarter btn-sm me-2"  data-bs-toggle="modal" data-bs-target="#edit_quarterly_shareholder" value="${item.id}" ><i class="fas fa-edit"></i></button>
-											<button class="btn btn-danger delete_shareQuarter btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button>
+                                            <td><button class="btn btn-warning edit_shareQuarter btn-sm me-2"  data-bs-toggle="modal" data-bs-target="#edit_quarterly_shareholder" value="${
+                                                item.id
+                                            }" ><i class="fas fa-edit"></i></button>
+											<button class="btn btn-danger delete_shareQuarter btn-sm" type="button" value="${
+                                                item.id
+                                            }" ><i class="far fa-trash-alt"></i></button>
 											</td>\
-								</tr>` ; 
-							quarterlyCapitalTable +=`<tr>
+								</tr>`;
+                        quarterlyCapitalTable += `<tr>
                                             <td>${item.name}</td>
 											<td>${item.CountryName}</td>
 											<td> <select  name="currencyCapital${item.id}" id="" class="form-control " >
@@ -53,15 +57,15 @@ $(document).ready(function () {
 											<td><input type="number" class="retain"   name="retain${item.id}" type="any" onchange="calculateTotal('capital${item.id}','nonCapital${item.id}','retain${item.id}','reserve${item.id}','totalEquity${item.id}','EquityTotal','totalEquity'),calculateRowTotal('retain','RetainTotal')" id="retain${item.id}" type="any" value="0"></td>
 											<td><input type="number" class="reserve"   name="reserve${item.id}" type="any" onchange="calculateTotal('capital${item.id}','nonCapital${item.id}','retain${item.id}','reserve${item.id}','totalEquity${item.id}','EquityTotal','totalEquity'),calculateRowTotal('reserve','ReserveTotal')" id="reserve${item.id}" type="any" value="0"></td>
 											<td><input type="number" class="totalEquity"  name="equity${item.id}" type="any" id="totalEquity${item.id}" onchange="totalAmount('EquityTotal','totalEquity')" value="0"></td>
-								</tr>` ; 
-								quarterlyLoanTable +=`<tr>
+								</tr>`;
+                        quarterlyLoanTable += `<tr>
                                             <td>${item.name}</td>
 											<td>${item.CountryName}</td>
 											<td > <select name="loanType${item.id}" id="" class="form-control loan-select" >`;
-								$.each(response.loanTypes, function (key, loanType) { 
-									quarterlyLoanTable+=`<option value="${loanType.id}">${loanType.name}</option>`;			
-								});
-								quarterlyLoanTable+=`</select>
+                        $.each(response.loanTypes, function (key, loanType) {
+                            quarterlyLoanTable += `<option value="${loanType.id}">${loanType.name}</option>`;
+                        });
+                        quarterlyLoanTable += `</select>
 													</td>
 													<td > <select  name="currencyLoan${item.id}" id="" class="form-control " >
 															<option value="1">USD</option>
@@ -76,13 +80,12 @@ $(document).ready(function () {
 													<td><input type="number" name="newDebt${item.id}" onchange="calculateTotal('debtIns${item.id}','newDebt${item.id}','debtExt${item.id}','debt${item.id}')" id="newDebt${item.id}" type="any" value="0"></td>
 													<td><input type="number" name="debtExt${item.id}" onchange="calculateTotal('debtIns${item.id}','newDebt${item.id}','debtExt${item.id}','debt${item.id}')" id="debtExt${item.id}" type="any" value="0"></td>
 													<td><input type="number" name="debt${item.id}" id="debt${item.id}"  type="any" value="0"></td>
-								</tr>` ; 
-								shareRatio +=parseInt(item.ratio);
-                                
-						});
-						$('#quarterlyShare').html(quarterlyShareTable);
-						$('#loanAmt').html(quarterlyLoanTable);
-						quarterlyCapitalTable +=`<tr>
+								</tr>`;
+                        shareRatio += parseInt(item.ratio);
+                    });
+                    $("#quarterlyShare").html(quarterlyShareTable);
+                    $("#loanAmt").html(quarterlyLoanTable);
+                    quarterlyCapitalTable += `<tr>
 													<td colspan="3" >Total</td>
 													<td id="totalPercentage">${shareRatio}%</td>
 													<td id="lastCapitalTotal"></td>
@@ -96,396 +99,421 @@ $(document).ready(function () {
 													<td id="ReserveTotal"></td>
 													<td id="EquityTotal"></td>
 												</tr>`;
-							$('#capitalAmt').html(quarterlyCapitalTable);	
-					
-					}
-					else{
-                        quarterlyShareTable=noDataHTML;
-						$('#quarterlyShare').html(quarterlyShareTable);
-						$('#capitalAmt').html(quarterlyShareTable);
-						$('#loanAmt').html(quarterlyShareTable);
-					}  
-				},
-				error: function(response){
-					console.log(response);
-				}
-			})
-			}
+                    $("#capitalAmt").html(quarterlyCapitalTable);
+                } else {
+                    quarterlyShareTable = noDataHTML;
+                    $("#quarterlyShare").html(quarterlyShareTable);
+                    $("#capitalAmt").html(quarterlyShareTable);
+                    $("#loanAmt").html(quarterlyShareTable);
+                }
+            },
+            error: function (response) {
+                console.log(response);
+            },
+        });
+    }
 
-			$(document).on('click','.delete_shareQuarter', function (e) {
-				e.preventDefault();
-				var share_id=$(this).val();
-                // console.log(share_id);
-				if(confirm("Are you sure you want to delete")==true){
-					$.ajaxSetup({
-									headers: {
-										'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-									}
-								});
-					$.ajax({
-						type: "delete",
-						url: deleteQuarterlyReportShare,
-						data:{share_id : share_id},
-                        success: function (response) {
-                            fetchQuarterlyShare();
-                            alert(response.message);
-                        },
-						error: function(response){
-							console.log(response);
-						}
-					});	
-				}
-			});
-
-			$(document).on('click','.edit_shareQuarter', function (e) {
-				e.preventDefault();
-				var share_id=$(this).val();
-                //  console.log(share_id);
-					$.ajaxSetup({
-									headers: {
-										'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-									}
-								});
-					  $.ajax({
-						type: "GET",
-						url: getIndividualShareHolder,
-						data:{share_id : share_id},
-						dataType: "json",
-						success: function (response) {
-							if(response.status == 404){
-								$('#success_message').html("");
-								$('#success_message').addClass( 'alert alert-danger');
-								$('#success_message').text(response.message);
-							}else{
-								console.log(response.shareholder);
-								$("#shareName").val(response.shareholder.name);
-								$("#shareRatio").val(response.shareholder.ratio);
-								$("#country").val(response.shareholder.country_id);
-								$("#share_id").val(response.shareholder.id);
-								
-							}
-						}
-					});	
-			});
-			//share add
-            $(document).on('submit','#addQuarterShare', function (e) {
-                e.preventDefault();
-                let formData=new FormData($('#addQuarterShare')[0]);
-                $.ajaxSetup({
-								headers: {
-									'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-								}
-							});
-				// console.log(formData);
-				$.ajax({
-					type: "post",
-					url: quarterlyReportShare,
-					data: formData,
-                    contentType:false,
-                    processData:false,
-					success: function (response) {
-						if(response.status == 400){
-							$('#errorQuareterlyShare').html("");
-							$('#errorQuareterlyShare').addClass("alert alert-danger");
-							$.each(response.errors, function (key, err_values) { 
-								$("#errorQuareterlyShare").append('<li>' +err_values+'</li>');
-							});
-						}
-						else{
-							$('#errorQuareterlyShare').html("");
-                            $('#errorQuareterlyShare').removeClass("alert alert-danger");
-                            alert(response.message);
-							$('#quarterly_shareholder').modal("hide");
-							$('#quarterly_shareholder').find("input").val("");
-							$('#quarterly_shareholder').find("select").val("");
-                            fetchQuarterlyShare();
-						}
-					}
-				});
+    $(document).on("click", ".delete_shareQuarter", function (e) {
+        e.preventDefault();
+        var share_id = $(this).val();
+        // console.log(share_id);
+        if (confirm("Are you sure you want to delete") == true) {
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                        "content"
+                    ),
+                },
             });
-
-			//share edit
-			$(document).on('click','.edit_share', function (e) {
-                e.preventDefault();
-                var data = {
-					'share_id':$('#share_id').val(),
-					'shareName':$('#shareName').val(),
-					'shareRatio':$('#shareRatio').val(),
-					'country':$('#country').val(),
-                };
-				console.log(data);
-                $.ajaxSetup({
-								headers: {
-									'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-								}
-							});
-				// console.log(formData);
-				$.ajax({
-					type: "post",
-					url: updateIndividualShareHolder,
-					data: data,
-					dataType: "json",
-					success: function (response) {
-						if(response.status == 400){
-							$('#errorQuareterlyShareEdit').html("");
-							$('#errorQuareterlyShareEdit').addClass("alert alert-danger");
-							$.each(response.errors, function (key, err_values) { 
-								$("#errorQuareterlyShareEdit").append('<li>' +err_values+'</li>');
-							});
-						}
-						else{
-							$('#errorQuareterlyShareEdit').html("");
-                            $('#errorQuareterlyShareEdit').removeClass("alert alert-danger");
-                            alert(response.message);
-							$('#edit_quarterly_shareholder').modal("hide");
-							$('#edit_quarterly_shareholder').find("input").val("");
-							$('#edit_quarterly_shareholder').find("select").val("");
-                            fetchQuarterlyShare();
-						}
-					}
-				});
+            $.ajax({
+                type: "delete",
+                url: deleteQuarterlyReportShare,
+                data: { share_id: share_id },
+                success: function (response) {
+                    fetchQuarterlyShare();
+                    alert(response.message);
+                },
+                error: function (response) {
+                    console.log(response);
+                },
             });
+        }
+    });
 
-			//add insurance quarterly
-			$(document).on('submit','#addQuarterInsurance', function (e) {
-                e.preventDefault();
-                let formData=new FormData($('#addQuarterInsurance')[0]);
-                $.ajaxSetup({
-								headers: {
-									'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-								}
-							});
-				// console.log(formData);
-				$.ajax({
-					type: "post",
-					url: quarterlyReportInsurance,
-					data: formData,
-                    contentType:false,
-                    processData:false,
-					success: function (response) {
-						if(response.status == 400){
-							$('#errorQuareterlyInsurance').html("");
-							$('#errorQuareterlyInsurance').addClass("alert alert-danger");
-							$.each(response.errors, function (key, err_values) { 
-								$("#errorQuareterlyInsurance").append('<li>' +err_values+'</li>');
-							});
-						}
-						else{
-							$('#errorQuareterlyInsurance').html("");
-                            $('#errorQuareterlyInsurance').removeClass("alert alert-danger");
-                            alert(response.message);
-							$('#quarterly_insurance').modal("hide");
-							$('#quarterly_insurance').find("input").val("");
-							$('#quarterly_insurance').find("select").val("");
-							fetchQuarterlyInsurace();
-						}
-					}
-				});
-            });
+    $(document).on("click", ".edit_shareQuarter", function (e) {
+        e.preventDefault();
+        var share_id = $(this).val();
+        //  console.log(share_id);
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+        $.ajax({
+            type: "GET",
+            url: getIndividualShareHolder,
+            data: { share_id: share_id },
+            dataType: "json",
+            success: function (response) {
+                if (response.status == 404) {
+                    $("#success_message").html("");
+                    $("#success_message").addClass("alert alert-danger");
+                    $("#success_message").text(response.message);
+                } else {
+                    console.log(response.shareholder);
+                    $("#shareName").val(response.shareholder.name);
+                    $("#shareRatio").val(response.shareholder.ratio);
+                    $("#country").val(response.shareholder.country_id);
+                    $("#share_id").val(response.shareholder.id);
+                }
+            },
+        });
+    });
+    //share add
+    $(document).on("submit", "#addQuarterShare", function (e) {
+        e.preventDefault();
+        let formData = new FormData($("#addQuarterShare")[0]);
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+        // console.log(formData);
+        $.ajax({
+            type: "post",
+            url: quarterlyReportShare,
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.status == 400) {
+                    $("#errorQuareterlyShare").html("");
+                    $("#errorQuareterlyShare").addClass("alert alert-danger");
+                    $.each(response.errors, function (key, err_values) {
+                        $("#errorQuareterlyShare").append(
+                            "<li>" + err_values + "</li>"
+                        );
+                    });
+                } else {
+                    $("#errorQuareterlyShare").html("");
+                    $("#errorQuareterlyShare").removeClass(
+                        "alert alert-danger"
+                    );
+                    alert(response.message);
+                    $("#quarterly_shareholder").modal("hide");
+                    $("#quarterly_shareholder").find("input").val("");
+                    $("#quarterly_shareholder").find("select").val("");
+                    fetchQuarterlyShare();
+                }
+            },
+        });
+    });
 
-			// insurance show
-			function fetchQuarterlyInsurace(){
-                let insuranceTable="";
-				$.ajax({
-					type: "get",
-					url: fetchQuarterlyReportInsurance,
-					dataType: "json",
-					success: function (response) {
-						//  console.log(response.director)
-						if(response.insurance.length !== 0){
-						$('#insuranceTable').html("");
-						var i=1;
-						$.each(response.insurance, function (key, item) { 
-		
-                            insuranceTable +=`<tr>
+    //share edit
+    $(document).on("click", ".edit_share", function (e) {
+        e.preventDefault();
+        var data = {
+            share_id: $("#share_id").val(),
+            shareName: $("#shareName").val(),
+            shareRatio: $("#shareRatio").val(),
+            country: $("#country").val(),
+        };
+        console.log(data);
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+        // console.log(formData);
+        $.ajax({
+            type: "post",
+            url: updateIndividualShareHolder,
+            data: data,
+            dataType: "json",
+            success: function (response) {
+                if (response.status == 400) {
+                    $("#errorQuareterlyShareEdit").html("");
+                    $("#errorQuareterlyShareEdit").addClass(
+                        "alert alert-danger"
+                    );
+                    $.each(response.errors, function (key, err_values) {
+                        $("#errorQuareterlyShareEdit").append(
+                            "<li>" + err_values + "</li>"
+                        );
+                    });
+                } else {
+                    $("#errorQuareterlyShareEdit").html("");
+                    $("#errorQuareterlyShareEdit").removeClass(
+                        "alert alert-danger"
+                    );
+                    alert(response.message);
+                    $("#edit_quarterly_shareholder").modal("hide");
+                    $("#edit_quarterly_shareholder").find("input").val("");
+                    $("#edit_quarterly_shareholder").find("select").val("");
+                    fetchQuarterlyShare();
+                }
+            },
+        });
+    });
+
+    //add insurance quarterly
+    $(document).on("submit", "#addQuarterInsurance", function (e) {
+        e.preventDefault();
+        let formData = new FormData($("#addQuarterInsurance")[0]);
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+        // console.log(formData);
+        $.ajax({
+            type: "post",
+            url: quarterlyReportInsurance,
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.status == 400) {
+                    $("#errorQuareterlyInsurance").html("");
+                    $("#errorQuareterlyInsurance").addClass(
+                        "alert alert-danger"
+                    );
+                    $.each(response.errors, function (key, err_values) {
+                        $("#errorQuareterlyInsurance").append(
+                            "<li>" + err_values + "</li>"
+                        );
+                    });
+                } else {
+                    $("#errorQuareterlyInsurance").html("");
+                    $("#errorQuareterlyInsurance").removeClass(
+                        "alert alert-danger"
+                    );
+                    alert(response.message);
+                    $("#quarterly_insurance").modal("hide");
+                    $("#quarterly_insurance").find("input").val("");
+                    $("#quarterly_insurance").find("select").val("");
+                    fetchQuarterlyInsurace();
+                }
+            },
+        });
+    });
+
+    // insurance show
+    function fetchQuarterlyInsurace() {
+        let insuranceTable = "";
+        $.ajax({
+            type: "get",
+            url: fetchQuarterlyReportInsurance,
+            dataType: "json",
+            success: function (response) {
+                //  console.log(response.director)
+                if (response.insurance.length !== 0) {
+                    $("#insuranceTable").html("");
+                    var i = 1;
+                    $.each(response.insurance, function (key, item) {
+                        insuranceTable += `<tr>
 											<td>${i++}</td>
                                             <td>${item.insuranceType}</td>
                                             <td>${item.insuranceName}</td>
-                                            <td><button class="btn btn-danger delete_Insurance btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
-								</tr>` ; 
-                                $('#insuranceTable').html(insuranceTable)       	
-						});
-					}
-					else{
-                        insuranceTable=noDataHTML;
-						$('#insuranceTable').html(insuranceTable);
-					}  
-				}
-			})
-			}
+                                            <td><button class="btn btn-danger delete_Insurance btn-sm" type="button" value="${
+                                                item.id
+                                            }" ><i class="far fa-trash-alt"></i></button></td>\
+								</tr>`;
+                        $("#insuranceTable").html(insuranceTable);
+                    });
+                } else {
+                    insuranceTable = noDataHTML;
+                    $("#insuranceTable").html(insuranceTable);
+                }
+            },
+        });
+    }
 
-			//delete insurance
-			$(document).on('click','.delete_Insurance', function (e) {
-				e.preventDefault();
-				var insurance_id=$(this).val();
-                // console.log(share_id);
-				if(confirm("Are you sure you want to delete")==true){
-					$.ajaxSetup({
-									headers: {
-										'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-									}
-								});
-					$.ajax({
-						type: "delete",
-						url: deleteQuarterlyReportInsurance,
-						data:{insurance_id : insurance_id},
-                        success: function (response) {
-                            alert(response.message);
-							fetchQuarterlyInsurace();
-                        },
-						error: function(response){
-							console.log(response);
-						}
-					});	
-				}
-			});
+    //delete insurance
+    $(document).on("click", ".delete_Insurance", function (e) {
+        e.preventDefault();
+        var insurance_id = $(this).val();
+        // console.log(share_id);
+        if (confirm("Are you sure you want to delete") == true) {
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                        "content"
+                    ),
+                },
+            });
+            $.ajax({
+                type: "delete",
+                url: deleteQuarterlyReportInsurance,
+                data: { insurance_id: insurance_id },
+                success: function (response) {
+                    alert(response.message);
+                    fetchQuarterlyInsurace();
+                },
+                error: function (response) {
+                    console.log(response);
+                },
+            });
+        }
+    });
 
-				//add insurance quarterly
-				$(document).on('submit','#addQuarterLocalEmp', function (e) {
-					e.preventDefault();
-					let formData=new FormData($('#addQuarterLocalEmp')[0]);
-					$.ajaxSetup({
-									headers: {
-										'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-									}
-								});
-					// console.log(formData);
-					$.ajax({
-						type: "post",
-						url: quarterlyReportLocalEmp,
-						data: formData,
-						contentType:false,
-						processData:false,
-						success: function (response) {
-							if(response.status == 400){
-								$('#errorQuareterlyLocalEmp').html("");
-								$('#errorQuareterlyLocalEmp').addClass("alert alert-danger");
-								$.each(response.errors, function (key, err_values) { 
-									$("#errorQuareterlyLocalEmp").append('<li>' +err_values+'</li>');
-								});
-							}
-							else{
-								$('#errorQuareterlyLocalEmp').html("");
-								$('#errorQuareterlyLocalEmp').removeClass("alert alert-danger");
-								alert(response.message);
-								$('#quarterly_localEmp').modal("hide");
-								$('#quarterly_localEmp').find("input").val("");
-								$('#quarterly_localEmp').find("select").val("");
-								fetchQuarterlyLocalEmp();
-							}
-						}
-					});
-				});
+    //add insurance quarterly
+    $(document).on("submit", "#addQuarterLocalEmp", function (e) {
+        e.preventDefault();
+        let formData = new FormData($("#addQuarterLocalEmp")[0]);
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+        // console.log(formData);
+        $.ajax({
+            type: "post",
+            url: quarterlyReportLocalEmp,
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.status == 400) {
+                    $("#errorQuareterlyLocalEmp").html("");
+                    $("#errorQuareterlyLocalEmp").addClass(
+                        "alert alert-danger"
+                    );
+                    $.each(response.errors, function (key, err_values) {
+                        $("#errorQuareterlyLocalEmp").append(
+                            "<li>" + err_values + "</li>"
+                        );
+                    });
+                } else {
+                    $("#errorQuareterlyLocalEmp").html("");
+                    $("#errorQuareterlyLocalEmp").removeClass(
+                        "alert alert-danger"
+                    );
+                    alert(response.message);
+                    $("#quarterly_localEmp").modal("hide");
+                    $("#quarterly_localEmp").find("input").val("");
+                    $("#quarterly_localEmp").find("select").val("");
+                    fetchQuarterlyLocalEmp();
+                }
+            },
+        });
+    });
 
-				//show local employee
-				function fetchQuarterlyLocalEmp(){
-					let localEmpTable="";
-					$.ajax({
-						type: "get",
-						url: fetchQuarterlyReportLocalEmp,
-						dataType: "json",
-						success: function (response) {
-							//  console.log(response.director)
-							if(response.localEmp.length !== 0){
-							$('#localEmpTable').html("");
-							var i=1;
-							var total=0;
-							$.each(response.localEmp, function (key, item) { 
-								localEmpTable +=`<tr>
+    //show local employee
+    function fetchQuarterlyLocalEmp() {
+        let localEmpTable = "";
+        $.ajax({
+            type: "get",
+            url: fetchQuarterlyReportLocalEmp,
+            dataType: "json",
+            success: function (response) {
+                //  console.log(response.director)
+                if (response.localEmp.length !== 0) {
+                    $("#localEmpTable").html("");
+                    var i = 1;
+                    var total = 0;
+                    $.each(response.localEmp, function (key, item) {
+                        localEmpTable += `<tr>
 												<td>${i++}</td>
 												<td>${item.PositionName}</td>
 												<td>${item.appointedQty}</td>
-												<td><button class="btn btn-danger delete_localEmp btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
-									</tr>` ; 
-									total += parseInt(item.appointedQty);
-									$('#localEmpTable').html(localEmpTable);       	
-							});
-							$('#localEmp').html(total)   
-						}
-						else{
-							localEmpTable=noDataHTML;
-							$('#localEmpTable').html(localEmpTable);
-						}  
-					}
-				})
-				}
-				//delete local emp
-				$(document).on('click','.delete_localEmp', function (e) {
-					e.preventDefault();
-					var localEmp_id=$(this).val();
-					// console.log(share_id);
-					if(confirm("Are you sure you want to delete")==true){
-						$.ajaxSetup({
-										headers: {
-											'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-										}
-									});
-						$.ajax({
-							type: "delete",
-							url: deleteQuarterlyReportLocalEmp,
-							data:{localEmp_id : localEmp_id},
-							success: function (response) {
-								alert(response.message);
-								fetchQuarterlyLocalEmp();
-							},
-							error: function(response){
-								console.log(response);
-							}
-						});	
-					}
-				});
+												<td><button class="btn btn-danger delete_localEmp btn-sm" type="button" value="${
+                                                    item.id
+                                                }" ><i class="far fa-trash-alt"></i></button></td>\
+									</tr>`;
+                        total += parseInt(item.appointedQty);
+                        $("#localEmpTable").html(localEmpTable);
+                    });
+                    $("#localEmp").html(total);
+                } else {
+                    localEmpTable = noDataHTML;
+                    $("#localEmpTable").html(localEmpTable);
+                }
+            },
+        });
+    }
+    //delete local emp
+    $(document).on("click", ".delete_localEmp", function (e) {
+        e.preventDefault();
+        var localEmp_id = $(this).val();
+        // console.log(share_id);
+        if (confirm("Are you sure you want to delete") == true) {
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                        "content"
+                    ),
+                },
+            });
+            $.ajax({
+                type: "delete",
+                url: deleteQuarterlyReportLocalEmp,
+                data: { localEmp_id: localEmp_id },
+                success: function (response) {
+                    alert(response.message);
+                    fetchQuarterlyLocalEmp();
+                },
+                error: function (response) {
+                    console.log(response);
+                },
+            });
+        }
+    });
 
-					//add product quarterly
-				$(document).on('submit','#addQuarterProduct', function (e) {
-						e.preventDefault();
-						let formData=new FormData($('#addQuarterProduct')[0]);
-						$.ajaxSetup({
-										headers: {
-											'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-										}
-									});
-						// console.log(formData);
-						$.ajax({
-							type: "post",
-							url: quarterlyReportPrduct,
-							data: formData,
-							contentType:false,
-							processData:false,
-							success: function (response) {
-							if(response.status == 400){
-								$('#errorQuareterlyProduct').html("");
-								$('#errorQuareterlyProduct').addClass("alert alert-danger");
-								$.each(response.errors, function (key, err_values) { 
-									$("#errorQuareterlyProduct").append('<li>' +err_values+'</li>');
-								});
-							}
-							else{
-								$('#errorQuareterlyProduct').html("");
-								$('#errorQuareterlyProduct').removeClass("alert alert-danger");
-								alert(response.message);
-								$('#quarterly_product').modal("hide");
-								$('#quarterly_product').find("input").val("");
-								$('#quarterly_product').find("select").val("");
-								fetchQuarterlyProduct();
-							}
-						}
-					});
-				});
-				// show product
-				function fetchQuarterlyProduct(){
-						let quarterlyProduct="";
-						$.ajax({
-							type: "get",
-							url: fetchQuarterlyReportProduct,
-							dataType: "json",
-							success: function (response) {
-								//  console.log(response.director)
-								if(response.product.length !== 0){
-								$('#quarterlyProduct').html("");
-								var i=1;
-								var total=0;
-								$.each(response.product, function (key, item) { 
-									quarterlyProduct +=`<tr>
+    //add product quarterly
+    $(document).on("submit", "#addQuarterProduct", function (e) {
+        e.preventDefault();
+        let formData = new FormData($("#addQuarterProduct")[0]);
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+        // console.log(formData);
+        $.ajax({
+            type: "post",
+            url: quarterlyReportPrduct,
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                if (response.status == 400) {
+                    $("#errorQuareterlyProduct").html("");
+                    $("#errorQuareterlyProduct").addClass("alert alert-danger");
+                    $.each(response.errors, function (key, err_values) {
+                        $("#errorQuareterlyProduct").append(
+                            "<li>" + err_values + "</li>"
+                        );
+                    });
+                } else {
+                    $("#errorQuareterlyProduct").html("");
+                    $("#errorQuareterlyProduct").removeClass(
+                        "alert alert-danger"
+                    );
+                    alert(response.message);
+                    $("#quarterly_product").modal("hide");
+                    $("#quarterly_product").find("input").val("");
+                    $("#quarterly_product").find("select").val("");
+                    fetchQuarterlyProduct();
+                }
+            },
+        });
+    });
+    // show product
+    function fetchQuarterlyProduct() {
+        let quarterlyProduct = "";
+        $.ajax({
+            type: "get",
+            url: fetchQuarterlyReportProduct,
+            dataType: "json",
+            success: function (response) {
+                //  console.log(response.director)
+                if (response.product.length !== 0) {
+                    $("#quarterlyProduct").html("");
+                    var i = 1;
+                    var total = 0;
+                    $.each(response.product, function (key, item) {
+                        quarterlyProduct += `<tr>
 													<td>${i++}</td>
 													<td>${item.product_description}</td>
 													<td>${item.brand}</td>
@@ -494,41 +522,44 @@ $(document).ready(function () {
 													<td>${item.qty * item.unitPrice}</td>
 													<td>${item.market_type}</td>
 													<td>${item.CountryName}</td>
-													<td><button class="btn btn-danger delete_product btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
-										</tr>` ; 
-										$('#quarterlyProduct').html(quarterlyProduct);       	
-								});
-							}
-							else{
-								quarterlyProduct=noDataHTML;
-								$('#quarterlyProduct').html(quarterlyProduct);
-							}  
-						}
-					})
-				}
-				//delete product
-				$(document).on('click','.delete_product', function (e) {
-					e.preventDefault();
-					var product_id=$(this).val();
-					// console.log(share_id);
-					if(confirm("Are you sure you want to delete")==true){
-						$.ajaxSetup({
-										headers: {
-											'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-										}
-									});
-						$.ajax({
-							type: "delete",
-							url: deleteQuarterlyReportProduct,
-							data:{product_id : product_id},
-							success: function (response) {
-								alert(response.message);
-								fetchQuarterlyProduct();
-							},
-							error: function(response){
-								console.log(response);
-							}
-						});	
-					}
-				});
+													<td><button class="btn btn-danger delete_product btn-sm" type="button" value="${
+                                                        item.id
+                                                    }" ><i class="far fa-trash-alt"></i></button></td>\
+										</tr>`;
+                        $("#quarterlyProduct").html(quarterlyProduct);
+                    });
+                } else {
+                    quarterlyProduct = noDataHTML;
+                    $("#quarterlyProduct").html(quarterlyProduct);
+                }
+            },
+        });
+    }
+    //delete product
+    $(document).on("click", ".delete_product", function (e) {
+        e.preventDefault();
+        var product_id = $(this).val();
+        // console.log(share_id);
+        if (confirm("Are you sure you want to delete") == true) {
+            $.ajaxSetup({
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                        "content"
+                    ),
+                },
+            });
+            $.ajax({
+                type: "delete",
+                url: deleteQuarterlyReportProduct,
+                data: { product_id: product_id },
+                success: function (response) {
+                    alert(response.message);
+                    fetchQuarterlyProduct();
+                },
+                error: function (response) {
+                    console.log(response);
+                },
+            });
+        }
+    });
 });

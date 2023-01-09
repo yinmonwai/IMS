@@ -99,13 +99,17 @@ $(document).ready(function () {
             success: function (response) {
                 $("#constructionPeriodButton").attr("disabled", null);
                 if (response.status == 400) {
-                    $("#errorConstruction").html("<ul class='alert alert-danger'></ul>");
+                    $("#errorConstruction").html(
+                        "<ul class='alert alert-danger'></ul>"
+                    );
                     $.each(response.errors, function (key, err_values) {
                         $("#errorConstruction ul").append(
-                            "<li>" + err_values +'</li>'
+                            "<li>" + err_values + "</li>"
                         );
                     });
-                    $('#errorConstruction ul').append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                    $("#errorConstruction ul").append(
+                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                    );
                 } else {
                     $("#errorConstruction").html("");
                     $("#errorConstruction").removeClass("alert alert-danger");
