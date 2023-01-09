@@ -6669,7 +6669,7 @@
                                     <label><span class="mm">နှစ်
                                         </span><span class="eng">Year</span>
                                     </label>
-                                    <input id="year" class="form-control mt-2" onchange="calculate()"
+                                    <input id="year" type="number" class="form-control mt-2" onchange="calculate()"
                                            name="capitalYear" value="{{ $profile->capital->capital_brought_year }}">
                                 </fieldset>
                             </div>
@@ -6678,7 +6678,7 @@
                                     <label><span class="mm">လ
                                         </span><span class="eng">Month</span>
                                     </label>
-                                    <input id="month" class="form-control mt-2" onchange="calculate()"
+                                    <input id="month" class="form-control mt-2" onchange="calculate()" type="number"
                                            name="capitalMonth" value="{{ $profile->capital->capital_brought_month }}">
                                 </fieldset>
                             </div>
