@@ -1996,6 +1996,7 @@ class ProfileController extends Controller
             'loanOrg' => 'required',
             'loanAmount' => 'required',
             'loanInterest' => 'required',
+            'loneCurrency' => 'required',
         ]);
         // dd($request);
         if ($validator->fails()) {

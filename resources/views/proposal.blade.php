@@ -6571,6 +6571,7 @@
                             <div class="col-2 form-group">
                                 <label><span class="mm">ငွေကြေး</span><span class="eng">Currency</span></label>
                                 <select id="reinvestCurrency" class="form-control form-select" name="loneCurrency">
+                                    <option value="">Select</option>
                                     @foreach ($currencies as $val)
                                         <option value="{{ $val->type }}">{{ $val->type }}</option>
                                     @endforeach
