@@ -9096,8 +9096,8 @@
         $('#month').val(0);
 
         function calculate() {
-            var year = parseInt(document.getElementById('year').value);
-            var month = parseInt(document.getElementById('month').value);
+            var year = parseInt(document.getElementById('year').value) || 0;
+            var month = parseInt(document.getElementById('month').value) || 0;
             var noOfmonths = (year * 12) + month;
             dt = new Date(document.getElementById('capitalFrom').value);
             dt.setMonth(dt.getMonth() + noOfmonths);
