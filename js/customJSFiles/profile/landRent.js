@@ -1,8 +1,8 @@
 $(document).ready(function () {
     const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
-    
+
     fetchLandRent();
-    $('.addlandRent').click(function (e) { 
+    $('.addlandRent').click(function (e) {
         $(".addlandRent").attr("disabled", true);
         e.preventDefault();
         var data = {
@@ -41,7 +41,7 @@ $(document).ready(function () {
                     $('#errorLandRent').addClass("alert alert-danger");
                     // console.log("this is error values ", response.err_values);
                     if (response.err_values != undefined) {
-                        $.each(response.errors, function (key, err_values) { 
+                        $.each(response.errors, function (key, err_values) {
                             console.log(err_values);
                             $("#errorLandRent").append('<li>' + err_values +'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                         });
@@ -54,8 +54,9 @@ $(document).ready(function () {
                     alert(response.message);
                     $('#LandRentModal').modal("hide");
                     $('#LandRentModal').find("input").val("");
+                    $('#landRentInformation').val('');
                     fetchLandRent();
-                    
+
                 }
             },
             error: function(response){
@@ -63,7 +64,7 @@ $(document).ready(function () {
                 console.log(response);
             }
         });
-        
+
     });
 
 	function fetchLandRent(){
@@ -71,7 +72,7 @@ $(document).ready(function () {
 			type: "get",
 			url: landRentGet,
 			dataType: "json",
-			success: function (response) {  
+			success: function (response) {
                 console.log("This is land rents : ", response.landRents);
                 let profileStatus = response.profile[0].status;
                 $('#LandRentTable').html("");
@@ -107,7 +108,7 @@ $(document).ready(function () {
                                                 <td>'+period+'</td>';
                             if (profileStatus != 2) {
                                 landRentData += '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="'+item.id+'" >\
-                                <i class="far fa-trash-alt"></i></button></td></tr>' 
+                                <i class="far fa-trash-alt"></i></button></td></tr>'
                             } else {
                                 landRentData += '</tr>';
                             }
@@ -117,7 +118,7 @@ $(document).ready(function () {
                    });
                 }else{
                     $('#LandRentTable').append(noDataHTML);
-                }                
+                }
 			}
 		});
 	}
@@ -143,4 +144,3 @@ $(document).ready(function () {
     });
 });
 
-       
