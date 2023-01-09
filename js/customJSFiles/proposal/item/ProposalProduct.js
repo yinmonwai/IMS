@@ -90,11 +90,13 @@ $(document).ready(function () {
             dataType: 'json',
             success: function (response) {
                 if (response.status == 400) {
-                    $('#errorProduct').empty();
-                    $('#errorProduct').addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) {
-                        $("#errorProduct").append('<li>' + error + '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                    console.log(response);
+                    $('#errorProduct').html('<ul class="alert alert-danger"></ul>');
+                    $.each(response.message, function (key, error) {
+                        $("#errorProduct ul").append('<li>' + error + '</li>');
                     });
+
+                    $('#errorProduct ul').append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>')
                 }
                 else if (response.success) {
                     getProduct();

@@ -734,6 +734,18 @@ class ProposalController extends Controller
         //         'errors' => $validator->errors()->all(),
         //     ]);
         // }
+        $validator = Validator::make($request->all(), [
+            'Description' => 'required',
+            'proposalHsCode_id' => 'required',
+            'Brand' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 400,
+                'message' => $validator->errors()->all(),
+            ]);
+        }
 
         $product = SpecificProduct::create([
             'user_id' => Auth::user()->id,
@@ -773,7 +785,6 @@ class ProposalController extends Controller
     public function fetchProduct(Request $request)
     {
         $products = SpecificProduct::where('user_id', Auth::user()->id)->with('hscode')->get();
-
         $yearly_products = YearlyProduct::where('user_id', Auth::user()->id)->get();
 
         return response()->json([

@@ -6716,10 +6716,9 @@
                         <input id="product_id" type="hidden" name="product_id">
                         <input id="product_type" type="hidden" name="product_type">
                         <input id="product_currency_id" type="hidden" name="product_currency_id">
-                        <ul id="errorProduct">
-
-                        </ul>
-
+                        <div id="errorProduct">
+                            
+                        </div>
                         <input type="hidden" class="profile_id" value='{{ $profile->id }}'>
                         <div class="row mt-2">
                             <div class="col-md-4">
@@ -6727,7 +6726,7 @@
                                     <span id="p_label_eng" class="eng"></span>
                                     <span id="p_label_mm" class="mm"></span>
                                 </label>
-                                <input class="form-control Description" name="Description" required>
+                                <input class="form-control Description" name="Description">
                             </div>
                             <div class="col-md-4">
                                 <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
