@@ -2585,8 +2585,8 @@
                                                             aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body row container">
-                                                    <ul id="errorLandRent">
-                                                    </ul>
+                                                    <div id="errorLandRent">
+                                                    </div>
                                                     <div class="row">
                                                         <div class="col-12">
                                                             <h5>

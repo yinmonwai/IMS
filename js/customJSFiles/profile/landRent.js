@@ -37,16 +37,15 @@ $(document).ready(function () {
                 $(".addlandRent").attr("disabled", null);
                 console.log("this is addLandRent", response);
                 if(response.status == 400){
-                    $('#errorLandRent').html("");
-                    $('#errorLandRent').addClass("alert alert-danger");
-                    // console.log("this is error values ", response.err_values);
+                    $('#errorLandRent').html("<ul class='alert alert-danger'></ul>");
                     if (response.err_values != undefined) {
                         $.each(response.errors, function (key, err_values) {
                             console.log(err_values);
-                            $("#errorLandRent").append('<li>' + err_values +'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                            $("#errorLandRent ul").append('<li>' + err_values +'</li>');
                         });
+                        $('errorLandRent ul').append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>')
                     } else {
-                        $("#errorLandRent").append('<li> Duplicate Original Land Lease </li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                        $("#errorLandRent ul").append('<li> Duplicate Original Land Lease </li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     }
                 }
                 else{
