@@ -9208,9 +9208,9 @@
         $('#invDay').val(0);
 
         function calculateInvLastDate() {
-            var year = parseInt(document.getElementById('invYear').value);
-            var month = parseInt(document.getElementById('invMonth').value);
-            var day = parseInt(document.getElementById('invDay').value);
+            var year = parseInt(document.getElementById('invYear').value) || 0;
+            var month = parseInt(document.getElementById('invMonth').value) || 0;
+            var day = parseInt(document.getElementById('invDay').value) || 1;
             var noOfmonths = (year * 12) + month;
             dt = new Date(document.getElementById('investmentStartDate').value);
             dt.setMonth(dt.getMonth() + noOfmonths);

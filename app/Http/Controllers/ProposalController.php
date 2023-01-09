@@ -981,9 +981,6 @@ class ProposalController extends Controller
         $validator = Validator::make($request->all(), [
             'investmentStartDate' => 'required',
             'investmentEndDate' => 'required',
-            'invYear' => 'required',
-            'invMonth' => 'required',
-            'invDay' => 'required',
         ]);
         if ($validator->fails()) {
             return response()->json([
