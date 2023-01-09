@@ -1,8 +1,8 @@
 $(document).ready(function () {
     const noDataHTML = '<tr><td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="7">No Data Added</td></tr>';
-    
+
     fetchLandArea();
-    $('.addLandArea').click(function (e) { 
+    $('.addLandArea').click(function (e) {
         $(".addLandArea").attr("disabled", true);
         e.preventDefault();
         var data = {
@@ -28,24 +28,25 @@ $(document).ready(function () {
             success: function (response) {
                 $(".addLandArea").attr("disabled", null);
                 if(response.status == 400){
-                    $('#errorLandArea').html("");
-                    $('#errorLandArea').addClass("alert alert-danger");
+                    $('#errorLandArea').html("<ul class='alert alert-danger'></ul>");
                     if (response.err_values != undefined) {
-                        $.each(response.errors, function (key, err_values) { 
-                            $("#errorLandArea").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                        $.each(response.errors, function (key, err_values) {
+                            $("#errorLandArea ul").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                         });
                     } else {
-                        $("#errorLandArea").append('<li> Duplicate Original Land Area </li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                        $("#errorLandArea ul").append('<li> Duplicate Original Land Area </li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
                     }
-                    
+
                 }
                 else{
                     $('#errorLandArea').html("");
                     alert(response.message);
                     $('#LandAreaModal').modal("hide");
                     $('#LandAreaModal').find("input").val("");
+                    $('#landAeraInformation').val(' ');
+                    $('#landType').val(' ');
                     fetchLandArea();
-                    
+
                 }
             },
             error: function(response){
@@ -53,7 +54,7 @@ $(document).ready(function () {
                 console.log(response);
             }
         });
-        
+
     });
 
 	function fetchLandArea(){
@@ -61,10 +62,10 @@ $(document).ready(function () {
 			type: "get",
 			url: landAreaGet,
 			dataType: "json",
-			success: function (response) {  
+			success: function (response) {
                 // console.log("This is land rents : ", response.landAeras);
                 let profileStatus = response.profile[0].status;
-                $('#landAreaTable').html(""); 
+                $('#landAreaTable').html("");
                 if(response.landAreas.length !== 0){
                     $.each(response.landAreas, function (key, item) {
                         if (item.proposal_land_id == $('#land_land_id').val()) {
@@ -99,10 +100,10 @@ $(document).ready(function () {
                                 }
                             })
 
-                            let landAreaData = 
+                            let landAreaData =
                             '<tr>'
                             + landInform +
-                            '<td>'+ item.landAreaAcres +'</td>' 
+                            '<td>'+ item.landAreaAcres +'</td>'
                             + landTypeText +
                             '<td>'+ (item.leasePriceOneYear || item.leasePriceOneMonth) +'</td>\
                             <td>'+ payment +'</td>\
@@ -110,18 +111,18 @@ $(document).ready(function () {
 
                             if (profileStatus != 2) {
                                 landAreaData += '<td><button class="btn btn-danger delete_landArea btn-sm" type="button" value="'+item.id+'" >\
-                                <i class="far fa-trash-alt"></i></button></td></tr>' 
+                                <i class="far fa-trash-alt"></i></button></td></tr>'
                             } else {
                                 landAreaData += '</tr>';
                             }
-                            
+
 
                             $('#landAreaTable').append(landAreaData);
                         }
                     });
                 }else{
                     $('#landAreaTable').append(noDataHTML);
-                }                
+                }
 			}
 		});
 	}
@@ -147,4 +148,3 @@ $(document).ready(function () {
     });
 });
 
-       

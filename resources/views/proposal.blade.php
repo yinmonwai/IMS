@@ -2870,8 +2870,9 @@
                                                             aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body row container">
-                                                    <ul id="errorLandArea">
-                                                    </ul>
+                                                    <div id="errorLandArea">
+
+                                                    </div>
                                                     <div class="row">
                                                         <h5><span class="mm">မြေဧရိယာ</span><span
                                                                   class="eng">Land Area</span></h5>
@@ -2886,7 +2887,7 @@
                                                                 </label>
                                                                 <select id="landAeraInformation" class="form-control"
                                                                         name="landAreaInformation">
-                                                                    <option value="">Select</option>
+                                                                    <option value=" ">Select</option>
                                                                     <option class="eng" value="0">As Per
                                                                         Proposal</option>
                                                                     <option class="mm" value="0">မူလ</option>
@@ -2924,7 +2925,7 @@
                                                                 <b class="text-danger">*</b>
                                                                 <select id="landType" name="landType"
                                                                         class="form-control mt-2">
-                                                                    <option value="">Select</option>
+                                                                    <option value=" ">Select</option>
                                                                     @foreach ($landType as $result)
                                                                         <option value="{{ $result->id }}"
                                                                                 {{-- @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif --}}>
