@@ -41,7 +41,13 @@ $(document).ready(function () {
                     $("#errorInvPeriod").html("");
                     alert(res.message);
                     $("#invPeriod_info").modal("hide");
-                    $("#invPeriod_info").find("input").val("");
+                    // $("#invPeriod_info").find("input").val("");
+                    $('#investmentStartDate').val('');
+                    $('#investmentEndDate').val('');
+                    $('#invYear').val(0);
+                    $('#invMonth').val(0);
+                    $('#invDay').val(0);
+
                     fetchdata();
                 }
             },
