@@ -6305,8 +6305,9 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body row">
-                    <ul id="errorBuilding">
-                    </ul>
+                    <div id="errorBuilding">
+                        
+                    </div>
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
                             <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="eng">Building

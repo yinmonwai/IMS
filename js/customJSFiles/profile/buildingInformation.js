@@ -1,8 +1,8 @@
 $(document).ready(function () {
     const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
-    
+
     fetchBuildingInfo();
-    $('.addBuildingInfo').click(function (e) { 
+    $('.addBuildingInfo').click(function (e) {
         e.preventDefault();
         var data = {
             'qty':$('.buildingInfoQty').val(),
@@ -23,28 +23,27 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (response) {
-
                 if(response.status == 400){
-                    $('#errorBuilding').html("");
-                    $('#errorBuilding').addClass("alert alert-danger");
-                    $.each(response.errors, function (key, err_values) { 
-                        $("#errorBuilding").append('<li>' +err_values+'</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                    $('#errorBuilding').html("<ul class='alert alert-danger'></ul>");
+                    $.each(response.errors, function (key, err_values) {
+                        $("#errorBuilding ul").append('<li>' +err_values+'</li>');
                     });
-                }
+                    $('#errorBuilding ul').append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>');
+                    }
                 else{
                     $('#errorBuilding').html("");
                     alert(response.message);
                     $('#building_info').modal("hide");
                     $('#building_info').find("input").val("");
                     fetchBuildingInfo();
-                    
+
                 }
             },
             error: function(response){
                 console.log(response);
             }
         });
-        
+
     });
 
 	function fetchBuildingInfo(){
@@ -52,10 +51,10 @@ $(document).ready(function () {
 			type: "get",
 			url: buildingInfoGet,
 			dataType: "json",
-			success: function (response) {  
+			success: function (response) {
 
-                $('#buildingInfo').html(""); 
-               
+                $('#buildingInfo').html("");
+
                 if(response.buildingInfo.length !== 0){
                     $.each(response.buildingInfo, function (key, item) {
                         console.log("building ", item.area);
@@ -74,7 +73,7 @@ $(document).ready(function () {
                    });
                 }else{
                     $('#buildingInfo').append(noDataHTML);
-                }                
+                }
 			}
 		});
 	}
@@ -100,4 +99,3 @@ $(document).ready(function () {
     });
 });
 
-       
