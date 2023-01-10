@@ -3224,7 +3224,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-
+                                
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -3585,7 +3585,7 @@
                                                     $avgLocal += (int) $profile->proposal_plans->$local;
                                                     $avgForeign += (int) $profile->proposal_plans->$foreign;
                                                 }
-
+                                                
                                             @endphp
 
                                             <input value="2" type="hidden">
@@ -5450,8 +5450,8 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select id="hscodeid" class="form-control hsCode_id machine_search" name="hsCode_id" required
-                                autocomplete="off">
+                            <select id="hscodeid" class="form-control hsCode_id machine_search" name="hsCode_id"
+                                required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -5462,8 +5462,8 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select id="secondhscodeid" class="form-control first_hsCode_id" name="first_hsCode_id" required disabled
-                                autocomplete="off">
+                            <select id="secondhscodeid" class="form-control first_hsCode_id" name="first_hsCode_id"
+                                required disabled autocomplete="off">
                                 <option value="">Select</option>
                             </select>
                         </div>
@@ -5810,7 +5810,7 @@
     {{-- appointed labours --}}
     <div id="emp_list" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
+            <form class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h4 id="exampleModalLabel" class="modal-title">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
@@ -5820,15 +5820,13 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body row container">
-                    <div>
-                        <div id="error"></div>
-                    </div>
+                    <div id="error"></div>
                     <div class="form-group col-md-12">
                         <div class="col-md-12">
                             <label class="modallabel">
                                 <span class="eng">Positions</span> <span class="mm">ရာထူး </span>
                             </label>
-                            <select id="employeeposition" class="form-control position" name="position">
+                            <select id="employeeposition" class="form-control position" name="position" required>
                                 <option value="">---select---</option>
                                 @foreach ($position as $result)
                                     <option value="{{ $result->id }}">{{ $result->PositionName }}</option>
@@ -5847,7 +5845,7 @@
                     <div class="form-group col-md-3 mt-1">
                         <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                             <span class="eng">MIC Approved Quantity</span> </label>
-                        <input class="form-control mmQty" name="mmQty" min="0">
+                        <input type="number" class="form-control mmQty" name="mmQty" min="0" required>
                     </div>
                     <div class="col-md-3 form-group">
                         <div class="row">
@@ -5857,7 +5855,8 @@
                                 <span class="eng">Increased Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control mmIncList" name="mmIncreaseList" min="0">
+                                <input type="number" class="form-control mmIncList" name="mmIncreaseList"
+                                    min="0">
                             </div>
 
                         </div>
@@ -5874,7 +5873,8 @@
                                 </select>
                             </div>
                             <div class="col-md-9 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control mmAmount" name="mmAmount" min="0">
+                                <input type="number" class="form-control mmAmount" name="mmAmount" min="0"
+                                    required>
                             </div>
                         </div>
                     </div>
@@ -5885,7 +5885,8 @@
                                 <span class="eng">Appointed Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control mmPermitList" name="mmPermitList" min="0">
+                                <input type="number" class="form-control mmPermitList" name="mmPermitList"
+                                    min="0">
                             </div>
 
                         </div>
@@ -5900,7 +5901,7 @@
                     <div class="form-group col-md-3 mt-1">
                         <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                             <span class="eng">MIC Approved Quantity </span> </label>
-                        <input class="form-control forQty" name="forQty" min="0">
+                        <input type="number" class="form-control forQty" name="forQty" min="0" required>
                     </div>
                     <div class="col-md-3 form-group">
                         <div class="row">
@@ -5910,7 +5911,8 @@
                                 <span class="eng">Increased Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control forIncList" name="forIncreaseList" min="0">
+                                <input type="number" class="form-control forIncList" name="forIncreaseList"
+                                    min="0">
                             </div>
                         </div>
                     </div>
@@ -5926,7 +5928,8 @@
                                 </select>
                             </div>
                             <div class="col-md-9" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control forAmount" name="forAmount" min="0">
+                                <input type="number" class="form-control forAmount" name="forAmount" min="0"
+                                    required>
                             </div>
                         </div>
                     </div>
@@ -5936,7 +5939,8 @@
                                 </span>
                                 <span class="eng">Appointed Employees </span></label>
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control forPermitList" name="forPermitList" min="0">
+                                <input type="number" class="form-control forPermitList" name="forPermitList"
+                                    min="0">
                             </div>
 
                         </div>
@@ -5944,10 +5948,9 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary addProposalEmp">Save Changes</button>
+                    <button class="btn btn-primary addProposalEmp">Save Changes</button>
                 </div>
-            </div>
-
+            </form>
         </div>
     </div>
     {{-- share holder information --}}

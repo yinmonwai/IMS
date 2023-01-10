@@ -43,51 +43,52 @@ class ProposalController extends Controller
 
     public function addEmployee(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'position' => 'required',
+        $request->validate([
+            'position' => [
+                'required',
+                'exists:positions,id',
+                function ($attribute, $value, $fail) {
+                    $count = ProposalEmployee::where('position_id', $value)
+                        ->where('user_id', Auth::user()->id)->count();
+                    if ($count) {
+                        $fail('Position already exist');
+                    }
+                },
+            ],
+            'Qty.*' => 'required|integer|min:1',
+            'Amount.*' => 'required|integer|min:1',
+            'Currency.*' => 'required|exists:currencies,id',
+            'PermitList.*' => 'sometimes|integer|min:0',
+            'IncreaseList.*' => 'sometimes|integer|min:0',
         ]);
-        $proposal = ProposalEmployee::where('position_id', $request->position)
-            ->where('user_id', Auth::user()->id)->count();
-        $error = 'Position already exist';
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => '400',
-                'errors' => $validator->getMessageBag(),
-            ]);
-        } elseif ($proposal > 0) {
-            return response()->json([
-                'status' => '300',
-                'errors' => $error,
-            ]);
-        } else {
-            $j = 2;
-            for ($i = 1; $i <= 2; $i++) {
-                $employee = ProposalEmployee::create([
-                    'user_id' => Auth::user()->id,
-                    'profile_id' => Auth::user()->profile->id,
-                    'labourType_id' => $j,
-                    'position_id' => $request->position,
-                    'currency_id' => $request->Currency[$i],
-                    'quantity' => $request->Qty[$i],
-                    'amount' => $request->Amount[$i],
-                    'PermittedList' => $request->PermitList[$i],
-                ]);
-                $increaseEmployee = LabourIncreaseOpening::create([
-                    'user_id' => Auth::user()->id,
-                    'profile_id' => Auth::user()->profile->id,
-                    'labourType_id' => $j,
-                    'position_id' => $request->position,
-                    'quantity' => $request->IncreaseList[$i],
-                    'finish' => 'yes',
-                ]);
-                $j--;
-            }
 
-            return response()->json([
-                'status' => 200,
-                'message' => 'Employee Added Already',
+        $j = 2;
+        for ($i = 1; $i <= 2; $i++) {
+            $employee = ProposalEmployee::create([
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+                'labourType_id' => $j,
+                'position_id' => $request->position,
+                'currency_id' => $request->Currency[$i],
+                'quantity' => $request->Qty[$i],
+                'amount' => $request->Amount[$i],
+                'PermittedList' => $request->PermitList[$i],
             ]);
+            $increaseEmployee = LabourIncreaseOpening::create([
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+                'labourType_id' => $j,
+                'position_id' => $request->position,
+                'quantity' => $request->IncreaseList[$i],
+                'finish' => 'yes',
+            ]);
+            $j--;
         }
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Employee Added Already',
+        ]);
     }
 
     public function fetchEmployee()

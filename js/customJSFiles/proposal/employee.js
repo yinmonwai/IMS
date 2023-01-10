@@ -181,112 +181,80 @@ $(document).ready(function () {
     });
 
     // investor add
-    $(".addProposalEmp").click(function (e) {
-        $(".addProposalEmp").attr("disabled", true);
+    $(document).on("submit", "#emp_list form", function (e) {
         e.preventDefault();
-        var mmPermitList = parseInt($(".mmPermitList").val());
-        var forPermitList = parseInt($(".forPermitList").val());
-        var mmIncList = parseInt($(".mmIncList").val());
-        var forIncList = parseInt($(".forIncList").val());
-        var mmQty = parseInt($(".mmQty").val());
-        var forQty = parseInt($(".forQty").val());
-        var mmAmount = parseInt($(".mmAmount").val());
-        var forAmount = parseInt($(".forAmount").val());
 
-        if (isNaN(mmAmount) == true) {
-            mmAmount = 0;
-        }
-        if (isNaN(forAmount) == true) {
-            forAmount = 0;
-        }
-        if (isNaN(mmPermitList) == true) {
-            mmPermitList = 0;
-        }
-        if (isNaN(forPermitList) == true) {
-            forPermitList = 0;
-        }
-        if (isNaN(mmIncList) == true) {
-            mmIncList = 0;
-        }
-        if (isNaN(forIncList) == true) {
-            forIncList = 0;
-        }
-        if (isNaN(mmQty) == true) {
-            mmQty = 0;
-        }
-        if (isNaN(forQty) == true) {
-            forQty = 0;
-        }
+        var mmPermitList = parseInt($(".mmPermitList").val()) || 0;
+        var forPermitList = parseInt($(".forPermitList").val()) || 0;
+        var mmIncList = parseInt($(".mmIncList").val()) || 0;
+        var forIncList = parseInt($(".forIncList").val()) || 0;
+        var mmQty = parseInt($(".mmQty").val()) || 0;
+        var forQty = parseInt($(".forQty").val()) || 0;
+        var mmAmount = parseInt($(".mmAmount").val()) || 0;
+        var forAmount = parseInt($(".forAmount").val()) || 0;
+
         if (
             forQty + forIncList < forPermitList ||
             mmQty + mmIncList < mmPermitList
         ) {
-            $("#error").html("");
-            $("#error").addClass(
-                "alert alert-danger alert-dismissible fade show"
+            $("#error").html(
+                '<ul class="alert alert-danger alert-dismissible fade show"><li> Permitted List cannot be greater than Original List</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></ul>'
             );
-            $("#error").append(
-                '<li> Permitted List cannot be greater than Original List</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
-            );
-        } else {
-            var data = {
-                position: $(".position").val(),
-                "Qty[1]": mmQty,
-                "Currency[1]": $(".mmCurrency").val(),
-                "Amount[1]": mmAmount,
-                "PermitList[1]": mmPermitList,
-                "Qty[2]": forQty,
-                "Currency[2]": $(".forCurrency").val(),
-                "Amount[2]": forAmount,
-                "PermitList[2]": forPermitList,
-                "IncreaseList[1]": mmIncList,
-                "IncreaseList[2]": forIncList,
-            };
-            // console.log(data);
-            $.ajaxSetup({
-                headers: {
-                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
-                        "content"
-                    ),
-                },
-            });
-            $.ajax({
-                type: "post",
-                url: empAdd,
-                data: data,
-                dataType: "json",
-                success: function (response) {
-                    $(".addProposalEmp").attr("disabled", null);
-                    if (response.status == 400) {
-                        let value = '<ul class="alert alert-danger">';
-                        $.each(
-                            response.errors,
-                            (key, err_values) =>
-                                (value += "<li>" + err_values + "</li>")
-                        );
-                        value +=
-                            '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
-                        $("#error").html(value);
-                    } else if (response.status == 300) {
-                        let value = '<ul class="alert alert-danger">';
-                        value += "<li>" + response.errors + "</li>";
-                        value +=
-                            '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
-                        $("#error").html(value);
-                    } else {
-                        $("#error").html("");
-                        alert(response.message);
-                        $("#emp_list").modal("hide");
-                        $("#emp_list").find("input").val("");
-                        $("#employeeposition").val("");
-                        fetchEmployee();
-                    }
-                },
-                error: function (response) {
-                    $(".addProposalEmp").attr("disabled", null);
-                    console.log(response);
-                },
-            });
+            return;
         }
+
+        var data = {
+            position: $(".position").val(),
+            "Qty[1]": mmQty,
+            "Currency[1]": $(".mmCurrency").val(),
+            "Amount[1]": mmAmount,
+            "PermitList[1]": mmPermitList,
+            "Qty[2]": forQty,
+            "Currency[2]": $(".forCurrency").val(),
+            "Amount[2]": forAmount,
+            "PermitList[2]": forPermitList,
+            "IncreaseList[1]": mmIncList,
+            "IncreaseList[2]": forIncList,
+        };
+        // console.log(data);
+        $.ajaxSetup({
+            headers: {
+                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+
+        $(".addProposalEmp").prop("disabled", true);
+        $.ajax({
+            type: "post",
+            url: empAdd,
+            data: data,
+            dataType: "json",
+            success: function (response) {
+                alert(response.message);
+                $("#emp_list").modal("hide");
+                $("#emp_list").find("input").val("");
+                $("#employeeposition").val("");
+                fetchEmployee();
+            },
+            error(res) {
+                let value = '<ul class="alert alert-danger alert-dismissible">';
+                $.each(
+                    res.responseJSON.errors,
+                    (key, [err_values]) =>
+                        (value += "<li>" + err_values + "</li>")
+                );
+                value +=
+                    '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button></ul>';
+                $("#error").html(value);
+            },
+            complete() {
+                $(".addProposalEmp").prop("disabled", false);
+            },
+        });
+    });
+
+    $("#emp_list").on("hidden.bs.modal", function () {
+        $(this).find("form").get(0).reset();
+        $(this).find("#error").empty();
     });
 });
