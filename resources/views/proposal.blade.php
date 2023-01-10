@@ -3678,7 +3678,7 @@
                                             Type</span></label>
                                     <select class="eng form-control PexportType" name="PexportType" autocomplete="off"
                                         onchange="ShowHideForm(this)">
-                                        <option value="0">Select</option>
+                                        <option value="">Select</option>
                                         @foreach ($formOfInvest as $val)
                                             <option value="{{ $val->id }}" class="export{{ $val->id }}"
                                                 @if ($product) @if ($product->ExportType == $val->id) selected @endif
@@ -3689,7 +3689,7 @@
 
                                     <select class="mm form-control PexportType" name="PexportType" autocomplete="off"
                                         onchange="ShowHideForm(this)">
-                                        <option value="0">Select</option>
+                                        <option value="">Select</option>
                                         @foreach ($formOfInvest as $val)
                                             <option value="{{ $val->id }}" class="export{{ $val->id }}"
                                                 @if ($product) @if ($product->ExportType == $val->id) selected @endif
@@ -4221,7 +4221,7 @@
 
                                         <select class="eng form-control SexportType" name="SexportType"
                                             autocomplete="off" onchange="ShowHideServiceForm(this)">
-                                            <option value="0">Select</option>
+                                            <option value="">Select</option>
                                             @foreach ($formOfInvest as $val)
                                                 <option value="{{ $val->id }}"
                                                     class="export{{ $val->id }}"
@@ -4232,7 +4232,7 @@
                                         </select>
                                         <select class="mm form-control SexportType" name="SexportType"
                                             autocomplete="off" onchange="ShowHideServiceForm(this)">
-                                            <option value="0">Select</option>
+                                            <option value="">Select</option>
                                             @foreach ($formOfInvest as $val)
                                                 <option value="{{ $val->id }}"
                                                     class="export{{ $val->id }}"
