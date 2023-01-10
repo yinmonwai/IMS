@@ -3224,7 +3224,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-                                
+
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -3585,7 +3585,7 @@
                                                     $avgLocal += (int) $profile->proposal_plans->$local;
                                                     $avgForeign += (int) $profile->proposal_plans->$foreign;
                                                 }
-                                                
+
                                             @endphp
 
                                             <input value="2" type="hidden">
@@ -7976,9 +7976,7 @@
                 </div>
                 <form id="addAppointedLabour" method="POST" enctype="multipart/form-data">
                     <div class="modal-body" style="height: 500px;overflow-y: auto;">
-                        <ul id="errorAppointedLabour">
-
-                        </ul>
+                        <div id="errorAppointedLabour"></div>
                         <div class="row mx-auto">
                             <div class="col-md-6">
                                 <label for="empName" class="eng">Name</label> <label for="empName"
@@ -8964,14 +8962,6 @@
                 }
             });
         });
-    </script>
-    <script>
-        $(".empCreate").click(function() {
-            $("#empSubmit").html('Save');
-            $('#appointed_list').find("input").val("");
-            $('#appointed_list').find("select").val("");
-            $('#labourAttachment').addClass('d-none');
-        })
     </script>
     <script>
         // Machine Route

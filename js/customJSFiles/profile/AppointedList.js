@@ -3,6 +3,17 @@ $(document).ready(function () {
         '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
     getAppointedEmpList();
 
+    $(".empCreate").click(function() {
+        $("#empSubmit").html('Save');
+        $('#appointed_list').find("form").get(0).reset();
+        $('#appointed_list').find("select").val("").trigger('change');
+        $('#labourAttachment').addClass('d-none');
+        $("#appointed-letter-attach").prop("required", true);
+        $("#labour-notry-attach").prop("required", true);
+        $("#passportAtt").prop("required", true);
+        $("#pledge-allegiance-attach").prop("required", true);
+    })
+
     function getAppointedEmpList() {
         let appointedListTable = "";
         $.ajax({
@@ -81,6 +92,7 @@ $(document).ready(function () {
     $(document).on("click", ".edit_appointedLabour", function (e) {
         e.preventDefault();
         var appointedLabour_id = $(this).val();
+        $('#labourAttachment').removeClass('d-none');
         $("#empSubmit").html("Update");
         $("#labourId").val($(this).val());
         $.ajax({
@@ -90,130 +102,124 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 let labour_attachment = "";
-                if (response.status == 404) {
-                    $("#success_message").html("");
-                    $("#success_message").addClass("alert alert-danger");
-                    $("#success_message").text(response.message);
-                } else {
-                    console.log(response.appointedLabour);
-                    $("#appointed-letter-attach").removeAttr("required");
-                    $("#labour-notry-attach").removeAttr("required");
-                    $("#passportAtt").removeAttr("required");
-                    $("#pledge-allegiance-attach").removeAttr("required");
 
-                    $("#empName").val(response.appointedLabour.LabourName);
-                    $("#phoneNo").val(response.appointedLabour.phone);
-                    $("#empEmail").val(response.appointedLabour.email);
-                    $("#empPassport").val(response.appointedLabour.PassportNo);
-                    $("#empDob").val(response.appointedLabour.DateOfBirth);
-                    $("#empGender").val(response.appointedLabour.gender);
-                    $("#empNationality")
-                        .select2({
-                            theme: "bootstrap-5",
-                            width: $(this).data("width")
-                                ? $(this).data("width")
-                                : $(this).hasClass("w-100")
-                                ? "100%"
-                                : "style",
-                            dropdownParent: "#appointed_list",
-                        })
-                        .val(response.appointedLabour.nationality_id)
-                        .trigger("change");
-                    $("#empWorkPermit").val(
-                        response.appointedLabour.stayExtension_id
-                    );
-                    $("#empMicFrom").val(
-                        response.appointedLabour.StartWorkingDate
-                    );
-                    $("#empMicTo").val(response.appointedLabour.EndWorkingDate);
+                $("#appointed-letter-attach").prop("required", false);
+                $("#labour-notry-attach").prop("required", false);
+                $("#passportAtt").prop("required", false);
+                $("#pledge-allegiance-attach").prop("required", false);
 
-                    $("#empMarital").val(
-                        response.appointedLabour.MartialStatus
-                    );
-                    $("#empCountry")
-                        .select2({
-                            theme: "bootstrap-5",
-                            width: $(this).data("width")
-                                ? $(this).data("width")
-                                : $(this).hasClass("w-100")
-                                ? "100%"
-                                : "style",
-                            dropdownParent: "#appointed_list",
-                        })
-                        .val(response.appointedLabour.country_id)
-                        .trigger("change");
+                $("#empName").val(response.appointedLabour.LabourName);
+                $("#phoneNo").val(response.appointedLabour.phone);
+                $("#empEmail").val(response.appointedLabour.email);
+                $("#empPassport").val(response.appointedLabour.PassportNo);
+                $("#empDob").val(response.appointedLabour.DateOfBirth);
+                $("#empGender").val(response.appointedLabour.gender);
+                $("#empNationality")
+                    .select2({
+                        theme: "bootstrap-5",
+                        width: $(this).data("width")
+                            ? $(this).data("width")
+                            : $(this).hasClass("w-100")
+                            ? "100%"
+                            : "style",
+                        dropdownParent: "#appointed_list",
+                    })
+                    .val(response.appointedLabour.nationality_id)
+                    .trigger("change");
+                $("#empWorkPermit").val(
+                    response.appointedLabour.stayExtension_id
+                );
+                $("#empMicFrom").val(
+                    response.appointedLabour.StartWorkingDate
+                );
+                $("#empMicTo").val(response.appointedLabour.EndWorkingDate);
 
-                    $("#empPosition").val(response.appointedLabour.position_id);
-                    $("#empSalary").val(response.appointedLabour.CurrentSalary);
-                    $("#empCurrency").val(response.appointedLabour.currency_id);
+                $("#empMarital").val(
+                    response.appointedLabour.MartialStatus
+                );
+                $("#empCountry")
+                    .select2({
+                        theme: "bootstrap-5",
+                        width: $(this).data("width")
+                            ? $(this).data("width")
+                            : $(this).hasClass("w-100")
+                            ? "100%"
+                            : "style",
+                        dropdownParent: "#appointed_list",
+                    })
+                    .val(response.appointedLabour.country_id)
+                    .trigger("change");
 
-                    $("#empLocalAddress").val(
-                        response.appointedLabour.LocalAddress
-                    );
-                    $("#empForeignAddress").val(
-                        response.appointedLabour.ForeignAddress
-                    );
+                $("#empPosition").val(response.appointedLabour.position_id);
+                $("#empSalary").val(response.appointedLabour.CurrentSalary);
+                $("#empCurrency").val(response.appointedLabour.currency_id);
 
-                    $("#empApprovalLetter").val(
-                        response.appointedLabour.LocalAddress
-                    );
-                    $("#comission-approval-date").val(
-                        response.appointedLabour.ApproveDate
-                    );
+                $("#empLocalAddress").val(
+                    response.appointedLabour.LocalAddress
+                );
+                $("#empForeignAddress").val(
+                    response.appointedLabour.ForeignAddress
+                );
 
-                    $("#empStayExtension").val(
-                        response.appointedLabour.StayExtensionTime
-                    );
+                $("#empApprovalLetter").val(
+                    response.appointedLabour.LocalAddress
+                );
+                $("#comission-approval-date").val(
+                    response.appointedLabour.ApproveDate
+                );
 
-                    labour_attachment = `<div class="border p-3">
-                                                <div class="row">
-                                                    <div class="col-6">
-                                                        <div class="row">
-                                                            <div class="col-md-9">
-                                                                <label for="">MIC မှ ခန့်အပ်စာ</label>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <a href="public${response.appointedLabour.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>             
-                                                            </div>
+                $("#empStayExtension").val(
+                    response.appointedLabour.StayExtensionTime
+                );
+
+                labour_attachment = `<div class="border p-3">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <div class="row">
+                                                        <div class="col-md-9">
+                                                            <label for="">MIC မှ ခန့်အပ်စာ</label>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <div class="row">
-                                                            <div class="col-md-9">
-                                                                <label for="">ဝန်ထမ်းဓာတ်ပုံ</label>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <a href="public${response.appointedLabour.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>             
-                                                            </div>
+                                                        <div class="col-md-3">
+                                                            <a href="public${response.appointedLabour.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="row mt-3">
-                                                    <div class="col-6">
-                                                        <div class="row">
-                                                            <div class="col-md-9">
-                                                                <label for="">နိုင်ငံကူးလက်မှတ် မိတ္တူ </label>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <a href="public${response.appointedLabour.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>             
-                                                            </div>
+                                                <div class="col-6">
+                                                    <div class="row">
+                                                        <div class="col-md-9">
+                                                            <label for="">ဝန်ထမ်းဓာတ်ပုံ</label>
                                                         </div>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <div class="row">
-                                                            <div class="col-md-9">
-                                                                <label for="">ကတိဝန်ခံချက်</label>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <a href="public${response.appointedLabour.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>             
-                                                            </div>
+                                                        <div class="col-md-3">
+                                                            <a href="public${response.appointedLabour.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                </div>`;
-                    $("#labourAttachment").html("");
-                    $("#labourAttachment").append(labour_attachment);
-                }
+                                            </div>
+                                            <div class="row mt-3">
+                                                <div class="col-6">
+                                                    <div class="row">
+                                                        <div class="col-md-9">
+                                                            <label for="">နိုင်ငံကူးလက်မှတ် မိတ္တူ </label>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <a href="public${response.appointedLabour.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="row">
+                                                        <div class="col-md-9">
+                                                            <label for="">ကတိဝန်ခံချက်</label>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <a href="public${response.appointedLabour.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            </div>`;
+                $("#labourAttachment").html("");
+                $("#labourAttachment").append(labour_attachment);
             },
         });
     });
@@ -235,23 +241,17 @@ $(document).ready(function () {
             contentType: false,
             processData: false,
             success: function (response) {
-                console.log("data ", response);
                 $("#empSubmit").attr("disabled", null);
                 if (response.status == 400) {
-                    $("#errorAppointedLabour").html("");
-                    $("#errorAppointedLabour").addClass("alert alert-danger");
+                    $("#errorAppointedLabour").html('<ul class="alert alert-danger"></ul>');
                     $.each(response.errors, function (key, err_values) {
-                        $("#errorAppointedLabour").append(
-                            "<li>" +
-                                err_values +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        $("#errorAppointedLabour ul").append(
+                            "<li>" + err_values + '</li>'
                         );
                     });
+                    $("#errorAppointedLabour ul").append('<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>')
                 } else {
                     $("#errorAppointedLabour").html("");
-                    $("#errorAppointedLabour").removeClass(
-                        "alert alert-danger"
-                    );
                     $("#appointed_list").modal("hide");
                     getAppointedEmpList();
                     alert(response.message);
