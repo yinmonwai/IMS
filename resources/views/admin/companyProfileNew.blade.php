@@ -1334,14 +1334,14 @@
                                                 </span><span class="eng">Total Investment Amount (In Million)</span>
                                             </label>
 
-                                            <input type="text" class="form-control mt-2" min="0"
+                                            <input type="text" class="form-control mt-2" min="0" disabled
                                                 name="TotalInvestmentAmount"
                                                 value="{{ $profile->capital?->TotalInvestmentAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="total_currency_id"
+                                        <select class="form-control mt-2" name="total_currency_id" disabled
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
@@ -1360,14 +1360,14 @@
                                                 </span><span class="eng">Foreign Capital Amount (In Million)</span>
                                             </label>
 
-                                            <input type="text" class="form-control mt-2" min="0"
+                                            <input type="text" class="form-control mt-2" min="0" disabled
                                                 name="ForeignCapitalAmount"
                                                 value="{{ $profile->capital?->ForeignCapitalAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="foreign_currency_id"
+                                        <select class="form-control mt-2" name="foreign_currency_id" disabled
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
@@ -1385,14 +1385,14 @@
                                                 </span><span class="eng">Local Capital Amount (In Million)</span>
                                             </label>
 
-                                            <input type="text" class="form-control mt-2" min="0"
+                                            <input type="text" class="form-control mt-2" min="0" disabled
                                                 name="LocalCapitalAmount"
                                                 value="{{ $profile->capital?->LocalCapitalAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="local_currency_id"
+                                        <select class="form-control mt-2" name="local_currency_id" disabled
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
