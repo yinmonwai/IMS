@@ -3224,7 +3224,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-                                
+
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -3585,7 +3585,7 @@
                                                     $avgLocal += (int) $profile->proposal_plans->$local;
                                                     $avgForeign += (int) $profile->proposal_plans->$foreign;
                                                 }
-                                                
+
                                             @endphp
 
                                             <input value="2" type="hidden">
@@ -7255,9 +7255,7 @@
                         <input id="product_id" type="hidden" name="product_id">
                         <input id="service_type" type="hidden" name="service_type">
                         <input id="service_currency_id" type="hidden" name="service_currency_id">
-                        <ul id="errorService">
-
-                        </ul>
+                        <div id="errorService"></div>
                         <div class="row mt-2">
 
                             <div class="col-md-6">

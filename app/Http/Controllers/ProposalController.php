@@ -23,6 +23,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class ProposalController extends Controller
@@ -724,31 +725,15 @@ class ProposalController extends Controller
     // Add Proposal Product and Service
     public function addProposalProduct(Request $request)
     {
-        // return $request->all();
-        // $validator = Validator::make($request->all(), [
-        //     'Description' => 'required',
-        //     'proposalHsCode_id' => 'required',
-        //     'Brand' => 'required',
-        // ]);
-
-        // if ($validator->fails()) {
-        //     return response()->json([
-        //         'status' => 400,
-        //         'errors' => $validator->errors()->all(),
-        //     ]);
-        // }
-        $validator = Validator::make($request->all(), [
+        $product_types = ['product_foreign', 'product_local'];
+        $is_product = array_search($request->product_type, $product_types) !== false;
+        $request->validate([
             'Description' => 'required',
-            'proposalHsCode_id' => 'required',
-            'Brand' => 'required',
+            ...($is_product ? [
+                'proposalHsCode_id' => 'required',
+                'Brand' => 'required',
+            ] : [])
         ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'message' => $validator->errors()->all(),
-            ]);
-        }
 
         $product = SpecificProduct::create([
             'user_id' => Auth::user()->id,
