@@ -1024,7 +1024,7 @@
                                                                 @foreach ($affiliate as $result)
                                                                     <tr>
                                                                         <td>{{ $result->name }}</td>
-                                                                        <td>{{ $result->country->CountryName }}</td>
+                                                                        <td>{{ $result->country?->CountryName }}</td>
                                                                     </tr>
                                                                 @endforeach
 
@@ -1336,7 +1336,7 @@
 
                                             <input type="text" class="form-control mt-2" min="0"
                                                 name="TotalInvestmentAmount"
-                                                value="{{ $profile->capital->TotalInvestmentAmount }}"
+                                                value="{{ $profile->capital?->TotalInvestmentAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
@@ -1345,7 +1345,7 @@
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital?->total_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1362,7 +1362,7 @@
 
                                             <input type="text" class="form-control mt-2" min="0"
                                                 name="ForeignCapitalAmount"
-                                                value="{{ $profile->capital->ForeignCapitalAmount }}"
+                                                value="{{ $profile->capital?->ForeignCapitalAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
@@ -1371,7 +1371,7 @@
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital?->foreign_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1387,7 +1387,7 @@
 
                                             <input type="text" class="form-control mt-2" min="0"
                                                 name="LocalCapitalAmount"
-                                                value="{{ $profile->capital->LocalCapitalAmount }}"
+                                                value="{{ $profile->capital?->LocalCapitalAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
@@ -1396,7 +1396,7 @@
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital?->local_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1443,7 +1443,7 @@
                                                 <td class="d-flex">
                                                     <input type="number" name="cashLocal" class="form-control me-2"
                                                         step="any" min="0"
-                                                        value="{{ $profile->capital->cashLocal }}" disabled>
+                                                        value="{{ $profile->capital?->cashLocal }}" disabled>
                                                     <select class="form-control currencyCapital"
                                                         style="width: 30%"disabled>
                                                         @foreach ($currencies as $currency)
@@ -1457,7 +1457,7 @@
                                                     <div class="d-flex">
                                                         <input type="number" name="cashForeign"
                                                             class="form-control me-2" step="any" min="0"
-                                                            value="{{ $profile->capital->cashForeign }}" disabled>
+                                                            value="{{ $profile->capital?->cashForeign }}" disabled>
                                                         <select class="form-control currencyCapital" style="width: 30%"
                                                             disabled>
                                                             @foreach ($currencies as $currency)
@@ -1475,7 +1475,7 @@
                                                 <td class="d-flex">
                                                     <input type="number" name="loanLocal" class="form-control me-2"
                                                         step="any" min="0"
-                                                        value="{{ $profile->capital->loanLocal }}" disabled>
+                                                        value="{{ $profile->capital?->loanLocal }}" disabled>
                                                     <select class="form-control currencyCapital" style="width: 30%"
                                                         disabled>
                                                         @foreach ($currencies as $currency)
@@ -1489,7 +1489,7 @@
                                                     <div class="d-flex">
                                                         <input type="number" name="loanForeign"
                                                             class="form-control me-2" step="any" min="0"
-                                                            value="{{ $profile->capital->loanForeign }}" disabled>
+                                                            value="{{ $profile->capital?->loanForeign }}" disabled>
                                                         <select class="form-control currencyCapital" style="width: 30%"
                                                             disabled>
                                                             @foreach ($currencies as $currency)
@@ -1530,46 +1530,46 @@
                                         <tbody>
                                             <tr>
                                                 <td> ငွေသား </td>
-                                                <td>{{ $profile->capital->cashMMK }}</td>
-                                                <td>{{ $profile->capital->cashUSD }}</td>
+                                                <td>{{ $profile->capital?->cashMMK }}</td>
+                                                <td>{{ $profile->capital?->cashUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
-                                                <td>{{ $profile->capital->machineMMK }}</td>
-                                                <td>{{ $profile->capital->machineUSD }}</td>
+                                                <td>{{ $profile->capital?->machineMMK }}</td>
+                                                <td>{{ $profile->capital?->machineUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> ကုန်ကြမ်းပစ္စည်းများ</td>
-                                                <td>{{ $profile->capital->rawMMK }}</td>
-                                                <td>{{ $profile->capital->rawUSD }}</td>
+                                                <td>{{ $profile->capital?->rawMMK }}</td>
+                                                <td>{{ $profile->capital?->rawUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
-                                                <td>{{ $profile->capital->constructionMMK }}</td>
-                                                <td>{{ $profile->capital->constructionUSD }}</td>
+                                                <td>{{ $profile->capital?->constructionMMK }}</td>
+                                                <td>{{ $profile->capital?->constructionUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> စက်တပ်ယာဉ်များ </td>
-                                                <td>{{ $profile->capital->vehicleMMK }}</td>
-                                                <td>{{ $profile->capital->vehicleUSD }}</td>
+                                                <td>{{ $profile->capital?->vehicleMMK }}</td>
+                                                <td>{{ $profile->capital?->vehicleUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
-                                                <td>{{ $profile->capital->buildingMMK }}</td>
-                                                <td>{{ $profile->capital->buildingUSD }}</td>
+                                                <td>{{ $profile->capital?->buildingMMK }}</td>
+                                                <td>{{ $profile->capital?->buildingUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
-                                                <td>{{ $profile->capital->furnitureMMK }}</td>
-                                                <td>{{ $profile->capital->furnitureUSD }}</td>
+                                                <td>{{ $profile->capital?->furnitureMMK }}</td>
+                                                <td>{{ $profile->capital?->furnitureUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊
                                                     မူပိုင်ခွင့်
                                                     စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                                     (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
-                                                <td>{{ $profile->capital->intellectualUSD }}</td>
-                                                <td>{{ $profile->capital->intellectualMMK }}</td>
+                                                <td>{{ $profile->capital?->intellectualUSD }}</td>
+                                                <td>{{ $profile->capital?->intellectualMMK }}</td>
                                                 </td>
                                             </tr>
                                             @if ($profile->other_capital != null)
@@ -1583,8 +1583,8 @@
                                             @endif
                                             <tr>
                                                 <td>စုစုပေါင်းတန်ဖိုး</td>
-                                                <td>{{ $profile->capital->totalMMK }}</td>
-                                                <td>{{ $profile->capital->totalUSD }}</td>
+                                                <td>{{ $profile->capital?->totalMMK }}</td>
+                                                <td>{{ $profile->capital?->totalUSD }}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -1624,7 +1624,7 @@
                                                     <tbody>
                                                         @foreach ($profile->loan as $result)
                                                             <tr>
-                                                                <td>{{ $result->loan_type->name }}</td>
+                                                                <td>{{ $result->loan_type?->name }}</td>
                                                                 <td>{{ $result->LoanInfo }}</td>
                                                                 <td>{{ $result->LoanOrganization }}</td>
                                                                 <td>{{ $result->LoanAmount }}</td>
@@ -1633,7 +1633,7 @@
                                                                 <td>
                                                                     @if ($result->LoanAttah != null)
                                                                         <a href="{{ $result->LoanAttah }}"
-                                                                            class="btn btn-info btn-info">View</a>
+                                                                            target="_blank" class="btn btn-info btn-info">View</a>
                                                                     @else
                                                                         -
                                                                     @endif
@@ -1843,7 +1843,7 @@
                         </table> --}}
                             <div class="row p-3 mb-4" id="permitLandDiv">
                                 <label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ်</label>
-                                <textarea name="permitLand" class="form-control mt-1" disabled>{{ $profile->permit_land->LandName }}</textarea>
+                                <textarea name="permitLand" class="form-control mt-1" disabled>{{ $profile->permit_land?->LandName }}</textarea>
                             </div>
                             <label class="mb-2">အသေးစိတ်ကြည့်ရှုရန်</label>
                             <div id="landDiv" class="accordion">
@@ -2342,7 +2342,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-                                
+
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -2414,7 +2414,7 @@
                                                             $mmSalary = 0;
                                                             $mmPermit = 0;
                                                             $mmIncrease = 0;
-                                                            
+
                                                             $forTotal = 0;
                                                             $forSalary = 0;
                                                             $forPermit = 0;
@@ -2429,7 +2429,7 @@
                                                                             $local->position_id == $foreignInc->position_id)
                                                                             <tr>
                                                                                 <td>{{ $i++ }}</td>
-                                                                                <td>{{ $foreign->position->PositionName }}
+                                                                                <td>{{ $foreign->position?->PositionName }}
                                                                                 </td>
                                                                                 <td colspan="1">
                                                                                     {{ $local->quantity }}</td>
@@ -2453,7 +2453,7 @@
                                                                                 $mmSalary += intval($local->amount);
                                                                                 $mmPermit += intval($local->PermittedList);
                                                                                 $mmIncrease += intval($localInc->quantity);
-                                                                                
+
                                                                                 $forTotal += intval($foreign->quantity);
                                                                                 $forSalary += intval($foreign->amount);
                                                                                 $forPermit += intval($foreign->PermittedList);
@@ -2652,6 +2652,7 @@
                                         <th>ဝန်ထမ်းဓာတ်ပုံ</th>
                                         <th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
                                         <th>ကတိဝန်ခံချက် </th>
+                                        <th>Additional Attachments</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -2665,13 +2666,13 @@
                                             <td>{{ $result->PassportNo }}</td>
                                             <td>{{ $result->DateOfBirth }}</td>
                                             <td>{{ $result->gender == 1 ? 'Male' : 'Female' }}</td>
-                                            <td>{{ $result->nationality->NationalityName }}</td>
-                                            <td>{{ $result->stay_extension->StayExtensionMM }}</td>
+                                            <td>{{ $result->nationality?->NationalityName }}</td>
+                                            <td>{{ $result->stay_extension?->StayExtensionMM }}</td>
                                             <td>{{ $result->StartWorkingDate }}</td>
                                             <td>{{ $result->EndWorkingDate }}</td>
                                             <td>{{ $result->MartialStatus == 1 ? 'Married' : 'Unmarried' }}</td>
-                                            <td>{{ $result->country->CountryName }}</td>
-                                            <td>{{ $result->position->PositionName }}</td>
+                                            <td>{{ $result->country?->CountryName }}</td>
+                                            <td>{{ $result->position?->PositionName }}</td>
                                             <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
                                             </td>
                                             <td>{{ $result->LocalAddress }}</td>
@@ -2680,13 +2681,19 @@
                                             <td>{{ $result->ApproveDate }}</td>
                                             <td>{{ $result->StayExtensionTime }}</td>
                                             <td><a href="{{ asset('public/' . $result->MICPermitAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ asset('public/' . $result->LabourPhotoAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ asset('public/' . $result->PassportCopyAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ asset('public/' . $result->PledgeAllegianceAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
+                                            <td>
+                                                @foreach ($result->media as $m)
+                                                <a href="{{ $m->getFullUrl() }}"
+                                                    target="_blank" class="btn btn-primary">{{$m->name}}</a>
+                                                @endforeach
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -2709,7 +2716,7 @@
                                         <span class="badge bg-primary">{{ $country->CountryName }}</span>
                                     @endforeach
                                 </td>
-                                <td>{{ $product_foreign->first()?->export->ExportTypeMM }}</td>
+                                <td>{{ $product_foreign->first()?->export?->ExportTypeMM }}</td>
                             </tr>
                         </table>
                         <!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
@@ -2887,7 +2894,7 @@
 
                                         @foreach ($product_foreign as $product_foreigner)
                                             <tr>
-                                                <td>{{ $product_foreigner->Description }}/{{ $product_foreigner->hscode->code }}
+                                                <td>{{ $product_foreigner->Description }}/{{ $product_foreigner->hscode?->code }}
                                                 </td>
                                                 <td>{{ $product_foreigner->Brand }}</td>
                                                 @foreach ($yearlyProducts as $yearlyProduct)
@@ -2937,12 +2944,12 @@
                                             @foreach ($actual_products['foreign'] ?? [] as $item)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{ $item->desc }} / {{ $item->hs_code->code }}</td>
+                                                    <td>{{ $item->desc }} / {{ $item->hs_code?->code }}</td>
                                                     <td>{{ $item->brand }}</td>
                                                     <td>{{ $item->unit }}</td>
                                                     <td>{{ $item->qty }}</td>
                                                     <td>{{ $item->total }}</td>
-                                                    <td>{{ $item->currency->type }}</td>
+                                                    <td>{{ $item->currency?->type }}</td>
                                                 </tr>
                                             @endforeach
                                         </tbody>
@@ -3126,7 +3133,7 @@
                                     <tbody id="exportProduct">
                                         @foreach ($product_local as $product_locate)
                                             <tr>
-                                                <td>{{ $product_locate->Description }}/{{ $product_locate->hscode->code }}
+                                                <td>{{ $product_locate->Description }}/{{ $product_locate->hscode?->code }}
                                                 </td>
                                                 <td>{{ $product_locate->Brand }}</td>
                                                 @foreach ($yearlyProducts as $yearlyProduct)
@@ -3175,12 +3182,12 @@
                                             @foreach ($actual_products['local'] ?? [] as $item)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{ $item->desc }} / {{ $item->hs_code->code }}</td>
+                                                    <td>{{ $item->desc }} / {{ $item->hs_code?->code }}</td>
                                                     <td>{{ $item->brand }}</td>
                                                     <td>{{ $item->unit }}</td>
                                                     <td>{{ $item->qty }}</td>
                                                     <td>{{ $item->total }}</td>
-                                                    <td>{{ $item->currency->type }}</td>
+                                                    <td>{{ $item->currency?->type }}</td>
                                                 </tr>
                                             @endforeach
                                         </tbody>
@@ -3204,7 +3211,7 @@
                                             <span class="badge bg-primary">{{ $country }}</span>
                                         @endforeach
                                     </td>
-                                    <td>{{ $service_foreign->first()?->export->ExportTypeMM }}</td>
+                                    <td>{{ $service_foreign->first()?->export?->ExportTypeMM }}</td>
                                 </tr>
                             </table>
                             <div class="table-responsive" id="foreignServiceForm">
@@ -3471,7 +3478,7 @@
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
-                                                <td>{{ $item->currency->type }}</td>
+                                                <td>{{ $item->currency?->type }}</td>
                                                 <td>{{ $item->remark }}</td>
                                             </tr>
                                         @endforeach
@@ -3743,7 +3750,7 @@
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
-                                                <td>{{ $item->currency->type }}</td>
+                                                <td>{{ $item->currency?->type }}</td>
                                                 <td>{{ $item->remark }}</td>
                                             </tr>
                                         @endforeach
@@ -3764,13 +3771,13 @@
                                 <div class="row mt-3">
                                     <div class="col-md-9">
                                         <label for="">
-                                            <span class="eng">{{ $val->profile_attach_description->name }}</span>
-                                            <span class="mm">{{ $val->profile_attach_description->nameMM }}</span>
+                                            <span class="eng">{{ $val->profile_attach_description?->name }}</span>
+                                            <span class="mm">{{ $val->profile_attach_description?->nameMM }}</span>
                                         </label>
                                     </div>
                                     <div class="col-md-3">
                                         <a href="{{ asset('public/' . $val->FilePath) }}"
-                                            class="btn btn-primary ">View</a>
+                                            target="_blank" class="btn btn-primary ">View</a>
                                     </div>
                                 </div>
                             </div>
@@ -3802,8 +3809,6 @@
                                                 <div class="col-md-3">
                                                     <a href="{{ asset('public/' . $val->file_path) }}"
                                                         target="__blank" class="btn btn-primary">View</a>
-                                                    <a class="btn btn-danger @if ($profile->status == 1) d-none @endif"
-                                                        href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -3830,8 +3835,6 @@
                                                     <div class="col-md-3">
                                                         <a href="{{ asset('public/' . $val->file_path) }}"
                                                             target="__blank" class="btn btn-primary">View</a>
-                                                        <a class="btn btn-danger @if ($profile->status == 1) d-none @endif"
-                                                            href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -3859,8 +3862,6 @@
                                                     <div class="col-md-3">
                                                         <a href="{{ asset('public/' . $val->file_path) }}"
                                                             target="__blank" class="btn btn-primary">View</a>
-                                                        <a class="btn btn-danger @if ($profile->status == 1) d-none @endif"
-                                                            href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -3902,17 +3903,17 @@
             <tbody>
                 @php $i = 1; @endphp
                 @foreach ($machineTaxExempts as $val)
-                    {{-- {{ dd($val->machine_type->name)}} --}}
+                    {{-- {{ dd($val->machine_type?->name)}} --}}
                     <tr>
                         <td>{{ $i++ }}</td>
                         <td>{{ $val->Description }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
-                        {{-- <td>{{$val->machine_type->name}}</td> --}}
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
+                        {{-- <td>{{$val->machine_type?->name}}</td> --}}
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -3944,14 +3945,14 @@
                 @foreach ($machineTax as $val)
                     <tr>
                         <td>{{ $i++ }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Description }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
-                        <td>{{ $val->machine_type->name }}</td>
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
+                        <td>{{ $val->machine_type?->name }}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -3983,13 +3984,13 @@
                     <tr>
                         <td>{{ $i++ }}</td>
                         <td>{{ $val->Description }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
-                        <td>{{ $val->machine_type->name }}</td>
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
+                        <td>{{ $val->machine_type?->name }}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -4031,7 +4032,7 @@
                     <tr>
                         <td>{{ $i++ }}</td>
                         {{-- <td>{{$val->Description}}</td> --}}
-                        <td>{{ $val->Description }} <br> {{ $val->hs_code->code }}</td>
+                        <td>{{ $val->Description }} <br> {{ $val->hs_code?->code }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
@@ -4068,13 +4069,13 @@
                 @foreach ($localRaws as $val)
                     <tr>
                         <td>{{ $i++ }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Description }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -4119,7 +4120,7 @@
                                 <label>Case Officer Name:</label>
                             </div>
                             <div class="col-md-6">
-                                {{ $result->caseOfficer_name->UserName }}
+                                {{ $result->caseOfficer_name?->UserName }}
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -4133,7 +4134,7 @@
 											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-light @endif  ">
-                                    {{ $result->section->SectionName }}
+                                    {{ $result->section?->SectionName }}
                                 </span>
 
                             </div>
@@ -4173,7 +4174,7 @@
                                 <label>Case Officer Name:</label>
                             </div>
                             <div class="col-md-6">
-                                {{ $result->caseOfficer_name->UserName }}
+                                {{ $result->caseOfficer_name?->UserName }}
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -4187,7 +4188,7 @@
 											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-dark @endif  ">
-                                    {{ $result->section->SectionName }}
+                                    {{ $result->section?->SectionName }}
                                 </span>
 
                             </div>
@@ -4434,7 +4435,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>
