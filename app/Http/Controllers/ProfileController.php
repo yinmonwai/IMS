@@ -66,6 +66,7 @@ class ProfileController extends Controller
     {
         $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -611,22 +612,26 @@ class ProfileController extends Controller
 
             return redirect('/home');
         } elseif ($request->btnDraft) {
-            // dd($request->all());
-
-            // $PexportType = $request->PexportType;
             $profile->product_countries()->sync(collect($request->Pcountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'product']]));
-            // $products = SpecificProduct::where('user_id', Auth::user()->id)
-            //             ->where('product_type', 'product_foreign')
-            //             ->orWhere('product_type', 'product_local')
-            //             ->get();
+            $products = SpecificProduct::where('user_id', Auth::user()->id)
+                        ->where('product_type', 'product_foreign')
+                        ->orWhere('product_type', 'product_local')
+                        ->get();
 
-            // $SexportType = $request->SexportType;
+            foreach ($products as $key => $value) {
+                $value->update(['ExportType' => $request->PexportType]);
+            }
+
             $profile->service_countries()->sync(collect($request->Scountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'service']]));
 
-            // $services = SpecificProduct::where('user_id', Auth::user()->id)
-            //             ->where('product_type', 'service_foreign')
-            //             ->orWhere('product_type', 'service_local')
-            //             ->get();
+            $services = SpecificProduct::where('user_id', Auth::user()->id)
+                        ->where('product_type', 'service_foreign')
+                        ->orWhere('product_type', 'service_local')
+                        ->get();
+
+            foreach ($products as $key => $value) {
+                $value->update(['ExportType' => $request->SexportType]);
+            }
 
             $investorType = null;
             $phone = null;
