@@ -117,4 +117,14 @@ class Profile extends Model
     {
         return $this->hasMany(ProfileAdditionalAttachment::class, 'profile_id', 'id');
     }
+
+    public function product_countries()
+    {
+        return $this->belongsToMany(Country::class, ExportCountry::class, 'profile_id', 'country_id')->wherePivot('type', 'product');
+    }
+
+    public function service_countries()
+    {
+        return $this->belongsToMany(Country::class, ExportCountry::class, 'profile_id', 'country_id')->wherePivot('type', 'service');
+    }
 }

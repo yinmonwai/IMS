@@ -8364,9 +8364,8 @@
             /**
              * Show Selected Multiple Countires Value (Product)
              */
-            var Pcountries = [{{ $PECountryId }}];
-            $.each(Pcountries, function(i1, val1) {
-                document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
+            @json($PECountryId).forEach((id) => {
+                self[`productCountry${id}`].selected = true;
             });
 
         } else {
@@ -8388,9 +8387,8 @@
             /**
              * Show Selected Multiple Countires Value (Service)
              */
-            var Scountries = [{{ $SECountryId }}];
-            $.each(Scountries, function(i2, val2) {
-                document.getElementById(`serviceCountry${val2}`).setAttribute("selected", "");
+            @json($SECountryId).forEach((id) => {
+                self[`serviceCountry${id}`].selected = true;
             });
         } else {
             console.log("there is no service");

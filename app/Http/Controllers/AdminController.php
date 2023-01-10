@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Alert;
 use App\Models\ActualProduct;
 use App\Models\ActualService;
 use App\Models\Admin;
@@ -125,7 +124,6 @@ use App\Models\ProposalLandLease;
 use App\Models\ProposalMachineEditHistory;
 use App\Models\ProposalRawEditHistory;
 use App\Models\QuarterlyPeriodReport;
-use App\Models\RawAmendHistory;
 use App\Models\Region;
 use App\Models\Remark;
 use App\Models\RemarkAttachment;
@@ -144,12 +142,13 @@ use App\Models\StayExtension;
 use App\Models\Township;
 use App\Models\TypeofBusinessAmendHistory;
 use App\Models\YearlyProduct;
-use Auth;
 use Carbon\Carbon;
-use DB;
-use File;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminController extends Controller
 {
@@ -605,15 +604,8 @@ class AdminController extends Controller
         $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->get();
         $service_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_local')->get();
 
-        $product_countries = explode(',', $product_foreign[0]->country_id);
-        $product_countries = array_map(function ($a) {
-            return Country::find($a)->CountryName;
-        }, $product_countries);
-
-        $service_countries = explode(',', $service_foreign[0]->country_id);
-        $service_countries = array_map(function ($a) {
-            return Country::find($a)->CountryName;
-        }, $service_countries);
+        $product_countries = $profile->product_countries->unique();
+        $service_countries = $profile->service_countries->unique();
 
         //lands
         $lands = ProposalLand::where('profile_id', '=', $id)->get();
@@ -3132,7 +3124,7 @@ class AdminController extends Controller
             DB::statement("UPDATE `approved_proposal_raws` SET IsActive=0 WHERE id In (SELECT proposal_id FROM application_detail_raw_amends WHERE applicationHead_id = $id)");
 
             // replace orginal proposal item from amend history to approved proposal item
-            $amend_histories = RawAmendHistory::where('applicationHead_id', $id)
+            $amend_histories = AppDetailRawAmendHistory::where('applicationHead_id', $id)
                                 ->get();
 
             foreach ($amend_histories as $val) {

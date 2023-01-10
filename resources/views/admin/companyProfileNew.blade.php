@@ -1718,7 +1718,7 @@
                                         <div class="col-sm-12">
                                             <table class="table table-bordered text-center"  >
                                                 <thead>
-                                                    <tr>													
+                                                    <tr>
                                                         <th class="sorting" >
                                                             ပေးပို့သူအမျိုးအစား
                                                         </th>
@@ -1728,7 +1728,7 @@
                                                         <th class="sorting" >
                                                             ပမာဏ(အမေရိကန်ဒေါ်လာ)
                                                         </th>
-                                                                                            
+
                                                     </tr>
                                                 </thead>
                                                 <tbody >
@@ -2408,17 +2408,18 @@
                                                     </thead>
                                                     <tbody>
 
-                                                        @php$i = 1;
-                                                                                                                        $mmTotal = 0;
-                                                                                                                        $mmSalary = 0;
-                                                                                                                        $mmPermit = 0;
-                                                                                                                        $mmIncrease = 0;
-                                                                                                                        
-                                                                                                                        $forTotal = 0;
-                                                                                                                        $forSalary = 0;
-                                                                                                                        $forPermit = 0;
-                                                                                                                        $forIncrease = 0;
-                                                                                                                @endphp ?>
+                                                        @php
+                                                            $i = 1;
+                                                            $mmTotal = 0;
+                                                            $mmSalary = 0;
+                                                            $mmPermit = 0;
+                                                            $mmIncrease = 0;
+                                                            
+                                                            $forTotal = 0;
+                                                            $forSalary = 0;
+                                                            $forPermit = 0;
+                                                            $forIncrease = 0;
+                                                        @endphp
                                                         @foreach ($foreignEmp as $foreign)
                                                             @foreach ($localEmp as $local)
                                                                 @foreach ($foreignIncrease as $foreignInc)
@@ -2705,10 +2706,10 @@
                             <tr>
                                 <td>
                                     @foreach ($product_countries as $country)
-                                        <span class="badge bg-primary">{{ $country }}</span>
+                                        <span class="badge bg-primary">{{ $country->CountryName }}</span>
                                     @endforeach
                                 </td>
-                                <td>{{ $product_foreign[0]->export->ExportTypeMM }}</td>
+                                <td>{{ $product_foreign->first()?->export->ExportTypeMM }}</td>
                             </tr>
                         </table>
                         <!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
@@ -2728,7 +2729,7 @@
                                             <th></th>
                                             <th></th>
                                             <!-- <th><span class="eng">Export Country</span><span
-                                                            class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                                                    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
                                             <th colspan="5">First Year</th>
                                             <th colspan="5">Second Year</th>
                                             <th colspan="5">Third Year</th>
@@ -2747,7 +2748,7 @@
                                             <th><span class="eng">Brand</span><span
                                                     class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                             <!-- <th><span class="eng">Export Country</span><span
-                                                            class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                                                    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
 
                                             <!-- First Start -->
                                             <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span>
@@ -3203,8 +3204,8 @@
                                             <span class="badge bg-primary">{{ $country }}</span>
                                         @endforeach
                                     </td>
-                                    <td>{{ $service_foreign[0]->export->ExportTypeMM }}</td>
-                                    </tt>
+                                    <td>{{ $service_foreign->first()?->export->ExportTypeMM }}</td>
+                                </tr>
                             </table>
                             <div class="table-responsive" id="foreignServiceForm">
                                 <table class="table table-bordered mt-5">
@@ -4129,7 +4130,7 @@
 
                                 <span
                                     class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary 
+											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-light @endif  ">
                                     {{ $result->section->SectionName }}
@@ -4183,7 +4184,7 @@
 
                                 <span
                                     class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary 
+											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-dark @endif  ">
                                     {{ $result->section->SectionName }}
@@ -4441,7 +4442,7 @@
 
 
     <script>
-        var PexportType = {{ $product_foreign[0]->ExportType }};
+        var PexportType = {{ $product_foreign->first()?->ExportType }};
         if (PexportType == 1) {
             $('#localForm').addClass('d-none')
         } else if (PexportType == 2) {
@@ -4450,7 +4451,7 @@
             $('#localForm').addClass('d-none')
         }
 
-        var SexportType = {{ $service_foreign[0]->ExportType }};
+        var SexportType = {{ $service_foreign->first()?->ExportType }};
         if (SexportType == 1) {
             $('#localServiceForm').addClass('d-none')
         } else if (SexportType == 2) {
@@ -5041,7 +5042,7 @@
             // var fromDate = document.getElementById('landRentFrom').value;
             // var toDate = document.getElementById('landRentTo').value;
 
-            // try {			
+            // try {
             // 	var result = getDateDifference(new Date(fromDate), new Date(toDate));
             // 	var period = '';
             // 	if(result.years != 0){
@@ -5049,7 +5050,7 @@
             // 	}
             // 	if(result.months != 0){
             // 		period = period.concat(uniConvert(result.months)+'လ ');
-            // 	}				
+            // 	}
             // 	$("#leasePeriod").val(period);
 
             // } catch (e) {
@@ -5061,7 +5062,7 @@
         // 	var fromDate = document.getElementById('investmentStartDate').value;
         // 	var toDate = document.getElementById('investmentEndDate').value;
 
-        // 	try {			
+        // 	try {
         // 		var result = getDateDifference(new Date(fromDate), new Date(toDate));
         // 		var period = '';
         // 		if(result.years != 0){
@@ -5072,7 +5073,7 @@
         // 		}
         // 		if(result.days != 0){
         // 			period = period.concat(uniConvert(result.days)+'ရက်');
-        // 		}				
+        // 		}
         // 		$("#invPeriod").val(period);
 
         // 	} catch (e) {
@@ -5180,7 +5181,7 @@
 
     <script>
         $(document).ready(function() {
-            // $('.comFormOfInvest').change(function (e) { 
+            // $('.comFormOfInvest').change(function (e) {
             // 	e.preventDefault();
             // 		var select=$(this).val();
             // 	if(select == '1'){
@@ -5389,7 +5390,7 @@
 
     {{-- <script>
 		$(document).ready(function () {
-			$('.investmentDiv').change(function (e) { 
+			$('.investmentDiv').change(function (e) {
 				e.preventDefault();
 				if($(this).val()!= ''){
 					var select=$(this).val();
@@ -5399,7 +5400,7 @@
 						data: {select :select },
 						dataType: "json",
 						success: function (response) {
-								
+
 								abc ="<option class='selectBox' value='1'>" + response.data.name + "</option>";
 								$("#investDiv").html(abc);
 						}
@@ -5485,7 +5486,7 @@
 				<td><input type="text" class="form-control " min="0" name="otherUSD[]" ></td>
 				<td class="d-flex">
 					<input type="text" class="form-control " min="0" name="otherTotal[]" >
-				<button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td> 
+				<button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td>
 			</tr>
 			`);
 
@@ -5651,7 +5652,7 @@
         // 			$("#countryNaing").css({ display: "block" });
         // 		}
         // 	});
-        // 
+        //
     </script>
     <script>
         $(document).ready(function() {
