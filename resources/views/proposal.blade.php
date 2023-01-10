@@ -5433,9 +5433,8 @@
                     <input id="id" type="hidden" name="id">
                     <input id="fcode" type="hidden">
                     <input id="scode" type="hidden">
-                    <ul id="errorMachine">
-
-                    </ul>
+                    <div id="errorMachine">
+                    </div>
                     <div class="row mt-2">
                         <div class="col-md-12">
                             <label class="modallabel">
