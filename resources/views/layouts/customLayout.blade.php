@@ -43,8 +43,6 @@
     <link rel="stylesheet" href="{{ asset('fontawesome/css/all.css') }}">
     <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.5.0/sweetalert2.all.css"
-        rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.5.0/sweetalert2.all.js"></script>
     <!-- <blade ___scripts_8___/>
     <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.min.css'></link>   -->
