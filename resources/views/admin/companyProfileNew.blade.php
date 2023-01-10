@@ -353,7 +353,7 @@
                             <fieldset class="form-group">
                                 <label>မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</label>
                                 <input type="number" name="romc" class="form-control romcInput"
-                                    value="{{ $profile->romc }}" min="1" max="100"
+                                    value="{{ $profile->romc }}" min="1" max="100" disabled
                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
@@ -364,7 +364,7 @@
                             <fieldset class="form-group">
                                 <label>နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</label>
                                 <input type="number" name="rofi" class="form-control rofiInput"
-                                    value="{{ $profile->rofi }}" min="1" max="100"
+                                    value="{{ $profile->rofi }}" min="1" max="100" disabled
                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
@@ -428,7 +428,7 @@
                                 </div>
                                 <div id="inv_individual">
                                     <div class="form-check form-check-inline mt-3">
-                                        <input class="form-check-input" type="radio" name="investorRadio"
+                                        <input class="form-check-input" type="radio" name="investorRadio" disabled
                                             id="investorLocal" value="1" checked
                                             @if ($profile->investorType == 'local') checked @endif
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -438,7 +438,7 @@
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline mt-3">
-                                        <input class="form-check-input" type="radio" name="investorRadio"
+                                        <input class="form-check-input" type="radio" name="investorRadio" disabled
                                             id="investorForeign" value="0"
                                             @if ($profile->investorType == 'foreign') checked @endif
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -454,7 +454,7 @@
                                                     <span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span>
                                                     <span class="eng">Investor Name</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field"
+                                                <input type="text" class="form-control" id="individual_field" disabled
                                                     name="comInvestorName" value="{{ $profile->InvestorName }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -469,7 +469,7 @@
                                                     <span class="eng">NRC No</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="individual_field"
-                                                    name="localInvestorNRC" value="{{ $profile->NRC }}"
+                                                    name="localInvestorNRC" value="{{ $profile->NRC }}" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -481,7 +481,7 @@
                                                     <span class="eng">Fax</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="individual_field"
-                                                    name="investor_individual_local_fax"
+                                                    name="investor_individual_local_fax" disabled
                                                     value="{{ $profile->investor_individual_local_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -493,7 +493,7 @@
                                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
                                                     <span class="eng">Email Address</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field"
+                                                <input type="text" class="form-control" id="individual_field" disabled
                                                     name="emailLocal" value="{{ $profile->emailAddress }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -506,7 +506,7 @@
                                                     <span class="eng">Phone No</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="individual_field"
-                                                    name="phoneNoLocal" value="{{ $profile->phoneNo }}"
+                                                    name="phoneNoLocal" value="{{ $profile->phoneNo }}" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -520,7 +520,7 @@
                                                         <span class="eng">Passport No</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="investorPassport" value="{{ $profile->InvestorPassport }}"
+                                                        name="investorPassport" value="{{ $profile->InvestorPassport }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -531,7 +531,7 @@
                                                         <span class="eng">Nationality</span>
                                                     </label>
                                                     <select name="investorNationality" id="individual_field"
-                                                        class="form-control search individual_field"
+                                                        class="form-control search individual_field" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                         <option value="">Select</option>
                                                         @foreach ($nationality as $result)
@@ -550,7 +550,7 @@
                                                         <span class="eng">Fax</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="investor_individual_foreign_fax"
+                                                        name="investor_individual_foreign_fax" disabled
                                                         value="{{ $profile->investor_individual_foreign_fax }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -562,7 +562,7 @@
                                                         <span class="eng">Emial Address</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="emailForeign" value="{{ $profile->emailAddress }}"
+                                                        name="emailForeign" value="{{ $profile->emailAddress }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -573,7 +573,7 @@
                                                         <span class="eng">Phone No</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="phoneNoForeign" value="{{ $profile->phoneNo }}"
+                                                        name="phoneNoForeign" value="{{ $profile->phoneNo }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -586,7 +586,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" id="individual_field" name="comIncorporateAddress"
+                                                <textarea class="form-control" id="individual_field" name="comIncorporateAddress" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
                                             </fieldset>
                                         </div>
@@ -599,7 +599,7 @@
                                             </label>
                                             <b class="text-danger">*</b>
                                             <br />
-                                            <textarea class="form-control" id="individual_field" name="comLocalAddress"
+                                            <textarea class="form-control" id="individual_field" name="comLocalAddress" disabled
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
                                         </fieldset>
                                     </div>
@@ -612,7 +612,7 @@
                                                     <span class="mm">ကုမ္ပဏီအမည်</span>
                                                     <span class="eng">Company Name</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_name"
                                                     value="{{ $profile->investor_company_name }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -624,7 +624,7 @@
                                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                                                     <span class="eng">Company Registration No</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_registration_no"
                                                     value="{{ $profile->investor_company_registration_no }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -636,7 +636,7 @@
                                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
                                                     <span class="eng">Company Registration Date</span>
                                                 </label>
-                                                <input type="date" id="company_field" class="form-control"
+                                                <input type="date" id="company_field" class="form-control" disabled
                                                     name="investor_company_registration_date"
                                                     value="{{ $profile->investor_company_registration_date }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -648,7 +648,7 @@
                                                     <span class="mm">နိုင်ငံ</span>
                                                     <span class="eng">Country</span>
                                                 </label>
-                                                <select name="investor_company_country_id"
+                                                <select name="investor_company_country_id" disabled
                                                     class="form-control company_field search"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                     <option value="">Select</option>
@@ -667,7 +667,7 @@
                                                     <span class="mm">ဖုန်း</span>
                                                     <span class="eng">Phone/span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_phone"
                                                     value="{{ $profile->investor_company_phone }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -679,7 +679,7 @@
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="eng">Fax</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_fax"
                                                     value="{{ $profile->investor_company_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -691,7 +691,7 @@
                                                     <span class="mm">အီးမေးလ်</span>
                                                     <span class="eng">Email</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_email"
                                                     value="{{ $profile->investor_company_email }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -705,7 +705,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" id="company_field" name="investor_company_address"
+                                                <textarea class="form-control" id="company_field" name="investor_company_address" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
                                             </fieldset>
                                         </div>
@@ -720,7 +720,7 @@
                                                     <span class="eng">Government Department Name</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="government_field"
-                                                    name="investor_gov_department_name"
+                                                    name="investor_gov_department_name" disabled
                                                     value="{{ $profile->investor_gov_department_name }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -732,7 +732,7 @@
                                                     <span class="eng">Ministry Name</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="government_field"
-                                                    name="investor_gov_ministry_name"
+                                                    name="investor_gov_ministry_name" disabled
                                                     value="{{ $profile->investor_gov_ministry_name }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -743,7 +743,7 @@
                                                     <span class="mm">ဖုန်း</span>
                                                     <span class="eng">Phone/span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
+                                                <input type="text" class="form-control" id="government_field" disabled
                                                     name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -754,7 +754,7 @@
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="eng">Fax</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
+                                                <input type="text" class="form-control" id="government_field" disabled
                                                     name="investor_gov_fax" value="{{ $profile->investor_gov_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -765,7 +765,7 @@
                                                     <span class="mm">အီးမေးလ်</span>
                                                     <span class="eng">Email</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
+                                                <input type="text" class="form-control" id="government_field" disabled
                                                     name="investor_gov_email" value="{{ $profile->investor_gov_email }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -778,7 +778,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" id="government_field" name="investor_gov_address"
+                                                <textarea class="form-control" id="government_field" name="investor_gov_address" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
                                             </fieldset>
                                         </div>
@@ -792,14 +792,14 @@
                                 </p>
 
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentYes"
+                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentYes" disabled
                                         value="1"
                                         {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }}
                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                     <label class="form-check-label" for="parentYes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentNo"
+                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentNo" disabled
                                         value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }}
                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                     <label class="form-check-label" for="parentNo">No</label>
@@ -812,7 +812,7 @@
                                                     <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
                                                     <span class="eng">Organization Type</span>
                                                 </label>
-                                                <select class="form-control parentType" name="parentType"
+                                                <select class="form-control parentType" name="parentType" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                     <option value="Company"
                                                         {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
@@ -834,7 +834,7 @@
                                                         <span class="mm">ကုမ္ပဏီအမည်</span>
                                                         <span class="eng">Company Name</span>
                                                     </label>
-                                                    <input type="text" id="parentCompanyName" class="form-control"
+                                                    <input type="text" id="parentCompanyName" class="form-control" disabled
                                                         name="parentCompanyName"
                                                         value="{{ $profile->ParentCompanyName }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -847,7 +847,7 @@
                                                         <span class="eng">Company Registration No</span>
                                                     </label>
                                                     <input type="text" id="ParentRegistrationNo" class="form-control"
-                                                        name="ParentRegistrationNo"
+                                                        name="ParentRegistrationNo" disabled
                                                         value="{{ $profile->ParentRegistrationNo }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -859,7 +859,7 @@
                                                         <span class="eng">Company Registration Date</span>
                                                     </label>
                                                     <input type="date" id="company_field" class="form-control"
-                                                        name="parent_company_registration_date"
+                                                        name="parent_company_registration_date" disabled
                                                         value="{{ $profile->parent_company_registration_date }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -870,7 +870,7 @@
                                                         <span class="mm">နိုင်ငံ</span>
                                                         <span class="eng">Country</span>
                                                     </label>
-                                                    <select name="parentCountry"
+                                                    <select name="parentCountry" disabled
                                                         class="form-control parent_company_country parentCountry search"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                         <option value="">Select</option>
@@ -890,7 +890,7 @@
                                                         <span class="eng">Phone/span>
                                                     </label>
                                                     <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_phone"
+                                                        name="parent_company_phone" disabled
                                                         value="{{ $profile->parent_company_phone }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -902,7 +902,7 @@
                                                         <span class="eng">Fax</span>
                                                     </label>
                                                     <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_fax"
+                                                        name="parent_company_fax" disabled
                                                         value="{{ $profile->parent_company_fax }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -914,7 +914,7 @@
                                                         <span class="eng">Email</span>
                                                     </label>
                                                     <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_email"
+                                                        name="parent_company_email" disabled
                                                         value="{{ $profile->parent_company_email }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -930,7 +930,7 @@
                                                         <span class="eng">Government Department Name</span>
                                                     </label>
                                                     <input type="text" class="form-control" id="parentGovName"
-                                                        name="parentGovName" value="{{ $profile->ParentGovName }}"
+                                                        name="parentGovName" value="{{ $profile->ParentGovName }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -941,7 +941,7 @@
                                                         <span class="eng">Ministry Name</span>
                                                     </label>
                                                     <input type="text" class="form-control" id="government_field"
-                                                        name="parent_gov_ministry_name"
+                                                        name="parent_gov_ministry_name" disabled
                                                         value="{{ $profile->parent_gov_ministry_name }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -952,7 +952,7 @@
                                                         <span class="mm">ဖုန်း</span>
                                                         <span class="eng">Phone/span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field"
+                                                    <input type="text" class="form-control" id="government_field" disabled
                                                         name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -963,7 +963,7 @@
                                                         <span class="mm">ဖက်စ်</span>
                                                         <span class="eng">Fax</span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field"
+                                                    <input type="text" class="form-control" id="government_field" disabled
                                                         name="parent_gov_fax" value="{{ $profile->parent_gov_fax }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -974,7 +974,7 @@
                                                         <span class="mm">အီးမေးလ်</span>
                                                         <span class="eng">Email</span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field"
+                                                    <input type="text" class="form-control" id="government_field" disabled
                                                         name="parent_gov_email" value="{{ $profile->parent_gov_email }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -990,7 +990,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" name="parentAddress" {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
+                                                <textarea class="form-control" disabled name="parentAddress" {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
