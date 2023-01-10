@@ -225,70 +225,23 @@ class ProfileController extends Controller
             'ParentRegistrationNo' => null,
             'ParentGovName' => null,
         ]);
+
+        $profile->product_countries()->sync(collect($request->Pcountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'product']]));
+        SpecificProduct::where('user_id', Auth::user()->id)
+                    ->whereIn('product_type', ['product_foreign', 'product_local'])
+                    ->update(['ExportType' => $request->PexportType]);
+
+        $profile->service_countries()->sync(collect($request->Scountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'service']]));
+
+        SpecificProduct::where('user_id', Auth::user()->id)
+                    ->whereIn('product_type', ['service_foreign', 'service_local'])
+                    ->update(['ExportType' => $request->SexportType]);
+
         if ($request->btnApprove) {
-            $profile = Profile::where('user_id', Auth::user()->id)->first();
             $proposalEmp = ProposalEmployee::where('profile_id', $profile->id)->groupBy('labourType_id')->where('labourType_id', 1)->sum('PermittedList');
             $appointedLabour = AppointedLabourOpening::where('profile_id', $profile->id)->count();
             if ($proposalEmp != $appointedLabour) {
                 return redirect('profile')->with('error', 'Appointed List Must be equal to Foregin Technician List');
-            }
-
-            // dd($request->all());
-
-            $PexportType = null;
-            $Pcountry = null;
-
-            $PexportType = $request->PexportType;
-            if ($request->Pcountry) {
-                $Pcountry = $request->Pcountry;
-                foreach ($Pcountry as $key => $value) {
-                    ExportCountry::create([
-                        'country_id' => $value,
-                        'user_id' => auth()->user()->id,
-                        'profile_id' => auth()->user()->profile->id,
-                    ]);
-                }
-                $Pcountry = implode(',', $Pcountry);
-            }
-
-            $products = SpecificProduct::where('user_id', Auth::user()->id)
-                ->where('product_type', 'product_foreign')
-                ->orWhere('product_type', 'product_local')
-                ->get();
-
-            foreach ($products as $key => $value) {
-                $value->update([
-                    'ExportType' => $PexportType,
-                    'country_id' => $Pcountry,
-                ]);
-            }
-
-            $SexportType = null;
-            $Scountry = null;
-
-            $SexportType = $request->SexportType;
-            if ($request->Scountry) {
-                $Scountry = $request->Scountry;
-                foreach ($Scountry as $key => $value) {
-                    ExportCountry::create([
-                        'country_id' => $value,
-                        'user_id' => auth()->user()->id,
-                        'profile_id' => auth()->user()->profile->id,
-                    ]);
-                }
-                $Scountry = implode(',', $Scountry);
-            }
-
-            $services = SpecificProduct::where('user_id', Auth::user()->id)
-                ->where('product_type', 'service_foreign')
-                ->orWhere('product_type', 'service_local')
-                ->get();
-
-            foreach ($services as $key => $value) {
-                $value->update([
-                    'ExportType' => $SexportType,
-                    'country_id' => $Scountry,
-                ]);
             }
 
             $investorType = null;
@@ -612,17 +565,6 @@ class ProfileController extends Controller
 
             return redirect('/home');
         } elseif ($request->btnDraft) {
-            $profile->product_countries()->sync(collect($request->Pcountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'product']]));
-            SpecificProduct::where('user_id', Auth::user()->id)
-                        ->whereIn('product_type', ['product_foreign', 'product_local'])
-                        ->update(['ExportType' => $request->PexportType]);
-
-            $profile->service_countries()->sync(collect($request->Scountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'service']]));
-
-            SpecificProduct::where('user_id', Auth::user()->id)
-                        ->whereIn('product_type', ['service_foreign', 'service_local'])
-                        ->update(['ExportType' => $request->SexportType]);
-
             $investorType = null;
             $phone = null;
             $nrc = null;
