@@ -1241,15 +1241,48 @@ class ProfileController extends Controller
         } else {
             $ratio = $ratio - $invest->sumRatio;
         }
-
-        $validator = Validator::make($request->all(), [
-            'type' => 'required',
-            'shareQty' => 'required',
-            'shareRate' => 'required',
-            'shareRatio' => 'required',
-            'shareTotal' => 'required',
-            'currency_id' => 'required',
-        ]);
+        if ($request->type == 'Individual') {
+            $validator = Validator::make($request->all(), [
+                'type' => 'required',
+                'shareQty' => 'required',
+                'shareRate' => 'required',
+                'shareRatio' => 'required',
+                'shareTotal' => 'required',
+                'currency_id' => 'required',
+                'shareHolderName' => 'required',
+                'shareNationality' => 'required',
+                'sharePassport' => 'required',
+            ]);
+            
+        }
+        elseif ($request->type == 'Government') {
+            $validator = Validator::make($request->all(), [
+                'type' => 'required',
+                'shareQty' => 'required',
+                'shareRate' => 'required',
+                'shareRatio' => 'required',
+                'shareTotal' => 'required',
+                'currency_id' => 'required',
+                'shareGovernmentName' => 'required',
+                'shareGovAddress' => 'required',
+            ]);
+            
+        }
+        elseif ($request->type == 'Company') {
+            $validator = Validator::make($request->all(), [
+                'type' => 'required',
+                'shareQty' => 'required',
+                'shareRate' => 'required',
+                'shareRatio' => 'required',
+                'shareTotal' => 'required',
+                'currency_id' => 'required',
+                'shareCompanyName' => 'required',
+                'shareCompanyRegNo' => 'required',
+                'shareCompanyRegDate' => 'required',
+            ]);
+            
+        }
+       
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
