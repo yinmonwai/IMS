@@ -5134,9 +5134,9 @@
                             <span class="eng">Detail Value of Machinery & Equipment</span>
                             <span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
                         </label><br>
-                        <div class="valueValidate mt-2 mb-2">
+                        <!-- <div class="valueValidate mt-2 mb-2">
                             <input class="form-control w-25">
-                        </div>
+                        </div> -->
                         <label class="text-secondary">
                             <span class="eng">Foreign Purchase</span>
                             <span class="mm">ပြည်ပဝယ်ယူမှု</span>
