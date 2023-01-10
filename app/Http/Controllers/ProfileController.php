@@ -613,25 +613,15 @@ class ProfileController extends Controller
             return redirect('/home');
         } elseif ($request->btnDraft) {
             $profile->product_countries()->sync(collect($request->Pcountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'product']]));
-            $products = SpecificProduct::where('user_id', Auth::user()->id)
-                        ->where('product_type', 'product_foreign')
-                        ->orWhere('product_type', 'product_local')
-                        ->get();
-
-            foreach ($products as $key => $value) {
-                $value->update(['ExportType' => $request->PexportType]);
-            }
+            SpecificProduct::where('user_id', Auth::user()->id)
+                        ->whereIn('product_type', ['product_foreign', 'product_local'])
+                        ->update(['ExportType' => $request->PexportType]);
 
             $profile->service_countries()->sync(collect($request->Scountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'service']]));
 
-            $services = SpecificProduct::where('user_id', Auth::user()->id)
-                        ->where('product_type', 'service_foreign')
-                        ->orWhere('product_type', 'service_local')
-                        ->get();
-
-            foreach ($products as $key => $value) {
-                $value->update(['ExportType' => $request->SexportType]);
-            }
+            SpecificProduct::where('user_id', Auth::user()->id)
+                        ->whereIn('product_type', ['service_foreign', 'service_local'])
+                        ->update(['ExportType' => $request->SexportType]);
 
             $investorType = null;
             $phone = null;
