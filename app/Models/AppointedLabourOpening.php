@@ -4,10 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
-class AppointedLabourOpening extends Model
+class AppointedLabourOpening extends Model implements HasMedia
 {
     use HasFactory;
+    use InteractsWithMedia;
 
     protected $fillable = ['user_id', 'LabourName', 'PassportNo', 'phone', 'email', 'nationality_id', 'DateOfBirth', 'gender', 'MartialStatus', 'CurrentSalary', 'currency_id', 'country_id', 'PassportIssueDate', 'PassportExpireDate', 'ArrivalDate', 'StayExpireDate', 'StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate', 'EndWorkingDate', 'position_id', 'ApproveLetterNo', 'ApproveDate', 'PermitNo', 'PermitDate', 'salary', 'WorkDuration', 'Graduated', 'MICPermitAttach', 'MICPermitFileSize', 'CompanyResignAttach', 'CompanyResignFileSize', 'ResignStatus', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'AirTicketAttach', 'AirTicketFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize', 'LabourSignAttach', 'LabourSignFileSize', 'profile_id', 'finish', 'CompanyResignDate', 'SystemResignDate', 'SystemResignFileSize', 'SystemResignAttach', 'stayExtension_id', 'PledgeAllegianceAttach', 'PledgeAllegianceFileSize'];
 
