@@ -2729,7 +2729,7 @@
                                             <th></th>
                                             <th></th>
                                             <!-- <th><span class="eng">Export Country</span><span
-                                                                    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
                                             <th colspan="5">First Year</th>
                                             <th colspan="5">Second Year</th>
                                             <th colspan="5">Third Year</th>
@@ -2748,7 +2748,7 @@
                                             <th><span class="eng">Brand</span><span
                                                     class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                             <!-- <th><span class="eng">Export Country</span><span
-                                                                    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
 
                                             <!-- First Start -->
                                             <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span>
@@ -4442,7 +4442,7 @@
 
 
     <script>
-        var PexportType = {{ $product_foreign->first()?->ExportType }};
+        var PexportType = @json($product_foreign->first()?->ExportType);
         if (PexportType == 1) {
             $('#localForm').addClass('d-none')
         } else if (PexportType == 2) {
@@ -4451,7 +4451,7 @@
             $('#localForm').addClass('d-none')
         }
 
-        var SexportType = {{ $service_foreign->first()?->ExportType }};
+        var SexportType = @json($service_foreign->first()?->ExportType);
         if (SexportType == 1) {
             $('#localServiceForm').addClass('d-none')
         } else if (SexportType == 2) {
