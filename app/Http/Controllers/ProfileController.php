@@ -1231,7 +1231,7 @@ class ProfileController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'affiliateName' => 'required|max:191',
-            'country' => 'required',
+            'affiliateCountry' => 'required',
         ]);
         // dd($request);
         if ($validator->fails()) {
