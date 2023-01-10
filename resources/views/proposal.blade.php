@@ -6261,7 +6261,7 @@
                     <div class="col-6 form-group mt-2">
                         <fieldset class="form-group">
                             <label><span class="mm">နိုင်ငံသား</span><span class="eng">Nationality</span></label>
-                            <select class="form-control directorNationality" name="directorNationality">
+                            <select id="dirnationality" class="form-control directorNationality" name="directorNationality">
                                 <option value="">Select</option>
                                 @foreach ($nationality as $result)
                                     <option value="{{ $result->NationalityName }}">{{ $result->NationalityName }}

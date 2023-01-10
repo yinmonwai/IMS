@@ -128,6 +128,7 @@ $(document).ready(function () {
                     alert(response.message);
                     $("#director_list").find("input").val("");
                     $("#director_list").find("textarea").val("");
+                    $("#dirnationality").val("");
                     fetchDirector();
                 }
             },
