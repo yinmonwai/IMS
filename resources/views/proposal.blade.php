@@ -6576,7 +6576,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="mt-3">
+                        <div id="radiobuttonloan" class="mt-3">
                             <h6><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ် ရှိ/မရှိ</span>
                                 <span class="eng">Have Loan Agreement including Repayment schedule ?(Yes/No)</span>
                             </h6>

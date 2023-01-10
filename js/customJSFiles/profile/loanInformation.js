@@ -110,6 +110,7 @@ $(document).ready(function () {
                     alert(response.message);
                     $("#loan_info").find("input").val("");
                     $("#loan_info").find("select").val("");
+                    $("#radiobuttonloan").find("input").val(checked);
                     $(".loanAttach").hide(1000);
                 }
             },
