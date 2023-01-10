@@ -5450,7 +5450,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control hsCode_id machine_search" name="hsCode_id" required
+                            <select id="hscodeid" class="form-control hsCode_id machine_search" name="hsCode_id" required
                                 autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
@@ -5462,7 +5462,7 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control first_hsCode_id" name="first_hsCode_id" required disabled
+                            <select id="secondhscodeid" class="form-control first_hsCode_id" name="first_hsCode_id" required disabled
                                 autocomplete="off">
                                 <option value="">Select</option>
                             </select>

@@ -58,6 +58,8 @@ $(document).ready(function () {
         $("#errorMachine").removeClass("alert alert-danger");
         $(".machineType_id").val("");
         $(".country_id").val("");
+        $('#hscodeid').val("").trigger('change');
+        $('#secondhscodeid').val("").trigger('change');
         // remove the previous selected ones
         for (let child of document.getElementById("importCountries").children) {
             child.removeAttribute("selected");
@@ -79,6 +81,8 @@ $(document).ready(function () {
         $("#errorMachine").removeClass("alert alert-danger");
         $(".machineType_id").val("");
         $(".country_id").val("");
+        $('#hscodeid').val("").trigger('change');
+        $('#secondhscodeid').val("").trigger('change');
         // remove the previous selected ones
         for (let child of document.getElementById("importCountries").children) {
             child.removeAttribute("selected");
@@ -100,6 +104,8 @@ $(document).ready(function () {
         $("#errorMachine").removeClass("alert alert-danger");
         $(".machineType_id").val("");
         $(".country_id").val("");
+        $('#hscodeid').val("").trigger('change');
+        $('#secondhscodeid').val("").trigger('change');
         // remove the previous selected ones
         for (let child of document.getElementById("importCountries").children) {
             child.removeAttribute("selected");
