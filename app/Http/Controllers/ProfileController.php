@@ -1919,8 +1919,8 @@ class ProfileController extends Controller
             'loanType' => 'required',
             'loanInfo' => 'required',
             'loanOrg' => 'required',
-            'loanAmount' => 'required',
-            'loanInterest' => 'required',
+            'loanAmount' => 'required|integer',
+            'loanInterest' => 'required|integer',
             'loneCurrency' => 'required',
         ]);
         // dd($request);
