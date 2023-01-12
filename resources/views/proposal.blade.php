@@ -8270,6 +8270,7 @@
                                 value="0" checked>
                             <label class="form-check-label" for="taxNo"> No </label>
                         </div>
+            
                     </div>
                     {{-- <div class="row mt-3 d-none" id="taxExemptDiv">
                         <div class="col-4">
@@ -9938,7 +9939,6 @@
             }
         })
         $('#totalUSDT2').val(totalUSDT2);
-
 
         /**
          * When User Enter Value (Investment Capital)
