@@ -1677,7 +1677,7 @@
                                                 <td> <span class="mm">စုစုပေါင်းတန်ဖိုး</span> <span class="eng">Total Value</span>
                                                 </td>
                                                 <td class="d-flex">
-                                                    <input type="text" class="form-control" id="totalMMK2" readonly>
+                                                    <input type="text" class="form-control" value="" id="totalMMK2" readonly>
                                                 </td>
                                                 <td>
                                                     <input type="text" class="form-control" id="totalUSDT2" readonly>
@@ -9918,12 +9918,37 @@
 
     {{-- Local Capital // Foreign Capital // Total --}}
     <script>
+        /**
+         * When Page Load (Investment Capital)
+         */
+        var totalMMK2 = 0;
+        $('.mmK2').each(function(i, v) {
+            var value = v.value;
+            if ($.isNumeric(value)) {
+                totalMMK2 += parseFloat(value);
+            }
+        })
+        $('#totalMMK2').val(totalMMK2);
+
+        var totalUSDT2 = 0;
+        $('.usdT2').each(function(i, v) {
+            var value = v.value;
+            if ($.isNumeric(value)) {
+                totalUSDT2 += parseFloat(value);
+            }
+        })
+        $('#totalUSDT2').val(totalUSDT2);
+
+
+        /**
+         * When User Enter Value (Investment Capital)
+         */
         $('.mmK2').on('input', function() {
-                var totalMMK = 0;
+                var totalMMK2 = 0;
                 $('.mmK2').each(function() {
                     var value = $(this).val();
                     if ($.isNumeric(value)) {
-                        totalMMK += parseFloat(value);
+                        totalMMK2 += parseFloat(value);
                     }
                 })
                 $('#totalMMK2').val(totalMMK);
