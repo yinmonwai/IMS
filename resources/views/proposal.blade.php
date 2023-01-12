@@ -4272,7 +4272,7 @@
                                                         <th colspan="54">
                                                             <span class="eng">Foreign Services</span>
                                                             <span
-                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပတင်ပို့)</span>
+                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပရောင်းချ)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
