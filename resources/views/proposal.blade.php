@@ -9948,7 +9948,7 @@
                         totalMMK2 += parseFloat(value);
                     }
                 })
-                $('#totalMMK2').val(totalMMK);
+                $('#totalMMK2').val(totalMMK2);
             });
         $('.usdT2').on('input', function(){
             var totalUSDT2 = 0;
