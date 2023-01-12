@@ -136,10 +136,13 @@ $(document).ready(function () {
                         );
                     });
                 } else if (response.success) {
+                    alert(response.message);
                     $("#myRawTable1").DataTable().clear();
                     $("#myRawTable2").DataTable().clear();
+                    $("#hscode1").val("").trigger('change');
+                    $("#hscode2").val("").trigger('change');
+                    $("#exportCountries").val("");
                     getRaw();
-
                     modal.modal("hide");
                 } else {
                     alert(response);
