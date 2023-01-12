@@ -58,6 +58,8 @@ $(document).ready(function () {
         $("#errorMachine").removeClass("alert alert-danger");
         $(".machineType_id").val("");
         $(".country_id").val("");
+        $('#hscodeid').val("").trigger('change');
+        $('#secondhscodeid').val("").trigger('change');
         // remove the previous selected ones
         for (let child of document.getElementById("importCountries").children) {
             child.removeAttribute("selected");
@@ -79,6 +81,8 @@ $(document).ready(function () {
         $("#errorMachine").removeClass("alert alert-danger");
         $(".machineType_id").val("");
         $(".country_id").val("");
+        $('#hscodeid').val("").trigger('change');
+        $('#secondhscodeid').val("").trigger('change');
         // remove the previous selected ones
         for (let child of document.getElementById("importCountries").children) {
             child.removeAttribute("selected");
@@ -100,6 +104,8 @@ $(document).ready(function () {
         $("#errorMachine").removeClass("alert alert-danger");
         $(".machineType_id").val("");
         $(".country_id").val("");
+        $('#hscodeid').val("").trigger('change');
+        $('#secondhscodeid').val("").trigger('change');
         // remove the previous selected ones
         for (let child of document.getElementById("importCountries").children) {
             child.removeAttribute("selected");
@@ -152,15 +158,10 @@ $(document).ready(function () {
             success: function (response) {
                 $(".btnSave").attr("disabled", null);
                 if (response.status == 400) {
-                    $("#errorMachine").html("");
-                    $("#errorMachine").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) {
-                        $("#errorMachine").append(
-                            "<li>" +
-                                error +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
-                        );
-                    });
+                    let value = '<ul class="alert alert-danger">'
+                    $.each(response.errors, (key, error) => value += '<li>'+error+'</li>')
+                    value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
+                    $('#errorMachine').html(value);
                 } else if (response.success) {
                     $("#errorMachine").html("");
                     $("#myTable1").DataTable().clear();

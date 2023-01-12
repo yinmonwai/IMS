@@ -132,25 +132,18 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (response) {
-                if (response.status == 400) {
-                    $("#errorService").empty();
-                    $("#errorService").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) {
-                        $("#errorService").append("<li>" + error + "</li>");
-                    });
-                } else if (response.success) {
-                    getService();
-                    alert(response.message);
-                    modal.modal("hide");
-                } else {
-                    alert(response);
-                }
+                getService();
+                alert(response.message);
+                modal.modal("hide");
             },
             complete() {
                 $(".btnSaveService").attr("disabled", null);
             },
-            error: function (error) {
-                console.log(error);
+            error: function (res) {
+                const ul = $("#errorService").html('<ul class="alert alert-danger alert-dismissible"><button type="button" class="btn-close" data-dismiss="alert"/></ul>').find('ul');
+                $.each(res.responseJSON.errors, function (key, error) {
+                        ul.append("<li>" + error + "</li>");
+                });
             },
         });
     });

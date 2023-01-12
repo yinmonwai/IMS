@@ -148,7 +148,7 @@
         ->where('user_id', Auth::user()->id)
         ->where('status', '2')
         ->count();
-    
+
     $profileDetail = DB::table('profiles')
         ->where('user_id', Auth::user()->id)
         ->first();
@@ -175,17 +175,17 @@
         <li class="ml-auto p-2">
             a
         </li>
- 
-        
-        
+
+
+
     </ul>
 
-            
+
 </nav> --}}
 
 <!-- Navbar -->
 <nav class="navbar bg-green shadow"
-    style="height:40px;margin-bottom: 40px;margin-bottom:10px;margin-top:10px;padding:0px;">
+     style="height:40px;margin-bottom: 40px;margin-bottom:10px;margin-top:10px;padding:0px;">
     <!-- Container wrapper -->
     <div class="container-fluid">
 
@@ -196,7 +196,7 @@
                     ->where('user_id', Auth::user()->id)
                     ->where('status', '2')
                     ->count();
-                
+
                 $profileDetail = DB::table('profiles')
                     ->where('user_id', Auth::user()->id)
                     ->first();
@@ -238,11 +238,11 @@
 
             <div class="dropdown" style="padding-left:20px;">
                 <button onclick="myFunction()" class="dropbtn"
-                    style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
-                        src="{{ asset('images/arrow-204-48.png') }}" width="15" height="15"></button>
+                        style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
+                         src="{{ asset('images/arrow-204-48.png') }}" width="15" height="15"></button>
                 <div id="myDropdown" class="dropdown-content">
                     <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
-                        onclick="event.preventDefault();
+                       onclick="event.preventDefault();
                                                 document.getElementById('logout-form').submit();">
                         <span class="eng" style="color:black">Logout</span>
                         <span class="mm" style="color:black">ထွက်မည်</span>
@@ -259,7 +259,7 @@
 <!-- Navbar -->
 
 <script>
-    /* When the user clicks on the button, 
+    /* When the user clicks on the button,
 toggle between hiding and showing the dropdown content */
     function myFunction() {
         document.getElementById("myDropdown").classList.toggle("show");
@@ -285,5 +285,16 @@ toggle between hiding and showing the dropdown content */
         position: sticky;
         top: 0;
         z-index: 1;
+    }
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=number] {
+        -moz-appearance: textfield;
+        /* Firefox */
     }
 </style>

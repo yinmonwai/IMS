@@ -23,6 +23,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class ProposalController extends Controller
@@ -43,51 +44,52 @@ class ProposalController extends Controller
 
     public function addEmployee(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'position' => 'required',
+        $request->validate([
+            'position' => [
+                'required',
+                'exists:positions,id',
+                function ($attribute, $value, $fail) {
+                    $count = ProposalEmployee::where('position_id', $value)
+                        ->where('user_id', Auth::user()->id)->count();
+                    if ($count) {
+                        $fail('Position already exist');
+                    }
+                },
+            ],
+            'Qty.*' => 'required|integer|min:1',
+            'Amount.*' => 'required|integer|min:1',
+            'Currency.*' => 'required|exists:currencies,id',
+            'PermitList.*' => 'sometimes|integer|min:0',
+            'IncreaseList.*' => 'sometimes|integer|min:0',
         ]);
-        $proposal = ProposalEmployee::where('position_id', $request->position)
-            ->where('user_id', Auth::user()->id)->count();
-        $error = 'Position already exist';
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => '400',
-                'errors' => $validator->getMessageBag(),
-            ]);
-        } elseif ($proposal > 0) {
-            return response()->json([
-                'status' => '300',
-                'errors' => $error,
-            ]);
-        } else {
-            $j = 2;
-            for ($i = 1; $i <= 2; $i++) {
-                $employee = ProposalEmployee::create([
-                    'user_id' => Auth::user()->id,
-                    'profile_id' => Auth::user()->profile->id,
-                    'labourType_id' => $j,
-                    'position_id' => $request->position,
-                    'currency_id' => $request->Currency[$i],
-                    'quantity' => $request->Qty[$i],
-                    'amount' => $request->Amount[$i],
-                    'PermittedList' => $request->PermitList[$i],
-                ]);
-                $increaseEmployee = LabourIncreaseOpening::create([
-                    'user_id' => Auth::user()->id,
-                    'profile_id' => Auth::user()->profile->id,
-                    'labourType_id' => $j,
-                    'position_id' => $request->position,
-                    'quantity' => $request->IncreaseList[$i],
-                    'finish' => 'yes',
-                ]);
-                $j--;
-            }
 
-            return response()->json([
-                'status' => 200,
-                'message' => 'Employee Added Already',
+        $j = 2;
+        for ($i = 1; $i <= 2; $i++) {
+            $employee = ProposalEmployee::create([
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+                'labourType_id' => $j,
+                'position_id' => $request->position,
+                'currency_id' => $request->Currency[$i],
+                'quantity' => $request->Qty[$i],
+                'amount' => $request->Amount[$i],
+                'PermittedList' => $request->PermitList[$i],
             ]);
+            $increaseEmployee = LabourIncreaseOpening::create([
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+                'labourType_id' => $j,
+                'position_id' => $request->position,
+                'quantity' => $request->IncreaseList[$i],
+                'finish' => 'yes',
+            ]);
+            $j--;
         }
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Employee Added Already',
+        ]);
     }
 
     public function fetchEmployee()
@@ -152,6 +154,7 @@ class ProposalController extends Controller
             'qty' => 'required',
             'machineType_id' => 'required',
             'importPrice' => 'required',
+            'country_id' => 'required',
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -723,31 +726,15 @@ class ProposalController extends Controller
     // Add Proposal Product and Service
     public function addProposalProduct(Request $request)
     {
-        // return $request->all();
-        // $validator = Validator::make($request->all(), [
-        //     'Description' => 'required',
-        //     'proposalHsCode_id' => 'required',
-        //     'Brand' => 'required',
-        // ]);
-
-        // if ($validator->fails()) {
-        //     return response()->json([
-        //         'status' => 400,
-        //         'errors' => $validator->errors()->all(),
-        //     ]);
-        // }
-        $validator = Validator::make($request->all(), [
+        $product_types = ['product_foreign', 'product_local'];
+        $is_product = array_search($request->product_type, $product_types) !== false;
+        $request->validate([
             'Description' => 'required',
-            'proposalHsCode_id' => 'required',
-            'Brand' => 'required',
+            ...($is_product ? [
+                'proposalHsCode_id' => 'required',
+                'Brand' => 'required',
+            ] : [])
         ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'message' => $validator->errors()->all(),
-            ]);
-        }
 
         $product = SpecificProduct::create([
             'user_id' => Auth::user()->id,

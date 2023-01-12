@@ -3,15 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class ExportCountry extends Model
+class ExportCountry extends Pivot
 {
     use HasFactory;
 
-    protected $fillable = ['country_id',
+    protected $table = 'export_countries';
+
+    protected $fillable = [
+        'type',
+        'country_id',
         'user_id',
-        'profile_id'];
+        'profile_id',
+    ];
 
     public function country()
     {

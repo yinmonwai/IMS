@@ -62,6 +62,11 @@ use RealRashid\SweetAlert\Facades\Alert;
 
 class ProfileController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -97,11 +102,11 @@ class ProfileController extends Controller
 
         if ($profile) {
             $investDiv = DB::table('profiles')
-                        ->join('business_activities', 'business_activities.id', '=', 'profiles.businessActivity_id')
-                        ->join('investment_divisions', 'investment_divisions.id', '=', 'business_activities.investDiv_id')
-                        ->select('investment_divisions.name')
-                        ->where('user_id', '=', $user->id)
-                        ->first();
+                ->join('business_activities', 'business_activities.id', '=', 'profiles.businessActivity_id')
+                ->join('investment_divisions', 'investment_divisions.id', '=', 'business_activities.investDiv_id')
+                ->select('investment_divisions.name')
+                ->where('user_id', '=', $user->id)
+                ->first();
         }
 
         $profile = Profile::where('user_id', $user->id)->first();
@@ -131,42 +136,63 @@ class ProfileController extends Controller
         $localCurrency = Currency::where('id', 2)->first();
 
         $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-                                                                ->where('group', 'license')->get();
+            ->where('group', 'license')->get();
         $additional_contract_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-                                                                ->where('group', 'contract')->get();
+            ->where('group', 'contract')->get();
         $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-                                                                ->where('group', 'other')->get();
+            ->where('group', 'other')->get();
 
         $product = SpecificProduct::where('profile_id', $profile->id)
-                                            ->where('product_type', 'product_foreign')->first();
+            ->where('product_type', 'product_foreign')->first();
 
-        $productExportType = null;
-        $PECountryId = null;
-        if ($product) {
-            $productExportType = $product->ExportType;
-            $PECountryId = $product->country_id;
-        }
+        $productExportType = $product?->ExportType;
+        $PECountryId = $profile->product_countries->map->id;
 
         $service = SpecificProduct::where('profile_id', $profile->id)
-                                            ->where('product_type', 'service_foreign')->first();
+            ->where('product_type', 'service_foreign')->first();
 
-        $serviceExportType = null;
-        $SECountryId = null;
-        if ($service) {
-            $serviceExportType = $service->ExportType;
-            $SECountryId = $service->country_id;
-        }
+        $serviceExportType = $service?->ExportType;
+        $SECountryId = $profile->service_countries->map->id;
 
         $work_permit_durations = WorkPermitDuration::all();
 
-        return view('proposal', compact('region', 'district', 'township', 'nationality',
-            'profile', 'businessType', 'investDiv', 'position', 'hsCode', 'countries',
-            'companyType', 'companyStatus', 'landType', 'ISICBtype', 'reinvest',
-            'businessSystem', 'formOfInvest', 'permitType', 'currencies', 'loanType',
-            'ownerTypes', 'attachFile', 'attachFileOne', 'additional_license_attaches',
-            'additional_contract_attaches', 'additional_other_attaches',
-            'work_permit_durations', 'foreignCurrency', 'localCurrency',
-            'product', 'service', 'productExportType', 'serviceExportType', 'PECountryId', 'SECountryId'));
+        return view('proposal', compact(
+            'region',
+            'district',
+            'township',
+            'nationality',
+            'profile',
+            'businessType',
+            'investDiv',
+            'position',
+            'hsCode',
+            'countries',
+            'companyType',
+            'companyStatus',
+            'landType',
+            'ISICBtype',
+            'reinvest',
+            'businessSystem',
+            'formOfInvest',
+            'permitType',
+            'currencies',
+            'loanType',
+            'ownerTypes',
+            'attachFile',
+            'attachFileOne',
+            'additional_license_attaches',
+            'additional_contract_attaches',
+            'additional_other_attaches',
+            'work_permit_durations',
+            'foreignCurrency',
+            'localCurrency',
+            'product',
+            'service',
+            'productExportType',
+            'serviceExportType',
+            'PECountryId',
+            'SECountryId'
+        ));
     }
 
     /**
@@ -188,81 +214,34 @@ class ProfileController extends Controller
     public function store(Request $request)
     {
         // dd($request);
-        $profile = Profile::where('user_id', Auth::user()->id)
-                ->update([
-                    'InvestorPassport' => null,
-                    'NRC' => null,
-                    'ForeignAddress' => null,
-                    'ParentCompanyName' => null,
-                    'parentAddress' => null,
-                    'parentEstablishCountry' => null,
-                    'ParentRegistrationNo' => null,
-                    'ParentGovName' => null,
-                ]);
+        $profile = Auth::user()->profile;
+        $profile->update([
+            'InvestorPassport' => null,
+            'NRC' => null,
+            'ForeignAddress' => null,
+            'ParentCompanyName' => null,
+            'parentAddress' => null,
+            'parentEstablishCountry' => null,
+            'ParentRegistrationNo' => null,
+            'ParentGovName' => null,
+        ]);
+
+        $profile->product_countries()->sync(collect($request->Pcountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'product']]));
+        SpecificProduct::where('user_id', Auth::user()->id)
+            ->whereIn('product_type', ['product_foreign', 'product_local'])
+            ->update(['ExportType' => $request->PexportType]);
+
+        $profile->service_countries()->sync(collect($request->Scountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'service']]));
+
+        SpecificProduct::where('user_id', Auth::user()->id)
+            ->whereIn('product_type', ['service_foreign', 'service_local'])
+            ->update(['ExportType' => $request->SexportType]);
+
         if ($request->btnApprove) {
-            $profile = Profile::where('user_id', Auth::user()->id)->first();
             $proposalEmp = ProposalEmployee::where('profile_id', $profile->id)->groupBy('labourType_id')->where('labourType_id', 1)->sum('PermittedList');
             $appointedLabour = AppointedLabourOpening::where('profile_id', $profile->id)->count();
             if ($proposalEmp != $appointedLabour) {
                 return redirect('profile')->with('error', 'Appointed List Must be equal to Foregin Technician List');
-            }
-
-            // dd($request->all());
-
-            $PexportType = null;
-            $Pcountry = null;
-
-            $PexportType = $request->PexportType;
-            if ($request->Pcountry) {
-                $Pcountry = $request->Pcountry;
-                foreach ($Pcountry as $key => $value) {
-                    ExportCountry::create([
-                        'country_id' => $value,
-                        'user_id' => auth()->user()->id,
-                        'profile_id' => auth()->user()->profile->id,
-                    ]);
-                }
-                $Pcountry = implode(',', $Pcountry);
-            }
-
-            $products = SpecificProduct::where('user_id', Auth::user()->id)
-                        ->where('product_type', 'product_foreign')
-                        ->orWhere('product_type', 'product_local')
-                        ->get();
-
-            foreach ($products as $key => $value) {
-                $value->update([
-                    'ExportType' => $PexportType,
-                    'country_id' => $Pcountry,
-                ]);
-            }
-
-            $SexportType = null;
-            $Scountry = null;
-
-            $SexportType = $request->SexportType;
-            if ($request->Scountry) {
-                $Scountry = $request->Scountry;
-                foreach ($Scountry as $key => $value) {
-                    ExportCountry::create([
-                        'country_id' => $value,
-                        'user_id' => auth()->user()->id,
-                        'profile_id' => auth()->user()->profile->id,
-                    ]);
-                }
-                $Scountry = implode(',', $Scountry);
-            }
-
-            $services = SpecificProduct::where('user_id', Auth::user()->id)
-                        ->where('product_type', 'service_foreign')
-                        ->orWhere('product_type', 'service_local')
-                        ->get();
-
-            foreach ($services as $key => $value) {
-                $value->update([
-                    'ExportType' => $SexportType,
-                    'country_id' => $Scountry,
-                ]);
             }
 
             $investorType = null;
@@ -368,129 +347,129 @@ class ProfileController extends Controller
             }
 
             Profile::where('user_id', Auth::user()->id)
-                            ->update([
-                                'status' => 1,
-                                'CompanyName' => $request['CompanyName'],
-                                'PermitNo' => $request['comPermitno'],
-                                'PermitDate' => $request['comPermitdate'],
-                                'CompanyRegistrationNo' => $request['comRegisterNo'],
-                                'CompanyRegistrationDate' => $request['comRegisterDate'],
-                                'CommercialDate' => $request['comCommercialdate'],
-                                'InvestmentType' => $request['comFormOfInvest'],
-                                'formOfInvestment' => $request['comInvestmentType'],
-                                'companyType_id' => $request['comType'],
-                                'companyStatus_id' => $request['comStatus'],
-                                'ForeginCompany' => $request['comForeign'],
-                                'SmallCompany' => $request['comSmall'],
-                                'OfficeAddress' => $request['comOffAddress'],
+                ->update([
+                    'status' => 1,
+                    'CompanyName' => $request['CompanyName'],
+                    'PermitNo' => $request['comPermitno'],
+                    'PermitDate' => $request['comPermitdate'],
+                    'CompanyRegistrationNo' => $request['comRegisterNo'],
+                    'CompanyRegistrationDate' => $request['comRegisterDate'],
+                    'CommercialDate' => $request['comCommercialdate'],
+                    'InvestmentType' => $request['comFormOfInvest'],
+                    'formOfInvestment' => $request['comInvestmentType'],
+                    'companyType_id' => $request['comType'],
+                    'companyStatus_id' => $request['comStatus'],
+                    'ForeginCompany' => $request['comForeign'],
+                    'SmallCompany' => $request['comSmall'],
+                    'OfficeAddress' => $request['comOffAddress'],
 
-                                'main_investor_type' => $main_investor_type,
+                    'main_investor_type' => $main_investor_type,
 
-                                // Common Fileds
-                                'InvestorName' => $investor_individual_name,
-                                'LocalAddress' => $investor_individual_local_address,
-                                'phoneNo' => $phone,
-                                'emailAddress' => $email,
+                    // Common Fileds
+                    'InvestorName' => $investor_individual_name,
+                    'LocalAddress' => $investor_individual_local_address,
+                    'phoneNo' => $phone,
+                    'emailAddress' => $email,
 
-                                // Investor Individual
-                                'investorType' => $investorType,
+                    // Investor Individual
+                    'investorType' => $investorType,
 
-                                'NRC' => $nrc,
-                                'investor_individual_local_fax' => $investor_individual_local_fax,
+                    'NRC' => $nrc,
+                    'investor_individual_local_fax' => $investor_individual_local_fax,
 
-                                'InvestorPassport' => $passport,
-                                'InvestorNationality_id' => $investor_individual_foreign_nationality,
-                                'ForeignAddress' => $foreignAddress,
-                                'investor_individual_foreign_fax' => $investor_individual_foreign_fax,
+                    'InvestorPassport' => $passport,
+                    'InvestorNationality_id' => $investor_individual_foreign_nationality,
+                    'ForeignAddress' => $foreignAddress,
+                    'investor_individual_foreign_fax' => $investor_individual_foreign_fax,
 
-                                // Investor Company
-                                'investor_company_name' => $investor_company_name,
-                                'investor_company_registration_no' => $investor_company_registration_no,
-                                'investor_company_registration_date' => $investor_company_registration_date,
-                                'investor_company_country_id' => $investor_company_country_id,
-                                'investor_company_phone' => $investor_company_phone,
-                                'investor_company_fax' => $investor_company_fax,
-                                'investor_company_email' => $investor_company_email,
-                                'investor_company_address' => $investor_company_address,
+                    // Investor Company
+                    'investor_company_name' => $investor_company_name,
+                    'investor_company_registration_no' => $investor_company_registration_no,
+                    'investor_company_registration_date' => $investor_company_registration_date,
+                    'investor_company_country_id' => $investor_company_country_id,
+                    'investor_company_phone' => $investor_company_phone,
+                    'investor_company_fax' => $investor_company_fax,
+                    'investor_company_email' => $investor_company_email,
+                    'investor_company_address' => $investor_company_address,
 
-                                // Investor Government
-                                'investor_gov_department_name' => $investor_gov_department_name,
-                                'investor_gov_ministry_name' => $investor_gov_ministry_name,
-                                'investor_gov_phone' => $investor_gov_phone,
-                                'investor_gov_fax' => $investor_gov_fax,
-                                'investor_gov_email' => $investor_gov_email,
-                                'investor_gov_address' => $investor_gov_address,
+                    // Investor Government
+                    'investor_gov_department_name' => $investor_gov_department_name,
+                    'investor_gov_ministry_name' => $investor_gov_ministry_name,
+                    'investor_gov_phone' => $investor_gov_phone,
+                    'investor_gov_fax' => $investor_gov_fax,
+                    'investor_gov_email' => $investor_gov_email,
+                    'investor_gov_address' => $investor_gov_address,
 
-                                'ParentOrganizationType' => $parentType,
+                    'ParentOrganizationType' => $parentType,
 
-                                // Common Fields
-                                'parentAddress' => $parentAddress,
+                    // Common Fields
+                    'parentAddress' => $parentAddress,
 
-                                // Parent Company
-                                'ParentCompanyName' => $parentComName,
-                                'ParentRegistrationNo' => $parentRegister,
-                                'parent_company_registration_date' => $parent_company_registration_date,
-                                'parentEstablishCountry' => $parentCountry,
-                                'parent_company_phone' => $parent_company_phone,
-                                'parent_company_fax' => $parent_company_fax,
-                                'parent_company_email' => $parent_company_email,
+                    // Parent Company
+                    'ParentCompanyName' => $parentComName,
+                    'ParentRegistrationNo' => $parentRegister,
+                    'parent_company_registration_date' => $parent_company_registration_date,
+                    'parentEstablishCountry' => $parentCountry,
+                    'parent_company_phone' => $parent_company_phone,
+                    'parent_company_fax' => $parent_company_fax,
+                    'parent_company_email' => $parent_company_email,
 
-                                // Parent Government
-                                'ParentGovName' => $parentGov,
-                                'parent_gov_ministry_name' => $parent_gov_ministry_name,
-                                'parent_gov_phone' => $parent_gov_phone,
-                                'parent_gov_fax' => $parent_gov_fax,
-                                'parent_gov_email' => $parent_gov_email,
+                    // Parent Government
+                    'ParentGovName' => $parentGov,
+                    'parent_gov_ministry_name' => $parent_gov_ministry_name,
+                    'parent_gov_phone' => $parent_gov_phone,
+                    'parent_gov_fax' => $parent_gov_fax,
+                    'parent_gov_email' => $parent_gov_email,
 
-                                'local_sale_ratio' => $request['localBusinessRatio'],
-                                'foreign_sale_ratio' => $request['foreignBusinessRatio'],
+                    'local_sale_ratio' => $request['localBusinessRatio'],
+                    'foreign_sale_ratio' => $request['foreignBusinessRatio'],
 
-                                'businessActivity_id' => $request['comBusinessType'],
-                                'BusinessTypeDes' => $request->businessTypeDes,
-                                'BusinessSystem' => $request->businessSystem,
-                                'romc' => $request->romc,
-                                'rofi' => $request->rofi,
-                            ]);
+                    'businessActivity_id' => $request['comBusinessType'],
+                    'BusinessTypeDes' => $request->businessTypeDes,
+                    'BusinessSystem' => $request->businessSystem,
+                    'romc' => $request->romc,
+                    'rofi' => $request->rofi,
+                ]);
 
             PermitLand::where('user_id', Auth::user()->id)
-                        ->update([
-                            'LandName' => $request->permitLand,
-                        ]);
+                ->update([
+                    'LandName' => $request->permitLand,
+                ]);
             //proposal capital
             ProposalCapital::where('user_id', Auth::user()->id)
-                            ->update([
-                                'TotalInvestmentAmount' => $request->TotalInvestmentAmount,
-                                'total_currency_id' => $request->total_currency_id,
-                                'ForeignCapitalAmount' => $request->ForeignCapitalAmount,
-                                'foreign_currency_id' => $request->foreign_currency_id,
-                                'LocalCapitalAmount' => $request->LocalCapitalAmount,
-                                'local_currency_id' => $request->local_currency_id,
+                ->update([
+                    'TotalInvestmentAmount' => $request->TotalInvestmentAmount,
+                    'total_currency_id' => $request->total_currency_id,
+                    'ForeignCapitalAmount' => $request->ForeignCapitalAmount,
+                    'foreign_currency_id' => $request->foreign_currency_id,
+                    'LocalCapitalAmount' => $request->LocalCapitalAmount,
+                    'local_currency_id' => $request->local_currency_id,
 
-                                'totalMMK' => $request->totalMMK,
-                                'totalUSD' => $request->totalUSD,
+                    'totalMMK' => $request->totalMMK,
+                    'totalUSD' => $request->totalUSD,
 
-                                'cashLocal' => $request->cashLocal,
-                                'cashForeign' => $request->cashForeign,
-                                'loanLocal' => $request->loanLocal,
-                                'loanForeign' => $request->loanForeign,
-                                'cashMMK' => $request->cashMMK,
-                                'cashUSD' => $request->cashUSD,
-                                'machineMMK' => $request->machineMMK,
-                                'machineUSD' => $request->machineUSD,
-                                'rawMMK' => $request->rawMMK,
-                                'rawUSD' => $request->rawUSD,
-                                'constructionMMK' => $request->constructionMMK,
-                                'constructionUSD' => $request->constructionUSD,
-                                'vehicleMMK' => $request->vehicleMMK,
-                                'vehicleUSD' => $request->vehicleUSD,
-                                'buildingMMK' => $request->buildingMMK,
-                                'buildingUSD' => $request->buildingUSD,
-                                'furnitureMMK' => $request->furnitureMMK,
-                                'furnitureUSD' => $request->furnitureUSD,
-                                'intellectualUSD' => $request->intellectualUSD,
-                                'intellectualMMK' => $request->intellectualMMK,
+                    'cashLocal' => $request->cashLocal,
+                    'cashForeign' => $request->cashForeign,
+                    'loanLocal' => $request->loanLocal,
+                    'loanForeign' => $request->loanForeign,
+                    'cashMMK' => $request->cashMMK,
+                    'cashUSD' => $request->cashUSD,
+                    'machineMMK' => $request->machineMMK,
+                    'machineUSD' => $request->machineUSD,
+                    'rawMMK' => $request->rawMMK,
+                    'rawUSD' => $request->rawUSD,
+                    'constructionMMK' => $request->constructionMMK,
+                    'constructionUSD' => $request->constructionUSD,
+                    'vehicleMMK' => $request->vehicleMMK,
+                    'vehicleUSD' => $request->vehicleUSD,
+                    'buildingMMK' => $request->buildingMMK,
+                    'buildingUSD' => $request->buildingUSD,
+                    'furnitureMMK' => $request->furnitureMMK,
+                    'furnitureUSD' => $request->furnitureUSD,
+                    'intellectualUSD' => $request->intellectualUSD,
+                    'intellectualMMK' => $request->intellectualMMK,
 
-                            ]);
+                ]);
 
             $profile = Profile::where('user_id', Auth::user()->id)->first();
             // dd($profile);
@@ -498,9 +477,9 @@ class ProfileController extends Controller
 
             if ($otherCapital) {
                 foreach ($otherCapital as  $result) {
-                    $otherMMK = 'otherCapitalMMK'.$result->id;
-                    $OtherUSD = 'otherCapitalUSD'.$result->id;
-                    $OtherTotal = 'otherCapitalTotal'.$result->id;
+                    $otherMMK = 'otherCapitalMMK' . $result->id;
+                    $OtherUSD = 'otherCapitalUSD' . $result->id;
+                    $OtherTotal = 'otherCapitalTotal' . $result->id;
                     $result->update([
                         'otherMMK' => $request->$otherMMK,
                         'otherUSD' => $request->$OtherUSD,
@@ -522,28 +501,28 @@ class ProfileController extends Controller
             }
 
             ProposalEmploymentPlan::where('user_id', Auth::user()->id)
-                                ->update([
-                                    'localYear1' => $request->yearMM1,
-                                    'foreignYear1' => $request->yearFor1,
-                                    'localYear2' => $request->yearMM2,
-                                    'foreignYear2' => $request->yearFor2,
-                                    'localYear3' => $request->yearMM3,
-                                    'foreignYear3' => $request->yearFor3,
-                                    'localYear4' => $request->yearMM4,
-                                    'foreignYear4' => $request->yearFor4,
-                                    'localYear5' => $request->yearMM5,
-                                    'foreignYear5' => $request->yearFor5,
-                                    'localYear6' => $request->yearMM6,
-                                    'foreignYear6' => $request->yearFor6,
-                                    'localYear7' => $request->yearMM7,
-                                    'foreignYear7' => $request->yearFor7,
-                                    'localYear8' => $request->yearMM8,
-                                    'foreignYear8' => $request->yearFor8,
-                                    'localYear9' => $request->yearMM9,
-                                    'foreignYear9' => $request->yearFor9,
-                                    'localYear10' => $request->yearMM10,
-                                    'foreignYear10' => $request->yearFor10,
-                                ]);
+                ->update([
+                    'localYear1' => $request->yearMM1,
+                    'foreignYear1' => $request->yearFor1,
+                    'localYear2' => $request->yearMM2,
+                    'foreignYear2' => $request->yearFor2,
+                    'localYear3' => $request->yearMM3,
+                    'foreignYear3' => $request->yearFor3,
+                    'localYear4' => $request->yearMM4,
+                    'foreignYear4' => $request->yearFor4,
+                    'localYear5' => $request->yearMM5,
+                    'foreignYear5' => $request->yearFor5,
+                    'localYear6' => $request->yearMM6,
+                    'foreignYear6' => $request->yearFor6,
+                    'localYear7' => $request->yearMM7,
+                    'foreignYear7' => $request->yearFor7,
+                    'localYear8' => $request->yearMM8,
+                    'foreignYear8' => $request->yearFor8,
+                    'localYear9' => $request->yearMM9,
+                    'foreignYear9' => $request->yearFor9,
+                    'localYear10' => $request->yearMM10,
+                    'foreignYear10' => $request->yearFor10,
+                ]);
             // store attachments
             $att = null;
             $fileSize = null;
@@ -586,64 +565,6 @@ class ProfileController extends Controller
 
             return redirect('/home');
         } elseif ($request->btnDraft) {
-            // dd($request->all());
-
-            $PexportType = null;
-            $Pcountry = null;
-
-            $PexportType = $request->PexportType;
-            if ($request->Pcountry) {
-                $Pcountry = $request->Pcountry;
-                foreach ($Pcountry as $key => $value) {
-                    ExportCountry::create([
-                        'country_id' => $value,
-                        'user_id' => auth()->user()->id,
-                        'profile_id' => auth()->user()->profile->id,
-                    ]);
-                }
-                $Pcountry = implode(',', $Pcountry);
-            }
-
-            $products = SpecificProduct::where('user_id', Auth::user()->id)
-                        ->where('product_type', 'product_foreign')
-                        ->orWhere('product_type', 'product_local')
-                        ->get();
-
-            foreach ($products as $key => $value) {
-                $value->update([
-                    'ExportType' => $PexportType,
-                    'country_id' => $Pcountry,
-                ]);
-            }
-
-            $SexportType = null;
-            $Scountry = null;
-
-            $SexportType = $request->SexportType;
-            if ($request->Scountry) {
-                $Scountry = $request->Scountry;
-                foreach ($Scountry as $key => $value) {
-                    ExportCountry::create([
-                        'country_id' => $value,
-                        'user_id' => auth()->user()->id,
-                        'profile_id' => auth()->user()->profile->id,
-                    ]);
-                }
-                $Scountry = implode(',', $Scountry);
-            }
-
-            $services = SpecificProduct::where('user_id', Auth::user()->id)
-                        ->where('product_type', 'service_foreign')
-                        ->orWhere('product_type', 'service_local')
-                        ->get();
-
-            foreach ($services as $key => $value) {
-                $value->update([
-                    'ExportType' => $SexportType,
-                    'country_id' => $Scountry,
-                ]);
-            }
-
             $investorType = null;
             $phone = null;
             $nrc = null;
@@ -747,128 +668,128 @@ class ProfileController extends Controller
             }
 
             Profile::where('user_id', Auth::user()->id)
-                            ->update([
-                                'CompanyName' => $request['CompanyName'],
-                                'PermitNo' => $request['comPermitno'],
-                                'PermitDate' => $request['comPermitdate'],
-                                'CompanyRegistrationNo' => $request['comRegisterNo'],
-                                'CompanyRegistrationDate' => $request['comRegisterDate'],
-                                'CommercialDate' => $request['comCommercialdate'],
-                                'InvestmentType' => $request['comFormOfInvest'],
-                                'formOfInvestment' => $request['comInvestmentType'],
-                                'companyType_id' => $request['comType'],
-                                'companyStatus_id' => $request['comStatus'],
-                                'ForeginCompany' => $request['comForeign'],
-                                'SmallCompany' => $request['comSmall'],
-                                'OfficeAddress' => $request['comOffAddress'],
+                ->update([
+                    'CompanyName' => $request['CompanyName'],
+                    'PermitNo' => $request['comPermitno'],
+                    'PermitDate' => $request['comPermitdate'],
+                    'CompanyRegistrationNo' => $request['comRegisterNo'],
+                    'CompanyRegistrationDate' => $request['comRegisterDate'],
+                    'CommercialDate' => $request['comCommercialdate'],
+                    'InvestmentType' => $request['comFormOfInvest'],
+                    'formOfInvestment' => $request['comInvestmentType'],
+                    'companyType_id' => $request['comType'],
+                    'companyStatus_id' => $request['comStatus'],
+                    'ForeginCompany' => $request['comForeign'],
+                    'SmallCompany' => $request['comSmall'],
+                    'OfficeAddress' => $request['comOffAddress'],
 
-                                'main_investor_type' => $main_investor_type,
+                    'main_investor_type' => $main_investor_type,
 
-                                // Common Fileds
-                                'InvestorName' => $investor_individual_name,
-                                'LocalAddress' => $investor_individual_local_address,
-                                'phoneNo' => $phone,
-                                'emailAddress' => $email,
+                    // Common Fileds
+                    'InvestorName' => $investor_individual_name,
+                    'LocalAddress' => $investor_individual_local_address,
+                    'phoneNo' => $phone,
+                    'emailAddress' => $email,
 
-                                // Investor Individual
-                                'investorType' => $investorType,
+                    // Investor Individual
+                    'investorType' => $investorType,
 
-                                'NRC' => $nrc,
-                                'investor_individual_local_fax' => $investor_individual_local_fax,
+                    'NRC' => $nrc,
+                    'investor_individual_local_fax' => $investor_individual_local_fax,
 
-                                'InvestorPassport' => $passport,
-                                'InvestorNationality_id' => $investor_individual_foreign_nationality,
-                                'ForeignAddress' => $foreignAddress,
-                                'investor_individual_foreign_fax' => $investor_individual_foreign_fax,
+                    'InvestorPassport' => $passport,
+                    'InvestorNationality_id' => $investor_individual_foreign_nationality,
+                    'ForeignAddress' => $foreignAddress,
+                    'investor_individual_foreign_fax' => $investor_individual_foreign_fax,
 
-                                // Investor Company
-                                'investor_company_name' => $investor_company_name,
-                                'investor_company_registration_no' => $investor_company_registration_no,
-                                'investor_company_registration_date' => $investor_company_registration_date,
-                                'investor_company_country_id' => $investor_company_country_id,
-                                'investor_company_phone' => $investor_company_phone,
-                                'investor_company_fax' => $investor_company_fax,
-                                'investor_company_email' => $investor_company_email,
-                                'investor_company_address' => $investor_company_address,
+                    // Investor Company
+                    'investor_company_name' => $investor_company_name,
+                    'investor_company_registration_no' => $investor_company_registration_no,
+                    'investor_company_registration_date' => $investor_company_registration_date,
+                    'investor_company_country_id' => $investor_company_country_id,
+                    'investor_company_phone' => $investor_company_phone,
+                    'investor_company_fax' => $investor_company_fax,
+                    'investor_company_email' => $investor_company_email,
+                    'investor_company_address' => $investor_company_address,
 
-                                // Investor Government
-                                'investor_gov_department_name' => $investor_gov_department_name,
-                                'investor_gov_ministry_name' => $investor_gov_ministry_name,
-                                'investor_gov_phone' => $investor_gov_phone,
-                                'investor_gov_fax' => $investor_gov_fax,
-                                'investor_gov_email' => $investor_gov_email,
-                                'investor_gov_address' => $investor_gov_address,
+                    // Investor Government
+                    'investor_gov_department_name' => $investor_gov_department_name,
+                    'investor_gov_ministry_name' => $investor_gov_ministry_name,
+                    'investor_gov_phone' => $investor_gov_phone,
+                    'investor_gov_fax' => $investor_gov_fax,
+                    'investor_gov_email' => $investor_gov_email,
+                    'investor_gov_address' => $investor_gov_address,
 
-                                'ParentOrganizationType' => $parentType,
+                    'ParentOrganizationType' => $parentType,
 
-                                // Common Fields
-                                'parentAddress' => $parentAddress,
+                    // Common Fields
+                    'parentAddress' => $parentAddress,
 
-                                // Parent Company
-                                'ParentCompanyName' => $parentComName,
-                                'ParentRegistrationNo' => $parentRegister,
-                                'parent_company_registration_date' => $parent_company_registration_date,
-                                'parentEstablishCountry' => $parentCountry,
-                                'parent_company_phone' => $parent_company_phone,
-                                'parent_company_fax' => $parent_company_fax,
-                                'parent_company_email' => $parent_company_email,
+                    // Parent Company
+                    'ParentCompanyName' => $parentComName,
+                    'ParentRegistrationNo' => $parentRegister,
+                    'parent_company_registration_date' => $parent_company_registration_date,
+                    'parentEstablishCountry' => $parentCountry,
+                    'parent_company_phone' => $parent_company_phone,
+                    'parent_company_fax' => $parent_company_fax,
+                    'parent_company_email' => $parent_company_email,
 
-                                // Parent Government
-                                'ParentGovName' => $parentGov,
-                                'parent_gov_ministry_name' => $parent_gov_ministry_name,
-                                'parent_gov_phone' => $parent_gov_phone,
-                                'parent_gov_fax' => $parent_gov_fax,
-                                'parent_gov_email' => $parent_gov_email,
+                    // Parent Government
+                    'ParentGovName' => $parentGov,
+                    'parent_gov_ministry_name' => $parent_gov_ministry_name,
+                    'parent_gov_phone' => $parent_gov_phone,
+                    'parent_gov_fax' => $parent_gov_fax,
+                    'parent_gov_email' => $parent_gov_email,
 
-                                'local_sale_ratio' => $request['localBusinessRatio'],
-                                'foreign_sale_ratio' => $request['foreignBusinessRatio'],
+                    'local_sale_ratio' => $request['localBusinessRatio'],
+                    'foreign_sale_ratio' => $request['foreignBusinessRatio'],
 
-                                'businessActivity_id' => $request['comBusinessType'],
-                                'BusinessTypeDes' => $request->businessTypeDes,
-                                'BusinessSystem' => $request->businessSystem,
-                                'romc' => $request->romc,
-                                'rofi' => $request->rofi,
-                            ]);
+                    'businessActivity_id' => $request['comBusinessType'],
+                    'BusinessTypeDes' => $request->businessTypeDes,
+                    'BusinessSystem' => $request->businessSystem,
+                    'romc' => $request->romc,
+                    'rofi' => $request->rofi,
+                ]);
 
             PermitLand::where('user_id', Auth::user()->id)
-                        ->update([
-                            'LandName' => $request->permitLand,
-                        ]);
+                ->update([
+                    'LandName' => $request->permitLand,
+                ]);
             //proposal capital
             ProposalCapital::where('user_id', Auth::user()->id)
-                            ->update([
-                                'TotalInvestmentAmount' => $request->TotalInvestmentAmount,
-                                'total_currency_id' => $request->total_currency_id,
-                                'ForeignCapitalAmount' => $request->ForeignCapitalAmount,
-                                'foreign_currency_id' => $request->foreign_currency_id,
-                                'LocalCapitalAmount' => $request->LocalCapitalAmount,
-                                'local_currency_id' => $request->local_currency_id,
+                ->update([
+                    'TotalInvestmentAmount' => $request->TotalInvestmentAmount,
+                    'total_currency_id' => $request->total_currency_id,
+                    'ForeignCapitalAmount' => $request->ForeignCapitalAmount,
+                    'foreign_currency_id' => $request->foreign_currency_id,
+                    'LocalCapitalAmount' => $request->LocalCapitalAmount,
+                    'local_currency_id' => $request->local_currency_id,
 
-                                'totalMMK' => $request->totalMMK,
-                                'totalUSD' => $request->totalUSD,
+                    'totalMMK' => $request->totalMMK,
+                    'totalUSD' => $request->totalUSD,
 
-                                'cashLocal' => $request->cashLocal,
-                                'cashForeign' => $request->cashForeign,
-                                'loanLocal' => $request->loanLocal,
-                                'loanForeign' => $request->loanForeign,
-                                'cashMMK' => $request->cashMMK,
-                                'cashUSD' => $request->cashUSD,
-                                'machineMMK' => $request->machineMMK,
-                                'machineUSD' => $request->machineUSD,
-                                'rawMMK' => $request->rawMMK,
-                                'rawUSD' => $request->rawUSD,
-                                'constructionMMK' => $request->constructionMMK,
-                                'constructionUSD' => $request->constructionUSD,
-                                'vehicleMMK' => $request->vehicleMMK,
-                                'vehicleUSD' => $request->vehicleUSD,
-                                'buildingMMK' => $request->buildingMMK,
-                                'buildingUSD' => $request->buildingUSD,
-                                'furnitureMMK' => $request->furnitureMMK,
-                                'furnitureUSD' => $request->furnitureUSD,
-                                'intellectualUSD' => $request->intellectualUSD,
-                                'intellectualMMK' => $request->intellectualMMK,
+                    'cashLocal' => $request->cashLocal,
+                    'cashForeign' => $request->cashForeign,
+                    'loanLocal' => $request->loanLocal,
+                    'loanForeign' => $request->loanForeign,
+                    'cashMMK' => $request->cashMMK,
+                    'cashUSD' => $request->cashUSD,
+                    'machineMMK' => $request->machineMMK,
+                    'machineUSD' => $request->machineUSD,
+                    'rawMMK' => $request->rawMMK,
+                    'rawUSD' => $request->rawUSD,
+                    'constructionMMK' => $request->constructionMMK,
+                    'constructionUSD' => $request->constructionUSD,
+                    'vehicleMMK' => $request->vehicleMMK,
+                    'vehicleUSD' => $request->vehicleUSD,
+                    'buildingMMK' => $request->buildingMMK,
+                    'buildingUSD' => $request->buildingUSD,
+                    'furnitureMMK' => $request->furnitureMMK,
+                    'furnitureUSD' => $request->furnitureUSD,
+                    'intellectualUSD' => $request->intellectualUSD,
+                    'intellectualMMK' => $request->intellectualMMK,
 
-                            ]);
+                ]);
 
             $profile = Profile::where('user_id', Auth::user()->id)->first();
             // dd($profile);
@@ -876,9 +797,9 @@ class ProfileController extends Controller
 
             if ($otherCapital) {
                 foreach ($otherCapital as  $result) {
-                    $otherMMK = 'otherCapitalMMK'.$result->id;
-                    $OtherUSD = 'otherCapitalUSD'.$result->id;
-                    $OtherTotal = 'otherCapitalTotal'.$result->id;
+                    $otherMMK = 'otherCapitalMMK' . $result->id;
+                    $OtherUSD = 'otherCapitalUSD' . $result->id;
+                    $OtherTotal = 'otherCapitalTotal' . $result->id;
                     $result->update([
                         'otherMMK' => $request->$otherMMK,
                         'otherUSD' => $request->$OtherUSD,
@@ -900,28 +821,28 @@ class ProfileController extends Controller
             }
 
             ProposalEmploymentPlan::where('user_id', Auth::user()->id)
-                                ->update([
-                                    'localYear1' => $request->yearMM1,
-                                    'foreignYear1' => $request->yearFor1,
-                                    'localYear2' => $request->yearMM2,
-                                    'foreignYear2' => $request->yearFor2,
-                                    'localYear3' => $request->yearMM3,
-                                    'foreignYear3' => $request->yearFor3,
-                                    'localYear4' => $request->yearMM4,
-                                    'foreignYear4' => $request->yearFor4,
-                                    'localYear5' => $request->yearMM5,
-                                    'foreignYear5' => $request->yearFor5,
-                                    'localYear6' => $request->yearMM6,
-                                    'foreignYear6' => $request->yearFor6,
-                                    'localYear7' => $request->yearMM7,
-                                    'foreignYear7' => $request->yearFor7,
-                                    'localYear8' => $request->yearMM8,
-                                    'foreignYear8' => $request->yearFor8,
-                                    'localYear9' => $request->yearMM9,
-                                    'foreignYear9' => $request->yearFor9,
-                                    'localYear10' => $request->yearMM10,
-                                    'foreignYear10' => $request->yearFor10,
-                                ]);
+                ->update([
+                    'localYear1' => $request->yearMM1,
+                    'foreignYear1' => $request->yearFor1,
+                    'localYear2' => $request->yearMM2,
+                    'foreignYear2' => $request->yearFor2,
+                    'localYear3' => $request->yearMM3,
+                    'foreignYear3' => $request->yearFor3,
+                    'localYear4' => $request->yearMM4,
+                    'foreignYear4' => $request->yearFor4,
+                    'localYear5' => $request->yearMM5,
+                    'foreignYear5' => $request->yearFor5,
+                    'localYear6' => $request->yearMM6,
+                    'foreignYear6' => $request->yearFor6,
+                    'localYear7' => $request->yearMM7,
+                    'foreignYear7' => $request->yearFor7,
+                    'localYear8' => $request->yearMM8,
+                    'foreignYear8' => $request->yearFor8,
+                    'localYear9' => $request->yearMM9,
+                    'foreignYear9' => $request->yearFor9,
+                    'localYear10' => $request->yearMM10,
+                    'foreignYear10' => $request->yearFor10,
+                ]);
             // store attachments
             $att = null;
             $fileSize = null;
@@ -979,7 +900,7 @@ class ProfileController extends Controller
             foreach ($attach as $key => $value) {
                 // dd($value['attach']);
                 $additional_attachment = ProfileAdditionalAttachment::where('description', $value['desc'])
-                                    ->where('profile_id', $profile->id)->first();
+                    ->where('profile_id', $profile->id)->first();
                 // dd($additional_attachment);
 
                 $attach = $value['attach'];
@@ -994,7 +915,7 @@ class ProfileController extends Controller
     public function deleteProfileAtt($id)
     {
         $additional_attachment = ProfileAdditionalAttachment::findOrFail($id);
-        $file = public_path().$additional_attachment->file_path;
+        $file = public_path() . $additional_attachment->file_path;
         if (File::exists($file)) {
             File::delete($file);
         }
@@ -1022,7 +943,7 @@ class ProfileController extends Controller
     {
         if ($request->file($name)) {
             $profileAtt = ProfileAttatchment::where('profile_attach_description_id', $descId)
-                        ->where('profile_id', $profile->id)->first();
+                ->where('profile_id', $profile->id)->first();
 
             $attach = $request->file($name);
             // dd($attach->getClientOriginalExtension());
@@ -1031,7 +952,7 @@ class ProfileController extends Controller
             $att = $attach->attachPath;
 
             if ($profileAtt) {
-                $file = public_path().$profileAtt->FilePath;
+                $file = public_path() . $profileAtt->FilePath;
                 if (File::exists($file)) {
                     unlink($file);
                 }
@@ -1045,13 +966,17 @@ class ProfileController extends Controller
         }
     }
 
+    public string $attachPath;
+
+    public string $fileSize;
+
     public function storeAttachments($attach)
     {
-        $path = public_path().'/profile_attach/';
-        $name = Str::random(40).'profile_attach'.time().'.'.$attach->getClientOriginalExtension();
+        $path = public_path() . '/profile_attach/';
+        $name = Str::random(40) . 'profile_attach' . time() . '.' . $attach->getClientOriginalExtension();
         $attach->move($path, $name);
-        $this->attachPath = '/profile_attach/'.$name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
+        $this->attachPath = '/profile_attach/' . $name;
+        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3) . ' MB';
         // dd($this);
         return $this;
     }
@@ -1243,7 +1168,7 @@ class ProfileController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'affiliateName' => 'required|max:191',
-            'country' => 'required',
+            'affiliateCountry' => 'required',
         ]);
         // dd($request);
         if ($validator->fails()) {
@@ -1296,10 +1221,10 @@ class ProfileController extends Controller
     {
         $id = $request->get('select');
         $data = DB::table('business_activities')
-                    ->join('investment_divisions', 'investment_divisions.id', '=', 'business_activities.investDiv_id')
-                    ->select('investment_divisions.name')
-                    ->where('business_activities.id', $id)
-                    ->first();
+            ->join('investment_divisions', 'investment_divisions.id', '=', 'business_activities.investDiv_id')
+            ->select('investment_divisions.name')
+            ->where('business_activities.id', $id)
+            ->first();
 
         return response()->json([
             'data' => $data,
@@ -1316,15 +1241,48 @@ class ProfileController extends Controller
         } else {
             $ratio = $ratio - $invest->sumRatio;
         }
-
-        $validator = Validator::make($request->all(), [
-            'type' => 'required',
-            'shareQty' => 'required',
-            'shareRate' => 'required',
-            'shareRatio' => 'required',
-            'shareTotal' => 'required',
-            'currency_id' => 'required',
-        ]);
+        if ($request->type == 'Individual') {
+            $validator = Validator::make($request->all(), [
+                'type' => 'required',
+                'shareQty' => 'required',
+                'shareRate' => 'required',
+                'shareRatio' => 'required',
+                'shareTotal' => 'required',
+                'currency_id' => 'required',
+                'shareHolderName' => 'required',
+                'shareNationality' => 'required',
+                'sharePassport' => 'required',
+            ]);
+            
+        }
+        elseif ($request->type == 'Government') {
+            $validator = Validator::make($request->all(), [
+                'type' => 'required',
+                'shareQty' => 'required',
+                'shareRate' => 'required',
+                'shareRatio' => 'required',
+                'shareTotal' => 'required',
+                'currency_id' => 'required',
+                'shareGovernmentName' => 'required',
+                'shareGovAddress' => 'required',
+            ]);
+            
+        }
+        elseif ($request->type == 'Company') {
+            $validator = Validator::make($request->all(), [
+                'type' => 'required',
+                'shareQty' => 'required',
+                'shareRate' => 'required',
+                'shareRatio' => 'required',
+                'shareTotal' => 'required',
+                'currency_id' => 'required',
+                'shareCompanyName' => 'required',
+                'shareCompanyRegNo' => 'required',
+                'shareCompanyRegDate' => 'required',
+            ]);
+            
+        }
+       
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
@@ -1382,8 +1340,8 @@ class ProfileController extends Controller
     public function fetchShareholder()
     {
         $shareholder = Shareholder::join('currencies', 'currencies.id', '=', 'shareholders.currency_id')
-                        ->select('shareholders.*', 'currencies.type as currency')
-                        ->where('user_id', Auth::user()->id)->get();
+            ->select('shareholders.*', 'currencies.type as currency')
+            ->where('user_id', Auth::user()->id)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 
         return response()->json([
@@ -1497,10 +1455,10 @@ class ProfileController extends Controller
     public function fetchExportCountry()
     {
         $exportCountry = DB::table('export_countries')
-                ->Join('countries', 'countries.id', '=', 'export_countries.country_id')
-                ->select('export_countries.*', 'countries.CountryName')
-                ->where('export_countries.user_id', Auth::user()->id)
-                ->get();
+            ->Join('countries', 'countries.id', '=', 'export_countries.country_id')
+            ->select('export_countries.*', 'countries.CountryName')
+            ->where('export_countries.user_id', Auth::user()->id)
+            ->get();
 
         return response()->json([
             'exportCountry' => $exportCountry,
@@ -1586,7 +1544,7 @@ class ProfileController extends Controller
             ]);
         } else {
             $originalLand = ProposalLandLease::where('proposal_land_id', '=', $request['proposal_land_id'])
-                                                ->where('information', '=', 0)->get();
+                ->where('information', '=', 0)->get();
             if (count($originalLand) != 0 && $request['information'] == '0') {
                 return response()->json([
                     'status' => 400,
@@ -1647,7 +1605,7 @@ class ProfileController extends Controller
             ]);
         } else {
             $originalLand = ProposalLandArea::where('proposal_land_id', '=', $req['proposal_land_id'])
-                                                ->where('information', '=', 0)->get();
+                ->where('information', '=', 0)->get();
             if (count($originalLand) != 0 && $req['information'] == '0') {
                 return response()->json([
                     'status' => 400,
@@ -1849,15 +1807,15 @@ class ProfileController extends Controller
         $lands = ProposalLand::where('user_id', Auth::user()->id)->get();
         // foreach ($lands as $key => $land) {
         $firstLandLeases = ProposalLandLease::select('leaseStartDate', 'leaseEndDate', 'proposal_land_id')->where('information', '=', 0)
-                        ->where('user_id', Auth::user()->id)
-                        ->get();
+            ->where('user_id', Auth::user()->id)
+            ->get();
         $lastLandLeases = ProposalLandLease::select('leaseEndDate', 'proposal_land_id')->where('information', '=', 3)
-                        ->where('user_id', Auth::user()->id)
-                        ->get();
+            ->where('user_id', Auth::user()->id)
+            ->get();
         $firstLandAreas = ProposalLandArea::where('information', '=', 0)->where('user_id', Auth::user()->id)
-                        ->get();
+            ->get();
         $lastLandAreas = ProposalLandArea::where('information', '=', 3)->where('user_id', Auth::user()->id)
-                        ->get();
+            ->get();
 
         return response()->json([
             'lands' => $lands,
@@ -1966,8 +1924,8 @@ class ProfileController extends Controller
     public function fetchReinvest()
     {
         $data = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->get();
+            ->where('applicationHead_id', null)
+            ->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 
         return response()->json([
@@ -1994,8 +1952,8 @@ class ProfileController extends Controller
             'loanType' => 'required',
             'loanInfo' => 'required',
             'loanOrg' => 'required',
-            'loanAmount' => 'required',
-            'loanInterest' => 'required',
+            'loanAmount' => 'required|integer',
+            'loanInterest' => 'required|integer',
             'loneCurrency' => 'required',
         ]);
         // dd($request);
@@ -2010,11 +1968,11 @@ class ProfileController extends Controller
 
             if ($request->file('loanAtt')) {
                 $loanAttach = $request->file('loanAtt');
-                $upload_path1 = public_path().'/profile_attach/';
-                $name1 = Str::random(40).'profile_attach'.time().'.'.$loanAttach->getClientOriginalExtension();
+                $upload_path1 = public_path() . '/profile_attach/';
+                $name1 = Str::random(40) . 'profile_attach' . time() . '.' . $loanAttach->getClientOriginalExtension();
                 $loanAttach->move($upload_path1, $name1);
-                $att1 = '/profile_attach/'.$name1;
-                $loanFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
+                $att1 = '/profile_attach/' . $name1;
+                $loanFileSize = number_format(File::size(public_path($att1)) / 1048576, 3) . ' MB';
             }
             $loanInfo = new LoanInformation();
             $loanInfo->LoanType = $request->input('loanType');
@@ -2039,8 +1997,8 @@ class ProfileController extends Controller
     public function fetchLoanInfo()
     {
         $loanInfo = LoanInformation::join('loan_types', 'loan_types.id', '=', 'loan_information.LoanType')
-                                    ->select('loan_information.*', 'loan_types.name')
-                                    ->where('loan_information.user_id', Auth::user()->id)->get();
+            ->select('loan_information.*', 'loan_types.name')
+            ->where('loan_information.user_id', Auth::user()->id)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 
         return response()->json([
@@ -2052,7 +2010,7 @@ class ProfileController extends Controller
     public function deleteLoanInfo(Request $request)
     {
         $loanInfo = LoanInformation::find($request->deleteLoan);
-        $loanAtt = public_path().$loanInfo->LoanAttah;
+        $loanAtt = public_path() . $loanInfo->LoanAttah;
         if ($loanInfo->LoanAttah != null) {
             unlink($loanAtt);
         }
@@ -2064,7 +2022,7 @@ class ProfileController extends Controller
         ]);
     }
 
-      //add foreigncapital info
+    //add foreigncapital info
     public function addForeignCapitalBrought(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -2292,12 +2250,12 @@ class ProfileController extends Controller
     public function fetchInvestCompanyAmend()
     {
         $investComInfo = ShareTransfer::join('countries', 'countries.id', '=', 'share_transfers.country_id')
-                    ->join('currencies', 'currencies.id', '=', 'share_transfers.currency_id')
-                    ->select('share_transfers.*', 'countries.CountryName', 'currencies.type as currency')
-                    ->where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->where('finish', 'no')
-                    ->get();
+            ->join('currencies', 'currencies.id', '=', 'share_transfers.currency_id')
+            ->select('share_transfers.*', 'countries.CountryName', 'currencies.type as currency')
+            ->where('user_id', Auth::user()->id)
+            ->where('applicationHead_id', null)
+            ->where('finish', 'no')
+            ->get();
 
         return response()->json([
             'investComInfo' => $investComInfo,
@@ -2338,7 +2296,7 @@ class ProfileController extends Controller
     //appointed employee add
     public function addAppointedEmployee(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $request->validate([
             'name' => 'required',
             'phone' => 'required',
             'email' => 'required',
@@ -2360,242 +2318,213 @@ class ProfileController extends Controller
             'approveDate' => 'required',
         ]);
 
-        // return response()->json([
-            //     "req" => $request->all()
-        // ]);
 
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->getMessageBag(),
+        if (is_null($request->labourId)) {
+            // save file in folder and store name in db
+            $file1 = null;
+            $passport = null;
+            $passportSize = null;
+            if ($request->file('passport_attach')) {
+                $file1 = $request->file('passport_attach');
+                $upload_path1 = public_path() . '/apply_labour_attach/';
+                $name1 = Str::random(40) . 'PassportCopyAttach' . time() . '.' . $file1->getClientOriginalExtension();
+                $file1->move($upload_path1, $name1);
+                $passport = '/apply_labour_attach/' . $name1;
+                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3) . ' MB';
+            }
+            $file4 = null;
+            $labourPhoto = null;
+            $labourPhotoSize = null;
+            if ($request->file('labourPhoto_attach')) {
+                $file4 = $request->file('labourPhoto_attach');
+                $upload_path4 = public_path() . '/apply_labour_attach/';
+                $name4 = Str::random(40) . 'LabourPhotoAttach' . time() . '.' . $file4->getClientOriginalExtension();
+                $file4->move($upload_path4, $name4);
+                $labourPhoto = '/apply_labour_attach/' . $name4;
+                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3) . ' MB';
+            }
+
+            $file7 = null;
+            $appointed_letter = null;
+            $appointed_letterSize = null;
+            if ($request->file('appointed_letter')) {
+                $file7 = $request->file('appointed_letter');
+                $upload_path7 = public_path() . '/apply_labour_attach/';
+                $name7 = Str::random(40) . 'AppointedLetter' . time() . '.' . $file7->getClientOriginalExtension();
+                $file7->move($upload_path7, $name7);
+                $appointed_letter = '/apply_labour_attach/' . $name7;
+                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3) . ' MB';
+            }
+
+            $file8 = null;
+            $PledgeAllegiance = null;
+            $PledgeAllegianceSize = null;
+            if ($request->file('PledgeAllegianceAttach')) {
+                $file8 = $request->file('PledgeAllegianceAttach');
+                $upload_path8 = public_path() . '/pledge_of_allegiance/';
+                $name8 = Str::random(40) . 'PledgeAllegiance' . time() . '.' . $file8->getClientOriginalExtension();
+                $file8->move($upload_path8, $name8);
+                $PledgeAllegiance = '/pledge_of_allegiance/' . $name8;
+                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3) . ' MB';
+            }
+
+            $profile = Profile::where('user_id', Auth::user()->id)->first();
+
+            $appointedLabour = AppointedLabourOpening::create([
+                'user_id' => Auth::user()->id,
+                'LabourName' => $request->name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'PassportNo' => $request->passportNo,
+                'nationality_id' => $request->nationality_id,
+                'DateOfBirth' => $request->dateOfBirth,
+                'gender' => $request->gender,
+                'MartialStatus' => $request->maritalStatus,
+                'CurrentSalary' => $request->currentSalary,
+                'currency_id' => $request->currency_id,
+                'country_id' => $request->passport_country_id,
+                'StayExtensionTime' => $request->stayExtentionTime,
+                'stayExtension_id' => $request->workPermit,
+                'LocalAddress' => $request->localAddress,
+                'ForeignAddress' => $request->foreignAddress,
+                'StartWorkingDate' => $request->startWorkingDate,
+                'EndWorkingDate' => $request->endWorkingDate,
+                'position_id' => $request->position_id,
+                'ApproveLetterNo' => $request->approveLetterNo,
+                'ApproveDate' => $request->approveDate,
+                'profile_id' => $profile->id,
+                'finish' => 'no',
+                'ResignStatus' => 'no',
+                'PassportCopyAttach' => $passport,
+                'PassportCopyFileSize' => $passportSize,
+                'LabourPhotoAttach' => $labourPhoto,
+                'LabourPhotoFileSize' => $labourPhotoSize,
+                'MICPermitAttach' => $appointed_letter,
+                'MICPermitFileSize' => $appointed_letterSize,
+                'PledgeAllegianceAttach' => $PledgeAllegiance,
+                'PledgeAllegianceFileSize' => $PledgeAllegianceSize,
             ]);
         } else {
-            if (is_null($request->labourId)) {
-                // save file in folder and store name in db
-                $file1 = null;
-                $passport = null;
-                $passportSize = null;
-                if ($request->file('passport_attach')) {
-                    $file1 = $request->file('passport_attach');
-                    $upload_path1 = public_path().'/apply_labour_attach/';
-                    $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
-                    $file1->move($upload_path1, $name1);
-                    $passport = '/apply_labour_attach/'.$name1;
-                    $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
+            $appointedLabour = AppointedLabourOpening::find($request->labourId);
+
+            if ($request->hasfile('passport_attach')) {
+                $filePath1 = public_path() . $appointedLabour->PassportCopyAttach;
+                if (File::exists($filePath1)) {
+                    unlink($filePath1);
                 }
-                $file4 = null;
-                $labourPhoto = null;
-                $labourPhotoSize = null;
-                if ($request->file('labourPhoto_attach')) {
-                    $file4 = $request->file('labourPhoto_attach');
-                    $upload_path4 = public_path().'/apply_labour_attach/';
-                    $name4 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file4->getClientOriginalExtension();
-                    $file4->move($upload_path4, $name4);
-                    $labourPhoto = '/apply_labour_attach/'.$name4;
-                    $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
-                }
-
-                $file7 = null;
-                $appointed_letter = null;
-                $appointed_letterSize = null;
-                if ($request->file('appointed_letter')) {
-                    $file7 = $request->file('appointed_letter');
-                    $upload_path7 = public_path().'/apply_labour_attach/';
-                    $name7 = Str::random(40).'AppointedLetter'.time().'.'.$file7->getClientOriginalExtension();
-                    $file7->move($upload_path7, $name7);
-                    $appointed_letter = '/apply_labour_attach/'.$name7;
-                    $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
-                }
-
-                $file8 = null;
-                $PledgeAllegiance = null;
-                $PledgeAllegianceSize = null;
-                if ($request->file('PledgeAllegianceAttach')) {
-                    $file8 = $request->file('PledgeAllegianceAttach');
-                    $upload_path8 = public_path().'/pledge_of_allegiance/';
-                    $name8 = Str::random(40).'PledgeAllegiance'.time().'.'.$file8->getClientOriginalExtension();
-                    $file8->move($upload_path8, $name8);
-                    $PledgeAllegiance = '/pledge_of_allegiance/'.$name8;
-                    $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
-                }
-
-                $profile = Profile::where('user_id', Auth::user()->id)->first();
-
-                $appLabourOpening = AppointedLabourOpening::create([
-                    'user_id' => Auth::user()->id,
-                    'LabourName' => $request->name,
-                    'phone' => $request->phone,
-                    'email' => $request->email,
-                    'PassportNo' => $request->passportNo,
-                    'nationality_id' => $request->nationality_id,
-                    'DateOfBirth' => $request->dateOfBirth,
-                    'gender' => $request->gender,
-                    'MartialStatus' => $request->maritalStatus,
-                    'CurrentSalary' => $request->currentSalary,
-                    'currency_id' => $request->currency_id,
-                    'country_id' => $request->passport_country_id,
-                    'StayExtensionTime' => $request->stayExtentionTime,
-                    'stayExtension_id' => $request->workPermit,
-                    'LocalAddress' => $request->localAddress,
-                    'ForeignAddress' => $request->foreignAddress,
-                    'StartWorkingDate' => $request->startWorkingDate,
-                    'EndWorkingDate' => $request->endWorkingDate,
-                    'position_id' => $request->position_id,
-                    'ApproveLetterNo' => $request->approveLetterNo,
-                    'ApproveDate' => $request->approveDate,
-                    'profile_id' => $profile->id,
-                    'finish' => 'no',
-                    'ResignStatus' => 'no',
-                    'PassportCopyAttach' => $passport,
-                    'PassportCopyFileSize' => $passportSize,
-                    'LabourPhotoAttach' => $labourPhoto,
-                    'LabourPhotoFileSize' => $labourPhotoSize,
-                    'MICPermitAttach' => $appointed_letter,
-                    'MICPermitFileSize' => $appointed_letterSize,
-                    'PledgeAllegianceAttach' => $PledgeAllegiance,
-                    'PledgeAllegianceFileSize' => $PledgeAllegianceSize,
-                ]);
-
-                return response()->json([
-                    'status' => 200,
-                    'message' => 'Success',
-                ]);
+                $file1 = $request->file('passport_attach');
+                $upload_path1 = public_path() . '/apply_labour_attach/';
+                $name1 = Str::random(40) . 'PassportCopyAttach' . time() . '.' . $file1->getClientOriginalExtension();
+                $file1->move($upload_path1, $name1);
+                $passport = '/apply_labour_attach/' . $name1;
+                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3) . ' MB';
             } else {
-                $appointedLabour = AppointedLabourOpening::find($request->labourId);
-
-                if ($request->hasfile('passport_attach')) {
-                    $filePath1 = public_path().$appointedLabour->PassportCopyAttach;
-                    if (File::exists($filePath1)) {
-                        unlink($filePath1);
-                    }
-                    $file1 = $request->file('passport_attach');
-                    $upload_path1 = public_path().'/apply_labour_attach/';
-                    $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
-                    $file1->move($upload_path1, $name1);
-                    $passport = '/apply_labour_attach/'.$name1;
-                    $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
-                } else {
-                    $passport = $appointedLabour->PassportCopyAttach;
-                    $passportSize = $appointedLabour->PassportCopyFileSize;
-                }
-                if ($request->hasfile('labourPhoto_attach')) {
-                    $filePath5 = public_path().$appointedLabour->LabourPhotoAttach;
-                    if (File::exists($filePath5)) {
-                        unlink($filePath5);
-                    }
-
-                    $file5 = $request->file('labourPhoto_attach');
-                    $upload_path5 = public_path().'/apply_labour_attach/';
-                    $name5 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file5->getClientOriginalExtension();
-                    $file5->move($upload_path5, $name5);
-                    $labourPhoto = '/apply_labour_attach/'.$name5;
-                    $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
-                } else {
-                    $labourPhoto = $appointedLabour->LabourPhotoAttach;
-                    $labourPhotoSize = $appointedLabour->LabourPhotoFileSize;
-                }
-
-                if ($request->hasfile('appointed_letter')) {
-                    $filePath1 = public_path().$appointedLabour->MICPermitAttach;
-                    if (File::exists($filePath1)) {
-                        unlink($filePath1);
-                    }
-
-                    $file3 = $request->file('appointed_letter');
-                    $upload_path3 = public_path().'/apply_labour_attach/';
-                    $name3 = Str::random(40).'AppointedAttach'.time().'.'.$file3->getClientOriginalExtension();
-                    $file3->move($upload_path3, $name3);
-                    $appointed_letter = '/apply_labour_attach/'.$name3;
-                    $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
-                } else {
-                    $appointed_letter = $appointedLabour->MICPermitAttach;
-                    $appointed_letterSize = $appointedLabour->MICPermitFileSize;
-                }
-
-                if ($request->hasfile('PledgeAllegianceAttach')) {
-                    $filePath4 = public_path().$appointedLabour->PledgeAllegianceAttach;
-                    if (File::exists($filePath4)) {
-                        unlink($filePath4);
-                    }
-
-                    $file4 = $request->file('PledgeAllegianceAttach');
-                    $upload_path4 = public_path().'/pledge_of_allegiance/';
-                    $name4 = Str::random(40).'PledgeAllegiance'.time().'.'.$file4->getClientOriginalExtension();
-                    $file4->move($upload_path4, $name4);
-                    $PledgeAllegiance = '/pledge_of_allegiance/'.$name4;
-                    $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
-                } else {
-                    $PledgeAllegiance = $appointedLabour->PledgeAllegianceAttach;
-                    $PledgeAllegianceSize = $appointedLabour->PledgeAllegianceFileSize;
-                }
-
-                $i = 0;
-                $Description = $request->descAttach;
-
-                $addAttaches = $request->addAttach;
-                // return response()->json([
-                //     "addAttaches" => $addAttaches
-                // ]);
-                $FilePath = $request->file('addAttach');
-                // dd($FilePath);
-                if ($FilePath) {
-                    foreach ($FilePath as $file) {
-                        return response()->json([
-                            'public path' => public_path(),
-                        ]);
-                        if ($file) {
-                            $upload_path = public_path().'/foreign_capital_attach/';
-                            $filename = Str::random(40).'addAttatchment'.time().'.'.$file->getClientOriginalExtension();
-                            $name = '/foreign_capital_attach/'.$filename;
-                            $file->move($upload_path, $filename);
-                            $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
-                            Attachment::create([
-                                'applicationHead_id' => $application_head->id,
-                                'path' => $name,
-                                'description' => $Description[$i],
-                                'FileSize' => $fileSize,
-                            ]);
-                            $i++;
-                        }
-                    }
-                }
-                $appointedLabour->update([
-                    'LabourName' => $request->name,
-                    'phone' => $request->phone,
-                    'email' => $request->email,
-                    'PassportNo' => $request->passportNo,
-                    'nationality_id' => $request->nationality_id,
-                    'DateOfBirth' => $request->dateOfBirth,
-                    'gender' => $request->gender,
-                    'MartialStatus' => $request->maritalStatus,
-                    'CurrentSalary' => $request->currentSalary,
-                    'currency_id' => $request->currency_id,
-                    'country_id' => $request->passport_country_id,
-                    'StayExtensionTime' => $request->stayExtentionTime,
-                    'stayExtension_id' => $request->workPermit,
-                    'LocalAddress' => $request->localAddress,
-                    'ForeignAddress' => $request->foreignAddress,
-                    'StartWorkingDate' => $request->startWorkingDate,
-                    'EndWorkingDate' => $request->endWorkingDate,
-                    'position_id' => $request->position_id,
-                    'ApproveLetterNo' => $request->approveLetterNo,
-                    'ApproveDate' => $request->approveDate,
-                    'PassportCopyAttach' => $passport,
-                    'PassportCopyFileSize' => $passportSize,
-                    'LabourPhotoAttach' => $labourPhoto,
-                    'LabourPhotoFileSize' => $labourPhotoSize,
-                    'MICPermitAttach' => $appointed_letter,
-                    'MICPermitFileSize' => $appointed_letterSize,
-                    'PledgeAllegianceAttach' => $PledgeAllegiance,
-                    'PledgeAllegianceFileSize' => $PledgeAllegianceSize,
-                ]);
-
-                return response()->json([
-                    'status' => 200,
-                    'message' => 'Update Success',
-                ]);
+                $passport = $appointedLabour->PassportCopyAttach;
+                $passportSize = $appointedLabour->PassportCopyFileSize;
             }
+            if ($request->hasfile('labourPhoto_attach')) {
+                $filePath5 = public_path() . $appointedLabour->LabourPhotoAttach;
+                if (File::exists($filePath5)) {
+                    unlink($filePath5);
+                }
+
+                $file5 = $request->file('labourPhoto_attach');
+                $upload_path5 = public_path() . '/apply_labour_attach/';
+                $name5 = Str::random(40) . 'LabourPhotoAttach' . time() . '.' . $file5->getClientOriginalExtension();
+                $file5->move($upload_path5, $name5);
+                $labourPhoto = '/apply_labour_attach/' . $name5;
+                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3) . ' MB';
+            } else {
+                $labourPhoto = $appointedLabour->LabourPhotoAttach;
+                $labourPhotoSize = $appointedLabour->LabourPhotoFileSize;
+            }
+
+            if ($request->hasfile('appointed_letter')) {
+                $filePath1 = public_path() . $appointedLabour->MICPermitAttach;
+                if (File::exists($filePath1)) {
+                    unlink($filePath1);
+                }
+
+                $file3 = $request->file('appointed_letter');
+                $upload_path3 = public_path() . '/apply_labour_attach/';
+                $name3 = Str::random(40) . 'AppointedAttach' . time() . '.' . $file3->getClientOriginalExtension();
+                $file3->move($upload_path3, $name3);
+                $appointed_letter = '/apply_labour_attach/' . $name3;
+                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3) . ' MB';
+            } else {
+                $appointed_letter = $appointedLabour->MICPermitAttach;
+                $appointed_letterSize = $appointedLabour->MICPermitFileSize;
+            }
+
+            if ($request->hasfile('PledgeAllegianceAttach')) {
+                $filePath4 = public_path() . $appointedLabour->PledgeAllegianceAttach;
+                if (File::exists($filePath4)) {
+                    unlink($filePath4);
+                }
+
+                $file4 = $request->file('PledgeAllegianceAttach');
+                $upload_path4 = public_path() . '/pledge_of_allegiance/';
+                $name4 = Str::random(40) . 'PledgeAllegiance' . time() . '.' . $file4->getClientOriginalExtension();
+                $file4->move($upload_path4, $name4);
+                $PledgeAllegiance = '/pledge_of_allegiance/' . $name4;
+                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3) . ' MB';
+            } else {
+                $PledgeAllegiance = $appointedLabour->PledgeAllegianceAttach;
+                $PledgeAllegianceSize = $appointedLabour->PledgeAllegianceFileSize;
+            }
+
+            $appointedLabour->update([
+                'LabourName' => $request->name,
+                'phone' => $request->phone,
+                'email' => $request->email,
+                'PassportNo' => $request->passportNo,
+                'nationality_id' => $request->nationality_id,
+                'DateOfBirth' => $request->dateOfBirth,
+                'gender' => $request->gender,
+                'MartialStatus' => $request->maritalStatus,
+                'CurrentSalary' => $request->currentSalary,
+                'currency_id' => $request->currency_id,
+                'country_id' => $request->passport_country_id,
+                'StayExtensionTime' => $request->stayExtentionTime,
+                'stayExtension_id' => $request->workPermit,
+                'LocalAddress' => $request->localAddress,
+                'ForeignAddress' => $request->foreignAddress,
+                'StartWorkingDate' => $request->startWorkingDate,
+                'EndWorkingDate' => $request->endWorkingDate,
+                'position_id' => $request->position_id,
+                'ApproveLetterNo' => $request->approveLetterNo,
+                'ApproveDate' => $request->approveDate,
+                'PassportCopyAttach' => $passport,
+                'PassportCopyFileSize' => $passportSize,
+                'LabourPhotoAttach' => $labourPhoto,
+                'LabourPhotoFileSize' => $labourPhotoSize,
+                'MICPermitAttach' => $appointed_letter,
+                'MICPermitFileSize' => $appointed_letterSize,
+                'PledgeAllegianceAttach' => $PledgeAllegiance,
+                'PledgeAllegianceFileSize' => $PledgeAllegianceSize,
+            ]);
         }
+
+        $descs = $request->descAttach ?? [];
+        $files = $request->file('addAttach') ?? [];
+        $media = $appointedLabour->getMedia();
+        foreach ($media as $m) {
+            if (isset($descs[$m->id]) && !isset($files[$m->id])) {
+                $m->name = $descs[$m->id];
+                $m->save();
+            } else $m->delete();
+        }
+
+        foreach ($files as $id => $file) {
+            $appointedLabour->addMedia($file)
+                ->usingName($descs[$id])
+                ->toMediaCollection();
+        }
+
+        return response()->json([
+            'status' => 200,
+            'message' => ($request->labourId ? 'Update ' : '') . 'Success',
+        ]);
     }
 
     public function getAppointedEmployee()
@@ -2606,7 +2535,6 @@ class ProfileController extends Controller
             ->get();
 
         $profile = Profile::where('user_id', Auth::user()->id)->get();
-
         return compact('appointedLabours', 'profile');
     }
 
@@ -2623,7 +2551,7 @@ class ProfileController extends Controller
 
     public function getIndividualEmployee(Request $request)
     {
-        $appointeLabour = AppointedLabourOpening::find($request->appointedLabour_id);
+        $appointeLabour = AppointedLabourOpening::with('media')->find($request->appointedLabour_id);
 
         return response()->json([
             'appointedLabour' => $appointeLabour,

@@ -3236,7 +3236,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-                                
+
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -3597,7 +3597,7 @@
                                                     $avgLocal += (int) $profile->proposal_plans->$local;
                                                     $avgForeign += (int) $profile->proposal_plans->$foreign;
                                                 }
-                                                
+
                                             @endphp
 
                                             <input value="2" type="hidden">
@@ -3690,7 +3690,7 @@
                                             Type</span></label>
                                     <select class="eng form-control PexportType" name="PexportType" autocomplete="off"
                                         onchange="ShowHideForm(this)">
-                                        <option value="0">Select</option>
+                                        <option value="">Select</option>
                                         @foreach ($formOfInvest as $val)
                                             <option value="{{ $val->id }}" class="export{{ $val->id }}"
                                                 @if ($product) @if ($product->ExportType == $val->id) selected @endif
@@ -3701,7 +3701,7 @@
 
                                     <select class="mm form-control PexportType" name="PexportType" autocomplete="off"
                                         onchange="ShowHideForm(this)">
-                                        <option value="0">Select</option>
+                                        <option value="">Select</option>
                                         @foreach ($formOfInvest as $val)
                                             <option value="{{ $val->id }}" class="export{{ $val->id }}"
                                                 @if ($product) @if ($product->ExportType == $val->id) selected @endif
@@ -4233,7 +4233,7 @@
 
                                         <select class="eng form-control SexportType" name="SexportType"
                                             autocomplete="off" onchange="ShowHideServiceForm(this)">
-                                            <option value="0">Select</option>
+                                            <option value="">Select</option>
                                             @foreach ($formOfInvest as $val)
                                                 <option value="{{ $val->id }}"
                                                     class="export{{ $val->id }}"
@@ -4244,7 +4244,7 @@
                                         </select>
                                         <select class="mm form-control SexportType" name="SexportType"
                                             autocomplete="off" onchange="ShowHideServiceForm(this)">
-                                            <option value="0">Select</option>
+                                            <option value="">Select</option>
                                             @foreach ($formOfInvest as $val)
                                                 <option value="{{ $val->id }}"
                                                     class="export{{ $val->id }}"
@@ -5146,9 +5146,9 @@
                             <span class="eng">Detail Value of Machinery & Equipment</span>
                             <span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
                         </label><br>
-                        <div class="valueValidate mt-2 mb-2">
+                        <!-- <div class="valueValidate mt-2 mb-2">
                             <input class="form-control w-25">
-                        </div>
+                        </div> -->
                         <label class="text-secondary">
                             <span class="eng">Foreign Purchase</span>
                             <span class="mm">ပြည်ပဝယ်ယူမှု</span>
@@ -5445,9 +5445,8 @@
                     <input id="id" type="hidden" name="id">
                     <input id="fcode" type="hidden">
                     <input id="scode" type="hidden">
-                    <ul id="errorMachine">
-
-                    </ul>
+                    <div id="errorMachine">
+                    </div>
                     <div class="row mt-2">
                         <div class="col-md-12">
                             <label class="modallabel">
@@ -5462,8 +5461,8 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control hsCode_id machine_search" name="hsCode_id" required
-                                autocomplete="off">
+                            <select id="hscodeid" class="form-control hsCode_id machine_search" name="hsCode_id"
+                                required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
@@ -5474,8 +5473,8 @@
                         <div class="col-md-6">
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
-                            <select class="form-control first_hsCode_id" name="first_hsCode_id" required disabled
-                                autocomplete="off">
+                            <select id="secondhscodeid" class="form-control first_hsCode_id" name="first_hsCode_id"
+                                required disabled autocomplete="off">
                                 <option value="">Select</option>
                             </select>
                         </div>
@@ -5822,7 +5821,7 @@
     {{-- appointed labours --}}
     <div id="emp_list" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
+            <form class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h4 id="exampleModalLabel" class="modal-title">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
@@ -5832,18 +5831,13 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body row container">
-                    <div>
-                        <ul id="error">
-
-                        </ul>
-
-                    </div>
+                    <div id="error"></div>
                     <div class="form-group col-md-12">
                         <div class="col-md-12">
                             <label class="modallabel">
                                 <span class="eng">Positions</span> <span class="mm">ရာထူး </span>
                             </label>
-                            <select id="employeeposition" class="form-control position" name="position">
+                            <select id="employeeposition" class="form-control position" name="position" required>
                                 <option value="">---select---</option>
                                 @foreach ($position as $result)
                                     <option value="{{ $result->id }}">{{ $result->PositionName }}</option>
@@ -5862,7 +5856,7 @@
                     <div class="form-group col-md-3 mt-1">
                         <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                             <span class="eng">MIC Approved Quantity</span> </label>
-                        <input class="form-control mmQty" name="mmQty" min="0">
+                        <input type="number" class="form-control mmQty" name="mmQty" min="0" required>
                     </div>
                     <div class="col-md-3 form-group">
                         <div class="row">
@@ -5872,7 +5866,8 @@
                                 <span class="eng">Increased Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control mmIncList" name="mmIncreaseList" min="0">
+                                <input type="number" class="form-control mmIncList" name="mmIncreaseList"
+                                    min="0">
                             </div>
 
                         </div>
@@ -5889,7 +5884,8 @@
                                 </select>
                             </div>
                             <div class="col-md-9 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control mmAmount" name="mmAmount" min="0">
+                                <input type="number" class="form-control mmAmount" name="mmAmount" min="0"
+                                    required>
                             </div>
                         </div>
                     </div>
@@ -5900,7 +5896,8 @@
                                 <span class="eng">Appointed Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control mmPermitList" name="mmPermitList" min="0">
+                                <input type="number" class="form-control mmPermitList" name="mmPermitList"
+                                    min="0">
                             </div>
 
                         </div>
@@ -5915,7 +5912,7 @@
                     <div class="form-group col-md-3 mt-1">
                         <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
                             <span class="eng">MIC Approved Quantity </span> </label>
-                        <input class="form-control forQty" name="forQty" min="0">
+                        <input type="number" class="form-control forQty" name="forQty" min="0" required>
                     </div>
                     <div class="col-md-3 form-group">
                         <div class="row">
@@ -5925,7 +5922,8 @@
                                 <span class="eng">Increased Employees </span></label>
 
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control forIncList" name="forIncreaseList" min="0">
+                                <input type="number" class="form-control forIncList" name="forIncreaseList"
+                                    min="0">
                             </div>
                         </div>
                     </div>
@@ -5941,7 +5939,8 @@
                                 </select>
                             </div>
                             <div class="col-md-9" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control forAmount" name="forAmount" min="0">
+                                <input type="number" class="form-control forAmount" name="forAmount" min="0"
+                                    required>
                             </div>
                         </div>
                     </div>
@@ -5951,7 +5950,8 @@
                                 </span>
                                 <span class="eng">Appointed Employees </span></label>
                             <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
-                                <input class="form-control forPermitList" name="forPermitList" min="0">
+                                <input type="number" class="form-control forPermitList" name="forPermitList"
+                                    min="0">
                             </div>
 
                         </div>
@@ -5959,10 +5959,9 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary addProposalEmp">Save Changes</button>
+                    <button class="btn btn-primary addProposalEmp">Save Changes</button>
                 </div>
-            </div>
-
+            </form>
         </div>
     </div>
     {{-- share holder information --}}
@@ -6274,7 +6273,7 @@
                     <div class="col-6 form-group mt-2">
                         <fieldset class="form-group">
                             <label><span class="mm">နိုင်ငံသား</span><span class="eng">Nationality</span></label>
-                            <select class="form-control directorNationality" name="directorNationality">
+                            <select id="dirnationality" class="form-control directorNationality" name="directorNationality">
                                 <option value="">Select</option>
                                 @foreach ($nationality as $result)
                                     <option value="{{ $result->NationalityName }}">{{ $result->NationalityName }}
@@ -6569,14 +6568,14 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate
                                             per annum</span></label>
-                                    <input class="form-control" name="loanInterest">
+                                    <input type="number" class="form-control" name="loanInterest">
                                 </fieldset>
                             </div>
                             <div class="col-4 form-group">
                                 <fieldset class="form-group">
                                     <label><span class="mm">ချေးငွေပမာဏ</span> <span class="eng">Loan
                                             Amount</span></label>
-                                    <input class="form-control" name="loanAmount">
+                                    <input type="number" class="form-control" name="loanAmount">
                                 </fieldset>
                             </div>
                             <div class="col-2 form-group">
@@ -6589,7 +6588,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="mt-3">
+                        <div id="radiobuttonloan" class="mt-3">
                             <h6><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ် ရှိ/မရှိ</span>
                                 <span class="eng">Have Loan Agreement including Repayment schedule ?(Yes/No)</span>
                             </h6>
@@ -7268,9 +7267,7 @@
                         <input id="product_id" type="hidden" name="product_id">
                         <input id="service_type" type="hidden" name="service_type">
                         <input id="service_currency_id" type="hidden" name="service_currency_id">
-                        <ul id="errorService">
-
-                        </ul>
+                        <div id="errorService"></div>
                         <div class="row mt-2">
 
                             <div class="col-md-6">
@@ -7991,43 +7988,41 @@
                 </div>
                 <form id="addAppointedLabour" method="POST" enctype="multipart/form-data">
                     <div class="modal-body" style="height: 500px;overflow-y: auto;">
-                        <ul id="errorAppointedLabour">
-
-                        </ul>
+                        <div id="errorAppointedLabour"></div>
                         <div class="row mx-auto">
                             <div class="col-md-6">
                                 <label for="empName" class="eng">Name</label> <label for="empName"
                                     class="mm">အမည်</label>
-                                <input id="empName" type="text " class="form-control" name="name">
+                                <input required id="empName" type="text " class="form-control" name="name">
                             </div>
                             <div class="col-md-6">
                                 <label for="phoneNo" class="eng"> Phone No. </label> <label for="phoneNo"
                                     class="mm"> ဖုန်းနံပါတ် </label>
-                                <input id="phoneNo" class="form-control" name="phone">
+                                <input required id="phoneNo" class="form-control" name="phone">
                             </div>
                         </div>
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empEmail" class="eng">Email</label> <label for="empEmail"
                                     class="mm"> အီးမေးလ် </label>
-                                <input id="empEmail" type="email " class="form-control" name="email">
+                                <input required id="empEmail" type="email " class="form-control" name="email">
                             </div>
                             <div class="col-md-6">
                                 <label for="empPassport" class="eng"> Passport No </label> <label for="empPassport"
                                     class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ် </label>
-                                <input id="empPassport" class="form-control" name="passportNo">
+                                <input required id="empPassport" class="form-control" name="passportNo">
                             </div>
                         </div>
                         <div class="row mx-auto mt-2">
                             <div class="col-md-6">
                                 <label for="empDob" class="eng"> Date of Birth </label> <label for="empDob"
                                     class="mm"> မွေးသက္ကရာဇ် (လရက်နှစ်) </label>
-                                <input id="empDob" type="date" class="form-control" name="dateOfBirth">
+                                <input required id="empDob" type="date" class="form-control" name="dateOfBirth">
                             </div>
                             <div class="col-md-6">
-                                <label for="empGender" class="eng"> Gender </label> <label for="empPassport"
+                                <label for="empGender" class="eng"> Gender </label> <label for="empGender"
                                     class="mm"> ကျား/မ </label>
-                                <select id="empGender" class="form-control mt-2" name="gender">
+                                <select required id="empGender" class="form-control" name="gender">
                                     <option value="">Choose</option>
                                     <option value="1">Male</option>
                                     <option value="2">Female</option>
@@ -8038,7 +8033,7 @@
                             <div class="col-md-6">
                                 <label for="empNationality" class="eng mb-2"> Nationality </label> <label
                                     for="empNationality" class="mm mb-2"> နိုင်ငံသား </label>
-                                <select id="empNationality" class="form-control" name="nationality_id">
+                                <select required id="empNationality" class="form-control" name="nationality_id">
                                     <option value="">Choose</option>
                                     @foreach ($nationality as $n)
                                         <option value="{{ $n->id }}">{{ $n->NationalityName }}</option>
@@ -8047,8 +8042,8 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="empWorkPermit" class="eng"> Work Permit </label> <label
-                                    for="empPassport" class="mm"> အလုပ်လုပ်ခွင့်ကာလ </label>
-                                <select id="empWorkPermit" onchange="workDurationApproveDate()"
+                                    for="empWorkPermit" class="mm"> အလုပ်လုပ်ခွင့်ကာလ </label>
+                                <select required id="empWorkPermit" onchange="workDurationApproveDate()"
                                     class="form-control mt-2" name="workPermit">
                                     <option value="">Choose</option>
                                     @foreach ($work_permit_durations as $duration)
@@ -8061,13 +8056,13 @@
                             <div class="col-md-6">
                                 <label for="empMicFrom" class="eng"> MIC Aprrove Duration (From) </label> <label
                                     for="empMicFrom" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </label>
-                                <input id="empMicFrom" type="date" onchange="workDurationApproveDate()"
+                                <input required id="empMicFrom" type="date" onchange="workDurationApproveDate()"
                                     class="form-control" name="startWorkingDate">
                             </div>
                             <div class="col-md-6">
                                 <label for="empMicTo" class="eng"> MIC Aprrove Duration (To) </label> <label
                                     for="empMicTo" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ) </label>
-                                <input id="empMicTo" type="date" class="form-control" name="endWorkingDate"
+                                <input required id="empMicTo" type="date" class="form-control" name="endWorkingDate"
                                     readonly>
                             </div>
                         </div>
@@ -8076,7 +8071,7 @@
                             <div class="col-md-6">
                                 <label for="empMarital" class="eng"> Marital Status </label> <label
                                     for="empMarital" class="mm"> အိမ်ထောင် ရှိ/မရှိ </label>
-                                <select id="empMarital" class="form-control mt-2" name="maritalStatus">
+                                <select required id="empMarital" class="form-control mt-2" name="maritalStatus">
                                     <option value="">Choose</option>
                                     <option value="1">Married</option>
                                     <option value="2">Unmarried</option>
@@ -8085,7 +8080,7 @@
                             <div class="col-md-6">
                                 <label for="empCountry" class="eng mb-2"> Country of Passport Issue </label> <label
                                     for="empCountry" class="mm mb-2"> နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </label>
-                                <select id="empCountry" class="form-control empCountry" name="passport_country_id">
+                                <select required id="empCountry" class="form-control empCountry" name="passport_country_id">
                                     <option value="">Choose</option>
                                     @foreach ($countries as $c)
                                         <option value="{{ $c->id }}">{{ $c->CountryName }} </option>
@@ -8097,7 +8092,7 @@
                             <div class="col-md-6">
                                 <label for="empPosition" class="eng mb-2"> Labour Position </label> <label
                                     for="empPosition" class="mm mb-2"> ဝန်ထမ်းရာထူး </label>
-                                <select id="empPosition" class="form-control" name="position_id">
+                                <select required id="empPosition" class="form-control" name="position_id">
                                     <option value="">Choose</option>
                                     @foreach ($position as $p)
                                         <option value="{{ $p->id }}">{{ $p->PositionName }}</option>
@@ -8109,17 +8104,15 @@
                                     class="mm"> လက်ရှိလစာ </label>
                                 <div class="row mt-2">
                                     <div class="col-9">
-                                        <input id="empSalary" class="form-control" name="currentSalary"
+                                        <input required type="number" id="empSalary" class="form-control" name="currentSalary"
                                             min="0">
                                     </div>
                                     <div class="col-3">
-                                        <span>
-                                            <select id="empCurrency" class="form-control text-center"
-                                                name="currency_id">
-                                                <option value="1">$</option>
-                                                <option value="2">MMK</option>
-                                            </select>
-                                        </span>
+                                        <select required id="empCurrency" class="form-control"
+                                            name="currency_id">
+                                            <option value="1">USD</option>
+                                            <option value="2">MMK</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>
@@ -8142,12 +8135,12 @@
                             <div class="col-md-6">
                                 <label for="empApprovalLetter"><span class="eng"> MIC Approval Letter No.
                                     </span><span class="mm"> ကော်မရှင်ခွင့်ပြုစာ အမှတ် </span></label>
-                                <input id="empApprovalLetter" class="form-control mt-2" name="approveLetterNo">
+                                <input required id="empApprovalLetter" class="form-control mt-2" name="approveLetterNo">
                             </div>
                             <div class="col-md-6">
                                 <label for="comission-approval-date"><span class="eng">MIC Approval
                                         Date</span><span class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
-                                <input id="comission-approval-date" type="date"
+                                <input required id="comission-approval-date" type="date"
                                     onchange="workDurationApproveDate()" class="form-control mt-2" name="approveDate">
                             </div>
                         </div>
@@ -8155,7 +8148,7 @@
                             <div class="col-md-6">
                                 <label for="empStayExtension"><span class="eng"> Stay Extension Times </span><span
                                         class="mm"> နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ </span></label>
-                                <input id="empStayExtension" type="number" class="form-control mt-2" min="0"
+                                <input required id="empStayExtension" type="number" class="form-control mt-2" min="0"
                                     name="stayExtentionTime">
                             </div>
                         </div>
@@ -8170,54 +8163,36 @@
                             <div class="col-md-6">
                                 <label for="appointed-letter-attach"><span class="eng">Appointed Letter (MIC Permit)
                                     </span><span class="mm"> MIC မှ ခန့်အပ်စာ </span></label>
-                                <input id="appointed-letter-attach" type="file" accept="application/pdf"
+                                <input required id="appointed-letter-attach" type="file" accept="application/pdf"
                                     class="form-control mt-2" name="appointed_letter" required>
                             </div>
                             <div class="col-md-6">
                                 <label for="labour-notry-attach"><span class="eng"> Labour's Photo </span><span
                                         class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
-                                <input id="labour-notry-attach" type="file" type="file" accept="image/*"
+                                <input required id="labour-notry-attach" type="file" type="file" accept="image/*"
                                     class="form-control mt-2" name="labourPhoto_attach" required>
                             </div>
                             <div class="col-md-12 my-2">
                                 <label for="passportAtt"><span class="eng"> Passport Copy (Including Final Arrival
                                         Date) </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ
                                         (နောက်ဆုံးရောက်ရှိသည့်နေ့ ကိုပါပူးတွဲတင်ပြရမည်) </span></label>
-                                <input id="passportAtt" type="file" accept="application/pdf"
+                                <input required id="passportAtt" type="file" accept="application/pdf"
                                     class="form-control mt-2" name="passport_attach" required>
                             </div>
                             <div class="col-md-12">
                                 <label for="pledge-allegiance-attach"><span class="eng">Pledge of
                                         Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
-                                <input type="file" id="pledge-allegiance-attach" accept="application/pdf""
+                                <input required type="file" id="pledge-allegiance-attach" accept="application/pdf""
                                     class="form-control mt-2" name="PledgeAllegianceAttach" required>
                             </div>
                             <input id="labourId" name="labourId" class="form-control mt-2" hidden>
-                            <div class="d-flex mt-3">
-                                <label>Any Additional Attachments ?</label>
-                                <div class="ms-3">
-                                    <input name="add-more-attach" onclick="return showHideMoreAttach(true)"
-                                        type="radio">
-                                    <label for="">Yes</label>
-                                </div>
-                                <div class="ms-3">
-                                    <input id="more-attach-no" name="add-more-attach"
-                                        onclick="return showHideMoreAttach(false)" type="radio" checked>
-                                    <label for="">No</label>
-                                </div>
-                            </div>
-                            <div id="more-attach" class="d-none mt-3">
+                            <div id="more-attach" class="mt-3">
                                 <div id="more-attach-append-area">
                                     <p class="fs-5">Additional Attachments</p>
-                                    <div class="d-flex mt-2 px-1">
-                                        <input class="form-control" type="file" name="addAttach[]">
-                                        <input placeholder="description" class="form-control ms-2"
-                                            name="descAttach[]">
-                                    </div>
                                 </div>
                                 <div id="add-more-attachs-btn" class="d-flex justify-content-center mt-3">
                                     <button type="button" onclick="addMoreAttachment()"
-                                        class="btn btn-outline-green btn-sm">+ Add More</button>
+                                        class="btn btn-outline-green btn-sm">+ Add New Attachment</button>
                                 </div>
 
                             </div>
@@ -8379,9 +8354,8 @@
             /**
              * Show Selected Multiple Countires Value (Product)
              */
-            var Pcountries = [{{ $PECountryId }}];
-            $.each(Pcountries, function(i1, val1) {
-                document.getElementById(`productCountry${val1}`).setAttribute("selected", "");
+            @json($PECountryId).forEach((id) => {
+                self[`productCountry${id}`].selected = true;
             });
 
         } else {
@@ -8403,9 +8377,8 @@
             /**
              * Show Selected Multiple Countires Value (Service)
              */
-            var Scountries = [{{ $SECountryId }}];
-            $.each(Scountries, function(i2, val2) {
-                document.getElementById(`serviceCountry${val2}`).setAttribute("selected", "");
+            @json($SECountryId).forEach((id) => {
+                self[`serviceCountry${id}`].selected = true;
             });
         } else {
             console.log("there is no service");
@@ -8981,14 +8954,6 @@
                 }
             });
         });
-    </script>
-    <script>
-        $(".empCreate").click(function() {
-            $("#empSubmit").html('Save');
-            $('#appointed_list').find("input").val("");
-            $('#appointed_list').find("select").val("");
-            $('#labourAttachment').addClass('d-none');
-        })
     </script>
     <script>
         // Machine Route
@@ -9777,13 +9742,6 @@
 
     <!--Select 2 query -->
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $('.countrySelect').selectpicker();
-            $('.countrySelect').style.color = 'red';
-        });
-    </script>
     <script>
         // 	$('#InCoGo').on('change', function() {
         // 		let InCoGoVal = $('#InCoGo').val();
@@ -9931,21 +9889,16 @@
         const moreAttach = document.getElementById("more-attach");
         const moreAttachAppendArea = document.getElementById("more-attach-append-area");
 
-        function showHideMoreAttach(show) {
-            if (show) {
-                moreAttach.classList.remove("d-none");
-                moreAttach.scrollIntoView();
-            } else {
-                moreAttach.classList.add("d-none");
-            }
-        }
-
-        function addMoreAttachment() {
+        function addMoreAttachment(id= '', name = '', href = '') {
+            let required = name ? '' : ' required';
+            let readonly = name ? ' readonly': '';
+            let view = name ? `<a href="${href}" class='ms-2 btn btn-primary' target="_blank">View</a>` : '';
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
             <div id='more-attach-div-${i}' class="d-flex px-1 mt-3">
-                <input class="form-control" type="file" name='addAttach[]'  required >
-                <input placeholder="description" class="form-control ms-2" name='descAttach[]' required>
-                <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
+                <input placeholder="description" class="form-control" name='descAttach[${id}]' value="${name}"${required}>
+                <input class="ms-2 form-control" type="file" name='addAttach[${id}]'${required}>
+                ${view}
+                <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger'><i class="fas fa-trash"></i></button>
             </div>`);
             i++;
         }

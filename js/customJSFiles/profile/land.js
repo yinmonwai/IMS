@@ -471,19 +471,19 @@ $(document).ready(function () {
 
                     console.log("finalLandArea ", finalLandArea);
 
-                    landInfo += `<td>${finalLandArea.landAreaAcres}</td>`;
+                    landInfo += `<td>${finalLandArea?.landAreaAcres}</td>`;
                     landInfo += `<td>${
-                        finalLandArea.leasePriceOneYear
-                            ? finalLandArea.leasePriceOneYear
+                        finalLandArea?.leasePriceOneYear
+                            ? finalLandArea?.leasePriceOneYear
                             : "-"
                     } </td>`;
                     landInfo += `<td>${
-                        finalLandArea.leasePriceOneMonth
-                            ? finalLandArea.leasePriceOneMonth
+                        finalLandArea?.leasePriceOneMonth
+                            ? finalLandArea?.leasePriceOneMonth
                             : "-"
                     }</td>`;
                     landInfo += `<td>${
-                        finalLandArea.currency_id == 1 ? "USD" : "MMK"
+                        finalLandArea?.currency_id == 1 ? "USD" : "MMK"
                     }</td>`;
 
                     $("#landInfo").append(landInfo);

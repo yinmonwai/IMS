@@ -108,8 +108,8 @@ $(document).ready(function () {
                     $("#loan_info").modal("hide");
                     fetchLoanInfo();
                     alert(response.message);
-                    $("#loan_info").find("input").val("");
-                    $("#loan_info").find("select").val("");
+                    $("#addTransferInfo").get(0).reset();
+                    $("#addTransferInfo").find("select, input").trigger('change');
                     $(".loanAttach").hide(1000);
                 }
             },

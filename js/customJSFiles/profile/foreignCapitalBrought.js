@@ -24,19 +24,13 @@ $(document).ready(function () {
                         }
                         foreignCapitalInfoTable += `<td>${item.CapitalBroughtDateFrom}</td>
                                             			<td>${item.CapitalBroughtDateTo}</td>`;
-                        if (
-                            item.capital_brought_year != 0 &&
-                            item.capital_brought_month != 0
-                        ) {
-                            foreignCapitalInfoTable += `<td>${item.capital_brought_year}နှစ် ${item.capital_brought_month}လ</td>`;
-                        } else if (
-                            item.capital_brought_year == 0 &&
-                            item.capital_brought_month != 0
-                        ) {
-                            foreignCapitalInfoTable += `<td>${item.capital_brought_month}လ</td>`;
-                        } else {
-                            foreignCapitalInfoTable += `<td>${item.capital_brought_year}နှစ်</td>`;
-                        }
+                        const date = [];
+                        if (item.capital_brought_year)
+                            date.push(item.capital_brought_year + " နှစ်");
+                        if (item.capital_brought_month)
+                            date.push(item.capital_brought_month + " လ");
+                        var formatted = date.join("၊ ");
+                        foreignCapitalInfoTable += `<td>${formatted}</td>`;
 
                         if (profileStatus != 2) {
                             foreignCapitalInfoTable += `<td><button class="btn btn-danger delete_foreignCapital btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\

@@ -353,7 +353,7 @@
                             <fieldset class="form-group">
                                 <label>မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</label>
                                 <input type="number" name="romc" class="form-control romcInput"
-                                    value="{{ $profile->romc }}" min="1" max="100"
+                                    value="{{ $profile->romc }}" min="1" max="100" disabled
                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
@@ -364,7 +364,7 @@
                             <fieldset class="form-group">
                                 <label>နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</label>
                                 <input type="number" name="rofi" class="form-control rofiInput"
-                                    value="{{ $profile->rofi }}" min="1" max="100"
+                                    value="{{ $profile->rofi }}" min="1" max="100" disabled
                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
@@ -428,7 +428,7 @@
                                 </div>
                                 <div id="inv_individual">
                                     <div class="form-check form-check-inline mt-3">
-                                        <input class="form-check-input" type="radio" name="investorRadio"
+                                        <input class="form-check-input" type="radio" name="investorRadio" disabled
                                             id="investorLocal" value="1" checked
                                             @if ($profile->investorType == 'local') checked @endif
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -438,7 +438,7 @@
                                         </label>
                                     </div>
                                     <div class="form-check form-check-inline mt-3">
-                                        <input class="form-check-input" type="radio" name="investorRadio"
+                                        <input class="form-check-input" type="radio" name="investorRadio" disabled
                                             id="investorForeign" value="0"
                                             @if ($profile->investorType == 'foreign') checked @endif
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -454,7 +454,7 @@
                                                     <span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span>
                                                     <span class="eng">Investor Name</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field"
+                                                <input type="text" class="form-control" id="individual_field" disabled
                                                     name="comInvestorName" value="{{ $profile->InvestorName }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -469,7 +469,7 @@
                                                     <span class="eng">NRC No</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="individual_field"
-                                                    name="localInvestorNRC" value="{{ $profile->NRC }}"
+                                                    name="localInvestorNRC" value="{{ $profile->NRC }}" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -481,7 +481,7 @@
                                                     <span class="eng">Fax</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="individual_field"
-                                                    name="investor_individual_local_fax"
+                                                    name="investor_individual_local_fax" disabled
                                                     value="{{ $profile->investor_individual_local_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -493,7 +493,7 @@
                                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
                                                     <span class="eng">Email Address</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field"
+                                                <input type="text" class="form-control" id="individual_field" disabled
                                                     name="emailLocal" value="{{ $profile->emailAddress }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -506,7 +506,7 @@
                                                     <span class="eng">Phone No</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="individual_field"
-                                                    name="phoneNoLocal" value="{{ $profile->phoneNo }}"
+                                                    name="phoneNoLocal" value="{{ $profile->phoneNo }}" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -520,7 +520,7 @@
                                                         <span class="eng">Passport No</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="investorPassport" value="{{ $profile->InvestorPassport }}"
+                                                        name="investorPassport" value="{{ $profile->InvestorPassport }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -531,7 +531,7 @@
                                                         <span class="eng">Nationality</span>
                                                     </label>
                                                     <select name="investorNationality" id="individual_field"
-                                                        class="form-control search individual_field"
+                                                        class="form-control search individual_field" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                         <option value="">Select</option>
                                                         @foreach ($nationality as $result)
@@ -550,7 +550,7 @@
                                                         <span class="eng">Fax</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="investor_individual_foreign_fax"
+                                                        name="investor_individual_foreign_fax" disabled
                                                         value="{{ $profile->investor_individual_foreign_fax }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -562,7 +562,7 @@
                                                         <span class="eng">Emial Address</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="emailForeign" value="{{ $profile->emailAddress }}"
+                                                        name="emailForeign" value="{{ $profile->emailAddress }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -573,7 +573,7 @@
                                                         <span class="eng">Phone No</span>
                                                     </label>
                                                     <input type="text" id="individual_field" class="form-control"
-                                                        name="phoneNoForeign" value="{{ $profile->phoneNo }}"
+                                                        name="phoneNoForeign" value="{{ $profile->phoneNo }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -586,7 +586,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" id="individual_field" name="comIncorporateAddress"
+                                                <textarea class="form-control" id="individual_field" name="comIncorporateAddress" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
                                             </fieldset>
                                         </div>
@@ -599,7 +599,7 @@
                                             </label>
                                             <b class="text-danger">*</b>
                                             <br />
-                                            <textarea class="form-control" id="individual_field" name="comLocalAddress"
+                                            <textarea class="form-control" id="individual_field" name="comLocalAddress" disabled
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
                                         </fieldset>
                                     </div>
@@ -612,7 +612,7 @@
                                                     <span class="mm">ကုမ္ပဏီအမည်</span>
                                                     <span class="eng">Company Name</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_name"
                                                     value="{{ $profile->investor_company_name }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -624,7 +624,7 @@
                                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                                                     <span class="eng">Company Registration No</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_registration_no"
                                                     value="{{ $profile->investor_company_registration_no }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -636,7 +636,7 @@
                                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
                                                     <span class="eng">Company Registration Date</span>
                                                 </label>
-                                                <input type="date" id="company_field" class="form-control"
+                                                <input type="date" id="company_field" class="form-control" disabled
                                                     name="investor_company_registration_date"
                                                     value="{{ $profile->investor_company_registration_date }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -648,7 +648,7 @@
                                                     <span class="mm">နိုင်ငံ</span>
                                                     <span class="eng">Country</span>
                                                 </label>
-                                                <select name="investor_company_country_id"
+                                                <select name="investor_company_country_id" disabled
                                                     class="form-control company_field search"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                     <option value="">Select</option>
@@ -667,7 +667,7 @@
                                                     <span class="mm">ဖုန်း</span>
                                                     <span class="eng">Phone/span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_phone"
                                                     value="{{ $profile->investor_company_phone }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -679,7 +679,7 @@
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="eng">Fax</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_fax"
                                                     value="{{ $profile->investor_company_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -691,7 +691,7 @@
                                                     <span class="mm">အီးမေးလ်</span>
                                                     <span class="eng">Email</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control"
+                                                <input type="text" id="company_field" class="form-control" disabled
                                                     name="investor_company_email"
                                                     value="{{ $profile->investor_company_email }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -705,7 +705,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" id="company_field" name="investor_company_address"
+                                                <textarea class="form-control" id="company_field" name="investor_company_address" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
                                             </fieldset>
                                         </div>
@@ -720,7 +720,7 @@
                                                     <span class="eng">Government Department Name</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="government_field"
-                                                    name="investor_gov_department_name"
+                                                    name="investor_gov_department_name" disabled
                                                     value="{{ $profile->investor_gov_department_name }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -732,7 +732,7 @@
                                                     <span class="eng">Ministry Name</span>
                                                 </label>
                                                 <input type="text" class="form-control" id="government_field"
-                                                    name="investor_gov_ministry_name"
+                                                    name="investor_gov_ministry_name" disabled
                                                     value="{{ $profile->investor_gov_ministry_name }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -743,7 +743,7 @@
                                                     <span class="mm">ဖုန်း</span>
                                                     <span class="eng">Phone/span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
+                                                <input type="text" class="form-control" id="government_field" disabled
                                                     name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -754,7 +754,7 @@
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="eng">Fax</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
+                                                <input type="text" class="form-control" id="government_field" disabled
                                                     name="investor_gov_fax" value="{{ $profile->investor_gov_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -765,7 +765,7 @@
                                                     <span class="mm">အီးမေးလ်</span>
                                                     <span class="eng">Email</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
+                                                <input type="text" class="form-control" id="government_field" disabled
                                                     name="investor_gov_email" value="{{ $profile->investor_gov_email }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
@@ -778,7 +778,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" id="government_field" name="investor_gov_address"
+                                                <textarea class="form-control" id="government_field" name="investor_gov_address" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
                                             </fieldset>
                                         </div>
@@ -792,14 +792,14 @@
                                 </p>
 
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentYes"
+                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentYes" disabled
                                         value="1"
                                         {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }}
                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                     <label class="form-check-label" for="parentYes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentNo"
+                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentNo" disabled
                                         value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }}
                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                     <label class="form-check-label" for="parentNo">No</label>
@@ -812,7 +812,7 @@
                                                     <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
                                                     <span class="eng">Organization Type</span>
                                                 </label>
-                                                <select class="form-control parentType" name="parentType"
+                                                <select class="form-control parentType" name="parentType" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                     <option value="Company"
                                                         {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
@@ -834,7 +834,7 @@
                                                         <span class="mm">ကုမ္ပဏီအမည်</span>
                                                         <span class="eng">Company Name</span>
                                                     </label>
-                                                    <input type="text" id="parentCompanyName" class="form-control"
+                                                    <input type="text" id="parentCompanyName" class="form-control" disabled
                                                         name="parentCompanyName"
                                                         value="{{ $profile->ParentCompanyName }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
@@ -847,7 +847,7 @@
                                                         <span class="eng">Company Registration No</span>
                                                     </label>
                                                     <input type="text" id="ParentRegistrationNo" class="form-control"
-                                                        name="ParentRegistrationNo"
+                                                        name="ParentRegistrationNo" disabled
                                                         value="{{ $profile->ParentRegistrationNo }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -859,7 +859,7 @@
                                                         <span class="eng">Company Registration Date</span>
                                                     </label>
                                                     <input type="date" id="company_field" class="form-control"
-                                                        name="parent_company_registration_date"
+                                                        name="parent_company_registration_date" disabled
                                                         value="{{ $profile->parent_company_registration_date }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -870,7 +870,7 @@
                                                         <span class="mm">နိုင်ငံ</span>
                                                         <span class="eng">Country</span>
                                                     </label>
-                                                    <select name="parentCountry"
+                                                    <select name="parentCountry" disabled
                                                         class="form-control parent_company_country parentCountry search"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                         <option value="">Select</option>
@@ -890,7 +890,7 @@
                                                         <span class="eng">Phone/span>
                                                     </label>
                                                     <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_phone"
+                                                        name="parent_company_phone" disabled
                                                         value="{{ $profile->parent_company_phone }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -902,7 +902,7 @@
                                                         <span class="eng">Fax</span>
                                                     </label>
                                                     <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_fax"
+                                                        name="parent_company_fax" disabled
                                                         value="{{ $profile->parent_company_fax }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -914,7 +914,7 @@
                                                         <span class="eng">Email</span>
                                                     </label>
                                                     <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_email"
+                                                        name="parent_company_email" disabled
                                                         value="{{ $profile->parent_company_email }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -930,7 +930,7 @@
                                                         <span class="eng">Government Department Name</span>
                                                     </label>
                                                     <input type="text" class="form-control" id="parentGovName"
-                                                        name="parentGovName" value="{{ $profile->ParentGovName }}"
+                                                        name="parentGovName" value="{{ $profile->ParentGovName }}" disabled
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
                                             </div>
@@ -941,7 +941,7 @@
                                                         <span class="eng">Ministry Name</span>
                                                     </label>
                                                     <input type="text" class="form-control" id="government_field"
-                                                        name="parent_gov_ministry_name"
+                                                        name="parent_gov_ministry_name" disabled
                                                         value="{{ $profile->parent_gov_ministry_name }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -952,7 +952,7 @@
                                                         <span class="mm">ဖုန်း</span>
                                                         <span class="eng">Phone/span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field"
+                                                    <input type="text" class="form-control" id="government_field" disabled
                                                         name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -963,7 +963,7 @@
                                                         <span class="mm">ဖက်စ်</span>
                                                         <span class="eng">Fax</span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field"
+                                                    <input type="text" class="form-control" id="government_field" disabled
                                                         name="parent_gov_fax" value="{{ $profile->parent_gov_fax }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -974,7 +974,7 @@
                                                         <span class="mm">အီးမေးလ်</span>
                                                         <span class="eng">Email</span>
                                                     </label>
-                                                    <input type="text" class="form-control" id="government_field"
+                                                    <input type="text" class="form-control" id="government_field" disabled
                                                         name="parent_gov_email" value="{{ $profile->parent_gov_email }}"
                                                         {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                 </fieldset>
@@ -990,7 +990,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea class="form-control" name="parentAddress" {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
+                                                <textarea class="form-control" disabled name="parentAddress" {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
@@ -1024,7 +1024,7 @@
                                                                 @foreach ($affiliate as $result)
                                                                     <tr>
                                                                         <td>{{ $result->name }}</td>
-                                                                        <td>{{ $result->country->CountryName }}</td>
+                                                                        <td>{{ $result->country?->CountryName }}</td>
                                                                     </tr>
                                                                 @endforeach
 
@@ -1334,18 +1334,18 @@
                                                 </span><span class="eng">Total Investment Amount (In Million)</span>
                                             </label>
 
-                                            <input type="text" class="form-control mt-2" min="0"
+                                            <input type="text" class="form-control mt-2" min="0" disabled
                                                 name="TotalInvestmentAmount"
-                                                value="{{ $profile->capital->TotalInvestmentAmount }}"
+                                                value="{{ $profile->capital?->TotalInvestmentAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="total_currency_id"
+                                        <select class="form-control mt-2" name="total_currency_id" disabled
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital?->total_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1360,18 +1360,18 @@
                                                 </span><span class="eng">Foreign Capital Amount (In Million)</span>
                                             </label>
 
-                                            <input type="text" class="form-control mt-2" min="0"
+                                            <input type="text" class="form-control mt-2" min="0" disabled
                                                 name="ForeignCapitalAmount"
-                                                value="{{ $profile->capital->ForeignCapitalAmount }}"
+                                                value="{{ $profile->capital?->ForeignCapitalAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="foreign_currency_id"
+                                        <select class="form-control mt-2" name="foreign_currency_id" disabled
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital->foreign_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital?->foreign_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1385,18 +1385,18 @@
                                                 </span><span class="eng">Local Capital Amount (In Million)</span>
                                             </label>
 
-                                            <input type="text" class="form-control mt-2" min="0"
+                                            <input type="text" class="form-control mt-2" min="0" disabled
                                                 name="LocalCapitalAmount"
-                                                value="{{ $profile->capital->LocalCapitalAmount }}"
+                                                value="{{ $profile->capital?->LocalCapitalAmount }}"
                                                 {{ $profile->status == 1 ? 'disabled' : '' }}>
                                         </fieldset>
                                     </div>
                                     <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="local_currency_id"
+                                        <select class="form-control mt-2" name="local_currency_id" disabled
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             @foreach ($currencies as $currency)
                                                 <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital->local_currency_id == $currency->id ? 'selected' : '' }}>
+                                                    {{ $profile->capital?->local_currency_id == $currency->id ? 'selected' : '' }}>
                                                     {{ $currency->type }}</option>
                                             @endforeach
                                         </select>
@@ -1443,7 +1443,7 @@
                                                 <td class="d-flex">
                                                     <input type="number" name="cashLocal" class="form-control me-2"
                                                         step="any" min="0"
-                                                        value="{{ $profile->capital->cashLocal }}" disabled>
+                                                        value="{{ $profile->capital?->cashLocal }}" disabled>
                                                     <select class="form-control currencyCapital"
                                                         style="width: 30%"disabled>
                                                         @foreach ($currencies as $currency)
@@ -1457,7 +1457,7 @@
                                                     <div class="d-flex">
                                                         <input type="number" name="cashForeign"
                                                             class="form-control me-2" step="any" min="0"
-                                                            value="{{ $profile->capital->cashForeign }}" disabled>
+                                                            value="{{ $profile->capital?->cashForeign }}" disabled>
                                                         <select class="form-control currencyCapital" style="width: 30%"
                                                             disabled>
                                                             @foreach ($currencies as $currency)
@@ -1475,7 +1475,7 @@
                                                 <td class="d-flex">
                                                     <input type="number" name="loanLocal" class="form-control me-2"
                                                         step="any" min="0"
-                                                        value="{{ $profile->capital->loanLocal }}" disabled>
+                                                        value="{{ $profile->capital?->loanLocal }}" disabled>
                                                     <select class="form-control currencyCapital" style="width: 30%"
                                                         disabled>
                                                         @foreach ($currencies as $currency)
@@ -1489,7 +1489,7 @@
                                                     <div class="d-flex">
                                                         <input type="number" name="loanForeign"
                                                             class="form-control me-2" step="any" min="0"
-                                                            value="{{ $profile->capital->loanForeign }}" disabled>
+                                                            value="{{ $profile->capital?->loanForeign }}" disabled>
                                                         <select class="form-control currencyCapital" style="width: 30%"
                                                             disabled>
                                                             @foreach ($currencies as $currency)
@@ -1530,46 +1530,46 @@
                                         <tbody>
                                             <tr>
                                                 <td> ငွေသား </td>
-                                                <td>{{ $profile->capital->cashMMK }}</td>
-                                                <td>{{ $profile->capital->cashUSD }}</td>
+                                                <td>{{ $profile->capital?->cashMMK }}</td>
+                                                <td>{{ $profile->capital?->cashUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
-                                                <td>{{ $profile->capital->machineMMK }}</td>
-                                                <td>{{ $profile->capital->machineUSD }}</td>
+                                                <td>{{ $profile->capital?->machineMMK }}</td>
+                                                <td>{{ $profile->capital?->machineUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> ကုန်ကြမ်းပစ္စည်းများ</td>
-                                                <td>{{ $profile->capital->rawMMK }}</td>
-                                                <td>{{ $profile->capital->rawUSD }}</td>
+                                                <td>{{ $profile->capital?->rawMMK }}</td>
+                                                <td>{{ $profile->capital?->rawUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
-                                                <td>{{ $profile->capital->constructionMMK }}</td>
-                                                <td>{{ $profile->capital->constructionUSD }}</td>
+                                                <td>{{ $profile->capital?->constructionMMK }}</td>
+                                                <td>{{ $profile->capital?->constructionUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> စက်တပ်ယာဉ်များ </td>
-                                                <td>{{ $profile->capital->vehicleMMK }}</td>
-                                                <td>{{ $profile->capital->vehicleUSD }}</td>
+                                                <td>{{ $profile->capital?->vehicleMMK }}</td>
+                                                <td>{{ $profile->capital?->vehicleUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
-                                                <td>{{ $profile->capital->buildingMMK }}</td>
-                                                <td>{{ $profile->capital->buildingUSD }}</td>
+                                                <td>{{ $profile->capital?->buildingMMK }}</td>
+                                                <td>{{ $profile->capital?->buildingUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
-                                                <td>{{ $profile->capital->furnitureMMK }}</td>
-                                                <td>{{ $profile->capital->furnitureUSD }}</td>
+                                                <td>{{ $profile->capital?->furnitureMMK }}</td>
+                                                <td>{{ $profile->capital?->furnitureUSD }}</td>
                                             </tr>
                                             <tr>
                                                 <td> တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊
                                                     မူပိုင်ခွင့်
                                                     စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                                     (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
-                                                <td>{{ $profile->capital->intellectualUSD }}</td>
-                                                <td>{{ $profile->capital->intellectualMMK }}</td>
+                                                <td>{{ $profile->capital?->intellectualUSD }}</td>
+                                                <td>{{ $profile->capital?->intellectualMMK }}</td>
                                                 </td>
                                             </tr>
                                             @if ($profile->other_capital != null)
@@ -1583,8 +1583,8 @@
                                             @endif
                                             <tr>
                                                 <td>စုစုပေါင်းတန်ဖိုး</td>
-                                                <td>{{ $profile->capital->totalMMK }}</td>
-                                                <td>{{ $profile->capital->totalUSD }}</td>
+                                                <td>{{ $profile->capital?->totalMMK }}</td>
+                                                <td>{{ $profile->capital?->totalUSD }}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -1624,7 +1624,7 @@
                                                     <tbody>
                                                         @foreach ($profile->loan as $result)
                                                             <tr>
-                                                                <td>{{ $result->loan_type->name }}</td>
+                                                                <td>{{ $result->loan_type?->name }}</td>
                                                                 <td>{{ $result->LoanInfo }}</td>
                                                                 <td>{{ $result->LoanOrganization }}</td>
                                                                 <td>{{ $result->LoanAmount }}</td>
@@ -1633,7 +1633,7 @@
                                                                 <td>
                                                                     @if ($result->LoanAttah != null)
                                                                         <a href="{{ $result->LoanAttah }}"
-                                                                            class="btn btn-info btn-info">View</a>
+                                                                            target="_blank" class="btn btn-info btn-info">View</a>
                                                                     @else
                                                                         -
                                                                     @endif
@@ -1718,7 +1718,7 @@
                                         <div class="col-sm-12">
                                             <table class="table table-bordered text-center"  >
                                                 <thead>
-                                                    <tr>													
+                                                    <tr>
                                                         <th class="sorting" >
                                                             ပေးပို့သူအမျိုးအစား
                                                         </th>
@@ -1728,7 +1728,7 @@
                                                         <th class="sorting" >
                                                             ပမာဏ(အမေရိကန်ဒေါ်လာ)
                                                         </th>
-                                                                                            
+
                                                     </tr>
                                                 </thead>
                                                 <tbody >
@@ -1843,7 +1843,7 @@
                         </table> --}}
                             <div class="row p-3 mb-4" id="permitLandDiv">
                                 <label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ်</label>
-                                <textarea name="permitLand" class="form-control mt-1" disabled>{{ $profile->permit_land->LandName }}</textarea>
+                                <textarea name="permitLand" class="form-control mt-1" disabled>{{ $profile->permit_land?->LandName }}</textarea>
                             </div>
                             <label class="mb-2">အသေးစိတ်ကြည့်ရှုရန်</label>
                             <div id="landDiv" class="accordion">
@@ -2342,7 +2342,7 @@
                                     ->where('user_id', Auth::user()->id)
                                     ->where('labourType_id', 1)
                                     ->sum('PermittedList');
-                                
+
                                 $appointed = DB::table('appointed_labour_openings')
                                     ->where('user_id', Auth::user()->id)
                                     ->where('finish', 'yes')
@@ -2408,17 +2408,18 @@
                                                     </thead>
                                                     <tbody>
 
-                                                        @php$i = 1;
-                                                                                                                        $mmTotal = 0;
-                                                                                                                        $mmSalary = 0;
-                                                                                                                        $mmPermit = 0;
-                                                                                                                        $mmIncrease = 0;
-                                                                                                                        
-                                                                                                                        $forTotal = 0;
-                                                                                                                        $forSalary = 0;
-                                                                                                                        $forPermit = 0;
-                                                                                                                        $forIncrease = 0;
-                                                                                                                @endphp ?>
+                                                        @php
+                                                            $i = 1;
+                                                            $mmTotal = 0;
+                                                            $mmSalary = 0;
+                                                            $mmPermit = 0;
+                                                            $mmIncrease = 0;
+
+                                                            $forTotal = 0;
+                                                            $forSalary = 0;
+                                                            $forPermit = 0;
+                                                            $forIncrease = 0;
+                                                        @endphp
                                                         @foreach ($foreignEmp as $foreign)
                                                             @foreach ($localEmp as $local)
                                                                 @foreach ($foreignIncrease as $foreignInc)
@@ -2428,7 +2429,7 @@
                                                                             $local->position_id == $foreignInc->position_id)
                                                                             <tr>
                                                                                 <td>{{ $i++ }}</td>
-                                                                                <td>{{ $foreign->position->PositionName }}
+                                                                                <td>{{ $foreign->position?->PositionName }}
                                                                                 </td>
                                                                                 <td colspan="1">
                                                                                     {{ $local->quantity }}</td>
@@ -2452,7 +2453,7 @@
                                                                                 $mmSalary += intval($local->amount);
                                                                                 $mmPermit += intval($local->PermittedList);
                                                                                 $mmIncrease += intval($localInc->quantity);
-                                                                                
+
                                                                                 $forTotal += intval($foreign->quantity);
                                                                                 $forSalary += intval($foreign->amount);
                                                                                 $forPermit += intval($foreign->PermittedList);
@@ -2651,6 +2652,7 @@
                                         <th>ဝန်ထမ်းဓာတ်ပုံ</th>
                                         <th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
                                         <th>ကတိဝန်ခံချက် </th>
+                                        <th>Additional Attachments</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -2664,13 +2666,13 @@
                                             <td>{{ $result->PassportNo }}</td>
                                             <td>{{ $result->DateOfBirth }}</td>
                                             <td>{{ $result->gender == 1 ? 'Male' : 'Female' }}</td>
-                                            <td>{{ $result->nationality->NationalityName }}</td>
-                                            <td>{{ $result->stay_extension->StayExtensionMM }}</td>
+                                            <td>{{ $result->nationality?->NationalityName }}</td>
+                                            <td>{{ $result->stay_extension?->StayExtensionMM }}</td>
                                             <td>{{ $result->StartWorkingDate }}</td>
                                             <td>{{ $result->EndWorkingDate }}</td>
                                             <td>{{ $result->MartialStatus == 1 ? 'Married' : 'Unmarried' }}</td>
-                                            <td>{{ $result->country->CountryName }}</td>
-                                            <td>{{ $result->position->PositionName }}</td>
+                                            <td>{{ $result->country?->CountryName }}</td>
+                                            <td>{{ $result->position?->PositionName }}</td>
                                             <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
                                             </td>
                                             <td>{{ $result->LocalAddress }}</td>
@@ -2679,13 +2681,19 @@
                                             <td>{{ $result->ApproveDate }}</td>
                                             <td>{{ $result->StayExtensionTime }}</td>
                                             <td><a href="{{ asset('public/' . $result->MICPermitAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ asset('public/' . $result->LabourPhotoAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ asset('public/' . $result->PassportCopyAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ asset('public/' . $result->PledgeAllegianceAttach) }}"
-                                                    class="btn btn-primary ">View</a></td>
+                                                    target="_blank" class="btn btn-primary ">View</a></td>
+                                            <td>
+                                                @foreach ($result->media as $m)
+                                                <a href="{{ $m->getFullUrl() }}"
+                                                    target="_blank" class="btn btn-primary">{{$m->name}}</a>
+                                                @endforeach
+                                            </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -2705,10 +2713,10 @@
                             <tr>
                                 <td>
                                     @foreach ($product_countries as $country)
-                                        <span class="badge bg-primary">{{ $country }}</span>
+                                        <span class="badge bg-primary">{{ $country->CountryName }}</span>
                                     @endforeach
                                 </td>
-                                <td>{{ $product_foreign[0]->export->ExportTypeMM }}</td>
+                                <td>{{ $product_foreign->first()?->export?->ExportTypeMM }}</td>
                             </tr>
                         </table>
                         <!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
@@ -2728,7 +2736,7 @@
                                             <th></th>
                                             <th></th>
                                             <!-- <th><span class="eng">Export Country</span><span
-                                                            class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
                                             <th colspan="5">First Year</th>
                                             <th colspan="5">Second Year</th>
                                             <th colspan="5">Third Year</th>
@@ -2747,7 +2755,7 @@
                                             <th><span class="eng">Brand</span><span
                                                     class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                             <!-- <th><span class="eng">Export Country</span><span
-                                                            class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+                                                                        class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
 
                                             <!-- First Start -->
                                             <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span>
@@ -2886,7 +2894,7 @@
 
                                         @foreach ($product_foreign as $product_foreigner)
                                             <tr>
-                                                <td>{{ $product_foreigner->Description }}/{{ $product_foreigner->hscode->code }}
+                                                <td>{{ $product_foreigner->Description }}/{{ $product_foreigner->hscode?->code }}
                                                 </td>
                                                 <td>{{ $product_foreigner->Brand }}</td>
                                                 @foreach ($yearlyProducts as $yearlyProduct)
@@ -2936,12 +2944,12 @@
                                             @foreach ($actual_products['foreign'] ?? [] as $item)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{ $item->desc }} / {{ $item->hs_code->code }}</td>
+                                                    <td>{{ $item->desc }} / {{ $item->hs_code?->code }}</td>
                                                     <td>{{ $item->brand }}</td>
                                                     <td>{{ $item->unit }}</td>
                                                     <td>{{ $item->qty }}</td>
                                                     <td>{{ $item->total }}</td>
-                                                    <td>{{ $item->currency->type }}</td>
+                                                    <td>{{ $item->currency?->type }}</td>
                                                 </tr>
                                             @endforeach
                                         </tbody>
@@ -3125,7 +3133,7 @@
                                     <tbody id="exportProduct">
                                         @foreach ($product_local as $product_locate)
                                             <tr>
-                                                <td>{{ $product_locate->Description }}/{{ $product_locate->hscode->code }}
+                                                <td>{{ $product_locate->Description }}/{{ $product_locate->hscode?->code }}
                                                 </td>
                                                 <td>{{ $product_locate->Brand }}</td>
                                                 @foreach ($yearlyProducts as $yearlyProduct)
@@ -3174,12 +3182,12 @@
                                             @foreach ($actual_products['local'] ?? [] as $item)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{ $item->desc }} / {{ $item->hs_code->code }}</td>
+                                                    <td>{{ $item->desc }} / {{ $item->hs_code?->code }}</td>
                                                     <td>{{ $item->brand }}</td>
                                                     <td>{{ $item->unit }}</td>
                                                     <td>{{ $item->qty }}</td>
                                                     <td>{{ $item->total }}</td>
-                                                    <td>{{ $item->currency->type }}</td>
+                                                    <td>{{ $item->currency?->type }}</td>
                                                 </tr>
                                             @endforeach
                                         </tbody>
@@ -3203,8 +3211,8 @@
                                             <span class="badge bg-primary">{{ $country }}</span>
                                         @endforeach
                                     </td>
-                                    <td>{{ $service_foreign[0]->export->ExportTypeMM }}</td>
-                                    </tt>
+                                    <td>{{ $service_foreign->first()?->export?->ExportTypeMM }}</td>
+                                </tr>
                             </table>
                             <div class="table-responsive" id="foreignServiceForm">
                                 <table class="table table-bordered mt-5">
@@ -3470,7 +3478,7 @@
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
-                                                <td>{{ $item->currency->type }}</td>
+                                                <td>{{ $item->currency?->type }}</td>
                                                 <td>{{ $item->remark }}</td>
                                             </tr>
                                         @endforeach
@@ -3742,7 +3750,7 @@
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
-                                                <td>{{ $item->currency->type }}</td>
+                                                <td>{{ $item->currency?->type }}</td>
                                                 <td>{{ $item->remark }}</td>
                                             </tr>
                                         @endforeach
@@ -3763,13 +3771,13 @@
                                 <div class="row mt-3">
                                     <div class="col-md-9">
                                         <label for="">
-                                            <span class="eng">{{ $val->profile_attach_description->name }}</span>
-                                            <span class="mm">{{ $val->profile_attach_description->nameMM }}</span>
+                                            <span class="eng">{{ $val->profile_attach_description?->name }}</span>
+                                            <span class="mm">{{ $val->profile_attach_description?->nameMM }}</span>
                                         </label>
                                     </div>
                                     <div class="col-md-3">
                                         <a href="{{ asset('public/' . $val->FilePath) }}"
-                                            class="btn btn-primary ">View</a>
+                                            target="_blank" class="btn btn-primary ">View</a>
                                     </div>
                                 </div>
                             </div>
@@ -3801,8 +3809,6 @@
                                                 <div class="col-md-3">
                                                     <a href="{{ asset('public/' . $val->file_path) }}"
                                                         target="__blank" class="btn btn-primary">View</a>
-                                                    <a class="btn btn-danger @if ($profile->status == 1) d-none @endif"
-                                                        href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -3829,8 +3835,6 @@
                                                     <div class="col-md-3">
                                                         <a href="{{ asset('public/' . $val->file_path) }}"
                                                             target="__blank" class="btn btn-primary">View</a>
-                                                        <a class="btn btn-danger @if ($profile->status == 1) d-none @endif"
-                                                            href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -3858,8 +3862,6 @@
                                                     <div class="col-md-3">
                                                         <a href="{{ asset('public/' . $val->file_path) }}"
                                                             target="__blank" class="btn btn-primary">View</a>
-                                                        <a class="btn btn-danger @if ($profile->status == 1) d-none @endif"
-                                                            href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -3901,17 +3903,17 @@
             <tbody>
                 @php $i = 1; @endphp
                 @foreach ($machineTaxExempts as $val)
-                    {{-- {{ dd($val->machine_type->name)}} --}}
+                    {{-- {{ dd($val->machine_type?->name)}} --}}
                     <tr>
                         <td>{{ $i++ }}</td>
                         <td>{{ $val->Description }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
-                        {{-- <td>{{$val->machine_type->name}}</td> --}}
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
+                        {{-- <td>{{$val->machine_type?->name}}</td> --}}
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -3943,14 +3945,14 @@
                 @foreach ($machineTax as $val)
                     <tr>
                         <td>{{ $i++ }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Description }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
-                        <td>{{ $val->machine_type->name }}</td>
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
+                        <td>{{ $val->machine_type?->name }}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -3982,13 +3984,13 @@
                     <tr>
                         <td>{{ $i++ }}</td>
                         <td>{{ $val->Description }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
-                        <td>{{ $val->machine_type->name }}</td>
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
+                        <td>{{ $val->machine_type?->name }}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -4030,7 +4032,7 @@
                     <tr>
                         <td>{{ $i++ }}</td>
                         {{-- <td>{{$val->Description}}</td> --}}
-                        <td>{{ $val->Description }} <br> {{ $val->hs_code->code }}</td>
+                        <td>{{ $val->Description }} <br> {{ $val->hs_code?->code }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
@@ -4067,13 +4069,13 @@
                 @foreach ($localRaws as $val)
                     <tr>
                         <td>{{ $i++ }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code->code}}</td> --}}
+                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Description }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country->CountryName}}</td> --}}
+                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -4118,7 +4120,7 @@
                                 <label>Case Officer Name:</label>
                             </div>
                             <div class="col-md-6">
-                                {{ $result->caseOfficer_name->UserName }}
+                                {{ $result->caseOfficer_name?->UserName }}
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -4129,10 +4131,10 @@
 
                                 <span
                                     class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary 
+											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-light @endif  ">
-                                    {{ $result->section->SectionName }}
+                                    {{ $result->section?->SectionName }}
                                 </span>
 
                             </div>
@@ -4172,7 +4174,7 @@
                                 <label>Case Officer Name:</label>
                             </div>
                             <div class="col-md-6">
-                                {{ $result->caseOfficer_name->UserName }}
+                                {{ $result->caseOfficer_name?->UserName }}
                             </div>
                         </div>
                         <div class="row mt-2">
@@ -4183,10 +4185,10 @@
 
                                 <span
                                     class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary 
+											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-dark @endif  ">
-                                    {{ $result->section->SectionName }}
+                                    {{ $result->section?->SectionName }}
                                 </span>
 
                             </div>
@@ -4433,7 +4435,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>
@@ -4441,7 +4443,7 @@
 
 
     <script>
-        var PexportType = {{ $product_foreign[0]->ExportType }};
+        var PexportType = @json($product_foreign->first()?->ExportType);
         if (PexportType == 1) {
             $('#localForm').addClass('d-none')
         } else if (PexportType == 2) {
@@ -4450,7 +4452,7 @@
             $('#localForm').addClass('d-none')
         }
 
-        var SexportType = {{ $service_foreign[0]->ExportType }};
+        var SexportType = @json($service_foreign->first()?->ExportType);
         if (SexportType == 1) {
             $('#localServiceForm').addClass('d-none')
         } else if (SexportType == 2) {
@@ -5041,7 +5043,7 @@
             // var fromDate = document.getElementById('landRentFrom').value;
             // var toDate = document.getElementById('landRentTo').value;
 
-            // try {			
+            // try {
             // 	var result = getDateDifference(new Date(fromDate), new Date(toDate));
             // 	var period = '';
             // 	if(result.years != 0){
@@ -5049,7 +5051,7 @@
             // 	}
             // 	if(result.months != 0){
             // 		period = period.concat(uniConvert(result.months)+'လ ');
-            // 	}				
+            // 	}
             // 	$("#leasePeriod").val(period);
 
             // } catch (e) {
@@ -5061,7 +5063,7 @@
         // 	var fromDate = document.getElementById('investmentStartDate').value;
         // 	var toDate = document.getElementById('investmentEndDate').value;
 
-        // 	try {			
+        // 	try {
         // 		var result = getDateDifference(new Date(fromDate), new Date(toDate));
         // 		var period = '';
         // 		if(result.years != 0){
@@ -5072,7 +5074,7 @@
         // 		}
         // 		if(result.days != 0){
         // 			period = period.concat(uniConvert(result.days)+'ရက်');
-        // 		}				
+        // 		}
         // 		$("#invPeriod").val(period);
 
         // 	} catch (e) {
@@ -5180,7 +5182,7 @@
 
     <script>
         $(document).ready(function() {
-            // $('.comFormOfInvest').change(function (e) { 
+            // $('.comFormOfInvest').change(function (e) {
             // 	e.preventDefault();
             // 		var select=$(this).val();
             // 	if(select == '1'){
@@ -5389,7 +5391,7 @@
 
     {{-- <script>
 		$(document).ready(function () {
-			$('.investmentDiv').change(function (e) { 
+			$('.investmentDiv').change(function (e) {
 				e.preventDefault();
 				if($(this).val()!= ''){
 					var select=$(this).val();
@@ -5399,7 +5401,7 @@
 						data: {select :select },
 						dataType: "json",
 						success: function (response) {
-								
+
 								abc ="<option class='selectBox' value='1'>" + response.data.name + "</option>";
 								$("#investDiv").html(abc);
 						}
@@ -5485,7 +5487,7 @@
 				<td><input type="text" class="form-control " min="0" name="otherUSD[]" ></td>
 				<td class="d-flex">
 					<input type="text" class="form-control " min="0" name="otherTotal[]" >
-				<button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td> 
+				<button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td>
 			</tr>
 			`);
 
@@ -5651,7 +5653,7 @@
         // 			$("#countryNaing").css({ display: "block" });
         // 		}
         // 	});
-        // 
+        //
     </script>
     <script>
         $(document).ready(function() {
