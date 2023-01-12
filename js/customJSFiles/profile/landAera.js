@@ -109,12 +109,7 @@ $(document).ready(function () {
                             }
                             console.log("this is land inform ", landInform);
 
-                            $.each(response.landTypes, (key, landType) => {
-                                if (landType.id == item.landType) {
-                                    landTypeText = `<td><span class="mm">${landType.nameMM}</span>
-                                                        <span class="en d-none">${landType.name}</span></td>`;
-                                }
-                            });
+                                
 
                             let landAreaData =
                                 "<tr>" +
@@ -122,7 +117,7 @@ $(document).ready(function () {
                                 "<td>" +
                                 item.landAreaAcres +
                                 "</td>" +
-                                landTypeText +
+                                `<td>${item.landType}</td>` +
                                 "<td>" +
                                 (item.leasePriceOneYear ||
                                     item.leasePriceOneMonth) +

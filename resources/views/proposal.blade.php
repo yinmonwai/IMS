@@ -2475,15 +2475,8 @@
                                                                     <label><span class="mm">မြေအမျိုးအစား</span><span
                                                                             class="eng"> Type of Land </span></label>
                                                                     <b class="text-danger">*</b>
-                                                                    <select name="landType" class="form-control mt-2"
-                                                                        id="landType">
-                                                                        <option value="">Select</option>
-                                                                        @foreach ($landType as $result)
-                                                                            <option value="{{ $result->id }}"
-                                                                                @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif>
-                                                                                {{ $result->name }}</option>
-                                                                        @endforeach
-                                                                    </select>
+                                                                    <input id="landType" type="text" class="form-control mt-2"
+                                                                    name="landType">
                                                                 </fieldset>
                                                             </div>
                                                         </div>
@@ -2939,15 +2932,8 @@
                                                                 <label><span class="mm">မြေအမျိုးအစား</span><span
                                                                         class="eng"> Type of Land </span></label>
                                                                 <b class="text-danger">*</b>
-                                                                <select id="landType" name="landType"
-                                                                    class="form-control mt-2">
-                                                                    <option value=" ">Select</option>
-                                                                    @foreach ($landType as $result)
-                                                                        <option value="{{ $result->id }}"
-                                                                            {{-- @if ($profile->land != null) {{ $result->id == $profile->land->land_type->id ? 'selected' : '' }} @endif --}}>
-                                                                            {{ $result->name }}</option>
-                                                                    @endforeach
-                                                                </select>
+                                                                <input id="landType" type="text" class="form-control mt-2"
+                                                                name="landType">
                                                             </fieldset>
                                                         </div>
                                                     </div>
@@ -2964,7 +2950,9 @@
                                                             </fieldset>
                                                         </div>
                                                         <div class="col-3">
-                                                            <label></label>
+                                                            <label><span
+                                                                            class="mm">မြေငှားရမ်းခပေးချေမှု</span><span
+                                                                            class="eng"> Payment Type</span></label>
                                                             <select id="paymentType" class="form-select mt-2"
                                                                 name="paymentType">
                                                                 <option value="1">Per Year</option>
@@ -2972,7 +2960,9 @@
                                                             </select>
                                                         </div>
                                                         <div class="col-3">
-                                                            <label></label>
+                                                            <label><span
+                                                                            class="mm">ငွေကြေး</span><span
+                                                                            class="eng"> Currency</span></label>
                                                             <select id="currency_id"
                                                                 class="form-control form-select mt-2">
                                                                 @foreach ($currencies as $val)
@@ -3059,6 +3049,13 @@
                                                                         colspan="1" aria-sort="ascending">
                                                                         <span class="mm">မြေငှားရမ်းခပေးချေမှု</span>
                                                                         <span class="eng">Payment Type</span>
+                                                                    </th>
+                                                                    <th id="buildingActionCol"
+                                                                        class="sorting sorting_asc" tabindex="0"
+                                                                        aria-controls="DirectorTbl" rowspan="1"
+                                                                        colspan="1" aria-sort="ascending">
+                                                                        <span class="mm">ငွေကြေး</span> <span
+                                                                            class="eng">Currency</span>
                                                                     </th>
 
                                                                     <th id="buildingActionCol"
