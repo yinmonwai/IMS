@@ -530,6 +530,8 @@ class ProposalController extends Controller
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',
+            'country_id'=>'required',
+            'importPrice' => 'required', 
         ]);
 
         if ($validator->fails()) {
