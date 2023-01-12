@@ -3726,7 +3726,7 @@
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left"><span
                                                             class="eng">Foreign Product list</span><span
-                                                            class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
+                                                            class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span></th>
                                                 </tr>
                                                 <tr>
                                                     <th></th>
@@ -3969,7 +3969,7 @@
                                                 <tr class="tr">
                                                     <th colspan="54" style="text-align:left;"><span
                                                             class="eng">Local Products</span><span
-                                                            class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span>
+                                                            class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span>
                                                     </th>
                                                 </tr>
                                                 <tr>
@@ -4272,7 +4272,7 @@
                                                         <th colspan="54">
                                                             <span class="eng">Foreign Services</span>
                                                             <span
-                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
+                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပတင်ပို့)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
@@ -4555,7 +4555,7 @@
                                                         <th colspan="54">
                                                             <span class="eng">Local Services</span>
                                                             <span
-                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
+                                                                class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်တွင်းရောင်းချ)</span>
                                                         </th>
                                                     </tr>
                                                     <tr>
