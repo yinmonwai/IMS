@@ -153,7 +153,6 @@ class ProposalController extends Controller
             'unitPrice' => 'required',
             'qty' => 'required',
             'machineType_id' => 'required',
-            'importPrice' => 'required',
             'country_id' => 'required',
         ]);
         if ($validator->fails()) {
@@ -531,7 +530,6 @@ class ProposalController extends Controller
             'unitPrice' => 'required',
             'qty' => 'required',
             'country_id'=>'required',
-            'importPrice' => 'required', 
         ]);
 
         if ($validator->fails()) {
