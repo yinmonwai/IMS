@@ -1584,11 +1584,11 @@
 
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
-                                                    <span class="mm">ပြည်တွင်း ငွေကြေးထည့်ဝင်မှု</span> <span
+                                                    <span class="mm">ပြည်တွင်း ထည့်ဝင်မှု</span> <span
                                                         class="eng">Local Capital </span>
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
-                                                    <span class="mm">ပြည်ပ ငွေကြေးထည့်ဝင်မှု</span> <span
+                                                    <span class="mm">ပြည်ပ ထည့်ဝင်မှု</span> <span
                                                         class="eng">Foreign Capital</span>
                                                 </th>
 
@@ -1609,8 +1609,8 @@
                                                 <td> <span class="mm">ငွေသား </span> <span class="eng">Cash</span>
                                                 </td>
                                                 <td class="d-flex">
-                                                    <input name="cashLocal" class="form-control me-2" step="any"
-                                                        min="0" value="{{ $profile->capital->cashLocal }}"
+                                                    <input name="cashLocal" class="form-control mmK2" step="any"
+                                                        min="0"  value="{{ $profile->capital->cashLocal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <select class="form-control" style="width: 30%"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }} disabled>
@@ -1623,8 +1623,9 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex">
-                                                        <input name="cashForeign" class="form-control me-2"
+                                                        <input name="cashForeign" class="form-control usdT2"
                                                             step="any" min="0"
+                                                            id="cashForeign"
                                                             value="{{ $profile->capital->cashForeign }}"
                                                             {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                         <select class="form-control" style="width: 30%"
@@ -1642,7 +1643,7 @@
                                                 <td> <span class="mm">ချေးငွေ</span> <span class="eng">Loan</span>
                                                 </td>
                                                 <td class="d-flex">
-                                                    <input name="loanLocal" class="form-control me-2" step="any"
+                                                    <input name="loanLocal" class="form-control mmK2" step="any"
                                                         min="0" value="{{ $profile->capital->loanLocal }}"
                                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                     <select class="form-control" style="width: 30%"
@@ -1656,7 +1657,7 @@
                                                 </td>
                                                 <td>
                                                     <div class="d-flex">
-                                                        <input name="loanForeign" class="form-control me-2"
+                                                        <input name="loanForeign" class="form-control usdT2"
                                                             step="any" min="0"
                                                             value="{{ $profile->capital->loanForeign }}"
                                                             {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1669,6 +1670,17 @@
                                                             @endforeach
                                                         </select>
                                                     </div>
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td> <span class="mm">စုစုပေါင်းတန်ဖိုး</span> <span class="eng">Total Value</span>
+                                                </td>
+                                                <td class="d-flex">
+                                                    <input type="text" class="form-control" id="totalMMK2" readonly>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" id="totalUSDT2" readonly>
                                                 </td>
                                             </tr>
 
@@ -8780,7 +8792,7 @@
 
             var deletedItemMMKValue = childItem.childNodes[3].children[0].value;
             var deletedItemUSDValue = childItem.childNodes[5].children[0].value;
-
+            
             var actualTotalMMK = totalMMK - deletedItemMMKValue;
             var actualTotalUSD = totalUSD - deletedItemUSDValue;
 
@@ -9950,5 +9962,29 @@
     </script>
     <script>
         const canEdit = @js($profile->status != 2);
+    </script>
+
+    {{-- Local Capital // Foreign Capital // Total --}}
+    <script>
+        $('.mmK2').on('input', function() {
+                var totalMMK = 0;
+                $('.mmK2').each(function() {
+                    var value = $(this).val();
+                    if ($.isNumeric(value)) {
+                        totalMMK += parseFloat(value);
+                    }
+                })
+                $('#totalMMK2').val(totalMMK);
+            });
+        $('.usdT2').on('input', function(){
+            var totalUSDT2 = 0;
+            $('.usdT2').each(function() {
+                var value = $(this).val();
+                if ($.isNumeric(value)) {
+                    totalUSDT2 += parseFloat(value);
+                }
+            })
+            $('#totalUSDT2').val(totalUSDT2);
+        })
     </script>
 @endsection
