@@ -8632,20 +8632,30 @@
             let work_permit_id = $('#empWorkPermit').val();
             let duration;
             if (work_permit_id == 1) {
-                duration = 6;
+                m = 6;
+                d = 0;
+                duration = m + d;
             } else if (work_permit_id == 2) {
-                duration = 12;
+                m = 12;
+                d = 0;
+                duration = m + d;
             } else if (work_permit_id == 3) {
-                duration = 18;
+                m = 18;
+                d = 0;
+                duration = m + d;
             } else if (work_permit_id == 4) {
-                duration = 24;
+                m = 24;
+                d = 0;
+                duration = m + d;
             }
 
             if (duration) {
-                var month = parseInt(duration);
+                var month = parseInt(m);
+                var day = parseInt(d);
                 dt = new Date(document.getElementById('empMicFrom').value);
                 dt.setMonth(dt.getMonth() + month);
-
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1);
                 $('#empMicTo').val(dt.toISOString().split('T')[0]);
             }
 
@@ -9116,7 +9126,7 @@
 
             var year = parseInt($('#leasePeriod_year').val()) || 0;
             var month = parseInt($('#leasePeriod_month').val()) || 0;
-            var day = parseInt($('#leasePeriod_date').val()) || 1;
+            var day = parseInt($('#leasePeriod_date').val()) || 0;
 
             var noOfmonths = (year * 12) + month;
 
@@ -9177,7 +9187,7 @@
         function calculateInvLastDate() {
             var year = parseInt(document.getElementById('invYear').value) || 0;
             var month = parseInt(document.getElementById('invMonth').value) || 0;
-            var day = parseInt(document.getElementById('invDay').value) || 1;
+            var day = parseInt(document.getElementById('invDay').value) || 0;
             var noOfmonths = (year * 12) + month;
             dt = new Date(document.getElementById('investmentStartDate').value);
             dt.setMonth(dt.getMonth() + noOfmonths);
@@ -9193,7 +9203,7 @@
         function calculateConLastDate() {
             var year = parseInt($('#conYear').val()) || 0;
             var month = parseInt($('#conMonth').val()) || 0;
-            var day = parseInt($('#conDay').val()) || 1;
+            var day = parseInt($('#conDay').val()) || 0;
 
             var noOfmonths = (year * 12) + month;
 
