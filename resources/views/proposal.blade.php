@@ -8196,7 +8196,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button id="empSubmit" type="submit" class="btn btn-primary" name="empSubmit"></button>
+                        <button id="empSubmit" type="submit" class="btn btn-primary" name="empSubmit">Save</button>
                     </div>
                 </form>
             </div>
