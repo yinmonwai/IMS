@@ -300,20 +300,39 @@
                             </fieldset>
                         </div>
                     </div>
+                    {{-- CommercialDate --}}
                     <div class="row mt-3">
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span><span class="eng">Commercial
-                                        Date</span></label>
-                                <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                                    name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိ့ပါသလား? </span><span class="eng">Commercial Date </span> 
+                                    <input type="radio" class="form-check-input ml-3" name="commercialChecked" value="1" {{ $profile->commercialChecked == '1'? 'checked':'' }}><span class="text-dark"> Yes</span>
+                                    <input type="radio" class="form-check-input" name="commercialChecked" value="2" {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark"> No</span>
+                                </label>
+                                <div class="row mt-2" id="commercialDT">
+                                    <div class="col-4">
+                                        <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ :</span><span class="eng">Commercia Date :</span></label>
+                                    </div>
+                                    <div class="col-8">
+                                        <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
+                                            name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    </div>
+                                </div>
+                                <div class="row mt-2" id="commercialDT2">
+                                    <div class="col-5">
+                                        <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ :</span><span class="eng">Commercia Date :</span></label>
+                                    </div>
+                                    <div class="col-7">
+                                        <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
+                                            name="CommercialDatePre" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    </div>
+                                </div>
                             </fieldset>
                         </div>
                         <div class="col-6">
                             <fieldset class="form-group">
                                 <label><span class="mm">ကုမ္ပဏီအမျိုးအစား</span><span class="eng">Company
                                         Type</span></label>
-                                <select name="comType" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                <select name="comType" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <option value="">Select</option>
                                     @foreach ($companyType as $result)
                                         <option value="{{ $result->id }}"
@@ -9889,5 +9908,34 @@
             })
             $('#totalUSDT2').val(totalUSDT2);
         })
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var checkVal = $("input[name='commercialChecked']:checked").val();
+            if (checkVal == null) {
+                $('#commercialDT').hide(500);
+                $('#commercialDT2').hide(500);
+            }
+            if (checkVal == 1) {
+                $('#commercialDT').show(500);
+                $('#commercialDT2').hide(500);
+            }
+            if (checkVal == 2) {
+                $('#commercialDT2').show(500);
+                $('#commercialDT').hide(500);
+            }
+        });
+        ($("input[name='commercialChecked']")).click(function () { 
+            if ( $(this).val() == 1) {
+                $('#commercialDT').show(500);
+                $('#commercialDT2').hide(500);
+            }
+
+            if($(this).val() == 2) {
+                $('#commercialDT').hide(500);
+                $('#commercialDT2').show(500);
+            }          
+        });
     </script>
 @endsection

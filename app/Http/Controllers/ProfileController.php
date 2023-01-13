@@ -348,7 +348,17 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
-
+            if ($request->commercialChecked == 1){
+                $requestCommercialdate = $request->comCommercialdate;
+            }else{
+                $requestCommercialdate = null;
+            }
+            if ($request->commercialChecked == 2) {
+                $requestCommercialDatePre = $request->CommercialDatePre;
+            }else{
+                $requestCommercialDatePre = null;
+            }
+            
             Profile::where('user_id', Auth::user()->id)
                 ->update([
                     'status' => 1,
@@ -357,7 +367,9 @@ class ProfileController extends Controller
                     'PermitDate' => $request['comPermitdate'],
                     'CompanyRegistrationNo' => $request['comRegisterNo'],
                     'CompanyRegistrationDate' => $request['comRegisterDate'],
-                    'CommercialDate' => $request['comCommercialdate'],
+                    'CommercialDate' => $requestCommercialdate,
+                    'CommercialDatePre' => $requestCommercialDatePre,
+                    'commercialChecked' => $request['commercialChecked'],
                     'InvestmentType' => $request['comFormOfInvest'],
                     'formOfInvestment' => $request['comInvestmentType'],
                     'companyType_id' => $request['comType'],
@@ -669,7 +681,16 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
-
+            if ($request->commercialChecked == 1){
+                $requestCommercialdate = $request->comCommercialdate;
+            }else{
+                $requestCommercialdate = null;
+            }
+            if ($request->commercialChecked == 2) {
+                $requestCommercialDatePre = $request->CommercialDatePre;
+            }else{
+                $requestCommercialDatePre = null;
+            }
             Profile::where('user_id', Auth::user()->id)
                 ->update([
                     'CompanyName' => $request['CompanyName'],
@@ -677,7 +698,9 @@ class ProfileController extends Controller
                     'PermitDate' => $request['comPermitdate'],
                     'CompanyRegistrationNo' => $request['comRegisterNo'],
                     'CompanyRegistrationDate' => $request['comRegisterDate'],
-                    'CommercialDate' => $request['comCommercialdate'],
+                    'CommercialDate' => $requestCommercialdate,
+                    'CommercialDatePre' => $requestCommercialDatePre,
+                    'commercialChecked' => $request['commercialChecked'],
                     'InvestmentType' => $request['comFormOfInvest'],
                     'formOfInvestment' => $request['comInvestmentType'],
                     'companyType_id' => $request['comType'],
