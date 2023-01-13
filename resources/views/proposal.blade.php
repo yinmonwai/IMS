@@ -261,12 +261,21 @@
                 </button>
             </div>
             <div id="companyProfile" class="bordercontent tabcontentHead mb-5">
-                @if (session()->has('error'))
-                    <div class="alert alert-danger m-2">
-                        {{ session()->get('error') }}
-                    </div>
-                @endif
+                    @if (session()->has('error'))
+                        <div class="alert alert-danger m-2">
+                            {{ session()->get('error') }}
+                        </div>
+                    @endif
+                    {{-- File Error --}}
 
+                    @if ($errors->all())
+                        <ul class="alert alert-danger">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                            <span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>
+                        </ul>
+                    @endif
                 <h3 class="mt-4 text-center"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="eng">COMPANY
                         PROFILE‌</span></h3>
                 <hr>
@@ -4925,8 +4934,8 @@
                                                 <span class="mm">{{ $attch->nameMM }}</span>
                                                 <span class="eng">{{ $attch->name }}</span>
                                             </label>
-                                            <input type="file" accept="application/pdf" class="form-control mt-2"
-                                                name="{{ $attch->tag_name }}">
+                                            <input id="attch_name_need" type="file" accept="application/pdf" class="form-control mt-2"
+                                            name="{{ $attch->tag_name }}">
                                         </fieldset>
                                     </div>
                                 @endforeach

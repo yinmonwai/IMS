@@ -216,7 +216,9 @@ class ProfileController extends Controller
      */
     public function store(Request $request)
     {
+        
         // dd($request);
+
         $profile = Auth::user()->profile;
         $profile->update([
             'InvestorPassport' => null,
@@ -241,6 +243,12 @@ class ProfileController extends Controller
             ->update(['ExportType' => $request->SexportType]);
 
         if ($request->btnApprove) {
+            $request->validate([
+                'permit_attach' => 'required',
+                'land_evidence_attach' => 'required',
+                'investment_plan_attach' => 'required',
+                'employment_list_attach' => 'required',
+            ]);
             $proposalEmp = ProposalEmployee::where('profile_id', $profile->id)->groupBy('labourType_id')->where('labourType_id', 1)->sum('PermittedList');
             $appointedLabour = AppointedLabourOpening::where('profile_id', $profile->id)->count();
             if ($proposalEmp != $appointedLabour) {
