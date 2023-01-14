@@ -2101,14 +2101,14 @@
                                 </p>
                                 <div class="form-check form-check-inline ms-2">
                                     <input id="reinvestYes" class="form-check-input" type="radio" name="reinvest"
-                                        value="1" {{ $reinvest != 0 ? 'checked' : '' }}>
+                                        value="1" {{ $profile->status == 2 ? 'disabled' : '' }} {{ $reinvest != 0 ? 'checked' : '' }}>
                                     <label class="form-check-label" for="reinvestYes">
                                         Yes
                                     </label>
                                 </div>
                                 <div class="form-check form-check-inline ms-2">
                                     <input id="reinvestNo" class="form-check-input" type="radio" name="reinvest"
-                                        value="0" {{ $reinvest == 0 ? 'checked' : '' }}>
+                                        value="0" {{ $profile->status == 2 ? 'disabled' : '' }} {{ $reinvest == 0 ? 'checked' : '' }}>
                                     <label class="form-check-label" for="reinvestNo">
                                         No
                                     </label>
