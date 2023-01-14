@@ -193,17 +193,11 @@ $(document).ready(function () {
                     $("#shareinkind").val(response.shareholder.inkind);
                     $("#shareloan").val(response.shareholder.loan);
                     $("#shareckltotal").val(response.shareholder.ckltotal);
-                    $("#sharecurrency").val(response.shareholder.currency2_id);
                     $("#sharetotalpercent").val(response.shareholder.totalpercent);
                     if (response.shareholder.currency_id == 1) {
                         $("#currency_idu").val("USD");
                     } else {
                         $("#currency_idu").val("MMK");
-                    }
-                    if (response.shareholder.currency2_id == 1) {
-                        $("#sharecurrency").val("USD");
-                    } else {
-                        $("#sharecurrency").val("MMK");
                     }
 
                     var nationName = "";
@@ -351,7 +345,7 @@ $(document).ready(function () {
                             <fieldset class="form-group">
                                 <label><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency
                                     </span></label>
-                                <input id="sharecurrency" class="form-control mt-2" value="${response.shareholder.currency2_id}" disabled>
+                                <input id="sharecurrency" value="${response.shareholder.currency2.type}" class="form-control mt-2" disabled>
                             </fieldset>
                         </div>
                         <div class="col-4 mt-3">

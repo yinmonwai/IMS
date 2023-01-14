@@ -41,4 +41,8 @@ class Shareholder extends Model
     {
         return $this->belongsTo(Currency::class,'currency_id', 'id');
     }
+    public function currency2()
+    {
+        return $this->belongsTo(Currency::class,'currency2_id', 'id');
+    }
 }

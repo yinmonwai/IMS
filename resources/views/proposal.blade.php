@@ -6217,6 +6217,7 @@
                                 <input id="currency_idu" class="form-control mt-2" disabled>
                             </fieldset>
                         </div>
+                    </div>
                 <div class="ifshare">
 
                 </div>

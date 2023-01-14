@@ -1425,7 +1425,7 @@ class ProfileController extends Controller
 
     public function fetchShareholder()
     {
-        $shareholder = Shareholder::join('currencies', 'currencies.id', '=', 'shareholders.currency_id')
+        $shareholder = Shareholder::leftJoin('currencies', 'currencies.id', '=', 'shareholders.currency_id')
             ->select('shareholders.*', 'currencies.type as currency')
             ->where('user_id', Auth::user()->id)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
@@ -1449,7 +1449,7 @@ class ProfileController extends Controller
 
     public function detailShareholder(Request $request)
     {
-        $shareholder = Shareholder::find($request->sharholderID);
+        $shareholder = Shareholder::with(['currency' , 'currency2'])->find($request->sharholderID);
 
         return response()->json([
             'shareholder' => $shareholder,
