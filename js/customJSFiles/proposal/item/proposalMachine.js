@@ -7,6 +7,7 @@ $(document).ready(function () {
         modal.find("form").get(0).reset();
         modal.find("form select").trigger("change");
         modal.find("#errorMachine").empty();
+        hideMachineCountry();
         btnSave.hide();
         btnUpdate.hide();
     });
@@ -138,7 +139,7 @@ $(document).ready(function () {
         });
     });
 
-    $(document).on("click", ".editMachineBtn", function () {
+    $(document).on("click", ".machine .edit", function () {
         modal.find(".modal-title-machine").text("Update Machine Information");
         btnUpdate.show();
 
@@ -287,7 +288,7 @@ $(document).ready(function () {
         });
     });
 
-    $(document).on("click", ".deleteMachineBtn", function (e) {
+    $(document).on("click", ".machine .delete", function (e) {
         e.preventDefault();
 
         if (confirm("Are you sure you want to delete") == true) {
@@ -377,43 +378,29 @@ $(document).ready(function () {
     });
 
     const exemptMachine = "#exempt-machine-";
-    const exemptMachines = [];
-    const tables = new Map(
-        [
-            "#myTable2",
-            "#myTable3",
-            ...[1, 2, 3].map((v) => exemptMachine + v),
-        ].map((id) => {
-            return [
-                id,
-                $(id).DataTable({
-                    footerCallback: function (row, data) {
-                        if (!data.length) {
-                            $(row).hide();
-                            return;
-                        }
-                        $(row).show();
-                        const subtotal = data.reduce(
-                            (p, c) => p + (parseInt(c[5]) ?? 0),
-                            0
-                        );
-                        id.startsWith(exemptMachine) &&
-                            exemptMachines.push(subtotal);
-                        exemptMachineTotal.innerText = exemptMachines.reduce(
-                            (p, c) => p + c
-                        );
-                        $(this.DataTable().column(5).footer()).html(
-                            subtotal + " $"
-                        );
-                    },
-                }),
-            ];
-        })
-    );
+    const ids = [
+        "#myTable2",
+        "#myTable3",
+        ...[1, 2, 3].map((v) => exemptMachine + v),
+    ];
+    const tables = new Map(ids.map((id) => [id, makeDataTable(id)]));
+
+    function makeDataTable(id) {
+        return $(id).DataTable({ footerCallback });
+        function footerCallback(row, data) {
+            if (!data.length) {
+                $(row).hide();
+                return;
+            }
+            $(row).show();
+            $(this.DataTable().column(5).footer()).html(
+                data.reduce((p, c) => p + (parseInt(c[5]) ?? 0), 0) + " $"
+            );
+        }
+    }
     getMachine();
 
     function getMachine() {
-        exemptMachines.length = 0;
         $.ajax({
             url: fetchMachine,
             type: "GET",
@@ -421,10 +408,9 @@ $(document).ready(function () {
             success: function (res) {
                 // console.log("hello machine", res);
                 tables.forEach((v) => v.clear().draw());
-                var total = 0,
-                    idx = {},
-                    getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
-                const cleared = [];
+                let exemptedTotal = 0;
+                const idx = {};
+                const getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
 
                 $.each(res.data, function (key, val) {
                     let country = "";
@@ -447,38 +433,49 @@ $(document).ready(function () {
                         country = "-";
                     }
 
+                    const isLocal = val.countries_id == 151;
                     const action =
                         res.profile.status == 2
                             ? ""
-                            : `<button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="${val.id}"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button><button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>`;
+                            : `<button class="btn btn-warning btn-sm edit" type="button" value="${
+                                  val.id
+                              }"  ${
+                                  isLocal
+                                      ? ""
+                                      : 'onclick="showMachineCountry()"'
+                              }><i class="fas fa-edit"></i></button>` +
+                              `<button class="btn btn-danger btn-sm delete" type="button" value="${val.id}"><i class="far fa-trash-alt"></i></button>`;
+                    let exempted;
                     const id =
                         val.itemType_id == 1
                             ? val.IsTaxExempted == 1
-                                ? "#exempt-machine-" + val.machineType_id
+                                ? (exempted =
+                                      "#exempt-machine-" + val.machineType_id)
                                 : "#myTable2"
                             : "#myTable3";
                     var datatable = tables.get(id);
 
-                    datatable.row
-                        .add(
-                            $(`<tr>
-                    <td>${getIndex(id)}</td>
-                    <td>${val.Description}<br>${val.code}</td>
-                    <td>${val.Unit}</td>
-                    <td>${val.Qty}</td>
-                    <td>${val.UnitPrice} $</td>
-                    <td>${val.TotalPrice} $</td>
-                    <td>${country}</td>
-                    <td>${val.machinetype}</td>
-                    <td>${val.ImportQty}</td>
-                    <td>${val.ImportAmount} $</td>
-                    <td>${action}</td>
-            </tr>`)
-                        )
-                        .draw();
-                    total += val.TotalPrice;
-                    $("#machineTotal").text(total);
+                    datatable.row.add(
+                        $(`\
+<tr>
+    <td>${getIndex(id)}</td>
+    <td>${val.Description}<br>${val.code}</td>
+    <td>${val.Unit}</td>
+    <td>${val.Qty}</td>
+    <td>${val.UnitPrice} $</td>
+    <td>${val.TotalPrice} $</td>
+    <td>${country}</td>
+    <td>${val.machinetype}</td>
+    <td>${val.ImportQty}</td>
+    <td>${val.ImportAmount} $</td>
+    <td>${action}</td>
+</tr>`)
+                    );
+                    if (exempted) exemptedTotal += val.TotalPrice;
                 });
+
+                tables.forEach((v) => v.draw());
+                exemptMachineTotal.innerText = exemptedTotal;
             },
             error: function (res) {
                 console.log(res);

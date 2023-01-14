@@ -1,6 +1,7 @@
-<table id="{{ $id }}" class="{{ $class ?? '' }} data-table text-center table table-bordered"
+<table id="{{ $id }}"
+    class="{{ $class ?? '' }} machine data-table text-center table row-border table-bordered hover align-middle"
     width="100%">
-    <thead style="vertical-align:middle; text-align:center;">
+    <thead class="align-middle">
         <tr>
             <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
             <th><span class="eng">Item Name/HS Code</span><span class="mm">ပစ္စည်းအမည်</span></th>
@@ -24,7 +25,7 @@
     </thead>
     <tbody></tbody>
     <tfoot>
-        <tr style="">
+        <tr style="display: none;">
             <td style="border-bottom:inherit" colspan="5">Subtotal</td>
             <td style="border-bottom:inherit"></td>
             <td style="border-bottom:inherit" colspan="5"></td>
