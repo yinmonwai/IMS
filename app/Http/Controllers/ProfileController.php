@@ -38,6 +38,7 @@ use App\Models\Profile;
 use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttachDescription;
 use App\Models\ProfileAttatchment;
+use App\Models\ProfitTransfer;
 use App\Models\ProposalCapital;
 use App\Models\ProposalEmployee;
 use App\Models\ProposalEmploymentPlan;
@@ -124,6 +125,7 @@ class ProfileController extends Controller
         $landType = LandType::all();
         $ISICBtype = BusinessTypeBySector::all();
         $reinvest = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)->count();
+        $transfer = ProfitTransfer::where('user_id', Auth::user()->id)->count();
         $businessSystem = BusinessSystem::all();
         $formOfInvest = FormOfInvestment::all();
         $permitType = PermitEndorsementType::all();
@@ -172,6 +174,7 @@ class ProfileController extends Controller
             'landType',
             'ISICBtype',
             'reinvest',
+            'transfer',
             'businessSystem',
             'formOfInvest',
             'permitType',
@@ -1921,6 +1924,8 @@ class ProfileController extends Controller
         }
     }
 
+    
+
     public function fetchReinvest()
     {
         $data = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)
@@ -1937,6 +1942,62 @@ class ProfileController extends Controller
     public function deleteReinvest(Request $request)
     {
         $data = AppDetailReinvestmentAmount::find($request->id);
+        $data->delete();
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Deleted Successfully',
+        ]);
+    }
+
+    // Transfer Currency
+
+    public function createProfitTransfer(Request $request){
+
+        $validator = Validator::make($request->all(), [
+            'transferYear' => 'required|string',
+            'transferAmount' => 'required|integer',
+            'transferCurrency' => 'required|exists:currencies,id',
+            'transfereeName' => 'required',
+            'transferCountry' => 'required|exists:countries,id',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => 400,
+                'errors' => $validator->getMessageBag(),
+            ]);
+        } else {
+            ProfitTransfer::create([
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+                'transfer_year' => $request->transferYear,
+                'transfer_amount' => $request->transferAmount,
+                'currency_id'=> $request->transferCurrency,
+                'transfree_name' => $request->transfereeName,
+                'country_id' => $request->transferCountry,
+            ]);
+        }
+        return response()->json([
+            'status' => 200,
+            'message' => 'Successfully added data.',
+        ]);
+    }
+
+    public function getProfitTransfers()
+    {
+        $data = ProfitTransfer::where('profile_id', Auth::user()->profile->id)
+            ->with(['country', 'currency'])
+            ->get();
+
+            return response()->json([
+                'data' => $data,
+            ]);
+    }
+
+    public function deleteProfitTransfer(Request $request)
+    {
+       $data = ProfitTransfer::find($request->id);
         $data->delete();
 
         return response()->json([

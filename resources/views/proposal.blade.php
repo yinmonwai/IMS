@@ -2087,6 +2087,7 @@
                                     </label>
                                 </div>
                             </div>
+                            
                             <div id="reinvestDiv" class="{{ $reinvest != 0 ? '' : 'd-none' }} mt-2">
                                 <button type="button"
                                     class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
@@ -2114,6 +2115,50 @@
                                         </tr>
                                     </thead>
                                     <tbody id="reinvestTbody">
+
+                                    </tbody>
+                                </table>
+                            </div>
+                            {{-- Tranfer Currency --}}
+                            <div>
+                                <p class="text-danger">
+                                    <span class="eng">Have you transferred foreign currency?</span>
+                                    <span class="mm">နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
+                                </p>
+                                <div class="form-check form-check-inline ms-2">
+                                    <input id="tranferYes" class="form-check-input" type="radio" name="tranferCur"
+                                        value="1" {{ $transfer != 0 ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="tranferYes">
+                                        Yes
+                                    </label>
+                                </div>  
+                                <div class="form-check form-check-inline ms-2">
+                                    <input id="tranferNo" class="form-check-input" type="radio" name="tranferCur"
+                                        value="0" {{ $transfer == 0 ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="tranferNo">
+                                        No
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="transferDiv" class="mt-2">
+                                <button type="button"
+                                    class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
+                                    data-bs-toggle="modal" data-bs-target="#transferModal">
+                                    <i class="fa fa-plus-circle"></i>
+                                    <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                                </button>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</th>
+                                            <th>လွှဲပြောင်းခဲ့သည့် ပမာဏ</th>
+                                            <th>ငွေအမျိုးအစား</th>
+                                            <th>လွှဲပြောင်းလက်ခံ သူအမည်</th>
+                                            <th>လွှဲပြောင်း လက်ခံသည့် နိုင်ငံ</th>
+                                            <th>လုပ် ဆောင်ချက်</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tranferBody">
 
                                     </tbody>
                                 </table>
@@ -8325,6 +8370,62 @@
             </div>
         </div>
     </div>
+    {{-- Transfer Currency Modal --}}
+    <div id="transferModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" id="profitForm">
+                <div class="modal-header text-white" style="background-color: #00ab46;">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body row container">
+                    <div id="profitTransfererror"></div>
+                    <div class="row">
+                        <div class="col-4">
+                            <label><span class="eng">Fiscal year transferred</span><span class="mm">လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
+                            <input name="transferYear" id="transferYear" class="form-control mt-1" placeholder="၂၀၁၈-၂၀၁၉">
+                        </div>
+                        <div class="col-4">
+                            <label><span class="eng">Amount transferred</span><span
+                                    class="mm">လွှဲပြောင်းခဲ့သည့် ပမာဏ</span></label>
+                            <input name="transferAmount" id="transferAmount" class="form-control mt-1" >
+                        </div>
+                        <div class="col-4">
+                            <label><span class="eng">Currency</span><span
+                                    class="mm">ငွေကြေး</span></label>
+                            <select name="transferCurrency" id="transferCurrency" class="form-control mt-1">
+                                @foreach ($currencies as $val)
+                                    <option value="{{ $val->id }}">{{ $val->type }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-6">
+                            <label for=""> <span class="eng">Name of transferee</span> <span class="mm">လွှဲပြောင်းလက်ခံ သူအမည်</span> </label>
+                            <input type="text" name="transfereeName" id="transfereeName" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label for=""> <span class="eng">Transfer receiving country</span> <span class="mm">လွှဲပြောင်း လက်ခံသည့် နိုင်ငံ</span> </label>
+                            <select class="form-control" name="transferCountry" id="transferCountry">
+                                <option value="">Select</option>
+                                @foreach ($countries as $country)
+                                    <option value="{{ $country->id }}">
+                                        {{ $country->CountryName }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    
+                        
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success " id="saveProfitTransfer">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
     @stack('modal')
     {{-- modal end --}}
     <br>
@@ -9250,6 +9351,8 @@
     <script src="{{ asset('js/customJSFiles/profile/exportCountry.js') }}"></script>
 
     <script src="{{ asset('js/customJSFiles/profile/reinvestment.js') }}"></script>
+    {{-- Transfer Currency Js --}}
+    <script src="{{ asset('js/customJSFiles/profile/transferCurrency.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
 
     <script src="{{ asset('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
@@ -9960,5 +10063,16 @@
             })
             $('#totalUSDT2').val(totalUSDT2);
         })
+    </script>
+    <script>
+       $('input[name="tranferCur"]').click(function() {
+            var checkVal = $(this).val();
+            if (checkVal == 1) {
+                $('#transferDiv').removeClass('d-none'); 
+            }
+            if (checkVal == 0) {
+                $('#transferDiv').addClass('d-none'); 
+            }
+        });
     </script>
 @endsection

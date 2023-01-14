@@ -114,6 +114,7 @@ use App\Models\Profile;
 use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileRemark;
 use App\Models\ProfileRemarkHistory;
+use App\Models\ProfitTransfer;
 use App\Models\ProposalAmount;
 use App\Models\ProposalCapital;
 use App\Models\ProposalEmployee;
@@ -545,6 +546,7 @@ class AdminController extends Controller
         $currencies = Currency::all();
         $profile = Profile::find($id);
         $reinvest = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)->count();
+        $transfer = ProfitTransfer::where('user_id', $profile->user_id)->count();
         $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
         $constPeriod = ConstructionPeriodInformation::where('profile_id', $profile->id)->get();
         $directors = DirectorProfile::where('profile_id', $profile->id)->get();
@@ -619,7 +621,7 @@ class AdminController extends Controller
         $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
         $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
 
-        return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'businessSystem', 'reinvest', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
+        return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'businessSystem', 'reinvest','transfer', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
             'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
             'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
             'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches',

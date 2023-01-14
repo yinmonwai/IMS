@@ -719,6 +719,11 @@ Route::post('addReinvest', [App\Http\Controllers\ProfileController::class, 'addR
 Route::delete('/deleteReinvest', [App\Http\Controllers\ProfileController::class, 'deleteReinvest'])->name('proposal.deleteReinvest');
 Route::get('/fetchReinvest', [App\Http\Controllers\ProfileController::class, 'fetchReinvest'])->name('proposal.fetchReinvest');
 
+// Transfer Currency
+Route::post('createProfitTransfer',[App\Http\Controllers\ProfileController::class, 'createProfitTransfer'])->name('proposal.createProfitTransfer');
+Route::get('/getProfitTransfers', [ProfileController::class, 'getProfitTransfers'])->name('proposal.getProfitTransfers');
+Route::delete('/deleteProfitTransfer',[ProfileController::class, 'deleteProfitTransfer'])->name('proposal.deleteProfitTransfer');
+
 // land amend
 Route::get('/changeLocationofInv', [App\Http\Controllers\AmendmentController::class, 'changeLocationofInv'])->name('changeLocationofInv');
 Route::get('/showByLandtype', [App\Http\Controllers\AmendmentController::class, 'showByLandtype'])->name('showByLandtype');
