@@ -6081,36 +6081,71 @@
                                 </select>
                             </fieldset>
                         </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group totalForm">
-                                <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In
-                                        Cash</span></label>
-                                <input id="incash" class="form-control amout" name="incash">
-                            </fieldset>
+                        
+                        <div class = "row mt-3">
+                            <div class = "col-12 mt-3">
+                                <fieldset class="form-group">
+                                        <h5>
+                                            <span class="mm">အစုရှယ်ယာရှင်၏ ရင်းနှီးမြှုပ်နှံမှု ထည့်ဝင်မှု စာရင်း</span>
+                                            <span class="eng">List of shareholder's investment contributions</span>
+                                        </h5>
+                                        <hr style="color: green;"/>
+                                </fieldset>
+                            </div>
                         </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group totalForm">
-                                <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In
-                                        Kind</span></label>
-                                <input id="inkind" class="form-control amout" name="inkind">
-                            </fieldset>
+                        <div class="row mt-3">
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In
+                                            Cash</span></label>
+                                    <input id="incash" class="form-control amout" name="incash">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In
+                                            Kind</span></label>
+                                    <input id="inkind" class="form-control amout" name="inkind">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
+                                            class="eng">Loan</span></label>
+                                    <input id="loan" class="form-control amout" name="loan">
+                                </fieldset>
+                            </div>
                         </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group totalForm">
-                                <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
-                                        class="eng">Loan</span></label>
-                                <input id="loan" class="form-control amout" name="loan">
-                            </fieldset>
-                        </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group">
-                                <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံမှု</span><span
-                                        class="eng">Total</span></label>
-                                <input id="ckltotal" class="form-control total" readonly name="ckltotal">
-                            </fieldset>
-                        </div>
-                        <div class="mt-2">
-                            <p id="overText" class="float-end text-danger" style="font-size: 0.8rem;"></p>
+                        <div class="row mt-3">
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
+                                            class="eng">Total Currency</span></label>
+                                    <input id="ckltotal" class="form-control total" readonly name="ckltotal">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-2">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency
+                                        </span></label>
+                                    <select id="currency2_id" class="form-control currency mt-2" name="currency">
+                                        <option value="">Select</option>
+                                        @foreach ($currencies as $result)
+                                            <option value="{{ $result->id }}">{{ $result->type }}</option>
+                                        @endforeach
+                                    </select>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
+                                            class="eng">Total %</span></label>
+                                    <input id="totalpercent" oninput="Percentvalidate()" class="form-control total" name="totalpercent">
+                                </fieldset>
+                            </div>
+                            <div class="mt-2">
+                                <p id="overText" class="float-end text-danger" style="font-size: 0.8rem;"></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -6182,9 +6217,10 @@
                                 <input id="currency_idu" class="form-control mt-2" disabled>
                             </fieldset>
                         </div>
+                <div class="ifshare">
 
-                    </div>
                 </div>
+            </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
@@ -9777,11 +9813,19 @@
                     totalSum += parseFloat(inputValue);
                 }
             });
-            $('#ckltotal').val(totalSum + '%');
+            $('#ckltotal').val(totalSum);
             let totalValue = $('#ckltotal').val();
-            let str = totalValue.replace("%", "");
+                $('#overText').html('');
+                $('#button100').prop('disabled', false);
+        });
+    </script>
+
+<script>
+        function Percentvalidate() {
+            $('#totalpercent').val();
+            let totalValue = $('#totalpercent').val();
             let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
-            if (str > 100) {
+            if (totalValue > 100) {
                 $('#overText').html(Over100);
                 $('#button100').prop('disabled', true);
             } else {
@@ -9789,7 +9833,7 @@
                 $('#overText').html('');
                 $('#button100').prop('disabled', false);
             }
-        });
+        };
     </script>
 
     <!--  Domestic and foreign products table show hide function -->

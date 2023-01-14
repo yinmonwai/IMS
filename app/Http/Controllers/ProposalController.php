@@ -711,13 +711,15 @@ class ProposalController extends Controller
     {
         $product_types = ['product_foreign', 'product_local'];
         $is_product = array_search($request->product_type, $product_types) !== false;
-        $request->validate([
+        $rules = [
             'Description' => 'required',
-            ...($is_product ? [
-                'proposalHsCode_id' => 'required',
-                'Brand' => 'required',
-            ] : [])
-        ]);
+        ];
+        if($is_product) {
+            $rules['proposalHsCode_id'] = 'required';
+            $rules['Brand'] = 'required';
+        }
+
+        $request->validate($rules);
 
         $product = SpecificProduct::create([
             'user_id' => Auth::user()->id,

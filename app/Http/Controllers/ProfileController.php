@@ -372,7 +372,7 @@ class ProfileController extends Controller
             }else{
                 $requestCommercialDatePre = null;
             }
-            
+
             Profile::where('user_id', Auth::user()->id)
                 ->update([
                     'status' => 1,
@@ -1323,6 +1323,50 @@ class ProfileController extends Controller
 
         }
 
+        $rules = [
+            'type' => 'required',
+            'shareQty' => 'required',
+            'shareRate' => 'required',
+            'shareRatio' => 'required',
+            'shareTotal' => 'required',
+            'currency_id' => 'required',
+        ];
+        if ($request->type == 'Individual') {
+            $rules['shareHolderName'] = 'required';
+            $rules['shareNationality'] = 'required';
+            $rules['sharePassport'] = 'required';
+
+            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
+
+                $rules['currency2_id'] = 'required';
+                $rules['totalpercent'] = 'required';
+            }
+        }
+        else if ($request->type == 'Government') {
+
+            $rules['shareGovernmentName'] = 'required';
+            $rules['shareGovAddress'] = 'required';
+
+            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "")  {
+
+                $rules['currency2_id'] = 'required';
+                $rules['totalpercent'] = 'required';
+            }
+        }
+        else if ($request->type == 'Company') {
+
+            $rules['shareCompanyName'] = 'required';
+            $rules['shareCompanyRegNo'] = 'required';
+            $rules['shareCompanyRegDate'] = 'required';
+            $rules['country2'] = 'required';
+
+            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "")  {
+                $rules['currency2_id'] = 'required';
+                $rules['totalpercent'] = 'required';
+            }
+        }
+        $validator = Validator::make($request->all(), [...$rules]);
+
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
@@ -1366,6 +1410,8 @@ class ProfileController extends Controller
                 $shareholder->inkind = $request->input('inkind');
                 $shareholder->loan = $request->input('loan');
                 $shareholder->ckltotal = $request->input('ckltotal');
+                $shareholder->currency2_id = $request->input('currency2_id');
+                $shareholder->totalpercent = $request->input('totalpercent');
                 $shareholder->save();
 
                 return response()->json([
