@@ -3208,7 +3208,7 @@
                                 <tr>
                                     <td>
                                         @foreach ($service_countries as $country)
-                                            <span class="badge bg-primary">{{ $country }}</span>
+                                            <span class="badge bg-primary">{{ $country->CountryName }}</span>
                                         @endforeach
                                     </td>
                                     <td>{{ $service_foreign->first()?->export?->ExportTypeMM }}</td>
