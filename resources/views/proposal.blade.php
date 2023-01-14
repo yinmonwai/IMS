@@ -5135,143 +5135,72 @@
                         <br>
                     </div>
                     <div id="machine" class="tabcontent">
+                        <h3 class="text-center">
+                            <span class="eng">Detail Value of Machinery & Equipment</span>
+                            <span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
+                        </h3>
                         <p class="text-danger my-2 text-center">
                             <span class="eng">** Enter the machine list which are from the current proposal</span>
                             <span class="mm">** ယခုလက်ရှိ အဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</span>
                         </p>
-                        <label style="font-weight: bold;">
-                            <span class="eng">Detail Value of Machinery & Equipment</span>
-                            <span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
-                        </label><br>
                         <!-- <div class="valueValidate mt-2 mb-2">
                             <input class="form-control w-25">
                         </div> -->
-                        <label class="text-secondary">
+                        <h4 class="text-secondary">
                             <span class="eng">Foreign Purchase</span>
                             <span class="mm">ပြည်ပဝယ်ယူမှု</span>
-                        </label><br>
-                        <label class="text-secondary">
+                        </h4>
+                        <h5 class="text-secondary">
                             <span class="eng">List of machines and equipment to be imported under tax exemption and
                                 relief</span>
                             <span class="mm">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
                                 စက်ကိရိယာများစာရင်း</span>
-                        </label><br>
+                        </h5>
                         <button id="table1" type="button"
                             class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                             data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
-                        <table id="myTable1" class="table-bordered hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr>
-                                    <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                                    <th><span class="eng">Item Name/HS Code</span><span
-                                            class="mm">ပစ္စည်းအမည်</span></th>
-                                    <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
-                                    <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
-                                    <th><span class="eng">Unit Price in USD</span><span class="mm">
-                                            တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
-                                    <th><span class="eng">Total Amount</span><span class="mm">
-                                            စုစုပေါင်းတန်ဖိုး</span></th>
-                                    <th><span class="eng">Country of Origin</span><span class="mm">
-                                            တင်သွင်းသည့်နိုင်ငံ</span></th>
-                                    <th><span class="eng">Machine Type</span><span class="mm">
-                                            စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Imported Qty</span><span class="mm">
-                                            တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Imported Amount</span><span class="mm">
-                                            တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
-                                </tr>
-                            </thead>
-                            <tbody id="taxExemptMachine"></tbody>
-
-                        </table>
-                        <br>
-                        <label class="text-secondary"><span class="eng">Foreign Purchase</span><span
-                                class="mm">ပြည်ပဝယ်ယူမှု</span></label><br>
-                        <label class="text-secondary"><span class="eng">List of machines and equipment to be imported
+                        @foreach ($machine_types as $type)
+                            <section class="mt-3">
+                                <h5 class="text-center">{{ $type->name }}</h5>
+                                @include('proposal.machine-table', ['id' => 'exempt-machine-' . $type->id, 'class' => 'exempted'])
+                            </section>
+                        @endforeach
+                        <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
+                            <span class="eng">Exempted Machines Total</span><span class="mm">စုစုပေါင်းတန်ဖိုး(အခွန်ကင်းလွတ်)</span> - <span
+                                id="exemptMachineTotal"></span> $
+                        </span>
+                        <hr/>
+                        <h4 class="text-secondary"><span class="eng">Foreign Purchase</span><span
+                                class="mm">ပြည်ပဝယ်ယူမှု</span></h4>
+                        <h5 class="text-secondary"><span class="eng">List of machines and equipment to be imported
                                 with tax </span><span class="mm">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
-                                စက်ကိရိယာများစာရင်း </span></label><br>
+                                စက်ကိရိယာများစာရင်း </span></h5>
                         <button id="table2" type="button"
                             class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                             data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
-                        <table id="myTable2" class="table-bordered hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr>
-                                    <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                                    <th><span class="eng">Item Name/HS Code</span><span
-                                            class="mm">ပစ္စည်းအမည်</span></th>
-                                    <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
-                                    <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
-                                    <th><span class="eng">Unit Price in USD</span><span class="mm">
-                                            တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
-                                    <th><span class="eng">Total Amount</span><span class="mm">
-                                            စုစုပေါင်းတန်ဖိုး</span></th>
-                                    <th><span class="eng">Country of Origin</span><span class="mm">
-                                            တင်သွင်းသည့်နိုင်ငံ</span></th>
-                                    <th><span class="eng">Machine Type</span><span class="mm">
-                                            စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Imported Qty</span><span class="mm">
-                                            တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Imported Amount</span><span class="mm">
-                                            တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
-                                </tr>
-                            </thead>
-                            <tbody id="taxMachine"></tbody>
-
-                        </table>
-                        <br>
-                        <label class="text-secondary"><span class="eng">Local Purchase</span><span
-                                class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br>
+                        @include('proposal.machine-table', ['id' => 'myTable2', 'bid' => 'taxMachine'])
+                        <hr/>
+                        <h4 class="text-secondary"><span class="eng">Local Purchase</span><span
+                                class="mm">ပြည်တွင်းဝယ်ယူမှု</span></h4>
                         <button id="table3" type="button"
                             class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                             data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
-                        <table id="myTable3" class="table-bordered hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr>
-                                    <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                                    <th><span class="eng">Item Name/HS Code</span><span
-                                            class="mm">ပစ္စည်းအမည်</span></th>
-                                    <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
-                                    <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
-                                    <th><span class="eng">Unit Price in USD</span><span class="mm">
-                                            တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
-                                    <th><span class="eng">Total Amount</span><span class="mm">
-                                            စုစုပေါင်းတန်ဖိုး</span></th>
-                                    <th><span class="eng">Country of Origin</span><span class="mm">
-                                            တင်သွင်းသည့်နိုင်ငံ</span></th>
-                                    <th><span class="eng">Machine Type</span><span class="mm">
-                                            စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Imported Qty</span><span class="mm">
-                                            တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Imported Amount</span><span class="mm">
-                                            တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
-                                </tr>
-                            </thead>
-                            <tbody id="localMachine"></tbody>
+                        @include('proposal.machine-table', ['id' => 'myTable3', 'bid' => 'localMachine'])
 
-                        </table>
-                        <br>
+                        {{-- <br>
                         <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
                             <span class="eng">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
                                 id="machineTotal"></span> $
-                        </span>
+                        </span> --}}
                     </div>
                     {{-- Raw Proposal --}}
                     <div id="raw" class="tabcontent">
@@ -5437,7 +5366,7 @@
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body row container">
+                <form class="modal-body row container">
                     <input id="table_id" type="hidden" name="">
                     <input id="id" type="hidden" name="id">
                     <input id="fcode" type="hidden">
@@ -5534,9 +5463,9 @@
                                 </span></label>
                             <select class="form-control machineType_id" name="machineType_id" required>
                                 <option value="">Select</option>
-                                <option class="machineType1" value="1" selected>စက်ပစ္စည်း/လုပ်ငန်းသုံးပစ္စည်း
-                                </option>
-                                <option class="machineType2" value="2">ဆောက်လုပ်ရေးသုံးပစ္စည်း</option>
+                                @foreach ($machine_types as $type)
+                                    <option value="{{ $type->id }}">{{ $type->name }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div id="importCtryContainer" class="col-md-6">
@@ -5587,7 +5516,7 @@
                                 step="any" readonly>
                         </div>
                     </div>
-                </div>
+                </form>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="button" class="btn btn-success btnSave">Save</button>
@@ -8267,7 +8196,7 @@
                                 value="0" checked>
                             <label class="form-check-label" for="taxNo"> No </label>
                         </div>
-            
+
                     </div>
                     {{-- <div class="row mt-3 d-none" id="taxExemptDiv">
                         <div class="col-4">
@@ -8762,7 +8691,7 @@
 
             var deletedItemMMKValue = childItem.childNodes[3].children[0].value;
             var deletedItemUSDValue = childItem.childNodes[5].children[0].value;
-            
+
             var actualTotalMMK = totalMMK - deletedItemMMKValue;
             var actualTotalUSD = totalUSD - deletedItemUSDValue;
 

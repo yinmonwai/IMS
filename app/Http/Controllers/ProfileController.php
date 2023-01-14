@@ -28,6 +28,7 @@ use App\Models\JointCompany;
 use App\Models\LandType;
 use App\Models\LoanInformation;
 use App\Models\LoanType;
+use App\Models\MachineType;
 use App\Models\Nationality;
 use App\Models\OtherProposalCapital;
 use App\Models\OwnerType;
@@ -155,6 +156,7 @@ class ProfileController extends Controller
         $SECountryId = $profile->service_countries->map->id;
 
         $work_permit_durations = WorkPermitDuration::all();
+        $machine_types = MachineType::all();
 
         return view('proposal', compact(
             'region',
@@ -191,7 +193,8 @@ class ProfileController extends Controller
             'productExportType',
             'serviceExportType',
             'PECountryId',
-            'SECountryId'
+            'SECountryId',
+            'machine_types',
         ));
     }
 
@@ -1253,7 +1256,7 @@ class ProfileController extends Controller
                 'shareNationality' => 'required',
                 'sharePassport' => 'required',
             ]);
-            
+
         }
         elseif ($request->type == 'Government') {
             $validator = Validator::make($request->all(), [
@@ -1266,7 +1269,7 @@ class ProfileController extends Controller
                 'shareGovernmentName' => 'required',
                 'shareGovAddress' => 'required',
             ]);
-            
+
         }
         elseif ($request->type == 'Company') {
             $validator = Validator::make($request->all(), [
@@ -1280,9 +1283,9 @@ class ProfileController extends Controller
                 'shareCompanyRegNo' => 'required',
                 'shareCompanyRegDate' => 'required',
             ]);
-            
+
         }
-       
+
         // dd($request);
         if ($validator->fails()) {
             return response()->json([

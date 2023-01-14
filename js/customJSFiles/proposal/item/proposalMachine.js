@@ -1,10 +1,15 @@
 $(document).ready(function () {
-    var token = "";
-    var modal = $("#MachineModal");
-    btnSave = $(".btnSave");
-    btnUpdate = $(".btnUpdate");
+    const modal = $("#MachineModal");
+    const btnSave = $(".btnSave").hide();
+    const btnUpdate = $(".btnUpdate").hide();
 
-    getMachine();
+    modal.on("hidden.bs.modal", () => {
+        modal.find("form").get(0).reset();
+        modal.find("form select").trigger("change");
+        modal.find("#errorMachine").empty();
+        btnSave.hide();
+        btnUpdate.hide();
+    });
 
     $(".currency_id").change(function () {
         if ($(".currency_id").val() == 2) {
@@ -50,78 +55,29 @@ $(document).ready(function () {
     // pass data to controller by click btn add (1- machine with taxexempted/ 2- machine with tax, etc)
     $("#table1").click(function () {
         // foreign purchase (tax exempt)
-        modal.find("input").val(""); // reset form
-        $(".first_hsCode_id").prop("disabled", true);
-        $(".sec_hsCode_id").prop("disabled", true);
-        $(".exchangeRate").prop("disabled", true);
-        $("#errorMachine").empty();
-        $("#errorMachine").removeClass("alert alert-danger");
-        $(".machineType_id").val("");
-        $(".country_id").val("");
-        $('#hscodeid').val("").trigger('change');
-        $('#secondhscodeid').val("").trigger('change');
-        // remove the previous selected ones
-        for (let child of document.getElementById("importCountries").children) {
-            child.removeAttribute("selected");
-        }
-        document.getElementById("importCountries").loadOptions();
-        $("#countryDiv").removeClass("d-none"); // foreign purchase show country
         modal.find(".modal-title-machine").text("Add New Machine Information");
+        $("#countryDiv").show(); // foreign purchase show country
         $("#table_id").val(1);
         btnSave.show();
-        btnUpdate.hide();
     });
     $("#table2").click(function () {
         // foreign purchase (tax)
-        modal.find("input").val(""); // reset form
-        $(".first_hsCode_id").prop("disabled", true);
-        $(".sec_hsCode_id").prop("disabled", true);
-        $(".exchangeRate").prop("disabled", true);
-        $("#errorMachine").empty();
-        $("#errorMachine").removeClass("alert alert-danger");
-        $(".machineType_id").val("");
-        $(".country_id").val("");
-        $('#hscodeid').val("").trigger('change');
-        $('#secondhscodeid').val("").trigger('change');
-        // remove the previous selected ones
-        for (let child of document.getElementById("importCountries").children) {
-            child.removeAttribute("selected");
-        }
-        document.getElementById("importCountries").loadOptions();
-        $("#countryDiv").removeClass("d-none"); // foreign purchase show country
         modal.find(".modal-title-machine").text("Add New Machine Information");
+        $("#countryDiv").show(); // foreign purchase show country
         $("#table_id").val(2);
         btnSave.show();
-        btnUpdate.hide();
     });
     $("#table3").click(function () {
         // local purchase
-        modal.find("input").val(""); // reset form
-        $(".first_hsCode_id").prop("disabled", true);
-        $(".sec_hsCode_id").prop("disabled", true);
-        $(".exchangeRate").prop("disabled", true);
-        $("#errorMachine").empty();
-        $("#errorMachine").removeClass("alert alert-danger");
-        $(".machineType_id").val("");
-        $(".country_id").val("");
-        $('#hscodeid').val("").trigger('change');
-        $('#secondhscodeid').val("").trigger('change');
-        // remove the previous selected ones
-        for (let child of document.getElementById("importCountries").children) {
-            child.removeAttribute("selected");
-        }
-        document.getElementById("importCountries").loadOptions();
-        $("#countryDiv").addClass("d-none"); // local purchase hide country
         modal.find(".modal-title-machine").text("Add New Machine Information");
+        $("#countryDiv").hide(); // local purchase hide country
         $("#table_id").val(3);
         btnSave.show();
-        btnUpdate.hide();
     });
-    //console.log($(".totalPrice").val());
 
     // insert machine to db
     $(".btnSave").click(function (e) {
-        $(".btnSave").attr("disabled", true);
+        $(".btnSave").prop("disabled", true);
         e.preventDefault();
         let countries = $(".country_id  :selected");
         let countries_id = [];
@@ -156,17 +112,18 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (response) {
-                $(".btnSave").attr("disabled", null);
+                $(".btnSave").prop("disabled", false);
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">'
-                    $.each(response.errors, (key, error) => value += '<li>'+error+'</li>')
-                    value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
-                    $('#errorMachine').html(value);
+                    let value = '<ul class="alert alert-danger">';
+                    $.each(
+                        response.errors,
+                        (key, error) => (value += "<li>" + error + "</li>")
+                    );
+                    value +=
+                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                    $("#errorMachine").html(value);
                 } else if (response.success) {
                     $("#errorMachine").html("");
-                    $("#myTable1").DataTable().clear();
-                    $("#myTable2").DataTable().clear();
-                    $("#myTable3").DataTable().clear();
                     alert(response.message);
                     getMachine();
                     modal.modal("hide");
@@ -175,49 +132,33 @@ $(document).ready(function () {
                 }
             },
             error: function (error) {
-                $(".btnSave").attr("disabled", null);
+                $(".btnSave").prop("disabled", false);
                 console.log(error);
             },
         });
     });
 
     $(document).on("click", ".editMachineBtn", function () {
-        $("#errorMachine").empty();
-        $("#errorMachine").removeClass("alert alert-danger");
-        btnSave.hide();
-        btnUpdate.show();
-
-        $(".hsCode_id option").removeAttr("selected");
-        // $('.country_id option').removeAttr('selected');
-        $(".currency_id option").removeAttr("selected");
-        $(".machineType_id").val();
-        $(".machineType_id option").removeAttr("selected");
-
         modal.find(".modal-title-machine").text("Update Machine Information");
-
-        $(".first_hsCode_id").removeAttr("disabled");
-        $(".sec_hsCode_id").removeAttr("disabled");
-
-        var table_id = $(this).data("table_id");
-        //console.log(table_id);
+        btnUpdate.show();
 
         $.ajax({
             url: editMachine,
             dataType: "json",
             data: { id: $(this).val() },
             success: function (res) {
-                if (res.data.currency_id == 2) {
+                const item = res.data;
+                if (item.currency_id == 2) {
                     $(".exchangeRate").removeAttr("disabled");
                 }
 
                 console.log("this is res data ", res);
 
-                var firstCode = res.data.firstHsCode_id;
-                var hscode = res.data.hsCode_id;
+                var firstCode = item.firstHsCode_id;
                 $.ajax({
                     type: "GET",
                     url: get_firstHsCode,
-                    data: { code_id: res.data.proposalHsCode_id },
+                    data: { code_id: item.proposalHsCode_id },
                     success: function (res) {
                         $(".first_hsCode_id").removeAttr("disabled");
                         $(".first_hsCode_id").empty();
@@ -251,90 +192,40 @@ $(document).ready(function () {
                     },
                 });
 
-                // $.ajax({
-                //     type: "GET",
-                //     url: get_secHsCode,
-                //     data : { "code_id" : res.data.firstHsCode_id },
-                //     success:function(res){
-                //         $(".sec_hsCode_id").removeAttr('disabled');
-                //         $(".sec_hsCode_id").empty();
-                //         $.each(res,function(key,value){
-                //             if(value.id == hscode){
-                //                 $(".sec_hsCode_id").append('<option selected class="scode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
-                //             }else{
-                //                 $(".sec_hsCode_id").append('<option class="scode'+value.id+'" value="'+value.id+'">'+value.code+'|'+value.name+'</option>');
-                //             }
-                //         });
-                //     }
-                // });
-
-                if (res.data.itemType_id == 0) {
-                    $("#countryDiv").addClass("d-none"); // local purchase hide country
+                if (item.itemType_id == 0) {
+                    $("#countryDiv").hide(); // local purchase hide country
                 } else {
-                    $("#countryDiv").removeClass("d-none"); // show purchase hide country
+                    $("#countryDiv").show(); // show purchase hide country
                 }
 
-                var countriesArr2 = res.data.countries_id.split(",");
-                let country = "-";
-                if (countriesArr2) {
-                    $.each(countriesArr2, function (index, val1) {
-                        if (index != countriesArr2.length - 1) {
-                            country =
-                                country +
-                                $("#importCountry" + val1 + "").text() +
-                                ", ";
-                        } else {
-                            country =
-                                country +
-                                $("#importCountry" + val1 + "").text();
-                        }
-                    });
-                }
-
-                // remove the previous selected ones
-                for (let child of document.getElementById("importCountries")
-                    .children) {
-                    child.removeAttribute("selected");
-                }
-
-                // select the new ones
-                $.each(countriesArr2, function (index, val2) {
-                    document
-                        .getElementById(`importCountry${val2}`)
-                        .setAttribute("selected", "");
-                });
-
-                document.getElementById("importCountries").loadOptions();
+                item.countries_id
+                    .split(",")
+                    .forEach((v) =>
+                        $(`#importCountry${v}`).prop("selected", true)
+                    );
+                importCountries.loadOptions();
 
                 // $('.filter-option-inner-inner').empty();
-                modal.find(".modal-body #id").val(res.data.id);
+                modal.find(".modal-body #id").val(item.id);
+                modal.find(".modal-body .description").val(item.Description);
                 modal
-                    .find(".modal-body .description")
-                    .val(res.data.Description);
+                    .find(".code" + item.proposalHsCode_id)
+                    .prop("selected", true);
+                modal.find(".modal-body .unitPrice").val(item.UnitPrice);
                 modal
-                    .find(".code" + res.data.proposalHsCode_id)
-                    .attr("selected", true);
-                modal.find(".modal-body .unitPrice").val(res.data.UnitPrice);
+                    .find(".modal-body .currency" + item.currency_id)
+                    .prop("selected", true);
+                modal.find(".modal-body .exchangeRate").val(item.ExchangeRate);
+                modal.find(".modal-body .unit").val(item.Unit);
+                modal.find(".modal-body .qty").val(item.Qty);
+                modal.find(".modal-body .totalPrice").val(item.TotalPrice);
                 modal
-                    .find(".modal-body .currency" + res.data.currency_id)
-                    .attr("selected", true);
-                modal
-                    .find(".modal-body .exchangeRate")
-                    .val(res.data.ExchangeRate);
-                modal.find(".modal-body .unit").val(res.data.Unit);
-                modal.find(".modal-body .qty").val(res.data.Qty);
-                modal.find(".modal-body .totalPrice").val(res.data.TotalPrice);
-                modal
-                    .find(".modal-body .machineType" + res.data.machineType_id)
-                    .attr("selected", true);
-                // modal.find('.modal-body .country_id').attr('selected', true);
-
-                // modal.find('.modal-body .country'+res.data.country_id).attr('selected', true);
-                modal.find(".modal-body .importQty").val(res.data.ImportQty);
-                modal
-                    .find(".modal-body .importPrice")
-                    .val(res.data.ImportPrice);
-                modal.find(".modal-body .importAmt").val(res.data.ImportAmount);
+                    .find(`.modal-body .machineType_id`)
+                    .val(item.machineType_id);
+                modal.find(".modal-body .importQty").val(item.ImportQty);
+                modal.find(".modal-body .importPrice").val(item.ImportPrice);
+                modal.find(".modal-body .importAmt").val(item.ImportAmount);
+                modal.find("form select, input").trigger("change");
                 modal.modal("show");
             },
             error: function (res) {
@@ -385,10 +276,6 @@ $(document).ready(function () {
                         );
                     });
                 } else if (response.success) {
-                    // console.log('Hello updated')
-                    $("#myTable1").DataTable().clear();
-                    $("#myTable2").DataTable().clear();
-                    $("#myTable3").DataTable().clear();
                     alert(response.message);
                     getMachine();
                     modal.modal("hide");
@@ -419,10 +306,6 @@ $(document).ready(function () {
 
                 success: function (response) {
                     console.log("Deleted");
-                    $("#myTable1").DataTable().clear();
-                    $("#myTable2").DataTable().clear();
-                    $("#myTable3").DataTable().clear();
-                    alert(response.message);
                     getMachine();
                     modal.modal("hide");
                 },
@@ -493,21 +376,56 @@ $(document).ready(function () {
         }
     });
 
+    const exemptMachine = "#exempt-machine-";
+    const exemptMachines = [];
+    const tables = new Map(
+        [
+            "#myTable2",
+            "#myTable3",
+            ...[1, 2, 3].map((v) => exemptMachine + v),
+        ].map((id) => {
+            return [
+                id,
+                $(id).DataTable({
+                    footerCallback: function (row, data) {
+                        if (!data.length) {
+                            $(row).hide();
+                            return;
+                        }
+                        $(row).show();
+                        const subtotal = data.reduce(
+                            (p, c) => p + (parseInt(c[5]) ?? 0),
+                            0
+                        );
+                        id.startsWith(exemptMachine) &&
+                            exemptMachines.push(subtotal);
+                        exemptMachineTotal.innerText = exemptMachines.reduce(
+                            (p, c) => p + c
+                        );
+                        $(this.DataTable().column(5).footer()).html(
+                            subtotal + " $"
+                        );
+                    },
+                }),
+            ];
+        })
+    );
+    getMachine();
+
     function getMachine() {
+        exemptMachines.length = 0;
         $.ajax({
             url: fetchMachine,
             type: "GET",
             dataType: "json",
             success: function (res) {
                 // console.log("hello machine", res);
-                $("#taxExemptMachine").empty();
-                $("#taxMachine").empty();
-                $("#localMachine").empty();
-                var total = 0;
-                var i = 1;
-                var j = 1;
-                var k = 1;
-                let profileStatus = res.profile[0].status;
+                tables.forEach((v) => v.clear().draw());
+                var total = 0,
+                    idx = {},
+                    getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
+                const cleared = [];
+
                 $.each(res.data, function (key, val) {
                     let country = "";
                     if (val.countries_id != null) {
@@ -528,281 +446,37 @@ $(document).ready(function () {
                     } else {
                         country = "-";
                     }
-                    // foreign machine tax exempt
-                    if (val.itemType_id == 1 && val.IsTaxExempted == 1) {
-                        var table = $("#myTable1").DataTable();
-                        var row = "";
-                        if (profileStatus == 2) {
-                            row +=
-                                "<tr>\
-                        <td>" +
-                                i++ +
-                                "</td>\
-                        <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                        <td>" +
-                                val.Unit +
-                                "</td>\
-                        <td>" +
-                                val.Qty +
-                                "</td>\
-                        <td>" +
-                                val.UnitPrice +
-                                " $</td>\
-                        <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                        <td>" +
-                                country +
-                                "</td>\
-                        <td>" +
-                                val.machinetype +
-                                "</td>\
-                        <td>" +
-                                val.ImportQty +
-                                "</td>\
-                        <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                        <td class="d-none"><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="' +
-                                val.id +
-                                '"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        } else {
-                            row +=
-                                "<tr>\
-                        <td>" +
-                                i++ +
-                                "</td>\
-                        <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                        <td>" +
-                                val.Unit +
-                                "</td>\
-                        <td>" +
-                                val.Qty +
-                                "</td>\
-                        <td>" +
-                                val.UnitPrice +
-                                " $</td>\
-                        <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                        <td>" +
-                                country +
-                                "</td>\
-                        <td>" +
-                                val.machinetype +
-                                "</td>\
-                        <td>" +
-                                val.ImportQty +
-                                "</td>\
-                        <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                        <td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="' +
-                                val.id +
-                                '"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        }
-                        table.row.add($(row)).draw();
-                        total += val.TotalPrice;
-                    } // foreign machien tax
-                    if (val.itemType_id == 1 && val.IsTaxExempted == 0) {
-                        var table = $("#myTable2").DataTable();
-                        var row = "";
-                        if (profileStatus == 2) {
-                            row +=
-                                "<tr>\
-                        <td>" +
-                                j++ +
-                                "</td>\
-                        <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                        <td>" +
-                                val.Unit +
-                                "</td>\
-                        <td>" +
-                                val.Qty +
-                                "</td>\
-                        <td>" +
-                                val.UnitPrice +
-                                " $</td>\
-                        <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                        <td>" +
-                                country +
-                                "</td>\
-                        <td>" +
-                                val.machinetype +
-                                "</td>\
-                        <td>" +
-                                val.ImportQty +
-                                "</td>\
-                        <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                        <td class="d-none"><button class="btn btn-warning btn-sm editMachineBtn d-none" id="gg" type="button" value="' +
-                                val.id +
-                                '"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                        <button class="btn btn-danger btn-sm deleteMachineBtn d-none" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        } else {
-                            row +=
-                                "<tr>\
-                        <td>" +
-                                j++ +
-                                "</td>\
-                        <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                        <td>" +
-                                val.Unit +
-                                "</td>\
-                        <td>" +
-                                val.Qty +
-                                "</td>\
-                        <td>" +
-                                val.UnitPrice +
-                                " $</td>\
-                        <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                        <td>" +
-                                country +
-                                "</td>\
-                        <td>" +
-                                val.machinetype +
-                                "</td>\
-                        <td>" +
-                                val.ImportQty +
-                                "</td>\
-                        <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                        <td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="' +
-                                val.id +
-                                '"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        }
-                        table.row.add($(row)).draw();
-                        total += val.TotalPrice;
-                    }
-                    if (val.itemType_id == 2) {
-                        // local machine
-                        var table = $("#myTable3").DataTable();
-                        var row = "";
-                        if (profileStatus == 2) {
-                            row +=
-                                "<tr>\
-                        <td>" +
-                                k++ +
-                                "</td>\
-                        <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                        <td>" +
-                                val.Unit +
-                                "</td>\
-                        <td>" +
-                                val.Qty +
-                                "</td>\
-                        <td>" +
-                                val.UnitPrice +
-                                " $</td>\
-                        <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                        <td>" +
-                                country +
-                                "</td>\
-                        <td>" +
-                                val.machinetype +
-                                "</td>\
-                        <td>" +
-                                val.ImportQty +
-                                "</td>\
-                        <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                        <td class="d-none"><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="' +
-                                val.id +
-                                '"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        } else {
-                            row +=
-                                "<tr>\
-                        <td>" +
-                                k++ +
-                                "</td>\
-                        <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                        <td>" +
-                                val.Unit +
-                                "</td>\
-                        <td>" +
-                                val.Qty +
-                                "</td>\
-                        <td>" +
-                                val.UnitPrice +
-                                " $</td>\
-                        <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                        <td>" +
-                                country +
-                                "</td>\
-                        <td>" +
-                                val.machinetype +
-                                "</td>\
-                        <td>" +
-                                val.ImportQty +
-                                "</td>\
-                        <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                        <td><button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="' +
-                                val.id +
-                                '"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button>\
-                        <button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        }
-                        table.row.add($(row)).draw();
-                        total += val.TotalPrice;
-                    }
+
+                    const action =
+                        res.profile.status == 2
+                            ? ""
+                            : `<button class="btn btn-warning btn-sm editMachineBtn" id="gg" type="button" value="${val.id}"  onclick="showMachineCountry()"><i class="fas fa-edit"></i></button><button class="btn btn-danger btn-sm deleteMachineBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>`;
+                    const id =
+                        val.itemType_id == 1
+                            ? val.IsTaxExempted == 1
+                                ? "#exempt-machine-" + val.machineType_id
+                                : "#myTable2"
+                            : "#myTable3";
+                    var datatable = tables.get(id);
+
+                    datatable.row
+                        .add(
+                            $(`<tr>
+                    <td>${getIndex(id)}</td>
+                    <td>${val.Description}<br>${val.code}</td>
+                    <td>${val.Unit}</td>
+                    <td>${val.Qty}</td>
+                    <td>${val.UnitPrice} $</td>
+                    <td>${val.TotalPrice} $</td>
+                    <td>${country}</td>
+                    <td>${val.machinetype}</td>
+                    <td>${val.ImportQty}</td>
+                    <td>${val.ImportAmount} $</td>
+                    <td>${action}</td>
+            </tr>`)
+                        )
+                        .draw();
+                    total += val.TotalPrice;
                     $("#machineTotal").text(total);
                 });
             },

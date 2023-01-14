@@ -147,13 +147,13 @@ class ProposalController extends Controller
         $validator = Validator::make($request->all(), [
             'description' => 'required',
             'proposalHsCode_id' => 'required',
-            'firstHsCode_id' => 'required',
+            // 'firstHsCode_id' => 'required',
             // 'hsCode_id' => 'required',
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',
             'machineType_id' => 'required',
-            'country_id' => 'required',
+            'country_id' => 3 == $request->tableNo ? '' : 'required',
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -174,22 +174,6 @@ class ProposalController extends Controller
             $MEcountry = $request->input('country_id');
             $MEcountry = implode(',', $MEcountry);
         }
-
-        // return response()->json([
-        //     'status' => 400,
-        //     "country" =>  $request->input('country_id')
-        // ]);
-        // foreach ($Pcountry as $key => $value) {
-        //     ExportCountry::create([
-        //         'country_id' => $value,
-        //         'user_id' => auth()->user()->id,
-        //         'profile_id' => auth()->user()->profile->id
-        //     ]);
-        // }
-        // return response()->json([
-        //     'status' => 400,
-        //     "country" =>  $MEcountry
-        // ]);
 
         // machine with taxexempted
         if (1 == $request->tableNo) {
@@ -321,7 +305,7 @@ class ProposalController extends Controller
         }
         // local machine
         elseif (3 == $request->tableNo) {
-            ApprovedProposalMachine::create([
+            $a = ApprovedProposalMachine::create([
                 'user_id' => Auth::user()->id,
                 'profile_id' => Auth::user()->profile->id,
                 'Description' => $request->description,
@@ -370,35 +354,35 @@ class ProposalController extends Controller
             // ->join('countries', 'am.country_id', '=', 'countries.id')
             // ->leftjoin('sec_hs_code_gps', 'am.hsCode_id', '=', 'sec_hs_code_gps.id')
             // ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
-            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-            ->join('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'am.firstHsCode_id')
-            ->join('item_types', 'item_types.id', '=', 'am.itemType_id')
+            ->leftjoin('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->leftjoin('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'am.firstHsCode_id')
+            ->leftjoin('item_types', 'item_types.id', '=', 'am.itemType_id')
             ->leftjoin('machine_types', 'machine_types.id', '=', 'am.machineType_id')
             ->select('am.*', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'machine_types.name as machinetype')
             ->where('user_id', Auth::user()->id)
             ->get();
-        $profile = Profile::where('user_id', Auth::user()->id)->get();
-        $countries = Country::all();
 
         return response()->json([
             'data' => $machines,
-            'countries' => $countries,
-            'profile' => $profile,
+            'countries' => Country::all(),
+            'profile' => Profile::where('user_id', Auth::user()->id)->first(),
         ]);
     }
 
     // update proposal machine
     public function updateProposalMachine(Request $request)
     {
+        $machine = ApprovedProposalMachine::find($request->id);
+
         $validator = Validator::make($request->all(), [
             'description' => 'required',
             'proposalHsCode_id' => 'required',
-            'firstHsCode_id' => 'required',
-            'hsCode_id' => 'required',
+            // 'firstHsCode_id' => 'required',
+            // 'hsCode_id' => 'required',
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',
-            'country_id' => 'required',
+            'country_id' => $machine->itemType_id === 2 ? '' : 'required',
         ]);
 
         if ($validator->fails()) {
@@ -415,7 +399,6 @@ class ProposalController extends Controller
             $price = 0;
             $amount = 0;
         }
-        $machine = ApprovedProposalMachine::find($request->id);
 
         if (1 == $machine->IsTaxExempted) { // pre-added machine with invoice tax exempt app id
             $appType_id = 4;
