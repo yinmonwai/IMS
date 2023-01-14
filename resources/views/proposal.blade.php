@@ -304,10 +304,9 @@
                     <div class="row mt-3">
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိ့ပါသလား? </span><span class="eng">Commercial Date </span> 
-                                    <input type="radio" class="form-check-input ml-3" name="commercialChecked" value="1" {{ $profile->commercialChecked == '1'? 'checked':'' }}><span class="text-dark"> Yes</span>
-                                    <input type="radio" class="form-check-input" name="commercialChecked" value="2" {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark"> No</span>
-                                </label>
+                                <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိ့ပါသလား? </span><span class="eng">Commercial Date </span></label>
+                                <label><input type="radio" class="form-check-input ml-3" name="commercialChecked" value="1" {{ $profile->commercialChecked == '1'? 'checked':'' }}><span class="text-dark"> Yes</span></label>
+                                <label><input type="radio" class="form-check-input" name="commercialChecked" value="2" {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark"> No</span></label>
                                 <div class="row mt-2" id="commercialDT">
                                     <div class="col-4">
                                         <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ :</span><span class="eng">Commercia Date :</span></label>
@@ -9926,7 +9925,7 @@
                 $('#commercialDT').hide(500);
             }
         });
-        ($("input[name='commercialChecked']")).click(function () { 
+        ($("input[name='commercialChecked']")).click(function () {
             if ( $(this).val() == 1) {
                 $('#commercialDT').show(500);
                 $('#commercialDT2').hide(500);
@@ -9935,7 +9934,7 @@
             if($(this).val() == 2) {
                 $('#commercialDT').hide(500);
                 $('#commercialDT2').show(500);
-            }          
+            }
         });
     </script>
 @endsection
