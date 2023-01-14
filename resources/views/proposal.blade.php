@@ -4934,8 +4934,8 @@
                                                 <span class="mm">{{ $attch->nameMM }}</span>
                                                 <span class="eng">{{ $attch->name }}</span>
                                             </label>
-                                            <input id="attch_name_need" type="file" accept="application/pdf" class="form-control mt-2"
-                                            name="{{ $attch->tag_name }}">
+                                            <input type="file" accept="application/pdf" class="form-control mt-2"
+                                                name="{{ $attch->tag_name }}">
                                         </fieldset>
                                     </div>
                                 @endforeach
