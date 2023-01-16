@@ -73,6 +73,13 @@ $(document).ready(function () {
         }
     });
 
+    const modal = $(foreignCapital_info);
+    const errors = modal.find(".errors")
+
+    modal.on('hidden.bs.modal', () => {
+        errors.empty()
+        modal.find('form').get(0).reset()
+    })
     // foreign capital brought period add
     $(document).on("submit", "#addForeignCapitalBrought", function (e) {
         $("#foreignCapitalButton").attr("disabled", true);
@@ -93,18 +100,15 @@ $(document).ready(function () {
             success: function (response) {
                 $("#foreignCapitalButton").attr("disabled", null);
                 if (response.status == 400) {
-                    $("#errorCapitalBrought").html("");
-                    $("#errorCapitalBrought").addClass("alert alert-danger");
+                    const ul = errors
+                        .html('<ul class="alert alert-danger alert-dismissible"><button type="button" class="btn-close" data-dismiss="alert" /></ul>')
+                        .find("ul");
+
                     $.each(response.errors, function (key, err_values) {
-                        $("#errorCapitalBrought").append(
-                            "<li>" +
-                                err_values +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
-                        );
+                        ul.append("<li>" + err_values + "</li>");
                     });
                 } else {
-                    $("#errorCapitalBrought").html("");
-                    $("#errorCapitalBrought").removeClass("alert alert-danger");
+                    errors.empty()
                     $("#foreignCapital_info").modal("hide");
                     fetchForeignCapital();
                     alert(response.message);

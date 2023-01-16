@@ -6514,89 +6514,8 @@
         </div>
     </div>
 
-    {{-- foreign capital brought information --}}
-    <div id="foreignCapital_info" class="modal fade" tabindex="-1" role="dialog"
-        aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 id="exampleModalLabel" class="modal-title"><span class="mm">
-                            နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ</span>
-                        <span class="eng">Period for foreign capital to be brought Information</span>
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form id="addForeignCapitalBrought" method="POST" enctype="multipart/form-data">
-                    <div class="modal-body">
-                        <ul id="errorCapitalBrought"></ul>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <label><span
-                                        class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်
-                                    </span><span class="eng">Information of foreign capital to be brought </span>
-                                </label>
-                                <select class="form-control mt-2" id="foreigncapitalselect" name="foreignCapitalType">
-                                    <option value="">Select</option>
-                                    <option class="eng" value="0">As Per Proposal</option>
-                                    <option class="mm" value="0">မူလ</option>
-                                    <option class="eng" value="1">Another Extension</option>
-                                    <option class="mm" value="1">ထပ်တိုး</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-6">
-                                <fieldset class="form-group">
-                                    <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)
-                                        </span><span class="eng">Foreign capital to be brought(From)</span>
-                                    </label>
-                                    <input id="capitalFrom" type="date" class="form-control mt-2"
-                                        onchange="calculate()" name="capitalFrom"
-                                        value="{{ $profile->capital->CapitalBroughtDateFrom }}">
-                                </fieldset>
-                            </div>
-                            <div class="col-6">
-                                <fieldset class="form-group">
-                                    <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)
-                                        </span><span class="eng">Foreign capital to be brought(To)</span>
-                                    </label>
-                                    <input id="capitalTo" type="date" class="form-control mt-2" name="capitalTo"
-                                        value="{{ $profile->capital->CapitalBroughtDateTo }}" readonly>
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-6">
-                                <fieldset class="form-group">
-                                    <label><span class="mm">နှစ်
-                                        </span><span class="eng">Year</span>
-                                    </label>
-                                    <input id="year" type="number" class="form-control mt-2"
-                                        onchange="calculate()" name="capitalYear"
-                                        value="{{ $profile->capital->capital_brought_year }}">
-                                </fieldset>
-                            </div>
-                            <div class="col-6">
-                                <fieldset class="form-group">
-                                    <label><span class="mm">လ
-                                        </span><span class="eng">Month</span>
-                                    </label>
-                                    <input id="month" class="form-control mt-2" onchange="calculate()"
-                                        type="number" name="capitalMonth"
-                                        value="{{ $profile->capital->capital_brought_month }}">
-                                </fieldset>
-                            </div>
-                        </div>
-                    </div>
+    @include('proposal.capital.capital-brought')
 
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button id="foreignCapitalButton" type="submit" class="btn btn-primary">Save</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
     <!----Start----------------------Local Product Modal------------------------------------------------------------------- -->
 
     <!----End----------------------Local Product Modal------------------------------------------------------------------- -->
@@ -9057,9 +8976,6 @@
     </script>
 
     <script>
-        $('#year').val(0);
-        $('#month').val(0);
-
         function calculate() {
             var year = parseInt(document.getElementById('year').value) || 0;
             var month = parseInt(document.getElementById('month').value) || 0;
