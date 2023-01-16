@@ -1272,10 +1272,10 @@
                                                             <th>
                                                                 ရှယ်ယာအချိုး
                                                             <th>
-                                                                စုစုပေါင်းတန်ဖိုး(အမေရိကန်ဒေါ်လာ)
+                                                                စုစုပေါင်းတန်ဖိုး
                                                             </th>
                                                             <th>
-                                                                စုစုပေါင်းတန်ဖိုး(ကျပ်)
+                                                                ငွေကြေးပုံစံ
                                                             </th>
                                                             <th>လုပ်ဆောင်ချက်</th>
                                                         </tr>
@@ -1296,7 +1296,7 @@
                                                                 <td>{{ $result->qty }}</td>
                                                                 <td>{{ $result->ratio }}</td>
                                                                 <td>{{ $result->rate }}</td>
-                                                                <td>{{ $result->rateMMK }}</td>
+                                                                <td>{{ $result->currency->type }}</td>
                                                                 <td><button type="button"
                                                                         class="btn btn-success show_shareHolder ms-1 btn-sm me-2"
                                                                         value="{{ $result->id }}"
@@ -3208,7 +3208,7 @@
                                 <tr>
                                     <td>
                                         @foreach ($service_countries as $country)
-                                            <span class="badge bg-primary">{{ $country }}</span>
+                                            <span class="badge bg-primary">{{ $country->CountryName }}</span>
                                         @endforeach
                                     </td>
                                     <td>{{ $service_foreign->first()?->export?->ExportTypeMM }}</td>
@@ -4297,66 +4297,70 @@
     </div>
 
     {{-- share holder information show --}}
-    <div class="modal fade" id="shareholderDetail" tabindex="-1" aria-labelledby="exampleModalLabel"
+   <div id="shareholderDetail" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel"> အစုရှယ်ယာရှင် ၏ အချက်အလက်များ</span></h5>
+                    <h5 id="exampleModalLabel" class="modal-title"><span class="mm"> အစုရှယ်ယာရှင် ၏
+                            အချက်အလက်များ</span><span class="eng"> Shareholder Information</span></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body ">
+                <div class="modal-body">
                     <div class="row first_shareHolder">
 
                     </div>
-                    <div class="row second_shareHolder  mt-3">
+                    <div class="row second_shareHolder mt-3">
 
                     </div>
-                    <div class="row third_shareHolder  mt-3">
+                    <div class="row third_shareHolder mt-3">
 
-                    </div>
-                    <div class="row mt-3">
-                        <div class="col-3">
-                            <fieldset class="form-group">
-                                <label>အရေအတွက်</label>
-                                <input type="number" id="shareQty" class="form-control  mt-2" disabled>
-                            </fieldset>
-                        </div>
-                        <div class="col-3">
-                            <fieldset class="form-group">
-                                <label>တစ်စုနှုန်းထား(အမေရိကန်ဒေါ်လာ)</label>
-                                <input type="text" id="shareRate" class="form-control mt-2" disabled>
-                            </fieldset>
-                        </div>
-                        <div class="col-3">
-                            <fieldset class="form-group">
-                                <label>တစ်စုနှုန်းထား(မြန်မာကျပ်ငွေ)</label>
-                                <input type="text" id="shareRateMMK" class="form-control mt-2" disabled>
-                            </fieldset>
-                        </div>
-                        <div class="col-3">
-                            <fieldset class="form-group">
-                                <label>ရှယ်ယာအချိုး</label>
-                                <input type="number" id="shareRatio" class="form-control   mt-2" disabled>
-                            </fieldset>
-                        </div>
                     </div>
                     <div class="row mt-3">
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label>စုစုပေါင်းတန်ဖိုး(အမေရိကန်ဒေါ်လာ)</span></label>
-                                <input type="text" id="shareTotalUSD" class="form-control  mt-2" disabled>
-                            </fieldset>
-                        </div>
-                        <div class="col-6">
-                            <fieldset class="form-group">
-                                <label>စုစုပေါင်းတန်ဖိုး(ကျပ်) </span></label>
-                                <input type="text" id="shareTotalMMK" class="form-control  mt-2" disabled>
+                                <label><span class="mm">အရေအတွက်</span><span class="eng">Number of
+                                        Share</span></label>
+                                <input id="shareQty" type="number" class="form-control mt-2" disabled>
                             </fieldset>
                         </div>
 
+                        <div class="col-6">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ရှယ်ယာအချိုး</span><span class="eng">Share Ratio
+                                    </span></label>
+                                <input id="shareRatio" type="number" class="form-control mt-2" disabled>
+                            </fieldset>
+                        </div>
                     </div>
+                    <div class="row mt-3">
+
+                        <div class="col-4">
+                            <fieldset class="form-group">
+                                <label><span class="mm">တစ်စုနှုန်းထား</span><span class="eng">Share issued
+                                        price</span></label>
+                                <input id="shareRate" class="form-control mt-2" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-4">
+                            <fieldset class="form-group">
+                                <label><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Total
+                                        Amount</span></label>
+                                <input id="shareTotal" class="form-control mt-2" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-4">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency
+                                    </span></label>
+                                <input id="currency_idu" class="form-control mt-2" disabled>
+                            </fieldset>
+                        </div>
+                    </div>
+                <div class="ifshare">
+
                 </div>
+            </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
@@ -4727,7 +4731,7 @@
     </script>
 @endsection
 
-@section('scripts')
+@section('scriptsAdmin')
     <script>
         function hideMachineCountry() {
             document.getElementById('country_label').classList.add('d-none');
@@ -5160,7 +5164,7 @@
     <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/shareholder.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>

@@ -22,7 +22,8 @@ class Shareholder extends Model
         'qty',
         'rate', 'currency_id',
         'ratio',
-        'total',
+        'total', 'currency2_id',
+        'totalpercent',
         'user_id', 'profile_id', 'country_id',
     ];
 
@@ -38,6 +39,10 @@ class Shareholder extends Model
 
     public function currency()
     {
-        return $this->belongsTo(Currency::class, 'currency_id', 'id');
+        return $this->belongsTo(Currency::class,'currency_id', 'id');
+    }
+    public function currency2()
+    {
+        return $this->belongsTo(Currency::class,'currency2_id', 'id');
     }
 }

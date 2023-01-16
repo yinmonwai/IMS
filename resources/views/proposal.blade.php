@@ -261,12 +261,21 @@
                 </button>
             </div>
             <div id="companyProfile" class="bordercontent tabcontentHead mb-5">
-                @if (session()->has('error'))
-                    <div class="alert alert-danger m-2">
-                        {{ session()->get('error') }}
-                    </div>
-                @endif
+                    @if (session()->has('error'))
+                        <div class="alert alert-danger m-2">
+                            {{ session()->get('error') }}
+                        </div>
+                    @endif
+                    {{-- File Error --}}
 
+                    @if ($errors->all())
+                        <ul class="alert alert-danger">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                            <span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>
+                        </ul>
+                    @endif
                 <h3 class="mt-4 text-center"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="eng">COMPANY
                         PROFILE‌</span></h3>
                 <hr>
@@ -300,20 +309,38 @@
                             </fieldset>
                         </div>
                     </div>
+                    {{-- CommercialDate --}}
                     <div class="row mt-3">
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span><span class="eng">Commercial
-                                        Date</span></label>
-                                <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                                    name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိ့ပါသလား? </span><span class="eng">Commercial Date </span></label>
+                                <label><input type="radio" class="form-check-input ml-3" name="commercialChecked" value="1" {{ $profile->commercialChecked == '1'? 'checked':'' }}><span class="text-dark"> Yes</span></label>
+                                <label><input type="radio" class="form-check-input" name="commercialChecked" value="2" {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark"> No</span></label>
+                                <div class="row mt-2" id="commercialDT">
+                                    <div class="col-4">
+                                        <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ :</span><span class="eng">Commercia Date :</span></label>
+                                    </div>
+                                    <div class="col-8">
+                                        <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
+                                            name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    </div>
+                                </div>
+                                <div class="row mt-2" id="commercialDT2">
+                                    <div class="col-5">
+                                        <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ :</span><span class="eng">Commercia Date :</span></label>
+                                    </div>
+                                    <div class="col-7">
+                                        <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
+                                            name="CommercialDatePre" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    </div>
+                                </div>
                             </fieldset>
                         </div>
                         <div class="col-6">
                             <fieldset class="form-group">
                                 <label><span class="mm">ကုမ္ပဏီအမျိုးအစား</span><span class="eng">Company
                                         Type</span></label>
-                                <select name="comType" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                <select name="comType" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <option value="">Select</option>
                                     @foreach ($companyType as $result)
                                         <option value="{{ $result->id }}"
@@ -2074,14 +2101,14 @@
                                 </p>
                                 <div class="form-check form-check-inline ms-2">
                                     <input id="reinvestYes" class="form-check-input" type="radio" name="reinvest"
-                                        value="1" {{ $reinvest != 0 ? 'checked' : '' }}>
+                                        value="1" {{ $profile->status == 2 ? 'disabled' : '' }} {{ $reinvest != 0 ? 'checked' : '' }}>
                                     <label class="form-check-label" for="reinvestYes">
                                         Yes
                                     </label>
                                 </div>
                                 <div class="form-check form-check-inline ms-2">
                                     <input id="reinvestNo" class="form-check-input" type="radio" name="reinvest"
-                                        value="0" {{ $reinvest == 0 ? 'checked' : '' }}>
+                                        value="0" {{ $profile->status == 2 ? 'disabled' : '' }} {{ $reinvest == 0 ? 'checked' : '' }}>
                                     <label class="form-check-label" for="reinvestNo">
                                         No
                                     </label>
@@ -5180,143 +5207,72 @@
                         <br>
                     </div>
                     <div id="machine" class="tabcontent">
+                        <h3 class="text-center">
+                            <span class="eng">Detail Value of Machinery & Equipment</span>
+                            <span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
+                        </h3>
                         <p class="text-danger my-2 text-center">
                             <span class="eng">** Enter the machine list which are from the current proposal</span>
                             <span class="mm">** ယခုလက်ရှိ အဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</span>
                         </p>
-                        <label style="font-weight: bold;">
-                            <span class="eng">Detail Value of Machinery & Equipment</span>
-                            <span class="mm">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</span>
-                        </label><br>
                         <!-- <div class="valueValidate mt-2 mb-2">
                             <input class="form-control w-25">
                         </div> -->
-                        <label class="text-secondary">
+                        <h4 class="text-secondary">
                             <span class="eng">Foreign Purchase</span>
                             <span class="mm">ပြည်ပဝယ်ယူမှု</span>
-                        </label><br>
-                        <label class="text-secondary">
+                        </h4>
+                        <h5 class="text-secondary">
                             <span class="eng">List of machines and equipment to be imported under tax exemption and
                                 relief</span>
                             <span class="mm">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
                                 စက်ကိရိယာများစာရင်း</span>
-                        </label><br>
+                        </h5>
                         <button id="table1" type="button"
                             class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                             data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
-                        <table id="myTable1" class="table-bordered hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr>
-                                    <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                                    <th><span class="eng">Item Name/HS Code</span><span
-                                            class="mm">ပစ္စည်းအမည်</span></th>
-                                    <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
-                                    <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
-                                    <th><span class="eng">Unit Price in USD</span><span class="mm">
-                                            တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
-                                    <th><span class="eng">Total Amount</span><span class="mm">
-                                            စုစုပေါင်းတန်ဖိုး</span></th>
-                                    <th><span class="eng">Country of Origin</span><span class="mm">
-                                            တင်သွင်းသည့်နိုင်ငံ</span></th>
-                                    <th><span class="eng">Machine Type</span><span class="mm">
-                                            စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Imported Qty</span><span class="mm">
-                                            တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Imported Amount</span><span class="mm">
-                                            တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
-                                </tr>
-                            </thead>
-                            <tbody id="taxExemptMachine"></tbody>
-
-                        </table>
-                        <br>
-                        <label class="text-secondary"><span class="eng">Foreign Purchase</span><span
-                                class="mm">ပြည်ပဝယ်ယူမှု</span></label><br>
-                        <label class="text-secondary"><span class="eng">List of machines and equipment to be imported
+                        @foreach ($machine_types as $type)
+                            <section class="mt-3">
+                                <h5 class="text-center">{{ $type->name }}</h5>
+                                @include('proposal.machine-table', ['id' => 'exempt-machine-' . $type->id, 'class' => 'exempted'])
+                            </section>
+                        @endforeach
+                        <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
+                            <span class="eng">Exempted Machines Total</span><span class="mm">စုစုပေါင်းတန်ဖိုး(အခွန်ကင်းလွတ်)</span> - <span
+                                id="exemptMachineTotal"></span> $
+                        </span>
+                        <hr/>
+                        <h4 class="text-secondary"><span class="eng">Foreign Purchase</span><span
+                                class="mm">ပြည်ပဝယ်ယူမှု</span></h4>
+                        <h5 class="text-secondary"><span class="eng">List of machines and equipment to be imported
                                 with tax </span><span class="mm">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
-                                စက်ကိရိယာများစာရင်း </span></label><br>
+                                စက်ကိရိယာများစာရင်း </span></h5>
                         <button id="table2" type="button"
                             class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                             data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
-                        <table id="myTable2" class="table-bordered hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr>
-                                    <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                                    <th><span class="eng">Item Name/HS Code</span><span
-                                            class="mm">ပစ္စည်းအမည်</span></th>
-                                    <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
-                                    <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
-                                    <th><span class="eng">Unit Price in USD</span><span class="mm">
-                                            တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
-                                    <th><span class="eng">Total Amount</span><span class="mm">
-                                            စုစုပေါင်းတန်ဖိုး</span></th>
-                                    <th><span class="eng">Country of Origin</span><span class="mm">
-                                            တင်သွင်းသည့်နိုင်ငံ</span></th>
-                                    <th><span class="eng">Machine Type</span><span class="mm">
-                                            စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Imported Qty</span><span class="mm">
-                                            တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Imported Amount</span><span class="mm">
-                                            တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
-                                </tr>
-                            </thead>
-                            <tbody id="taxMachine"></tbody>
-
-                        </table>
-                        <br>
-                        <label class="text-secondary"><span class="eng">Local Purchase</span><span
-                                class="mm">ပြည်တွင်းဝယ်ယူမှု</span></label><br>
+                        @include('proposal.machine-table', ['id' => 'myTable2', 'bid' => 'taxMachine'])
+                        <hr/>
+                        <h4 class="text-secondary"><span class="eng">Local Purchase</span><span
+                                class="mm">ပြည်တွင်းဝယ်ယူမှု</span></h4>
                         <button id="table3" type="button"
                             class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                             data-bs-toggle="modal" data-bs-target="#MachineModal">
                             <i class="fa fa-plus-circle"></i>
                             <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                         </button>
-                        <table id="myTable3" class="table-bordered hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr>
-                                    <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                                    <th><span class="eng">Item Name/HS Code</span><span
-                                            class="mm">ပစ္စည်းအမည်</span></th>
-                                    <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
-                                    <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
-                                    <th><span class="eng">Unit Price in USD</span><span class="mm">
-                                            တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</span></th>
-                                    <th><span class="eng">Total Amount</span><span class="mm">
-                                            စုစုပေါင်းတန်ဖိုး</span></th>
-                                    <th><span class="eng">Country of Origin</span><span class="mm">
-                                            တင်သွင်းသည့်နိုင်ငံ</span></th>
-                                    <th><span class="eng">Machine Type</span><span class="mm">
-                                            စက်ပစ္စည်းအမျိုးအစား</span></th>
-                                    <th><span class="eng">Imported Qty</span><span class="mm">
-                                            တင်သွင်းပြီးအရေအတွက်</span></th>
-                                    <th><span class="eng">Imported Amount</span><span class="mm">
-                                            တင်သွင်းပြီးတန်ဖိုး</span></th>
-                                    <th width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }}"><span
-                                            class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
-                                </tr>
-                            </thead>
-                            <tbody id="localMachine"></tbody>
+                        @include('proposal.machine-table', ['id' => 'myTable3', 'bid' => 'localMachine'])
 
-                        </table>
-                        <br>
+                        {{-- <br>
                         <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
                             <span class="eng">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
                                 id="machineTotal"></span> $
-                        </span>
+                        </span> --}}
                     </div>
                     {{-- Raw Proposal --}}
                     <div id="raw" class="tabcontent">
@@ -5482,7 +5438,7 @@
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body row container">
+                <form class="modal-body row container">
                     <input id="table_id" type="hidden" name="">
                     <input id="id" type="hidden" name="id">
                     <input id="fcode" type="hidden">
@@ -5579,9 +5535,9 @@
                                 </span></label>
                             <select class="form-control machineType_id" name="machineType_id" required>
                                 <option value="">Select</option>
-                                <option class="machineType1" value="1" selected>စက်ပစ္စည်း/လုပ်ငန်းသုံးပစ္စည်း
-                                </option>
-                                <option class="machineType2" value="2">ဆောက်လုပ်ရေးသုံးပစ္စည်း</option>
+                                @foreach ($machine_types as $type)
+                                    <option value="{{ $type->id }}">{{ $type->name }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div id="importCtryContainer" class="col-md-6">
@@ -5632,7 +5588,7 @@
                                 step="any" readonly>
                         </div>
                     </div>
-                </div>
+                </form>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="button" class="btn btn-success btnSave">Save</button>
@@ -6170,36 +6126,71 @@
                                 </select>
                             </fieldset>
                         </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group totalForm">
-                                <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In
-                                        Cash</span></label>
-                                <input id="incash" class="form-control amout" name="incash">
-                            </fieldset>
+
+                        <div class = "row mt-3">
+                            <div class = "col-12 mt-3">
+                                <fieldset class="form-group">
+                                        <h5>
+                                            <span class="mm">အစုရှယ်ယာရှင်၏ ရင်းနှီးမြှုပ်နှံမှု ထည့်ဝင်မှု စာရင်း</span>
+                                            <span class="eng">List of shareholder's investment contributions</span>
+                                        </h5>
+                                        <hr style="color: green;"/>
+                                </fieldset>
+                            </div>
                         </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group totalForm">
-                                <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In
-                                        Kind</span></label>
-                                <input id="inkind" class="form-control amout" name="inkind">
-                            </fieldset>
+                        <div class="row mt-3">
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In
+                                            Cash</span></label>
+                                    <input id="incash" class="form-control amout" name="incash">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In
+                                            Kind</span></label>
+                                    <input id="inkind" class="form-control amout" name="inkind">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
+                                            class="eng">Loan</span></label>
+                                    <input id="loan" class="form-control amout" name="loan">
+                                </fieldset>
+                            </div>
                         </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group totalForm">
-                                <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
-                                        class="eng">Loan</span></label>
-                                <input id="loan" class="form-control amout" name="loan">
-                            </fieldset>
-                        </div>
-                        <div class="col-3 mt-3">
-                            <fieldset class="form-group">
-                                <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံမှု</span><span
-                                        class="eng">Total</span></label>
-                                <input id="ckltotal" class="form-control total" readonly name="ckltotal">
-                            </fieldset>
-                        </div>
-                        <div class="mt-2">
-                            <p id="overText" class="float-end text-danger" style="font-size: 0.8rem;"></p>
+                        <div class="row mt-3">
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
+                                            class="eng">Total Currency</span></label>
+                                    <input id="ckltotal" class="form-control total" readonly name="ckltotal">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-2">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency
+                                        </span></label>
+                                    <select id="currency2_id" class="form-control currency mt-2" name="currency">
+                                        <option value="">Select</option>
+                                        @foreach ($currencies as $result)
+                                            <option value="{{ $result->id }}">{{ $result->type }}</option>
+                                        @endforeach
+                                    </select>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
+                                            class="eng">Total %</span></label>
+                                    <input id="totalpercent" oninput="Percentvalidate()" class="form-control total" name="totalpercent">
+                                </fieldset>
+                            </div>
+                            <div class="mt-2">
+                                <p id="overText" class="float-end text-danger" style="font-size: 0.8rem;"></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -6271,9 +6262,11 @@
                                 <input id="currency_idu" class="form-control mt-2" disabled>
                             </fieldset>
                         </div>
-
                     </div>
+                <div class="ifshare">
+
                 </div>
+            </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
@@ -8740,20 +8733,30 @@
             let work_permit_id = $('#empWorkPermit').val();
             let duration;
             if (work_permit_id == 1) {
-                duration = 6;
+                m = 6;
+                d = 0;
+                duration = m + d;
             } else if (work_permit_id == 2) {
-                duration = 12;
+                m = 12;
+                d = 0;
+                duration = m + d;
             } else if (work_permit_id == 3) {
-                duration = 18;
+                m = 18;
+                d = 0;
+                duration = m + d;
             } else if (work_permit_id == 4) {
-                duration = 24;
+                m = 24;
+                d = 0;
+                duration = m + d;
             }
 
             if (duration) {
-                var month = parseInt(duration);
+                var month = parseInt(m);
+                var day = parseInt(d);
                 dt = new Date(document.getElementById('empMicFrom').value);
                 dt.setMonth(dt.getMonth() + month);
-
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1);
                 $('#empMicTo').val(dt.toISOString().split('T')[0]);
             }
 
@@ -9224,7 +9227,7 @@
 
             var year = parseInt($('#leasePeriod_year').val()) || 0;
             var month = parseInt($('#leasePeriod_month').val()) || 0;
-            var day = parseInt($('#leasePeriod_date').val()) || 1;
+            var day = parseInt($('#leasePeriod_date').val()) || 0;
 
             var noOfmonths = (year * 12) + month;
 
@@ -9285,7 +9288,7 @@
         function calculateInvLastDate() {
             var year = parseInt(document.getElementById('invYear').value) || 0;
             var month = parseInt(document.getElementById('invMonth').value) || 0;
-            var day = parseInt(document.getElementById('invDay').value) || 1;
+            var day = parseInt(document.getElementById('invDay').value) || 0;
             var noOfmonths = (year * 12) + month;
             dt = new Date(document.getElementById('investmentStartDate').value);
             dt.setMonth(dt.getMonth() + noOfmonths);
@@ -9301,7 +9304,7 @@
         function calculateConLastDate() {
             var year = parseInt($('#conYear').val()) || 0;
             var month = parseInt($('#conMonth').val()) || 0;
-            var day = parseInt($('#conDay').val()) || 1;
+            var day = parseInt($('#conDay').val()) || 0;
 
             var noOfmonths = (year * 12) + month;
 
@@ -9924,11 +9927,19 @@
                     totalSum += parseFloat(inputValue);
                 }
             });
-            $('#ckltotal').val(totalSum + '%');
+            $('#ckltotal').val(totalSum);
             let totalValue = $('#ckltotal').val();
-            let str = totalValue.replace("%", "");
+                $('#overText').html('');
+                $('#button100').prop('disabled', false);
+        });
+    </script>
+
+<script>
+        function Percentvalidate() {
+            $('#totalpercent').val();
+            let totalValue = $('#totalpercent').val();
             let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
-            if (str > 100) {
+            if (totalValue > 100) {
                 $('#overText').html(Over100);
                 $('#button100').prop('disabled', true);
             } else {
@@ -9936,7 +9947,7 @@
                 $('#overText').html('');
                 $('#button100').prop('disabled', false);
             }
-        });
+        };
     </script>
 
     <!--  Domestic and foreign products table show hide function -->
@@ -10073,6 +10084,35 @@
             }
             if (checkVal == 0) {
                 $('#transferDiv').addClass('d-none');
+            }
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            var checkVal = $("input[name='commercialChecked']:checked").val();
+            if (checkVal == null) {
+                $('#commercialDT').hide(500);
+                $('#commercialDT2').hide(500);
+            }
+            if (checkVal == 1) {
+                $('#commercialDT').show(500);
+                $('#commercialDT2').hide(500);
+            }
+            if (checkVal == 2) {
+                $('#commercialDT2').show(500);
+                $('#commercialDT').hide(500);
+            }
+        });
+        ($("input[name='commercialChecked']")).click(function () {
+            if ( $(this).val() == 1) {
+                $('#commercialDT').show(500);
+                $('#commercialDT2').hide(500);
+            }
+
+            if($(this).val() == 2) {
+                $('#commercialDT').hide(500);
+                $('#commercialDT2').show(500);
             }
         });
     </script>

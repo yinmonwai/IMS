@@ -27,6 +27,8 @@ $(document).ready(function () {
             inkind: $("#inkind").val(),
             loan: $("#loan").val(),
             ckltotal: $("#ckltotal").val(),
+            currency2_id: $("#currency2_id").val(),
+            totalpercent: $("#totalpercent").val(),
         };
         console.log(data);
         $.ajaxSetup({
@@ -66,6 +68,10 @@ $(document).ready(function () {
                     $("#shareholder_info").modal("hide");
                     $("#shareholder_info").find("input").val("");
                     $("#shareholder_info").find("textarea").val("");
+                    $(".shareNationality").val("");
+                    $("#currency1").val("");
+                    $("#currency2_id").val("");
+                    $("#country2").val("");
                     fetchShareholder();
                 }
             },
@@ -173,6 +179,7 @@ $(document).ready(function () {
                 let first_shareHolder = "";
                 let second_shareHolder = "";
                 let third_shareHolder = "";
+                let ifshare = "";
                 if (response.status == 404) {
                     $("#success_message").html("");
                     $("#success_message").addClass("alert alert-danger");
@@ -182,6 +189,11 @@ $(document).ready(function () {
                     $("#shareRate").val(response.shareholder.rate);
                     $("#shareRatio").val(response.shareholder.ratio);
                     $("#shareTotal").val(response.shareholder.total);
+                    $("#shareincash").val(response.shareholder.incash);
+                    $("#shareinkind").val(response.shareholder.inkind);
+                    $("#shareloan").val(response.shareholder.loan);
+                    $("#shareckltotal").val(response.shareholder.ckltotal);
+                    $("#sharetotalpercent").val(response.shareholder.totalpercent);
                     if (response.shareholder.currency_id == 1) {
                         $("#currency_idu").val("USD");
                     } else {
@@ -284,11 +296,72 @@ $(document).ready(function () {
                                                                 <textarea class="form-control" disabled >${response.shareholder.GovernmentAddress}</textarea>
                                                             </fieldset>
                                                         </div>`;
+                    } if (response.shareholder.currency2_id != null){
+                        
+                        ifshare=
+                        `<div class = "row mt-3">
+                            <div class = "col-12 mt-3">
+                                <fieldset class="form-group">
+                                        <h5>
+                                            <span class="mm">အစုရှယ်ယာရှင်၏ ရင်းနှီးမြှုပ်နှံမှု ထည့်ဝင်မှု စာရင်း</span>
+                                            <span class="eng">List of shareholder's investment contributions</span>
+                                        </h5>
+                                        <hr style="color: green;"/>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In
+                                            Cash</span></label>
+                                    <input id="shareincash" class="form-control" value="${response.shareholder.incash}" readonly>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In
+                                            Kind</span></label>
+                                    <input id="shareinkind" class="form-control" value="${response.shareholder.inkind}" readonly>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
+                                            class="eng">Loan</span></label>
+                                    <input id="shareloan" class="form-control" value="${response.shareholder.loan}" readonly>
+                                </fieldset>
+                            </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
+                                        class="eng">Total Currency</span></label>
+                                <input id="shareckltotal" class="form-control total" value="${response.shareholder.ckltotal}" readonly>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-2">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency
+                                    </span></label>
+                                <input id="sharecurrency" value="${response.shareholder.currency2.type}" class="form-control mt-2" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
+                                        class="eng">Total %</span></label>
+                                <input id="sharetotalpercent" readonly value="${response.shareholder.totalpercent}" class="form-control">
+                            </fieldset>
+                        </div> 
+                    </div>`
                     }
 
                     $(".first_shareHolder").html(first_shareHolder);
                     $(".second_shareHolder").html(second_shareHolder);
                     $(".third_shareHolder").html(third_shareHolder);
+                    $(".ifshare").html(ifshare);
                 }
             },
         });

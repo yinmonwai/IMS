@@ -28,6 +28,7 @@ use App\Models\JointCompany;
 use App\Models\LandType;
 use App\Models\LoanInformation;
 use App\Models\LoanType;
+use App\Models\MachineType;
 use App\Models\Nationality;
 use App\Models\OtherProposalCapital;
 use App\Models\OwnerType;
@@ -157,6 +158,7 @@ class ProfileController extends Controller
         $SECountryId = $profile->service_countries->map->id;
 
         $work_permit_durations = WorkPermitDuration::all();
+        $machine_types = MachineType::all();
 
         return view('proposal', compact(
             'region',
@@ -194,7 +196,8 @@ class ProfileController extends Controller
             'productExportType',
             'serviceExportType',
             'PECountryId',
-            'SECountryId'
+            'SECountryId',
+            'machine_types',
         ));
     }
 
@@ -216,7 +219,9 @@ class ProfileController extends Controller
      */
     public function store(Request $request)
     {
+
         // dd($request);
+
         $profile = Auth::user()->profile;
         $profile->update([
             'InvestorPassport' => null,
@@ -241,6 +246,18 @@ class ProfileController extends Controller
             ->update(['ExportType' => $request->SexportType]);
 
         if ($request->btnApprove) {
+            $ids = [
+                'permit_attach' => 1,
+                'land_evidence_attach' => 2,
+                'investment_plan_attach' => 3,
+                'employment_list_attach' => 21,
+            ];
+            $attach = ProfileAttatchment::where('profile_id', $profile->id)
+                ->whereIn('profile_attach_description_id', array_values($ids))
+                ->pluck('profile_attach_description_id');
+            $rules = collect($ids)->mapWithKeys(fn ($v, $k) => $attach->contains($v) ? [] :  [$k => 'required'])->toArray();
+
+            $request->validate($rules);
             $proposalEmp = ProposalEmployee::where('profile_id', $profile->id)->groupBy('labourType_id')->where('labourType_id', 1)->sum('PermittedList');
             $appointedLabour = AppointedLabourOpening::where('profile_id', $profile->id)->count();
             if ($proposalEmp != $appointedLabour) {
@@ -348,6 +365,16 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
+            if ($request->commercialChecked == 1){
+                $requestCommercialdate = $request->comCommercialdate;
+            }else{
+                $requestCommercialdate = null;
+            }
+            if ($request->commercialChecked == 2) {
+                $requestCommercialDatePre = $request->CommercialDatePre;
+            }else{
+                $requestCommercialDatePre = null;
+            }
 
             Profile::where('user_id', Auth::user()->id)
                 ->update([
@@ -357,7 +384,9 @@ class ProfileController extends Controller
                     'PermitDate' => $request['comPermitdate'],
                     'CompanyRegistrationNo' => $request['comRegisterNo'],
                     'CompanyRegistrationDate' => $request['comRegisterDate'],
-                    'CommercialDate' => $request['comCommercialdate'],
+                    'CommercialDate' => $requestCommercialdate,
+                    'CommercialDatePre' => $requestCommercialDatePre,
+                    'commercialChecked' => $request['commercialChecked'],
                     'InvestmentType' => $request['comFormOfInvest'],
                     'formOfInvestment' => $request['comInvestmentType'],
                     'companyType_id' => $request['comType'],
@@ -669,7 +698,16 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
-
+            if ($request->commercialChecked == 1){
+                $requestCommercialdate = $request->comCommercialdate;
+            }else{
+                $requestCommercialdate = null;
+            }
+            if ($request->commercialChecked == 2) {
+                $requestCommercialDatePre = $request->CommercialDatePre;
+            }else{
+                $requestCommercialDatePre = null;
+            }
             Profile::where('user_id', Auth::user()->id)
                 ->update([
                     'CompanyName' => $request['CompanyName'],
@@ -677,7 +715,9 @@ class ProfileController extends Controller
                     'PermitDate' => $request['comPermitdate'],
                     'CompanyRegistrationNo' => $request['comRegisterNo'],
                     'CompanyRegistrationDate' => $request['comRegisterDate'],
-                    'CommercialDate' => $request['comCommercialdate'],
+                    'CommercialDate' => $requestCommercialdate,
+                    'CommercialDatePre' => $requestCommercialDatePre,
+                    'commercialChecked' => $request['commercialChecked'],
                     'InvestmentType' => $request['comFormOfInvest'],
                     'formOfInvestment' => $request['comInvestmentType'],
                     'companyType_id' => $request['comType'],
@@ -1256,7 +1296,7 @@ class ProfileController extends Controller
                 'shareNationality' => 'required',
                 'sharePassport' => 'required',
             ]);
-            
+
         }
         elseif ($request->type == 'Government') {
             $validator = Validator::make($request->all(), [
@@ -1269,7 +1309,7 @@ class ProfileController extends Controller
                 'shareGovernmentName' => 'required',
                 'shareGovAddress' => 'required',
             ]);
-            
+
         }
         elseif ($request->type == 'Company') {
             $validator = Validator::make($request->all(), [
@@ -1283,9 +1323,53 @@ class ProfileController extends Controller
                 'shareCompanyRegNo' => 'required',
                 'shareCompanyRegDate' => 'required',
             ]);
-            
+
         }
-       
+
+        $rules = [
+            'type' => 'required',
+            'shareQty' => 'required',
+            'shareRate' => 'required',
+            'shareRatio' => 'required',
+            'shareTotal' => 'required',
+            'currency_id' => 'required',
+        ];
+        if ($request->type == 'Individual') {
+            $rules['shareHolderName'] = 'required';
+            $rules['shareNationality'] = 'required';
+            $rules['sharePassport'] = 'required';
+
+            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
+
+                $rules['currency2_id'] = 'required';
+                $rules['totalpercent'] = 'required';
+            }
+        }
+        else if ($request->type == 'Government') {
+
+            $rules['shareGovernmentName'] = 'required';
+            $rules['shareGovAddress'] = 'required';
+
+            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "")  {
+
+                $rules['currency2_id'] = 'required';
+                $rules['totalpercent'] = 'required';
+            }
+        }
+        else if ($request->type == 'Company') {
+
+            $rules['shareCompanyName'] = 'required';
+            $rules['shareCompanyRegNo'] = 'required';
+            $rules['shareCompanyRegDate'] = 'required';
+            $rules['country2'] = 'required';
+
+            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "")  {
+                $rules['currency2_id'] = 'required';
+                $rules['totalpercent'] = 'required';
+            }
+        }
+        $validator = Validator::make($request->all(), [...$rules]);
+
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
@@ -1329,6 +1413,8 @@ class ProfileController extends Controller
                 $shareholder->inkind = $request->input('inkind');
                 $shareholder->loan = $request->input('loan');
                 $shareholder->ckltotal = $request->input('ckltotal');
+                $shareholder->currency2_id = $request->input('currency2_id');
+                $shareholder->totalpercent = $request->input('totalpercent');
                 $shareholder->save();
 
                 return response()->json([
@@ -1342,7 +1428,7 @@ class ProfileController extends Controller
 
     public function fetchShareholder()
     {
-        $shareholder = Shareholder::join('currencies', 'currencies.id', '=', 'shareholders.currency_id')
+        $shareholder = Shareholder::leftJoin('currencies', 'currencies.id', '=', 'shareholders.currency_id')
             ->select('shareholders.*', 'currencies.type as currency')
             ->where('user_id', Auth::user()->id)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
@@ -1366,7 +1452,7 @@ class ProfileController extends Controller
 
     public function detailShareholder(Request $request)
     {
-        $shareholder = Shareholder::find($request->sharholderID);
+        $shareholder = Shareholder::with(['currency' , 'currency2'])->find($request->sharholderID);
 
         return response()->json([
             'shareholder' => $shareholder,
