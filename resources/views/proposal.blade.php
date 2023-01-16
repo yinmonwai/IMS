@@ -3318,7 +3318,7 @@
                             </div>
                             <div class="col-md-12" style="overflow-x:scroll;">
                                 <div class="dataTables_wrapper form-inline dt-bootstrap">
-                                    <table id="InitEmpTbl" class="table-bordered nowrap table"
+                                    <table id="InitEmpTbl" class="table-bordered nowrap table text-center"
                                         style="width: 100%; overflow-x: scroll;">
                                         <thead>
                                             <tr>
@@ -3397,11 +3397,13 @@
                                                         စုစုပေါင်း
                                                     </span> <span class="eng">Total </span>
                                                 </th>
-                                                <th rowspan="1" colspan="2" class="mmtotal"></th>
+                                                <th rowspan="1" colspan="1" style="border-color: white;" class="mmtotal"></th>
+                                                <th rowspan="1" colspan="1"></th>
                                                 <th rowspan="1" colspan="1" class="mmPermit"></th>
                                                 <th rowspan="1" colspan="1" class="mmIncrease"></th>
 
-                                                <th rowspan="1" colspan="2" class="forTotal"></th>
+                                                <th rowspan="1" colspan="1" style="border-color: white;" class="forTotal"></th>
+                                                <th rowspan="1" colspan="1"></th>
                                                 <th rowspan="1" colspan="1" class="forPermit"></th>
                                                 <th rowspan="1" colspan="1" class="forIncrease"></th>
 
@@ -3414,7 +3416,7 @@
                                 <h6 class="mt-2"> <span class="mm">မူလအဆိုပြုချက်နှင့်ခန့်ထားပြီးစာရင်း</span>
                                     <span class="eng">MIC Approve List and Appointed List</span> <b> </b>
                                 </h6>
-                                <table class="table-bordered nowrap mt-3 table">
+                                <table class="table-bordered nowrap mt-3 table text-center">
                                     <thead>
                                         <tr>
                                             <th> <span class="mm">စဉ်</span> <span class="eng">No</span> </th>
@@ -3701,7 +3703,7 @@
                                     <i class="fa fa-plus-circle"></i>
                                     <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                 </button>
-                                <table class="table-bordered nowrap mt-2 table" style="width: 100%">
+                                <table class="table-bordered nowrap mt-2 table text-center" style="width: 100%">
                                     <thead>
                                         <tr>
                                             <th><label for="" class="mm">စဉ်</label><label for=""
