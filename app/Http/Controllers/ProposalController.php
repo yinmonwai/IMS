@@ -56,11 +56,11 @@ class ProposalController extends Controller
                     }
                 },
             ],
-            'Qty.*' => 'required|integer|min:1',
-            'Amount.*' => 'required|integer|min:1',
+            'Qty.*' => 'required|integer',
+            'Amount.*' => 'required|integer',
             'Currency.*' => 'required|exists:currencies,id',
-            'PermitList.*' => 'sometimes|integer|min:0',
-            'IncreaseList.*' => 'sometimes|integer|min:0',
+            'PermitList.*' => 'required|integer',
+            'IncreaseList.*' => 'required|integer',
         ]);
 
         $j = 2;
