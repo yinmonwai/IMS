@@ -2087,7 +2087,7 @@
                                     </label>
                                 </div>
                             </div>
-                            
+
                             <div id="reinvestDiv" class="{{ $reinvest != 0 ? '' : 'd-none' }} mt-2">
                                 <button type="button"
                                     class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
@@ -2131,7 +2131,7 @@
                                     <label class="form-check-label" for="tranferYes">
                                         Yes
                                     </label>
-                                </div>  
+                                </div>
                                 <div class="form-check form-check-inline ms-2">
                                     <input id="tranferNo" class="form-check-input" type="radio" name="tranferCur"
                                         value="0" {{ $transfer == 0 ? 'checked' : '' }}>
@@ -2140,7 +2140,7 @@
                                     </label>
                                 </div>
                             </div>
-                            <div id="transferDiv" class="mt-2">
+                            <div id="transferDiv" class="mt-2 {{ $transfer != 0 ? '' : 'd-none' }}">
                                 <button type="button"
                                     class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                                     data-bs-toggle="modal" data-bs-target="#transferModal">
@@ -8312,7 +8312,7 @@
                                 value="0" checked>
                             <label class="form-check-label" for="taxNo"> No </label>
                         </div>
-            
+
                     </div>
                     {{-- <div class="row mt-3 d-none" id="taxExemptDiv">
                         <div class="col-4">
@@ -8416,8 +8416,8 @@
                             </select>
                         </div>
                     </div>
-                    
-                        
+
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -8863,7 +8863,7 @@
 
             var deletedItemMMKValue = childItem.childNodes[3].children[0].value;
             var deletedItemUSDValue = childItem.childNodes[5].children[0].value;
-            
+
             var actualTotalMMK = totalMMK - deletedItemMMKValue;
             var actualTotalUSD = totalUSD - deletedItemUSDValue;
 
@@ -10064,14 +10064,15 @@
             $('#totalUSDT2').val(totalUSDT2);
         })
     </script>
+
     <script>
        $('input[name="tranferCur"]').click(function() {
             var checkVal = $(this).val();
             if (checkVal == 1) {
-                $('#transferDiv').removeClass('d-none'); 
+                $('#transferDiv').removeClass('d-none');
             }
             if (checkVal == 0) {
-                $('#transferDiv').addClass('d-none'); 
+                $('#transferDiv').addClass('d-none');
             }
         });
     </script>
