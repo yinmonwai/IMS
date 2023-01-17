@@ -198,7 +198,6 @@ $(document).ready(function () {
         });
     });
     btnUpdateService.click(function () {
-        $(this).attr("disabled", true);
 
         var data = {
             product_id: $("#product_id").val(),
@@ -266,11 +265,10 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 if (response.status == 400) {
-                    $("#errorService").empty();
-                    $("#errorService").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) {
-                        $("#errorService").append("<li>" + error + "</li>");
-                    });
+                    let value = '<ul class="alert alert-danger">'
+                    $.each(response.errors, (key, error) => value += '<li>'+error+'</li>')
+                    value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
+                    $('#errorService').html(value);
                 } else if (response.success) {
                     getService();
                     alert(response.message);
