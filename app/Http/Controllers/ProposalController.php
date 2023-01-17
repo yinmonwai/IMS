@@ -782,16 +782,9 @@ class ProposalController extends Controller
     // Update Proposal Product and Service
     public function updateProposalProduct(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $request->validate([
             'Description' => 'required',
         ]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->errors()->all(),
-            ]);
-        }
 
         $product = SpecificProduct::find($request->product_id);
 

@@ -198,6 +198,7 @@ $(document).ready(function () {
         });
     });
     btnUpdateService.click(function () {
+        btnUpdateService.prop("disabled", true);
 
         var data = {
             product_id: $("#product_id").val(),
@@ -263,20 +264,23 @@ $(document).ready(function () {
             url: updateProduct,
             data: data,
             dataType: "json",
-            success: function (response) {
-                if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">'
-                    $.each(response.errors, (key, error) => value += '<li>'+error+'</li>')
-                    value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
-                    $('#errorService').html(value);
-                } else if (response.success) {
-                    getService();
-                    alert(response.message);
-                    modal.modal("hide");
-                }
+            success(response) {
+                getService();
+                alert(response.message);
+                modal.modal("hide");
             },
-            error: function (response) {
-                console.log(response);
+            error(response) {
+                $("#errorService").html(`
+                <ul class="alert alert-danger alert-dismissible">
+                    <button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>
+                    ${$.map(
+                        response.responseJSON.errors,
+                        (error) => `<li>${error}</li>`
+                    ).join('')}
+                </ul>`);
+            },
+            complete() {
+                btnUpdateService.prop("disabled", false);
             },
         });
     });
