@@ -1416,11 +1416,11 @@
 
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
-                                                    <span class="mm">ပြည်တွင်း ငွေကြေးထည့်ဝင်မှု</span> <span
+                                                    <span class="mm">ပြည်တွင်း ထည့်ဝင်မှု</span> <span
                                                         class="eng">Local Capital </span>
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
-                                                    <span class="mm">ပြည်ပ ငွေကြေးထည့်ဝင်မှု</span> <span
+                                                    <span class="mm">ပြည်ပ ထည့်ဝင်မှု</span> <span
                                                         class="eng">Foreign Capital</span>
                                                 </th>
 
@@ -1501,7 +1501,18 @@
                                                     </div>
                                                 </td>
                                             </tr>
-
+                                            <tr>
+                                                <td>
+                                                    <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
+                                                    <span class="eng">Total Value</span>
+                                                </td>
+                                                <td class="d-flex">
+                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanLocal + $profile->capital?->cashLocal }}" readonly>
+                                                </td>
+                                                <td>
+                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanForeign + $profile->capital?->cashForeign }}" readonly>
+                                                </td>
+                                            </tr>
                                         </tbody>
                                     </table>
                                 </div>
