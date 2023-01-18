@@ -782,20 +782,20 @@ class ProposalController extends Controller
     // Update Proposal Product and Service
     public function updateProposalProduct(Request $request)
     {
-        // $validator = Validator::make($request->all(), [
-        //     'Description' => 'required',
-        //     'proposalHsCode_id' => 'required',
-        //     'Brand' => 'required',
-        // ]);
-
-        // if ($validator->fails()) {
-        //     return response()->json([
-        //         'status' => 400,
-        //         'errors' => $validator->errors()->all(),
-        //     ]);
-        // }
-
         $product = SpecificProduct::find($request->product_id);
+        $rules = [
+            'Description' => 'required',
+        ];
+        if($product->product_type == 'product_foreign' || $product->product_type == 'product_local') {
+            $rules['proposalHsCode_id'] = 'required';
+            $rules['Brand'] = 'required';
+        }else if($product->product_type =='service_foreign' ||$product->product_type == 'service_local'){
+            
+        }
+
+        $request->validate($rules);
+
+        
 
         $product->update([
             'Description' => $request->Description,
