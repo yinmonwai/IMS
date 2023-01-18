@@ -128,37 +128,28 @@ $(document).ready(function () {
             product_type: $("#product_type").val(),
         };
 
-        $.ajax({
-            type: "post",
-            url: addProduct,
-            data: data,
-            dataType: "json",
-            success: function (response) {
-                if (response.status == 400) {
-                    console.log(response);
-                    $("#errorProduct").html(
-                        '<ul class="alert alert-danger"></ul>'
-                    );
-                    $.each(response.message, function (key, error) {
-                        $("#errorProduct ul").append("<li>" + error + "</li>");
-                    });
-
-                    $("#errorProduct ul").append(
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
-                    );
-                } else if (response.success) {
-                    getProduct();
-                    alert(response.message);
-                    modal.modal("hide");
-                } else {
-                    alert(response);
-                }
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        });
+    $.ajax({
+        type: "post",
+        url: addProduct,
+        data: data,
+        dataType: "json",
+        success(response) {
+            getProduct();
+            alert(response.message);
+            modal.modal("hide");
+        },
+        error(response) {
+            $("#errorProduct").html(`
+            <ul class="alert alert-danger alert-dismissible">
+                <button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>
+                ${$.map(
+                    response.responseJSON.errors,
+                    (error) => `<li>${error}</li>`
+                ).join('')}
+            </ul>`);
+        },
     });
+});
 
     $(document).on("click", ".editProductBtn", function () {
         btnUpdateProduct.attr("disabled", false);
