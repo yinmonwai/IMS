@@ -1856,6 +1856,49 @@
 
                             </div>
 
+                            {{-- Tranfer Currency --}}
+                            <div>
+                                <p class="text-danger">
+                                    <span class="eng">Have you transferred foreign currency?</span>
+                                    <span class="mm">နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
+                                </p>
+                                <div class="form-check form-check-inline ms-2">
+                                    <input id="tranferYes" class="form-check-input" type="radio" name="tranferCur"
+                                        value="1" disabled {{ $transfer != 0 ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="tranferYes">
+                                        Yes
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline ms-2">
+                                    <input id="tranferNo" class="form-check-input" type="radio" name="tranferCur"
+                                        value="0" disabled {{ $transfer == 0 ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="tranferNo">
+                                        No
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="transferDiv" class="mt-2 {{ $transfer != 0 ? '' : 'd-none' }}">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</th>
+                                            <th>လွှဲပြောင်းခဲ့သည့် ပမာဏ</th>
+                                            <th>ငွေအမျိုးအစား</th>
+                                            <th>လွှဲပြောင်းလက်ခံ သူအမည်</th>
+                                            <th>လွှဲပြောင်း လက်ခံသည့် နိုင်ငံ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tranferBody">
+                                        @foreach ($transfers as $transfer)
+                                            <td>{{ $transfer->transfer_year }}</td>
+                                            <td>{{ $transfer->transfer_amount }}</td>
+                                            <td>{{ $transfer->currency->type }}</td>
+                                            <td>{{ $transfer->transfree_name }}</td>
+                                            <td>{{ $transfer->country->CountryName }}</td>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
 
