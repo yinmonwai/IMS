@@ -5182,7 +5182,6 @@
     <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/landRightAndArea.js') }}"></script>
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/reinvestment.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
