@@ -2010,7 +2010,7 @@ class ProfileController extends Controller
         }
     }
 
-    
+
 
     public function fetchReinvest()
     {
@@ -2102,14 +2102,13 @@ class ProfileController extends Controller
             'loanAmount' => 'required|integer',
             'loanInterest' => 'required|integer',
             'loneCurrency' => 'required',
-            
+
         ];
+
         if ($request->loanRadio == 'option1') {
             $rules['loanAtt'] = 'required';
         }
-        else if ($request->loanRadio == 'option2') {
-            
-        }
+
         $validator = Validator::make($request->all(), [...$rules]);
         // dd($request);
         if ($validator->fails()) {
