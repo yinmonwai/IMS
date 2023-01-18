@@ -255,7 +255,7 @@
                                         name="CommercialDatePre" disabled>
                                 </div>
                             </div>
-                            @endif 
+                            @endif
                         </fieldset>
                     </div>
                     <div class="col-6">
@@ -1806,20 +1806,49 @@
                                 <table class="table table-bordered text-center">
                                     <thead>
                                         <tr>
-                                            <th>အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</th>
-                                            <th>ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</th>
-                                            <th>ဘဏ္ဍာနှစ် (မှ-အထိ)</th>
-                                            <th>ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</th>
-                                            <th></th>
+                                            <th><span class="eng">Budget Year</span><span
+                                                    class="mm">အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                            <th><span class="eng">Reinvestment Budget Year</span><span
+                                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                            <th><span class="eng">Reinvestment Profit</span><span
+                                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
+                                            <th><span class="eng">Tax-incentive approved budget year</span><span
+                                                    class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span>
+                                            </th>
+                                            <th><span class="eng">Tax-incentive budget year</span><span
+                                                    class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                            <th><span class="eng">Tax-incentive Profit</span><span
+                                                    class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @foreach ($reinvests as $val)
                                             <tr>
                                                 <td>{{ $val->BudgetYear }}</td>
-                                                <td>{{ $val->ReinvestBudgetYear }}</td>
-                                                <td>{{ $val->FromDate }} - {{ $val->ToDate }}</td>
-                                                <td>{{ $val->Profit }} $</td>
+                                                <td>{{ $val->ReinvestBudgetYear }} ( {{ $val->FromDate }} မှ {{ $val->ToDate }} အထိ )</td>
+                                                <td>{{ $val->Profit }} {{ $val->reinvestCur->type }}</td>
+                                                <td>
+                                                    @if ($val->ApprovedYear)
+                                                        {{ $val->ApprovedYear }} ( {{ $val->ApprovedYearFrom }} မှ {{ $val->ApprovedYearTo }} အထိ
+                                                        )
+                                                    @else
+                                                        -
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if ($val->TaxIncentiveYear)
+                                                        {{ $val->TaxIncentiveYear }} ( {{ $val->TaxYearFrom }} မှ {{ $val->TaxYearTo }} အထိ )
+                                                    @else
+                                                        -
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if ($val->TaxIncentiveProfit)
+                                                        {{ $val->TaxIncentiveProfit }} {{ $val->taxCur->type }}
+                                                    @else
+                                                        -
+                                                    @endif
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -4733,7 +4762,7 @@
             }
         });
     </script>
-    
+
     <script type="text/javascript">
         function openCity(evt, cityName) {
             var i, tabcontent, tablinks;
@@ -5208,7 +5237,6 @@
     <script src="{{ asset('js/customJSFiles/profile/landRightAndArea.js') }}"></script>
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/reinvestment.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
@@ -5597,22 +5625,6 @@
                     $('.landIndividaul').find("input").val("");
                 }
             });
-        });
-
-        $('input[name="reinvest"]').click(function() {
-            if ($("#reinvestYes").is(":checked")) {
-                $('#reinvestDiv').removeClass('d-none');
-            } else {
-                $('#reinvestDiv').addClass('d-none');
-            }
-        });
-
-        $('input[name="reinvestTaxExempt"]').click(function() {
-            if ($("#taxYes").is(":checked")) {
-                $('#taxExemptDiv').removeClass('d-none');
-            } else {
-                $('#taxExemptDiv').addClass('d-none');
-            }
         });
     </script>
     <script>

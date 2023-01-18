@@ -2131,13 +2131,13 @@
                                                     class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
                                             <th><span class="eng">Reinvestment Profit</span><span
                                                     class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
-                                            {{-- <th><span class="eng">Tax-incentive approved budget year</span><span
+                                            <th><span class="eng">Tax-incentive approved budget year</span><span
                                                     class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span>
                                             </th>
                                             <th><span class="eng">Tax-incentive budget year</span><span
-                                                    class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ</span></th>
+                                                    class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
                                             <th><span class="eng">Tax-incentive Profit</span><span
-                                                    class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th> --}}
+                                                    class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th>
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -8085,7 +8085,7 @@
                         </div>
 
                     </div>
-                    {{-- <div class="row mt-3 d-none" id="taxExemptDiv">
+                    <div class="row mt-3 d-none" id="taxExemptDiv">
                         <div class="col-4">
                             <label><span class="eng">Approved budget year</span><span class="mm">ခွင့်ပြုခဲ့သည့်
                                     ဘဏ္ဍာနှစ်</span></label>
@@ -8132,7 +8132,7 @@
                                 @endforeach
                             </select>
                         </div>
-                    </div> --}}
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -9550,22 +9550,6 @@
                     $('.landIndividaul').find("input").val("");
                 }
             });
-        });
-
-        $('input[name="reinvest"]').click(function() {
-            if ($("#reinvestYes").is(":checked")) {
-                $('#reinvestDiv').removeClass('d-none');
-            } else {
-                $('#reinvestDiv').addClass('d-none');
-            }
-        });
-
-        $('input[name="reinvestTaxExempt"]').click(function() {
-            if ($("#taxYes").is(":checked")) {
-                $('#taxExemptDiv').removeClass('d-none');
-            } else {
-                $('#taxExemptDiv').addClass('d-none');
-            }
         });
     </script>
     <script>

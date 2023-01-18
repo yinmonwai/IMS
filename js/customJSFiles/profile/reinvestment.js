@@ -38,14 +38,15 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">';
+                    let value =
+                        '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, err_values) =>
                             (value += "<li>" + err_values + "</li>")
                     );
                     value +=
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"/></ul>';
                     $("#errorReinvest").html(value);
                 } else {
                     $("#errorReinvest").html("");
@@ -70,58 +71,38 @@ $(document).ready(function () {
                 if (response.data.length !== 0) {
                     let profileStatus = response.profile[0].status;
                     $.each(response.data, function (key, item) {
-                        var approvedYear = "-";
-                        var taxIncentiveYear = "-";
-                        var taxIncentiveProfit = "-";
-                        var Rcurrency = "";
-                        var Tcurrency = "";
-                        if (item.ReinvestCurrency == 1) Rcurrency = " $";
-                        else Rcurrency = " MMK";
+                        const action =
+                            profileStatus != 2
+                                ? `<button class="btn btn-danger delete_reinvest btn-sm" type="button" value="${item.id}"><i class="far fa-trash-alt"></i></button>`
+                                : "";
 
-                        if (item.TaxCurrency == 1) Tcurrency = " $";
-                        else Tcurrency = " MMK";
-                        if (item.ApprovedYear != null) {
-                            approvedYear =
-                                item.ApprovedYear +
-                                "(" +
-                                item.ApprovedYearFrom +
-                                " မှ " +
-                                item.ApprovedYearTo +
-                                " အထိ)";
-                            taxIncentiveYear =
-                                item.TaxIncentiveYear +
-                                "(" +
-                                item.TaxYearFrom +
-                                " မှ " +
-                                item.TaxYearTo +
-                                " အထိ)";
-                            taxIncentiveProfit =
-                                item.TaxIncentiveProfit + Tcurrency;
-                        }
-                        reinvestData =
-                            "<tr>\
-                        <td>" +
-                            item.BudgetYear +
-                            "</td>\
-                        <td>" +
-                            item.ReinvestBudgetYear +
-                            "(" +
-                            item.FromDate +
-                            " မှ " +
-                            item.ToDate +
-                            " အထိ)</td>\
-                        <td>" +
-                            item.Profit +
-                            Rcurrency +
-                            "</td>";
-                        if (profileStatus != 2) {
-                            reinvestData +=
-                                '<td><button class="btn btn-danger delete_reinvest btn-sm" type="button" value="' +
-                                item.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
-                        } else {
-                            reinvestData += "</tr>";
-                        }
+                        reinvestData = `<tr>
+                            <td>${item.BudgetYear}</td>
+                            <td>${formatBudgetYear(
+                                item.ReinvestBudgetYear,
+                                item.FromDate,
+                                item.ToDate
+                            )}</td>
+                            <td>${formatCur(
+                                item.Profit,
+                                item.reinvest_cur
+                            )}</td>
+                            <td>${formatBudgetYear(
+                                item.ApprovedYear,
+                                item.ApprovedYearFrom,
+                                item.ApprovedYearTo
+                            )}</td>
+                            <td>${formatBudgetYear(
+                                item.TaxIncentiveYear,
+                                item.TaxYearFrom,
+                                item.TaxYearTo
+                            )}</td>
+                            <td>${formatCur(
+                                item.TaxIncentiveProfit,
+                                item.tax_cur
+                            )}</td>
+                            <td>${action}</td>
+                        </tr>`;
 
                         $("#reinvestTbody").append(reinvestData);
                     });
@@ -154,3 +135,16 @@ $(document).ready(function () {
         }
     });
 });
+
+function formatCur(amount, cur) {
+    if (!amount) return "-";
+    return `${amount} ${cur.type}`;
+}
+
+function formatBudgetYear(year, from, to) {
+    if (!year) return "-";
+    return (
+        `<span class="mm">${year} (${from} မှ ${to} အထိ)</span>` +
+        `<span class="eng">${year} (From ${from} To ${to})</span>`
+    );
+}

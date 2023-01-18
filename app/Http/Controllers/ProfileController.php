@@ -2010,11 +2010,11 @@ class ProfileController extends Controller
         }
     }
 
-    
 
     public function fetchReinvest()
     {
-        $data = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)
+        $data = AppDetailReinvestmentAmount::with(['reinvestCur:id,type', 'taxCur:id,type'])
+            ->where('user_id', Auth::user()->id)
             ->where('applicationHead_id', null)
             ->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
