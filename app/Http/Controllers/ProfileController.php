@@ -2011,6 +2011,7 @@ class ProfileController extends Controller
     }
 
 
+
     public function fetchReinvest()
     {
         $data = AppDetailReinvestmentAmount::with(['reinvestCur:id,type', 'taxCur:id,type'])
@@ -2095,14 +2096,21 @@ class ProfileController extends Controller
     //add loan info
     public function addLoanInfo(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $rules = [
             'loanType' => 'required',
             'loanInfo' => 'required',
             'loanOrg' => 'required',
             'loanAmount' => 'required|integer',
             'loanInterest' => 'required|integer',
             'loneCurrency' => 'required',
-        ]);
+
+        ];
+
+        if ($request->loanRadio == 'option1') {
+            $rules['loanAtt'] = 'required';
+        }
+
+        $validator = Validator::make($request->all(), [...$rules]);
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
@@ -2129,6 +2137,7 @@ class ProfileController extends Controller
             $loanInfo->currency = $request->input('loneCurrency');
             $loanInfo->interest = $request->input('loanInterest');
             $loanInfo->LoanAttah = $att1;
+            $loanInfo->loanRadio = $request->input('loanRadio');
             $loanInfo->LoanAttahFilSize = $loanFileSize;
             $loanInfo->user_id = Auth::user()->id;
             $loanInfo->profile_id = Auth::user()->profile->id;
