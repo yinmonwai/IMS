@@ -2364,7 +2364,7 @@
                                     <div id="" class=" form-inline dt-bootstrap">
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <table class="table table-bordered nowrap " id=""
+                                                <table class="table table-bordered nowrap  text-center " id=""
                                                     style="width: 100%; overflow-x: scroll;">
                                                     <thead>
                                                         <tr>
@@ -2481,15 +2481,17 @@
                                                             <th colspan="2" rowspan="1" class="text-center">
                                                                 စုစုပေါင်း
                                                             </th>
-                                                            <th rowspan="1" colspan="2" class=" ">
+                                                            <th rowspan="1" colspan="1" style="border-color: white;" class=" ">
                                                                 {{ $mmSalary }}</th>
+                                                            <th rowspan="1" colspan="1"></th>
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $mmPermit }}</th>
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $mmIncrease }}</th>
 
-                                                            <th rowspan="1" colspan="2" class="">
+                                                            <th rowspan="1" colspan="1" class="">
                                                                 {{ $forSalary }}</th>
+                                                            <th rowspan="1" colspan="1"></th>
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $forPermit }}</th>
                                                             <th rowspan="1" colspan="1" class="">
@@ -2504,7 +2506,7 @@
                                 </div>
                                 <div class="col-12 pt-3">
                                     <h6 class="mt-2">မူလအဆိုပြုချက်နှင့်ခန့်ထားပြီးစာရင်း</h6>
-                                    <table class="table table-bordered nowrap mt-3">
+                                    <table class="table table-bordered nowrap mt-3 text-center">
                                         <thead>
                                             <tr>
                                                 <th> စဉ် </th>
@@ -2636,7 +2638,7 @@
                     <div class="row">
                         <div class="col-md-12" style="overflow-x:scroll;">
                             <h6 class="mt-2"><b> လက်ရှိခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်းများ</b></h6>
-                            <table class="table table-bordered nowrap mt-2" style="width: 100%">
+                            <table class="table table-bordered nowrap mt-2 text-center" style="width: 100%">
                                 <thead>
                                     <tr>
                                         <th>စဉ်</th>
