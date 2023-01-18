@@ -226,7 +226,7 @@ $(document).ready(function () {
         });
     });
     btnUpdateProduct.click(function () {
-        $(this).attr("disabled", true);
+        btnUpdateProduct.prop("disabled", true);
         var data = {
             product_id: $("#product_id").val(),
 
@@ -287,33 +287,31 @@ $(document).ready(function () {
             ],
         };
 
-        $.ajax({
-            type: "POST",
-            url: updateProduct,
-            data: data,
-            dataType: "json",
-            success: function (response) {
-                if (response.status == 400) {
-                    $("#errorProduct").empty();
-                    $("#errorProduct").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) {
-                        $("#errorProduct").append(
-                            "<li>" +
-                                error +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
-                        );
-                    });
-                } else if (response.success) {
-                    getProduct();
-                    alert(response.message);
-                    modal.modal("hide");
-                }
-            },
-            error: function (response) {
-                console.log(response);
-            },
-        });
+    $.ajax({
+        type: "POST",
+        url: updateProduct,
+        data: data,
+        dataType: "json",
+        success(response) {
+            getProduct();
+            alert(response.message);
+            modal.modal("hide");
+        },
+        error(response) {
+            $("#errorProduct").html(`
+            <ul class="alert alert-danger alert-dismissible">
+                <button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>
+                ${$.map(
+                    response.responseJSON.errors,
+                    (error) => `<li>${error}</li>`
+                ).join('')}
+            </ul>`);
+        },
+        complete() {
+            btnUpdateProduct.prop("disabled", false);
+        },
     });
+});
 
     $(document).on("click", ".deleteProductBtn", function (e) {
         e.preventDefault();
