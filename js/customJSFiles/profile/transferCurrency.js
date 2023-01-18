@@ -46,7 +46,7 @@ $(document).ready(function () {
                     alert(res.message);
                     $("#transferModal").modal("hide");
                     $("#transferModal").find("input").val("");
-
+                    $("#transferCountry").val("");
                     fetchdata();
                 }
             },
