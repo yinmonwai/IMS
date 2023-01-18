@@ -231,9 +231,31 @@
                 <div class="row mt-3">
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label>စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</label>
-                            <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                                name="comCommercialdate"disabled>
+                            <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိ့ပါသလား? </span><span class="eng">Commercial Date </span></label>
+                            <label><input type="radio" disabled class="form-check-input ml-3" name="commercialChecked" value="1" {{ $profile->commercialChecked == '1'? 'checked':'' }}><span class="text-dark"> Yes</span></label>
+                            <label><input type="radio" disabled class="form-check-input" name="commercialChecked" value="2" {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark"> No</span></label>
+                            @if ($profile->commercialChecked == '1')
+                            <div class="row mt-2" id="commercialDT">
+                                <div class="col-4">
+                                    <label>စီးပွားဖြစ်စတင်သည့်ရက်စွဲ :</label>
+                                </div>
+                                <div class="col-8">
+                                    <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
+                                        name="comCommercialdate" disabled>
+                                </div>
+                            </div>
+                            @endif
+                            @if ($profile->commercialChecked == '2')
+                            <div class="row mt-2" id="commercialDT2">
+                                <div class="col-5">
+                                    <label>စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ :</label>
+                                </div>
+                                <div class="col-7">
+                                    <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
+                                        name="CommercialDatePre" disabled>
+                                </div>
+                            </div>
+                            @endif 
                         </fieldset>
                     </div>
                     <div class="col-6">
@@ -4711,6 +4733,7 @@
             }
         });
     </script>
+    
     <script type="text/javascript">
         function openCity(evt, cityName) {
             var i, tabcontent, tablinks;
