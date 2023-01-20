@@ -512,7 +512,7 @@ class ProposalController extends Controller
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',
-            'country_id'=>'required',
+            'country_id' => 2 == $request->tableNo ? '' : 'required',
         ];
         if($request->currency_id=="2"){
             $rules['exchangeRate'] = 'required';
