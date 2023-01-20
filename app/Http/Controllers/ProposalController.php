@@ -504,7 +504,7 @@ class ProposalController extends Controller
     // Raw Proposal
     public function addProposalRaw(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $rules=[
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             'firstHsCode_id' => 'required',
@@ -513,7 +513,11 @@ class ProposalController extends Controller
             'unitPrice' => 'required',
             'qty' => 'required',
             'country_id'=>'required',
-        ]);
+        ];
+        if($request->currency_id=="2"){
+            $rules['exchangeRate'] = 'required';
+        }
+        $validator = Validator::make($request->all(), [...$rules]);
 
         if ($validator->fails()) {
             return response()->json([
