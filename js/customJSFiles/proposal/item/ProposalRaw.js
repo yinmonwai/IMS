@@ -361,15 +361,10 @@ $(document).ready(function () {
             data: data,
             success: function (response) {
                 if (response.status == 400) {
-                    $("#errorRaw").html("");
-                    $("#errorRaw").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, error) {
-                        $("#errorRaw").append(
-                            "<li>" +
-                                error +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
-                        );
-                    });
+                    let value = '<ul class="alert alert-danger">'
+                    $.each(response.errors, (key, error) => value += '<li>'+error+'</li>')
+                    value += '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>'
+                    $('#errorRaw').html(value);
                 } else if (response.success) {
                     $("#myRawTable1").DataTable().clear();
                     $("#myRawTable2").DataTable().clear();
