@@ -373,8 +373,7 @@ class ProposalController extends Controller
     public function updateProposalMachine(Request $request)
     {
         $machine = ApprovedProposalMachine::find($request->id);
-
-        $validator = Validator::make($request->all(), [
+        $rules = [
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             // 'firstHsCode_id' => 'required',
@@ -383,7 +382,11 @@ class ProposalController extends Controller
             'unitPrice' => 'required',
             'qty' => 'required',
             'country_id' => $machine->itemType_id === 2 ? '' : 'required',
-        ]);
+        ];
+        if ($request->currency_id == "2") {
+            $rules['exchangeRate'] = 'required';
+        }
+        $validator = Validator::make($request->all(), [...$rules]);
 
         if ($validator->fails()) {
             return response()->json([
