@@ -65,6 +65,12 @@ $(document).ready(function () {
                     $("#landDiv").hide();
                     $("#landTable").show(600);
                     $("#permitLandDiv").show(600);
+                    $("#districtLandSelect").html("<option disabled selected value>Select District</option>");
+                    $("#townshipLandSelect").html("<option disabled selected value>Select Township</option>");
+                    $(".businessZone").html("");
+                    $(".businessZone").attr('disabled', 'true');
+                    $("#landDiv").find("input").val("");
+                    $("#landDiv").find("select").val("");
                     fetchLand();
                 }
             },

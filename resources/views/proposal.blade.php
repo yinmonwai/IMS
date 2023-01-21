@@ -2433,7 +2433,7 @@
                                                                         class="eng">Region/State</span></label>
                                                                 <select name="landRegion" class="form-control abc"
                                                                     id="regionLandSelect" data-val="1">
-                                                                    <option disabled selected>Select Region/State</option>
+                                                                    <option disabled selected value>Select Region/State</option>
                                                                     @foreach ($region as $result)
                                                                         <option value="{{ $result->id }}">
                                                                             {{ $result->RegionName }}</option>
@@ -2447,7 +2447,7 @@
                                                                         class="eng">District </span></label>
                                                                 <select name="landDistrict" class="form-control"
                                                                     id="districtLandSelect" required>
-                                                                    <option disabled selected>Select District</option>
+                                                                    <option disabled selected value>Select District</option>
                                                                     {{-- @foreach ($district as $result)
 															<option value="{{$result->id}}">{{$result->DistrictName}}</option>
 															@endforeach --}}
@@ -2460,7 +2460,7 @@
                                                                         class="eng">Township</span></label>
                                                                 <select name="landTownship" class="form-control"
                                                                     id="townshipLandSelect" required>
-                                                                    <option disabled selected>Select Township</option> --}}
+                                                                    <option disabled selected value>Select Township</option> --}}
                                     {{-- @foreach ($township as $result)
 															<option value="{{$result->id}}">{{$result->TownshipName}}</option>
 															@endforeach --}}
@@ -2839,7 +2839,7 @@
                                                         class="eng">Region/State</span></label>
                                                 <select id="regionLandSelect" name="landRegion"
                                                     class="form-control abc" data-val="1">
-                                                    <option disabled selected>Select Region/State</option>
+                                                    <option disabled selected value>Select Region/State</option>
                                                     @foreach ($region as $result)
                                                         <option value="{{ $result->id }}">
                                                             {{ $result->RegionName }}</option>
@@ -2853,7 +2853,7 @@
                                                     </span></label>
                                                 <select id="districtLandSelect" name="landDistrict"
                                                     class="form-control" required>
-                                                    <option disabled selected>Select District</option>
+                                                    <option disabled selected value>Select District</option>
                                                     {{-- @foreach ($district as $result)
 											<option value="{{$result->id}}">{{$result->DistrictName}}</option>
 											@endforeach --}}
@@ -2866,7 +2866,7 @@
                                                         class="eng">Township</span></label>
                                                 <select id="townshipLandSelect" name="landTownship"
                                                     class="form-control" required>
-                                                    <option disabled selected>Select Township</option>
+                                                    <option disabled selected value>Select Township</option>
                                                     {{-- @foreach ($township as $result)
 											<option value="{{$result->id}}">{{$result->TownshipName}}</option>
 											@endforeach --}}
@@ -8270,7 +8270,7 @@
                 dataType: "JSON",
                 success: function(response) {
                     // console.log(response)
-                    let output = '<option disabled selected>Select District</option>';
+                    let output = '<option disabled selected value>Select District</option>';
                     $.each(response, function(index, value) {
                         output += `
 							<option value=${value.id}>${value.DistrictName}</option>
@@ -8298,7 +8298,7 @@
                 dataType: "JSON",
                 success: function(response) {
                     console.log(response)
-                    let output = '<option disabled selected>Select Township</option>';
+                    let output = '<option disabled selected value>Select Township</option>';
                     $.each(response, function(index, value) {
                         console.log(value)
                         output += `
@@ -8797,7 +8797,7 @@
                 dataType: "JSON",
                 success: function(response) {
                     // console.log(response)
-                    let output = '<option disabled selected>Select District</option>';
+                    let output = '<option disabled selected value>Select District</option>';
                     $.each(response, function(index, value) {
                         // console.log(value)
                         output += `
@@ -8822,7 +8822,7 @@
                 dataType: "JSON",
                 success: function(response) {
                     console.log(response)
-                    let output = '<option disabled selected>Select Township</option>';
+                    let output = '<option disabled selected value>Select Township</option>';
                     $.each(response, function(index, value) {
                         console.log(value)
                         output += `
