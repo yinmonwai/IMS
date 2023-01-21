@@ -77,7 +77,7 @@ $(document).ready(function () {
         event.preventDefault();
 
         $("#LandInd").hide();
-        $("#buildingActionCol").addClass("d-none");
+        //$("#buildingActionCol").addClass("d-none");
         // $('#buildingNewBtn').addClass('d-none');
         // $('#landSave').addClass('d-none');
         //$('#landDiv input[type="text"], select, textarea, input[type="date"], input[type="number"], input[type="email"]').attr("disabled", "disabled");
@@ -298,12 +298,10 @@ $(document).ready(function () {
                     }
                     console.log("this is land inform ", landInform);
 
-                    $.each(res.landTypes, (key, landType) => {
-                        if (landType.id == item.landType) {
-                            landTypeText = `<td><span class="mm">${landType.nameMM}</span>
-                                                <span class="en d-none">${landType.name}</span></td>`;
-                        }
-                    });
+                    
+                            landTypeText = `<td>${item.landType}</td>`;
+                        
+                  
 
                     let landAreaData =
                         "<tr>" +
