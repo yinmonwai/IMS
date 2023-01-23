@@ -2250,13 +2250,12 @@
 
                                 </tbody>
                             </table>
-                            <div id="landDiv">
-                                <div class="bg-green">
+                            <div id="landDiv" style="border: 1px solid green;">
+                                <div class="bg-green alert alert-dismissible mb-0 rounded-0">
                                     <span class="p-2 text-white">New Location</span>
-                                    <button id="cancelBtn" type="button" class="btn p-2" value=""
-                                        style="margin-left: 55em;"><i class="fa fa-times"></i> </button>
+                                    <button id="cancelBtn" type="button" class="btn-close" value=""></button>
                                 </div>
-                                <div class="p-4" style="border: 1px solid green;">
+                                <div class="p-4">
                                     <ul id="landError">
                                     </ul>
                                     <div class="row">
