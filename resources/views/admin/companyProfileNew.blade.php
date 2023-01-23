@@ -4182,7 +4182,7 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
+                        <td>{{$val->country?->CountryName}}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
