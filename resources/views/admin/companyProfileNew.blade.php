@@ -2842,7 +2842,7 @@
                                         <tr class="tr">
                                             <th colspan="54" style="text-align:left"><span class="eng">Foreign
                                                     Products</span><span
-                                                    class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပ)</span></th>
+                                                    class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span></th>
                                         </tr>
                                         <tr>
 
@@ -3086,7 +3086,7 @@
                                         <tr class="tr">
                                             <th colspan="54" style="text-align:left;"><span class="eng">Local
                                                     Products</span><span
-                                                    class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span></th>
+                                                    class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span></th>
                                         </tr>
                                         <tr>
 
@@ -3328,7 +3328,7 @@
                                 </tr>
                             </table>
                             <div class="table-responsive" id="foreignServiceForm">
-                                <table class="table table-bordered mt-5">
+                                <table class="table table-bordered mt-5 text-center">
                                     <thead class="text-center">
                                         <tr class="text-start" style="background-color: #F1F1F1">
                                             <th colspan="52">
@@ -3526,7 +3526,7 @@
                                             <th><span class="eng">Currency</span><span
                                                     class="mm">ငွေကြေးပုံစံ</span></th>
                                             <!-- Tenth Year End -->
-                                            <th>Remark</th>
+                                            <th>မှတ်ချက်</th>
                                         </tr>
                                     </thead>
                                     <tbody id="exportProduct">
@@ -3600,7 +3600,7 @@
                             </div>
 
                             <div class="table-responsive" id="localServiceForm">
-                                <table class="table table-bordered mt-5">
+                                <table class="table table-bordered mt-5 text-center">
                                     <thead class="text-center">
                                         <tr class="text-start" style="background-color: #F1F1F1">
                                             <th colspan="52">
@@ -3798,7 +3798,7 @@
                                             <th><span class="eng">Currency</span><span
                                                     class="mm">ငွေကြေးပုံစံ</span></th>
                                             <!-- Tenth Year End -->
-                                            <th>Remark</th>
+                                            <th>မှတ်ချက်</th>
                                         </tr>
                                     </thead>
                                     <tbody id="exportProduct">
