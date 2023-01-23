@@ -1890,11 +1890,13 @@
                                     </thead>
                                     <tbody id="tranferBody">
                                         @foreach ($transfers as $transfer)
+                                        <tr>
                                             <td>{{ $transfer->transfer_year }}</td>
                                             <td>{{ $transfer->transfer_amount }}</td>
                                             <td>{{ $transfer->currency->type }}</td>
                                             <td>{{ $transfer->transfree_name }}</td>
                                             <td>{{ $transfer->country->CountryName }}</td>
+                                        </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
