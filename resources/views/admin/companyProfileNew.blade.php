@@ -4036,6 +4036,7 @@
         <table class="table table-bordered hover cell-border data-table text-center" id="myTable2" width="100%">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
+                    <th>#</th>
                     <th>ပစ္စည်းအမည်</th>
                     <th> ရေတွက်ပုံ</th>
                     <th> အရေအတွက်</th>
@@ -4073,6 +4074,7 @@
         <table class="table table-bordered hover cell-border data-table text-center" id="myTable3" width="100%">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
+                    <th>#</th>
                     <th>ပစ္စည်းအမည်</th>
                     <th> ရေတွက်ပုံ</th>
                     <th> အရေအတွက်</th>
@@ -4082,7 +4084,6 @@
                     <th> စက်ပစ္စည်းအမျိုးအစား</th>
                     <th> တင်သွင်းပြီးအရေအတွက်</th>
                     <th> တင်သွင်းပြီးတန်ဖိုး</th>
-                    <th width="8%">လုပ်ဆောင်ချက်</th>
                 </tr>
             </thead>
             <tbody>
