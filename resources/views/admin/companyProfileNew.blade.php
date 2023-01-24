@@ -2413,14 +2413,14 @@
                                                                             </thead>
                                                                             <tbody id="buildingInfo">
                                                                                 @foreach ($buildings as $building)
-                                                                                    @if ($building->land_id == $land->id)
+                                                                                    
                                                                                         <tr>
                                                                                             <td>{{ $building->qty }}</td>
                                                                                             <td>{{ $building->unit }}</td>
                                                                                             <td>{{ $building->area }}</td>
                                                                                             <td>{{ $building->floor }}</td>
                                                                                         </tr>
-                                                                                    @endif
+                                                                                    
                                                                                 @endforeach
                                                                             </tbody>
                                                                         </table>
