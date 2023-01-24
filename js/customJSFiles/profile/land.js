@@ -50,15 +50,15 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 if (response.status == 400) {
-                    $("#landError").html("");
-                    $("#landError").addClass("alert alert-danger");
+                    $("#landError").html("<ul class='alert alert-danger alert-dismissible'></ul>");
                     $.each(response.errors, function (key, err_values) {
-                        $("#landError").append(
-                            "<li>" +
-                                (err_values || "Duplicate Original Land") +
-                                "</li>"
+                        $("#landError ul").append(
+                            "<li>" + (err_values || "Duplicate Original Land") + "</li>"
                         );
                     });
+                    $("#landError ul").append(
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                    );
                 } else {
                     $("#landError").html("");
                     $("#landError").removeClass("alert alert-danger");

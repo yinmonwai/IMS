@@ -2256,8 +2256,8 @@
                                     <button id="cancelBtn" type="button" class="btn-close" value=""></button>
                                 </div>
                                 <div class="p-4">
-                                    <ul id="landError">
-                                    </ul>
+                                    <div id="landError">
+                                    </div>
                                     <div class="row">
                                         <h5><span class="mm">မြေပိုင်ရှင်</span><span class="eng">Owner of
                                                 Land</span></h5>

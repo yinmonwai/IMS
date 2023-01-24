@@ -1790,15 +1790,33 @@ class ProfileController extends Controller
     // add land info
     public function addLandInfo(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $rules =[
             // 'landRentFrom' => 'required',
             // 'landRentTo' => 'required',
             'landOwnerType' => 'required',
+            'landContactName' => 'required',
+            'landContactPosition' => 'required',
+            'landRegion' => 'required',
+            'landDistrict' => 'required',
+            'landTownship' => 'required',
             'landWard' => 'required',
             'landAddress' => 'required',
+            'landContactPhone' => 'required',
+            'landContactEmail' => 'required',
             // 'landArea' => 'required',
             // 'landType' => 'required',
-        ]);
+        ];
+        if($request->landOwnerType == '1'){
+            $rules['landIndName']= 'required';
+        }
+        else if($request->landOwnerType == '2'){
+            $rules['landComName']= 'required';
+            $rules['landComReg']='required';
+        }
+        else if($request->landOwnerType == '3'){
+            $rules['landGovName']= 'required';
+        }
+        $validator = Validator::make($request->all(),$rules);
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
