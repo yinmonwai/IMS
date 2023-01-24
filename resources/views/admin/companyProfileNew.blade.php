@@ -2039,16 +2039,6 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="row">
-                                                    <div class="col-12 mt-3">
-                                                        <fieldset class="form-group">
-                                                            <label>နေရပ်လိပ်စာအသေးစိတ်</label>
-                                                            <br />
-                                                            <textarea class="form-control mt-2" name="landAddress" id="landIndAddress" disabled>{{ $land->DetailAddress }}</textarea>
-                                                        </fieldset>
-                                                    </div>
-                                                </div>
-
                                                 <div class="row landContact mt-3">
                                                     <h6><span class="mm ">မြေ/အဆောက်အအုံနှင့်စပ်လျဉ်း၍ ဆက်သွယ်ရမည့်
                                                             ပုဂ္ဂိုလ်</h6>
@@ -2215,9 +2205,9 @@
 
                                                     <div class="col-12 mt-3">
                                                         <fieldset class="form-group">
-                                                            <label>လိပ်စာအသေးစိပ် </label> <b class="text-danger">*</b>
+                                                            <label>လိပ်စာအသေးစိတ် </label> <b class="text-danger">*</b>
                                                             <br />
-                                                            <textarea class="form-control" name="landAddress" id="landAddress" disabled>{{ $land->Address }}</textarea>
+                                                            <textarea class="form-control" name="landAddress" id="landAddress" disabled>{{ $land->DetailAddress }}</textarea>
                                                         </fieldset>
                                                     </div>
                                                 </div>
