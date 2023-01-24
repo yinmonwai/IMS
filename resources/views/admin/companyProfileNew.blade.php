@@ -2582,7 +2582,7 @@
                                                                 စုစုပေါင်း
                                                             </th>
                                                             <th rowspan="1" colspan="1" style="border-color: white;" class=" ">
-                                                                {{ $mmSalary }}</th>
+                                                                {{ $mmTotal }}</th>
                                                             <th rowspan="1" colspan="1"></th>
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $mmPermit }}</th>
@@ -2590,7 +2590,7 @@
                                                                 {{ $mmIncrease }}</th>
 
                                                             <th rowspan="1" colspan="1" class="">
-                                                                {{ $forSalary }}</th>
+                                                                {{ $forTotal }}</th>
                                                             <th rowspan="1" colspan="1"></th>
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $forPermit }}</th>
