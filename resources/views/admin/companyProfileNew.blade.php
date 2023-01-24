@@ -2385,7 +2385,7 @@
                                                             <div class="form-group">
                                                                 <div class="row">
                                                                     <div class="col-sm-12">
-                                                                        <table class="table table-bordered">
+                                                                        <table class="table table-bordered text-center">
                                                                             <thead>
                                                                                 <tr>
                                                                                     <th class="sorting" tabindex="0"
