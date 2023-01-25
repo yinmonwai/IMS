@@ -97,6 +97,7 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (res) {
+                let profileStatus = res.profile[0].status;
                 if (res.land["rentTypes"] == "1") {
                     $("#landCheck").prop("checked", true);
                     $("#buildingTable").addClass("d-none");
@@ -175,6 +176,7 @@ $(document).ready(function () {
                 // }
                 // $('#currency option[value='+res.land["currency_id"]+']').attr('selected', 'selected');
                 $("#others").val(res.land["otherRental"]);
+                
 
                 if (res.land["OwnerType"] == "1") {
                     $("#LandInd").show();
@@ -191,7 +193,7 @@ $(document).ready(function () {
                 }
                 $("#buildingInfo").html("");
                 if (res.buildings.length !== 0) {
-                    let profileStatus = res.profile[0].status;
+                    
                     $.each(res.buildings, function (key, item) {
                         $("#buildingInfo").append(
                             "<tr>\
@@ -217,60 +219,10 @@ $(document).ready(function () {
                 } else {
                     $("#buildingInfo").append(noDataHTML);
                 }
+                
+                
+                $("#LandRentTable").html(landrenttable(res.landRents, profileStatus));
 
-                $("#LandRentTable").html("");
-
-                $.each(res.landRents, (key, item) => {
-                    let landInform = "";
-                    let [year, month, day] = item.leasePeriod.split(",");
-                    let period = formatDateMM({ year, month, day });
-
-                    switch (item.information) {
-                        case 0:
-                            landInform =
-                                '<td><span class="mm">မူလ</span><span class="en d-none">As Per Proposal</span></td>';
-                            break;
-
-                        case 1:
-                            landInform =
-                                '<td><span class="mm">ပထမအကြိမ်</span><span class="en d-none">First Time Extenstion</span></td>';
-                            break;
-
-                        case 2:
-                            landInform =
-                                '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en d-none">Second Times Extenstion</span></td>';
-                            break;
-
-                        case 3:
-                            landInform =
-                                '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
-                            break;
-                    }
-
-                    let landRentData =
-                        "<tr>" +
-                        landInform +
-                        "<td>" +
-                        item.leaseStartDate +
-                        "</td>\
-                                        <td>" +
-                        item.leaseEndDate +
-                        "</td>\
-                                        <td>" +
-                        period +
-                        "</td>";
-                    // if (profileStatus != 2) {
-                    landRentData +=
-                        '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="' +
-                        item.id +
-                        '" >\
-                        <i class="far fa-trash-alt"></i></button></td></tr>';
-                    // } else {
-                    //     landRentData += '</tr>';
-                    // }
-
-                    $("#LandRentTable").append(landRentData);
-                });
 
                 $("#landAreaTable").html("");
 
@@ -496,3 +448,58 @@ $(document).ready(function () {
         });
     }
 });
+function landrenttable(landRents,profileStatus){
+    let rows = '';
+    $.each(landRents, (key, item) => {
+        let landInform = "";
+        let [year, month, day] = item.leasePeriod.split(",");
+        let period = formatDateMM({ year, month, day });
+
+        switch (item.information) {
+            case 0:
+                landInform =
+                    '<td><span class="mm">မူလ</span><span class="en d-none">As Per Proposal</span></td>';
+                break;
+
+            case 1:
+                landInform =
+                    '<td><span class="mm">ပထမအကြိမ်</span><span class="en d-none">First Time Extenstion</span></td>';
+                break;
+
+            case 2:
+                landInform =
+                    '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en d-none">Second Times Extenstion</span></td>';
+                break;
+
+            case 3:
+                landInform =
+                    '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
+                break;
+        }
+
+        let landRentData =
+            "<tr>" +
+            landInform +
+            "<td>" +
+            item.leaseStartDate +
+            "</td>\
+                            <td>" +
+            item.leaseEndDate +
+            "</td>\
+                            <td>" +
+            period +
+            "</td>";
+        if (profileStatus != 2) {
+        landRentData +=
+            '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="' +
+            item.id +
+            '" >\
+            <i class="far fa-trash-alt"></i></button></td></tr>';
+        } else {
+            landRentData += '</tr>';
+        }
+        rows += landRentData;
+    });
+    return rows; 
+     
+}

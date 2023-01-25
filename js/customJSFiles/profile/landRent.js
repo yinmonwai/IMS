@@ -2,7 +2,6 @@ $(document).ready(function () {
     const noDataHTML =
         '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
 
-    fetchLandRent();
     $(".addlandRent").click(function (e) {
         $(".addlandRent").attr("disabled", true);
         e.preventDefault();
@@ -84,65 +83,11 @@ $(document).ready(function () {
             success: function (response) {
                 console.log("This is land rents : ", response.landRents);
                 let profileStatus = response.profile[0].status;
-                $("#LandRentTable").html("");
                 if (response.landRents.length !== 0) {
-                    $.each(response.landRents, function (key, item) {
-                        console.log("land rend id ", item.id);
-                        if (item.proposal_land_id == $("#land_land_id").val()) {
-                            let landInform = "<tr>";
-                            let periodArr = item.leasePeriod.split(",");
-                            let period = `${periodArr[0] || 0}နှစ် ${
-                                periodArr[1] || 0
-                            }လ ${periodArr[2] || 0}ရက်`;
-
-                            switch (item.information) {
-                                case 0:
-                                    landInform +=
-                                        '<td><span class="mm">မူလ</span><span class="en d-none">As Per Proposal</span></td>';
-                                    break;
-
-                                case 1:
-                                    landInform +=
-                                        '<td><span class="mm">ပထမအကြိမ်</span><span class="en d-none">First Time Extenstion</span></td>';
-                                    break;
-
-                                case 2:
-                                    landInform +=
-                                        '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en d-none">Second Times Extenstion</span></td>';
-                                    break;
-
-                                case 3:
-                                    landInform +=
-                                        '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
-                                    break;
-                            }
-
-                            let landRentData =
-                                landInform +
-                                "<td>" +
-                                item.leaseStartDate +
-                                "</td>\
-                                                <td>" +
-                                item.leaseEndDate +
-                                "</td>\
-                                                <td>" +
-                                period +
-                                "</td>";
-                            if (profileStatus != 2) {
-                                landRentData +=
-                                    '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="' +
-                                    item.id +
-                                    '" >\
-                                <i class="far fa-trash-alt"></i></button></td></tr>';
-                            } else {
-                                landRentData += "</tr>";
-                            }
-
-                            $("#LandRentTable").append(landRentData);
-                        }
-                    });
+                    
+                    $("#LandRentTable").html(landrenttable(response.landRents, profileStatus));
                 } else {
-                    $("#LandRentTable").append(noDataHTML);
+                    $("#LandRentTable").html(noDataHTML);
                 }
             },
         });
