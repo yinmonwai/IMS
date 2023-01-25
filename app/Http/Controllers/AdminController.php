@@ -615,10 +615,8 @@ class AdminController extends Controller
         // dd($lands);
         $landRents = ProposalLandLease::where('profile_id', '=', $id)->get();
         $landAreas = ProposalLandArea::where('profile_id', '=', $id)->get();
-        $buildings = BuildingInformation::where('profile_id', '=', $id)->get();
         $landTypes = LandType::all();
         $zones = BusinessZone::all();
-        // dd($lands, $landRents, $landAreas, $buildings, $landTypes);
         $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
         $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
 
@@ -627,7 +625,7 @@ class AdminController extends Controller
             'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
             'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches',
             'yearlyProducts', 'product_foreign', 'product_local', 'actual_products', 'service_foreign', 'service_local', 'actual_services', 'product_countries', 'service_countries',
-            'lands', 'landRents', 'landAreas', 'buildings', 'landTypes', 'zones'));
+            'lands', 'landRents', 'landAreas', 'landTypes', 'zones'));
     }
 
     public function profileRemarkStore(Request $request)

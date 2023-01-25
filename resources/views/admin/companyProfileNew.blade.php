@@ -2412,15 +2412,13 @@
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody id="buildingInfo">
-                                                                                @foreach ($buildings as $building)
-                                                                                    
-                                                                                        <tr>
-                                                                                            <td>{{ $building->qty }}</td>
-                                                                                            <td>{{ $building->unit }}</td>
-                                                                                            <td>{{ $building->area }}</td>
-                                                                                            <td>{{ $building->floor }}</td>
-                                                                                        </tr>
-                                                                                    
+                                                                                @foreach ($land->buildings as $building)
+                                                                                    <tr>
+                                                                                        <td>{{ $building->qty }}</td>
+                                                                                        <td>{{ $building->unit }}</td>
+                                                                                        <td>{{ $building->area }}</td>
+                                                                                        <td>{{ $building->floor }}</td>
+                                                                                    </tr>
                                                                                 @endforeach
                                                                             </tbody>
                                                                         </table>
@@ -2439,7 +2437,7 @@
                         </div>
 
                     </div>
-               
+
 
                 <div id="Labour" class="tabcontent">
                     <h4 class="text-center mt-2" style="text-transform: uppercase;">ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု ၏
@@ -5282,7 +5280,6 @@
     <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/landRightAndArea.js') }}"></script>
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
