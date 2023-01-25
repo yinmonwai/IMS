@@ -566,7 +566,7 @@
                         </div>
                         <hr>
                     </div>
-                    <!-- Tabs End --------------------------------------------------------------------------------------------------- -->                
+                    <!-- Tabs End --------------------------------------------------------------------------------------------------- -->
                     <!-- Profile Tab Info Start ---------------------------------------------------------------------------------- -->
                     {{-- {{ $profile }} --}}
                     <div id="profile" class="tabcontent" style="display: block;">
@@ -2445,7 +2445,7 @@
                                                                 <label><span class="mm">ခရိုင် </span><span
                                                                         class="eng">District </span></label>
                                                                 <select name="landDistrict" class="form-control"
-                                                                    id="districtLandSelect" required>
+                                                                    id="districtLandSelect">
                                                                     <option disabled selected value>Select District</option>
                                                                     {{-- @foreach ($district as $result)
 															<option value="{{$result->id}}">{{$result->DistrictName}}</option>
@@ -2458,7 +2458,7 @@
                                                                 <label><span class="mm">မြို့နယ်</span><span
                                                                         class="eng">Township</span></label>
                                                                 <select name="landTownship" class="form-control"
-                                                                    id="townshipLandSelect" required>
+                                                                    id="townshipLandSelect">
                                                                     <option disabled selected value>Select Township</option> --}}
                                     {{-- @foreach ($township as $result)
 															<option value="{{$result->id}}">{{$result->TownshipName}}</option>
@@ -2851,7 +2851,7 @@
                                                 <label><span class="mm">ခရိုင် </span><span class="eng">District
                                                     </span></label>
                                                 <select id="districtLandSelect" name="landDistrict"
-                                                    class="form-control" required>
+                                                    class="form-control">
                                                     <option disabled selected value>Select District</option>
                                                     {{-- @foreach ($district as $result)
 											<option value="{{$result->id}}">{{$result->DistrictName}}</option>
@@ -2864,7 +2864,7 @@
                                                 <label><span class="mm">မြို့နယ်</span><span
                                                         class="eng">Township</span></label>
                                                 <select id="townshipLandSelect" name="landTownship"
-                                                    class="form-control" required>
+                                                    class="form-control">
                                                     <option disabled selected value>Select Township</option>
                                                     {{-- @foreach ($township as $result)
 											<option value="{{$result->id}}">{{$result->TownshipName}}</option>
