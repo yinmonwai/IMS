@@ -159,7 +159,7 @@ class ProposalController extends Controller
             $rules['exchangeRate'] = 'required';
         }
         $validator = Validator::make($request->all(), [...$rules]);
-       
+
         if ($validator->fails()) {
             return response()->json([
                 'status' => 400,
@@ -917,6 +917,7 @@ class ProposalController extends Controller
             'total' => 'required|numeric|min:1',
             'export_type' => 'required|in:local,foreign',
             'currency_id' => 'required|exists:currencies,id',
+            'remark' => '',
         ]);
     }
 
