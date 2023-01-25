@@ -4,6 +4,22 @@ $(document).ready(function () {
 
     fetchReinvestAmount();
 
+    $('input[name="reinvest"]').click(function() {
+        if ($("#reinvestYes").is(":checked")) {
+            $('#reinvestDiv').removeClass('d-none');
+        } else {
+            $('#reinvestDiv').addClass('d-none');
+        }
+    });
+
+    $('input[name="reinvestTaxExempt"]').click(function() {
+        if ($("#taxYes").is(":checked")) {
+            $('#taxExemptDiv').removeClass('d-none');
+        } else {
+            $('#taxExemptDiv').addClass('d-none');
+        }
+    });
+
     $("#reinvestSave").click(function (e) {
         e.preventDefault();
         var data = {
