@@ -62,6 +62,13 @@ $(document).ready(function () {
         });
     });
 
+    $("#LandAreaModal").on('hidden.bs.modal', function () {
+        $("#errorLandArea").html("");
+        $("#LandAreaModal").find("input").val("");
+        $("#landAeraInformation").val("");
+        fetchLandArea();
+    })
+
     function fetchLandArea() {
         $.ajax({
             type: "get",

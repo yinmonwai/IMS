@@ -74,6 +74,12 @@ $(document).ready(function () {
             },
         });
     });
+    $("#LandRentModal").on("hidden.bs.modal", function(){
+        $("#errorLandRent").html("");
+        $("#LandRentModal").find("input").val("");
+        $("#landRentInformation").val("");
+        fetchLandRent();
+    });
 
     function fetchLandRent() {
         $.ajax({

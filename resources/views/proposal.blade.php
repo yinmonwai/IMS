@@ -2967,7 +2967,7 @@
                                                                 </label>
                                                                 <select id="landAeraInformation" class="form-control"
                                                                     name="landAreaInformation">
-                                                                    <option value=" ">Select</option>
+                                                                    <option value="">Select</option>
                                                                     <option class="eng" value="0">As Per
                                                                         Proposal</option>
                                                                     <option class="mm" value="0">မူလ</option>
