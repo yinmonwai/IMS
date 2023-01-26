@@ -48,13 +48,13 @@
 
                     <span class="mm">ရှယ်ယာရှင်များ</span><span class="eng"> Shareholders</span>
                     <br>
-                    <table class="table table-bordered mt-2">
+                    <table class="table table-bordered text-center mt-2">
                         <thead>
                             <tr>
                                 <th><span class="mm">အမည်</span> <span class="eng"> Name</span></th>
-                                <th><span class="mm">ရင်းနှီးမြှုပ်နံသူအမျိုးအစား</span> <span
+                                <th><span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span> <span
                                         class="eng">Shareholder Type</span></th>
-                                <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span> <span
+                                <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ/နိုင်ငံသား</span> <span
                                         class="eng">Incorporated Country</span></th>
                                 <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="eng">Investment
                                         Ratio</span></th>
@@ -91,15 +91,15 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-sm-12">
-                                <table class="table table-bordered">
+                                <table class="table table-bordered text-center">
                                     <thead>
                                         <tr>
                                             <th><span class="mm">အမည်</span> <span class="eng"> Name</span></th>
-                                            <th><span class="mm">ရင်းနှီးမြှုပ်နံသူအမျိုးအစား</span> <span
+                                            <th><span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span> <span
                                                     class="eng">Shareholder Type</span></th>
-                                            <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span> <span
+                                            <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ/နိုင်ငံသား </span> <span
                                                     class="eng">Incorporated Country</span></th>
-                                            <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span
+                                            <th><span class="mm">ရင်းနှီးမြှုပ်နှံသည့်အချိုး</span> <span
                                                     class="eng">Investment Ratio</span></th>
                                             <th width="10%" class="sorting sorting_asc" tabindex="0"
                                                 aria-controls="DirectorTbl" rowspan="1" colspan="1"
@@ -130,7 +130,7 @@
             </div>
             <div>
                 <h4 style="font-size: 18px;" class="mt-3"><span class="eng">Change Form of Investment ?</span><span
-                        class="mm">ရှယ်ရာလွဲပြောင်းခြင်းကြောင့်ရင်နှီးမြုပ်နှံမှုပုံစံပြောင်းပါသလား?</span></h4>
+                        class="mm">ရှယ်ရာလွှဲပြောင်းခြင်းကြောင့်ရင်နှီးမြုပ်နှံမှုပုံစံပြောင်းပါသလား?</span></h4>
                 <input type="radio" id="shareYes" name="shareType" value="1" style="width: 15px; height:15px;">
                 <label for="shareYes" style="margin-right: 20px;"><span class="eng">Yes </span><span
                         class="mm">Yes</span></label>
@@ -141,7 +141,7 @@
             </div>
             <div class="row parentCom">
                 <div class="col  ">
-                    <label for="" class=" text-danger">ရှယ်ရာလွဲပြောင်းခြင်းကြောင့် ရင်နှီးမြုပ်နှံမှုပုံစံ
+                    <label for="" class=" text-danger">ရှယ်ရာလွှဲပြောင်းခြင်းကြောင့် ရင်နှီးမြုပ်နှံမှုပုံစံ
                         ပြောင်းလဲမှုရှိပါက ရင်နှီးမြုပ်နှံမှုပုံစံပြောင်းလဲခြင်းကို ထပ်မံလျှောက်ထားရန်လိုအပ်ပါသည်။ </label>
                     {{-- <label for="" class="eng text-danger">If yes, please notify or request approval from MIC to change particulars related to the investment type. You can do this in the Permit Amendment section of the Investor Portal </label> --}}
                 </div>
