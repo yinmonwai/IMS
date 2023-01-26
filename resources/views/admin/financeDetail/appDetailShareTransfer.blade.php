@@ -693,7 +693,7 @@
                                     <span class="mt-4">Approve ပေးမှာသေချာပါသလား</span><br>
                                     <div class="mt-3">
                                         <button type="button" class="btn btn-secondary btn-lg me-3"
-                                            data-bs-dismiss="modal">Cancle</button>
+                                            data-bs-dismiss="modal">Cancel</button>
                                         <button type="submit" name="btnApprove" value="1"
                                             class="btn btn-lg bg-success text-white">Yes</button>
                                     </div>

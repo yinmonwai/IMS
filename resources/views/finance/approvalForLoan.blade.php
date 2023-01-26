@@ -66,8 +66,7 @@
         I hereby submit the following information to the Myanmar Investment Commission (MIC) in order to get approval
         from the Central Bank of Myanmar for a foreign loan:</p> --}}
                 </div>
-                <br>
-                <div class="mt-3">
+                <div class="">
                     <div class="row ps-3 py-3 bg-light">
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="loanRadio" id="loanApproval"
@@ -119,7 +118,7 @@
                         <div class="loanChanges d-none">
                             <div class="row mt-2">
                                 <div class="col-md-12">
-                                    <label><span class="mm"> ချေးငွေပြင်ဆင်မည့်အဖွဲအစည်းကိုရွေးချယ်ပါ </span><span
+                                    <label><span class="mm"> ချေးငွေပြင်ဆင်မည့်အဖွဲ့အစည်းကိုရွေးချယ်ပါ </span><span
                                             class="eng">Select Organization for loan changes</span></label>
                                     <select class="form-control changeLoanOrg " name="changeLoanOrg">
                                         <option value="">Select</option>
@@ -180,35 +179,36 @@
                         <div class="row mt-2">
                             <label for=""><b> <span class="eng"> Current Invested Amount</span> <span
                                         class="mm">ယခုရင်းနှီးမြှုပ်နှံထားသည့်ပမာဏ</span></b></label>
-                            <div class="col-md-3 mt-2">
-                                <label><span class="eng"> In Cash (MMK)</span><span class="mm">ငွေသားထည်ဝင်မှုပမာဏ
-                                        <br> (MMK)</span> </label>
-                                <input class="form-control mt-2" type="number" name="inCashMMK" step="any"
+                            <div class="col-md-6 mt-2">
+                                <label><span class="eng"> In Cash (MMK)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(MMK)</span> </label>
+                                <input class="form-control mt-2" type="number" min="0" name="inCashMMK" step="0.01"
                                     required />
                             </div>
-                            <div class="col-md-3 mt-2">
-                                <label><span class="eng"> In Cash (USD)</span><span class="mm">ငွေသားထည်ဝင်မှုပမာဏ
-                                        <br>(USD)</span> </label>
-                                <input class="form-control mt-2" type="number" name="inCashUSD" step="any"
+                            <div class="col-md-6 mt-2">
+                                <label><span class="eng"> In Cash (USD)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(USD)</span> </label>
+                                <input class="form-control mt-2" type="number" min="0" name="inCashUSD" step="0.01"
                                     required />
                             </div>
-                            <div class="col-md-3 mt-2">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mt-2">
                                 <label> <span class="eng"> In Kind(MMK)</span><span
-                                        class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှပမာဏ(MMK)</span></label>
-                                <input class="form-control mt-2" type="number" name="inKindMMK" step="any"
+                                        class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှုပမာဏ(MMK)</span></label>
+                                <input class="form-control mt-2" type="number" min="0" name="inKindMMK" step="0.01"
                                     required />
                             </div>
-                            <div class="col-md-3 mt-2">
+                            <div class="col-md-6 mt-2">
                                 <label> <span class="eng"> In Kind(USD)</span><span
-                                        class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှပမာဏ(USD)</span></label>
-                                <input class="form-control mt-2" type="number" name="inKindUSD" step="any"
+                                        class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှုပမာဏ(USD)</span></label>
+                                <input class="form-control mt-2" type="number" min="0" name="inKindUSD" step="0.01"
                                     required />
                             </div>
                         </div>
 
                         <div class="row mt-2">
                             <div class="col-md-12">
-                                <label for="">Reason</label>
+                                <label> <span class="eng">Reason</span><span
+                                        class="mm">အကြောင်းအရာ</span></label>
                                 <textarea name="amendReason" cols="30" rows="3" class="form-control"></textarea>
                             </div>
                         </div>
@@ -332,7 +332,7 @@
 
                             <div class="col-md-6">
                                 <label for=""> <span class="eng">Board of Directors' resolution
-                                        (Original)</span> <span class="mm">ဒါရိုက်တာအဖွဲအစည်းအဝေးဆုံးဖြတ်ချက်</span>
+                                        (Original)</span> <span class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span>
                                 </label>
                                 <input type="file" class="form-control mt-2" name="bod"required
                                     accept="application/pdf" />
@@ -393,7 +393,7 @@
                     </div>
                     <div class=" d-flex justify-content-end mt-3">
                         <button class="btn btn-green me-2">Submit</button>
-                        <a href="{{ route('home') }}" class="btn btn-outline-danger">Cancle</a>
+                        <a href="{{ route('home') }}" class="btn btn-outline-danger">Cancel</a>
                     </div>
                 </div>
             </div>

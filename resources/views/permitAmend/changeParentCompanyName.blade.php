@@ -178,7 +178,7 @@
                 <hr class="mt-3">
                 <div class=" d-flex justify-content-end">
                     <button class="btn btn-green me-2">Submit</button>
-                    <button class="btn btn-outline-danger">Cancle</button>
+                    <button class="btn btn-outline-danger">Cancel</button>
                 </div>
 
             </div>

@@ -5392,7 +5392,7 @@
                                         မှန်ကန်မှုရှိကြောင်းအာမခံပါသလား Submit လုပ်ပီးပါက ပြင်ဆင်၍ မရတော့ပါ ။</span><br>
                                     <div class="mt-3">
                                         <button type="button" class="btn btn-secondary btn-lg me-3"
-                                            data-bs-dismiss="modal">Cancle</button>
+                                            data-bs-dismiss="modal">Cancel</button>
                                         <button type="submit" name="btnApprove" value="1" class="btn btn-lg"
                                             style="color: white;background-color:  orangered">Yes</button>
                                     </div>
