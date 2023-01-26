@@ -87,16 +87,22 @@ $(document).ready(function () {
             processData: false,
             success: function (response) {
                 if (response.status == 400) {
-                    $("#errorInvest").html("");
-                    $("#errorInvest").addClass("alert alert-danger");
+                    $("#errorInvest").html("<ul class='alert alert-danger alert-dismissible'></ul>");
                     $.each(response.errors, function (key, err_values) {
-                        $("#errorInvest").append("<li>" + err_values + "</li>");
+                        $("#errorInvest ul").append(
+                            "<li>" + err_values  + "</li>"
+                        );
                     });
+                    $("#errorInvest ul").append(
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
+                    );
                 } else if (response.status == 250) {
-                    $("#errorInvest").html("");
-                    $("#errorInvest").addClass("alert alert-danger");
-                    $("#errorInvest").append(
-                        "<li>" + response.errors + "</li>"
+                    $("#errorInvest").html("<ul class='alert alert-danger alert-dismissible'></ul>");
+                    $("#errorInvest ul").append(
+                        "<li>" + response.errors  + "</li>"
+                    );
+                    $("#errorInvest ul").append(
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                     );
                 } else {
                     $("#errorInvest").html("");

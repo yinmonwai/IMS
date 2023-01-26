@@ -2367,12 +2367,31 @@ class ProfileController extends Controller
         } else {
             $ratio = $ratio - $invest->sumRatio;
         }
-
-        $validator = Validator::make($request->all(), [
+        $rules=[
             'type' => 'required',
             'shareQty' => 'required',
             'shareRatio' => 'required',
-        ]);
+            'shareRate' => 'required',
+            'shareTotal' => 'required',
+            'currency' => 'required',
+        ];
+        if($request->type == 'Individual'){
+            $rules['shareHolderName']= 'required';
+            $rules['shareNationality']= 'required';
+            $rules['sharePassport']= 'required';
+        }
+        if($request->type == 'Company'){
+            $rules['shareCompanyName']= 'required';
+            $rules['shareCompanyRegNo']= 'required';
+            $rules['shareCompanyRegDate']= 'required';
+            $rules['country2']= 'required';
+        }
+        if($request->type == 'Government'){
+            $rules['shareGovernmentName']= 'required';
+            $rules['shareGovAddress']= 'required';
+        }
+
+        $validator = Validator::make($request->all(), $rules);
         // dd($request);
         if ($validator->fails()) {
             return response()->json([

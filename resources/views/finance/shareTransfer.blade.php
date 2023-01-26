@@ -250,9 +250,8 @@
                 <form id="addInvestCom" method="POST">
                     @csrf
                     <div class="modal-body ">
-                        <ul id="errorInvest">
-
-                        </ul>
+                        <div id="errorInvest">
+                        </div>
                         <div class="row">
                             <div class="col form-group">
                                 <fieldset class="form-group">
