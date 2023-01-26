@@ -99,6 +99,10 @@ $(document).ready(function () {
             },
         });
     });
+    $("#budget_info").on("hidden.bs.modal", function(){
+        addBudgetInfo.reset();
+        fetchBudgetInfo();
+    });
 
     //fund repatriation information add
     $(document).on("submit", "#addFundInfo", function (e) {
@@ -170,6 +174,10 @@ $(document).ready(function () {
             },
         });
     }
+    $("#foreign_currency").on("hidden.bs.modal", function(){
+        addFundInfo.reset();
+        fetchFundInfo();
+    });
     $(document).on("click", ".delete_fund", function (e) {
         e.preventDefault();
         var fund_id = $(this).val();
