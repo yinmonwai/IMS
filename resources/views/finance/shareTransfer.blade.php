@@ -261,7 +261,7 @@
                                     <select class="form-control shareHolderType" name="type">
                                         <option value="Individual">Individual</option>
                                         <option value="Company">Company</option>
-                                        <option value="Government">Govermment</option>
+                                        <option value="Government">Government</option>
                                     </select>
 
                                 </fieldset>
@@ -294,7 +294,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm"> နိုင်ငံသား </span><span class="eng">
                                             Nationality</span></label>
-                                    <select class="form-control " name="shareNationality">
+                                    <select class="form-control sharenationality " name="shareNationality">
                                         <option value="">Select</option>
                                         @foreach ($nationality as $result)
                                             <option value="{{ $result->id }}">{{ $result->NationalityName }}</option>
@@ -331,7 +331,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm"> နိုင်ငံ </span><span class="eng">
                                             Country</span></label>
-                                    <select class="form-control " name="country2">
+                                    <select class="form-control Country2 " name="country2">
                                         <option value="">Select</option>
                                         @foreach ($countries as $result)
                                             <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
@@ -357,7 +357,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">အရေအတွက်</span><span class="eng">Number of
                                             Share</span></label>
-                                    <input type="number" class="form-control  mt-2" name="shareQty">
+                                    <input type="number" min="0" step="0.01" class="form-control shareqty mt-2" name="shareQty">
                                 </fieldset>
                             </div>
 
@@ -365,7 +365,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">ရှယ်ယာအချိုး</span><span class="eng">Share Ratio
                                         </span></label>
-                                    <input type="number" class="form-control   mt-2" name="shareRatio">
+                                    <input type="number" min="0" step="0.01" class="form-control shareratio mt-2" name="shareRatio">
                                 </fieldset>
                             </div>
                         </div>
@@ -374,19 +374,19 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">တစ်စုနှုန်းထား</span><span class="eng">Share issued
                                             price</span></label>
-                                    <input type="text" class="form-control   mt-2" name="shareRate">
+                                    <input type="number" min="0" step="0.01" class="form-control sharerate  mt-2" name="shareRate">
                             </div>
                             <div class="col-4">
                                 <fieldset class="form-group">
                                     <label><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Total
                                             Amount</span></label>
-                                    <input type="text" class="form-control  mt-2" name="shareTotal">
+                                    <input type="number" min="0" step="0.01" class="form-control sharetotal mt-2" name="shareTotal">
                                 </fieldset>
                             </div>
                             <div class="col-4">
                                 <label><span class="mm"> ငွေကြေးပုံစံ </span><span class="eng">
                                         Currency</span></label>
-                                <select class="form-control mt-2" name="currency">
+                                <select class="form-control currency mt-2" name="currency">
                                     <option value="">Select</option>
                                     @foreach ($currencies as $result)
                                         <option value="{{ $result->id }}">{{ $result->type }}</option>
@@ -494,18 +494,35 @@
                     $("#shareGovName,#shareComName,#shareGov,#shareComRegNo").addClass('d-none');
                     $('#shareGovName,#shareComName,#shareComRegNo').find("input").val("");
                     $('#shareGov').find("textarea").val("");
+                    $('.Country2').val("");
                     $("#shareIndividual,#individualName").removeClass('d-none');
+                    $('.shareqty').val("");
+                    $('.shareratio').val("");
+                    $('.sharerate').val("");
+                    $('.sharetotal').val("");
+                    $('.currency').val("");
                 } else if (select == 'Company') {
                     $("#shareIndividual,#individualName,#shareGovName,#shareGov").addClass('d-none');
                     $('#shareIndividual,#shareGovName,#individualName').find("input").val("");
                     $('#shareIndividual').find("select").val("");
                     $('#shareGov').find("textarea").val("");
                     $("#shareComName,#shareComRegNo").removeClass('d-none');
-                } else {
+                    $('.shareqty').val("");
+                    $('.shareratio').val("");
+                    $('.sharerate').val("");
+                    $('.sharetotal').val("");
+                    $('.currency').val("");
+                } else if (select == 'Government') {
                     $("#shareComName,#shareComRegNo,#shareIndividual,#individualName").addClass('d-none');
                     $('#shareIndividual').find("select").val("");
                     $("#shareGovName,#shareGov").removeClass('d-none');
-                    $('#shareIndividual,#shareComName,#individualName,shareComRegNo').find("input").val("");
+                    $('.Country2').val("");
+                    $('#shareIndividual,#shareComName,#individualName,#shareComRegNo').find("input").val("");
+                    $('.shareqty').val("");
+                    $('.shareratio').val("");
+                    $('.sharerate').val("");
+                    $('.sharetotal').val("");
+                    $('.currency').val("");
                 }
 
             });

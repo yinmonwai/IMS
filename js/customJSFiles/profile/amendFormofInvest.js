@@ -106,12 +106,26 @@ $(document).ready(function () {
                     alert(response.message);
                     $("#investment_company").find("input").val("");
                     $("#investment_company").find("textarea").val("");
+                    $(".currency").val("");
+                    $(".Country2").val("");
+                    $(".sharenationality").val("");
+                    $(".shareHolderType").val('Individual').trigger('change');
                 }
             },
             error: function (response) {
                 console.log(response);
             },
         });
+    });
+    $("#investment_company").on("hidden.bs.modal", function(){
+        $("#errorInvest").html("");
+        $("#investment_company").find("input").val("");
+        $("#investment_company").find("textarea").val("");
+        $(".currency").val("");
+        $(".Country2").val("");
+        $(".sharenationality").val("");
+        $(".shareHolderType").val('Individual').trigger('change');
+        fetchInvestorCompanyAmend();
     });
     $(document).on("click", ".show_investmentCom", function (e) {
         e.preventDefault();
