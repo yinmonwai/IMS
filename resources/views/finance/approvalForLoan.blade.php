@@ -88,12 +88,12 @@
                                 <div class="col-md-6">
                                     <label> <span class="eng">Name of lender</span> <span
                                             class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span></label>
-                                    <input type="text" class="form-control" name="orgName" />
+                                    <input type="text" class="form-control orgname" name="orgName" />
                                 </div>
                                 <div class="col-md-6 ">
                                     <label> <span class="mm">ချေးငွေအမျိုးအစား</span> <span class="eng">Loan
                                             Type</span></label>
-                                    <select name="loanType" class="form-control ">
+                                    <select name="loanType" class="form-control lonetype">
                                         <option value="">Select</option>
                                         @foreach ($loanType as $result)
                                             <option value="{{ $result->id }}">{{ $result->name }}</option>
@@ -106,12 +106,12 @@
                                 <div class="col-md-6">
                                     <label> <span class="mm">ချေးငွေပမာဏ(In USD)</span> <span class="eng">Foreign
                                             loan principal(amount in USD)</span></label>
-                                    <input type="number" class="form-control" step="any" name="amount" />
+                                    <input type="number" class="form-control foreignloan" min="0" step="0.01" name="amount" />
                                 </div>
                                 <div class="col-md-6">
                                     <label><span class="eng">Interest rate per annum </span> <span
                                             class="mm">အတိုးနှုန်း</span></label>
-                                    <input type="number" class="form-control" step="any" name="rate" />
+                                    <input type="number" class="form-control interestrate" min="0" step="0.01" name="rate" />
                                 </div>
                             </div>
                         </div>
@@ -253,10 +253,10 @@
                                         <tbody>
                                             <tr>
                                                 <td>မူလမတည်ငွေ</td>
-                                                <td><input type="number" name="originalCapital" id=""
-                                                        class="form-control originalInvestAmt" step="any"></td>
-                                                <td><input type="number" name="changeCapital" id=""
-                                                        class="form-control changeInvestAmt" step="any"></td>
+                                                <td><input type="number" name="originalCapital" id="" min="0"
+                                                        class="form-control originalInvestAmt" step="0.01"></td>
+                                                <td><input type="number" name="changeCapital" id="" min="0"
+                                                        class="form-control changeInvestAmt" step="0.01"></td>
                                                 <td>
                                                     <select name="currency" id="" class="form-control currency">
                                                         <option value="">Select</option>
@@ -269,10 +269,10 @@
                                             </tr>
                                             <tr>
                                                 <td>ချေးငွေ</td>
-                                                <td><input type="number" name="originalLoan" id=""
-                                                        class="form-control originalInvestAmt" step="any"></td>
-                                                <td><input type="number" name="changeLoan" id=""
-                                                        class="form-control changeInvestAmt" step="any"></td>
+                                                <td><input type="number" name="originalLoan" id="" min="0"
+                                                        class="form-control originalInvestAmt" step="0.01"></td>
+                                                <td><input type="number" name="changeLoan" id="" min="0"
+                                                        class="form-control changeInvestAmt" step="0.01"></td>
                                                 <td>
                                                     <select name="" id="" class="form-control currency1"
                                                         disabled>
@@ -415,15 +415,23 @@
             $('.changeInvestAmt').each(function() {
                 sum += Number($(this).val());
             });
-            $("#changeAmt").val(sum);
+            $("#changeTotalInvestAmt").val(sum);
         });
         $("input[name='loanRadio']").click(function() {
             if ($("#loanApproval").is(":checked")) {
                 $('.loanApproval').removeClass('d-none');
                 $('.loanChanges').find("select").val("");
+                $('.orgname').attr('required', true);
+                $('.lonetype').attr('required', true);
+                $('.foreignloan').attr('required', true);
+                $('.interestrate').attr('required', true);
                 $('.loanChanges,.changeLoanInfo').addClass('d-none');
                 $('.changeLoanOrg').removeAttr('required');
             } else {
+                $('.orgname').removeAttr('required');
+                $('.lonetype').removeAttr('required');
+                $('.foreignloan').removeAttr('required');
+                $('.interestrate').removeAttr('required');
                 $('.loanApproval').find("select").val("");
                 $('.loanApproval').find("input").val("");
                 $('.changeLoanOrg ').attr('required', true);
@@ -431,7 +439,7 @@
                 $('.loanChanges').removeClass('d-none');
             }
         });
-
+        $("#loanApproval").click();
         $("input[name='investChanges']").click(function() {
             if ($("#investChange").is(":checked")) {
                 $('.investTable').removeClass('d-none');
