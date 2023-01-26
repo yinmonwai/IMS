@@ -88,12 +88,12 @@
                 </div>
                 <div class="col-md-4">
                     <label><span class="eng">Funds repatriation period</span> <span class="mm">နိုင်ငံခြားငွေ
-                            လွဲပြောင်းမည့်အချိန်ကာလ</span> </label>
+                            လွှဲပြောင်းမည့်အချိန်ကာလ</span> </label>
                     <input type="text" class="form-control" name="repatriationPeriod">
                 </div>
                 <div class="col-md-4">
                     <label><span class="eng">Funds repatriation frequency</span> <span class="mm">နိုင်ငံခြားငွေ
-                            လွဲပြောင်းမည့်အကြိမ်အရေအတွက်</span> </label>
+                            လွှဲပြောင်းမည့်အကြိမ်အရေအတွက်</span> </label>
                     <input type="text" class="form-control" name="repatriationFrequency">
                 </div>
             </div>
@@ -123,7 +123,7 @@
                                 <th><span class="mm">ချန်ထားအမြတ်ငွေ</span> <span class="eng">Remain Profit</span>
                                 </th>
                                 <th><span class="mm">ငွေကြေးပုံစံ</span> <span class="eng">Currency </span> </th>
-                                <th>Action</th>
+                                <th><span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action </span></th>
                             </tr>
                         </thead>
                         <tbody id="budgetInfoTable">
@@ -157,7 +157,7 @@
                                 <th> <span class="mm">ဘဏ်စာရင်းအမှတ်</span> <span class="eng">Bank Account
                                         No.</span> </th>
 
-                                <th>Action</th>
+                                <th><span class="mm">လုပ်ဆောင်ချက်</span> <span class="eng">Action </span></th>
                             </tr>
                         </thead>
                         <tbody id="fundInfoTable">
