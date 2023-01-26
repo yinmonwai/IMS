@@ -156,12 +156,12 @@ $(document).ready(function () {
                         }
                     }
 
-                    first_shareHolder += ` <div class="col form-group">
+                    first_shareHolder += ` <div class="col-6 form-group ">
                                                         <fieldset class="form-group">
-                                                            <label ><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span></label>
-                                                            <select class="form-control " disabled>	 
-                                                                <option >${response.shareholder.type}</option>
-                                                            </select>                                                           
+                                                            <label ><span class="">အဖွဲ့အစည်း အမျိုးအစား</span></label>
+                                                            <select class="form-control" disabled>
+                                                                <option value="">${response.shareholder.type}</option>            
+                                                            </select> 
                                                         </fieldset>
                                                 </div>`;
                     if (response.shareholder.name != null) {
@@ -215,14 +215,6 @@ $(document).ready(function () {
                                                             <label ><span class="mm"> နိုင်ငံသား </span></label>
                                                             <select class="form-control" disabled>
                                                                 <option value="">${nationName}</option>            
-                                                            </select> 
-                                                        </fieldset>
-                                                    </div>
-                                                    <div class="col-4 form-group ">
-                                                        <fieldset class="form-group">
-                                                            <label ><span class="mm"> နိုင်ငံ</span></label>
-                                                            <select class="form-control" disabled>
-                                                                <option value="">${countryName}</option>            
                                                             </select> 
                                                         </fieldset>
                                                     </div>

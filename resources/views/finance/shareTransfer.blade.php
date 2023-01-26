@@ -290,7 +290,7 @@
                             </div>
                         </div>
                         <div class="row mt-3 " id="shareIndividual">
-                            <div class="col-4 form-group ">
+                            <div class="col-6 form-group ">
                                 <fieldset class="form-group">
                                     <label><span class="mm"> နိုင်ငံသား </span><span class="eng">
                                             Nationality</span></label>
@@ -303,20 +303,7 @@
 
                                 </fieldset>
                             </div>
-                            <div class="col form-group ">
-                                <fieldset class="form-group">
-                                    <label><span class="mm"> နိုင်ငံ </span><span class="eng">
-                                            Country</span></label>
-                                    <select class="form-control " name="country1">
-                                        <option value="">Select</option>
-                                        @foreach ($countries as $result)
-                                            <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
-                                        @endforeach
-                                    </select>
-
-                                </fieldset>
-                            </div>
-                            <div class="col-4 form-group">
+                            <div class="col-6 form-group">
                                 <fieldset class="form-group">
                                     <label><span class="mm">
                                             နိုင်ငံသားမှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span><span class="eng">NRC
