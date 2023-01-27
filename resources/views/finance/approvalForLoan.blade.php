@@ -393,7 +393,7 @@
                     </div>
                     <div class=" d-flex justify-content-end mt-3">
                         <button class="btn btn-green me-2">Submit</button>
-                        <a href="{{ route('home') }}" class="btn btn-outline-danger">Cancel</a>
+                        <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
                     </div>
                 </div>
             </div>
