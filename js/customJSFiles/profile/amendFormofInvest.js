@@ -17,19 +17,21 @@ $(document).ready(function () {
                     $.each(response.investComInfo, function (key, item) {
                         //  console.log(item);
                         investComTable += `<tr>`;
-                        if (item.name != null) {
-                            investComTable += `<td>${item.name}</td>`;
-                        } else if (item.CompanyName != null) {
-                            investComTable += `<td>${item.CompanyName}</td>`;
-                        } else if (item.GovernmentName != null) {
-                            investComTable += `<td>${item.GovernmentName}</td>`;
-                        }
-                        investComTable += `<td>${item.type}</td>		
-												<td>${item.CountryName}</td>
-												<td>${item.ratio}</td>
-												<td style="width:100px;"><button type="button" class="btn btn-success show_investmentCom ms-1 btn-sm me-2" value="${item.id}" data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button>
-												<button class="btn btn-danger delete_investmentCom btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>
-													</tr>`;
+                        // let investname = '-';
+                        // if (item.name != null) {
+                        //     investname = item.name;
+                        // } else if (item.CompanyName != null) {
+                        //     investname = item.CompanyName;
+                        // } else if (item.GovernmentName != null) {
+                        //     investname = item.GovernmentName;
+                        // }
+                        investComTable += ` <td>${item.name||item.CompanyName||item.GovernmentName||'-'}</td>
+                                            <td>${item.type}</td>		
+                                                <td>${item.country?.CountryName || item.nationality?.NationalityName || '-'}</td>
+                                                <td>${item.ratio}</td>
+                                                <td style="width:100px;"><button type="button" class="btn btn-success show_investmentCom ms-1 btn-sm me-2" value="${item.id}" data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button>
+                                                <button class="btn btn-danger delete_investmentCom btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>
+                                                    </tr>`;
                         $("#investComTable").html(investComTable);
                     });
                 } else {

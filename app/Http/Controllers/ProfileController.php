@@ -2442,9 +2442,7 @@ class ProfileController extends Controller
 
     public function fetchInvestCompanyAmend()
     {
-        $investComInfo = ShareTransfer::join('countries', 'countries.id', '=', 'share_transfers.country_id')
-            ->join('currencies', 'currencies.id', '=', 'share_transfers.currency_id')
-            ->select('share_transfers.*', 'countries.CountryName', 'currencies.type as currency')
+        $investComInfo = ShareTransfer::with(['nationality', 'country', 'currency'])
             ->where('user_id', Auth::user()->id)
             ->where('applicationHead_id', null)
             ->where('finish', 'no')

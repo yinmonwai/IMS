@@ -563,7 +563,15 @@ class FinanceController extends Controller
      {
          $profile = Profile::where('user_id', Auth::user()->id)
                     ->first();
-
+         
+        if (!ShareTransfer::where('user_id', Auth::user()->id)
+        ->where('applicationHead_id', null)
+        ->where('finish', 'no')->count()) {
+            return back()->withErrors([
+                'information' => 'Table Information Required!',
+            ])->withInput();
+        }
+        
          $subject = 'အစုရှယ်ယာလွှဲပြောင်းခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
          $rId = $this->referenceIdGenerate();
 

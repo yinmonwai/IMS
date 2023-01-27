@@ -81,7 +81,12 @@
                 </div>
             </div>
             <h6 class="mt-2"> <b> ယခုပြောင်းလဲမည့်အကြောင်းအရာ</b></h6>
-
+            @error('information')
+                <div class="alert alert-danger alert-dismissible">
+                        {{ $message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @enderror
             <div class="row">
                 <div class="col-md-12 mt-1">
                     <span class="mm">ရှယ်ယာရှင်များ</span><span class="eng"> Shareholders</span>
@@ -124,7 +129,7 @@
                         <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="eng">Amend Reason
                             </span></label>
                         <br />
-                        <textarea class="form-control" name="amendReason" required></textarea>
+                        <textarea class="form-control" name="amendReason" required>{{old('amendReason')}}</textarea>
                     </fieldset>
                 </div>
             </div>
