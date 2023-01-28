@@ -966,10 +966,15 @@ class ProposalController extends Controller
 
     public function addInvPeriod(Request $request)
     {
-        $validator = Validator::make($request->all(), [
+        $rules=[
             'investmentStartDate' => 'required',
-            'investmentEndDate' => 'required',
-        ]);
+            'investmentEndDate' => ['required',function($attr,$value,$fail){
+                if($value<request('investmentStartDate')){
+                    $fail('End Date must be greater than Start Date.');
+                }
+            }],
+        ];
+        $validator = Validator::make($request->all(), $rules);
         if ($validator->fails()) {
             return response()->json([
                 'status' => 400,

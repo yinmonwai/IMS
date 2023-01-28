@@ -2298,11 +2298,27 @@ class ProfileController extends Controller
     //add construction period
     public function addConstructionInfo(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'constructionType' => 'required',
+        $rules=[
+            'constructionType' => ['required',function($attr,$value,$fail){
+                if($value == 3)return;
+                $count = ConstructionPeriodInformation::where('ApplyTimes', $value)
+                ->where('user_id', Auth::user()->id)->count();
+                if($count){
+                    $fail('Duplicating ApplyTimes.');
+                }
+            }],
             'conStartDate' => 'required',
-            'conEndDate' => 'required',
-        ]);
+            'conEndDate' => ['required',function($attr,$value,$fail){
+                if ($value<request('conStartDate')){
+                    $fail('End Date must be greater than Start Date.');
+                }
+            }],
+        ];
+        
+        // if($request->conStartDate > $request->conEndDate){
+        //     $rules['constructionPeriod'] = 'required';
+        // }
+        $validator = Validator::make($request->all(), $rules);
 
         // dd($request);
         if ($validator->fails()) {
