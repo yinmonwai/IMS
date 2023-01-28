@@ -3,6 +3,11 @@ $(document).ready(function () {
         '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
 
     fetchReinvestAmount();
+    $("#ReinvestModal").on("hidden.bs.modal",function(){
+        $("#errorReinvest").html("");
+        this.reset();
+        $(this).find('input').trigger('change');
+    });
 
     $('input[name="reinvest"]').click(function() {
         if ($("#reinvestYes").is(":checked")) {

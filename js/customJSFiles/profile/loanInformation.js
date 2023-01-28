@@ -72,7 +72,13 @@ $(document).ready(function () {
             });
         }
     });
-
+    $("#loan_info").on("hidden.bs.modal",function(){
+        $("#errorLoan").html("");
+        addTransferInfo.reset();
+        $("#addTransferInfo").find("select, input").trigger('change');
+        $(".loanAttach").hide(1000);
+        fetchLoanInfo();
+    });
     // loan add
     $(document).on("submit", "#addTransferInfo", function (e) {
         $("#loanInformationButton").attr("disabled", true);
@@ -93,14 +99,14 @@ $(document).ready(function () {
             success: function (response) {
                 $("#loanInformationButton").attr("disabled", null);
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">';
+                    let value = '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, err_values) =>
                             (value += "<li>" + err_values + "</li>")
                     );
                     value +=
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorLoan").html(value);
                 } else {
                     $("#errorLoan").html("");

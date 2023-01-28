@@ -4,6 +4,13 @@ $(document).ready(function () {
         '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
     fetchdata();
 
+    $("#transferModal").on("hidden.bs.modal",function(){
+        $("#profitTransfererror").html("");
+        $("#transferModal").find("input").val("");
+        $("#transferCountry").val("");
+        $("#transferCurrency").val("1");
+    });
+    
     $.ajaxSetup({
         headers: {
             "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
@@ -21,6 +28,7 @@ $(document).ready(function () {
             transferCountry: $("#transferCountry").val(),
         }
         console.log(data);
+
         $.ajax({
             url: route("proposal.createProfitTransfer"),
             type: "POST",
@@ -30,7 +38,7 @@ $(document).ready(function () {
                 $("#saveProfitTransfer").attr("disabled", null);
                 if (res.status == 400) {
                     $("#profitTransfererror").html(
-                        "<ul class='alert alert-danger'></ul>"
+                        "<ul class='alert alert-danger alert-dismissible'></ul>"
                     );
                     $.each(res.errors, function (key, err_values) {
                         $("#profitTransfererror ul").append(
@@ -38,7 +46,7 @@ $(document).ready(function () {
                         );
 
                         $("#profitTransfererror ul").append(
-                            '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                            '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                         );
                     });
                 } else {
@@ -47,6 +55,7 @@ $(document).ready(function () {
                     $("#transferModal").modal("hide");
                     $("#transferModal").find("input").val("");
                     $("#transferCountry").val("");
+                    $("#transferCurrency").val("1");
                     fetchdata();
                 }
             },

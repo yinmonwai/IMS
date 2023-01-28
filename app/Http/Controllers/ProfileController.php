@@ -1980,14 +1980,24 @@ class ProfileController extends Controller
     }
 
     public function addReinvest(Request $request)
-    {
-        $validator = Validator::make($request->all(), [
+    {  
+        $rules=[
             'budgetYear' => 'required',
             'reinvestYear' => 'required',
             'fromDate' => 'required',
             'toDate' => 'required',
             'profit' => 'required',
-        ]);
+        ];
+        if($request->reinvestTaxExempt == '1'){
+            $rules['approvedYear'] = 'required';
+            $rules['approvedYearFrom'] ='required';
+            $rules['approvedYearTo'] ='required';
+            $rules['taxIncentiveYear'] ='required';
+            $rules['taxYearFrom'] ='required';
+            $rules['taxYearTo'] ='required';
+            $rules['taxIncentiveProfit'] = 'required';
+        }
+        $validator = Validator::make($request->all(), $rules);
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
@@ -2149,7 +2159,6 @@ class ProfileController extends Controller
             $loanInfo->currency = $request->input('loneCurrency');
             $loanInfo->interest = $request->input('loanInterest');
             $loanInfo->LoanAttah = $att1;
-            $loanInfo->loanRadio = $request->input('loanRadio');
             $loanInfo->LoanAttahFilSize = $loanFileSize;
             $loanInfo->user_id = Auth::user()->id;
             $loanInfo->profile_id = Auth::user()->profile->id;
@@ -2194,9 +2203,20 @@ class ProfileController extends Controller
     public function addForeignCapitalBrought(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'foreignCapitalType' => 'required',
+            'foreignCapitalType' => ['required',function($attr,$value,$fail){
+                if($value==1)return;
+                $count = ForeignCapitalBroughtInfo::where('type', $value)
+                ->where('user_id', Auth::user()->id)->count();
+                if($count){
+                    $fail('Duplicate Apply Times.');
+                }
+            }],
             'capitalFrom' => 'required',
-            'capitalTo' => 'required',
+            'capitalTo' => ['required',function($attr,$value,$fail){
+                if($value<request('capitalFrom')){
+                    $fail('End Date should be greater than Start Date.');
+                }
+            }],
         ]);
         // dd($request);
         if ($validator->fails()) {

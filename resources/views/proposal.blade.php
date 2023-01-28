@@ -2138,7 +2138,8 @@
                                                     class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
                                             <th><span class="eng">Tax-incentive Profit</span><span
                                                     class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th>
-                                            <th></th>
+                                            <th><span class="eng">Action</span><span
+                                                    class="mm">လုပ်ဆောင်ချက်</span></th>
                                         </tr>
                                     </thead>
                                     <tbody id="reinvestTbody">
@@ -2174,15 +2175,15 @@
                                     <i class="fa fa-plus-circle"></i>
                                     <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
                                 </button>
-                                <table class="table table-bordered">
+                                <table class="table table-bordered text-center">
                                     <thead>
                                         <tr>
                                             <th>လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</th>
                                             <th>လွှဲပြောင်းခဲ့သည့် ပမာဏ</th>
                                             <th>ငွေအမျိုးအစား</th>
-                                            <th>လွှဲပြောင်းလက်ခံ သူအမည်</th>
-                                            <th>လွှဲပြောင်း လက်ခံသည့် နိုင်ငံ</th>
-                                            <th>လုပ် ဆောင်ချက်</th>
+                                            <th>လွှဲပြောင်းလက်ခံသူ အမည်</th>
+                                            <th>လွှဲပြောင်းလက်ခံသည့် နိုင်ငံ</th>
+                                            <th>လုပ်ဆောင်ချက်</th>
                                         </tr>
                                     </thead>
                                     <tbody id="tranferBody">
@@ -8033,7 +8034,7 @@
     </div>
 
     {{-- reinvestment modal --}}
-    <div id="ReinvestModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="ReinvestModalLabel"
+    <form id="ReinvestModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="ReinvestModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -8153,7 +8154,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </form>
     {{-- Transfer Currency Modal --}}
     <div id="transferModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -9088,6 +9089,15 @@
                 }
             });
 
+            $("input[name='reinvestTaxExempt']").change(function() {
+                if ($("#taxYes").is(":checked")) {
+                    $("#taxExemptDiv").show(1000);
+                } else {
+                    $("#taxExemptDiv").hide(1000).find("input").val("");
+                    $("#taxExemptDiv").find('select').prop('selectedIndex', 0);
+
+                }
+            });
             $("input[name='loanRadio']").click(function() {
                 if ($("#loanYes").is(":checked")) {
                     $(".loanAttach").show(1000);
