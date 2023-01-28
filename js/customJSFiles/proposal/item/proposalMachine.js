@@ -7,6 +7,7 @@ $(document).ready(function () {
         modal.find("form").get(0).reset();
         modal.find("form select").trigger("change");
         modal.find("#errorMachine").empty();
+        $(".first_hsCode_id").prop("disabled", true);
         hideMachineCountry();
         btnSave.hide();
         btnUpdate.hide();
@@ -155,63 +156,14 @@ $(document).ready(function () {
 
                 console.log("this is res data ", res);
 
-                var firstCode = item.firstHsCode_id;
-                $.ajax({
-                    type: "GET",
-                    url: get_firstHsCode,
-                    data: { code_id: item.proposalHsCode_id },
-                    success: function (res) {
-                        $(".first_hsCode_id").removeAttr("disabled");
-                        $(".first_hsCode_id").empty();
-                        $.each(res, function (key, value) {
-                            if (value.id == firstCode) {
-                                $(".first_hsCode_id").append(
-                                    '<option selected class="fcode' +
-                                        value.id +
-                                        '" value="' +
-                                        value.id +
-                                        '">' +
-                                        value.code +
-                                        "|" +
-                                        value.name +
-                                        "</option>"
-                                );
-                            } else {
-                                $(".first_hsCode_id").append(
-                                    '<option class="fcode' +
-                                        value.id +
-                                        '" value="' +
-                                        value.id +
-                                        '">' +
-                                        value.code +
-                                        "|" +
-                                        value.name +
-                                        "</option>"
-                                );
-                            }
-                        });
-                    },
-                });
-
-                if (item.itemType_id == 0) {
-                    $("#countryDiv").hide(); // local purchase hide country
-                } else {
-                    $("#countryDiv").show(); // show purchase hide country
-                }
-
-                item.countries_id
-                    .split(",")
-                    .forEach((v) =>
-                        $(`#importCountry${v}`).prop("selected", true)
-                    );
+                secondhscodeid._value = item.firstHsCode_id;
+                modal.find("#hscodeid").val(item.proposalHsCode_id);
+                $("#importCountries").val(item.countries_id.split(","));
                 importCountries.loadOptions();
 
                 // $('.filter-option-inner-inner').empty();
                 modal.find(".modal-body #id").val(item.id);
                 modal.find(".modal-body .description").val(item.Description);
-                modal
-                    .find(".code" + item.proposalHsCode_id)
-                    .prop("selected", true);
                 modal.find(".modal-body .unitPrice").val(item.UnitPrice);
                 modal
                     .find(".modal-body .currency" + item.currency_id)
@@ -318,17 +270,14 @@ $(document).ready(function () {
 
     $(".hsCode_id").change(function () {
         var hsCode_id = $(this).val();
+        $(".first_hsCode_id").html('<option value="">Select</option>');
         if (hsCode_id) {
+            $(".first_hsCode_id").prop("disabled", false);
             $.ajax({
                 type: "GET",
                 url: get_firstHsCode,
                 data: { code_id: hsCode_id },
                 success: function (res) {
-                    $(".first_hsCode_id").empty();
-                    $(".first_hsCode_id").removeAttr("disabled");
-                    $(".first_hsCode_id").append(
-                        '<option value="">Select</option>'
-                    );
                     $.each(res, function (key, value) {
                         $(".first_hsCode_id").append(
                             '<option value="' +
@@ -341,41 +290,12 @@ $(document).ready(function () {
                         );
                         //console.log(res);
                     });
+                    secondhscodeid.value = secondhscodeid._value || "";
+                    delete secondhscodeid._value;
                 },
             });
         }
     });
-    $(".first_hsCode_id").on("change", function () {
-        var first_hscode_id = $(this).val();
-        if (first_hscode_id) {
-            $.ajax({
-                type: "GET",
-                url: get_secHsCode,
-                data: { code_id: first_hscode_id },
-                success: function (res) {
-                    if (res) {
-                        $(".sec_hsCode_id").empty();
-                        $(".sec_hsCode_id").removeAttr("disabled");
-                        $(".sec_hsCode_id").append(
-                            '<option value="">Select</option>'
-                        );
-                        $.each(res, function (key, value) {
-                            $(".sec_hsCode_id").append(
-                                '<option value="' +
-                                    value.id +
-                                    '">' +
-                                    value.code +
-                                    "|" +
-                                    value.name +
-                                    "</option>"
-                            );
-                        });
-                    }
-                },
-            });
-        }
-    });
-
     const exemptMachine = "#exempt-machine-";
     const ids = [
         "#myTable2",
