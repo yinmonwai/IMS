@@ -42,7 +42,7 @@ $(document).ready(function () {
             otherRental: $("#others").val(),
             proposal_land_id: $("#land_land_id").val(),
         };
-        console.log("land id id ", data);
+        // console.log("land id id ", data);
         $.ajax({
             type: "post",
             url: addLandInfo,
@@ -50,10 +50,14 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 if (response.status == 400) {
-                    $("#landError").html("<ul class='alert alert-danger alert-dismissible'></ul>");
+                    $("#landError").html(
+                        "<ul class='alert alert-danger alert-dismissible'></ul>"
+                    );
                     $.each(response.errors, function (key, err_values) {
                         $("#landError ul").append(
-                            "<li>" + (err_values || "Duplicate Original Land") + "</li>"
+                            "<li>" +
+                                (err_values || "Duplicate Original Land") +
+                                "</li>"
                         );
                     });
                     $("#landError ul").append(
@@ -65,17 +69,21 @@ $(document).ready(function () {
                     $("#landDiv").hide();
                     $("#landTable").show(600);
                     $("#permitLandDiv").show(600);
-                    $("#districtLandSelect").html("<option disabled selected value>Select District</option>");
-                    $("#townshipLandSelect").html("<option disabled selected value>Select Township</option>");
+                    $("#districtLandSelect").html(
+                        "<option disabled selected value>Select District</option>"
+                    );
+                    $("#townshipLandSelect").html(
+                        "<option disabled selected value>Select Township</option>"
+                    );
                     $(".businessZone").html("");
-                    $(".businessZone").attr('disabled', 'true');
+                    $(".businessZone").attr("disabled", "true");
                     $("#landDiv").find("input").val("");
                     $("#landDiv").find("select").val("");
                     fetchLand();
                 }
             },
             error: function (response) {
-                console.log(response);
+                // console.log(response);
             },
         });
     });
@@ -89,7 +97,7 @@ $(document).ready(function () {
         //$('#landDiv input[type="text"], select, textarea, input[type="date"], input[type="number"], input[type="email"]').attr("disabled", "disabled");
 
         var data = { id: $(this).val() };
-        console.log("this is view land btn id ", data);
+        // console.log("this is view land btn id ", data);
 
         $.ajax({
             type: "get",
@@ -176,7 +184,6 @@ $(document).ready(function () {
                 // }
                 // $('#currency option[value='+res.land["currency_id"]+']').attr('selected', 'selected');
                 $("#others").val(res.land["otherRental"]);
-                
 
                 if (res.land["OwnerType"] == "1") {
                     $("#LandInd").show();
@@ -193,7 +200,6 @@ $(document).ready(function () {
                 }
                 $("#buildingInfo").html("");
                 if (res.buildings.length !== 0) {
-                    
                     $.each(res.buildings, function (key, item) {
                         $("#buildingInfo").append(
                             "<tr>\
@@ -219,10 +225,10 @@ $(document).ready(function () {
                 } else {
                     $("#buildingInfo").append(noDataHTML);
                 }
-                
-                
-                $("#LandRentTable").html(landrenttable(res.landRents, profileStatus));
 
+                $("#LandRentTable").html(
+                    landrenttable(res.landRents, profileStatus)
+                );
 
                 $("#landAreaTable").html("");
 
@@ -232,7 +238,7 @@ $(document).ready(function () {
                     let currency = item.currency_id == 1 ? "USD" : "MMK";
                     let payment =
                         item.paymentType == 1 ? "Per Year" : "Per Month";
-                    console.log("this is land inform data ", item.information);
+                    // console.log("this is land inform data ", item.information);
                     switch (item.information) {
                         case 0:
                             landInform =
@@ -254,12 +260,9 @@ $(document).ready(function () {
                                 '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
                             break;
                     }
-                    console.log("this is land inform ", landInform);
+                    // console.log("this is land inform ", landInform);
 
-                    
-                            landTypeText = `<td>${item.landType}</td>`;
-                        
-                  
+                    landTypeText = `<td>${item.landType}</td>`;
 
                     let landAreaData =
                         "<tr>" +
@@ -328,9 +331,9 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 $("#landInfo").empty();
-                console.log("res res res ", response);
+                // console.log("res res res ", response);
                 $.each(response.lands, function (key, item) {
-                    console.log("item.id ", item.id);
+                    // console.log("item.id ", item.id);
                     let finalLeaseDate = null;
                     let landInfo =
                         '<tr>\
@@ -379,7 +382,7 @@ $(document).ready(function () {
                         );
                     }
 
-                    console.log("finalLeaseDate", finalLeaseDate);
+                    // console.log("finalLeaseDate", finalLeaseDate);
 
                     landInfo += `<td>${finalLeaseDate}</td>`;
                     landInfo += `<td>${item.DetailAddress}</td>`;
@@ -389,21 +392,21 @@ $(document).ready(function () {
                         response.lastLandAreas,
                         function (key, lastLandArea) {
                             if (lastLandArea.proposal_land_id == item.id) {
-                                console.log(
-                                    "yes it's match in last land area ",
-                                    item.id,
-                                    lastLandArea.proposal_land_id
-                                );
+                                // console.log(
+                                //     "yes it's match in last land area ",
+                                //     item.id,
+                                //     lastLandArea.proposal_land_id
+                                // );
                                 if (
                                     finalLandArea == null ||
                                     new Date(lastLandArea.created_at) >
                                         new Date(finalLandArea.created_at)
                                 ) {
                                     finalLandArea = lastLandArea;
-                                    console.log(
-                                        "and this is land area ",
-                                        finalLandArea
-                                    );
+                                    // console.log(
+                                    //     "and this is land area ",
+                                    //     finalLandArea
+                                    // );
                                 }
                             }
                         }
@@ -414,18 +417,18 @@ $(document).ready(function () {
                             response.firstLandAreas,
                             function (key, firstLandArea) {
                                 if (firstLandArea.proposal_land_id == item.id) {
-                                    console.log(
-                                        "yes it's match in first land area ",
-                                        item.id,
-                                        firstLandArea.proposal_land_id
-                                    );
+                                    // console.log(
+                                    //     "yes it's match in first land area ",
+                                    //     item.id,
+                                    //     firstLandArea.proposal_land_id
+                                    // );
                                     finalLandArea = firstLandArea;
                                 }
                             }
                         );
                     }
 
-                    console.log("finalLandArea ", finalLandArea);
+                    // console.log("finalLandArea ", finalLandArea);
 
                     landInfo += `<td>${finalLandArea?.landAreaAcres}</td>`;
                     landInfo += `<td>${
@@ -447,9 +450,110 @@ $(document).ready(function () {
             },
         });
     }
+
+    /**
+     * Investment Location Region (select)
+     */
+
+    $("#regionLandSelect").change(function (e) {
+        e.preventDefault();
+        $("#districtLandSelect")
+            .prop("disabled", true)
+            .html("<option value>Select District</option>")
+            .val("")
+            .trigger("change");
+        if (!this.value) return;
+
+        var data = { region_id: this.value };
+
+        $.ajax({
+            type: "GET",
+            url: "getDistrict",
+            data: data,
+            dataType: "JSON",
+            success(res) {
+                $("#districtLandSelect")
+                    .append(
+                        res.map(
+                            (v) =>
+                                `<option value=${v.id}>${v.DistrictName}</option>`
+                        )
+                    )
+                    .delay(200)
+                    .prop("disabled", false);
+            },
+        });
+    });
+
+    /**
+     * Investmen Location District (select)
+     */
+    $("#districtLandSelect").change(function (e) {
+        e.preventDefault();
+        $("#townshipLandSelect")
+            .prop("disabled", true)
+            .html("<option value>Select Township</option>")
+            .val("")
+            .trigger("change");
+        if (!this.value) return;
+        var data = {
+            district_id: this.value,
+        };
+
+        $.ajax({
+            type: "GET",
+            url: "getTownship",
+            data: data,
+            dataType: "JSON",
+            success(res) {
+                $("#townshipLandSelect")
+                    .prop("disabled", false)
+                    .append(
+                        res.map(
+                            (v) =>
+                                `<option value="${v.id}"${
+                                    v.subtownships_count
+                                        ? " data-subtownship"
+                                        : ""
+                                }>${v.TownshipName}</option>`
+                        )
+                    );
+            },
+        });
+    });
+
+    $("#townshipLandSelect").change(async function (e) {
+        e.preventDefault();
+        $("#subtownshipSelect")
+            .html("<option value>Select Subtownship</option>")
+            .prop("disabled", true)
+            .val("")
+            .closest("#subtownshipWrapper")
+            .hide();
+        if (!this.value || !("subtownship" in this.selectedOptions[0].dataset))
+            return;
+
+        const res = await $.get({
+            url: "getSubtownship",
+            data: { township_id: this.value },
+            dataType: "JSON",
+        });
+        // console.log(res);
+        $("#subtownshipSelect")
+            .append(
+                res.map(
+                    (v) =>
+                        `<option value="${v.id}">${v.subtownship_name}</option>`
+                )
+            )
+            .prop("disabled", false)
+            .closest("#subtownshipWrapper")
+            .show();
+    });
 });
-function landrenttable(landRents,profileStatus){
-    let rows = '';
+
+function landrenttable(landRents, profileStatus) {
+    let rows = "";
     $.each(landRents, (key, item) => {
         let landInform = "";
         let [year, month, day] = item.leasePeriod.split(",");
@@ -490,16 +594,15 @@ function landrenttable(landRents,profileStatus){
             period +
             "</td>";
         if (profileStatus != 2) {
-        landRentData +=
-            '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="' +
-            item.id +
-            '" >\
+            landRentData +=
+                '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="' +
+                item.id +
+                '" >\
             <i class="far fa-trash-alt"></i></button></td></tr>';
         } else {
-            landRentData += '</tr>';
+            landRentData += "</tr>";
         }
         rows += landRentData;
     });
-    return rows; 
-     
+    return rows;
 }

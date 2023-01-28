@@ -2838,7 +2838,7 @@
                                                         class="eng">Region/State</span></label>
                                                 <select id="regionLandSelect" name="landRegion"
                                                     class="form-control abc" data-val="1">
-                                                    <option disabled selected value>Select Region/State</option>
+                                                    <option value>Select Region/State</option>
                                                     @foreach ($region as $result)
                                                         <option value="{{ $result->id }}">
                                                             {{ $result->RegionName }}</option>
@@ -2850,9 +2850,9 @@
                                             <fieldset class="form-group">
                                                 <label><span class="mm">ခရိုင် </span><span class="eng">District
                                                     </span></label>
-                                                <select id="districtLandSelect" name="landDistrict"
+                                                <select id="districtLandSelect" disabled name="landDistrict"
                                                     class="form-control">
-                                                    <option disabled selected value>Select District</option>
+                                                    <option value>Select District</option>
                                                     {{-- @foreach ($district as $result)
 											<option value="{{$result->id}}">{{$result->DistrictName}}</option>
 											@endforeach --}}
@@ -2863,12 +2863,21 @@
                                             <fieldset class="form-group">
                                                 <label><span class="mm">မြို့နယ်</span><span
                                                         class="eng">Township</span></label>
-                                                <select id="townshipLandSelect" name="landTownship"
+                                                <select id="townshipLandSelect" disabled name="landTownship"
                                                     class="form-control">
-                                                    <option disabled selected value>Select Township</option>
+                                                    <option value>Select Township</option>
                                                     {{-- @foreach ($township as $result)
 											<option value="{{$result->id}}">{{$result->TownshipName}}</option>
 											@endforeach --}}
+                                                </select>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-3" id="subtownshipWrapper" style="display: none">
+                                            <fieldset class="form-group">
+                                                <label><span class="mm">မြို့နယ်ခွဲ</span><span
+                                                        class="eng">Subtownship</span></label>
+                                                <select id="subtownshipSelect" disabled name="landSubtownship" class="form-control">
+                                                    <option value>Select Subtownship</option>
                                                 </select>
                                             </fieldset>
                                         </div>
@@ -8253,64 +8262,6 @@
         }
 
         /**
-         * Investment Location Region (select)
-         */
-        $('#regionLandSelect').change(function(e) {
-            e.preventDefault();
-
-            var data = {
-                region_id: this.value
-            }
-
-            $.ajax({
-                type: "GET",
-                url: "getDistrict",
-                data: data,
-                dataType: "JSON",
-                success: function(response) {
-                    // console.log(response)
-                    let output = '<option disabled selected value>Select District</option>';
-                    $.each(response, function(index, value) {
-                        output += `
-							<option value=${value.id}>${value.DistrictName}</option>
-						`;
-                    });
-                    $('#districtLandSelect').html(output);
-                }
-            });
-        });
-
-
-        /**
-         * Investmen Location District (select)
-         */
-        $('#districtLandSelect').change(function(e) {
-            e.preventDefault();
-            var data = {
-                district_id: this.value
-            }
-
-            $.ajax({
-                type: "GET",
-                url: "getTownship",
-                data: data,
-                dataType: "JSON",
-                success: function(response) {
-                    console.log(response)
-                    let output = '<option disabled selected value>Select Township</option>';
-                    $.each(response, function(index, value) {
-                        console.log(value)
-                        output += `
-							<option value=${value.id}>${value.TownshipName}</option>
-						`;
-                    });
-                    $('#townshipLandSelect').html(output);
-                }
-            });
-        });
-
-
-        /**
          * Dynamic Add More Attachments Feature (button)
          */
         var i = 0;
@@ -8780,57 +8731,6 @@
 
         $('#rawTable2').click(() => {
             hideRawCountry();
-        });
-
-        $('#regionLandSelect').change(function(e) {
-            e.preventDefault();
-
-            var data = {
-                region_id: this.value
-            }
-
-            $.ajax({
-                type: "GET",
-                url: "getDistrict",
-                data: data,
-                dataType: "JSON",
-                success: function(response) {
-                    // console.log(response)
-                    let output = '<option disabled selected value>Select District</option>';
-                    $.each(response, function(index, value) {
-                        // console.log(value)
-                        output += `
-							<option value=${value.id}>${value.DistrictName}</option>
-						`;
-                    });
-                    $('#districtLandSelect').html(output);
-                }
-            });
-        });
-
-        $('#districtLandSelect').change(function(e) {
-            e.preventDefault();
-            var data = {
-                district_id: this.value
-            }
-
-            $.ajax({
-                type: "GET",
-                url: "getTownship",
-                data: data,
-                dataType: "JSON",
-                success: function(response) {
-                    console.log(response)
-                    let output = '<option disabled selected value>Select Township</option>';
-                    $.each(response, function(index, value) {
-                        console.log(value)
-                        output += `
-							<option value=${value.id}>${value.TownshipName}</option>
-						`;
-                    });
-                    $('#townshipLandSelect').html(output);
-                }
-            });
         });
     </script>
     <script>

@@ -10,4 +10,8 @@ class Township extends Model
     use HasFactory;
 
     protected $fillable = ['TownshipName', 'TownshipNameEN', 'district_id', 'zone_id'];
+
+    function subtownships() {
+        return $this->hasMany(Subtownship::class);
+    }
 }

@@ -1177,6 +1177,7 @@ Route::post('/blacklsit/{id}/reject', [AdminController::class, 'blacklistReject'
 // Region, District Dependent Dropdown
 Route::get('/getDistrict', [ProfileController::class, 'getDistrict'])->name('getDistrict');
 Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('getTownship');
+Route::get('/getSubtownship', [ProfileController::class, 'getSubtownship'])->name('getSubtownship');
 
 Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
 

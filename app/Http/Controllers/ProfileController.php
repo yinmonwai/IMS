@@ -51,6 +51,7 @@ use App\Models\Sector;
 use App\Models\Shareholder;
 use App\Models\ShareTransfer;
 use App\Models\SpecificProduct;
+use App\Models\Subtownship;
 use App\Models\Township;
 use App\Models\User;
 use App\Models\WorkPermitDuration;
@@ -365,14 +366,14 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
-            if ($request->commercialChecked == 1){
+            if ($request->commercialChecked == 1) {
                 $requestCommercialdate = $request->comCommercialdate;
-            }else{
+            } else {
                 $requestCommercialdate = null;
             }
             if ($request->commercialChecked == 2) {
                 $requestCommercialDatePre = $request->CommercialDatePre;
-            }else{
+            } else {
                 $requestCommercialDatePre = null;
             }
 
@@ -698,14 +699,14 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
-            if ($request->commercialChecked == 1){
+            if ($request->commercialChecked == 1) {
                 $requestCommercialdate = $request->comCommercialdate;
-            }else{
+            } else {
                 $requestCommercialdate = null;
             }
             if ($request->commercialChecked == 2) {
                 $requestCommercialDatePre = $request->CommercialDatePre;
-            }else{
+            } else {
                 $requestCommercialDatePre = null;
             }
             Profile::where('user_id', Auth::user()->id)
@@ -1296,9 +1297,7 @@ class ProfileController extends Controller
                 'shareNationality' => 'required',
                 'sharePassport' => 'required',
             ]);
-
-        }
-        elseif ($request->type == 'Government') {
+        } elseif ($request->type == 'Government') {
             $validator = Validator::make($request->all(), [
                 'type' => 'required',
                 'shareQty' => 'required',
@@ -1309,9 +1308,7 @@ class ProfileController extends Controller
                 'shareGovernmentName' => 'required',
                 'shareGovAddress' => 'required',
             ]);
-
-        }
-        elseif ($request->type == 'Company') {
+        } elseif ($request->type == 'Company') {
             $validator = Validator::make($request->all(), [
                 'type' => 'required',
                 'shareQty' => 'required',
@@ -1323,7 +1320,6 @@ class ProfileController extends Controller
                 'shareCompanyRegNo' => 'required',
                 'shareCompanyRegDate' => 'required',
             ]);
-
         }
 
         $rules = [
@@ -1339,31 +1335,29 @@ class ProfileController extends Controller
             $rules['shareNationality'] = 'required';
             $rules['sharePassport'] = 'required';
 
-            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
+            if ($request->incash != "" || $request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
 
                 $rules['currency2_id'] = 'required';
                 $rules['totalpercent'] = 'required';
             }
-        }
-        else if ($request->type == 'Government') {
+        } else if ($request->type == 'Government') {
 
             $rules['shareGovernmentName'] = 'required';
             $rules['shareGovAddress'] = 'required';
 
-            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "")  {
+            if ($request->incash != "" || $request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
 
                 $rules['currency2_id'] = 'required';
                 $rules['totalpercent'] = 'required';
             }
-        }
-        else if ($request->type == 'Company') {
+        } else if ($request->type == 'Company') {
 
             $rules['shareCompanyName'] = 'required';
             $rules['shareCompanyRegNo'] = 'required';
             $rules['shareCompanyRegDate'] = 'required';
             $rules['country2'] = 'required';
 
-            if ($request->incash != "" ||$request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "")  {
+            if ($request->incash != "" || $request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
                 $rules['currency2_id'] = 'required';
                 $rules['totalpercent'] = 'required';
             }
@@ -1452,7 +1446,7 @@ class ProfileController extends Controller
 
     public function detailShareholder(Request $request)
     {
-        $shareholder = Shareholder::with(['currency' , 'currency2'])->find($request->sharholderID);
+        $shareholder = Shareholder::with(['currency', 'currency2'])->find($request->sharholderID);
 
         return response()->json([
             'shareholder' => $shareholder,
@@ -1790,7 +1784,7 @@ class ProfileController extends Controller
     // add land info
     public function addLandInfo(Request $request)
     {
-        $rules =[
+        $rules = [
             // 'landRentFrom' => 'required',
             // 'landRentTo' => 'required',
             'landOwnerType' => 'required',
@@ -1806,17 +1800,15 @@ class ProfileController extends Controller
             // 'landArea' => 'required',
             // 'landType' => 'required',
         ];
-        if($request->landOwnerType == '1'){
-            $rules['landIndName']= 'required';
+        if ($request->landOwnerType == '1') {
+            $rules['landIndName'] = 'required';
+        } else if ($request->landOwnerType == '2') {
+            $rules['landComName'] = 'required';
+            $rules['landComReg'] = 'required';
+        } else if ($request->landOwnerType == '3') {
+            $rules['landGovName'] = 'required';
         }
-        else if($request->landOwnerType == '2'){
-            $rules['landComName']= 'required';
-            $rules['landComReg']='required';
-        }
-        else if($request->landOwnerType == '3'){
-            $rules['landGovName']= 'required';
-        }
-        $validator = Validator::make($request->all(),$rules);
+        $validator = Validator::make($request->all(), $rules);
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
@@ -2057,7 +2049,8 @@ class ProfileController extends Controller
 
     // Transfer Currency
 
-    public function createProfitTransfer(Request $request){
+    public function createProfitTransfer(Request $request)
+    {
 
         $validator = Validator::make($request->all(), [
             'transferYear' => 'required|string',
@@ -2078,7 +2071,7 @@ class ProfileController extends Controller
                 'profile_id' => Auth::user()->profile->id,
                 'transfer_year' => $request->transferYear,
                 'transfer_amount' => $request->transferAmount,
-                'currency_id'=> $request->transferCurrency,
+                'currency_id' => $request->transferCurrency,
                 'transfree_name' => $request->transfereeName,
                 'country_id' => $request->transferCountry,
             ]);
@@ -2095,14 +2088,14 @@ class ProfileController extends Controller
             ->with(['country', 'currency'])
             ->get();
 
-            return response()->json([
-                'data' => $data,
-            ]);
+        return response()->json([
+            'data' => $data,
+        ]);
     }
 
     public function deleteProfitTransfer(Request $request)
     {
-       $data = ProfitTransfer::find($request->id);
+        $data = ProfitTransfer::find($request->id);
         $data->delete();
 
         return response()->json([
@@ -2367,7 +2360,7 @@ class ProfileController extends Controller
         } else {
             $ratio = $ratio - $invest->sumRatio;
         }
-        $rules=[
+        $rules = [
             'type' => 'required',
             'shareQty' => 'required',
             'shareRatio' => 'required',
@@ -2375,20 +2368,20 @@ class ProfileController extends Controller
             'shareTotal' => 'required',
             'currency' => 'required',
         ];
-        if($request->type == 'Individual'){
-            $rules['shareHolderName']= 'required';
-            $rules['shareNationality']= 'required';
-            $rules['sharePassport']= 'required';
+        if ($request->type == 'Individual') {
+            $rules['shareHolderName'] = 'required';
+            $rules['shareNationality'] = 'required';
+            $rules['sharePassport'] = 'required';
         }
-        if($request->type == 'Company'){
-            $rules['shareCompanyName']= 'required';
-            $rules['shareCompanyRegNo']= 'required';
-            $rules['shareCompanyRegDate']= 'required';
-            $rules['country2']= 'required';
+        if ($request->type == 'Company') {
+            $rules['shareCompanyName'] = 'required';
+            $rules['shareCompanyRegNo'] = 'required';
+            $rules['shareCompanyRegDate'] = 'required';
+            $rules['country2'] = 'required';
         }
-        if($request->type == 'Government'){
-            $rules['shareGovernmentName']= 'required';
-            $rules['shareGovAddress']= 'required';
+        if ($request->type == 'Government') {
+            $rules['shareGovernmentName'] = 'required';
+            $rules['shareGovAddress'] = 'required';
         }
 
         $validator = Validator::make($request->all(), $rules);
@@ -2742,24 +2735,23 @@ class ProfileController extends Controller
 
     public function getIndividualEmployee(Request $request)
     {
-        $appointeLabour = AppointedLabourOpening::with('media')->find($request->appointedLabour_id);
-
-        return response()->json([
-            'appointedLabour' => $appointeLabour,
-        ]);
+        return [
+            'appointedLabour' => AppointedLabourOpening::with('media')->find($request->appointedLabour_id),
+        ];
     }
 
     public function getDistrict(Request $request)
     {
-        $districts = District::where('region_id', $request->region_id)->get();
-
-        return response()->json($districts);
+        return District::where('region_id', $request->region_id)->get();
     }
 
     public function getTownship(Request $request)
     {
-        $townships = Township::where('district_id', $request->district_id)->get();
+        return Township::withCount('subtownships')->where('district_id', $request->district_id)->get();
+    }
 
-        return response()->json($townships);
+    public function getSubtownship()
+    {
+        return Subtownship::where('township_id', request('township_id'))->get();
     }
 }
