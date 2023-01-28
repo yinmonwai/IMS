@@ -288,7 +288,7 @@
             </div>
         </form>
         <br>
-        <div class="modal fade" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -377,10 +377,10 @@
                         <div class="row mt-2">
                             {{-- <div class="col-md-6">
               <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">တင်သွင်းသည့်ပုံစံ</span><span class="eng">Import From </span></label>
-              <select class="form-control importType_id" name="importType_id">  
-                <option class="rawImport" value="1">Foreign</option> 
+              <select class="form-control importType_id" name="importType_id">
+                <option class="rawImport" value="1">Foreign</option>
                 <option class="rawImport" value="2">Local</option>
-              </select> 
+              </select>
             </div> --}}
                             <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
@@ -407,7 +407,7 @@
         </div>
 
         <!-- Product Modal -->
-        <div class="modal fade" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -522,7 +522,7 @@
             </div>
         </div>
 
-        <div class="modal fade" id="BalanceHistoryModal" tabindex="-1" role="dialog"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="BalanceHistoryModal" tabindex="-1" role="dialog"
             aria-labelledby="ProductModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -665,7 +665,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);

@@ -442,7 +442,7 @@
         <br>
     </div>
     {{-- building information --}}
-    <div class="modal fade" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -803,7 +803,7 @@
         function addDynamicAttach() {
             dynamicAttachArea.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
     <div class="row mt-2">
@@ -815,16 +815,16 @@
             <label for=""><span class="eng">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></label>
             <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
         </div>
-    </div>  
-              
+    </div>
+
     <div class="my-3 d-flex justify-content-center">
      <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
     </div>
-           
+
     </div>
-       
-   
-   
+
+
+
     `);
 
             i++;

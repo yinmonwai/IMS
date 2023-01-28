@@ -1795,7 +1795,7 @@
                                         ->where('user_id', Auth::user()->id)
                                         ->where('labourType_id', 1)
                                         ->sum('PermittedList');
-                                    
+
                                     $appointed = DB::table('appointed_labour_openings')
                                         ->where('user_id', Auth::user()->id)
                                         ->where('finish', 'yes')
@@ -1866,7 +1866,7 @@
                                                                                                                                 $mmSalary = 0;
                                                                                                                                 $mmPermit = 0;
                                                                                                                                 $mmIncrease = 0;
-                                                                                                                                
+
                                                                                                                                 $forTotal = 0;
                                                                                                                                 $forSalary = 0;
                                                                                                                                 $forPermit = 0;
@@ -1905,7 +1905,7 @@
                                                                                     $mmSalary += intval($local->amount);
                                                                                     $mmPermit += intval($local->PermittedList);
                                                                                     $mmIncrease += intval($localInc->quantity);
-                                                                                    
+
                                                                                     $forTotal += intval($foreign->quantity);
                                                                                     $forSalary += intval($foreign->amount);
                                                                                     $forPermit += intval($foreign->PermittedList);
@@ -2497,7 +2497,7 @@
 
                                     <span
                                         class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary 
+											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-light @endif  ">
                                         {{ $result->section->SectionName }}
@@ -2551,7 +2551,7 @@
 
                                     <span
                                         class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary 
+											@elseif($result->submitted_section_id == 3) bg-primary
 											@elseif($result->submitted_section_id == 4) bg-info text-dark
 											@else bg-secondary text-dark @endif  ">
                                         {{ $result->section->SectionName }}
@@ -2593,7 +2593,7 @@
         {{-- form end --}}
     </div>
 
-    <div class="modal fade" id="submitModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="submitModal" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content">
@@ -2633,7 +2633,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="sendbackModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendbackModal" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content">
@@ -2664,7 +2664,7 @@
     </div>
 
     {{-- share holder information show --}}
-    <div class="modal fade" id="shareholderDetail" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="shareholderDetail" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -2731,7 +2731,7 @@
         </div>
     </div>
     <!-- Product Modal -->
-    <div class="modal fade" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -2802,7 +2802,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>
@@ -2843,7 +2843,7 @@
         }
 
 
-        // Need Fix 
+        // Need Fix
         function openCityTag(evt, cityNameHead) {
             var i, tabcontentHead, tablinksHead;
             tabcontentHead = document.getElementsByClassName("tabcontentHead");
@@ -2941,9 +2941,9 @@
                             first_shareHolder += ` <div class="col form-group">
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span></label>
-                                                            <select class="form-control " disabled>	 
+                                                            <select class="form-control " disabled>
                                                                 <option >${response.shareholder.type}</option>
-                                                            </select>                                                           
+                                                            </select>
                                                         </fieldset>
                                                 </div>`;
                             if (response.shareholder.name != null) {
@@ -2972,8 +2972,8 @@
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> နိုင်ငံ</span></label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${countryName}</option>            
-                                                            </select> 
+                                                                <option value="">${countryName}</option>
+                                                            </select>
                                                         </fieldset>
                                                 </div>`;
                             } else if (response.shareholder.GovernmentName != null) {
@@ -2990,16 +2990,16 @@
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> နိုင်ငံသား </span></label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${nationName}</option>            
-                                                            </select> 
+                                                                <option value="">${nationName}</option>
+                                                            </select>
                                                         </fieldset>
                                                     </div>
                                                     <div class="col-4 form-group ">
                                                         <fieldset class="form-group">
                                                             <label ><span class="mm"> နိုင်ငံ</span></label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${countryName}</option>            
-                                                            </select> 
+                                                                <option value="">${countryName}</option>
+                                                            </select>
                                                         </fieldset>
                                                     </div>
                                                     <div class="col-4 form-group">

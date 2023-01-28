@@ -170,7 +170,7 @@
                                     $appliedAmount = 0;
                                     $applyingQty = 0;
                                     $applyingAmount = 0;
-                                    
+
                                     $applied = DB::table('application_detail_finished_goods as ad')
                                         ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportAmount) AS amount'))
                                         ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -180,7 +180,7 @@
                                         ->where('ad.user_id', Auth::user()->id)
                                         ->groupBy('ad.product_id')
                                         ->get();
-                                    
+
                                     $applying = DB::table('application_detail_finished_goods as ad')
                                         ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportQty) AS amount'))
                                         ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -191,23 +191,23 @@
                                         ->where('ad.user_id', Auth::user()->id)
                                         ->groupBy('ad.product_id')
                                         ->get();
-                                    
+
                                     $subtotal = $val->Qty * $val->UnitPrice;
                                     $total += $subtotal;
-                                    
+
                                     if ($applied->count() != 0) {
                                         $appliedQty = $applied[0]->qty;
                                         $appliedAmount = $applied[0]->amount;
                                     }
-                                    
+
                                     if ($applying->count() != 0) {
                                         $applyingQty = $applying[0]->qty;
                                         $applyingAmount = $applying[0]->amount;
                                     }
-                                    
+
                                     // for balance qty and amount
                                     $balanceQty = $val->Qty - ($appliedQty + $applyingQty);
-                                    
+
                                     if ($balanceQty == 0) {
                                         $balanceAmt = 0;
                                     } else {
@@ -595,7 +595,7 @@
 
 
                 <!-- instruction request Modal -->
-                <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -625,7 +625,7 @@
 
 
                 <!-- instruction retrun Modal -->
-                <div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -666,7 +666,7 @@
                     {{-- allow access from AD --}}
 
                     <!-- reject Modal -->
-                    <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="rejectModal" tabindex="-1" role="dialog"
                         aria-labelledby="rejectModal" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content">

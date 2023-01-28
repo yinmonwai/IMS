@@ -207,7 +207,7 @@
     </div>
     </form>
     <br>
-    <div class="modal fade" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -356,10 +356,10 @@
         function addDynamicAttach() {
             dynamicAttachArea.insertAdjacentHTML("beforeend",
                 `
-     
+
       <div class="mt-3" id='dynamic-attach-input-${i}'>
       <hr>
-  
+
                 <div class="row mt-3">
                     <div class="col-md-4 px-4">
                       <label for="invoiceNo">Invoice No</label>
@@ -374,7 +374,7 @@
                       <input id="amount" type="number" step="any" min="0" class="form-control mt-1" name="amount[]" >
                     </div>
                 </div>
-  
+
                 <div class="row my-3">
                     <div class="col-md-6 px-4">
                       <label for="termOfPayment">Terms of Payment</label>
@@ -384,15 +384,15 @@
                       <label for="invoice"><span class="text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span></label>
                       <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                     </div>
-                    
-                 </div>   
-                
+
+                 </div>
+
                  <div class="my-3 d-flex justify-content-center">
                  <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
                 </div>
-                   
+
           </div>
-     
+
       `);
 
             i++;
@@ -414,7 +414,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -438,7 +438,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach4('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);

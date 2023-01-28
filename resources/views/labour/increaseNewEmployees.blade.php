@@ -50,7 +50,7 @@
             in the Reporting section of the Investor Portal <a href="{{ route('quarterlyReportList') }}">here</a> .</p>
     </div>
     <div id="buttons-section" class="mt-5 mx-auto d-flex justify-content-end" style="width: 80%; max-width:1200px;">
-        {{-- Backend Modify - 
+        {{-- Backend Modify -
             * Add action url in form
             * Show this form button only when there are employees from to create
             --}}
@@ -128,7 +128,7 @@
         <br>
     </div>
 
-    <form action="{{ route('increaseLabour.store') }}" method="POST" class="modal fade" id="increaseEmp" tabindex="-1"
+    <form action="{{ route('increaseLabour.store') }}" method="POST" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="increaseEmp" tabindex="-1"
         aria-labelledby="exampleModalLabel" aria-hidden="true">
         @csrf
         <div class="modal-dialog modal-dialog-centered">
@@ -188,7 +188,7 @@
         </div>
     </form>
 
-    <form action="{{ route('increaseLabour.update') }}" method="POST" class="modal fade" id="editIncreaseEmp"
+    <form action="{{ route('increaseLabour.update') }}" method="POST" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="editIncreaseEmp"
         tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         @csrf
         <div class="modal-dialog modal-dialog-centered">
@@ -241,7 +241,7 @@
         </div>
     </form>
 
-    <form action="{{ route('increaseLabour.storeAll', $application_type) }}" method="post" class="modal fade"
+    <form action="{{ route('increaseLabour.storeAll', $application_type) }}" method="post" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false"
         id="increaseAtt" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
         enctype='multipart/form-data'>
         @csrf

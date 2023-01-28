@@ -4329,7 +4329,7 @@
     {{-- form end --}}
     </div>
 
-    <div class="modal fade" id="submitModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="submitModal" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content">
@@ -4368,7 +4368,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="sendbackModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendbackModal" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content">
@@ -4399,7 +4399,7 @@
     </div>
 
     {{-- share holder information show --}}
-   <div id="shareholderDetail" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
+   <div id="shareholderDetail" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -4470,7 +4470,7 @@
         </div>
     </div>
     <!-- Product Modal -->
-    <div class="modal fade" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">

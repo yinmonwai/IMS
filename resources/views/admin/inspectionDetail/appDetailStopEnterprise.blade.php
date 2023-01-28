@@ -450,7 +450,7 @@
 
 
                 <!-- instruction request Modal -->
-                <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -480,7 +480,7 @@
 
 
                 <!-- instruction retrun Modal -->
-                <div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -518,7 +518,7 @@
                     {{-- allow access from AD --}}
 
                     <!-- reject Modal -->
-                    <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="rejectModal" tabindex="-1" role="dialog"
                         aria-labelledby="rejectModal" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content">
@@ -546,7 +546,7 @@
                     </div>
 
                     <!-- send back Modal -->
-                    <div class="modal fade" id="sendbackModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendbackModal" tabindex="-1" role="dialog"
                         aria-labelledby="sendBackModal" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 780px;">
                             <div class="modal-content">
@@ -830,7 +830,7 @@
         <a href="{{ route('printTemporaryStopEnterprise', $application_head->id) }}" class="btn btn-primary my-5"
             style="margin-left:60px;" target="blank">Print</a>
     </div>
-    <div class="modal fade" id="sendToModal" tabindex="-1" role="dialog" aria-labelledby="sendToModal"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendToModal" tabindex="-1" role="dialog" aria-labelledby="sendToModal"
         aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
             <div class="modal-content">

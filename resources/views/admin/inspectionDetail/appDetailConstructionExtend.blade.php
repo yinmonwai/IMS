@@ -632,7 +632,7 @@
                 </form>
 
                 <!-- instruction request Modal -->
-                <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                         <div class="modal-content">
@@ -661,7 +661,7 @@
                 </div>
 
                 <!-- instruction retrun Modal -->
-                <div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                         <div class="modal-content">
@@ -689,7 +689,7 @@
                     </div>
                 </div>
 
-                <div class="modal fade" id="paymentRequestModal" tabindex="-1" role="dialog"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="paymentRequestModal" tabindex="-1" role="dialog"
                     aria-labelledby="requestModal" aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                         <div class="modal-content">
@@ -719,7 +719,7 @@
                 </div>
 
                 <!-- approve request Modal -->
-                <div class="modal fade" id="approveModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="approveModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                         <div class="modal-content">
@@ -759,7 +759,7 @@
                 </div>
 
                 {{-- construction period modal  --}}
-                <div class="modal fade" id="construction_info" tabindex="-1" role="dialog"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="construction_info" tabindex="-1" role="dialog"
                     aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog modal-lg" role="document">
                         <div class="modal-content">
@@ -859,7 +859,7 @@
                 {{-- form Id (outbox, inprocess, turndown, reject) not allow to show --}}
                 @if ($formId == 1 || $formId == 2)
                     <!-- send back Modal -->
-                    <div class="modal fade" id="sendBackModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendBackModal" tabindex="-1" role="dialog"
                         aria-labelledby="sendBackModal" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 700px;">
                             <div class="modal-content">
@@ -902,7 +902,7 @@
                         </div>
                     </div>
                     <!-- reject Modal -->
-                    <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="rejectModal" tabindex="-1" role="dialog"
                         aria-labelledby="rejectModal" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document">
                             <div class="modal-content">

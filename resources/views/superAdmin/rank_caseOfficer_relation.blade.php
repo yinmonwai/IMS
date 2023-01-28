@@ -11,7 +11,7 @@
                 style="font-weight: lighter; font-size: 15px;">Edit</a>
         </div>
 
-        <div class="modal fade" id="rankModal" tabindex="-1" role="dialog" aria-labelledby="rankModal" aria-hidden="true">
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="rankModal" tabindex="-1" role="dialog" aria-labelledby="rankModal" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">

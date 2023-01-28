@@ -229,7 +229,7 @@
         </div>
 
         <!-- Machine Modal -->
-        <div class="modal fade" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <form class="form" action="" method="post"></form>

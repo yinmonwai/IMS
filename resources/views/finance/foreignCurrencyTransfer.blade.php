@@ -224,7 +224,7 @@
     </div>
 
     {{-- budget information modal  --}}
-    <div class="modal fade" id="budget_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="budget_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -284,7 +284,7 @@
     </div>
 
     {{-- foreign currency modal  --}}
-    <div class="modal fade" id="foreign_currency" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="foreign_currency" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">

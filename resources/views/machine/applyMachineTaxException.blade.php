@@ -122,7 +122,7 @@
                   <th></th>
               </tr>
           </thead>
-                            
+
         </table> --}}
                 {{-- <span class="badge bg-primary p-2 my-3" style="font-size: 16px;">Total Amount - <span id="total"></span> $</span> --}}
 
@@ -184,7 +184,7 @@
         </form>
         <br>
         <!-- Machine/ Raw Modal -->
-        <div class="modal fade" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -347,7 +347,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);

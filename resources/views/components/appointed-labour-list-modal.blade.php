@@ -1,4 +1,4 @@
-<div class="modal fade" id="modal-appointed" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="modal-appointed" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
     <div class="modal-dialog modal-xl ">
         <div class="modal-content">
             <div class="modal-header">
@@ -28,7 +28,7 @@
                     @php
                         $approve = $appointedLabourOpening->count();
                         $head = $applicationHead->count();
-                        
+
                         $appointedList = $appointedLabourOpening;
                         $headAppointList = $applicationHead;
                     @endphp

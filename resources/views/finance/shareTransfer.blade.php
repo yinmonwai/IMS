@@ -243,7 +243,7 @@
     </div>
 
     {{-- share holder information --}}
-    <div class="modal fade" id="investment_company" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="investment_company" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-xl">
             <div class="modal-content ">
@@ -409,7 +409,7 @@
     </div>
 
     {{-- share holder information show --}}
-    <div class="modal fade" id="shareholderDetail" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="shareholderDetail" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">

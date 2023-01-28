@@ -1,4 +1,4 @@
-<div class="modal fade" id="local-modal-appointed" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="local-modal-appointed" aria-hidden="true" aria-labelledby="exampleModalToggleLabel"
     tabindex="-1">
     <div class="modal-dialog modal-xl ">
         <div class="modal-content">

@@ -256,7 +256,7 @@
         </form>
         <br><br>
         <!-- Product Modal -->
-        <div class="modal fade" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -394,7 +394,7 @@
                 `
         <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
             <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-            
+
             <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
         </div>
         `);

@@ -74,7 +74,7 @@
         </table>
     </div>
 
-    <form action="{{ route('increaseOpeningEmployee.store') }}" method="POST" class="modal fade" id="increaseOpenEmp"
+    <form action="{{ route('increaseOpeningEmployee.store') }}" method="POST" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="increaseOpenEmp"
         tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         @csrf
         <div class="modal-dialog modal-dialog-centered">
@@ -127,7 +127,7 @@
         </div>
     </form>
 
-    <form action="{{ route('openingEmployee.update') }}" method="POST" class="modal fade" id="editIncreaseOpenEmp"
+    <form action="{{ route('openingEmployee.update') }}" method="POST" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="editIncreaseOpenEmp"
         tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         @csrf
         <div class="modal-dialog modal-dialog-centered">

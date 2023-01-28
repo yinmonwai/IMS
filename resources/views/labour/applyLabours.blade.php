@@ -134,7 +134,7 @@
         <br>
     </div>
 
-    <div class="modal fade" id="applyForm" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="applyForm" tabindex="-1"
         aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">

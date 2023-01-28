@@ -1,4 +1,4 @@
-<div id="emp_list" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div id="emp_list" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
         <form class="modal-content">
             <div class="modal-header text-white" style="background-color: #00ab46;">

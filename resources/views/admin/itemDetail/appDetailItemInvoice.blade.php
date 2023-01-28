@@ -205,7 +205,7 @@
 
                                     {{-- applied qty --}}
                                     @php
-                                        
+
                                         $appliedQty = 0;
                                         $appliedAmt = 0;
                                         $returnedQty = 0;
@@ -213,7 +213,7 @@
                                         $applyingQty = 0;
                                         $applyingAmt = 0;
                                         $total += $val->TotalPrice;
-                                        
+
                                         if (Request::route()->getName() === 'appDetailMachineInvoice') {
                                             $applied = DB::table('application_detail_machines as ad')
                                                 ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
@@ -233,7 +233,7 @@
                                                 ->where('ar.proposal_machine_id', $val->proposal_machine_id)
                                                 ->groupBy('ar.proposal_machine_id')
                                                 ->get();
-                                        
+
                                             $applying = DB::table('application_detail_machines as ad')
                                                 ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
                                                 ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -263,7 +263,7 @@
                                                 ->where('ar.proposal_raw_id', $val->proposal_raw_id)
                                                 ->groupBy('ar.proposal_raw_id')
                                                 ->get();
-                                        
+
                                             $applying = DB::table('application_detail_raws as ad')
                                                 ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
                                                 ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -275,33 +275,33 @@
                                                 ->groupBy('ad.proposal_raw_id')
                                                 ->get();
                                         }
-                                        
+
                                         if ($applied->count() != 0) {
                                             $appliedQty = $applied[0]->qty;
                                             $appliedAmt = $applied[0]->amount;
                                         }
-                                        
+
                                         $appliedQty = $appliedQty;
                                         $appliedAmt = $appliedAmt;
-                                        
+
                                         if ($isReturn->count() != 0) {
                                             $returnedQty = $isReturn[0]->qty;
                                             $returnedAmt = $isReturn[0]->amount;
                                         }
-                                        
+
                                         if ($applying->count() != 0) {
                                             $applyingQty = $applying[0]->qty;
                                             $applyingAmt = $applying[0]->amount;
                                         }
                                         // for balance qty and amount
                                         $balanceQty = $val->Qty - ($appliedQty + $applyingQty) + $returnedQty;
-                                        
+
                                         if ($balanceQty == 0) {
                                             $balanceAmt = 0;
                                         } else {
                                             $balanceAmt = $val->TotalPrice - ($appliedAmt + $applyingAmt) + $returnedAmt;
                                         }
-                                        
+
                                         // total
                                         $appliedAmtTotal += $appliedAmt;
                                         $returnedAmtTotal += $returnedAmt;
@@ -736,7 +736,7 @@
 
 
                 <!-- instruction request Modal -->
-                <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -765,7 +765,7 @@
                 </div>
 
                 {{-- Note Sheet Modal --}}
-                <div class="modal fade" id="NoteSheetModal" tabindex="-1" role="dialog"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="NoteSheetModal" tabindex="-1" role="dialog"
                     aria-labelledby="NoteSheetModal" aria-hidden="true">
                     <div class="modal-dialog modal-lg" role="document">
                         <div class="modal-content">
@@ -831,7 +831,7 @@
                     </div>
                 </div>
                 <!-- instruction retrun Modal -->
-                <div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -873,7 +873,7 @@
                     <x-modal-box :applicationHead="$application_head->id" />
 
                     {{-- sendback modal --}}
-                    <div class="modal fade" id="sendbackModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendbackModal" tabindex="-1" role="dialog"
                         aria-labelledby="sendBackModal" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 780px;">
                             <div class="modal-content">
@@ -1257,7 +1257,7 @@
         @endif
     </div>
 
-    <div class="modal fade" id="sendToModal" tabindex="-1" role="dialog" aria-labelledby="sendToModal"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendToModal" tabindex="-1" role="dialog" aria-labelledby="sendToModal"
         aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document" style="min-width: 1000px;">
             <div class="modal-content">
@@ -1354,7 +1354,7 @@
         </div>
     </div>
     <!-- Proposal Modal -->
-    <div class="modal fade" id="itemDetailModal" tabindex="-1" aria-labelledby="itemDetailModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="itemDetailModal" tabindex="-1" aria-labelledby="itemDetailModalLabel"
         aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -1583,7 +1583,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>

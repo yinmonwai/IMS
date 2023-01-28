@@ -1,4 +1,4 @@
-<div class="modal fade" id="machinewith_tax" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="machinewith_tax" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header text-white" style="background-color: #00ab46;">

@@ -203,7 +203,7 @@
         </form>
 
         <br>
-        <div class="modal fade" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -358,7 +358,7 @@
         function addDynamicAttach3() {
             dynamicAttachArea3.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -371,16 +371,16 @@
                   <div class="col-md-4 px-4">
                     <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
                     <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
-                  </div>   
+                  </div>
                   <div class="col-md-4 p-6">
                     <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
                     <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
-              </div>  
-              
+              </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach3('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
-              </div> 
+              </div>
         </div>
     `);
             i++;

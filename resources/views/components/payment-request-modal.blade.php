@@ -1,5 +1,5 @@
 <!-- instruction request Modal -->
-<div class="modal fade" id="paymentRequestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="paymentRequestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">

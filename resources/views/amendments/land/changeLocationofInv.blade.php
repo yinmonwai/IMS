@@ -629,7 +629,7 @@
         <br><br>
     </div>
     {{-- building information --}}
-    <div class="modal fade" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg-dialog-centered" role="document">
             <div class="modal-content">
@@ -1031,7 +1031,7 @@
         });
     </script>
     <script>
-        //All Districts for select options 
+        //All Districts for select options
         const ALL_DISTRICTS = [];
         @foreach ($district as $d)
             ALL_DISTRICTS.push({

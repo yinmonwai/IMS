@@ -608,7 +608,7 @@
 
 
                 <!-- instruction request Modal -->
-                <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -637,7 +637,7 @@
                 </div>
 
                 {{-- Note Sheet Modal --}}
-                <div class="modal fade" id="NoteSheetModal" tabindex="-1" role="dialog"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="NoteSheetModal" tabindex="-1" role="dialog"
                     aria-labelledby="NoteSheetModal" aria-hidden="true">
                     <div class="modal-dialog modal-lg" role="document">
                         <div class="modal-content">
@@ -703,7 +703,7 @@
                     </div>
                 </div>
                 <!-- instruction retrun Modal -->
-                <div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
                     aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
@@ -746,7 +746,7 @@
                     <x-modal-box :applicationHead="$application_head->id" />
 
                     {{-- sendback modal --}}
-                    <div class="modal fade" id="sendbackModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendbackModal" tabindex="-1" role="dialog"
                         aria-labelledby="sendBackModal" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 780px;">
                             <div class="modal-content">
@@ -1115,7 +1115,7 @@
                 style="margin-left:60px;" target="blank">Print</a>
         @endif
     </div>
-    <div class="modal fade" id="sendToModal" tabindex="-1" role="dialog" aria-labelledby="sendToModal"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendToModal" tabindex="-1" role="dialog" aria-labelledby="sendToModal"
         aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document" style="min-width: 1000px;">
             <div class="modal-content">
@@ -1364,7 +1364,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>

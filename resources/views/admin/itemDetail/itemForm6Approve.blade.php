@@ -81,7 +81,7 @@
                         $item1 = $machineItems;
                         $item2 = $workingItems;
                         $item3 = $buildingItems;
-                    
+
                         $thead1 = 'စက်ပစ္စည်းစာရင်း';
                         $thead2 = 'လုပ်ငန်းသုံး ပစ္စည်းစာရင်း';
                         $thead3 = 'ဆောက်လုပ်ရေးသုံး ပစ္စည်းစာရင်း';
@@ -89,7 +89,7 @@
                         $item1 = $directRaws;
                         $item2 = $indirectRaws;
                         $item3 = $packagingRaws;
-                    
+
                         $thead1 = 'Direct Raws';
                         $thead2 = 'In-Direct Raws';
                         $thead3 = 'Packaging Raws';
@@ -129,7 +129,7 @@
                                     $subTotal = $qty * $unitPrice;
                                     $total += $subTotal;
                                     $total_all += $total;
-                                    
+
                                     if (Request::route()->getName() === 'machineForm6Approve') {
                                         $editHistory = DB::table('proposal_machine_edit_histories')
                                             ->join('hs_codes', 'hs_codes.id', 'proposal_machine_edit_histories.hsCode_id')
@@ -147,7 +147,7 @@
                                             ->orderBy('updated_at', 'desc')
                                             ->get();
                                     }
-                                    
+
                                 @endphp
 
                                 <tr style="background-color: {{ count($editHistory) != 0 ? '#f0fdfd' : 'none' }};">
@@ -215,7 +215,7 @@
                                     $subTotal = $qty * $unitPrice;
                                     $total += $subTotal;
                                     $total_all += $total;
-                                    
+
                                     if (Request::route()->getName() === 'machineForm6Approve') {
                                         $editHistory = DB::table('proposal_machine_edit_histories')
                                             ->join('hs_codes', 'hs_codes.id', 'proposal_machine_edit_histories.hsCode_id')
@@ -233,7 +233,7 @@
                                             ->orderBy('updated_at', 'desc')
                                             ->get();
                                     }
-                                    
+
                                 @endphp
 
                                 <tr style="background-color: {{ count($editHistory) != 0 ? '#f0fdfd' : 'none' }};">
@@ -301,7 +301,7 @@
                                     $subTotal = $qty * $unitPrice;
                                     $total += $subTotal;
                                     $total_all += $total;
-                                    
+
                                     if (Request::route()->getName() === 'machineForm6Approve') {
                                         $editHistory = DB::table('proposal_machine_edit_histories')
                                             ->join('hs_codes', 'hs_codes.id', 'proposal_machine_edit_histories.hsCode_id')
@@ -319,7 +319,7 @@
                                             ->orderBy('updated_at', 'desc')
                                             ->get();
                                     }
-                                    
+
                                 @endphp
 
                                 <tr style="background-color: {{ count($editHistory) != 0 ? '#f0fdfd' : 'none' }};">
@@ -369,7 +369,7 @@
     </div>
 
     <!-- Proposal Modal -->
-    <div class="modal fade" id="proposalModal" tabindex="-1" aria-labelledby="proposalModalLabel" aria-hidden="true">
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="proposalModal" tabindex="-1" aria-labelledby="proposalModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">

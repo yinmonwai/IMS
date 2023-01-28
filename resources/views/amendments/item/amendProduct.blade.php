@@ -177,7 +177,7 @@
                     <label class="form-check-label" for="rawNo">No</label>
                 </div>
                 <div id="changeRawDiv" class="d-none">
-                    {{-- <p class="mt-2 text-primary">တစ်နှစ်စာကုန်ကြမ်းစာရင်းသည် {{en2mmNumber($approvedDate->AnnualRawStartDate)}} မှ {{en2mmNumber($approvedDate->AnnualRawEndDate)}} အထိ တင်သွင်းခွင့်သက်တမ်းရှိပါသည်။ ယခုတိုးမြှင့်ကုန်ကြမ်းအား ဤတင်သွင်းဆဲ တစ်နှစ်စာကုန်ကြမ်းစာရင်းထဲသို့ ထည့်သွင်းမည်လား။</p> 
+                    {{-- <p class="mt-2 text-primary">တစ်နှစ်စာကုန်ကြမ်းစာရင်းသည် {{en2mmNumber($approvedDate->AnnualRawStartDate)}} မှ {{en2mmNumber($approvedDate->AnnualRawEndDate)}} အထိ တင်သွင်းခွင့်သက်တမ်းရှိပါသည်။ ယခုတိုးမြှင့်ကုန်ကြမ်းအား ဤတင်သွင်းဆဲ တစ်နှစ်စာကုန်ကြမ်းစာရင်းထဲသို့ ထည့်သွင်းမည်လား။</p>
         <div class="form-check form-check-inline">
           <input class="form-check-input isAddBalance" type="radio" name="isAddBalance" id="balanceYes" value="1">
           <label class="form-check-label" for="balanceYes">Yes</label>
@@ -216,7 +216,7 @@
                         </thead>
                         <tbody id="rawTable"></tbody>
                     </table>
-                    {{-- <p class="mt-2 text-primary">တိုးမြှင့်ကုန်ကြမ်းအား အခွန်ကင်းလွတ်ခွင့် (သို့) သက်သာခွင့် လျှောက်ထားမည်လား။</p> 
+                    {{-- <p class="mt-2 text-primary">တိုးမြှင့်ကုန်ကြမ်းအား အခွန်ကင်းလွတ်ခွင့် (သို့) သက်သာခွင့် လျှောက်ထားမည်လား။</p>
         <div class="form-check form-check-inline">
           <input class="form-check-input taxExemptAdd" type="radio" name="taxExemptAdd" id="taxExemptYes" value="1">
           <label class="form-check-label" for="taxExemptYes">Yes</label>
@@ -348,7 +348,7 @@
         </form>
         <br>
         <!-- Product Modal -->
-        <div class="modal fade" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
+        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -463,7 +463,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -544,10 +544,10 @@
                     <div class="row mt-2">
                         {{-- <div class="col-md-6">
             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="eng">Tax incentive or Tax</span></label>
-            <select class="form-control isTaxExempt" name="isTaxExempt">  
-              <option class="isTaxExempt1" value="1">အခွန်ကင်းလွတ်</option> 
+            <select class="form-control isTaxExempt" name="isTaxExempt">
+              <option class="isTaxExempt1" value="1">အခွန်ကင်းလွတ်</option>
               <option class="isTaxExempt2" value="0">အခွန်ပေးဆောင်</option>
-            </select> 
+            </select>
           </div> --}}
                         <div class="col-md-6" id="countryCol">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span
@@ -664,7 +664,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -682,7 +682,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>

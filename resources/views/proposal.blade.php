@@ -1877,7 +1877,7 @@
                                 </div>
                             </div>
                             @push('modal')
-                                <div id="other_item_modal" class="modal fade" tabindex="-1" role="dialog"
+                                <div id="other_item_modal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog"
                                     aria-labelledby="exampleModalLabel" aria-hidden="true">
                                     <div class="modal-dialog" role="document">
                                         <div class="modal-content">
@@ -2348,7 +2348,7 @@
                                     </div>
                                     {{-- finance error 2 --}}
                                     {{-- modal start --}}
-                                    {{-- <div class="modal fade" id="LandModal" tabindex="-1" role="dialog"
+                                    {{-- <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="LandModal" tabindex="-1" role="dialog"
                                         aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
                                             style="min-width: 70%;">
@@ -2648,7 +2648,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div id="LandRentModal" class="modal fade" tabindex="-1" role="dialog"
+                                    <div id="LandRentModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog"
                                         aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
                                             style="min-width: 70%;">
@@ -2935,7 +2935,7 @@
                                         </div>
                                     </div>
                                     <br>
-                                    <div id="LandAreaModal" class="modal fade" tabindex="-1" role="dialog"
+                                    <div id="LandAreaModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog"
                                         aria-labelledby="LandModalLabel" aria-hidden="true">
                                         <div class="modal-dialog modal-dialog-centered" role="document"
                                             style="min-width: 70%;">
@@ -5427,7 +5427,7 @@
     </div>
 
     {{-- Modal Only --}}
-    <div id="MachineModal" class="modal fade" role="dialog" aria-labelledby="MachineModalLabel"
+    <div id="MachineModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" role="dialog" aria-labelledby="MachineModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -5598,7 +5598,7 @@
             </div>
         </div>
     </div>
-    <form id="RawModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
+    <form id="RawModal" data-backdrop="static" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -5772,7 +5772,7 @@
         </div>
     </form>
     {{-- fellow company --}}
-    <div id="fellowInvestCom" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div id="fellowInvestCom" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -5820,7 +5820,7 @@
     @include('proposal.labour.appointed')
 
     {{-- share holder information --}}
-    <div id="shareholder_info" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div id="shareholder_info" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -6061,7 +6061,7 @@
         </div>
     </div>
     {{-- share holder information show --}}
-    <div id="shareholderDetail" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div id="shareholderDetail" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -6133,7 +6133,7 @@
     </div>
 
     {{-- director list --}}
-    <div id="director_list" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div id="director_list" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -6197,7 +6197,7 @@
         </div>
     </div>
     {{-- building information --}}
-    <div id="building_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div id="building_info" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -6249,7 +6249,7 @@
         </div>
     </div>
     {{-- business information --}}
-    {{-- <div class="modal fade" id="business_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    {{-- <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="business_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 			<div class="modal-dialog" role="document">
 				<div class="modal-content">
 					<div class="modal-header">
@@ -6319,7 +6319,7 @@
 			</div>
 		</div> --}}
     {{-- export country --}}
-    <div id="export_country" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div id="export_country" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -6354,7 +6354,7 @@
         </div>
     </div>
     {{-- transfer information --}}
-    <div id="transfer_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div id="transfer_info" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -6407,7 +6407,7 @@
     </div>
 
     {{-- loan information --}}
-    <div id="loan_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div id="loan_info" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -6522,7 +6522,7 @@
     <!----End----------------------Local Product Modal------------------------------------------------------------------- -->
 
     <!-- Start-----------------------Proposal Product Model--------------------------------------------------------------- -->
-    <div id="ProposalProductModal" class="modal fade" tabindex="-1" role="dialog"
+    <div id="ProposalProductModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog"
         aria-labelledby="ProductModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
             <div class="modal-content">
@@ -6974,7 +6974,7 @@
     <!-- End-----------------------Proposal Product Model--------------------------------------------------------------- -->
 
     <!-- Start-----------------------Actual Proposal Product Model--------------------------------------------------------------- -->
-    <div id="ActualProposalProductModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div id="ActualProposalProductModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
@@ -7060,7 +7060,7 @@
     <!-- End-----------------------Actual Proposal Product Model--------------------------------------------------------------- -->
 
     <!-- Start---------------------------------------Proposal Service Model-------------------------------------------- -->
-    <div id="ProposalServiceModal" class="modal fade" tabindex="-1" role="dialog"
+    <div id="ProposalServiceModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog"
         aria-labelledby="ProductModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
             <div class="modal-content">
@@ -7542,7 +7542,7 @@
     <!-- End---------------------------------------Proposal Service -------------------------------------------- -->
 
     <!-- Start-----------------------Actual Proposal Service Model--------------------------------------------------------------- -->
-    <div id="ActualProposalServiceModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div id="ActualProposalServiceModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
@@ -7620,7 +7620,7 @@
     <!-- End-----------------------Actual Proposal Product Model--------------------------------------------------------------- -->
 
     {{-- Investment period --}}
-    <div id="invPeriod_info" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div id="invPeriod_info" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -7690,7 +7690,7 @@
         </div>
     </div>
     {{-- construction period modal  --}}
-    <div id="construction_info" class="modal fade" tabindex="-1" role="dialog"
+    <div id="construction_info" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog"
         aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -7786,7 +7786,7 @@
         </div>
     </div>
     {{-- appointed list  modal  --}}
-    <div id="appointed_list" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div id="appointed_list" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -8019,7 +8019,7 @@
     </div>
 
     {{-- reinvestment modal --}}
-    <div id="ReinvestModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="ReinvestModalLabel"
+    <div id="ReinvestModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="ReinvestModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -8141,7 +8141,7 @@
         </div>
     </div>
     {{-- Transfer Currency Modal --}}
-    <div id="transferModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+    <div id="transferModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content" id="profitForm">
                 <div class="modal-header text-white" style="background-color: #00ab46;">

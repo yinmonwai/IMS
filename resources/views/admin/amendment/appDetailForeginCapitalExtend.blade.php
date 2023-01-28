@@ -480,7 +480,7 @@
                 </form>
 
                 {{-- Note Sheet Modal --}}
-                <div class="modal fade" id="NoteSheetModal" tabindex="-1" role="dialog"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="NoteSheetModal" tabindex="-1" role="dialog"
                     aria-labelledby="NoteSheetModal" aria-hidden="true">
                     <div class="modal-dialog modal-lg" role="document">
                         <div class="modal-content">
@@ -546,7 +546,7 @@
                     </div>
                 </div>
                 <!-- instruction request Modal -->
-                <div class="modal fade" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="requestModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                         <div class="modal-content">
@@ -575,7 +575,7 @@
                 </div>
 
                 <!-- instruction retrun Modal -->
-                <div class="modal fade" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="returnModal" tabindex="-1" role="dialog" aria-labelledby="returnModal"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered" role="document">
                         <div class="modal-content">
@@ -604,7 +604,7 @@
                 </div>
 
                 <!-- approve request Modal -->
-                <div class="modal fade" id="approveModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
+                <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="approveModal" tabindex="-1" role="dialog" aria-labelledby="requestModal"
                     aria-hidden="true">
                     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                         <div class="modal-content">
@@ -679,7 +679,7 @@
                 {{-- form Id (outbox, inprocess, turndown, reject) not allow to show --}}
                 @if ($formId == 1 || $formId == 2)
                     <!-- send back Modal -->
-                    <div class="modal fade" id="sendBackModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendBackModal" tabindex="-1" role="dialog"
                         aria-labelledby="sendBackModal" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 700px;">
                             <div class="modal-content">
@@ -738,7 +738,7 @@
                         </div>
                     </div>
                     <!-- reject Modal -->
-                    <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog"
+                    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="rejectModal" tabindex="-1" role="dialog"
                         aria-labelledby="rejectModal" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document">
                             <div class="modal-content">
@@ -1062,7 +1062,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>

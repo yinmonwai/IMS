@@ -97,7 +97,7 @@
             </tbody>
         </table>
         <form action="{{ route('labourIncreaseSendBack.reapply', $application_head->id) }}" method="POST"
-            class="modal fade" id="editIncreaseReApply" tabindex="-1" aria-labelledby="exampleModalLabel"
+            class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="editIncreaseReApply" tabindex="-1" aria-labelledby="exampleModalLabel"
             aria-hidden="true">
             @csrf
             <div class="modal-dialog  modal-lg">

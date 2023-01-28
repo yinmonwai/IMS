@@ -1001,7 +1001,7 @@
         </div>
     </div>
     {{-- shareholder quarterly --}}
-    <div class="modal fade" id="quarterly_shareholder" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="quarterly_shareholder" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1053,7 +1053,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="edit_quarterly_shareholder" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="edit_quarterly_shareholder" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1108,7 +1108,7 @@
     </div>
 
     {{-- insurance quarterly --}}
-    <div class="modal fade" id="quarterly_insurance" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="quarterly_insurance" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1150,7 +1150,7 @@
     </div>
 
     {{-- local employee quarterly --}}
-    <div class="modal fade" id="quarterly_localEmp" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="quarterly_localEmp" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1196,7 +1196,7 @@
     </div>
 
     {{-- product quarterly --}}
-    <div class="modal fade" id="quarterly_product" tabindex="-1" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="quarterly_product" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1337,7 +1337,7 @@
         var lastNonCapital=parseFloat({{$preQuarterNonCapitalTotal}});
         var lastLocalLoan=parseFloat({{$preQuarterLocalLoan}});
         var lastForeignLoan=parseFloat({{$preQuarterFoeignLoan}});
-    
+
         $('#capital').on('input',function() {
 	    var amount = parseFloat($('#capital').val());
 	    $('#totalCapital').html((amount + lastCapital ? amount + lastCapital : 0));
@@ -1354,7 +1354,7 @@
 	    var amount = parseFloat($('#loanForegin').val());
 	    $('#totalForeignLoan').html((amount + lastForeignLoan ? amount + lastForeignLoan : 0));
 	    });
-       
+
     </script> --}}
         <script>
             var quarterlyReportShare = "{{ URL::route('quarterlyReportShare') }}";

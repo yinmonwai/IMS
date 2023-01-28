@@ -1,4 +1,4 @@
-<div class="modal fade" id="{{ $id }}" tabindex="-1" aria-hidden="true">
+<div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="{{ $id }}" tabindex="-1" aria-hidden="true">
     <form action="{{ $actionURL }}" method="POST">
         @csrf
         <div class="modal-dialog">
