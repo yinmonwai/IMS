@@ -652,7 +652,6 @@ class ProposalController extends Controller
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             'firstHsCode_id' => 'required',
-            'hsCode_id' => 'required',
             'unit' => 'required',
             'unitPrice' => 'required',
             'qty' => 'required',

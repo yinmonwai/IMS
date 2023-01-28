@@ -5598,7 +5598,7 @@
             </div>
         </div>
     </div>
-    <div id="RawModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
+    <form id="RawModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -5770,7 +5770,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </form>
     {{-- fellow company --}}
     <div id="fellowInvestCom" class="modal fade" tabindex="-1" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
