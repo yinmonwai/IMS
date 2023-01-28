@@ -28,14 +28,14 @@ $(document).ready(function () {
             success: function (response) {
                 $(".add_affiliate").attr("disabled", null);
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">';
+                    let value = '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, err_values) =>
                             (value += "<li>" + err_values + "</li>")
                     );
                     value +=
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button></ul>';
                     $("#errorAffiliate").html(value);
                 } else {
                     $("#errorAffiliate").html("");
@@ -87,6 +87,11 @@ $(document).ready(function () {
             },
         });
     }
+    $("#fellowInvestCom").on("hidden.bs.modal", function(){
+        $(".affiliateCountry").val("").trigger("change");
+        $("#fellowInvestCom").find("input").val("");
+        fetchAffiliateCompany();
+    });
     $(document).on("click", ".delete_affiliate", function (e) {
         e.preventDefault();
         var affiliateCom_id = $(this).val();
