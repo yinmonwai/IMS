@@ -9,7 +9,8 @@ class ProposalLandArea extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['leaseStartDate',
+    protected $fillable = [
+        'leaseStartDate',
         'landAreaAcres',
         'landType',
         'leasePriceOneYear',
@@ -25,4 +26,9 @@ class ProposalLandArea extends Model
     // {
     //     return $this->belongsTo(ProposalLand::class, 'proposal_land_id', 'id');
     // }
+
+    function currency()
+    {
+        return $this->belongsTo(Currency::class);
+    }
 }

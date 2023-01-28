@@ -47,12 +47,11 @@ $(document).ready(function () {
             },
         });
     });
-    
+
     $("#building_info").on("hidden.bs.modal", function(){
         $("#errorBuilding").html("");
         $("#building_info").find("input").val("");
         $(".buildingUnit").val("feet");
-        fetchBuildingInfo();
     });
 
     function fetchBuildingInfo() {

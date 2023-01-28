@@ -78,7 +78,6 @@ $(document).ready(function () {
         $("#errorLandRent").html("");
         $("#LandRentModal").find("input").val("");
         $("#landRentInformation").val("");
-        fetchLandRent();
     });
 
     function fetchLandRent() {
@@ -90,7 +89,7 @@ $(document).ready(function () {
                 console.log("This is land rents : ", response.landRents);
                 let profileStatus = response.profile[0].status;
                 if (response.landRents.length !== 0) {
-                    
+
                     $("#LandRentTable").html(landrenttable(response.landRents, profileStatus));
                 } else {
                     $("#LandRentTable").html(noDataHTML);

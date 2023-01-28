@@ -27,7 +27,6 @@ $(document).ready(function () {
             data: data,
             dataType: "json",
             success: function (response) {
-                $(".addLandArea").attr("disabled", null);
                 if (response.status == 400) {
                     $("#errorLandArea").html(
                         "<ul class='alert alert-danger'></ul>"
@@ -46,17 +45,15 @@ $(document).ready(function () {
                         );
                     }
                 } else {
-                    $("#errorLandArea").html("");
                     alert(response.message);
                     $("#LandAreaModal").modal("hide");
-                    $("#LandAreaModal").find("input").val("");
-                    $("#landAeraInformation").val(" ");
-                    $("#landType").val(" ");
                     fetchLandArea();
                 }
             },
-            error: function (response) {
+            complete() {
                 $(".addLandArea").attr("disabled", null);
+            },
+            error: function (response) {
                 console.log(response);
             },
         });
@@ -64,9 +61,7 @@ $(document).ready(function () {
 
     $("#LandAreaModal").on('hidden.bs.modal', function () {
         $("#errorLandArea").html("");
-        $("#LandAreaModal").find("input").val("");
-        $("#landAeraInformation").val("");
-        fetchLandArea();
+        this.reset()
     })
 
     function fetchLandArea() {
@@ -116,7 +111,7 @@ $(document).ready(function () {
                             }
                             console.log("this is land inform ", landInform);
 
-                                
+
 
                             let landAreaData =
                                 "<tr>" +

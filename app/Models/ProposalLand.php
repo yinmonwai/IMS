@@ -28,6 +28,7 @@ class ProposalLand extends Model
         'region_id',
         'district_id',
         'township_id',
+        'subtownship_id',
         'ward',
         'DetailAddress',
         'businessZone_id',

@@ -1851,6 +1851,7 @@ class ProfileController extends Controller
                 'region_id' => $request['landRegion'],
                 'district_id' => $request['landDistrict'],
                 'township_id' => $request['landTownship'],
+                'subtownship_id' => $request['landSubtownship'],
                 'ward' => $request['landWard'],
                 'DetailAddress' => $request['landAddress'],
                 'businessZone_id' => $businessZone,
@@ -1891,11 +1892,11 @@ class ProfileController extends Controller
                 foreach ($buildings as $key => $building) {
                     $building->delete();
                 }
-                $landAreas = ProposalLandArea::where('proposal_land_id', '=', $land->id)->get();
+                $landAreas = ProposalLandArea::with(['currency'])->where('proposal_land_id', '=', $land->id)->get();
                 foreach ($landAreas as $key => $landArea) {
                     $landArea->delete();
                 }
-                $landRents = ProposalLandLease::where('proposal_land_id', '=', $land->id)->get();
+                $landRents = ProposalLandLease::with(['currency'])->where('proposal_land_id', '=', $land->id)->get();
                 foreach ($landRents as $key => $landRent) {
                     $landRent->delete();
                 }
@@ -1905,15 +1906,15 @@ class ProfileController extends Controller
 
         $lands = ProposalLand::where('user_id', Auth::user()->id)->get();
         // foreach ($lands as $key => $land) {
-        $firstLandLeases = ProposalLandLease::select('leaseStartDate', 'leaseEndDate', 'proposal_land_id')->where('information', '=', 0)
+        $firstLandLeases = ProposalLandLease::with(['currency'])->select('leaseStartDate', 'leaseEndDate', 'proposal_land_id')->where('information', '=', 0)
             ->where('user_id', Auth::user()->id)
             ->get();
-        $lastLandLeases = ProposalLandLease::select('leaseEndDate', 'proposal_land_id')->where('information', '=', 3)
+        $lastLandLeases = ProposalLandLease::with(['currency'])->select('leaseEndDate', 'proposal_land_id')->where('information', '=', 3)
             ->where('user_id', Auth::user()->id)
             ->get();
-        $firstLandAreas = ProposalLandArea::where('information', '=', 0)->where('user_id', Auth::user()->id)
+        $firstLandAreas = ProposalLandArea::with(['currency'])->where('information', '=', 0)->where('user_id', Auth::user()->id)
             ->get();
-        $lastLandAreas = ProposalLandArea::where('information', '=', 3)->where('user_id', Auth::user()->id)
+        $lastLandAreas = ProposalLandArea::with(['currency'])->where('information', '=', 3)->where('user_id', Auth::user()->id)
             ->get();
 
         return response()->json([
