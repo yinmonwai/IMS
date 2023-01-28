@@ -88,6 +88,7 @@ $(document).ready(function () {
         });
     }
     $("#fellowInvestCom").on("hidden.bs.modal", function(){
+        $("#errorAffiliate").html("");
         $(".affiliateCountry").val("").trigger("change");
         $("#fellowInvestCom").find("input").val("");
         fetchAffiliateCompany();
