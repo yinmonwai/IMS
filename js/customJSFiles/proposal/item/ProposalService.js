@@ -614,7 +614,7 @@ async function renderServices(export_type, tbody) {
         <td>${item.qty}</td>
         <td>${item.total}</td>
         <td>${item.currency.type}</td>
-        <td>${item.remark}</td>
+        <td>${item.remark || '-'}</td>
     </tr>
     `
         )

@@ -31,15 +31,15 @@ $(document).ready(function () {
                         appointedListTable += `<tr>
                             <td>${i++}</td>
                             <td>${item.LabourName}</td>
-                            <td>
-                                <span class="eng">${
-                                    item.stay_extension.StayExtension
-                                }</span>
-                                <span class="mm">${
-                                    item.stay_extension.StayExtensionMM
-                                }</span>
-                            </td>
                             <td>${item.position.PositionName}</td>
+                            <td>
+                            <span class="eng">${
+                                item.stay_extension.StayExtension
+                            }</span>
+                            <span class="mm">${
+                                item.stay_extension.StayExtensionMM
+                            }</span>
+                            </td>
                             <td>${item.PassportNo}</td>
                             <td>${item.nationality.NationalityName}</td>
                             <td class="${
