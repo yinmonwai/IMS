@@ -46,21 +46,21 @@ $(document).ready(function () {
                 // console.log(response);
                 if (response.status == 400) {
                     const ul = $("#errorShareholder")
-                        .html('<ul class="alert alert-danger"></ul>')
+                        .html('<ul class="alert alert-danger alert-dismissible"></ul>')
                         .find("ul");
                     $.each(response.errors, function (key, err_values) {
                         ul.append("<li>" + err_values + "</li>");
                     });
                     ul.append(
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                     );
                 } else if (response.status == 250) {
                     const ul = $("#errorShareholder")
-                        .html('<ul class="alert alert-danger"></ul>')
+                        .html('<ul class="alert alert-danger alert-dismissible"></ul>')
                         .find("ul");
                     ul.append(
                         `<li>${response.errors}</li>`,
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        '<button type="button" class="close" data-dismiss="alert" aria-label="Close"></button>'
                     );
                 } else {
                     $("#errorShareholder").html("");
@@ -80,6 +80,17 @@ $(document).ready(function () {
                 console.log(response);
             },
         });
+    });
+    $("#shareholder_info").on("hidden.bs.modal",function(){
+        $("#errorShareholder").html("");
+        $("#InCoGo").val("Individual").trigger("change");
+        $("#shareholder_info").find("input").val("");
+        $("#shareholder_info").find("textarea").val("");
+        $(".shareNationality").val("");
+        $("#currency1").val("");
+        $("#currency2_id").val("");
+        $("#country2").val("");
+        fetchShareholder();
     });
 
     function fetchShareholder() {

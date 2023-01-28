@@ -9414,7 +9414,7 @@
                     $("#shareComName,#shareComRegNo,#shareIndividual,#individualName").addClass('d-none');
                     $('#shareIndividual').find("select").val("");
                     $("#shareGovName,#shareGov").removeClass('d-none');
-                    $('#shareIndividual,#shareComName,#individualName,shareComRegNo').find("input").val("");
+                    $('#shareIndividual,#shareComName,#individualName,#shareComRegNo').find("input").val("");
                     $('#shareComRegNo').find("select").val("");
                 }
 

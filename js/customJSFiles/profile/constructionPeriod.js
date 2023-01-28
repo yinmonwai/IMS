@@ -100,7 +100,7 @@ $(document).ready(function () {
                 $("#constructionPeriodButton").attr("disabled", null);
                 if (response.status == 400) {
                     $("#errorConstruction").html(
-                        "<ul class='alert alert-danger'></ul>"
+                        "<ul class='alert alert-danger alert-dismissible'></ul>"
                     );
                     $.each(response.errors, function (key, err_values) {
                         $("#errorConstruction ul").append(
@@ -108,7 +108,7 @@ $(document).ready(function () {
                         );
                     });
                     $("#errorConstruction ul").append(
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button>'
                     );
                 } else {
                     $("#errorConstruction").html("");
@@ -125,5 +125,11 @@ $(document).ready(function () {
                 console.log(response);
             },
         });
+    });
+    $("#construction_info").on("hidden.bs.modal",function(){
+        $("#construction_info").find("input").val("");
+        $("#construction_info").find("select").val("");
+        $("#errorConstruction").html("");
+        getConstructionInfo();
     });
 });

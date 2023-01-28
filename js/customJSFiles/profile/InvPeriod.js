@@ -29,7 +29,7 @@ $(document).ready(function () {
                 $("#btnSaveInvPeriod").attr("disabled", null);
                 if (res.status == 400) {
                     $("#errorInvPeriod").html(
-                        "<ul class='alert alert-danger'></ul>"
+                        "<ul class='alert alert-danger alert-dismissible'></ul>"
                     );
                     $.each(res.errors, function (key, err_values) {
                         $("#errorInvPeriod ul").append(
@@ -37,7 +37,7 @@ $(document).ready(function () {
                         );
 
                         $("#errorInvPeriod ul").append(
-                            '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                            '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                         );
                     });
                 } else {
@@ -57,6 +57,13 @@ $(document).ready(function () {
             },
         });
     });
+    $("#invPeriod_info").on("hidden.bs.modal",function(){
+        $("#errorInvPeriod").html("");
+        $("#invPeriod_info").find("input").val("");
+        $("#investmentStartDate").val("");
+        $("#investmentEndDate").val("");
+        fetchdata();
+    })
 
     $(document).on("click", ".deleteInvPeriod", function (event) {
         event.preventDefault();

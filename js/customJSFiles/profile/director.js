@@ -111,7 +111,7 @@ $(document).ready(function () {
                 $(".addDirector").attr("disabled", null);
                 if (response.status == 400) {
                     $("#errorDirector").html(
-                        '<ul class="alert alert-danger"></ul>'
+                        '<ul class="alert alert-danger alert-dismissible"></ul>'
                     );
                     $.each(response.errors, function (key, err_values) {
                         $("#errorDirector ul").append(
@@ -120,7 +120,7 @@ $(document).ready(function () {
                     });
 
                     $("#errorDirector ul").append(
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                     );
                 } else {
                     $("#errorDirector").html("");
@@ -137,6 +137,13 @@ $(document).ready(function () {
                 console.log(response);
             },
         });
+    });
+    $("#director_list").on("hidden.bs.modal", function(){
+        $("#errorDirector").html("");
+        $("#director_list").find("input").val("");
+        $("#director_list").find("textarea").val("");
+        $("#dirnationality").val("");
+        fetchDirector();
     });
 
     $(document).on("click", ".show_showDirectorList", function (e) {
