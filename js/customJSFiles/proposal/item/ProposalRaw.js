@@ -198,7 +198,7 @@ $(document).ready(function () {
                 modal
                     .find(".modal-body .importAmt1")
                     .val(res.data.ImportAmount);
-                modal.find("form select, input").trigger("change");
+                modal.find("select, input").trigger("change");
                 modal.modal("show");
             },
             error: function (res) {
