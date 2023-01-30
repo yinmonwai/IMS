@@ -9,6 +9,7 @@ $(document).ready(function () {
 
     modal.on("hidden.bs.modal", function () {
         this.reset();
+        $("#errorRaw").html("");
         modal.find("input, select").trigger("change");
         modal.find(".first_hsCode_id1").prop("disabled", true);
         btnSaveRaw.hide();
@@ -109,13 +110,13 @@ $(document).ready(function () {
             success: function (response) {
                 $(".btnSaveRaw").prop("disabled", false);
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">';
+                    let value = '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, error) => (value += "<li>" + error + "</li>")
                     );
                     value +=
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorRaw").html(value);
                 } else if (response.success) {
                     alert(response.message);
