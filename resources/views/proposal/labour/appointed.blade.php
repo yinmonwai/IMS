@@ -9,8 +9,10 @@
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body row container">
+            
+            <div class="modal-body">
                 <div id="error"></div>
+                <div class="row">
                 <div class="form-group col-md-12">
                     <div class="col-md-12">
                         <label class="modallabel">
@@ -134,6 +136,7 @@
 
                     </div>
                 </div>
+            </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

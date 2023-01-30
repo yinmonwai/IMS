@@ -8162,7 +8162,7 @@
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body row container">
+                <div class="modal-body">
                     <div id="profitTransfererror"></div>
                     <div class="row">
                         <div class="col-4">
