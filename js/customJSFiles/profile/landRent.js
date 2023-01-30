@@ -44,21 +44,16 @@ $(document).ready(function () {
                     $("#errorLandRent").html(
                         "<ul class='alert alert-danger alert-dismissible'></ul>"
                     );
-                    if (typeof response.errors !== "string") {
-                        $.each(response.errors, function (key, err_values) {
-                            console.log(err_values);
-                            $("#errorLandRent ul").append(
-                                "<li>" + err_values + "</li>"
-                            );
-                        });
+                    $.each(response.errors, function (key, err_values) {
+                        console.log(err_values);
                         $("#errorLandRent ul").append(
-                            '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                            "<li>" + err_values + "</li>"
                         );
-                    } else {
-                        $("#errorLandRent ul").append(
-                            '<li> Duplicate Original Land Lease </li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
-                        );
-                    }
+                    });
+                    $("#errorLandRent ul").append(
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
+                    );
+                    
                 } else {
                     $("#errorLandRent").html("");
                     alert(response.message);

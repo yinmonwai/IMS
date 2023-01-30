@@ -1619,9 +1619,20 @@ class ProfileController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'leaseStartDate' => 'required',
-            'leaseEndDate' => 'required',
+            'leaseEndDate' => ['required',function($attr,$value,$fail){
+                if($value<request('leaseStartDate')){
+                    $fail('End Date must be greater than Start Date.');
+                }
+            }],
             'leasePeriod' => 'required',
-            'information' => 'required',
+            'information' => ['required',function($attr,$value,$fail){
+                if($value == 3) return;
+                $count = ProposalLandLease::where('information',$value)
+                ->where('profile_id', Auth::user()->profile->id)->count();
+                if($count){
+                    $fail('Duplicating ApplyTimes.');
+                }
+            }],
         ]);
 
         if ($validator->fails()) {
@@ -1630,14 +1641,6 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $originalLand = ProposalLandLease::where('proposal_land_id', '=', $request['proposal_land_id'])
-                ->where('information', '=', 0)->get();
-            if (count($originalLand) != 0 && $request['information'] == '0') {
-                return response()->json([
-                    'status' => 400,
-                    'errors' => 'Duplicate Original Land',
-                ]);
-            }
             $LandRent = ProposalLandLease::create([
                 'leaseStartDate' => $request['leaseStartDate'],
                 'leaseEndDate' => $request['leaseEndDate'],
@@ -1680,7 +1683,14 @@ class ProfileController extends Controller
             'landAreaAcres' => 'required',
             'landType' => 'required',
             'landLeasePrice' => 'required',
-            'information' => 'required',
+            'information' => ['required',function($attr,$value,$fail){
+                if($value==3) return;
+                $count = ProposalLandArea::where('information',$value)
+                ->where('profile_id', Auth::user()->profile->id)->count();
+                if($count){
+                    $fail('Duplicating ApplyTimes.');
+                }
+            }],
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -1688,14 +1698,6 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $originalLand = ProposalLandArea::where('proposal_land_id', '=', $req['proposal_land_id'])
-                ->where('information', '=', 0)->get();
-            if (count($originalLand) != 0 && $req['information'] == '0') {
-                return response()->json([
-                    'status' => 400,
-                    'errors' => 'Duplicate Original Land Area',
-                ]);
-            }
             if ($req->paymentType == 1) {
                 $perYear = $req['landLeasePrice'];
                 $perMonth = null;

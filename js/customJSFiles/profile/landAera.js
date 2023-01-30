@@ -29,21 +29,15 @@ $(document).ready(function () {
             success: function (response) {
                 if (response.status == 400) {
                     $("#errorLandArea").html(
-                        "<ul class='alert alert-danger'></ul>"
+                        "<ul class='alert alert-danger alert-dismissible'></ul>"
                     );
-                    if (response.err_values != undefined) {
                         $.each(response.errors, function (key, err_values) {
                             $("#errorLandArea ul").append(
                                 "<li>" +
                                     err_values +
-                                    '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                                    '</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>'
                             );
                         });
-                    } else {
-                        $("#errorLandArea ul").append(
-                            '<li> Duplicate Original Land Area </li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
-                        );
-                    }
                 } else {
                     alert(response.message);
                     $("#LandAreaModal").modal("hide");

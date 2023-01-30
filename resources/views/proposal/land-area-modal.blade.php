@@ -10,7 +10,7 @@
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body row container">
+            <div class="modal-body">
                 <div id="errorLandArea">
 
                 </div>
