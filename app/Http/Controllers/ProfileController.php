@@ -1651,15 +1651,12 @@ class ProfileController extends Controller
         }
     }
 
-    public function fetchLandRent()
+    public function fetchLandRent(ProposalLand $id)
     {
-        $landRents = ProposalLandLease::where('user_id', Auth::user()->id)->get();
-        $profile = Profile::where('user_id', Auth::user()->id)->get();
-
-        return response()->json([
-            'landRents' => $landRents,
-            'profile' => $profile,
-        ]);
+        return [
+            'landRents' => $id->proposal_land_leases,
+            'profile' => auth()->user()->profile,
+        ];
     }
 
     public function deleteLandRent(Request $req)

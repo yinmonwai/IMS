@@ -83,7 +83,7 @@ Route::controller(ProfileController::class)->group(function () {
 
     //land rent
     Route::post('landRent', 'addLandRent')->name('addLandRent');
-    Route::get('/get-landRent', 'fetchLandRent')->name('getLandRent');
+    Route::get('/get-landRent/{id}', 'fetchLandRent')->name('getLandRent');
     Route::delete('/delete-landRent', 'deleteLandRent')->name('deleteLandRent');
 
     //land rent
@@ -720,9 +720,9 @@ Route::delete('/deleteReinvest', [App\Http\Controllers\ProfileController::class,
 Route::get('/fetchReinvest', [App\Http\Controllers\ProfileController::class, 'fetchReinvest'])->name('proposal.fetchReinvest');
 
 // Transfer Currency
-Route::post('createProfitTransfer',[App\Http\Controllers\ProfileController::class, 'createProfitTransfer'])->name('proposal.createProfitTransfer');
+Route::post('createProfitTransfer', [App\Http\Controllers\ProfileController::class, 'createProfitTransfer'])->name('proposal.createProfitTransfer');
 Route::get('/getProfitTransfers', [ProfileController::class, 'getProfitTransfers'])->name('proposal.getProfitTransfers');
-Route::delete('/deleteProfitTransfer',[ProfileController::class, 'deleteProfitTransfer'])->name('proposal.deleteProfitTransfer');
+Route::delete('/deleteProfitTransfer', [ProfileController::class, 'deleteProfitTransfer'])->name('proposal.deleteProfitTransfer');
 
 // land amend
 Route::get('/changeLocationofInv', [App\Http\Controllers\AmendmentController::class, 'changeLocationofInv'])->name('changeLocationofInv');
@@ -1180,15 +1180,5 @@ Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('get
 Route::get('/getSubtownship', [ProfileController::class, 'getSubtownship'])->name('getSubtownship');
 
 Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
-
-// ISIC Download
-Route::get('/IsicDownload', function () {
-    $file = public_path().'/isicCode/ISIC_Code.xlsx';
-    $header = [
-        'Content-Type: application/xlsx',
-    ];
-
-    return response()->download($file, 'ISIC_Code.xlsx', $header);
-});
 
 // Route::post('secondaryEmail', [RegisterController::class, 'secondaryemail'])->name('secondary.email');

@@ -44,7 +44,7 @@ $(document).ready(function () {
                     $("#errorLandRent").html(
                         "<ul class='alert alert-danger alert-dismissible'></ul>"
                     );
-                    if (typeof response.errors!=='string') {
+                    if (typeof response.errors !== "string") {
                         $.each(response.errors, function (key, err_values) {
                             console.log(err_values);
                             $("#errorLandRent ul").append(
@@ -74,29 +74,22 @@ $(document).ready(function () {
             },
         });
     });
-    $("#LandRentModal").on("hidden.bs.modal", function(){
+    $("#LandRentModal").on("hidden.bs.modal", function () {
         $("#errorLandRent").html("");
         $("#LandRentModal").find("input").val("");
         $("#landRentInformation").val("");
     });
 
-    function fetchLandRent() {
-        $.ajax({
-            type: "get",
-            url: landRentGet,
-            dataType: "json",
-            success: function (response) {
-                console.log("This is land rents : ", response.landRents);
-                let profileStatus = response.profile[0].status;
-                if (response.landRents.length !== 0) {
-
-                    $("#LandRentTable").html(landrenttable(response.landRents, profileStatus));
-                } else {
-                    $("#LandRentTable").html(noDataHTML);
-                }
-            },
-        });
+    async function fetchLandRent() {
+        const res = await $.get(
+            route("getLandRent", { id: landDiv.dataset.id })
+        );
+        const html = res.landRents.length
+            ? landrenttable(res.landRents, res.profile.status)
+            : noDataHTML;
+        $("#LandRentTable").html(html);
     }
+
     $(document).on("click", ".delete_landRent", function (e) {
         e.preventDefault();
         var toDelLandRent = $(this).val();
