@@ -126,7 +126,7 @@ class ProfileController extends Controller
         $companyStatus = CompanyStatus::all();
         $landType = LandType::all();
         $ISICBtype = BusinessTypeBySector::all();
-        $reinvest = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)->count();
+        $reinvest = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)->where('applicationHead_id', null)->count();
         $transfer = ProfitTransfer::where('user_id', Auth::user()->id)->count();
         $businessSystem = BusinessSystem::all();
         $formOfInvest = FormOfInvestment::all();
