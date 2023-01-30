@@ -116,13 +116,13 @@ $(document).ready(function () {
             success: function (response) {
                 $(".btnSave").prop("disabled", false);
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">';
+                    let value = '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, error) => (value += "<li>" + error + "</li>")
                     );
                     value +=
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorMachine").html(value);
                 } else if (response.success) {
                     $("#errorMachine").html("");
@@ -219,13 +219,13 @@ $(document).ready(function () {
             data: data,
             success: function (response) {
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger">';
+                    let value = '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, error) => (value += "<li>" + error + "</li>")
                     );
                     value +=
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorMachine").html(value);
                 } else if (response.success) {
                     alert(response.message);

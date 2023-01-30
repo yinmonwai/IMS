@@ -5454,7 +5454,7 @@
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form class="modal-body row container">
+                <form class="modal-body">
                     <input id="table_id" type="hidden" name="">
                     <input id="id" type="hidden" name="id">
                     <input id="fcode" type="hidden">
