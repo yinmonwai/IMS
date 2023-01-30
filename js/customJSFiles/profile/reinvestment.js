@@ -70,9 +70,7 @@ $(document).ready(function () {
                         '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"/></ul>';
                     $("#errorReinvest").html(value);
                 } else {
-                    $("#errorReinvest").html("");
                     $("#ReinvestModal").modal("hide");
-                    $("#ReinvestModal").find("input").val("");
                     fetchReinvestAmount();
                 }
             },
