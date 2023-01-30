@@ -1908,7 +1908,7 @@
                                                             <label><span class="mm">မြန်မာကျပ်ငွေ
                                                                 </span><span class="eng">Myanmar Kyats</span>
                                                             </label>
-                                                            <input id="other_item_mmk" class="form-control mmk mt-2"
+                                                            <input type="number" min="0" id="other_item_mmk" class="form-control mmk mt-2"
                                                                 required>
                                                         </fieldset>
                                                     </div>
@@ -1917,7 +1917,7 @@
                                                             <label><span class="mm">အမေရိကန်ဒေါ်လာ
                                                                 </span><span class="eng">Total USD</span>
                                                             </label>
-                                                            <input id="other_item_usd" class="form-control usd mt-2"
+                                                            <input type="number" min="0" id="other_item_usd" class="form-control usd mt-2"
                                                                 required>
                                                         </fieldset>
                                                     </div>
@@ -8529,27 +8529,27 @@
             let usd = $('#other_item_usd').val();
             if (itemName == '' && mmk == '' && usd == '') {
                 $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                    '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button>'
                 );
             } else if (itemName == '') {
                 $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>Item name is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                    '<li>Item name is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                 );
             } else if (mmk == '') {
                 $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>Myanmar kyat is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                    '<li>Myanmar kyat is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                 );
             } else if (usd == '') {
                 $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger"></ul>');
+                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>USD is required.</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                    '<li>USD is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                 );
             } else {
                 $('#otherItemError').html('');
@@ -8560,7 +8560,7 @@
                     <td><input class="form-control" readonly value="${document.getElementById('other_item_mmk').value}" min="0" value="33" name="otherMMK[]" ></td>
                     <td class="d-flex">
                         <input class="form-control" readonly value="${document.getElementById('other_item_usd').value}" min="0" value="22" name="otherUSD[]">
-                        <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
+                        <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger"><i class="far fa-trash-alt"></i></button>
                     </td>
                 </tr>`);
 
