@@ -1038,13 +1038,16 @@ class ProfileController extends Controller
             ]);
         }
     }
-
+   
     public function otherCapitalDelete($id)
     {
         $other = OtherProposalCapital::find($id);
         $other->delete();
 
-        return redirect('/profile');
+        return response()->json([
+            'status' => 200,
+            'message' => 'Deleted Successfully',
+        ]);
     }
 
     /**

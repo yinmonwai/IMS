@@ -1855,9 +1855,11 @@
                                                                 min="0" value="{{ $result->otherUSD }}"
                                                                 name="otherCapitalUSD{{ $result->id }}"
                                                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
-                                                            <a href="{{ route('otherCapitalDelete', $result->id) }}"
+                                                            <button type="button" onclick="othercapitaldeletebtn({{$result->id}})" class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}"><i class="mt-1 far fa-trash-alt"></i></button>
+                                                            <!-- <input type="hidden" id="capitalinput" value="{{$result->id}}"> -->
+                                                            <!-- <a href="{{ route('otherCapitalDelete', $result->id) }}"
                                                                 onclick="return confirm('Are you sure you want to delete?')"
-                                                                class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}">Delete</a>
+                                                                class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}">Delete</a> -->
                                                         </td>
                                                     </tr>
                                                 @endforeach
@@ -7504,6 +7506,30 @@
             $('.totalUSD').val(totalUSD);
         })
     </script>
+    <script type="text/javascript">
+        function othercapitaldeletebtn(capitalId) {
+            if (confirm("Are you sure you want to delete this?") == true) {
+                $.ajaxSetup({
+                    headers: {
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                            "content"
+                        ),
+                    },
+                });
+                $.ajax({
+                    type: "delete",
+                    url: route('otherCapitalDelete', {capitalId}),
+                    success: function (response) {
+                        alert(response.message);
+                    },
+                    error: function (response) {
+                        console.log(response);
+                    },
+                });
+            }
+        }
+    </script>
+
     <script type="text/javascript">
         function openCity(evt, cityName) {
             var i, tabcontent, tablinks;

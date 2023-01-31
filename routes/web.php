@@ -98,8 +98,7 @@ Route::controller(ProfileController::class)->group(function () {
     Route::get('/detail-shareholder', 'detailShareholder')->name('detailShareholder');
 
     Route::get('/detail-investCom', 'detailInvestCom')->name('detailInvestCom');
-
-    Route::get('/otherCapitalDelete/{capitalId}', 'otherCapitalDelete')->name('otherCapitalDelete');
+    Route::delete('/otherCapitalDelete/{capitalId}', 'otherCapitalDelete')->name('otherCapitalDelete');
 
     //export country
     Route::post('exportCountry', 'addExportCountry')->name('addExportCountry');
