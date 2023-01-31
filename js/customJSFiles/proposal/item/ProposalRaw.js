@@ -391,8 +391,8 @@ $(document).ready(function () {
                     if (val.itemType_id == 1) {
                         var table = $("#myRawTable1").DataTable();
                         var isTax = "";
-                        if (val.IsTaxExempted == 1) isTax = "yes";
-                        else isTax = "no";
+                        if (val.IsTaxExempted == 1) isTax = "အခွန်ကင်းလွတ်";
+                        else isTax = "အခွန်ပေးဆောင်";
                         var row = "";
                         if (profileStatus == 2) {
                             row +=
@@ -484,8 +484,8 @@ $(document).ready(function () {
                     } // local raw
                     if (val.itemType_id == 2) {
                         var table = $("#myRawTable2").DataTable();
-                        if (val.IsTaxExempted == 1) isTax = "yes";
-                        else isTax = "no";
+                        if (val.IsTaxExempted == 1) isTax = "အခွန်ကင်းလွတ်";
+                        else isTax = "အခွန်ပေးဆောင်";
                         var row = "";
                         if (profileStatus == 2) {
                             row +=
