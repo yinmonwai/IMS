@@ -664,6 +664,11 @@
                 }
             });
         });
+        $("#building_info").on("hidden.bs.modal",function(){
+            $('#errorBuilding').html("");
+            $('#building_info').find("input").val("");
+            $('#building_info').find("select").val("feet");
+        });
 
         function fetchBuildingInfo() {
             $.ajax({
