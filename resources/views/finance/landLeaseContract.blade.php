@@ -465,28 +465,22 @@
                         <fieldset class="form-group">
                             <label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="en">Dimensions
                                     (layers)</span></label>
-                            <input type="number" class="form-control buildingInfoFloor">
+                            <input min="0" type="number" class="form-control buildingInfoFloor">
                         </fieldset>
                     </div>
-                    <div class="col-2 form-group mt-3">
+                    <div class="col-6 form-group mt-3">
                         <fieldset class="form-group">
                             <label><span class="mm">ယူနစ်</span><span class="en">Unit</span></label>
                             <select class="form-control form-select buildingUnit">
-                                <option value="feet">ပေ</option>
-                                <option value="meter">မီတာ</option>
+                                <option value="feet">စတုရန်းပေ</option>
+                                <option value="meter">စတုရန်းမီတာ</option>
                             </select>
                         </fieldset>
                     </div>
-                    <div class="col-5 form-group mt-3">
+                    <div class="col-6 form-group mt-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">အလျား</span><span class="en">Width</span></label>
-                            <input type="number" step="any" class="form-control buildingWidth">
-                        </fieldset>
-                    </div>
-                    <div class="col-5 form-group mt-3">
-                        <fieldset class="form-group">
-                            <label><span class="mm">အနံ</span><span class="en">Height</span></label>
-                            <input type="number" step="any" class="form-control buildingHeight">
+                            <label><span class="mm">ဧရိယာ</span><span class="eng">Area</span></label>
+                            <input min="0" type="number" step="any" class="form-control buildingHeight">
                         </fieldset>
                     </div>
 
