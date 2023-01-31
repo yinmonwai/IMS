@@ -1856,10 +1856,6 @@
                                                                 name="otherCapitalUSD{{ $result->id }}"
                                                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
                                                             <button type="button" onclick="othercapitaldeletebtn({{$result->id}})" class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}"><i class="mt-1 far fa-trash-alt"></i></button>
-                                                            <!-- <input type="hidden" id="capitalinput" value="{{$result->id}}"> -->
-                                                            <!-- <a href="{{ route('otherCapitalDelete', $result->id) }}"
-                                                                onclick="return confirm('Are you sure you want to delete?')"
-                                                                class="ms-2 btn btn-sm btn-danger {{ $profile->status == 2 ? 'd-none' : '' }}">Delete</a> -->
                                                         </td>
                                                     </tr>
                                                 @endforeach
