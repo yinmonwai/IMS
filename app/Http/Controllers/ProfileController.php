@@ -61,6 +61,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class ProfileController extends Controller
@@ -2321,53 +2322,44 @@ class ProfileController extends Controller
     //add construction period
     public function addConstructionInfo(Request $request)
     {
-        $rules = [
-            'constructionType' => ['required', function ($attr, $value, $fail) {
-                $unique = [
-                    0, // မူလ
-                    1, // ပထမအကြိမ်
-                    2, // ဒုတိယအကြိမ်
-                ];
-                if (!in_array($value, $unique)) return;
-                $count = ConstructionPeriodInformation::where('ApplyTimes', $value)
-                    ->where('user_id', Auth::user()->id)->count();
-                if ($count) {
-                    $fail('Duplicating ApplyTimes.');
-                }
-            }],
-            'conStartDate' => 'required',
-            'conEndDate' => ['required', function ($attr, $value, $fail) {
-                if ($value < request('conStartDate')) {
-                    $fail('End Date must be greater than Start Date.');
-                }
-            }],
-        ];
+        $validator = Validator::make($request->all(), [
+            'conStartDate' => 'required|date',
+            'conEndDate' => 'required|date|after_or_equal:conStartDate',
+            'constructionType' => [
+                'required',
+                Rule::when(
+                    fn ($input) => in_array($input->constructionType, [
+                        0, // မူလ
+                        1, // ပထမအကြိမ်
+                        2, // ဒုတိယအကြိမ်
+                    ]),
+                    Rule::unique(ConstructionPeriodInformation::class, 'ApplyTimes')->where('user_id', Auth::user()->id),
+                )
+            ],
+        ]);
 
-        $validator = Validator::make($request->all(), $rules);
-
-        // dd($request);
         if ($validator->fails()) {
             return response()->json([
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
-        } else {
-            ConstructionPeriodInformation::create([
-                'user_id' => Auth::user()->id,
-                'profile_id' => Auth::user()->profile->id,
-                'ApplyTimes' => $request->constructionType,
-                'ConstructionYear' => $request->conYear,
-                'ConstructionMonth' => $request->conMonth,
-                'ConstructionDay' => $request->conDay,
-                'construction_date_from' => $request->conStartDate,
-                'construction_date_to' => $request->conEndDate,
-            ]);
-
-            return response()->json([
-                'status' => 200,
-                'message' => 'Success',
-            ]);
         }
+
+        ConstructionPeriodInformation::create([
+            'user_id' => Auth::user()->id,
+            'profile_id' => Auth::user()->profile->id,
+            'ApplyTimes' => $request->constructionType,
+            'ConstructionYear' => $request->conYear,
+            'ConstructionMonth' => $request->conMonth,
+            'ConstructionDay' => $request->conDay,
+            'construction_date_from' => $request->conStartDate,
+            'construction_date_to' => $request->conEndDate,
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Success',
+        ]);
     }
 
     public function fetchConstructionInfo()

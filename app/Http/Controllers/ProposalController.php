@@ -144,7 +144,7 @@ class ProposalController extends Controller
     // Machine Proposal
     public function addProposalMachine(Request $request)
     {
-        $rules = [
+        $validator = Validator::make($request->all(), [
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             // 'firstHsCode_id' => 'required',
@@ -153,12 +153,9 @@ class ProposalController extends Controller
             'unitPrice' => 'required',
             'qty' => 'required',
             'machineType_id' => 'required',
-            'country_id' => 3 == $request->tableNo ? '' : 'required',
-        ];
-        if($request->currency_id=='2'){
-            $rules['exchangeRate'] = 'required';
-        }
-        $validator = Validator::make($request->all(), [...$rules]);
+            'country_id' => Rule::requiredIf($request->tableNo != 3),
+            'exchangeRate' => Rule::requiredIf($request->currency_id == 2),
+        ]);
 
         if ($validator->fails()) {
             return response()->json([
@@ -512,7 +509,7 @@ class ProposalController extends Controller
     // Raw Proposal
     public function addProposalRaw(Request $request)
     {
-        $rules=[
+        $rules = [
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             'firstHsCode_id' => 'required',
@@ -522,7 +519,7 @@ class ProposalController extends Controller
             'qty' => 'required',
             'country_id' => 2 == $request->tableNo ? '' : 'required',
         ];
-        if($request->currency_id=="2"){
+        if ($request->currency_id == "2") {
             $rules['exchangeRate'] = 'required';
         }
         $validator = Validator::make($request->all(), [...$rules]);
@@ -648,7 +645,7 @@ class ProposalController extends Controller
     // update proposal raw
     public function updateProposalRaw(Request $request)
     {
-        $rules=[
+        $rules = [
             'description' => 'required',
             'proposalHsCode_id' => 'required',
             'firstHsCode_id' => 'required',
@@ -657,8 +654,8 @@ class ProposalController extends Controller
             'qty' => 'required',
             'country_id' => 'required',
         ];
-        if($request->currency_id == '2'){
-            $rules['exchangeRate']= 'required';
+        if ($request->currency_id == '2') {
+            $rules['exchangeRate'] = 'required';
         }
         $validator = Validator::make($request->all(), [...$rules]);
 
@@ -729,7 +726,7 @@ class ProposalController extends Controller
         $rules = [
             'Description' => 'required',
         ];
-        if($is_product) {
+        if ($is_product) {
             $rules['proposalHsCode_id'] = 'required';
             $rules['Brand'] = 'required';
         }
@@ -801,11 +798,10 @@ class ProposalController extends Controller
         $rules = [
             'Description' => 'required',
         ];
-        if($product->product_type == 'product_foreign' || $product->product_type == 'product_local') {
+        if ($product->product_type == 'product_foreign' || $product->product_type == 'product_local') {
             $rules['proposalHsCode_id'] = 'required';
             $rules['Brand'] = 'required';
-        }else if($product->product_type =='service_foreign' ||$product->product_type == 'service_local'){
-
+        } else if ($product->product_type == 'service_foreign' || $product->product_type == 'service_local') {
         }
 
         $request->validate($rules);
@@ -966,15 +962,10 @@ class ProposalController extends Controller
 
     public function addInvPeriod(Request $request)
     {
-        $rules=[
-            'investmentStartDate' => 'required',
-            'investmentEndDate' => ['required',function($attr,$value,$fail){
-                if($value<request('investmentStartDate')){
-                    $fail('End Date must be greater than Start Date.');
-                }
-            }],
-        ];
-        $validator = Validator::make($request->all(), $rules);
+        $validator = Validator::make($request->all(), [
+            'investmentStartDate' => 'required|date',
+            'investmentEndDate' => 'required|date|after_or_equal:investmentStartDate',
+        ]);
         if ($validator->fails()) {
             return response()->json([
                 'status' => 400,
