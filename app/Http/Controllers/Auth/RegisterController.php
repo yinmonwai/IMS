@@ -3,12 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Mail\PrimaryEmail;
-use App\Mail\SecondaryEmail;
+use App\Mail\RegisterMail;
 use App\Models\PermitEndorsementType;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
-use GuzzleHttp\Psr7\Request;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -91,30 +89,8 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        return User::create([
-            'registration_no' => $data['registration_no'],
-            'permit_type' => $data['permit_type'],
-            'permit_no' => $data['permit_no'],
-            'company_name' => $data['company_name'],
-            'name' => $data['name'],
-            'phone' => $data['phone'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
-            'secondary_email' => $data['secondaryemail'],
-
-            $primaryemail = $data['email'],
-            $secondaryemail = $data['secondaryemail'],
-            // dd($secondaryemail);
-            $mailData = [
-                'secondaryEmail' => $secondaryemail,
-            ],
-            $mailDataOne = [
-                'primaryEmail' => $primaryemail,
-            ],
-
-            Mail::to($secondaryemail)->send(new SecondaryEmail($mailData)),
-            Mail::to($primaryemail)->send(new PrimaryEmail($mailDataOne)),
-
-        ]);
+        $user = User::create([...$data, 'password' => Hash::make($data['password'])]);
+        Mail::to($data['email'])->cc($data['secondary_email'])->send(new RegisterMail($data));
+        return $user;
     }
 }

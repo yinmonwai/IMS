@@ -203,8 +203,7 @@
                             <label for="">{{ __('Secondry Email') }}</label>
                         </div>
                         <div class="col-8">
-                            <input type="email" id="secondaryemail" class="form-control form-control-sm"
-                                name="secondaryemail">
+                            <input type="email" class="form-control form-control-sm" name="secondary_email">
                         </div>
                     </div>
                 </div>
