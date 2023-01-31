@@ -1617,45 +1617,52 @@ class ProfileController extends Controller
     // add land rent
     public function addLandRent(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'leaseStartDate' => 'required',
-            'leaseEndDate' => ['required',function($attr,$value,$fail){
-                if($value<request('leaseStartDate')){
-                    $fail('End Date must be greater than Start Date.');
-                }
-            }],
-            'leasePeriod' => 'required',
-            'information' => ['required',function($attr,$value,$fail){
-                if($value == 3) return;
-                $count = ProposalLandLease::where('information',$value)
-                ->where('profile_id', Auth::user()->profile->id)->count();
-                if($count){
-                    $fail('Duplicating ApplyTimes.');
-                }
-            }],
-        ]);
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'leaseStartDate' => 'required|date',
+                'leaseEndDate' => 'required|date|after_or_equal:leaseStartDate',
+                'leasePeriod.*' => 'sometimes|nullable|integer|min:0',
+                'information' => [
+                    'required',
+                    Rule::when(
+                        fn ($input) => $input->information != 3,
+                        Rule::unique(ProposalLandLease::class, 'information')
+                            ->where('profile_id', Auth::user()->profile->id)
+                    )
+                ],
+            ],
+            [
+                'integer' => ':attribute must be a number',
+            ],
+            [
+                'leasePeriod.0' => 'Year',
+                'leasePeriod.1' => 'Month',
+                'leasePeriod.2' => 'Day',
+            ]
+        );
 
         if ($validator->fails()) {
             return response()->json([
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
-        } else {
-            $LandRent = ProposalLandLease::create([
-                'leaseStartDate' => $request['leaseStartDate'],
-                'leaseEndDate' => $request['leaseEndDate'],
-                'leasePeriod' => implode(',', $request['leasePeriod']),
-                'information' => $request['information'],
-                'proposal_land_id' => $request['proposal_land_id'],
-                'user_id' => Auth::user()->id,
-                'profile_id' => Auth::user()->profile->id,
-            ]);
-
-            return response()->json([
-                'status' => 200,
-                'message' => 'Land Rent Added Already',
-            ]);
         }
+
+        $LandRent = ProposalLandLease::create([
+            'leaseStartDate' => $request['leaseStartDate'],
+            'leaseEndDate' => $request['leaseEndDate'],
+            'leasePeriod' => implode(',', $request['leasePeriod']),
+            'information' => $request['information'],
+            'proposal_land_id' => $request['proposal_land_id'],
+            'user_id' => Auth::user()->id,
+            'profile_id' => Auth::user()->profile->id,
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Land Rent Added Already',
+        ]);
     }
 
     public function fetchLandRent(ProposalLand $id)
@@ -1683,11 +1690,11 @@ class ProfileController extends Controller
             'landAreaAcres' => 'required',
             'landType' => 'required',
             'landLeasePrice' => 'required',
-            'information' => ['required',function($attr,$value,$fail){
-                if($value==3) return;
-                $count = ProposalLandArea::where('information',$value)
-                ->where('profile_id', Auth::user()->profile->id)->count();
-                if($count){
+            'information' => ['required', function ($attr, $value, $fail) {
+                if ($value == 3) return;
+                $count = ProposalLandArea::where('information', $value)
+                    ->where('profile_id', Auth::user()->profile->id)->count();
+                if ($count) {
                     $fail('Duplicating ApplyTimes.');
                 }
             }],
