@@ -349,9 +349,8 @@ class FinanceController extends Controller
      {
          $validator = Validator::make($request->all(), [
              'qty' => 'required',
-             'width' => 'required',
-             'height' => 'required',
              'floor' => 'required',
+             'area' => 'required',
          ]);
          // dd($request);
          if ($validator->fails()) {
@@ -368,8 +367,7 @@ class FinanceController extends Controller
                  'land_id' => $request->land_id,
                  'qty' => $request->qty,
                  'unit' => $request->unit,
-                 'width' => $request->width,
-                 'height' => $request->height,
+                 'area' => $request->area,
                  'floor' => $request->floor,
              ]);
 

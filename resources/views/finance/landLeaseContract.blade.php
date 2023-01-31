@@ -452,8 +452,8 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body row">
-                    <ul id="errorBuilding">
-                    </ul>
+                    <div id="errorBuilding">
+                    </div>
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
                             <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="en">Building
@@ -638,13 +638,15 @@
                 success: function(response) {
 
                     if (response.status == 400) {
-                        $('#errorBuilding').html("");
-                        $('#errorBuilding').addClass("alert alert-danger");
+                        $('#errorBuilding').html("<ul class='alert alert-danger alert-dismissible'></ul>");
                         $.each(response.errors, function(key, err_values) {
-                            $("#errorBuilding").append('<li>' + err_values +
-                                '</li><span type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
-                            );
-                        });
+                            $("#errorBuilding ul").append(
+                            "<li>" + err_values  + "</li>"
+                        );
+                    });
+                    $("#errorBuilding ul").append(
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
+                    );
                     } else {
                         $('#errorBuilding').html("");
                         alert(response.message);
