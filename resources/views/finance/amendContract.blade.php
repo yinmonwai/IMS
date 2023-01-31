@@ -102,15 +102,15 @@
                 </div>
                 <div class="row mt-4">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover letter (Completely written application
-                                )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ ( ပြည့်စုံစွာရေးသားဖော်ပြထားသော
+                        <label for=""><span class="eng">Cover letter (Completely written application
+                                )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ)</span></label>
-                        <input type="file" class="form-control mt-1" name="coverLetter">
+                        <input required type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="en">BOD Resolution</span><span
                                 class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
-                        <input type="file" accept="application/pdf" class="form-control mt-1" name="bod">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="bod">
                     </div>
                 </div>
 
@@ -118,15 +118,15 @@
                     <div class="col-md-6">
                         <label for=""><span class="en">Old Land Contract</span><span class="mm">မူလစာချုပ်
                             </span></label>
-                        <input type="file" accept="application/pdf" class="form-control mt-1" name="oldContract">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="oldContract">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="en">New Land Contract</span><span
                                 class="mm">ပြင်ဆင်မည့်စာချုပ်(မူကြမ်း)</span></label>
-                        <input type="file" accept="application/pdf" class="form-control mt-1" name="newContract">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="newContract">
                     </div>
                 </div>
-                {{-- <div class="row mt-3">               
+                {{-- <div class="row mt-3">
                 <div class="col-md-6">
                     <label for=""><span class="en"> New land contract by MIC & Ministry of Law </span><span class="mm">ပြည်ထောင်စုရှေ့နေချုပ်ရုံးနှင့် MIC တို့၏ သဘောထားမှတ်ချက်နှင့်အညီ ပြင်ဆင်ထားသည့် ပြင်ဆင်မည့်စာချုပ် (အပြီးသတ်မူကြမ်း) </span></label>
                     <input type="file" class="form-control mt-1" name="micLandContract">
@@ -154,7 +154,7 @@
         function addDynamicAttach() {
             dynamicAttachArea.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
     <div class="row mt-2">
@@ -166,16 +166,16 @@
             <label for=""><span class="en">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></label>
             <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
         </div>
-    </div>  
-              
+    </div>
+
     <div class="my-3 d-flex justify-content-center">
      <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
     </div>
-           
+
     </div>
-       
-   
-   
+
+
+
     `);
 
             i++;
