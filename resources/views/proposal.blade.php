@@ -313,7 +313,7 @@
                     <div class="row mt-3">
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိ့ပါသလား? </span><span class="eng">Commercial Date </span></label>
+                                <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား? </span><span class="eng">Commercial Date </span></label>
                                 <label><input type="radio" class="form-check-input ml-3" name="commercialChecked" value="1" {{ $profile->commercialChecked == '1'? 'checked':'' }}><span class="text-dark"> Yes</span></label>
                                 <label><input type="radio" class="form-check-input" name="commercialChecked" value="2" {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark"> No</span></label>
                                 <div class="row mt-2" id="commercialDT">
@@ -633,7 +633,7 @@
                                             class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                                             <fieldset class="form-group">
                                                 <label>
-                                                    <span class="mm">မှတ်ပုံတင်နံပတ်</span>
+                                                    <span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်</span>
                                                     <span class="eng">NRC No</span>
                                                 </label>
                                                 <input id="individual_field" class="form-control" name="localInvestorNRC"
@@ -4483,7 +4483,7 @@
                                 list</span>
                         </label>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel" style="padding:0px;"><span
                                     class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
                                     Quantity</span></label>
                             <input id="mImportQty" class="form-control importQty" name="importQty" required
@@ -4492,14 +4492,14 @@
                                 ကျော်လွန်၍မရပါ။</small>
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel" style="padding:0px;"><span
                                     class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
                                     Price</span></label>
                             <input class="form-control importPrice" name="importPrice" required min="0"
                                 step="any">
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel" style="padding:0px;"><span
                                     class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported
                                     Amount</span></label>
                             <input class="form-control importAmt" name="importAmt" required min="0"
@@ -4656,7 +4656,7 @@
                                 ဖြည့်သွင်းပါရန်</span>
                         </label>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel" style="padding:0px;"><span
                                     class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="eng">Imported
                                     Quantity</span></label>
                             <input id="rawImportQty" class="form-control importQty1" name="importQty" required
@@ -4665,14 +4665,14 @@
                                 ကျော်လွန်၍မရပါ။</small>
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel" style="padding:0px;"><span
                                     class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="eng">Imported
                                     Price</span></label>
                             <input class="form-control importPrice1" name="importPrice" required min="0"
                                 step="any">
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel" style="padding:0px;"><span
                                     class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="eng">Imported
                                     Amount</span></label>
                             <input type="number" class="form-control importAmt1" name="importAmt" required
@@ -4829,7 +4829,7 @@
                         </div>
                         <div class="col-4 form-group">
                             <fieldset class="form-group">
-                                <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span
+                                <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်သည့်ရက်စွဲ</span><span
                                         class="eng">Company Registration Date </span></label>
                                 <input type="date" class="form-control shareCompanyRegDate"
                                     name="shareCompanyRegDate">
@@ -5093,7 +5093,7 @@
                     </div>
                     <div class="col-6 form-group mt-2">
                         <fieldset class="form-group">
-                            <label><span class="mm">မှတ်ပုံတင်နံပတ်/ပတ်စ်ပို့</span><span
+                            <label><span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/ပတ်စ်ပို့</span><span
                                     class="eng">NRC/Passport</span></label>
                             <input type="email" class="form-control directorNrcandPass" name="directorNrcandPass">
                         </fieldset>
@@ -7383,23 +7383,17 @@
                 $('#otherItemError ul').append(
                     '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button>'
                 );
-            } else if (itemName == '') {
+            }else if (itemName == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
                     '<li>Item name is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                 );
-            } else if (mmk == '') {
+            }else if (usd == '' && mmk == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>Myanmar kyat is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
-                );
-            } else if (usd == '') {
-                $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
-                $('#otherItemError ul').append(
-                    '<li>USD is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                    '<li>USD is required.</li><li>Myanmar kyat is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
                 );
             } else {
                 $('#otherItemError').html('');
@@ -7730,7 +7724,7 @@
             }
         }
     </script>
-
+        
     <script>
         function calculate() {
             var year = parseInt(document.getElementById('year').value) || 0;
