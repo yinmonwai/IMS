@@ -80,7 +80,7 @@
                         <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
                             </span></label>
                         <br />
-                        <textarea class="form-control" name="amendReason"></textarea>
+                        <textarea required class="form-control" name="amendReason"></textarea>
                     </fieldset>
                 </div>
             </div>
