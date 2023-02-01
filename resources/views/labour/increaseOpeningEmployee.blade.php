@@ -6,7 +6,7 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
-        <h4 class="text-secondary"><span class="eng">Increase Opening Employeer</span><span
+        <h4 class="text-secondary"><span class="en">Increase Opening Employeer</span><span
                 class="mm">ထပ်တိုးဝန်ထမ်းများ</span></h4>
     </div>
 
@@ -25,13 +25,13 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဉ်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Position</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Position</span><span
                             class="mm">ရာထူး</span></th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Local/Foregin</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Local/Foregin</span><span
                             class="mm">ပြည်တွင်း/ပြည်ပ</span></th>
-                    <th scope="col" style="width: 20%;"><span class="eng">Total</span><span
+                    <th scope="col" style="width: 20%;"><span class="en">Total</span><span
                             class="mm">စုစုပေါင်း</span></th>
                     <th scope="col"></th>
                 </tr>

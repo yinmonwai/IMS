@@ -2,7 +2,7 @@
 
 <div id="Labour" class="tabcontent" style="display: block;">
     <h4 class="text-center mt-4" style="text-transform: uppercase;"><span class="mm">ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု
-            ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန် စီစဉ်ထားသောဝန်ထမ်းအင်အား</span><span class="eng"> Employment plan for the
+            ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန် စီစဉ်ထားသောဝန်ထမ်းအင်အား</span><span class="en"> Employment plan for the
             first initial 10 years of investment</span></h4>
     <br />
 
@@ -11,7 +11,7 @@
             <button type="button" class="btn btn-sm btn-success" id="btnemp" data-bs-toggle="modal"
                 data-bs-target="#emp_list">
                 <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
             </button>
             <div class="form-group">
                 <div class="col-md-12" style="overflow-x:scroll;">
@@ -29,7 +29,7 @@
                                             : activate to sort column descending"
                                                 aria-sort="ascending">
                                                 <span class="mm">လုပ်ဆောင်ချက်</span> <span
-                                                    class="eng">Action</span>
+                                                    class="en">Action</span>
                                             </th>
                                             <th rowspan="3" class="sorting" tabindex="0" aria-controls="InitEmpTbl"
                                                 colspan="1"
@@ -37,67 +37,67 @@
                                                 No.
                                             : activate to sort column ascending"
                                                 style="width: 31px;">
-                                                <span class="mm">စဉ်</span> <span class="eng">No</span>
+                                                <span class="mm">စဉ်</span> <span class="en">No</span>
                                             </th>
                                             <th rowspan="3" class="sorting" tabindex="0" aria-controls="InitEmpTbl"
                                                 colspan="1" style="width: 209px;">
                                                 <span class="mm">ဝန်ထမ်းအမျိုးအစား <br> (according to
-                                                    ISCO-08)</span> <span class="eng">Employment Classification
+                                                    ISCO-08)</span> <span class="en">Employment Classification
                                                     <br>(according to ISCO-08)</span>
 
                                             </th>
                                             <th colspan="8" style="text-align:center;" rowspan="1"><span
-                                                    class="eng">Total Employees in 10 Years </span> <span
+                                                    class="en">Total Employees in 10 Years </span> <span
                                                     class="mm">ပထမနှစ်အတွက် စုစုပေါင်းဝန်ထမ်း</span></th>
                                         </tr>
                                         <tr>
                                             <th colspan="4" style="text-align:center;" rowspan="1">
-                                                <span class="eng">Myanmar citizens </span> <span
+                                                <span class="en">Myanmar citizens </span> <span
                                                     class="mm">မြန်မာနိုင်ငံသား</span>
                                             </th>
                                             <th colspan="4" style="text-align:center;" rowspan="1">
-                                                <span class="eng">Foreigners</span> <span
+                                                <span class="en">Foreigners</span> <span
                                                     class="mm">နိုင်ငံခြားသား</span>
                                             </th>
                                         </tr>
                                         <tr>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl" rowspan="1"
                                                 colspan="1" style="width: 50px;">
-                                                <span class="eng">Qty <br>(pax) </span> <span
+                                                <span class="en">Qty <br>(pax) </span> <span
                                                     class="mm">လူအရေအတွက် <br>(pax) </span>
                                             </th>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl" rowspan="1"
                                                 colspan="1" style="width: 100px;">
-                                                <span class="eng">Rate of Salary <br>(MMK)</span> <span
+                                                <span class="en">Rate of Salary <br>(MMK)</span> <span
                                                     class="mm">လစာနှုန်း ထား <br>(MMK) </span>
                                             </th>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl" rowspan="1"
                                                 colspan="1" style="width: 50px;">
-                                                <span class="eng">Permitted Qty <br> </span> <span class="mm">
+                                                <span class="en">Permitted Qty <br> </span> <span class="mm">
                                                     <br>(pax) </span>
                                             </th>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl" rowspan="1"
                                                 colspan="1" style="width: 100px;">
-                                                <span class="eng">Increase Qty <br></span> <span class="mm">
+                                                <span class="en">Increase Qty <br></span> <span class="mm">
                                                     <br>(MMK) </span>
                                             </th>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl"
                                                 rowspan="1" colspan="1" style="width: 50px;"><span
-                                                    class="eng">Qty <br>(pax) </span> <span
+                                                    class="en">Qty <br>(pax) </span> <span
                                                     class="mm">လူအရေအတွက် <br>(pax) </span></th>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl"
                                                 rowspan="1" colspan="1" style="width: 100px;">
-                                                <span class="eng">Rate of Salary <br>(USD)</span> <span
+                                                <span class="en">Rate of Salary <br>(USD)</span> <span
                                                     class="mm">လစာနှုန်း ထား <br>(USD) </span>
                                             </th>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl"
                                                 rowspan="1" colspan="1" style="width: 50px;">
-                                                <span class="eng">Permitted Qty <br> </span> <span class="mm">
+                                                <span class="en">Permitted Qty <br> </span> <span class="mm">
                                                     <br> </span>
                                             </th>
                                             <th class="sorting" tabindex="0" aria-controls="InitEmpTbl"
                                                 rowspan="1" colspan="1" style="width: 100px;">
-                                                <span class="eng">Increase Qty <br></span> <span class="mm">
+                                                <span class="en">Increase Qty <br></span> <span class="mm">
                                                     <br> </span>
                                             </th>
                                         </tr>
@@ -111,7 +111,7 @@
                                             <th colspan="3" rowspan="1">
                                                 <span class="mm">
                                                     နှစ်စဉ် စုစုပေါင်းဝန်ထမ်းခန့်ထားမှုနှင့် ပျမ်းမျှလစာ
-                                                </span> <span class="eng"> Annual total employment and average
+                                                </span> <span class="en"> Annual total employment and average
                                                     salary</span>
                                             </th>
                                             <th rowspan="1" colspan="1" id="mmtotal"></th>
@@ -141,28 +141,28 @@
                     <thead>
                         <tr>
                             <th rowspan="2">
-                                <span class="mm">နှစ်</span><span class="eng">Year</span>
+                                <span class="mm">နှစ်</span><span class="en">Year</span>
                             </th>
                             <th colspan="2" style="text-align:center;"><span
-                                    class="mm">မြန်မာနိုင်ငံသား</span><span class="eng">Myanmar citizens</span>
+                                    class="mm">မြန်မာနိုင်ငံသား</span><span class="en">Myanmar citizens</span>
                             </th>
                             <th colspan="2" style="text-align:center;">
-                                <span class="mm">နိုင်ငံခြားသား</span><span class="eng">Foreigners</span>
+                                <span class="mm">နိုင်ငံခြားသား</span><span class="en">Foreigners</span>
                             </th>
                         </tr>
                         <tr>
                             <th>
-                                <span class="mm">တိုးမြှင့်</span><span class="eng">Increase</span>
+                                <span class="mm">တိုးမြှင့်</span><span class="en">Increase</span>
                             </th>
                             <th>
-                                <span class="mm">လျှော့ချ</span><span class="eng">Reduce</span>
+                                <span class="mm">လျှော့ချ</span><span class="en">Reduce</span>
                             </th>
 
                             <th>
-                                <span class="mm">တိုးမြှင့်</span><span class="eng">Increase</span>
+                                <span class="mm">တိုးမြှင့်</span><span class="en">Increase</span>
                             </th>
                             <th>
-                                <span class="mm">လျှော့ချ</span><span class="eng">Reduce</span>
+                                <span class="mm">လျှော့ချ</span><span class="en">Reduce</span>
                             </th>
 
                         </tr>
@@ -174,7 +174,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_0__YearID"
                                 name="estEmp10Yearslist[0].YearID" type="hidden">
                             <td>
-                                <span class="mm">ပထမနှစ်</span> <span class="eng">
+                                <span class="mm">ပထမနှစ်</span> <span class="en">
                                     1<sup>st</sup> Year </span>
 
                             </td>
@@ -213,7 +213,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_0__YearID"
                                 name="estEmp10Yearslist[0].YearID" type="hidden">
                             <td>
-                                <span class="mm">ဒုတိယနှစ်</span> <span class="eng">
+                                <span class="mm">ဒုတိယနှစ်</span> <span class="en">
                                     2<sup>nd</sup> Year </span>
 
                             </td>
@@ -252,7 +252,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_1__YearID"
                                 name="estEmp10Yearslist[1].YearID" type="hidden">
                             <td>
-                                <span class="mm">တတိယနှစ်</span> <span class="eng">
+                                <span class="mm">တတိယနှစ်</span> <span class="en">
                                     3<sup>rd</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -284,7 +284,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_2__YearID"
                                 name="estEmp10Yearslist[2].YearID" type="hidden">
                             <td>
-                                <span class="mm">စတုထ္ထနှစ်</span> <span class="eng">
+                                <span class="mm">စတုထ္ထနှစ်</span> <span class="en">
                                     4<sup>th</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -316,7 +316,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_3__YearID"
                                 name="estEmp10Yearslist[3].YearID" type="hidden">
                             <td>
-                                <span class="mm">ပဥ္စမနှစ်</span> <span class="eng">
+                                <span class="mm">ပဥ္စမနှစ်</span> <span class="en">
                                     5<sup>th</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -348,7 +348,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_4__YearID"
                                 name="estEmp10Yearslist[4].YearID" type="hidden">
                             <td>
-                                <span class="mm">ဆဌမနှစ်</span> <span class="eng">
+                                <span class="mm">ဆဌမနှစ်</span> <span class="en">
                                     6<sup>th</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -380,7 +380,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_5__YearID"
                                 name="estEmp10Yearslist[5].YearID" type="hidden">
                             <td>
-                                <span class="mm">သတ္တမနှစ်</span> <span class="eng">
+                                <span class="mm">သတ္တမနှစ်</span> <span class="en">
                                     7<sup>th</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -413,7 +413,7 @@
                                 name="estEmp10Yearslist[6].YearID" type="hidden">
                             <td>
                                 <span class="mm">အဋ္ဌမနှစ်</span>
-                                <span class="eng">
+                                <span class="en">
                                     8<sup>th</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -445,7 +445,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_7__YearID"
                                 name="estEmp10Yearslist[7].YearID" type="hidden">
                             <td>
-                                <span class="mm">နဝမနှစ်</span> <span class="eng">
+                                <span class="mm">နဝမနှစ်</span> <span class="en">
                                     9<sup>th</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -477,7 +477,7 @@
                                 data-val-required="The YearID field is required." id="estEmp10Yearslist_8__YearID"
                                 name="estEmp10Yearslist[8].YearID" type="hidden">
                             <td>
-                                <span class="mm">ဒသမနှစ်</span> <span class="eng">
+                                <span class="mm">ဒသမနှစ်</span> <span class="en">
                                     10<sup>th</sup> Year </span>
                             </td>
                             <td><input class="form-control" data-val="true"
@@ -517,17 +517,17 @@
                         <tr>
                             <th></th>
                             <th>
-                                <span class="mm">မြန်မာနိုင်ငံသား</span> <span class="eng">Myanmar
+                                <span class="mm">မြန်မာနိုင်ငံသား</span> <span class="en">Myanmar
                                     citizens</span>
                             </th>
                             <th>
-                                <span class="mm">နိုင်ငံခြားသား</span> <span class="eng">Foreigner </span>
+                                <span class="mm">နိုင်ငံခြားသား</span> <span class="en">Foreigner </span>
                             </th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="mm">အမြင့်ဆုံးလစာ</span> <span class="eng">The Highest Salary
+                            <td><span class="mm">အမြင့်ဆုံးလစာ</span> <span class="en">The Highest Salary
                                 </span></td>
                             <td>
                                 <div class="row">
@@ -567,7 +567,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td> <span class="mm">အနိမ့်ဆုံးလစာ </span> <span class="eng">The Lowest
+                            <td> <span class="mm">အနိမ့်ဆုံးလစာ </span> <span class="en">The Lowest
                                     Salary</span></td>
                             <td>
                                 <div class="row">

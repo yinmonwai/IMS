@@ -50,9 +50,9 @@
     <div class="container">
         <div class="row">
             <div class="col-6">
-                <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br /> &nbsp;
-                        &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br />
-                        &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span
+                <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
+                        &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
+                        &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
                             class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
             </div>
             <div class="col-6">
@@ -60,7 +60,7 @@
             </div>
         </div>
         <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-            <span class="eng"><b>Apply Invoice Amend</b></span>
+            <span class="en"><b>Apply Invoice Amend</b></span>
             <span class="mm"><b>ကော်မရှင်ခွင့်ပြုပြီး ကုန်ပို့လွှာ (Invoice) ပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
         </p>
 
@@ -70,10 +70,10 @@
                 <table class="table table-bordered hover cell-border data-table text-center" id="myTable">
                     <thead>
                         <tr>
-                            <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                            <th><span class="eng">Invoice No</span><span class="mm">ကုန်ပို့လွှာအမှတ်</span></th>
-                            <th><span class="eng">Invoice Date</span><span class="mm">ကုန်ပို့လွှာရက်စွဲ</span></th>
-                            <th><span class="eng">Attach</span><span class="mm">ဖိုင်တွဲ</span></th>
+                            <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                            <th><span class="en">Invoice No</span><span class="mm">ကုန်ပို့လွှာအမှတ်</span></th>
+                            <th><span class="en">Invoice Date</span><span class="mm">ကုန်ပို့လွှာရက်စွဲ</span></th>
+                            <th><span class="en">Attach</span><span class="mm">ဖိုင်တွဲ</span></th>
                             <th></th>
                         </tr>
                     </thead>
@@ -142,7 +142,7 @@
                 <div class="border ms-2 mr-4 mt-4">
                     <div class="row m-2 mb-4">
                         <div class="col-md-6">
-                            <label class="mb-2"><span class="eng">Cover Letter</span><span
+                            <label class="mb-2"><span class="en">Cover Letter</span><span
                                     class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
                             <input type="file" class="form-control mt-1" name="coverLetter" accept=".pdf">
                         </div>
@@ -335,7 +335,7 @@
                             <div class="border ms-2 mr-4 mt-4">
                                 <div class="row m-2 mb-4">
                                     <div class="col-md-6">
-                                        <label class="mb-2"><span class="eng">New Invoice</span><span
+                                        <label class="mb-2"><span class="en">New Invoice</span><span
                                                 class="mm">ယခုပြင်ဆင်မည့်ကုန်ပို့လွှာ</span></label>
                                         <input type="file" class="form-control mt-1" name="newInvoice" accept=".pdf"
                                             required>

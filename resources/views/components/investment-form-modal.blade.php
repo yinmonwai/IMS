@@ -3,7 +3,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel"><span class="mm"> အစုရှယ်ယာရှင် ၏
-                        အချက်အလက်များ</span><span class="eng"> Shareholder Information</span></h5>
+                        အချက်အလက်များ</span><span class="en"> Shareholder Information</span></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body ">

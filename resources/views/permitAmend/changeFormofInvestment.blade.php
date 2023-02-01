@@ -20,12 +20,12 @@
 
     <div class="container">
         <div class="mb-5">
-            <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br /> &nbsp;
-                    &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br />
-                    &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span
+            <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
+                    &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
+                    &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
                         class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Change Form Of Investment</b></span>
+                <span class="en"><b>Change Form Of Investment</b></span>
                 <span class="mm"><b>ရင်းနှီးမြှုပ်နှံမှုပုံစံပြောင်းလဲခွင့်ပြုပါရန်တင်ပြခြင်း ။</b></span>
             </p>
             {{-- <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to define commercial date.</p>
@@ -39,14 +39,14 @@
             <br>
             <div class="row">
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Proposal Per Form Of Investment </span><span
+                    <label for=""><span class="en">Proposal Per Form Of Investment </span><span
                             class="mm">အဆိုပြုချက်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span></label>
                     <input type="text" class="form-control mt-1"
                         value="{{ $profile->investment_type->descriptionNameMM }}" disabled>
 
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Form Of Investment </span><span class="mm">ပြောင်းလဲမည့်
+                    <label for=""><span class="en">Form Of Investment </span><span class="mm">ပြောင်းလဲမည့်
                             ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span></label>
                     <select name="comFormOfInvest" class="form-control comFormOfInvest" required>
                         <option value="">Select</option>
@@ -59,7 +59,7 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="eng">Amend Reason
+                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea class="form-control" name="amendReason"></textarea>
@@ -69,23 +69,23 @@
             <div class=" mt-3">
                 <div class="row">
                     <div class="col-md-4">
-                        <label for=""><span class="eng">Cover Letter</span><span
+                        <label for=""><span class="en">Cover Letter</span><span
                                 class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
                             </span></label>
                         <input type="file" class="form-control mt-1" name="CVAttach">
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="eng">Board of Directors' resolution </span><span
+                        <label for=""><span class="en">Board of Directors' resolution </span><span
                                 class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
                         <input type="file" class="form-control mt-1" name="bod">
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="eng">Amendment of JV agreement (Draft is acceptable)
+                        <label for=""><span class="en">Amendment of JV agreement (Draft is acceptable)
                             </span><span class="mm">ဖက်စပ်သဘောတူစာချုပ်ပြင်ဆင်ချက် (မူကြမ်း) </span></label>
                         <input type="file" class="form-control mt-1" name="jointVenture">
                         <small style="color: red;">*<span class="mm">ရင်းနှီးမြှုပ်နှံမှုအမျိုးအစားကို
                                 ရာခိုင်နှုန်းပြည့်နိုင်ငံခြား/ မြန်မာနိုင်ငံသားမှ ဖက်စပ်ရင်းနှီးမြှုပ်နှံမှုသို့
-                                ပြောင်းလဲခြင်း ဖြစ်ပါက</span><span class="eng">If type of investment change from Wholly
+                                ပြောင်းလဲခြင်း ဖြစ်ပါက</span><span class="en">If type of investment change from Wholly
                                 Foreign/Myanmar change to JV</span></small>
                     </div>
                 </div>
@@ -93,29 +93,29 @@
                     <div class="col-md-4">
                         <label for=""><span
                                 class="mm">ယခင်ရင်းနှီးမြှုပ်နှံမှုပုံစံပြောင်းလဲခဲ့သောစာရွက်စာတမ်းများ</span><span
-                                class="eng">Previous Form of Investment Amend </span></label>
+                                class="en">Previous Form of Investment Amend </span></label>
                         <input type="file" class="form-control mt-1" name="preAmend">
                         <small style="color: red;">*<span
-                                class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span class="eng">If
+                                class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span class="en">If
                                 no previous form of investment amend (No need to attach a file)</span></small>
                     </div>
 
                     <div class="col-md-4">
-                        <label for=""><span class="eng">Documents required for share transfer process (Draft is
+                        <label for=""><span class="en">Documents required for share transfer process (Draft is
                                 acceptable) </span><span class="mm">အစုရှယ်ယာလွှဲပြောင်းခြင်းဆိုင်ရာ လိုအပ်သည့်
                                 စာရွက်စာတမ်းများ </span></label>
                         <input type="file" class="form-control mt-1" name="shareTransfer">
                         <small style="color: red;">*<span class="mm">အစုရှယ်ယာ လွှဲပြောင်းခြင်းကြောင့်
-                                ရင်းနှီးမြှုပ်နှံမှုပုံစံပြင်ဆင်ခြင်းဖြစ်ပါက</span><span class="eng">If Share transfer
+                                ရင်းနှီးမြှုပ်နှံမှုပုံစံပြင်ဆင်ခြင်းဖြစ်ပါက</span><span class="en">If Share transfer
                                 process is involved in the change of type of investment</span></small>
                     </div>
 
                     <div class="col-md-4 mt-3">
-                        <label for=""><span class="eng">Recommendation letter for the clearance of taxes
+                        <label for=""><span class="en">Recommendation letter for the clearance of taxes
                             </span><span class="mm">အခွန်ကင်းရှင်းကြောင်းထောက်ခံချက်
                             </span></label>
                         <input type="file" class="form-control mt-1" name="taxFree">
-                        <small class="form-text" style="color: red;">*<span class="eng">including commitment letter for
+                        <small class="form-text" style="color: red;">*<span class="en">including commitment letter for
                                 capital gain tax if necessary</span>
                             <span class="mm">လိုအပ်ပါကအခြေပစ္စည်းလွှဲပြောင်းရောင်းချ ခြင်း၊ လဲလှယ်ခြင်းမှ ရရှိသည့်
                                 မြတ်စွန်းငွေအပေါ် ပေးဆောင်ရသည့် အခွန်ကို ပေး ဆောင်မည်ဖြစ်ကြောင်း ကတိခံဝန်ချက်</span></small>

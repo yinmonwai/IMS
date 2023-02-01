@@ -52,9 +52,9 @@
         <div>
             <div class="row">
                 <div class="col-6">
-                    <p class="my-5"><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="my-5"><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -63,7 +63,7 @@
                 </div>
             </div>
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Apply Temporarily Stop Enterprise</b></span>
+                <span class="en"><b>Apply Temporarily Stop Enterprise</b></span>
                 <span class="mm"><b>လုပ်ငန်းယာယီရပ်ဆိုင်းခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
             </p>
             <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission
@@ -77,7 +77,7 @@
                     <div class="col-4">
                         <fieldset class="form-group">
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့်ရက်စွဲ(မှ)
-                                </span><span class="eng">Land rights authorization period Start Date </span></label>
+                                </span><span class="en">Land rights authorization period Start Date </span></label>
                             <input type="date" class="form-control mt-2" name="stopFrom" id="stopFrom"
                                 onchange="calculatePeriod()">
                         </fieldset>
@@ -85,7 +85,7 @@
                     <div class="col-4">
                         <fieldset class="form-group">
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့်ရက်စွဲ(ထိ)
-                                </span><span class="eng">Land rights authorization period End Date</span></label>
+                                </span><span class="en">Land rights authorization period End Date</span></label>
                             <input type="date" class="form-control mt-2" name="stopTo" id="stopTo"
                                 onchange="calculatePeriod()">
                         </fieldset>
@@ -93,14 +93,14 @@
                     <div class="col-4">
                         <fieldset class="form-group">
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့် ကာလ
-                                </span><span class="eng">Land rights authorization period</span></label>
+                                </span><span class="en">Land rights authorization period</span></label>
                             <input type="text" class="form-control mt-2" name="period" id="period" readonly>
                         </fieldset>
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Cover letter (Completely written application
+                        <label for=""><span class="en">Cover letter (Completely written application
                                 )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ ( ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ)</span></label>
                         <input type="file" class="form-control mt-1" name="coverLetter">

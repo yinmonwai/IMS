@@ -52,9 +52,9 @@
         <div>
             <div class="row">
                 <div class="col-6">
-                    <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -63,7 +63,7 @@
                 </div>
             </div>
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Apply Commercial Date</b></span>
+                <span class="en"><b>Apply Commercial Date</b></span>
                 <span class="mm"><b>စီးပွားဖြစ်စတင်ဆောင်ရွက်သည့်နေ့အား သတ်မှတ်ပေးပါရန်နှင့်
                         ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
             </p>
@@ -79,26 +79,26 @@
                 <hr>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Date</span><span class="mm">ရက်စွဲ</span></label>
+                        <label for=""><span class="en">Date</span><span class="mm">ရက်စွဲ</span></label>
                         <input type="date" class="form-control mt-1" name="commercialDate">
                     </div>
                 </div>
                 <div class="row mt-2">
                     <div>
-                        <label for=""><span class="eng">Reason</span><span
+                        <label for=""><span class="en">Reason</span><span
                                 class="mm">အကြောင်းအရာ</span></label>
                         <textarea name="reason" id="" cols="30" rows="3" class="form-control mt-1"></textarea>
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Cover letter (Completely written application
+                        <label for=""><span class="en">Cover letter (Completely written application
                                 )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ ( ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ)</span></label>
                         <input type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Form 14 (Submission of commercial operation
+                        <label for=""><span class="en">Form 14 (Submission of commercial operation
                                 Date)</span><span class="mm">လျှောက်ထားလွှာပုံစံ (၁၄)
                                 (စီးပွားဖြစ်စတင်ဆောင်ရွက်သည့်နေ့ရက် တင်ပြခြင်း)</span></label>
                         <input type="file" class="form-control mt-1" name="form14Att">
@@ -107,16 +107,16 @@
 
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Form-6 </span><span class="mm">ပုံစံ -၆
+                        <label for=""><span class="en">Form-6 </span><span class="mm">ပုံစံ -၆
                             </span></label>
                         <input type="file" class="form-control mt-1" name="form6Att">
-                        <small><span style="color:red;"><span class="eng">(If the permit / Endorsement is obtained under
+                        <small><span style="color:red;"><span class="en">(If the permit / Endorsement is obtained under
                                     the Myanmar Investment Law ) and payment received</span><span class="mm">(
                                     ခွင့်ပြုမိန့်/ အတည်ပြုမိန့်သည် မြန်မာနိုင်ငံ ရင်းနှီးမြှုပ်နှံမှုဥပဒေအရ ရယူထားရှိ
                                     သည်ဆိုပါက)</span></span></small>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">BOD Resolution</span><span
+                        <label for=""><span class="en">BOD Resolution</span><span
                                 class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
                         <input type="file" class="form-control mt-1" name="bod">
                     </div>
@@ -124,16 +124,16 @@
 
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="eng"> License , Permit and approval of Relevant ministries
+                        <label for=""><span class="en"> License , Permit and approval of Relevant ministries
                             </span><span class="mm">သက်ဆိုင်ရာဝန်ကြီးဌာနများ၏ လိုင်စင်/ပါမစ်ကဲ့သို့သော
                                 လုပ်ငန်းခွင့်ပြုချက် </span></label>
                         <input type="file" class="form-control mt-1" name="permitAtt">
-                        <small><span style="color:red;"><span class="eng">( eg Hotel Licenses, logging Licenses, Private
+                        <small><span style="color:red;"><span class="en">( eg Hotel Licenses, logging Licenses, Private
                                     Industrial Licenses)</span><span class="mm">(သစ်လုပ်ငန်း - သစ်ထုတ်လုပ်မှုလိုင်စင် ၊
                                     ပုဂ္ဂလိက စက်မှုလိုင်စင်၊ ဟိုတယ်လုပ်ငန်းလိုင်စင်)</span></span></small>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Permitted machinery List , Imported machinery List,
+                        <label for=""><span class="en">Permitted machinery List , Imported machinery List,
                                 Remaining List to be imported.</span><span class="mm">မူလတင်သွင်းခွင့်ပြုစာရင်း၊
                                 တင်သွင်းပြီးစာရင်း နှင့် တင်သွင်းရန်ကျန်စာရင်းများ နှိုင်းယှဉ်မှုဇယား </span></label>
                         <input type="file" class="form-control mt-1" name="permittedListAtt">

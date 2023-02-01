@@ -28,7 +28,7 @@
             <table class="table table-bordered cell-border text-center mt-3" width="100%">
                 <thead style="vertical-align:middle; text-align:center;">
                     <tr>
-                        <th><span class="eng">အကြောင်းအရာ</span><span class="mm">အကြောင်းအရာ</span></th>
+                        <th><span class="en">အကြောင်းအရာ</span><span class="mm">အကြောင်းအရာ</span></th>
                         <th>မူလ</th>
                         @if ($application_head->AmmendType == 'locIncrease')
                             <th>တိုးချဲ့မည့်မြေနေရာ</th>
@@ -248,10 +248,10 @@
                             @php $i = 0; @endphp
                             @foreach ($oldLands as $val)
                                 @if (++$i === $oldCount)
-                                    <span class="eng">{{ $val->land_type->name }}</span>
+                                    <span class="en">{{ $val->land_type->name }}</span>
                                     <span class="mm">{{ $val->land_type->nameMM }}</span>
                                 @else
-                                    <span class="eng">{{ $val->land_type->name }}</span>/
+                                    <span class="en">{{ $val->land_type->name }}</span>/
                                     <span class="mm">{{ $val->land_type->nameMM }}</span>/
                                 @endif
                             @endforeach
@@ -261,10 +261,10 @@
                                 @php $i = 0; @endphp
                                 @foreach ($newLands as $val)
                                     @if (++$i === $newCount)
-                                        <span class="eng">{{ $val->land_type->name }}</span>
+                                        <span class="en">{{ $val->land_type->name }}</span>
                                         <span class="mm">{{ $val->land_type->nameMM }}</span>
                                     @else
-                                        <span class="eng">{{ $val->land_type->name }}/ </span>
+                                        <span class="en">{{ $val->land_type->name }}/ </span>
                                         <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                                     @endif
                                 @endforeach
@@ -274,10 +274,10 @@
                                 @php $i = 0; @endphp
                                 @foreach ($deletedLands as $val)
                                     @if (++$i === $deleteCount)
-                                        <span class="eng">{{ $val->land_type->name }}</span>
+                                        <span class="en">{{ $val->land_type->name }}</span>
                                         <span class="mm">{{ $val->land_type->nameMM }}</span>
                                     @else
-                                        <span class="eng">{{ $val->land_type->name }}/ </span>
+                                        <span class="en">{{ $val->land_type->name }}/ </span>
                                         <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                                     @endif
                                 @endforeach
@@ -362,7 +362,7 @@
             <table class="table table-bordered cell-border text-center mt-3" width="100%">
                 <thead style="vertical-align:middle; text-align:center;">
                     <tr>
-                        <th><span class="eng">အကြောင်းအရာ</span><span class="mm">အကြောင်းအရာ</span></th>
+                        <th><span class="en">အကြောင်းအရာ</span><span class="mm">အကြောင်းအရာ</span></th>
                         <th>ယခု ပြင်ဆင်ချက်</th>
                     </tr>
                 </thead>
@@ -465,16 +465,16 @@
                         <td>မြေအမျိုးအစား</td>
                         <td>
                             @foreach ($unEditedLands as $val)
-                                <span class="eng">{{ $val->land_type->name }}/ </span>
+                                <span class="en">{{ $val->land_type->name }}/ </span>
                                 <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                             @endforeach
                             @php $i = 0; @endphp
                             @foreach ($newLands as $val)
                                 @if (++$i === $newCount)
-                                    <span class="eng">{{ $val->land_type->name }}</span>
+                                    <span class="en">{{ $val->land_type->name }}</span>
                                     <span class="mm">{{ $val->land_type->nameMM }}</span>
                                 @else
-                                    <span class="eng">{{ $val->land_type->name }}/ </span>
+                                    <span class="en">{{ $val->land_type->name }}/ </span>
                                     <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                                 @endif
                             @endforeach

@@ -27,9 +27,9 @@
 <!-- <div class="d-flex justify-content-center bd-highlight nav_bg py-4" style=" height:120px">
         <a target="_blank" href="https://www.dica.gov.mm/"><img src="{{ asset('images/dica-logo.jpg') }}" class="img-responsive" height="90"></a>
         <div style="width:800px;">
-            <h6 id="headText" class="text-dark fw-normal text-center"><span class="eng">The Republic of The Union of Myanmar</span><span class="mm">ပြည်ထောင်စုသမ္မတမြန်မာနိုင်ငံတော်</span></h6>
-            <h6 class="text-dark fw-normal text-center"><span class="eng">Ministry of Investment and Foreign Economic Relations</span><span class="mm">ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေး၀န်ကြီးဌာန</span></h6>
-            <h5 class="text-secondary text-center"><span class="eng">Directorate of Investment and Company Administration</span><span class="mm">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</span></h5>
+            <h6 id="headText" class="text-dark fw-normal text-center"><span class="en">The Republic of The Union of Myanmar</span><span class="mm">ပြည်ထောင်စုသမ္မတမြန်မာနိုင်ငံတော်</span></h6>
+            <h6 class="text-dark fw-normal text-center"><span class="en">Ministry of Investment and Foreign Economic Relations</span><span class="mm">ရင်းနှီးမြှုပ်နှံမှုနှင့်နိုင်ငံခြားစီးပွားဆက်သွယ်ရေး၀န်ကြီးဌာန</span></h6>
+            <h5 class="text-secondary text-center"><span class="en">Directorate of Investment and Company Administration</span><span class="mm">ရင်းနှီးမြှုပ်နှံမှုနှင့်ကုမ္ပဏီများညွှန်ကြားမှုဦးစီးဌာန</span></h5>
         </div>
         <a target="_blank" href="http://www.mifer.gov.mm/"><img src="{{ asset('images/mifer_logo.jpg') }}" height="90" alt=""></a>
 </div> -->
@@ -65,7 +65,7 @@
             <span style="cursor: pointer" data-language-change="eng">
                 <!-- <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5" onclick="event.preventDefault();
                                             document.getElementById('logout-form').submit();">
-                                <span class="eng">Logout</span>
+                                <span class="en">Logout</span>
                                 <span class="mm">ထွက်မည်</span>
                             </a> -->
 

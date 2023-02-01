@@ -6,7 +6,7 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
-        <h4 class="text-secondary"><span class="eng">ReApply Employees</span></h4>
+        <h4 class="text-secondary"><span class="en">ReApply Employees</span></h4>
         {{-- Backend Modify - * Add dynamic value to '12' --}}
 
     </div>
@@ -22,13 +22,13 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဥ◌်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဥ◌်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Name</span><span class="mm">နာမည်</span>
+                    <th scope="col" style="width: 30%;"><span class="en">Name</span><span class="mm">နာမည်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Passport No.</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Passport No.</span><span
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
-                    <th scope="col" style="width: 20%;"><span class="eng">Nationality</span><span
+                    <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
                     <th scope="col"></th>
                 </tr>

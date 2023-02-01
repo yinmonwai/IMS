@@ -6,7 +6,7 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
-        <h4 class="text-secondary"><span class="eng">ReApply Labour Increase</span></h4>
+        <h4 class="text-secondary"><span class="en">ReApply Labour Increase</span></h4>
         {{-- Backend Modify - * Add dynamic value to '12' --}}
 
     </div>
@@ -71,11 +71,11 @@
             <thead>
                 <tr>
                 <tr>
-                    <th class="eng">No</th>
+                    <th class="en">No</th>
                     <th class="mm">စဉ်</th>
-                    <th class="eng">Position</th>
+                    <th class="en">Position</th>
                     <th class="mm">ရာထူး</th>
-                    <th class="eng">Local / Foreign</th>
+                    <th class="en">Local / Foreign</th>
                     <th class="m">ပြည်တွင်း / ပြည်ပ</th>
                 </tr>
                 </tr>

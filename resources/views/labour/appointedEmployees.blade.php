@@ -8,7 +8,7 @@
     <div class="container px-5">
         <div class="row">
             <div class="col-11">
-                <h4 class="text-secondary"><span class="eng">Appointed Employees</span><span
+                <h4 class="text-secondary"><span class="en">Appointed Employees</span><span
                         class="mm">ခန့်အပ်ထားသောဝန်ထမ်းများ</span></h4>
             </div>
             <div class="col-1">
@@ -23,15 +23,15 @@
             {{-- Backend Modify - * Add dynamic value to '12' --}}
             <p class="mt-3">
 
-                <span class="eng">Proposal Foregin Employees {{ $proposalForeign }} and Local Employees
+                <span class="en">Proposal Foregin Employees {{ $proposalForeign }} and Local Employees
                     {{ $proposalLocal }}</span><span class="mm">အဆိုပြုချက်ပါပြည်ပ ၀န်ထမ်း {{ $proposalForeign }}
                     ဦးနှင့် ပြည်တွင်း ဝန်ထမ်း {{ $proposalLocal }} ဦး ရှိသည်။</span>
                 <br>
-                <span class="eng"> Foregin Employees {{ $totalForeignInc }} Increased and Local Employees
+                <span class="en"> Foregin Employees {{ $totalForeignInc }} Increased and Local Employees
                     {{ $totalLocalInc }} Increased </span><span class="mm"> ပြည်ပ၀န်ထမ်း{{ $totalForeignInc }} ဦး နှင့်
                     ပြည်တွင်း၀န်ထမ်း {{ $totalLocalInc }} ဦး တိုးမြင့်ခဲ့သည်</span>
                 <br>
-                <span class="eng"> {{ $totalForeign - $finishLabour }} foreign employees and
+                <span class="en"> {{ $totalForeign - $finishLabour }} foreign employees and
                     {{ $totalLocal - $permitList }}
                     local employees left to apply </span><span class="mm">
                     ပြည်ပ၀န်ထမ်း{{ $totalForeign - $finishLabour }} ဦး နှင့် ပြည်တွင်း၀န်ထမ်း
@@ -41,7 +41,7 @@
         </div>
 
         <p class="border border-3 p-3 text-danger text-center">
-            <span class="eng">Employees have only to resign after 6 months of service.</span>
+            <span class="en">Employees have only to resign after 6 months of service.</span>
             <span class="mm">ဝန်ထမ်းများအား လုပ်သက် ၆လကျော်မှသာ Resign ပေးလုပ်ပါမည်။</span>
         </p>
     </div>
@@ -56,13 +56,13 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဉ်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Name</span><span class="mm">နာမည်</span>
+                    <th scope="col" style="width: 30%;"><span class="en">Name</span><span class="mm">နာမည်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Position.</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Position.</span><span
                             class="mm">ရာထူး</span></th>
-                    <th scope="col" style="width: 20%;"><span class="eng">Nationality</span><span
+                    <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
                     <th scope="col"></th>
                 </tr>

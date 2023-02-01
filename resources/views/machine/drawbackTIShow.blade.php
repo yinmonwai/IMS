@@ -58,14 +58,14 @@
                             <th colspan="9">ပြည်ပမှတင်သွင်းမည့် စက်ပစ္စည်း</th>
                         </tr>
                         <tr>
-                            <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                            <th><span class="eng">Item Name/ HS Code</span><span class="mm">ပစ္စည်းအမျိုးအမည်/ HS
+                            <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                            <th><span class="en">Item Name/ HS Code</span><span class="mm">ပစ္စည်းအမျိုးအမည်/ HS
                                     ကုတ်</span> </th>
-                            <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th><span class="eng">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
+                            <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+                            <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th><span class="en">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
                                     နိုင်ငံ</span></th>
                         </tr>
                     </thead>

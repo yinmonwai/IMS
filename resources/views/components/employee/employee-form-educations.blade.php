@@ -1,13 +1,13 @@
 {{-- Education Form --}}
 <div class="px-3 py-4 rounded mt-4" id="education-form-{{ $id }}" style="background-color: rgb(241, 241, 241);">
     <div class="col-md-12 mt-3">
-        <label for="eduBackground"><span class="eng">Educational Background</span><span
+        <label for="eduBackground"><span class="en">Educational Background</span><span
                 class="mm">ပညာအရည်အချင်း</span></label>
         <input required type="text" name="eduBackground[]" class="mt-3 form-control" value="{{ $eduBackground }}">
     </div>
 
     <div class="col-md-12 mt-4">
-        <label for="institutionName"><span class="eng">Institution Name</span><span
+        <label for="institutionName"><span class="en">Institution Name</span><span
                 class="mm">အဖွဲ့အစည်းအမည်</span></label>
         <input required type="text" name="institutionName[]" class="mt-3 form-control"
             value="{{ $institutionName }}">
@@ -15,36 +15,36 @@
 
     <div class="row mt-4">
         <div class="col-md-6">
-            <label for="courseStartDate"><span class="eng">Start Date</span><span
+            <label for="courseStartDate"><span class="en">Start Date</span><span
                     class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ)</span></label>
             <input required type="date" class="mt-3 form-control" id="impeduFrom" onchange="impEduLastDate()"
                 name="courseStartDate[]" value="{{ $startDate }}">
         </div>
 
         <div class="col-md-6">
-            <label for="courseEndDate"><span class="eng">End Date</span><span
+            <label for="courseEndDate"><span class="en">End Date</span><span
                     class="mm">တက်ရောက်ခဲ့သည့်ကာလ(အထိ)</span></label>
             <input required type="date" class="mt-3 form-control" id="impeduTo" readonly name="courseEndDate[]"
                 value="{{ $endDate }}">
         </div>
         <div class="col-md-4 mt-3">
-            <label><span class="mm">နှစ်</span><span class="eng">Year</span></label>
+            <label><span class="mm">နှစ်</span><span class="en">Year</span></label>
             <input type="number" class="mt-1 form-control" onchange="impEduLastDate()" name="impeduYear"
                 id="impeduYear">
         </div>
         <div class="col-md-4 mt-3">
-            <label><span class="mm">လ</span><span class="eng">Month</span></label>
+            <label><span class="mm">လ</span><span class="en">Month</span></label>
             <input type="number" class="mt-1 form-control" onchange="impEduLastDate()" name="impeduMonth"
                 id="impeduMonth">
         </div>
         <div class="col-md-4 mt-3">
-            <label><span class="mm">ရက်</span><span class="eng">Day</span></label>
+            <label><span class="mm">ရက်</span><span class="en">Day</span></label>
             <input type="number" class="mt-1 form-control" onchange="impEduLastDate()" name="impeduDay" id="impeduDay">
         </div>
     </div>
 
     {{-- <div class="row mt-4">
-        <label for="institutionAddress"><span class="eng">Institution Address</span><span class="mm">အဖွဲ့အစည်းလိပ်စာ</span></label>
+        <label for="institutionAddress"><span class="en">Institution Address</span><span class="mm">အဖွဲ့အစည်းလိပ်စာ</span></label>
         <textarea required name="institutionAddress[]" class="mt-3 form-control" style="width: 97%; margin-left:15px;">{{$address}}</textarea>
     </div> --}}
 

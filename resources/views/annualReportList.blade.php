@@ -8,7 +8,7 @@
     <div id="headers-section" class="mx-auto" style="width: 90%;">
         <div class="row">
             <div class="col-6">
-                <h4 class="text-secondary"><span class="eng">Quarterly Proforma Report List</span> <span
+                <h4 class="text-secondary"><span class="en">Quarterly Proforma Report List</span> <span
                         class="mm">တင်သွင်းထားသည့်သုံးလပတ်အစီရင်ခံစာများ</span></h4>
             </div>
             <div class="col-6">
@@ -16,7 +16,7 @@
             </div>
         </div>
         {{-- Backend Modify - * Add dynamic value to '12' --}}
-        {{-- <p><span class="eng">{{$details->count()}} Employees Left to apply</span><span class="mm">လျှောက်ထားရန် ဝန်ထမ်း {{$details->count()}} ဦး ကျန်ပါသည်။</span></p> --}}
+        {{-- <p><span class="en">{{$details->count()}} Employees Left to apply</span><span class="mm">လျှောက်ထားရန် ဝန်ထမ်း {{$details->count()}} ဦး ကျန်ပါသည်။</span></p> --}}
     </div>
 
     <div id="buttons-section" class="mt-5 d-flex mx-auto justify-content-end" style="width: 80%; max-width:1200px;">
@@ -28,10 +28,10 @@
         <table class="table table-bordered text-center">
             <thead>
                 <tr>
-                    <th scope="col"><span class="eng">No.</span><span class="mm">စဥ်</span></th>
-                    <th scope="col"><span class="eng">Quarterly Period</span><span
+                    <th scope="col"><span class="en">No.</span><span class="mm">စဥ်</span></th>
+                    <th scope="col"><span class="en">Quarterly Period</span><span
                             class="mm">အစီရင်ခံစာတင်ပြသည့်ဘဏဍာနှစ်</span></th>
-                    <th scope="col"><span class="eng">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+                    <th scope="col"><span class="en">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
                 </tr>
             </thead>
             <tbody>

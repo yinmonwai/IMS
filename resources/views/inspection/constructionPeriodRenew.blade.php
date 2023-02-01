@@ -24,9 +24,9 @@
         <div>
             <div class="row">
                 <div class="col-6">
-                    <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -35,7 +35,7 @@
                 </div>
             </div>
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Renewal of Construction Period</b></span>
+                <span class="en"><b>Renewal of Construction Period</b></span>
                 <span class="mm"><b>တည်ဆောက်ရေးကာလ ပြန်လည်သတ်မှတ်ပေးပါရန် တင်ပြခြင်း</b></span>
             </p>
             <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission
@@ -50,17 +50,17 @@
                 <h4>Construction Period Renewal</h4>
                 <hr>
                 <h5></h5>
-                <label><b> <span class="mm">ယခင်တည်ဆောက်ရေးကာလအချက်အလက်</span> <span class="eng">Previous
+                <label><b> <span class="mm">ယခင်တည်ဆောက်ရေးကာလအချက်အလက်</span> <span class="en">Previous
                             Construction Period Information</span> </b> </label>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""> <span class="eng">Construction Date (From)</span><span
+                        <label for=""> <span class="en">Construction Date (From)</span><span
                                 class="mm">တည်ဆောက်ရေးကာလ (မှ)</span></label>
                         <input type="date" class="form-control mt-1"
                             value="{{ $constructionPeriod->construction_date_from }}" disabled>
                     </div>
                     <div class="col-md-6">
-                        <label for=""> <span class="eng">Construction Date (To)</span><span
+                        <label for=""> <span class="en">Construction Date (To)</span><span
                                 class="mm">တည်ဆောက်ရေးကာလ (အထိ)</span></label>
                         <input type="date" class="form-control mt-1"
                             value="{{ $constructionPeriod->construction_date_to }}" disabled>
@@ -68,19 +68,19 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-4">
-                        <label for=""> <span class="eng"> Construction Period (In Year)</span><span
+                        <label for=""> <span class="en"> Construction Period (In Year)</span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်း (နှစ်)</span></label>
                         <input type="number" class="form-control mt-1" value="{{ $constructionPeriod->ConstructionYear }}"
                             disabled>
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="eng"> Construction Period (In Month) </span><span
+                        <label for=""><span class="en"> Construction Period (In Month) </span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်း (လ)</span></label>
                         <input type="number" class="form-control mt-1" value="{{ $constructionPeriod->ConstructionDay }}"
                             disabled>
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="eng">Construction Period (In Day) </span><span
+                        <label for=""><span class="en">Construction Period (In Day) </span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်း(ရက်)</span></label>
                         <input type="number" class="form-control mt-1" value="{{ $constructionPeriod->ConstructionMonth }}"
                             disabled>
@@ -88,17 +88,17 @@
                 </div>
                 <br>
 
-                <label> <b> <span class="mm">တည်ဆောက်ရေးကာလပြန်လည်သတ်မှတ်ခြင်း</span> <span class="eng">Construction
+                <label> <b> <span class="mm">တည်ဆောက်ရေးကာလပြန်လည်သတ်မှတ်ခြင်း</span> <span class="en">Construction
                             Period Renewal</span> </b> </label>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""> <span class="eng">New Construction Period Date (From)</span><span
+                        <label for=""> <span class="en">New Construction Period Date (From)</span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (မှ)</span></label>
                         <input type="date" class="form-control mt-1" name="constDateFrom" id="constDateFrom"
                             onchange="calculate()" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""> <span class="eng">New Construction Period Date (To)</span><span
+                        <label for=""> <span class="en">New Construction Period Date (To)</span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (အထိ)</span></label>
                         <input type="date" class="form-control mt-1" name="constDateTo" id="constDateTo"
                             onchange="calculate()" required>
@@ -106,17 +106,17 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-4">
-                        <label for=""> <span class="eng">New Construction Period (In Year)</span><span
+                        <label for=""> <span class="en">New Construction Period (In Year)</span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (နှစ်)</span></label>
                         <input type="number" class="form-control mt-1" name="constructYear" id="year" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="eng">New Construction Period (In Month) </span><span
+                        <label for=""><span class="en">New Construction Period (In Month) </span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (လ)</span></label>
                         <input type="number" class="form-control mt-1" name="constructMonth" id="month" readonly>
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="eng">New Construction Period (In Day) </span><span
+                        <label for=""><span class="en">New Construction Period (In Day) </span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (ရက်)</span></label>
                         <input type="number" class="form-control mt-1" name="constructDay" id="day" readonly>
                     </div>
@@ -126,7 +126,7 @@
                     <div class="col-12 ">
                         <fieldset class="form-group">
                             <label><span class="mm">တည်ဆောက်ရေးကာလပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span
-                                    class="eng">Construction Period Renewal Reasons </span></label>
+                                    class="en">Construction Period Renewal Reasons </span></label>
                             <br />
                             <textarea class="form-control" name="amendReason" required></textarea>
                         </fieldset>
@@ -135,16 +135,16 @@
                 <hr>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Cover letter (describe the specific
+                        <label for=""><span class="en">Cover letter (describe the specific
                                 reasons)</span><span class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့်
                                 အကြောင်းအရင်းဖော်ပြချက်)</span></label>
                         <input type="file" class="form-control mt-1" name="coverLetter" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Construction Permit </span><span class="mm">
+                        <label for=""><span class="en">Construction Permit </span><span class="mm">
                                 တည်ဆောက်ခွင့်ပြုချက် ရရှိသည့် အထောက်အထား စာရွက်စာတမ်းမျာ</span></label>
                         <input type="file" class="form-control mt-1" name="permitAtt" required>
-                        <small style="color:red;"><span class="eng">(Construction permit obtained by the relevant
+                        <small style="color:red;"><span class="en">(Construction permit obtained by the relevant
                                 government department or government organization)</span><span class="mm">(သက်ဆိုင်ရာ
                                 အစိုးရဌာန သို့မဟုတ် အစိုးရအဖွဲ့အစည်းထံမှ တည်ဆောက်ခွင့်ပြုချက် )</span></small>
                     </div>
@@ -152,7 +152,7 @@
 
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Board Of Director Resolution </span><span
+                        <label for=""><span class="en">Board Of Director Resolution </span><span
                                 class="mm"> ဒါရိုက်တာအဖွဲအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>

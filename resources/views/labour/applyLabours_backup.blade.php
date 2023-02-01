@@ -8,25 +8,25 @@
     <div id="headers-section" class="mx-auto" style="width: 90%;">
         <div class="d-flex justify-content-between">
             <h4 class="text-secondary fw-bold">
-                <span class="eng">Apply New Employees</span>
+                <span class="en">Apply New Employees</span>
                 <span class="mm">အလုပ်သမားအသစ် လျှောက်ထားခြင်း</span>
             </h4>
             <p class="fw-bold">BO16</p>
         </div>
         {{-- Backend Modify - * Add dynamic value to '12' --}}
-        {{-- <p><span class="eng">{{$details->count()}} Employees Left to apply</span><span class="mm">လျှောက်ထားရန် ဝန်ထမ်း {{$details->count()}} ဦး ကျန်ပါသည်။</span></p> --}}
+        {{-- <p><span class="en">{{$details->count()}} Employees Left to apply</span><span class="mm">လျှောက်ထားရန် ဝန်ထမ်း {{$details->count()}} ဦး ကျန်ပါသည်။</span></p> --}}
 
         <p class="my-5 ">
             <span class="mm">သို့</span>
-            <span class="eng">To </span>
+            <span class="en">To </span>
 
             <strong> <br /><br /> &nbsp; &nbsp; &nbsp; &nbsp;
                 <span class="mm "> ဥက္ကဋ္ဌ</span>
-                <span class="eng">Chairman </span>
+                <span class="en">Chairman </span>
 
                 <br /> &nbsp; &nbsp; &nbsp; &nbsp;
 
-                <span class="eng"> Myanmar Investment Commission</span>
+                <span class="en"> Myanmar Investment Commission</span>
                 <span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
             </strong>
         </p>
@@ -34,7 +34,7 @@
             <span class="eng mr-5">Subject:</span>
             <span class="mm mr-5">အကြောင်းအရာ။</span>
 
-            <span class="eng"><b>Applying for permission to appoint foreign experts</b></span>
+            <span class="en"><b>Applying for permission to appoint foreign experts</b></span>
             <span class="mm"><b> နိုင်ငံခြားသားကျွမ်းကျင်သူ ခန့်အပ်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>
         </p>
         {{-- <p class="mt-3 fst-italic eng">We hereby apply for a work permit for foregin employee(s)under Section 51 of the Myanmar Investment Law and Myanmar Investment Rule 206 and/or notify of foregin employee(s) to the Myanmar Investment Comission(MIC):</p>
@@ -44,7 +44,7 @@
     <div id="headers-section" class="mx-auto mt-4 bg-light p-3" style="width: 90%">
         <div>
             <p class="mb-1 fw-bold text-secondary">
-                <span class="eng">Has the Quarterly Report for the last quarter already been submitted ?</span>
+                <span class="en">Has the Quarterly Report for the last quarter already been submitted ?</span>
                 <span class="mm">နောက်ဆုံးသုံးလပတ် အစီရင်ခံစာ တင်ပြထားခြင်း ရှိ/မရှိ။</span>
             </p>
 
@@ -80,13 +80,13 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဥ်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဥ်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Name</span><span class="mm">နာမည်</span>
+                    <th scope="col" style="width: 30%;"><span class="en">Name</span><span class="mm">နာမည်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Passport No.</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Passport No.</span><span
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
-                    <th scope="col" style="width: 20%;"><span class="eng">Nationality</span><span
+                    <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
                     <th scope="col"></th>
                 </tr>

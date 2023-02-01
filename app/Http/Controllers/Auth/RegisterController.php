@@ -42,7 +42,7 @@ class RegisterController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('guest');
+        // $this->middleware('guest');
     }
 
     /**
@@ -78,7 +78,7 @@ class RegisterController extends Controller
 
     public function reloadCaptcha()
     {
-        return response()->json(['captcha' => captcha_img()]);
+        return captcha_img();
     }
 
     /**

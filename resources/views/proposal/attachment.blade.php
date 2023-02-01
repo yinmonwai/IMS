@@ -2,7 +2,7 @@
     <div class="container">
         <h3 class="text-center">
             <span class="mm">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</span>
-            <span class="eng">Attachments</span>
+            <span class="en">Attachments</span>
         </h3>
     </div>
 
@@ -11,7 +11,7 @@
             <fieldset class="form-group">
                 <label><span class="mm">MIC ထောက်ခံချက် <span class="text-danger"
                             style="font-size: 13px;">(*ယခင်ကပါမစ်ပြင်ဆင်ခဲ့သောစာရွက်စာတမ်းများကိုပါပူးတွဲတင်ပြရန်)</span>
-                    </span><span class="eng">MIC Permit Attach <strong
+                    </span><span class="en">MIC Permit Attach <strong
                             class="text-danger">(*Including Previous Permit Amend Attach)</strong>
                     </span></label>
                 <input type="file" class="form-control mt-2" name="MICPermitAttach"
@@ -20,7 +20,7 @@
         </div>
         <div class="col-6 form-group ">
             <fieldset class="form-group">
-                <label><span class="mm">ကုမ္ပဏီလိုဂို </span><span class="eng">Company Logo
+                <label><span class="mm">ကုမ္ပဏီလိုဂို </span><span class="en">Company Logo
                     </span></label>
                 <input type="file" accept="image/*" class="form-control mt-2" name="comLogo">
             </fieldset>
@@ -28,14 +28,14 @@
         <div class="col-6 form-group mt-2">
             <fieldset class="form-group">
                 <label><span class="mm">ဆုံးဖြတ်ချက်စာရွက်စာတမ်း</span><span
-                        class="eng">Decision Attach </span></label>
+                        class="en">Decision Attach </span></label>
                 <input type="file" class="form-control mt-2" name="decisionAttach"
                     accept="application/pdf">
             </fieldset>
         </div>
         <div class="col-6 form-group mt-2">
             <fieldset class="form-group">
-                <label><span class="mm">မြေငှားစာချုပ် </span><span class="eng">Land Lease
+                <label><span class="mm">မြေငှားစာချုပ် </span><span class="en">Land Lease
                         Agreement </span></label>
                 <input type="file" accept="application/pdf" class="form-control mt-2"
                     name="leaseAttach">
@@ -44,7 +44,7 @@
         <div class="col-6 form-group mt-2">
             <fieldset class="form-group">
                 <label><span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား </span><span
-                        class="eng">Evidence of Owner of Land</span></label>
+                        class="en">Evidence of Owner of Land</span></label>
                 <input type="file" accept="application/pdf" class="form-control mt-2"
                     name="landOwnerEvidence">
             </fieldset>
@@ -52,7 +52,7 @@
         <div class="col-6 form-group mt-2">
             <fieldset class="form-group">
                 <label><span class="mm">ကော်မရှင်ခွင့်ပြုခဲ့သည့် မူလအဆိုပြုချက်ပါ
-                        စက်ပစ္စည်းစာရင်း</span><span class="eng">Proposal Machine</span></label>
+                        စက်ပစ္စည်းစာရင်း</span><span class="en">Proposal Machine</span></label>
                 <input type="file" accept="application/pdf" class="form-control mt-2"
                     name="proposalMachine">
             </fieldset>
@@ -60,7 +60,7 @@
         <div class="col-6 form-group mt-2">
             <fieldset class="form-group">
                 <label><span class="mm">ကော်မရှင်ခွင့်ပြုခဲ့သည့်
-                        နောက်ဆုံးစက်ပစ္စည်းစာရင်း</span><span class="eng">Updated proposal
+                        နောက်ဆုံးစက်ပစ္စည်းစာရင်း</span><span class="en">Updated proposal
                         machine</span></label>
                 <input type="file" accept="application/pdf" class="form-control mt-2"
                     name="updatedMachine">
@@ -75,7 +75,7 @@
                     <fieldset class="form-group">
                         <label>
                             <span class="mm">{{ $attch->nameMM }}</span>
-                            <span class="eng">{{ $attch->name }}</span>
+                            <span class="en">{{ $attch->name }}</span>
                         </label>
                         <input type="file" accept="application/pdf" class="form-control mt-2"
                             name="{{ $attch->tag_name }}">
@@ -90,7 +90,7 @@
             <h6 class="fw-bold mb-3">
                 <span class="mm">သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊
                     လိုင်စင်များ</span>
-                <span class="eng">Licenses/permit issued by relevant ministries</span>
+                <span class="en">Licenses/permit issued by relevant ministries</span>
             </h6>
             <div>
                 <button id="dynamic-attach-add-more-btn" type="button" class="btn btn-outline-green"
@@ -106,7 +106,7 @@
         <div class="attach-section">
             <h6 class="fw-bold mb-3">
                 <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ စာချုပ်များ</span>
-                <span class="eng">Agreements concerning with Investment Project</span>
+                <span class="en">Agreements concerning with Investment Project</span>
             </h6>
             {{-- att 5 start --}}
             <div class="row profile-attach">
@@ -115,7 +115,7 @@
                         <fieldset class="form-group">
                             <label>
                                 <span class="mm">{{ $attchOne->nameMM }}</span>
-                                <span class="eng">{{ $attchOne->name }}</span>
+                                <span class="en">{{ $attchOne->name }}</span>
                             </label>
                             <input type="file" accept="application/pdf" class="form-control mt-2"
                                 name="{{ $attchOne->tag_name }}">
@@ -128,7 +128,7 @@
             <div class="attach-section">
                 <h6 class="fw-bold mb-3">
                     <span class="mm">အခြားစာချုပ်များ</span>
-                    <span class="eng">Other Contracts</span>
+                    <span class="en">Other Contracts</span>
                 </h6>
                 <div>
                     <button id="dynamic-attach-add-more-btn" type="button"
@@ -144,7 +144,7 @@
         <div class="attach-section">
             <h6 class="fw-bold mb-3">
                 <span class="mm">အခြားဖိုင်တွဲများ</span>
-                <span class="eng">Other Attachments</span>
+                <span class="en">Other Attachments</span>
             </h6>
             <div>
                 <button id="dynamic-attach-add-more-btn" type="button"
@@ -163,7 +163,7 @@
                     <div class="row mt-3">
                         <div class="col-md-9">
                             <label for="">
-                                <span class="eng">{{ $val->profile_attach_description->name }}</span>
+                                <span class="en">{{ $val->profile_attach_description->name }}</span>
                                 <span class="mm">{{ $val->profile_attach_description->nameMM }}</span>
                             </label>
                         </div>
@@ -186,7 +186,7 @@
                         <span class="mm">
                             သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
                         </span>
-                        <span class="eng">
+                        <span class="en">
                             Licenses/permit issued by relevant ministries
                         </span>
                     </p>
@@ -215,7 +215,7 @@
                 <div class="row contract mt-4 mb-3">
                     <p class="fw-bold m-0">
                         <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
-                        <span class="eng">Other Agreements concerning with Investment
+                        <span class="en">Other Agreements concerning with Investment
                             Project</span>
                     </p>
                     @foreach ($additional_contract_attaches as $val)
@@ -245,7 +245,7 @@
                 <div class="row other mt-4 mb-3">
                     <p class="fw-bold m-0">
                         <span class="mm">အခြားဖိုင်တွဲများ</span>
-                        <span class="eng">Other Attachments</span>
+                        <span class="en">Other Attachments</span>
                     </p>
                     @foreach ($additional_other_attaches as $val)
                         @if ($val->group == 'other')

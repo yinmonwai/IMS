@@ -218,7 +218,7 @@
                                 <a href="{{ URL::to($val->InvoiceAttach) }}" class="btn btn-outline-green">View</a>
                             </div>
                             <div class="col">
-                                <p><span class="eng">Sale Contract</span><span class="mm">အရောင်းစာချုပ်</span></p>
+                                <p><span class="en">Sale Contract</span><span class="mm">အရောင်းစာချုပ်</span></p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($val->SaleContractAttach) }}" class="btn btn-outline-green">View</a>

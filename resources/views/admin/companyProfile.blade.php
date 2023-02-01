@@ -881,11 +881,11 @@
 
                             <div class="row mt-3">
                                 <h5> <span class="mm">ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှု</span> <span
-                                        class="eng">Capital Contribution</span> </h5>
+                                        class="en">Capital Contribution</span> </h5>
                                 <div class="col-4 ">
                                     <fieldset class="form-group">
                                         <label><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ(ဒေါ်လာသန်း)
-                                            </span><span class="eng">Total Approved Investment Amount <br> (USD in
+                                            </span><span class="en">Total Approved Investment Amount <br> (USD in
                                                 million)</span>
                                         </label>
                                         <input type="number" class="form-control mt-2" id="contributionUSD"
@@ -896,7 +896,7 @@
                                 <div class="col-4 ">
                                     <fieldset class="form-group">
                                         <label><span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ (ကျပ်သန်း)
-                                            </span><span class="eng">Total Approved Investment Amount <br>(MMK in
+                                            </span><span class="en">Total Approved Investment Amount <br>(MMK in
                                                 million)</span>
                                         </label>
                                         <input type="number" class="form-control mt-2" id="contributionMMK"
@@ -907,7 +907,7 @@
                                 <div class="col-4 ">
                                     <fieldset class="form-group">
                                         <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (ဒေါ်လာသန်း)
-                                            </span><span class="eng">Foreign Capital Amount <br>(USD in million)</span>
+                                            </span><span class="en">Foreign Capital Amount <br>(USD in million)</span>
                                         </label>
                                         <input type="number" class="form-control mt-2" id="" min="0"
                                             name="ForeignCapitalAmount"
@@ -920,7 +920,7 @@
                                 <div class="col-6 ">
                                     <fieldset class="form-group">
                                         <label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ
-                                            </span><span class="eng">Total Investment Amount</span>
+                                            </span><span class="en">Total Investment Amount</span>
                                         </label>
 
                                         <input type="number" class="form-control mt-2" min="0"
@@ -930,7 +930,7 @@
                                 </div>
                                 <div class="col-6">
                                     <label><span class="mm">ငွေကြေးပုံစံ
-                                        </span><span class="eng">Currency</span>
+                                        </span><span class="en">Currency</span>
                                     </label>
 
                                     <select class="form-control mt-2 capitalCurrency" name="currencyCapital" disabled>
@@ -946,7 +946,7 @@
                             <div class="row mt-3">
                                 <div class="col-md-12">
                                     <h6> <b> <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယား </span> <span
-                                                class="eng">Detail list of Capital to be contributed (Cash) </span> </b>
+                                                class="en">Detail list of Capital to be contributed (Cash) </span> </b>
                                     </h6>
                                     <table class="table table-bordered text-center mt-3">
                                         <thead>
@@ -956,28 +956,28 @@
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
                                                     <span class="mm">ပြည်တွင်း ငွေကြေးထည့်ဝင်မှု</span> <span
-                                                        class="eng">Local Capital </span>
+                                                        class="en">Local Capital </span>
                                                 </th>
                                                 <th rowspan="1" colspan="1" style="width: 40%">
                                                     <span class="mm">ပြည်ပ ငွေကြေးထည့်ဝင်မှု</span> <span
-                                                        class="eng">Foreign Capital</span>
+                                                        class="en">Foreign Capital</span>
                                                 </th>
 
                                             </tr>
                                             <tr>
                                                 <th colspan="1">
                                                     <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span
-                                                        class="eng">Amount (In Millions)</span>
+                                                        class="en">Amount (In Millions)</span>
                                                 </th>
                                                 <th colspan="1">
                                                     <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span
-                                                        class="eng">Amount (In Millions)</span>
+                                                        class="en">Amount (In Millions)</span>
                                                 </th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td> <span class="mm">ငွေသား </span> <span class="eng">Cash</span>
+                                                <td> <span class="mm">ငွေသား </span> <span class="en">Cash</span>
                                                 </td>
                                                 <td class="d-flex">
                                                     <input type="number" name="cashLocal" class="form-control me-2"
@@ -1009,7 +1009,7 @@
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td> <span class="mm">ချေးငွေ</span> <span class="eng">Loan</span>
+                                                <td> <span class="mm">ချေးငွေ</span> <span class="en">Loan</span>
                                                 </td>
                                                 <td class="d-flex">
                                                     <input type="number" name="loanLocal" class="form-control me-2"
@@ -1054,23 +1054,23 @@
                                             <tr>
                                                 <th style="width: 20%">
                                                     <span class="mm">အမျိုးအစား</span> <span
-                                                        class="eng">Categories</span>
+                                                        class="en">Categories</span>
                                                 </th>
                                                 <th style="width: 25%">
                                                     <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
-                                                        class="eng">Total Amount in Myanmar Kyat</span>
+                                                        class="en">Total Amount in Myanmar Kyat</span>
                                                 </th>
                                                 <th style="width: 25%">
                                                     <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
-                                                        class="eng">Total USD Amount</span>
+                                                        class="en">Total USD Amount</span>
                                                 </th>
                                                 <th style="width: 25%">
-                                                    <span class="mm">စုစုပေါင်းပမာဏ</span> <span class="eng">Total
+                                                    <span class="mm">စုစုပေါင်းပမာဏ</span> <span class="en">Total
                                                         Amount</span>
                                                 </th>
                                                 <th style="width: 5%">
                                                     <span class="mm">ငွေကြေးပုံစံ</span> <span
-                                                        class="eng">Currency</span>
+                                                        class="en">Currency</span>
                                                 </th>
                                             </tr>
                                         </thead>
@@ -2223,7 +2223,7 @@
                                         <div class="row mt-3">
                                             <div class="col-md-9">
                                                 <label for="">
-                                                    {{-- <span class="eng">{{$val->attach_description->nameMM}}</span> --}}
+                                                    {{-- <span class="en">{{$val->attach_description->nameMM}}</span> --}}
                                                     {{-- <span class="mm">{{$val->attach_description->nameMM}}</span> --}}
                                                 </label>
                                             </div>
@@ -2324,7 +2324,7 @@
 
                         </table>
                         <br>
-                        <label class="text-secondary"><span class="eng">Local
+                        <label class="text-secondary"><span class="en">Local
                                 Purchase</span>ပြည်တွင်းဝယ်ယူမှု</span></label><br>
                         <table class="table table-bordered hover cell-border data-table text-center" id="myTable3"
                             width="100%">
@@ -2371,9 +2371,9 @@
                     <div id="raw" class="tabcontent">
                         <p class="text-danger my-2 text-center">** ယခုလက်ရှိ အဆိုပြုချက်ပါ ကုန်ကြမ်းပစ္စည်းစာရင်းအား
                             ထည့်သွင်းရပါမည်။</p>
-                        <label style="font-weight: bold;"><span class="eng">Detail Value of Raw
+                        <label style="font-weight: bold;"><span class="en">Detail Value of Raw
                                 Materials</span>ကုန်ကြမ်းပစ္စည်းများ၏ အသေးစိတ်စာရင်း</span></label><br>
-                        <label class="text-secondary"><span class="eng">Foreign
+                        <label class="text-secondary"><span class="en">Foreign
                                 Purchase</span>ပြည်ပဝယ်ယူမှု</span></label><br>
 
                         <table class="table table-bordered display hover cell-border data-table text-center"
@@ -2751,7 +2751,7 @@
                     <div class="row mt-2">
                         <div class="col-md-12">
                             <label class="modallabel">
-                                <span class="eng">Product Name</span> ထုတ်ကုန်ပစ္စည်း </span>
+                                <span class="en">Product Name</span> ထုတ်ကုန်ပစ္စည်း </span>
                             </label>
                             <input type="text" class="form-control Pdescription" name="Pdescription" required>
                         </div>

@@ -52,9 +52,9 @@
         <div>
             <div class="row">
                 <div class="col-6">
-                    <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -64,7 +64,7 @@
             </div>
 
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Apply reinvestment amount</b></span>
+                <span class="en"><b>Apply reinvestment amount</b></span>
                 <span class="mm"><b>ပြန်လည်ရင်းနှီးမြှုပ်နှံခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
             </p>
         </div>
@@ -73,14 +73,14 @@
             <div class="my-5 tabcontent">
                 <div class="row">
                     <div class="col-6">
-                        <label><span class="eng">Budget Year</span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့်
+                        <label><span class="en">Budget Year</span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့်
                                 ဘဏ္ဍာနှစ်</span></label>
                         <input type="text" name="budgetYear" class="form-control budgetYear mt-1"
                             placeholder="၂၀၁၈-၂၀၁၉" required="">
                         <small class="text-danger">ဥပမာ။ ၂၀၁၈-၂၀၁၉</small>
                     </div>
                     <div class="col-6">
-                        <label><span class="eng">Reinvestment Budget Year</span><span
+                        <label><span class="en">Reinvestment Budget Year</span><span
                                 class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့် ဘဏ္ဍာနှစ်</span></label>
                         <input type="text" name="reinvestYear" class="form-control reinvestYear mt-1"
                             placeholder="၂၀၁၈-၂၀၂၀" required="">
@@ -89,17 +89,17 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-4">
-                        <label><span class="eng">Reinvestment Period(From)</span><span
+                        <label><span class="en">Reinvestment Period(From)</span><span
                                 class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့် ဘဏ္ဍာနှစ်(မှ)</span></label>
                         <input type="date" name="fromDate" class="form-control fromDate mt-1" required="">
                     </div>
                     <div class="col-4">
-                        <label><span class="eng">Reinvestment Period(To)</span><span
+                        <label><span class="en">Reinvestment Period(To)</span><span
                                 class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့် ဘဏ္ဍာနှစ်(အထိ)</span></label>
                         <input type="date" name="toDate" class="form-control toDate mt-1" required="">
                     </div>
                     <div class="col-4">
-                        <label><span class="eng">Reinvestment Profit</span><span
+                        <label><span class="en">Reinvestment Profit</span><span
                                 class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့် အမြတ်ငွေ</span></label>
                         <input type="number" name="profit" class="form-control profit mt-1" min="0" step="0.01" required="">
                     </div>
@@ -118,40 +118,40 @@
                         <label class="form-check-label" for="taxNo"> No </label>
                     </div>
                 </div>
-                <h5 class="my-4"><span class="eng">Attachment</span><span
+                <h5 class="my-4"><span class="en">Attachment</span><span
                         class="mm">လိုအပ်သောဖိုင်များတွဲရန်</span></h5>
                 <div class="row mt-4">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Cover letter (Completely written application
+                        <label for=""><span class="en">Cover letter (Completely written application
                                 )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြန်လည်ရင်းနှီးမြှုပ်နှံလိုသော အကြောင်းအရာအား
                                 တင်ပြရန်)</span></label>
                         <input type="file" class="form-control mt-1" name="coverLetter" accept="application/pdf" required="">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Audit Report</span><span
+                        <label for=""><span class="en">Audit Report</span><span
                                 class="mm">အမြတ်ရရှိခဲ့သည့်နှစ်၏ အစီရင်ခံစာ</span></label>
                         <input type="file" class="form-control mt-1" name="auditReport" accept="application/pdf" required="">
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Evidence of yearly tax incentive report</span><span
+                        <label for=""><span class="en">Evidence of yearly tax incentive report</span><span
                                 class="mm">နှစ်အလိုက်အခွန်ကင်းရှင်းကြောင်း အထောက်အထား </span></label>
                         <input type="file" class="form-control mt-1" name="taxincentive" accept="application/pdf" required="">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Evidence of profit report (If any)</span><span
+                        <label for=""><span class="en">Evidence of profit report (If any)</span><span
                                 class="mm">အမြတ်ငွေရရှိခြင်းအတွက် ရှင်းလင်းချက်ဇယား (လိုအပ်ပါက)</span></label>
                         <input type="file" class="form-control mt-1" name="evidenceOfinv" accept="application/pdf" required="">
                     </div>
                 </div>
                 <div class="row mt-3 d-none" id="taxExemptDiv">
                     <div class="col-md-6">
-                        <label for=""><span class="eng"> Form 6 </span><span
+                        <label for=""><span class="en"> Form 6 </span><span
                                 class="mm">လျှောက်ထားလွှာပုံစံ(၆) </span></label>
                         <input type="file" class="form-control mt-1" name="form6Att" id="form6Attach"
                             accept="application/pdf">
-                        <small><span style="color:red;"><span class="eng">(eg Form6 according to investment law
+                        <small><span style="color:red;"><span class="en">(eg Form6 according to investment law
                                     78(a))</span><span class="mm">လျှောက်ထားလွှာပုံစံ(၆)
                                     (မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှု ဥပဒေပုဒ်မ ၇၈(က)အရ ဝင်ငွေခွန်ကင်းလွတ် သို့မဟုတ်
                                     သက်သာခွင့် တင်ပြလျှောက်ထားမည်ဆိုပါက)</span></span></small>

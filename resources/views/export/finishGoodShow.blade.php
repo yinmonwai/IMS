@@ -169,7 +169,7 @@
                     </div>
                     <div class="row p-2 bg-light my-2 {{ $item_data->Reason == null ? 'd-none' : '' }}">
                         <div class="col">
-                            <span class="text-primary"><span class="eng">Reason</span><span
+                            <span class="text-primary"><span class="en">Reason</span><span
                                     class="mm">အကြောင်းအရာ</span> - {{ $item_data->Reason }}</span>
                         </div>
                     </div>

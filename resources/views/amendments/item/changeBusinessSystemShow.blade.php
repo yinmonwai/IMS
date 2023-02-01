@@ -35,9 +35,9 @@
 
             <table class="table table-bordered m-2 text-center">
                 <thead>
-                    <th><span class="eng">Original Business System</span><span
+                    <th><span class="en">Original Business System</span><span
                             class="mm">မူလလုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></th>
-                    <th><span class="eng">Amend Business System</span><span class="mm">ယခုပြင်ဆင်မည့်
+                    <th><span class="en">Amend Business System</span><span class="mm">ယခုပြင်ဆင်မည့်
                             လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></th>
                 </thead>
                 <tbody>
@@ -49,7 +49,7 @@
             </table>
             <br>
             <div class="mx-2">
-                <h4 class="mb-4"><span class="eng">Attachments</span><span class="mm">ဖိုင်တွဲများ</span></h4>
+                <h4 class="mb-4"><span class="en">Attachments</span><span class="mm">ဖိုင်တွဲများ</span></h4>
                 @foreach ($attaches as $attach)
                     <div class="row">
                         <div class="col">

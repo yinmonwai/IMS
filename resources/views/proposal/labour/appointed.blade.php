@@ -4,7 +4,7 @@
             <div class="modal-header text-white" style="background-color: #00ab46;">
                 <h4 id="exampleModalLabel" class="modal-title">
                     <i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">ဝန်ထမ်းအချက်အလက်</span><span
-                        class="eng"> Employee Information </span>
+                        class="en"> Employee Information </span>
 
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -16,7 +16,7 @@
                 <div class="form-group col-md-12">
                     <div class="col-md-12">
                         <label class="modallabel">
-                            <span class="eng">Positions</span> <span class="mm">ရာထူး </span>
+                            <span class="en">Positions</span> <span class="mm">ရာထူး </span>
                         </label>
                         <select id="employeeposition" class="form-control position" name="position">
                             <option value="">---select---</option>
@@ -29,21 +29,21 @@
 
                 <div class="form-group">
                     <div class="col-md-12 mt-3">
-                        <b><span class="mm">မြန်မာနိုင်ငံသား</span><span class="eng">Myanmar
+                        <b><span class="mm">မြန်မာနိုင်ငံသား</span><span class="en">Myanmar
                                 citizens</span></b>
                     </div>
                 </div>
 
                 <div class="form-group col-md-3 mt-1">
                     <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
-                        <span class="eng">MIC Approved Quantity</span> </label>
+                        <span class="en">MIC Approved Quantity</span> </label>
                     <input type="number" placeholder="0" class="form-control mmQty" name="mmQty" min="0">
                 </div>
                 <div class="col-md-3 form-group">
                     <div class="row">
                         <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">တိုးမြှင့်အရေအတွက်
                             </span>
-                            <span class="eng">Increased Employees </span></label>
+                            <span class="en">Increased Employees </span></label>
 
                         <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
                             <input type="number" placeholder="0" class="form-control mmIncList" name="mmIncreaseList"
@@ -56,7 +56,7 @@
                     <div class="row">
                         <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">လစာနှုန်း
                                 ထား (MMK) </span>
-                            <span class="eng">Rate of Salary (MMK)</span></label>
+                            <span class="en">Rate of Salary (MMK)</span></label>
 
                         <div class="col-md-3 mt-1" style="padding-right:0;padding-left:0;">
                             <select class="form-control mmCurrency" name="mmCurrency" disabled>
@@ -73,7 +73,7 @@
                     <div class="row">
                         <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">ခန့်ထားပြီး
                             </span>
-                            <span class="eng">Appointed Employees </span></label>
+                            <span class="en">Appointed Employees </span></label>
 
                         <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
                             <input type="number" placeholder="0" class="form-control mmPermitList" name="mmPermitList"
@@ -85,13 +85,13 @@
                 <div class="form-group mt-3">
                     <div class="col-md-12">
                         <b>
-                            <span class="mm">နိုင်ငံခြားသား</span><span class="eng">Foreigner</span>
+                            <span class="mm">နိုင်ငံခြားသား</span><span class="en">Foreigner</span>
                         </b>
                     </div>
                 </div>
                 <div class="form-group col-md-3 mt-1">
                     <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
-                        <span class="eng">MIC Approved Quantity </span> </label>
+                        <span class="en">MIC Approved Quantity </span> </label>
                     <input type="number" placeholder="0" class="form-control forQty" name="forQty" min="0">
                 </div>
                 <div class="col-md-3 form-group">
@@ -99,7 +99,7 @@
                         <label class="modallabel col-md-12" style="padding:0px;"><span
                                 class="mm">တိုးမြှင့်အရေအတွက်
                             </span>
-                            <span class="eng">Increased Employees </span></label>
+                            <span class="en">Increased Employees </span></label>
 
                         <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
                             <input type="number" placeholder="0" class="form-control forIncList"
@@ -111,7 +111,7 @@
                     <div class="row">
                         <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">လစာနှုန်း
                                 ထား (USD) </span>
-                            <span class="eng">Rate of Salary (USD)</span> </label>
+                            <span class="en">Rate of Salary (USD)</span> </label>
 
                         <div class="col-md-3" style="padding-right:0;padding-left:0;">
                             <select class="form-control forCurrency" name="forCurrency" disabled>
@@ -128,7 +128,7 @@
                     <div class="row">
                         <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">ခန့်ထားပြီး
                             </span>
-                            <span class="eng">Appointed Employees </span></label>
+                            <span class="en">Appointed Employees </span></label>
                         <div class="col-md-12 mt-1" style="padding-left:3px;padding-right:0px;">
                             <input type="number" placeholder="0" class="form-control forPermitList"
                                 name="forPermitList" min="0">

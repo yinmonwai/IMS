@@ -226,16 +226,16 @@
             <ul class="navbar-nav" style="font-weight: bold; text-transform: uppercase;">
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('home') }}" style="color: white;"><span
-                            class="mm">မူလစာမျက်နှာ</span><span class="eng">Home</span></a>
+                            class="mm">မူလစာမျက်နှာ</span><span class="en">Home</span></a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('profile') }}" style="color: white;"><span
-                            class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="eng">Profile</span></a>
+                            class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">Profile</span></a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('proposal') }}" style="color: white;"><span
                             class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်ခွင့်ပြုမိန့် လျှောက်ထားခြင်း
-                            (လျှောက်ထားလွှာပုံစံ-၂)</span><span class="eng">Proposal Form</span></a>
+                            (လျှောက်ထားလွှာပုံစံ-၂)</span><span class="en">Proposal Form</span></a>
                 </li>
 
             </ul>

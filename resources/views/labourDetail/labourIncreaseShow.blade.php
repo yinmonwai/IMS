@@ -132,13 +132,13 @@
                         <thead>
                             <tr>
                             <tr>
-                                <th class="eng">No</th>
+                                <th class="en">No</th>
                                 <th class="mm">စဉ်</th>
-                                <th class="eng">Position</th>
+                                <th class="en">Position</th>
                                 <th class="mm">ရာထူး</th>
-                                <th class="eng">Local / Foreign</th>
+                                <th class="en">Local / Foreign</th>
                                 <th class="mm">ပြည်တွင်း / ပြည်ပ</th>
-                                <th class="eng">Total</th>
+                                <th class="en">Total</th>
                                 <th class="mm">စုစုပေါင်း</th>
                             </tr>
                             </tr>

@@ -94,7 +94,7 @@
                         @if ($saleRatioAmend->checkCV == 1)
                             <div class="row mt-3 ms-5">
                                 <label for=""><span class="mm">လျှောက်ထားသည့်စာ
-                                        (အသေးစိတ်အကြောင်းအရာဖော်ပြထားသည့်)</span><span class="eng">Cover letter (describe
+                                        (အသေးစိတ်အကြောင်းအရာဖော်ပြထားသည့်)</span><span class="en">Cover letter (describe
                                         the specific reasons)</span></label>
                                 <div class="col-md-6">
                                     <input type="file" class="form-control mt-1" name="CVAttach" required>
@@ -108,7 +108,7 @@
                         @if ($saleRatioAmend->checkBOD == 1)
                             <div class="row mt-3 ms-5">
                                 <label for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း)</span><span
-                                        class="eng">Board of Directors’ Resolution (Original)</span></label>
+                                        class="en">Board of Directors’ Resolution (Original)</span></label>
                                 <div class="col-md-6 ">
                                     <input type="file" class="form-control mt-1" name="bod" required>
                                 </div>
@@ -122,12 +122,12 @@
                             <div class="row mt-3 ms-5">
                                 <label for=""><span
                                         class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာမည့်ကာလမူလနှင့်ပြင်ဆင်ချက်ဇယား
-                                    </span><span class="eng">Original and revised plan of Foreign Capital Brought In
+                                    </span><span class="en">Original and revised plan of Foreign Capital Brought In
                                     </span></label>
                                 <div class="col-md-6">
                                     <input type="file" class="form-control mt-1" name="foreignInvestAtt" required>
                                     <small style="color: red;"><span class="mm">(အချိန်ကာလဖော်ပြရန်)</span><span
-                                            class="eng">(with time period)</span></small>
+                                            class="en">(with time period)</span></small>
                                 </div>
                                 <div class="col-md-2">
                                     <a href="{{ URL::to($saleRatioAmend->CapitalBroughtAtt) }}"

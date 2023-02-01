@@ -55,7 +55,7 @@
     <section class="py-3">
         <div class="container-fluid mb-5">
             <div class="container">
-                <h4 class="ms-3"><span class="eng">Applicable Forms</span><span
+                <h4 class="ms-3"><span class="en">Applicable Forms</span><span
                         class="mm">လျှောက်ထားနိုင်သည့်လျှောက်လွှာများ</span></h4>
                 @if (session('payment_fail'))
                     <div class="alert alert-danger alert-dismissible fade show mt-4" role="alert">
@@ -71,7 +71,7 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#investment-capital">
-                            <span class="eng">Investment Capital</span>
+                            <span class="en">Investment Capital</span>
                             <span class="mm">ရင်းနှီးမြှုပ်နှံမှု ငွေကြေးအရင်းအနှီး</span>
                         </button>
                     </h2>
@@ -85,15 +85,15 @@
                                             <table class="table table-bordered border-success text-center">
                                                 <thead>
                                                     <tr>
-                                                        <th><span class="eng">Form No</span> <span
+                                                        <th><span class="en">Form No</span> <span
                                                                 class="mm">လျှောက်လွှာနံပါတ်</span> </th>
-                                                        <th><span class="eng">Information</span> <span
+                                                        <th><span class="en">Information</span> <span
                                                                 class="mm">အကြောင်းအရာ</span> </th>
-                                                        <th><span class="eng">Service Fees</span> <span
+                                                        <th><span class="en">Service Fees</span> <span
                                                                 class="mm">ဝန်ဆောင်ခ</span> </th>
-                                                        <th><span class="eng">Penalty Fees</span> <span
+                                                        <th><span class="en">Penalty Fees</span> <span
                                                                 class="mm">ဒဏ်ကြေး</span> </th>
-                                                        <th><span class="eng">Action</span> <span
+                                                        <th><span class="en">Action</span> <span
                                                                 class="mm">လုပ်ဆောင်ချက်</span> </th>
                                                     </tr>
                                                 </thead>
@@ -103,12 +103,12 @@
                                                             <td>{{ $item['formNo'] }}</td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
-                                                                <span class="eng">{{ $item['name'] }}</span>
+                                                                <span class="en">{{ $item['name'] }}</span>
                                                             </td>
                                                             <td>
                                                                 @if ($item['Fee'])
                                                                     <span class="mm">{{ $item['mmFee'] }} ကျပ်</span>
-                                                                    <span class="eng">{{ $item['Fee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['Fee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -117,7 +117,7 @@
                                                                 @if ($item['lateFee'])
                                                                     <span class="mm">{{ $item['mmlateFee'] }}
                                                                         ကျပ်</span>
-                                                                    <span class="eng">{{ $item['lateFee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['lateFee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -154,7 +154,7 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#business-operation">
-                            <span class="eng">Business Operation</span>
+                            <span class="en">Business Operation</span>
                             <span class="mm">စီးပွားရေးဆိုင်ရာ ပြုပြင်ခြင်း</span>
                         </button>
                     </h2>
@@ -168,15 +168,15 @@
                                             <table class="table table-bordered border-success text-center">
                                                 <thead>
                                                     <tr>
-                                                        <th><span class="eng">Form Name</span> <span
+                                                        <th><span class="en">Form Name</span> <span
                                                                 class="mm">လျှောက်လွှာအမည်</span> </th>
-                                                        <th><span class="eng">Information</span> <span
+                                                        <th><span class="en">Information</span> <span
                                                                 class="mm">အကြောင်းအရာ</span> </th>
-                                                        <th><span class="eng">Service Fees</span> <span
+                                                        <th><span class="en">Service Fees</span> <span
                                                                 class="mm">ဝန်ဆောင်ခ</span> </th>
-                                                        <th><span class="eng">Penalty Fees</span> <span
+                                                        <th><span class="en">Penalty Fees</span> <span
                                                                 class="mm">ဒဏ်ကြေး</span> </th>
-                                                        <th><span class="eng">Action</span> <span
+                                                        <th><span class="en">Action</span> <span
                                                                 class="mm">လုပ်ဆောင်ချက်</span> </th>
                                                     </tr>
                                                 </thead>
@@ -186,12 +186,12 @@
                                                             <td>{{ $item['formNo'] }}</td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
-                                                                <span class="eng">{{ $item['name'] }}</span>
+                                                                <span class="en">{{ $item['name'] }}</span>
                                                             </td>
                                                             <td>
                                                                 @if ($item['Fee'])
                                                                     <span class="mm">{{ $item['mmFee'] }} ကျပ်</span>
-                                                                    <span class="eng">{{ $item['Fee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['Fee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -200,7 +200,7 @@
                                                                 @if ($item['lateFee'])
                                                                     <span class="mm">{{ $item['mmlateFee'] }}
                                                                         ကျပ်</span>
-                                                                    <span class="eng">{{ $item['lateFee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['lateFee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -236,7 +236,7 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#investment-amendment">
-                            <span class="eng">Investment Amendment</span>
+                            <span class="en">Investment Amendment</span>
                             <span class="mm">ရင်းနှီးမြှုပ်နှံမှု ပြောင်းလဲခြင်း</span>
                         </button>
                     </h2>
@@ -250,15 +250,15 @@
                                             <table class="table table-bordered border-success text-center">
                                                 <thead>
                                                     <tr>
-                                                        <th><span class="eng">Form Name</span> <span
+                                                        <th><span class="en">Form Name</span> <span
                                                                 class="mm">လျှောက်လွှာအမည်</span> </th>
-                                                        <th><span class="eng">Information</span> <span
+                                                        <th><span class="en">Information</span> <span
                                                                 class="mm">အကြောင်းအရာ</span> </th>
-                                                        <th><span class="eng">Service Fees</span> <span
+                                                        <th><span class="en">Service Fees</span> <span
                                                                 class="mm">ဝန်ဆောင်ခ</span> </th>
-                                                        <th><span class="eng">Penalty Fees</span> <span
+                                                        <th><span class="en">Penalty Fees</span> <span
                                                                 class="mm">ဒဏ်ကြေး</span> </th>
-                                                        <th><span class="eng">Action</span> <span
+                                                        <th><span class="en">Action</span> <span
                                                                 class="mm">လုပ်ဆောင်ချက်</span> </th>
                                                     </tr>
                                                 </thead>
@@ -268,12 +268,12 @@
                                                             <td>{{ $item['formNo'] }}</td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
-                                                                <span class="eng">{{ $item['name'] }}</span>
+                                                                <span class="en">{{ $item['name'] }}</span>
                                                             </td>
                                                             <td>
                                                                 @if ($item['Fee'])
                                                                     <span class="mm">{{ $item['mmFee'] }} ကျပ်</span>
-                                                                    <span class="eng">{{ $item['Fee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['Fee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -282,7 +282,7 @@
                                                                 @if ($item['lateFee'])
                                                                     <span class="mm">{{ $item['mmlateFee'] }}
                                                                         ကျပ်</span>
-                                                                    <span class="eng">{{ $item['lateFee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['lateFee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -318,7 +318,7 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#reporting">
-                            <span class="eng">Reporting</span>
+                            <span class="en">Reporting</span>
                             <span class="mm">အစီရင်တင်ပြခြင်း</span>
                         </button>
                     </h2>
@@ -332,15 +332,15 @@
                                             <table class="table table-bordered border-success text-center">
                                                 <thead>
                                                     <tr>
-                                                        <th><span class="eng">Form Name</span> <span
+                                                        <th><span class="en">Form Name</span> <span
                                                                 class="mm">လျှောက်လွှာအမည်</span> </th>
-                                                        <th><span class="eng">Information</span> <span
+                                                        <th><span class="en">Information</span> <span
                                                                 class="mm">အကြောင်းအရာ</span> </th>
-                                                        <th><span class="eng">Service Fees</span> <span
+                                                        <th><span class="en">Service Fees</span> <span
                                                                 class="mm">ဝန်ဆောင်ခ</span> </th>
-                                                        <th><span class="eng">Penalty Fees</span> <span
+                                                        <th><span class="en">Penalty Fees</span> <span
                                                                 class="mm">ဒဏ်ကြေး</span> </th>
-                                                        <th><span class="eng">Action</span> <span
+                                                        <th><span class="en">Action</span> <span
                                                                 class="mm">လုပ်ဆောင်ချက်</span> </th>
                                                     </tr>
                                                 </thead>
@@ -350,12 +350,12 @@
                                                             <td>{{ $item['formNo'] }}</td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
-                                                                <span class="eng">{{ $item['name'] }}</span>
+                                                                <span class="en">{{ $item['name'] }}</span>
                                                             </td>
                                                             <td>
                                                                 @if ($item['Fee'])
                                                                     <span class="mm">{{ $item['mmFee'] }} ကျပ်</span>
-                                                                    <span class="eng">{{ $item['Fee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['Fee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -364,7 +364,7 @@
                                                                 @if ($item['lateFee'])
                                                                     <span class="mm">{{ $item['mmlateFee'] }}
                                                                         ကျပ်</span>
-                                                                    <span class="eng">{{ $item['lateFee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['lateFee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -400,7 +400,7 @@
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#other_issue">
-                            <span class="eng">Other Issue</span>
+                            <span class="en">Other Issue</span>
                             <span class="mm">အခြား ပြဿနာများ</span>
                         </button>
                     </h2>
@@ -414,15 +414,15 @@
                                             <table class="table table-bordered border-success text-center">
                                                 <thead>
                                                     <tr>
-                                                        <th><span class="eng">Form Name</span> <span
+                                                        <th><span class="en">Form Name</span> <span
                                                                 class="mm">လျှောက်လွှာအမည်</span> </th>
-                                                        <th><span class="eng">Information</span> <span
+                                                        <th><span class="en">Information</span> <span
                                                                 class="mm">အကြောင်းအရာ</span> </th>
-                                                        <th><span class="eng">Service Fees</span> <span
+                                                        <th><span class="en">Service Fees</span> <span
                                                                 class="mm">ဝန်ဆောင်ခ</span> </th>
-                                                        <th><span class="eng">Penalty Fees</span> <span
+                                                        <th><span class="en">Penalty Fees</span> <span
                                                                 class="mm">ဒဏ်ကြေး</span> </th>
-                                                        <th><span class="eng">Action</span> <span
+                                                        <th><span class="en">Action</span> <span
                                                                 class="mm">လုပ်ဆောင်ချက်</span> </th>
                                                     </tr>
                                                 </thead>
@@ -432,12 +432,12 @@
                                                             <td>{{ $item['formNo'] }}</td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
-                                                                <span class="eng">{{ $item['name'] }}</span>
+                                                                <span class="en">{{ $item['name'] }}</span>
                                                             </td>
                                                             <td>
                                                                 @if ($item['Fee'])
                                                                     <span class="mm">{{ $item['mmFee'] }} ကျပ်</span>
-                                                                    <span class="eng">{{ $item['Fee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['Fee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif
@@ -446,7 +446,7 @@
                                                                 @if ($item['lateFee'])
                                                                     <span class="mm">{{ $item['mmlateFee'] }}
                                                                         ကျပ်</span>
-                                                                    <span class="eng">{{ $item['lateFee'] }} MMK</span>
+                                                                    <span class="en">{{ $item['lateFee'] }} MMK</span>
                                                                 @else
                                                                     -
                                                                 @endif

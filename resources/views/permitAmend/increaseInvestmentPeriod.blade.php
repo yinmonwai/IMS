@@ -19,12 +19,12 @@
 
     <div class="container">
         <div>
-            <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br /> &nbsp;
-                    &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman </span> <br />
-                    &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment Commission</span><span
+            <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
+                    &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
+                    &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
                         class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
             <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Applying for a permit extension or endorsement extension</b></span>
+                <span class="en"><b>Applying for a permit extension or endorsement extension</b></span>
                 <span class="mm"><b>ခွင့်ပြုမိန့် သို့မဟုတ် အတည်ပြုမိန့် သက်တမ်း တိုးမြှင့်ခွင့်ပြုပါရန်
                         လျှောက်ထားခြင်း</b></span>
             </p>
@@ -40,31 +40,31 @@
 
             <div class="row mt-4">
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Old Investment Period Start Date</span><span
+                    <label for=""><span class="en">Old Investment Period Start Date</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
                     <input type="date" class="form-control mt-1" value="{{ $invPeriodStart->InvestmentStartDate }}"
                         disabled>
                 </div>
                 <div class="col-md-6">
                     <label></label>
-                    <label for=""><span class="eng">Old Investment Period End Date</span><span
+                    <label for=""><span class="en">Old Investment Period End Date</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
                     <input type="date" class="form-control mt-1" value="{{ $invPeriodEnd->InvestmentEndDate }}" disabled>
                 </div>
                 <div class="col-12 mt-4">
-                    <label><span class="eng">Current Validity of Permit</span><span
+                    <label><span class="en">Current Validity of Permit</span><span
                             class="mm">လက်ရှိရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span> </label>
                     <input type="text" class="form-control mt-1" value="{{ $period }}" readonly name="period">
                 </div>
 
                 <div class="col-md-6 mt-4">
-                    <label for=""><span class="eng">Investment Period Start Date(New)</span><span
+                    <label for=""><span class="en">Investment Period Start Date(New)</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
                     <input type="date" class="form-control mt-1" name="investmentStartDate" required
                         id="investmentStartDate" onchange="calculateInvLastDate()">
                 </div>
                 <div class="col-md-6 mt-4">
-                    <label for=""><span class="eng">Investment Period End Date(New)</span><span
+                    <label for=""><span class="en">Investment Period End Date(New)</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
                     <input type="date" class="form-control mt-1" name="investmentEndDate" required id="investmentEndDate"
                         readonly>
@@ -72,10 +72,10 @@
             </div>
             <div class="row">
                 <p class="mt-3"><span class="mm">ယခုပြင်ဆင်မည့် ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span
-                        class="eng">Amend Validity of Permit/Endorsement</span></p>
+                        class="en">Amend Validity of Permit/Endorsement</span></p>
                 <div class="col-4">
                     <fieldset class="form-group">
-                        <label><span class="mm">နှစ်</span><span class="eng">Year</span>
+                        <label><span class="mm">နှစ်</span><span class="en">Year</span>
                         </label>
                         <input type="number" class="form-control mt-2" name="invYear" onchange="calculateInvLastDate()"
                             id="invYear">
@@ -83,7 +83,7 @@
                 </div>
                 <div class="col-4">
                     <fieldset class="form-group">
-                        <label><span class="mm">လ</span><span class="eng">Month</span>
+                        <label><span class="mm">လ</span><span class="en">Month</span>
                         </label>
                         <input type="number" class="form-control mt-2" name="invMonth" onchange="calculateInvLastDate()"
                             id="invMonth">
@@ -91,7 +91,7 @@
                 </div>
                 <div class="col-4">
                     <fieldset class="form-group">
-                        <label><span class="mm">ရက်</span><span class="eng">Day</span>
+                        <label><span class="mm">ရက်</span><span class="en">Day</span>
                         </label>
                         <input type="number" class="form-control mt-2" name="invDay" onchange="calculateInvLastDate()"
                             id="invDay">
@@ -102,7 +102,7 @@
             <div class="col-4">
                 <fieldset class="form-group">
                     <label ><span class="mm">ပိုင်ရှင်အမျိုးအစား 
-                        </span><span class="eng">Owner of Land</span></label>
+                        </span><span class="en">Owner of Land</span></label>
                         <select class="form-control landOwnerType mt-2" name="landOwnerType" @if ($profile != null)  disabled @endif>  
                             <option value="Individual" @if ($profile != null) {{$profile->land->OwnerType == 'Individual' ? 'selected':''}} @endif>Individual</option>
                             <option value="Company"  @if ($profile != null) {{$profile->land->OwnerType == 'Company' ? 'selected':''}} @endif>Company</option>
@@ -114,14 +114,14 @@
             <div class="col-4">
                 <fieldset class="form-group">
                     <label ><span class="mm">မြေငှားသက်တမ်း(စတင်)
-                        </span><span class="eng">Validity of Land Grant Start Date  </span></label>
+                        </span><span class="en">Validity of Land Grant Start Date  </span></label>
                     <input type="date" class="form-control mt-2" name="landRentFrom" @if ($profile != null) value="{{$profile->land->leaseStartDate}}" disabled @endif >
                 </fieldset>
             </div>
             <div class="col-4">
                 <fieldset class="form-group">
                     <label ><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
-                        </span><span class="eng">Validity of Land Grant End Date</span></label>
+                        </span><span class="en">Validity of Land Grant End Date</span></label>
                     <input type="date" class="form-control mt-2" name="landRentTo" @if ($profile != null) value="{{$profile->land->leaseEndDate}}" disabled @endif>
                 </fieldset>
             </div>
@@ -131,42 +131,42 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="eng">Reason
+                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Reason
                             </span></label>
                         <br />
                         <textarea class="form-control mt-1" name="reason"></textarea>
                     </fieldset>
                 </div>
             </div>
-            <h4 style="font-size: 15px;" class="mt-3"><span class="eng">Attachments</span><span
+            <h4 style="font-size: 15px;" class="mt-3"><span class="en">Attachments</span><span
                     class="mm">Attachments</span></h4>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Cover Letter (Reason Details)</span><span
+                    <label for=""><span class="en">Cover Letter (Reason Details)</span><span
                             class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
                     <input type="file" class="form-control mt-1" name="coverLetter" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Board of Direcotrs' resolution</span><span
+                    <label for=""><span class="en">Board of Direcotrs' resolution</span><span
                             class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
                     <input type="file" class="form-control mt-1" name="bod" required>
                 </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Land Contract</span><span
+                    <label for=""><span class="en">Land Contract</span><span
                             class="mm">မြေငှားစာချူပ်</span></label>
                     <input type="file" class="form-control mt-1" name="landContract" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Tax incentive evidence</span><span
+                    <label for=""><span class="en">Tax incentive evidence</span><span
                             class="mm">အခွန်ကင်းရှင်းကြောင်း အထောက်အထား</span></label>
                     <input type="file" class="form-control mt-1" name="evidence" required>
                 </div>
                 <div class="col-6 form-group mt-2">
                     <fieldset class="form-group">
                         <label><span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား(မြေဂရန်) </span><span
-                                class="eng">Evidence of Owner of Land</span></label>
+                                class="en">Evidence of Owner of Land</span></label>
                         <input type="file" accept="application/pdf" class="form-control mt-2"
                             name="landOwnerEvidence">
                     </fieldset>
@@ -176,7 +176,7 @@
                 <small class="text-danger my-2">ယခင်တိုးမြှင့်စာရှိပါက ဖိုင်တွဲရန်</small>
                 <div class="col-md-6 p-3">
                     <div id="dynamic-attach-area2">
-                        <label><span class="eng">MIC Approve Letter</span><span
+                        <label><span class="en">MIC Approve Letter</span><span
                                 class="mm">ယခင်ကော်မရှင်ခွင့်ပြုစာ</span></label>
                         <div class="d-flex">
                             <input type="file" class="form-control mt-1" accept="application/pdf" name="addatt[]" />

@@ -22,9 +22,9 @@
         <div class="mb-5">
             <div class="row">
                 <div class="col-6">
-                    <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -33,7 +33,7 @@
                 </div>
             </div>
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Investment Plan Change</b></span>
+                <span class="en"><b>Investment Plan Change</b></span>
                 <span class="mm"><b>ရင်နှီးမြှုပ်နှံမှုထည့်ဝင်မှုပုံစံပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြခြင်း ။</b></span>
             </p>
             {{-- <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to define commercial date.</p>
@@ -47,56 +47,56 @@
             <div class="row mt-3">
                 <div class="col-md-12">
                     <h6> <b> <span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ</span> <span
-                                class="eng">Investment Amount as approved by MIC </span> </b> </h6>
+                                class="en">Investment Amount as approved by MIC </span> </b> </h6>
                     <table class="table table-bordered text-center mt-3">
                         <thead>
                             <tr>
                                 <th rowspan="2" style="width: 20%">
-                                    <span class="mm">အမျိုးအစား</span> <span class="eng">Categories</span>
+                                    <span class="mm">အမျိုးအစား</span> <span class="en">Categories</span>
                                 </th>
                                 <th rowspan="1" colspan="3" style="width: 30%">
-                                    <span class="mm">မူလထည့်ဝင်မှုပုံစံ</span> <span class="eng">Original Investment
+                                    <span class="mm">မူလထည့်ဝင်မှုပုံစံ</span> <span class="en">Original Investment
                                         Plan</span>
                                 </th>
                                 <th rowspan="1" colspan="3" style="width: 50%">
-                                    <span class="mm">ပြင်ဆင်မည့်ထည့်ဝင်မှုပုံစံ</span> <span class="eng">Investment
+                                    <span class="mm">ပြင်ဆင်မည့်ထည့်ဝင်မှုပုံစံ</span> <span class="en">Investment
                                         Plan to be Change</span>
                                 </th>
                             </tr>
                             <tr>
                                 <th colspan="1">
-                                    <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="eng">Total Amount in MMK
+                                    <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount in MMK
                                     </span>
                                 </th>
                                 <th colspan="1">
-                                    <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ</span> <span class="eng">Total Amount in
+                                    <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ</span> <span class="en">Total Amount in
                                         USD</span>
                                 </th>
                                 <th colspan="1">
                                     <span class="mm">စုစုပေါင်းပမာဏ
                                         {{ $profile->capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span>
-                                    <span class="eng">Total Amount
+                                    <span class="en">Total Amount
                                         {{ $profile->capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
                                 </th>
                                 <th colspan="1">
-                                    <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="eng">Total Amount in
+                                    <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount in
                                         Myanmar</span>
                                 </th>
                                 <th colspan="1">
-                                    <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ </span> <span class="eng">Total Amount in
+                                    <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ </span> <span class="en">Total Amount in
                                         Myanmar</span>
                                 </th>
                                 <th colspan="1">
                                     <span class="mm">စုစုပေါင်းပမာဏ
                                         {{ $profile->capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span>
-                                    <span class="eng">Total Amount
+                                    <span class="en">Total Amount
                                         {{ $profile->capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
                                 </th>
                             </tr>
                         </thead>
                         <tbody id="otherCapital">
                             <tr>
-                                <td> <span class="mm">ငွေသား </span> <span class="eng">Cash and Equivalents</span>
+                                <td> <span class="mm">ငွေသား </span> <span class="en">Cash and Equivalents</span>
                                 </td>
                                 <td>{{ $profile->capital->cashMMK }}</td>
                                 <td>{{ $profile->capital->cashUSD }}</td>
@@ -110,7 +110,7 @@
 
                             </tr>
                             <tr>
-                                <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span class="eng">
+                                <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span class="en">
                                         Machinery and Equipment</span></td>
                                 <td>{{ $profile->capital->machineMMK }}</td>
                                 <td>{{ $profile->capital->machineUSD }}</td>
@@ -123,7 +123,7 @@
                                         value="0"></td>
                             </tr>
                             <tr>
-                                <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="eng"> Raw
+                                <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="en"> Raw
                                         Materials</span></td>
                                 <td>{{ $profile->capital->rawMMK }}</td>
                                 <td>{{ $profile->capital->rawUSD }}</td>
@@ -137,7 +137,7 @@
                             </tr>
                             <tr>
                                 <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
-                                        class="eng">Construction Materials</span> </td>
+                                        class="en">Construction Materials</span> </td>
                                 <td>{{ $profile->capital->constructionMMK }}</td>
                                 <td>{{ $profile->capital->constructionUSD }}</td>
                                 <td>{{ $profile->capital->constructionTotal }}</td>
@@ -149,7 +149,7 @@
                                         value="0"></td>
                             </tr>
                             <tr>
-                                <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="eng">Vehicles</span> </td>
+                                <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="en">Vehicles</span> </td>
                                 <td>{{ $profile->capital->vehicleMMK }}</td>
                                 <td>{{ $profile->capital->vehicleUSD }}</td>
                                 <td>{{ $profile->capital->vehicleTotal }}</td>
@@ -162,7 +162,7 @@
                             </tr>
                             <tr>
                                 <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span> <span
-                                        class="eng">Land and Building</span></td>
+                                        class="en">Land and Building</span></td>
                                 <td>{{ $profile->capital->buildingMMK }}</td>
                                 <td>{{ $profile->capital->buildingUSD }}</td>
                                 <td>{{ $profile->capital->buildingTotal }}</td>
@@ -175,7 +175,7 @@
                             </tr>
                             <tr>
                                 <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
-                                        class="eng">Furniture and Fixtures</span> </td>
+                                        class="en">Furniture and Fixtures</span> </td>
                                 <td>{{ $profile->capital->furnitureMMK }}</td>
                                 <td>{{ $profile->capital->furnitureUSD }}</td>
                                 <td>{{ $profile->capital->furnitureTotal }}</td>
@@ -191,7 +191,7 @@
                                         မူပိုင်ခွင့်
                                         စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                         (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
-                                        class="eng">Itellectual property rights under any laws</span> </td>
+                                        class="en">Itellectual property rights under any laws</span> </td>
                                 <td>{{ $profile->capital->intellectualUSD }}</td>
                                 <td>{{ $profile->capital->intellectualMMK }}</td>
                                 <td>{{ $profile->capital->intellectualTotal }}</td>
@@ -218,10 +218,10 @@
                             @endforeach
                             <tr>
                                 <td colspan="4">
-                                    <span class="mm">အခြား</span> <span class="eng">Other items</span>
+                                    <span class="mm">အခြား</span> <span class="en">Other items</span>
                                     <button type="button" class="btn btn-sm btn-success ms-3 "
                                         onclick="addCapitalOther()"><i class="fa fa-plus-circle"></i> <span
-                                            class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span></button>
+                                            class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></button>
                                 </td>
                                 <td colspan="3">
 
@@ -234,7 +234,7 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="eng">Amend Reason
+                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea class="form-control" name="amendReason" required></textarea>
@@ -245,14 +245,14 @@
             <div class=" mt-3">
                 <div class="row">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Cover Letter</span><span
+                        <label for=""><span class="en">Cover Letter</span><span
                                 class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
                             </span></label>
                         <input type="file" class="form-control mt-1" name="CVAttach" required
                             accept="application/pdf">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Board of Directors' resolution </span><span
+                        <label for=""><span class="en">Board of Directors' resolution </span><span
                                 class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
                         <input type="file" class="form-control mt-1" name="bod" required
                             accept="application/pdf">
@@ -262,11 +262,11 @@
                     <div class="col-md-6">
                         <label for=""><span
                                 class="mm">ယခင်ရင်နှီးမြှုပ်နှံမှုထည့်ဝင်မှုပုံစံပြောင်းလဲခဲ့သောစာရွက်စာတမ်းများ</span><span
-                                class="eng">Previous Investment Plan Amend </span></label>
+                                class="en">Previous Investment Plan Amend </span></label>
                         <input type="file" class="form-control mt-1" name="preAmend" accept="application/pdf">
                         <small style="color: red;"><span
                                 class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span
-                                class="eng">If no previous Investment Plan Amend (No need to attach a
+                                class="en">If no previous Investment Plan Amend (No need to attach a
                                 file)</span></small>
                     </div>
                 </div>

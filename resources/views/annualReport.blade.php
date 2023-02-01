@@ -52,7 +52,7 @@
             display: flex;
         }
     </style>
-    <span class="eng"></span><span class="mm"></span>
+    <span class="en"></span><span class="mm"></span>
     <div class="container ">
 
 
@@ -66,26 +66,26 @@
                 <!-- <div> Test Start-->
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="" id="annuallabel"><span class="eng">Name of Investor</span><span
+                        <label for="" id="annuallabel"><span class="en">Name of Investor</span><span
                                 class="mm">ရင်းနှီးမြုပ်နှံသူအမည်</span></label>
                         <input type="text" class="form-control mt-1" name="investorName"
                             value="{{ $annualReport->InvestorName ? $annualReport->InvestorName : $profile->InvestorName }}">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">MIC Permit No</span><span
+                        <label for=""><span class="en">MIC Permit No</span><span
                                 class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်(MIC)ခွင့်ပြုမိန့်အမှတ်</span></label>
                         <input type="text" class="form-control mt-1" value="{{ $profile->PermitNo }}" readonly>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label for="" id="annuallabel"><span class="eng">From Date</span><span
+                        <label for="" id="annuallabel"><span class="en">From Date</span><span
                                 class="mm">စရက်</span></label>
                         <input type="date" class="form-control mt-1" name="fromDate" onchange="annualReportDate()"
                             id="fromdate" value="{{ $annualReport->FromDate }}">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="eng">To Date</span><span class="mm">ဆုံးရက်</span></label>
+                        <label for=""><span class="en">To Date</span><span class="mm">ဆုံးရက်</span></label>
                         <input type="date" class="form-control mt-1" name="toDate" onchange="annualReportDate()"
                             id="todate" value="{{ $annualReport->ToDate }}">
                     </div>
@@ -93,7 +93,7 @@
                 <hr>
                 <div class="my-3">
 
-                    <p style="margin: 0px; padding-top:2px;"><span class="eng">Business Category</span><span
+                    <p style="margin: 0px; padding-top:2px;"><span class="en">Business Category</span><span
                             class="mm">လုပ်ငန်းအမျိုးအစား</span></p>
 
                     <select id="TypeOfBusinessChange" class="form-control mt-1" style="font-weight:bold;"
@@ -116,11 +116,11 @@
 
                             </div>
                             <div class="col-md-4">
-                                <label for=""><span class="eng">As per initial proposal</span><span
+                                <label for=""><span class="en">As per initial proposal</span><span
                                         class="mm">မူလအဆိုပြုချက်အရ</span></label>
                             </div>
                             <div class="col-md-4">
-                                <label for=""><span class="eng">As per performance</span><span
+                                <label for=""><span class="en">As per performance</span><span
                                         class="mm">လုပ်ငန်းအကောင်ထည်ဖော်မှုအ‌ခြေအနေ</span></label>
                             </div>
                         </div>
@@ -128,7 +128,7 @@
                         <!-- -----------1------- -->
                         <div class="row">
                             <div class="col-md-4 mt-1" style="text-align: center;">
-                                <label for=""><span class="eng">Name of Enterprise</span><span
+                                <label for=""><span class="en">Name of Enterprise</span><span
                                         class="mm">လုပ်ငန်းအဖွဲ့အစည်းအမည်</span></label>
                             </div>
                             <div class="col-md-4 mt-1">
@@ -143,7 +143,7 @@
                         <!-- ---------2--------- -->
                         <div class="row">
                             <div class="col-md-4 mt-1" style="text-align: center;">
-                                <label for=""><span class="eng">Permit/Endorsement No</span><span
+                                <label for=""><span class="en">Permit/Endorsement No</span><span
                                         class="mm">ခွင့်ပြုမိန့်အမှတ်</span></label>
                             </div>
                             <div class="col-md-4 mt-1">
@@ -157,7 +157,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-4 mt-1" style="text-align: center;">
-                                <label for=""><span class="eng">Permit/Endorsement Date</span><span
+                                <label for=""><span class="en">Permit/Endorsement Date</span><span
                                         class="mm">ခွင့်ပြုမိန့်/အတည်ပြုမိန့် ရက်စွဲ</span></label>
                             </div>
                             <div class="col-md-4 mt-1">
@@ -173,7 +173,7 @@
                         <!-- ---------3--------- -->
                         <div class="row">
                             <div class="col-md-4 mt-1" style="text-align: center;">
-                                <label for=""><span class="eng">Type of Business</span><span
+                                <label for=""><span class="en">Type of Business</span><span
                                         class="mm">လုပ်ငန်းအမျိုးအစား</span></label>
                             </div>
                             <div class="col-md-4 mt-1">
@@ -190,7 +190,7 @@
                         <!-- ------4-1------------- -->
                         <div class="row">
                             <div class="col-md-4 mt-1" style="text-align: center;">
-                                <label for=""><span class="eng">Date of signing the "JV Agreement"</span><span
+                                <label for=""><span class="en">Date of signing the "JV Agreement"</span><span
                                         class="mm"> ဖက်စပ်လုပ်ငန်းသဘောတူစာချုပ်</span></label>
                             </div>
                             <div class="col-md-4 mt-1">
@@ -207,7 +207,7 @@
                         <!-- -------4-2----------- -->
                         <div class="row">
                             <div class="col-md-4 mt-1" style="text-align: center;">
-                                <label for=""><span class="eng">Date of signing the "Lease
+                                <label for=""><span class="en">Date of signing the "Lease
                                         Agreement"</span><span class="mm">တည်ဆောက်ရေး၊ လုပ်ဆောင်၊ လွှဲပြောင်း
                                         သဘောတူစာချုပ်</span></label>
                             </div>
@@ -224,7 +224,7 @@
                         <!-- ----------4-3-------- -->
                         <div class="row">
                             <div class="col-md-4 mt-1" style="text-align: center;">
-                                <label for=""><span class="eng">Date of signing the "B.O.T
+                                <label for=""><span class="en">Date of signing the "B.O.T
                                         Agreement"</span><span class="mm">မြေငှားရမ်းမှုသဘောတူစာချုပ်</span></label>
                             </div>
                             <div class="col-md-4 mt-1">
@@ -502,7 +502,7 @@
                     <!-- From 2 Start----------------------------------------------------------------------------------- -->
                     <div class="tabcontent mt-3">
                         <div class="row">
-                            <p for="" style="font-weight:bold;text-decoration:underline;"><span class="eng">As
+                            <p for="" style="font-weight:bold;text-decoration:underline;"><span class="en">As
                                     per initial proposal</span><span class="mm">မူလအဆိုပြုချက်အရ</span></p>
                             <div class="col">
 
@@ -785,7 +785,7 @@
 
                         <div class="row">
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng">Equity for<span id="equityDate"></span>
+                                    class="en">Equity for<span id="equityDate"></span>
                                 </span><span class="mm"><span id="equityDateMM"></span> ထည့်ဝင်မှု</span></p>
 
                             <div class="col">
@@ -1080,7 +1080,7 @@
 
                         <div class="row">
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng">Total Equity</span><span
+                                    class="en">Total Equity</span><span
                                     class="mm">စုစုပေါင်းထည့်ဝင်ပီးစီးမှုအခြေအနေ</span></p>
                             <div class="col">
 
@@ -1379,7 +1379,7 @@
                     <div class="tabcontent mt-3">
                         <div class="row">
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng">Loan</span><span class="mm">ချေးငွေရယူခြင်း</span></p>
+                                    class="en">Loan</span><span class="mm">ချေးငွေရယူခြင်း</span></p>
                             <div class="col-3">
 
                             </div>
@@ -1477,7 +1477,7 @@
 
                     <!-- From 4 Start----------------------------------------------------------------------------------- -->
                     <div class="tabcontent mt-3" id="FormFour">
-                        <p for="" style="font-weight:bold;text-decoration:underline;"><span class="eng">
+                        <p for="" style="font-weight:bold;text-decoration:underline;"><span class="en">
                                 Receipt from Operation
                             </span><span class="mm">ဆောင်ရွက်မှုမှရငွေ</span></p>
                         <div class="row">
@@ -1746,7 +1746,7 @@
                     <!-- Form 4 (Hotel And Tourism) Start------------------------------------------------------------------------->
                     <div class="tabcontent mt-3" id="HotelAndTourismFour">
                         <p>4(Hotel And Tourism)</p>
-                        <p for="" style="font-weight:bold;text-decoration:underline;"><span class="eng">
+                        <p for="" style="font-weight:bold;text-decoration:underline;"><span class="en">
                                 Receipt from Operation
                             </span><span class="mm">ဆောင်ရွက်မှုမှရငွေ</span></p>
                         <div class="row">
@@ -1925,7 +1925,7 @@
                         <div class="row">
                             <p> 4 Manufacturing/(Oil And Gas)</p>
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng">Production <span id="productionEng"></span>
+                                    class="en">Production <span id="productionEng"></span>
                                 </span><span class="mm">ထုတ်လုပ်မှု <span id="productionMM"></span></span></p>
                             <div class="col">
 
@@ -2220,7 +2220,7 @@
                         <div class="row">
                             <p> 4.2 (Oil And Gas)</p>
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng">Production
+                                    class="en">Production
                                     (Electricity)
                                 </span><span class="mm">ထုတ်လုပ်မှု (လျှပ်စစ်)</span></p>
                             <div class="col">
@@ -2719,7 +2719,7 @@
                     <div class="tabcontent mt-3">
                         <div class="row">
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng"> Cost of Operation
+                                    class="en"> Cost of Operation
                                 </span><span class="mm">ဆောင်ရွက်မှုကုန်ကျစရိတ်များ</span></p>
                             <div class="col">
 
@@ -3891,7 +3891,7 @@
                     <div class="tabcontent mt-3">
                         <div class="row">
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng">Man Power
+                                    class="en">Man Power
                                 </span><span class="mm">ဝန်ထမ်းခန့်ထားမှု</span></p>
                             <div class="col">
 
@@ -4249,7 +4249,7 @@
                     <div class="tabcontent mt-3">
                         <div class="row">
                             <p for="" style="font-weight:bold;text-decoration:underline;"><span
-                                    class="eng">Financial
+                                    class="en">Financial
                                     Position
                                 </span><span class="mm">ဘဏ္ဏရေးအခြေအနေ</span></p>
                             <div class="col">

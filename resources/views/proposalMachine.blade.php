@@ -67,7 +67,7 @@
             <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal" data-bs-target="#MachineModal"
                 style="float: right;" id="table1">
                 <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
             </button>
             <table class="table table-bordered display hover cell-border" id="myTable1">
                 <thead style="vertical-align:middle; text-align:center;">
@@ -95,7 +95,7 @@
             <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal" data-bs-target="#MachineModal"
                 style="float: right;" id="table2">
                 <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
             </button>
             <table class="table table-bordered display hover cell-border" id="myTable2">
                 <thead style="vertical-align:middle; text-align:center;">
@@ -122,7 +122,7 @@
             <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal" data-bs-target="#MachineModal"
                 style="float: right;" id="table3">
                 <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
             </button>
             <table class="table table-bordered display hover cell-border" id="myTable3">
                 <thead style="vertical-align:middle; text-align:center;">
@@ -149,7 +149,7 @@
             <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal" data-bs-target="#MachineModal"
                 style="float: right;" id="table4">
                 <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
             </button>
             <table class="table table-bordered display hover cell-border" id="myTable4">
                 <thead style="vertical-align:middle; text-align:center;">
@@ -176,7 +176,7 @@
             <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal" data-bs-target="#MachineModal"
                 style="float: right;" id="table5">
                 <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
             </button>
             <table class="table table-bordered display hover cell-border" id="myTable5">
                 <thead style="vertical-align:middle; text-align:center;">
@@ -202,7 +202,7 @@
             <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal" data-bs-target="#MachineModal"
                 style="float: right;" id="table6">
                 <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span><span class="eng">Add</span>
+                <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
             </button>
             <table class="table table-bordered display hover cell-border" id="myTable6">
                 <thead style="vertical-align:middle; text-align:center;">
@@ -237,7 +237,7 @@
                     <div class="modal-header text-white" style="background-color: #00ab46;">
                         <h5 class="modal-title" id="exampleModalLabel">
                             <i class="fa fa-user-o" aria-hidden="true"></i><span
-                                class="mm">ပစ္စည်းအချက်အလက်</span><span class="eng">New Machine Information </span>
+                                class="mm">ပစ္စည်းအချက်အလက်</span><span class="en">New Machine Information </span>
 
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -248,7 +248,7 @@
                         <div class="row mt-2">
                             <div class="col-md-12">
                                 <label class="modallabel">
-                                    <span class="eng">Description</span> <span class="mm">အကြောင်းအရာ </span>
+                                    <span class="en">Description</span> <span class="mm">အကြောင်းအရာ </span>
                                 </label>
                                 <input type="text" class="form-control description" name="description">
 
@@ -258,7 +258,7 @@
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
-                                        ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+                                        ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                                 <select class="form-control hsCode_id" name="hsCode_id">
                                     <option value="">Select</option>
                                     @foreach ($hsCode as $code)
@@ -269,7 +269,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel">
-                                    <span class="eng">Unit</span> <span class="mm">ယူနစ် </span>
+                                    <span class="en">Unit</span> <span class="mm">ယူနစ် </span>
                                 </label>
                                 <input type="text" class="form-control unit" name="unit">
                             </div>
@@ -278,12 +278,12 @@
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
                                 <input type="text" class="form-control unitPrice" name="unitPrice">
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
-                                        class="mm">Currency</span><span class="eng">Currency </span></label>
+                                        class="mm">Currency</span><span class="en">Currency </span></label>
                                 <select class="form-control currency_id" name="currency_id">
                                     <option value="1">USD</option>
                                     <option value="2">MMK</option>
@@ -294,19 +294,19 @@
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
+                                        class="mm">အရေအတွက်</span><span class="en">Quantity</span></label>
                                 <input type="text" class="form-control qty" name="qty">
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
+                                        class="mm">စုစုပေါင်း</span><span class="en">Total Price</span></label>
                                 <input type="text" class="form-control totalPrice" name="totalPrice" disabled>
                             </div>
                         </div>
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
-                                        class="mm">တင်သွင်းသည့်ပုံစံ</span><span class="eng">Import From
+                                        class="mm">တင်သွင်းသည့်ပုံစံ</span><span class="en">Import From
                                     </span></label>
                                 <select class="form-control importType_id" name="importType_id">
                                     <option class="import1" value="1">Foreign</option>
@@ -315,7 +315,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
-                                        class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Imported Country
+                                        class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="en">Imported Country
                                     </span></label>
                                 <select class="form-control country_id" name="country_id">
                                     <option value="8">Select</option>

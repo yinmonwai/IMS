@@ -98,51 +98,51 @@
                         <table class="table table-bordered text-center mt-3">
                             <thead>
                                 <tr>
-                                    <th><span class="mm">အမျိုးအစားများ</span> <span class="eng">Categories</span>
+                                    <th><span class="mm">အမျိုးအစားများ</span> <span class="en">Categories</span>
                                     </th>
-                                    <th><span class="mm">တင်သွင်းချက်</span> <span class="eng">Apply Data</span></th>
+                                    <th><span class="mm">တင်သွင်းချက်</span> <span class="en">Apply Data</span></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><span class="eng">Type of foreign currency mentioned in original proposal</span>
+                                    <td><span class="en">Type of foreign currency mentioned in original proposal</span>
                                         <span class="mm">မူလအဆိုပြုလွှာတွင်ဖော်ပြခဲ့သည့်နိုင်ငံခြားငွေအမျိုးအစား</span>
                                     </td>
                                     <td>{{ $foreignCurrency->currency->description }}({{ $foreignCurrency->currency->type }})
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><span class="eng">Source of income for the repatriation </span> <span
+                                    <td><span class="en">Source of income for the repatriation </span> <span
                                             class="mm">လွှဲပြောင်းမည့်နိုင်ငံခြားငွေရရှိမှုအရင်းအမြစ်</span></td>
                                     <td>{{ $foreignCurrency->incomeSource }}</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="eng">Bank balance of the company </span> <span
+                                    <td><span class="en">Bank balance of the company </span> <span
                                             class="mm">ကုမ္ပဏီ၏ဘဏ်လက်ကျန်</span> </td>
                                     <td>{{ $foreignCurrency->bankBalance }}</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="eng">Commercial operation date</span> <span
+                                    <td><span class="en">Commercial operation date</span> <span
                                             class="mm">စီးပွားဖြစ်စတင်သည့်နေ့ရက်</span> </td>
                                     <td>{{ $foreignCurrency->commercialDate }}</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="eng">Operation period of the business </span> <span
+                                    <td><span class="en">Operation period of the business </span> <span
                                             class="mm">လုပ်ငန်း၏အကောင်အထည်ပေါ်မှုကာလ </span></td>
                                     <td>{{ $foreignCurrency->operationPeriod }}</td>
                                 </tr>
                                 <tr>
-                                    <td><span class="eng">Funds repatriation period</span> <span
+                                    <td><span class="en">Funds repatriation period</span> <span
                                             class="mm">နိုင်ငံခြားငွေ လွဲပြောင်းမည့်အချိန်ကာလ</span> </td>
                                     <td>{{ $foreignCurrency->repatriationPeriod }}</td>
                                 </tr>
                                 <tr>
-                                    <td> <span class="eng">Funds repatriation frequency</span> <span
+                                    <td> <span class="en">Funds repatriation frequency</span> <span
                                             class="mm">နိုင်ငံခြားငွေ လွဲပြောင်းမည့်အကြိမ်အရေအတွက်</span> </td>
                                     <td>{{ $foreignCurrency->repatriationFrequency }}</td>
                                 </tr>
                                 <tr>
-                                    <td> <span class="eng">Resolution of company Board of Director Meeting</span> <span
+                                    <td> <span class="en">Resolution of company Board of Director Meeting</span> <span
                                             class="mm">BOD အစည်းအဝေးမှသဘောတူညီမှု</span> </td>
                                     <td>{{ $foreignCurrency->bod_accept == 1 ? 'YES' : 'NO' }}</td>
                                 </tr>
@@ -153,17 +153,17 @@
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-12">
-                        <b><span class="mm">ဘဏ္ဍာငွေအချက်အလက်</span><span class="eng"> Budget Information</span></b>
+                        <b><span class="mm">ဘဏ္ဍာငွေအချက်အလက်</span><span class="en"> Budget Information</span></b>
                         <br>
                         <table class="table table-bordered text-center mt-2">
                             <thead>
                                 <tr>
-                                    <th><span class="mm">ဘဏ္ဍာနှစ်</span> <span class="eng">Budget Year</span> </th>
-                                    <th><span class="mm">အသားတင်အမြတ်/(အရှုံး)</span> <span class="eng">Gross Profit
+                                    <th><span class="mm">ဘဏ္ဍာနှစ်</span> <span class="en">Budget Year</span> </th>
+                                    <th><span class="mm">အသားတင်အမြတ်/(အရှုံး)</span> <span class="en">Gross Profit
                                             And Loss</span> </th>
-                                    <th><span class="mm">ချန်ထားအမြတ်ငွေ</span> <span class="eng">Remain
+                                    <th><span class="mm">ချန်ထားအမြတ်ငွေ</span> <span class="en">Remain
                                             Profit</span> </th>
-                                    <th><span class="mm">ငွေကြေးပုံစံ</span> <span class="eng">Currency </span> </th>
+                                    <th><span class="mm">ငွေကြေးပုံစံ</span> <span class="en">Currency </span> </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -182,24 +182,24 @@
                 <div class="row mt-3">
                     <div class="col-md-12">
                         <b> <span class="mm">နိုင်ငံခြားငွေလွှဲပြောင်းမှုနှင့်ပတ်သက်သည့်အချက်အလက်များ</span><span
-                                class="eng">Information related to foreign capital repatriation</span></b>
+                                class="en">Information related to foreign capital repatriation</span></b>
                         <br>
                         <table class="table table-bordered text-center mt-3">
                             <thead>
                                 <tr>
-                                    <th><span class="mm">အစုရှယ်ယာရှင်အမည်</span> <span class="eng">Shareholder
+                                    <th><span class="mm">အစုရှယ်ယာရှင်အမည်</span> <span class="en">Shareholder
                                             Name</span> </th>
-                                    <th><span class="mm">အစုရှယ်ယာပိုင်ဆိုင်မှု</span> <span class="eng"></span>
+                                    <th><span class="mm">အစုရှယ်ယာပိုင်ဆိုင်မှု</span> <span class="en"></span>
                                     </th>
-                                    <th><span class="mm">အမြတ်ငွေဝေစု</span> <span class="eng">Profit </span> </th>
-                                    <th><span class="mm">ငွေကြေးပုံစံ</span> <span class="eng">Currency </span> </th>
-                                    <th> <span class="mm">လက်ခံမည့်နိုင်ငံ</span> <span class="eng">Country of
+                                    <th><span class="mm">အမြတ်ငွေဝေစု</span> <span class="en">Profit </span> </th>
+                                    <th><span class="mm">ငွေကြေးပုံစံ</span> <span class="en">Currency </span> </th>
+                                    <th> <span class="mm">လက်ခံမည့်နိုင်ငံ</span> <span class="en">Country of
                                             beneficiary</span> </th>
-                                    <th> <span class="mm">ဘဏ်အမည်</span> <span class="eng">Name of receiving
+                                    <th> <span class="mm">ဘဏ်အမည်</span> <span class="en">Name of receiving
                                             bank</span> </th>
-                                    <th> <span class="mm">လွှဲပြောင်းမည့်ဘဏ်အမည်</span> <span class="eng">Name of
+                                    <th> <span class="mm">လွှဲပြောင်းမည့်ဘဏ်အမည်</span> <span class="en">Name of
                                             bank to be transferred </span> </th>
-                                    <th> <span class="mm">ဘဏ်စာရင်းအမှတ်</span> <span class="eng">Bank Account
+                                    <th> <span class="mm">ဘဏ်စာရင်းအမှတ်</span> <span class="en">Bank Account
                                             No.</span> </th>
                                 </tr>
                             </thead>

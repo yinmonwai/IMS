@@ -42,7 +42,7 @@
     <div style="width: 98%; max-width:1800px; padding-bottom:100px;" class="mx-auto">
         {{-- Header --}}
         <div id="headers-section">
-            <h4 class="text-secondary"><span class="eng">Machinery Proposal</span><span
+            <h4 class="text-secondary"><span class="en">Machinery Proposal</span><span
                     class="mm">စက်ယန္တရားအဆိုပြုချက်</span></h4>
             <p class="mt-5">To : <strong> Chairman<br /> &nbsp; &nbsp; &nbsp; Myanmar Investment Commission </strong></p>
             <p class="mt-4 fst-italic">We hereby apply for a work permit for foregin employee(s)under Section 51 of the
@@ -66,18 +66,18 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th scope="col" style="width: 10%;"><span class="eng">No.</span><span
+                        <th scope="col" style="width: 10%;"><span class="en">No.</span><span
                                 class="mm">စဥ◌်</span></th>
-                        <th scope="col" style="width: 30%;"><span class="eng">Description</span><span
+                        <th scope="col" style="width: 30%;"><span class="en">Description</span><span
                                 class="mm">ဖော်ပြချက်</span></th>
                         <th scope="col" style="width: 10%;">HS Code</th>
-                        <th scope="col" style="width: 10%;"><span class="eng">Unit</span><span
+                        <th scope="col" style="width: 10%;"><span class="en">Unit</span><span
                                 class="mm">ယူနစ်</span></th>
-                        <th scope="col" style="width: 10%;"><span class="eng">Unit Price</span><span
+                        <th scope="col" style="width: 10%;"><span class="en">Unit Price</span><span
                                 class="mm">တစ်ခုချင်းစျေးနှုန်း</span></th>
-                        <th scope="col" style="width: 10%;"><span class="eng">Qty</span><span
+                        <th scope="col" style="width: 10%;"><span class="en">Qty</span><span
                                 class="mm">ပမာဏ</span></th>
-                        <th scope="col" style="width: 20%;"><span class="eng">Total</span><span
+                        <th scope="col" style="width: 20%;"><span class="en">Total</span><span
                                 class="mm">စုစုပေါင်း</span></th>
                         <th scope="col"></th>
                     </tr>

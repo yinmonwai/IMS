@@ -53,9 +53,9 @@
         <div class="ms-4">
             <div class="row">
                 <div class="col-6">
-                    <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -64,7 +64,7 @@
                 </div>
             </div>
             <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Apply Repair & Return/ Repair and Replacement</b></span>
+                <span class="en"><b>Apply Repair & Return/ Repair and Replacement</b></span>
                 <span class="mm"><b>ကော်မရှင်မှ တင်သွင်းခွင့်ပြုပြီး စက်ပစ္စည်များအနက်မှ Repair and Return စနစ်ဖြင့်
                         တင်ပို့ခွင့်နှင့် ပြန်လည်တင်သွင်းခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
             </p>
@@ -218,13 +218,13 @@
                                     ဝန်ခံဂတိပြုပါသည်။</p>
                                 <div class="row mt-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="invoiceNo"><span class="eng">Invoice No</span><span
+                                        <label for="invoiceNo"><span class="en">Invoice No</span><span
                                                 class="mm">ကုန်ပို့လွှာအမှတ်</span></label>
                                         <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]"
                                             required>
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="invoiceDate"><span class="eng">Invoice Date</span><span
+                                        <label for="invoiceDate"><span class="en">Invoice Date</span><span
                                                 class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
                                         <input id="invoiceDate" type="date" class="form-control mt-1"
                                             name="invoiceDate[]" required>
@@ -232,14 +232,14 @@
                                 </div>
                                 <div class="row my-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="amount"><span class="eng">Amount</span><span
+                                        <label for="amount"><span class="en">Amount</span><span
                                                 class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
                                         <input id="amount" type="number" step="any" min="0"
                                             class="form-control mt-1 invoiceAmt" name="amount[]"
                                             onchange="checkInvoiceAmt()">
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="invoice"><span class="eng">Invoice</span><span
+                                        <label for="invoice"><span class="en">Invoice</span><span
                                                 class="mm">ကုန်ပို့လွှာ</span></label>
                                         <input id="invoice" type="file" class="form-control mt-1" name="invoice[]"
                                             required accept=".pdf">
@@ -259,7 +259,7 @@
                     <div class="border ms-2 mr-">
                         <div class="row my-4 ms-1">
                             <div class="col-6">
-                                <label><span class="eng">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span>
+                                <label><span class="en">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span>
                                     <span class="text-danger">(*.pdf)</span></label>
                                 <div class="d-flex">
                                     <input type="file" class="form-control mt-1" accept="application/pdf"
@@ -270,7 +270,7 @@
                         <div class="row mt-2">
                             <div class="col-md-6 p-3">
                                 <div id="dynamic-attach-area2" class="px-2">
-                                    <label><span class="eng">Recommendation Letter</span> <span
+                                    <label><span class="en">Recommendation Letter</span> <span
                                             class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထောက်ခံစာ</span> <span
                                             class="text-danger">(*.pdf)</span></label>
                                     <div class="d-flex">
@@ -286,7 +286,7 @@
                             </div>
                             <div class="col-md-6 p-3">
                                 <div id="dynamic-attach-area4" class="px-2">
-                                    <label><span class="eng">Other Approve Letter</span><span
+                                    <label><span class="en">Other Approve Letter</span><span
                                             class="mm">အခြားခွင့်ပြုစာ</span> <span
                                             class="text-danger">(*.pdf)</span></label>
                                     <div class="d-flex">

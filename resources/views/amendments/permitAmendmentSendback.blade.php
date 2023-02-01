@@ -103,14 +103,14 @@
                                 <div class="row mt-3">
                                     <div class="col-md-6 {{ $investorAmend->checkInvestorName == null ? 'd-none' : '' }}"
                                         id="investorName">
-                                        <label for=""><span class="eng"> Investor Name</span><span
+                                        <label for=""><span class="en"> Investor Name</span><span
                                                 class="mm">အမည်</span></label>
                                         <input type="text" class="form-control mt-1" name="newName"
                                             value="{{ $investorAmend->InvestorName }}">
                                     </div>
                                     <div class="col-md-6 {{ $investorAmend->checkNationality == null ? 'd-none' : '' }}"
                                         id="nationality">
-                                        <label for=""><span class="eng"> Nationality</span><span
+                                        <label for=""><span class="en"> Nationality</span><span
                                                 class="mm">နိုင်ငံသား </span></label>
                                         <select name="newInvestorNationality" class="form-control ">
                                             <option value="">Select</option>
@@ -127,7 +127,7 @@
                                 <div class="row  {{ $investorAmend->checkAddress == null ? 'd-none' : '' }}">
                                     <div class="col-12 mt-3">
                                         <fieldset class="form-group">
-                                            <label><span class="mm">ပြည်ပလိပ်စာ</span><span class="eng">Detail
+                                            <label><span class="mm">ပြည်ပလိပ်စာ</span><span class="en">Detail
                                                     Address in Foreign </span></label> <b class="text-danger">*</b>
                                             <br />
                                             <textarea class="form-control" name="newForeignAddress">{{ $investorAmend->ForeignAddress }}</textarea>
@@ -139,7 +139,7 @@
                                     <div class="row  " id="address">
                                         <div class="col-12 mt-3">
                                             <fieldset class="form-group" id="local">
-                                                <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="eng">
+                                                <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="en">
                                                         Address in Local</span></label> <b class="text-danger">*</b>
                                                 <br />
                                                 <textarea class="form-control" name="newLocalAddress">{{ $investorAmend->LocalAddress }}</textarea>
@@ -153,7 +153,7 @@
                                     <div class="row  " id="address">
                                         <div class="col-12 mt-3">
                                             <fieldset class="form-group" id="local">
-                                                <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="eng">
+                                                <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="en">
                                                         Address in Local</span></label> <b class="text-danger">*</b>
                                                 <br />
                                                 <textarea class="form-control" name="newLocalAddress">{{ $investorAmend->LocalAddress }}</textarea>
@@ -165,7 +165,7 @@
                         @elseif($isCompany)
                             <div class="row {{ $companyAmend->checkCompanyName == null ? 'd-none' : '' }}">
                                 <div class="col-md-6">
-                                    <label for=""><span class="eng"> Company Name</span><span
+                                    <label for=""><span class="en"> Company Name</span><span
                                             class="mm">ကုမ္ပဏီအမည်</span></label>
                                     <input type="text" class="form-control mt-1" name="comName"
                                         value="{{ $companyAmend->CompanyName }}">
@@ -175,20 +175,20 @@
                             <div class="row ">
                                 <div
                                     class="col-md-4 {{ $parentComAmend->checkParentCompanyName == null ? 'd-none' : '' }}">
-                                    <label for=""><span class="eng"> Parent Company Name</span><span
+                                    <label for=""><span class="en"> Parent Company Name</span><span
                                             class="mm">မိခင်ကုမ္ပဏီအမည်</span></label>
                                     <input type="text" class="form-control mt-1" name="newParentName"
                                         value="{{ $parentComAmend->ParentCompanyName }}">
                                 </div>
                                 <div
                                     class="col-md-4 {{ $parentComAmend->checkParentCompanyRegNo == null ? 'd-none' : '' }}">
-                                    <label for=""><span class="eng"> Company Registration No</span><span
+                                    <label for=""><span class="en"> Company Registration No</span><span
                                             class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span></label>
                                     <input type="text" class="form-control mt-1" name="newComReg"
                                         value="{{ $parentComAmend->ParentRegistrationNo }}">
                                 </div>
                                 <div class="col-md-4 {{ $parentComAmend->checkParentCountry == null ? 'd-none' : '' }}">
-                                    <label for=""><span class="eng"> Incorporated Country</span><span
+                                    <label for=""><span class="en"> Incorporated Country</span><span
                                             class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span></label>
                                     <select class="form-control" name="newParentCountry">
                                         <option value="">Select</option>
@@ -202,7 +202,7 @@
                             </div>
                             <div class="row mt-3 {{ $parentComAmend->checkParentAddress == null ? 'd-none' : '' }}">
                                 <div class="col-md-12">
-                                    <label for=""><span class="eng"> Parent Company Address</span><span
+                                    <label for=""><span class="en"> Parent Company Address</span><span
                                             class="mm">မိခင်ကုမ္ပဏီလိပ်စာ</span></label>
                                     <br />
                                     <textarea class="form-control" name="newParentAddress">{{ $parentComAmend->parentAddress }}</textarea>
@@ -213,7 +213,7 @@
                                 <div class="col  {{ $investForm->checkFormOfInvest == null ? 'd-none' : '' }} ">
                                     <fieldset class="form-group">
                                         <label><span class="mm">ရင်းနှီးမြှုပ်နံမှုအမျိုးအစား</span><span
-                                                class="eng"> Investment Type</span></label>
+                                                class="en"> Investment Type</span></label>
                                         <select name="comFormOfInvest" class="form-control"
                                             {{ $application_head->formOfInvest_amendment->checkFormOfInvest != null ? 'required' : '' }}>
                                             <option value="">Select</option>
@@ -233,7 +233,7 @@
                         @elseif($increaseInvPeriod && $amend->count() != 0)
                             <div class="row">
                                 <div class="col-md-6 mt-4">
-                                    <label for=""><span class="eng">Investment Period Start
+                                    <label for=""><span class="en">Investment Period Start
                                             Date(New)</span><span
                                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
                                     <input type="date" class="form-control mt-1" name="investmentStartDate" required
@@ -241,7 +241,7 @@
                                         value="{{ $amend->InvestmentStartDate }}">
                                 </div>
                                 <div class="col-md-6 mt-4">
-                                    <label for=""><span class="eng">Investment Period End Date(New)</span><span
+                                    <label for=""><span class="en">Investment Period End Date(New)</span><span
                                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
                                     <input type="date" class="form-control mt-1" name="investmentEndDate" required
                                         id="investmentEndDate" onchange="calculateInvPeriod()" readonly
@@ -251,7 +251,7 @@
                             <div class="row">
                                 <div class="col-4">
                                     <fieldset class="form-group">
-                                        <label><span class="mm">နှစ်</span><span class="eng">Year</span>
+                                        <label><span class="mm">နှစ်</span><span class="en">Year</span>
                                         </label>
                                         <input type="number" class="form-control mt-2" name="invYear"
                                             onchange="calculateInvLastDate()" id="invYear"
@@ -260,7 +260,7 @@
                                 </div>
                                 <div class="col-4">
                                     <fieldset class="form-group">
-                                        <label><span class="mm">လ</span><span class="eng">Month</span>
+                                        <label><span class="mm">လ</span><span class="en">Month</span>
                                         </label>
                                         <input type="number" class="form-control mt-2" name="invMonth"
                                             onchange="calculateInvLastDate()" id="invMonth"
@@ -269,7 +269,7 @@
                                 </div>
                                 <div class="col-4">
                                     <fieldset class="form-group">
-                                        <label><span class="mm">ရက်</span><span class="eng">Day</span>
+                                        <label><span class="mm">ရက်</span><span class="en">Day</span>
                                         </label>
                                         <input type="number" class="form-control mt-2" name="invDay"
                                             onchange="calculateInvLastDate()" id="invDay"
@@ -280,7 +280,7 @@
                         @elseif($changeBusinessShow)
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label for=""><span class="eng"> Type of Business</span><span
+                                    <label for=""><span class="en"> Type of Business</span><span
                                             class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span></label>
                                     <input type="text" class="form-control mt-1" name="businessType"
                                         value="{{ $amend->BusinessTypeDes }}">

@@ -165,7 +165,7 @@
                 </tfoot>
 
             </table>
-            <p style="color: red; font-size: 15px;"><span class="eng">Note : The equipment is imported from China,
+            <p style="color: red; font-size: 15px;"><span class="en">Note : The equipment is imported from China,
                     Indonesia
                     and Thailand.</span><span class="mm">မှတ်ချက်။ ။ စက်ပစ္စည်းများကို တရုတ်၊ အင်ဒိုနီးရှားနှင့်
                     ထိုင်းနိုင်ငံမှတင်သွင်းမည်ဖြစ်ပါသည်။</span></p>

@@ -23,9 +23,9 @@
         <div class="mb-5">
             <div class="row">
                 <div class="col-6">
-                    <p class="my-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -34,7 +34,7 @@
                 </div>
             </div>
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Applying for permission to change company name </b></span>
+                <span class="en"><b>Applying for permission to change company name </b></span>
                 <span class="mm"><b>ကုမ္ပဏီအမည်ပြောင်းလဲခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>
             </p>
             {{-- <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to define commercial date.</p>
@@ -49,35 +49,35 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Old Company Name </span><span
+                    <label for=""><span class="en">Old Company Name </span><span
                             class="mm">ကုမ္ပဏီဟောင်းအမည်</span></label>
                     <input type="text" class="form-control mt-1" value="{{ $profile->CompanyName }}" disabled>
 
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="eng">New Company Name</span><span
+                    <label for=""><span class="en">New Company Name</span><span
                             class="mm">ကုမ္ပဏီသစ်အမည်</span></label>
                     <input type="text" class="form-control mt-1" name="comName" required>
                 </div>
             </div>
             <div class="mt-2">
                 <label style="font-size: 16px;" class="mt-3"> <b><span
-                            class="eng">ရင်းနှီးမြှုပ်နှံသူပြောင်းလဲခြင်းကြောင့်အစုရှယ်ယာပြောင်းလဲမှုရှိပါသလား
+                            class="en">ရင်းနှီးမြှုပ်နှံသူပြောင်းလဲခြင်းကြောင့်အစုရှယ်ယာပြောင်းလဲမှုရှိပါသလား
                             ?</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံသူပြောင်းလဲခြင်းကြောင့်အစုရှယ်ယာပြောင်းလဲမှုရှိပါသလား
                             ?</span></b></label>
                 <input type="radio" id="shareYes" name="shareChange" value="1" style="width: 15px; height:15px;">
-                <label for="shareYes" style="margin-right: 20px;"><span class="eng">Yes </span><span
+                <label for="shareYes" style="margin-right: 20px;"><span class="en">Yes </span><span
                         class="mm">Yes</span></label>
 
                 <input type="radio" id="shareNo" name="shareChange" value="0" style="width: 15px; height:15px;"
                     checked>
-                <label for="shareNo"><span class="eng">No </span><span class="mm">No</span></label>
+                <label for="shareNo"><span class="en">No </span><span class="mm">No</span></label>
             </div>
             <div class="row mt-3">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="eng">Amend Reason
+                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea class="form-control" name="amendReason"></textarea>
@@ -86,32 +86,32 @@
             </div>
 
 
-            <h4 style="font-size: 15px;" class="mt-3"><span class="eng">Attachments</span><span
+            <h4 style="font-size: 15px;" class="mt-3"><span class="en">Attachments</span><span
                     class="mm">Attachments</span></h4>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Cover Letter (Reason Details)</span><span
+                    <label for=""><span class="en">Cover Letter (Reason Details)</span><span
                             class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်)</span></label>
                     <input type="file" class="form-control mt-1" name="coverLetter" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Company Registration Certificate</span><span
+                    <label for=""><span class="en">Company Registration Certificate</span><span
                             class="mm">ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်
                         </span></label>
                     <input type="file" class="form-control mt-1" name="comRegAtt" required>
-                    <small class="form-text" style="color: red;"><span class="eng">(Attach Company Registration
+                    <small class="form-text" style="color: red;"><span class="en">(Attach Company Registration
                             Certificate
                             which already
                             changed in MyCo)</span><span class="mm">MyCo တွင်ပြောင်းလဲထားပြီးဖြစ်သည့်
                             ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်တင်ပြရန်</span></small>
                 </div>
                 <div class="col-md-6 mt-2">
-                    <label for=""><span class="eng">Board of Direcotrs' resolution</span><span
+                    <label for=""><span class="en">Board of Direcotrs' resolution</span><span
                             class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
                     <input type="file" class="form-control mt-1" name="bod" required>
                 </div>
                 <div class="col-md-6 mt-2">
-                    <label for=""><span class="eng">MYCO Extract Form</span><span class="mm">MYCO Extract
+                    <label for=""><span class="en">MYCO Extract Form</span><span class="mm">MYCO Extract
                             Form</span></label>
                     <input type="file" class="form-control mt-1" name="mycoExtract">
                 </div>
@@ -121,10 +121,10 @@
                 </div>
                 <div class="col-md-6 mt-3">
                     <label for=""><span class="mm">ယခင်ကုမ္ပဏီအမည် ပြောင်းလဲခဲ့သောစာရွက်စာတမ်းများ</span><span
-                            class="eng">Previous Company Name Amend Attachment</span></label>
+                            class="en">Previous Company Name Amend Attachment</span></label>
                     <input type="file" class="form-control mt-1" name="preAmend">
                     <small style="color: red;"><span
-                            class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span class="eng">If
+                            class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span class="en">If
                             no previous company name amend (No need to attach a file)</span></small>
                 </div>
 

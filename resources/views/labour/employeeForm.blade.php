@@ -95,7 +95,7 @@
             <h2 class="mb-5">Appointed Labour</h2>
         @else
             <h2 class="mb-5 fw-bold text-secondary">
-                <span class="eng">Curriculum Vitae for Employee</span>
+                <span class="en">Curriculum Vitae for Employee</span>
                 <span class="mm">လျှောက်ထားသည့်နိုင်ငံခြားသား၏ အချက်အလက်များ</span>
             </h2>
         @endif
@@ -109,7 +109,7 @@
             <x-employee.employee-form-input-fields-layout>
                 {{-- <x-employee.employee-form-input-field labelEng="Name" labelMM="နာမည်" type="text" id="name" name="name" :value="$employeeName" /> --}}
                 <div class="col-md-6">
-                    <label for="name"><span class="eng">Name</span><span class="mm">နာမည်</span></label>
+                    <label for="name"><span class="en">Name</span><span class="mm">နာမည်</span></label>
                     <input type="text" class="form-control mt-2" id="name" name="name"
                         value="{{ $employeeName }}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
                 </div>
@@ -124,7 +124,7 @@
                     name="email" :value="$email" />
                 {{-- <x-employee.employee-form-input-field labelEng="Passport No." labelMM="နိုင်ငံကူးလက်မှတ်အမှတ်" type="text" id="passportNo" name="passportNo" :value="$passportNo" /> --}}
                 <div class="col-md-6">
-                    <label for="passportNo"><span class="eng">Passport No</span><span
+                    <label for="passportNo"><span class="en">Passport No</span><span
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
                     <input type="text" class="form-control mt-2" id="passportNo" name="passportNo"
                         value="{{ $passportNo }}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
@@ -138,7 +138,7 @@
                         type="date" name="dateOfBirth" :value="$dateOfBirth" />
 
                     <div class="col-md-6">
-                        <label for="gender"><span class="eng">Gender</span><span class="mm">ကျား/မ</span></label>
+                        <label for="gender"><span class="en">Gender</span><span class="mm">ကျား/မ</span></label>
                         <select id="gender" class="mt-2 form-control" name="gender" id="gender">
                             <option value="">Choose</option>
                             <option value="0" @if ($gender === '0') selected @endif>Male</option>
@@ -151,7 +151,7 @@
 
             <x-employee.employee-form-input-fields-layout>
                 <div class="col-md-6">
-                    <label for="nationality"><span class="eng">Nationality</span><span
+                    <label for="nationality"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></label>
                     <select class="mt-2 form-control" name="nationality_id" id="nationality">
                         <option value="">Choose</option>
@@ -168,7 +168,7 @@
                 @endif
                 @if ($isOpening)
                     <div class="col-md-6">
-                        <label for="employeePositon"><span class="eng">Work Permit</span><span
+                        <label for="employeePositon"><span class="en">Work Permit</span><span
                                 class="mm">အလုပ်လုပ်ခွင့်ကာလ</span></label>
                         <select class="mt-2 form-control" name="workPermit" id="workPermit">
                             <option value="">Choose</option>
@@ -188,7 +188,7 @@
                 <x-employee.employee-form-input-fields-layout>
                     {{-- <x-employee.employee-form-input-field labelEng="Date of Birth" labelMM="မွေးသက္ကရာဇ် (လရက်နှစ်)" type="date" id="dateOfBirth" name="dateOfBirth" :value="$dateOfBirth" /> --}}
                     <div class="col-md-6">
-                        <label for="dateOfBirth"><span class="eng">Date of Birth</span><span class="mm">မွေးသက္ကရာဇ်
+                        <label for="dateOfBirth"><span class="en">Date of Birth</span><span class="mm">မွေးသက္ကရာဇ်
                                 (လ/ရက်/နှစ်)</span></label>
                         <input type="date" class="form-control mt-2" id="dateOfBirth" name="dateOfBirth"
                             value="{{ $dateOfBirth }}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')"
@@ -196,7 +196,7 @@
                     </div>
 
                     <div class="col-md-6">
-                        <label for="gender"><span class="eng">Gender</span><span class="mm">ကျား/မ</span></label>
+                        <label for="gender"><span class="en">Gender</span><span class="mm">ကျား/မ</span></label>
                         <select id="gender" class="mt-2 form-control" name="gender" id="gender">
                             <option value="">Choose</option>
                             <option value="0" @if ($gender === '0') selected @endif>Male</option>
@@ -211,7 +211,7 @@
 
             <x-employee.employee-form-input-fields-layout>
                 <div class="col-md-6 ">
-                    <label for="workDurationFrom"><span class="eng">
+                    <label for="workDurationFrom"><span class="en">
                             @if ($isOpening)
                                 MIC Aprrove Duration (From)
                             @else
@@ -238,15 +238,15 @@
                         :value="$endWorkingDate" />
                 @endif
                 <div class="col-4 mt-3">
-                    <label for=""><span class="mm">နှစ်</span><span class="eng">Year</span></label>
+                    <label for=""><span class="mm">နှစ်</span><span class="en">Year</span></label>
                     <input type="number" name="impyear" class="form-control" id="impYear" ">
                 </div>
                 <div class="col-4 mt-3">
-                    <label for=""><span class="mm">လ</span><span class="eng">Month</span></label>
+                    <label for=""><span class="mm">လ</span><span class="en">Month</span></label>
                     <input type="number" name="impmonth" class="form-control" id="impMonth">
                 </div>
                 <div class="col-4 mt-3">
-                    <label for=""><span class="mm">ရက်</span><span class="eng">Day</span></label>
+                    <label for=""><span class="mm">ရက်</span><span class="en">Day</span></label>
                     <input type="number" name="impday" class="form-control" id="impDay">
                 </div>
             </x-employee.employee-form-input-fields-layout>
@@ -254,7 +254,7 @@
             <x-employee.employee-form-input-fields-layout>
                 
                 <div class="col-md-6">
-                    <label for="maritalStatus"><span class="eng">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
+                    <label for="maritalStatus"><span class="en">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
                     <select name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
                         <option value="">Choose</option>
                         <option value="0" @if ($maritalStatus === '0') selected @endif >Married</option>
@@ -263,7 +263,7 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label for="issueDate"><span class="eng">Country of Passport Issue</span><span class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
+                    <label for="issueDate"><span class="en">Country of Passport Issue</span><span class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
                     <select class="mt-2 form-control" name="country_id">
                         <option value="">Choose</option>
                           @foreach ($countries as $c)
@@ -291,7 +291,7 @@
                         name="stayExpireDate" :value="$stayExpireDate" />
 
                     <div class="col-md-6">
-                        <label for="Work Duration"><span class="eng">Work Duration</span><span
+                        <label for="Work Duration"><span class="en">Work Duration</span><span
                                 class="mm">ခန့်ထားမည့်ကာလ</span></label>
                         <select class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
                             <option value="">Choose</option>
@@ -308,7 +308,7 @@
             {{-- Employee Position Select and Currency --}}
             <x-employee.employee-form-input-fields-layout>
                 <div class="col-md-6">
-                    <label for="employeePositon"><span class="eng">Labour Position</span><span
+                    <label for="employeePositon"><span class="en">Labour Position</span><span
                             class="mm">ဝန်ထမ်းရာထူး</span></label>
                     <select class="mt-2 form-control" name="position_id" id="position" required>
                         <option value="">Choose</option>
@@ -319,7 +319,7 @@
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="eng">Current Salary</span><span
+                    <label for=""><span class="en">Current Salary</span><span
                             class="mm">လက်ရှိလစာ</span></label>
                     <div class="mt-2 row">
                         <div class="col-9">
@@ -344,14 +344,14 @@
                 <div class="col-md-6">
                     <fieldset class="form-group">
                         <label class="mb-2"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span
-                                class="eng"> Address in Local</span></label>
+                                class="en"> Address in Local</span></label>
                         <br />
                         <textarea class="form-control" name="localAddress" required>{{ $localAddress }}</textarea>
                     </fieldset>
                 </div>
                 <div class="col-md-6">
                     <fieldset class="form-group">
-                        <label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="eng">
+                        <label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="en">
                                 Address in Foreign</span></label>
                         <br />
                         <textarea class="form-control" name="foreignAddress" required>{{ $foreignAddress }}</textarea>
@@ -367,7 +367,7 @@
                         labelMM="ကော်မရှင်ခွင့်ပြုစာ အမှတ်" type="text" id="comission-approval-letter-no"
                         name="approveLetterNo" :value="$comissionApprovalLetterNo" />
                     <div class="col-md-6 ">
-                        <label for="comission-approval-date"><span class="eng">Comission Approval Date</span><span
+                        <label for="comission-approval-date"><span class="en">Comission Approval Date</span><span
                                 class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
                         <input type="date" onchange="workDurationApproveDate()" class="form-control mt-2"
                             id="comission-approval-date" name="approveDate" value="{{ $comissionApprovalDate }}">
@@ -397,7 +397,7 @@
                             labelMM="ယခင်ကုမ္ပဏီအမည်" type="text" id="nameOfPreviousCompany"
                             name="previousCompanyName" :value="$previousCompanyName" :required="$workInMyanmar === '1'" />
                         <div class="col-md-6">
-                            <label for="previousPosition"><span class="eng">Position</span><span
+                            <label for="previousPosition"><span class="en">Position</span><span
                                     class="mm">ရာထူး</span></label>
                             <select class="mt-2 form-control" name="previous_position_id" id="previousPosition"
                                 @if ($workInMyanmar === '1') required @endif>
@@ -437,7 +437,7 @@
 
                     @if ($permitAttach != '')
                         <p class="mt-5" style="color:red;"><b>***</b>
-                            <span class="eng">If you want to update your current attached files, Please
+                            <span class="en">If you want to update your current attached files, Please
                                 reupload..</span>
                             <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍
                                 ပြန်တင်ပါ။</span>
@@ -458,20 +458,20 @@
                 <hr class="my-5">
 
                 {{-- Employee Education --}}
-                <h5 class="text-secondary"><span class="eng">Employee's Education (only higher education certificates
+                <h5 class="text-secondary"><span class="en">Employee's Education (only higher education certificates
                         or degree or diploma) </span><span class="mm">ဝန်ထမ်းပညာရေး (အထက်တန်းပညာရေးလက်မှတ်များ
                         သို့မဟုတ် ဘွဲ့ သို့မဟုတ် ဒီပလိုမာများ)</span></h5>
 
                 <div class="mt-5">
                     <p>
-                        <span class="eng">Employee Education Level</span>
+                        <span class="en">Employee Education Level</span>
                         <span class="mm">အလုပ်သမား၏ ပညာအရည်အချင်း</span>
                     </p>
                     <div class="mt-3">
                         <input id="graduate" name="graduated" value="1" type="radio"
                             @if ($graduated === '1') checked @endif>
                         <label for="graduate">
-                            <span class="eng">Graduated</span>
+                            <span class="en">Graduated</span>
                             <span class="mm">ဘွဲ့ရ</span>
                         </label>
                     </div>
@@ -479,7 +479,7 @@
                         <input id="undergrad" name="graduated" type="radio" value="0"
                             @if ($graduated === '0') checked @endif>
                         <label for="undergrad">
-                            <span class="eng">Undergraduated</span>
+                            <span class="en">Undergraduated</span>
                             <span class="mm">ဘွဲ့ကြို</span>
                         </label>
                     </div>
@@ -508,7 +508,7 @@
             <hr class="my-5">
 
             {{-- Attachments Section --}}
-            <h5 class="text-secondary"><span class="eng">Labour's Attachments</span><span
+            <h5 class="text-secondary"><span class="en">Labour's Attachments</span><span
                     class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h5>
 
 
@@ -517,7 +517,7 @@
                 <x-employee.employee-form-uploaded-attachments :passportCopyAttachLink="$passportCopyAttach" :degreeCertificateAttachLink="$degreeCertificateAttach" :notryAttachLink="$notryAttach"
                     :labourPhotoAttachLink="$labourPhotoAttach" :companyAgreementAttachLink="$companyAgreementAttach" :pledgeAllegianceAttachLink="$pledgeAllegianceAttach" />
                 <p class="mt-5" style="color:red;"><b>***</b>
-                    <span class="eng">If you want to update your current attached files, Please reupload..</span>
+                    <span class="en">If you want to update your current attached files, Please reupload..</span>
                     <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
                 </p>
 
@@ -531,24 +531,24 @@
             @if ($isOpening && $isEdit)
                 <div class="row">
                     <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
-                        <p><span class="eng">Passport Copy </span><span class="mm">နိုင်ငံကူးလက်မှတ် မိတ္တူ</span>
+                        <p><span class="en">Passport Copy </span><span class="mm">နိုင်ငံကူးလက်မှတ် မိတ္တူ</span>
                         </p>
                         <a href="{{ URL::to($passportCopyAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between"
                         style="margin-left: 200px;">
-                        <p><span class="eng">Labour's Photo</span><span class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></p>
+                        <p><span class="en">Labour's Photo</span><span class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></p>
                         <a href="{{ URL::to($labourPhotoAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
-                        <p><span class="eng">Appointed Letter (MIC Permit)</span><span class="mm">ခန့်အပ်စာ</span>
+                        <p><span class="en">Appointed Letter (MIC Permit)</span><span class="mm">ခန့်အပ်စာ</span>
                         </p>
                         <a href="{{ URL::to($permitAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
                 </div>
 
                 <p class="mt-5" style="color:red;"><b>***</b>
-                    <span class="eng">If you want to update your current attached files, Please reupload..</span>
+                    <span class="en">If you want to update your current attached files, Please reupload..</span>
                     <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
                 </p>
                 <input type="hidden" name="oldPassport" value="{{ $passportCopyAttach }}">

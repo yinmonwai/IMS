@@ -53,9 +53,9 @@
         <div class="ms-4">
             <div class="row">
                 <div class="col-6">
-                    <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -64,7 +64,7 @@
                 </div>
             </div>
             <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Apply Reexport Machinery</b></span>
+                <span class="en"><b>Apply Reexport Machinery</b></span>
                 <span class="mm"><b>ခွင့်ပြုပြီး စက်ပစ္စည်းများ ပြည်ပသို့ ပြန်လည်တင်ပို့ခွင့်တင်ပြခြင်း</b></span>
             </p>
         </div>
@@ -86,33 +86,33 @@
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr>
                             <th colspan="2"></th>
-                            <th colspan="2"><span class="eng">Proposal</span><span
+                            <th colspan="2"><span class="en">Proposal</span><span
                                     class="mm">မူလအဆိုပြချက်ပါ</span></th>
-                            <th><span class="eng">Approved</span><span class="mm">ခွင့်ပြုပြီး</span></th>
-                            <th><span class="eng">Returned</span><span class="mm">ပြန်လည်အပ်နှံပြီး</span></th>
-                            <th colspan="1"><span class="eng">Returned</span><span
+                            <th><span class="en">Approved</span><span class="mm">ခွင့်ပြုပြီး</span></th>
+                            <th><span class="en">Returned</span><span class="mm">ပြန်လည်အပ်နှံပြီး</span></th>
+                            <th colspan="1"><span class="en">Returned</span><span
                                     class="mm">ပြန်လည်တင်ပို့ပြီး</span></th>
-                            <th colspan="1"><span class="eng">Remain</span><span class="mm">လက်ကျန်</span></th>
-                            <th colspan="6"><span class="eng">Current Apply</span><span
+                            <th colspan="1"><span class="en">Remain</span><span class="mm">လက်ကျန်</span></th>
+                            <th colspan="6"><span class="en">Current Apply</span><span
                                     class="mm">ပြန်လည်တင်ပို့မည့်</span></th>
                         </tr>
                         <tr>
-                            <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                            <th><span class="eng">Approved Date</span><span class="mm">ခွင့်ပြုရက်စွဲ</span></th>
-                            <th><span class="eng">Description/ HS Code</span><span class="mm">စက်ပစ္စည်းအမည်/HS
+                            <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                            <th><span class="en">Approved Date</span><span class="mm">ခွင့်ပြုရက်စွဲ</span></th>
+                            <th><span class="en">Description/ HS Code</span><span class="mm">စက်ပစ္စည်းအမည်/HS
                                     ကုတ်နံပါတ်</span></th>
-                            <th width="10%"><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th width="10%"><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th width="10%"><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th width="10%"><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th width="10%"><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th width="10%"><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th width="10%"><span class="eng">Unit<br>Price</span><span
+                            <th width="10%"><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th width="10%"><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th width="10%"><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th width="10%"><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th width="10%"><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th width="10%"><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th width="10%"><span class="en">Unit<br>Price</span><span
                                     class="mm">တစ်ခုချင်း<br>တန်ဖိုး</span></th>
-                            <th><span class="eng">Letter No</span><span class="mm">စာနံပါတ်</span></th>
-                            <th><span class="eng">Invoice No</span><span class="mm">ကုန်ပို့လွှာ <br> အမှတ်</span>
+                            <th><span class="en">Letter No</span><span class="mm">စာနံပါတ်</span></th>
+                            <th><span class="en">Invoice No</span><span class="mm">ကုန်ပို့လွှာ <br> အမှတ်</span>
                             </th>
-                            <th><span class="eng">Serial No</span><span class="mm">နံပါတ်စဉ်</span></th>
+                            <th><span class="en">Serial No</span><span class="mm">နံပါတ်စဉ်</span></th>
                             <th></th>
                         </tr>
                     </thead>
@@ -283,13 +283,13 @@
                                     ကိုက်ညီမှုရှိကြောင်း ဝန်ခံဂတိပြုပါသည်။</p>
                                 <div class="row mt-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="invoiceNo"><span class="eng">Invoice No</span><span
+                                        <label for="invoiceNo"><span class="en">Invoice No</span><span
                                                 class="mm">ကုန်ပို့လွှာနံပါတ်</span></label>
                                         <input id="invoiceNo" type="text" class="form-control mt-1"
                                             name="invoiceNo[]" required>
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="invoiceDate"><span class="eng">Invoice Date</span><span
+                                        <label for="invoiceDate"><span class="en">Invoice Date</span><span
                                                 class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
                                         <input id="invoiceDate" type="date" class="form-control mt-1"
                                             name="invoiceDate[]" required>
@@ -297,13 +297,13 @@
                                 </div>
                                 <div class="row my-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="amount"><span class="eng">Reexport Amount</span><span
+                                        <label for="amount"><span class="en">Reexport Amount</span><span
                                                 class="mm">ပြန်လည်တင်ပို့မည့်တန်ဖိုး</span></label>
                                         <input id="amount" type="number" step="any" min="0"
                                             class="form-control mt-1" name="amount[]">
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="invoice"><span class="eng">Invoice</span><span
+                                        <label for="invoice"><span class="en">Invoice</span><span
                                                 class="mm">ကုန်ပို့လွှာ</span></label>
                                         <input id="invoice" type="file" class="form-control mt-1" name="invoice[]"
                                             required accept=".pdf">
@@ -317,11 +317,11 @@
                         </div>
                     </div>
                     <div class="my-3 px-2">
-                        <h5 class="my-3"><span class="eng">Attachment</span><span class="mm">ဖိုင်တွဲများ</span>
+                        <h5 class="my-3"><span class="en">Attachment</span><span class="mm">ဖိုင်တွဲများ</span>
                         </h5>
                         <div class="row mt-2">
                             <div class="col-6">
-                                <label><span class="eng">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span>
+                                <label><span class="en">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span>
                                 </label>
                                 <div class="d-flex">
                                     <input type="file" class="form-control mt-1" accept="application/pdf"
@@ -340,7 +340,7 @@
                             </div>
                             <div class="col-md-6 p-2">
                                 <div id="dynamic-attach-area2" class="px-">
-                                    <label><span class="eng">Recommendation Letter</span> <span
+                                    <label><span class="en">Recommendation Letter</span> <span
                                             class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထောက်ခံစာ</span> <span
                                             class="text-danger">(*.pdf)</span></label>
                                     <div class="d-flex">
@@ -356,7 +356,7 @@
                             </div>
                             <div class="col-md-6 p-2">
                                 <div id="dynamic-attach-area4" class="px-2">
-                                    <label><span class="eng">Other Approve Letter</span><span
+                                    <label><span class="en">Other Approve Letter</span><span
                                             class="mm">အခြားခွင့်ပြုစာ</span> <span
                                             class="text-danger">(*.pdf)</span></label>
                                     <div class="d-flex">

@@ -72,9 +72,9 @@
         <div class="ms-5">
             <div class="row">
                 <div class="col-6">
-                    <p class="mt-5"><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="mt-5"><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -83,7 +83,7 @@
                 </div>
             </div>
             <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>{{ $title }}</b></span>
+                <span class="en"><b>{{ $title }}</b></span>
                 <span class="mm"><b>{{ $title1 }}</b></span>
             </p>
             <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission

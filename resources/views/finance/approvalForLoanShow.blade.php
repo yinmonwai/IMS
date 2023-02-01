@@ -74,15 +74,15 @@
                             <thead>
                                 <tr>
                                     <th>
-                                        <span class="mm">အဖွဲ့အစည်းအမည်</span> <span class="eng">Name of
+                                        <span class="mm">အဖွဲ့အစည်းအမည်</span> <span class="en">Name of
                                             Lender</span>
                                     </th>
                                     <th>
-                                        <span class="mm">ချေးငွေပမာဏ(USD)</span> <span class="eng">Loan
+                                        <span class="mm">ချေးငွေပမာဏ(USD)</span> <span class="en">Loan
                                             Amount(USD)</span>
                                     </th>
                                     <th>
-                                        <span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate per
+                                        <span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate per
                                             annum</span>
                                     </th>
                                 </tr>
@@ -111,15 +111,15 @@
                             <thead>
                                 <tr>
                                     <th>
-                                        <span class="mm">အဖွဲ့အစည်းအမည်</span> <span class="eng">Name of
+                                        <span class="mm">အဖွဲ့အစည်းအမည်</span> <span class="en">Name of
                                             Lender</span>
                                     </th>
                                     <th>
-                                        <span class="mm">ချေးငွေပမာဏ(USD)</span> <span class="eng">Loan
+                                        <span class="mm">ချေးငွေပမာဏ(USD)</span> <span class="en">Loan
                                             Amount(USD)</span>
                                     </th>
                                     <th>
-                                        <span class="mm">အတိုးနှုန်း</span> <span class="eng">Interest Rate per
+                                        <span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate per
                                             annum</span>
                                     </th>
                                 </tr>
@@ -139,7 +139,7 @@
                 </div>
                 @if ($loanApproval->check_invest_amt_change == 1)
                     <label for=""><b>
-                            {{-- <span class="eng"> Current Invested Amount</span> --}}
+                            {{-- <span class="en"> Current Invested Amount</span> --}}
                             <span class="">ချေးငွေပြောင်းလဲခြင်းကြောင့်
                                 ရင်းနှီးမြှုပ်နှံထည့်ဝင်မှုပုံစံပြင်ဆင်ခြင်း</span>
                         </b></label>
@@ -207,20 +207,20 @@
                 @endif
                 <div class="col-md-6 my-2">
                     <span class="mm ">ငွေသားထည်ဝင်မှုပမာဏ(MMK)-{{ $loanApproval->inCashMMK }}</span><span
-                        class="eng">Current In Cash(MMK) -{{ $loanApproval->inCashMMK }}</span>
+                        class="en">Current In Cash(MMK) -{{ $loanApproval->inCashMMK }}</span>
                 </div>
                 <div class="col-md-6 my-2">
                     <span class="mm ">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှပမာဏ(MMK) -
-                        {{ $loanApproval->inKindMMK }}</span><span class="eng">Current In Kind(MMK) -
+                        {{ $loanApproval->inKindMMK }}</span><span class="en">Current In Kind(MMK) -
                         {{ $loanApproval->inKindMMK }}</span>
                 </div>
                 <div class="col-md-6 my-2">
                     <span class="mm ">ငွေသားထည်ဝင်မှုပမာဏ(USD)-{{ $loanApproval->inCashUSD }}</span><span
-                        class="eng">Current In Cash(USD) -{{ $loanApproval->inCashUSD }}</span>
+                        class="en">Current In Cash(USD) -{{ $loanApproval->inCashUSD }}</span>
                 </div>
                 <div class="col-md-6 my-2">
                     <span class="mm ">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှပမာဏ(USD) -
-                        {{ $loanApproval->inKindUSD }}</span><span class="eng">Current In Kind(USD) -
+                        {{ $loanApproval->inKindUSD }}</span><span class="en">Current In Kind(USD) -
                         {{ $loanApproval->inKindUSD }}</span>
                 </div>
                 <div class="mx-2 mt-4">

@@ -7,20 +7,20 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
-        <h4 class="text-secondary"><span class="eng">Resigned Employees List</span> <span class="mm">
+        <h4 class="text-secondary"><span class="en">Resigned Employees List</span> <span class="mm">
                 ရာထူးမှ နှုတ်ထွက်သော ဝန်ထမ်းစာရင်း</span></h4>
     </div>
     <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဉ်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Name</span><span class="mm">နာမည်</span>
+                    <th scope="col" style="width: 30%;"><span class="en">Name</span><span class="mm">နာမည်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Passport No.</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Passport No.</span><span
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
-                    <th scope="col" style="width: 20%;"><span class="eng">Nationality</span><span
+                    <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
                 </tr>
             </thead>

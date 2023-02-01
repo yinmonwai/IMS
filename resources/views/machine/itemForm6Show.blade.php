@@ -78,14 +78,14 @@
                             <th colspan="8"><b>{{ $thead1 }}</b></th>
                         </tr>
                         <tr>
-                            <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                            <th><span class="eng">Item Name</span><span class="mm">ပစ္စည်းအမျိုးအမည်</span> </th>
-                            <th><span class="eng">HS Code</span><span class="mm">HS ကုတ်</span></th>
-                            <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th><span class="eng">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
+                            <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                            <th><span class="en">Item Name</span><span class="mm">ပစ္စည်းအမျိုးအမည်</span> </th>
+                            <th><span class="en">HS Code</span><span class="mm">HS ကုတ်</span></th>
+                            <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+                            <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th><span class="en">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
                                     နိုင်ငံ</span></th>
                         </tr>
                     </thead>
@@ -134,14 +134,14 @@
                             <th colspan="8"><b>{{ $thead2 }}</b></th>
                         </tr>
                         <tr>
-                            <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                            <th><span class="eng">Item Name</span><span class="mm">ပစ္စည်းအမျိုးအမည်</span> </th>
-                            <th><span class="eng">HS Code</span><span class="mm">HS ကုတ်</span></th>
-                            <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th><span class="eng">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
+                            <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                            <th><span class="en">Item Name</span><span class="mm">ပစ္စည်းအမျိုးအမည်</span> </th>
+                            <th><span class="en">HS Code</span><span class="mm">HS ကုတ်</span></th>
+                            <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+                            <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th><span class="en">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
                                     နိုင်ငံ</span></th>
                         </tr>
                     </thead>
@@ -190,13 +190,13 @@
                             <th colspan="7"><b>ထုတ်ကုန်ပစ္စည်းစာရင်း</b></th>
                         </tr>
                         <tr>
-                            <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                            <th width="40%"><span class="eng">Description</span><span
+                            <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                            <th width="40%"><span class="en">Description</span><span
                                     class="mm">အကြောင်းအရာ</span></th>
-                            <th><span class="eng">HS Code</span><span class="mm">HS ကုတ်</span></th>
-                            <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th><span class="eng">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
+                            <th><span class="en">HS Code</span><span class="mm">HS ကုတ်</span></th>
+                            <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+                            <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th><span class="en">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
                         </tr>
                     </thead>
                     <tbody>

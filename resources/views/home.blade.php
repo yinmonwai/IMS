@@ -35,7 +35,7 @@
         </div>
     @endif
     <div id="headers-section" class="mx-auto" style="width: 95%;">
-        <h4 class="text-secondary"><span class="eng">Home</span><span class="mm">မူလစာမျက်နှာ</span></h4>
+        <h4 class="text-secondary"><span class="en">Home</span><span class="mm">မူလစာမျက်နှာ</span></h4>
     </div>
 
     {{-- Search Filters --}}
@@ -49,20 +49,20 @@
                 </div>
 
                 <div class="col-3">
-                    <label for="applied-date-from" class="form-label"><span class="eng">Applied Date (From)</span><span
+                    <label for="applied-date-from" class="form-label"><span class="en">Applied Date (From)</span><span
                             class="mm">လျှောက်ထားသည့်ရက် (မှ)</span></label>
                     <input name="from_date" type="date" class="form-control" id="applied-date-from"
                         value="{{ $r_from_date }}">
                 </div>
                 <div class="col-3">
-                    <label for="applied-date-to" class="form-label"><span class="eng">Applied Date (To)</span><span
+                    <label for="applied-date-to" class="form-label"><span class="en">Applied Date (To)</span><span
                             class="mm">လျှောက်ထားသည့်ရက် (ထိ)</span></label>
                     <input name="to_date" type="date" class="form-control" id="applied-date-to"
                         value="{{ $r_to_date }}">
                 </div>
 
                 <div class="col-3">
-                    <label for="status-select" class="form-label"><span class="eng">Status</span><span
+                    <label for="status-select" class="form-label"><span class="en">Status</span><span
                             class="mm">အဆင့်</span></label>
                     <select class="form-select" id="status-select" name="status">
                         <option @if (0 == $searchStatus) selected @endif>Choose</option>
@@ -73,7 +73,7 @@
                     </select>
                 </div>
                 <div class="col-6 mt-2">
-                    <label for="status-select" class="form-label"><span class="eng">Form Type</span><span
+                    <label for="status-select" class="form-label"><span class="en">Form Type</span><span
                             class="mm">လျှောက်လွှာအမျိုးအစား</span></label>
                     <select class="form-select" id="status-select" name="formType">
                         <option @if (0 == $searchStatus) selected @endif>Choose</option>
@@ -84,7 +84,7 @@
                     </select>
                 </div>
                 <div class="col-5 mt-2">
-                    <label for="section-select" class="form-label"><span class="eng">Section</span><span
+                    <label for="section-select" class="form-label"><span class="en">Section</span><span
                             class="mm">ကဏ္ဍ</span></label>
                     <select name="section" class="form-select" id="section-select">
                         @foreach ($section as $result)
@@ -108,16 +108,16 @@
         <table class="row-border hover" id="home">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဉ်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
                     </th>
                     <th scope="col" style="width: 20%;">Reference ID</th>
-                    <th scope="col" style="width: 20%;"><span class="eng">Applied Date</span><span
+                    <th scope="col" style="width: 20%;"><span class="en">Applied Date</span><span
                             class="mm">လျှောက်ထားသည့်ရက်</span></th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Subject</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Subject</span><span
                             class="mm">အကြောင်းအရာ</span></th>
-                    <th scope="col" style="width: 10%;"><span class="eng">Status</span><span
+                    <th scope="col" style="width: 10%;"><span class="en">Status</span><span
                             class="mm">အဆင့်</span></th>
-                    <th scope="col" style="width: 7%;"><span class="eng">Section</span><span
+                    <th scope="col" style="width: 7%;"><span class="en">Section</span><span
                             class="mm">ကဏ္ဍ</span></th>
                     <th scope="col" style="width: 20%;">Action</th>
 

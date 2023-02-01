@@ -6,7 +6,7 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
-        <h4 class="text-secondary text-center"><span class="eng">Employee Resign</span> <span
+        <h4 class="text-secondary text-center"><span class="en">Employee Resign</span> <span
                 class="mm">နှုတ်ထွက်ဝန်ထမ်း</span></h4>
     </div>
     @if ($appointLabourOpening->profile_id)
@@ -19,35 +19,35 @@
                 method="post" enctype="multipart/form-data">
                 @csrf
                 <div class="row ">
-                    <p class="col-6"><span class="eng">Name</span><span class="mm">နာမည်</span></p>
+                    <p class="col-6"><span class="en">Name</span><span class="mm">နာမည်</span></p>
                     {{-- Backend Modify - * Add Employee name --}}
                     <p class="col-6 text-center">{{ $appointLabourOpening->LabourName }}</p>
                 </div>
                 <div class="row">
-                    <p class="col-6"><span class="eng">Nationality</span><span class="mm">နိုင်ငံသား</span></p>
+                    <p class="col-6"><span class="en">Nationality</span><span class="mm">နိုင်ငံသား</span></p>
                     {{-- Backend Modify - * Add Employee Nationality --}}
                     <p class="col-6 text-center">{{ $appointLabourOpening->nationality->NationalityName }}</p>
                 </div>
                 <div class="row">
-                    <p class="col-6"><span class="eng">Passport No</span><span
+                    <p class="col-6"><span class="en">Passport No</span><span
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></p>
                     {{-- Backend Modify - * Add Employee Passport No. --}}
                     <p class="col-6 text-center">{{ $appointLabourOpening->PassportName }}3</p>
                 </div>
                 <div class="row">
-                    <p class="col-6"><span class="eng">Position</span><span class="mm">ရာထူး</span></p>
+                    <p class="col-6"><span class="en">Position</span><span class="mm">ရာထူး</span></p>
                     {{-- Backend Modify - * Add Employee Position --}}
                     <p class="col-6 text-center">{{ $appointLabourOpening->position->PositionName }}</p>
                 </div>
                 <div class="row mt-3">
-                    <p class="col-6"><span class="eng">Resign Date</span><span
+                    <p class="col-6"><span class="en">Resign Date</span><span
                             class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်ရက်စွဲ</span></p>
                     {{-- Backend Modify - * Add Employee Position --}}
                     <input type="date" class="col-6 form-control" name="resign_date">
                 </div>
 
                 <div class="row mt-3">
-                    <p class="col-6"><span class="eng">Resign Attach</span><span
+                    <p class="col-6"><span class="en">Resign Attach</span><span
                             class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်စာ</span></p>
                     <input class="form-control" type="file" name="resign_attach" required />
                 </div>
@@ -76,40 +76,40 @@
                                     style="object-fit: cover; border-radius:100%;">
                             </div>
                             <div class="row">
-                                <p class="col-6"><span class="eng">Name</span><span class="mm">နာမည်</span></p>
+                                <p class="col-6"><span class="en">Name</span><span class="mm">နာမည်</span></p>
                                 {{-- Backend Modify - * Add Employee name --}}
                                 <p class="col-6 text-center">{{ $appointLabourOpening->LabourName }}</p>
                             </div>
                             <div class="row">
-                                <p class="col-6"><span class="eng">Nationality</span><span
+                                <p class="col-6"><span class="en">Nationality</span><span
                                         class="mm">နိုင်ငံသား</span></p>
                                 {{-- Backend Modify - * Add Employee Nationality --}}
                                 <p class="col-6 text-center">{{ $appointLabourOpening->nationality->NationalityName }}</p>
                             </div>
                             <div class="row">
-                                <p class="col-6"><span class="eng">Passport No</span><span
+                                <p class="col-6"><span class="en">Passport No</span><span
                                         class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></p>
                                 {{-- Backend Modify - * Add Employee Passport No. --}}
                                 <p class="col-6 text-center">{{ $appointLabourOpening->PassportName }}3</p>
                             </div>
                             <div class="row">
-                                <p class="col-6"><span class="eng">Position</span><span class="mm">ရာထူး</span></p>
+                                <p class="col-6"><span class="en">Position</span><span class="mm">ရာထူး</span></p>
                                 {{-- Backend Modify - * Add Employee Position --}}
                                 <p class="col-6 text-center">{{ $appointLabourOpening->position->PositionName }}</p>
                             </div>
                             <div class="row mt-3">
-                                <p class="col-6"><span class="eng">Resign Date</span><span
+                                <p class="col-6"><span class="en">Resign Date</span><span
                                         class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်ရက်စွဲ</span></p>
                                 {{-- Backend Modify - * Add Employee Position --}}
                                 <input class="col-6 form-control" type="date" name="resign_date">
                             </div>
                             <div class="row mt-3">
-                                <p class="col-6"><span class="eng">Resign Attach</span><span
+                                <p class="col-6"><span class="en">Resign Attach</span><span
                                         class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်စာ</span></p>
                                 <input class="form-control" type="file" name="resign_attach" required />
                             </div>
                             <div class="row mt-4">
-                                <p class="col-12"><span class="eng">MIC Permit Attach</span><span
+                                <p class="col-12"><span class="en">MIC Permit Attach</span><span
                                         class="mm">ကော်မရှင်မှ ခွင့်ပြုသည့် ခန့်ထားစာ</span></p>
                                 <input class="form-control" type="file" name="permit_attach" required />
                             </div>

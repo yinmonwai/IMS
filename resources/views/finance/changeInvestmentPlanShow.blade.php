@@ -99,45 +99,45 @@
                             <thead>
                                 <tr>
                                     <th rowspan="2" style="width: 20%">
-                                        <span class="mm">အမျိုးအစား</span> <span class="eng">Categories</span>
+                                        <span class="mm">အမျိုးအစား</span> <span class="en">Categories</span>
                                     </th>
                                     <th rowspan="1" colspan="3" style="width: 40%">
-                                        <span class="mm">မူလထည့်ဝင်မှုပုံစံ</span> <span class="eng">Original
+                                        <span class="mm">မူလထည့်ဝင်မှုပုံစံ</span> <span class="en">Original
                                             Investment Plan</span>
                                     </th>
                                     <th rowspan="1" colspan="3" style="width: 40%">
                                         <span class="mm">ပြင်ဆင်မည့်ထည့်ဝင်မှုပုံစံ</span> <span
-                                            class="eng">Investment Plan to be Change</span>
+                                            class="en">Investment Plan to be Change</span>
                                     </th>
 
                                 </tr>
                                 <tr>
                                     <th colspan="1">
-                                        <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="eng">Total Amount in
+                                        <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount in
                                             MMK </span>
                                     </th>
                                     <th colspan="1">
-                                        <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ</span> <span class="eng">Total Amount in
+                                        <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ</span> <span class="en">Total Amount in
                                             USD</span>
                                     </th>
                                     <th colspan="1">
                                         <span class="mm">စုစုပေါင်းပမာဏ
                                             {{ $capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span> <span
-                                            class="eng">Total Amount
+                                            class="en">Total Amount
                                             {{ $capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
                                     </th>
                                     <th colspan="1">
-                                        <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="eng">Total Amount in
+                                        <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount in
                                             Myanmar</span>
                                     </th>
                                     <th colspan="1">
-                                        <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ </span> <span class="eng">Total Amount in
+                                        <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ </span> <span class="en">Total Amount in
                                             Myanmar</span>
                                     </th>
                                     <th colspan="1">
                                         <span class="mm">စုစုပေါင်းပမာဏ
                                             {{ $capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span> <span
-                                            class="eng">Total Amount
+                                            class="en">Total Amount
                                             {{ $capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
                                     </th>
                                 </tr>
@@ -145,7 +145,7 @@
                             <tbody>
                                 <tr>
 
-                                    <td> <span class="mm">ငွေသား </span> <span class="eng">Cash and
+                                    <td> <span class="mm">ငွေသား </span> <span class="en">Cash and
                                             Equivalents</span> </td>
                                     <td>{{ $capitalHistory->cashMMK }}</td>
                                     <td>{{ $capitalHistory->cashUSD }}</td>
@@ -156,7 +156,7 @@
                                 </tr>
                                 <tr>
                                     <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span
-                                            class="eng"> Machinery and Equipment</span></td>
+                                            class="en"> Machinery and Equipment</span></td>
                                     <td>{{ $capitalHistory->machineMMK }}</td>
                                     <td>{{ $capitalHistory->machineUSD }}</td>
                                     <td>{{ $capitalHistory->machineTotal }}</td>
@@ -165,7 +165,7 @@
                                     <td>{{ $capital->machineTotal }}</td>
                                 </tr>
                                 <tr>
-                                    <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="eng"> Raw
+                                    <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="en"> Raw
                                             Materials</span></td>
                                     <td>{{ $capitalHistory->rawMMK }}</td>
                                     <td>{{ $capitalHistory->rawUSD }}</td>
@@ -176,7 +176,7 @@
                                 </tr>
                                 <tr>
                                     <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
-                                            class="eng">Construction Materials</span> </td>
+                                            class="en">Construction Materials</span> </td>
                                     <td>{{ $capitalHistory->constructionMMK }}</td>
                                     <td>{{ $capitalHistory->constructionUSD }}</td>
                                     <td>{{ $capitalHistory->constructionTotal }}</td>
@@ -185,7 +185,7 @@
                                     <td>{{ $capital->constructionTotal }}</td>
                                 </tr>
                                 <tr>
-                                    <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="eng">Vehicles</span>
+                                    <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="en">Vehicles</span>
                                     </td>
                                     <td>{{ $capitalHistory->vehicleMMK }}</td>
                                     <td>{{ $capitalHistory->vehicleUSD }}</td>
@@ -196,7 +196,7 @@
                                 </tr>
                                 <tr>
                                     <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span> <span
-                                            class="eng">Land and Building</span></td>
+                                            class="en">Land and Building</span></td>
                                     <td>{{ $capitalHistory->buildingMMK }}</td>
                                     <td>{{ $capitalHistory->buildingUSD }}</td>
                                     <td>{{ $capitalHistory->buildingTotal }}</td>
@@ -206,7 +206,7 @@
                                 </tr>
                                 <tr>
                                     <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
-                                            class="eng">Furniture and Fixtures</span> </td>
+                                            class="en">Furniture and Fixtures</span> </td>
                                     <td>{{ $capitalHistory->furnitureMMK }}</td>
                                     <td>{{ $capitalHistory->furnitureUSD }}</td>
                                     <td>{{ $capitalHistory->furnitureTotal }}</td>
@@ -219,7 +219,7 @@
                                             မူပိုင်ခွင့်
                                             စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                             (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
-                                            class="eng">Itellectual property rights under any laws</span> </td>
+                                            class="en">Itellectual property rights under any laws</span> </td>
                                     <td>{{ $capitalHistory->intellectualUSD }}</td>
                                     <td>{{ $capitalHistory->intellectualMMK }}</td>
                                     <td>{{ $capitalHistory->intellectualTotal }}</td>

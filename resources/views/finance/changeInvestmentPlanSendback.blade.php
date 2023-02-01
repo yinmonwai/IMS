@@ -75,34 +75,34 @@
                                         <tr>
                                             <th rowspan="2" style="width: 30%">
                                                 <span class="mm">အမျိုးအစား</span> <span
-                                                    class="eng">Categories</span>
+                                                    class="en">Categories</span>
                                             </th>
                                             <th rowspan="1" colspan="3" style="width: 40%">
                                                 <span class="mm">ပြင်ဆင်မည့်ထည့်ဝင်မှုပုံစံ</span> <span
-                                                    class="eng">Investment Plan to be Change</span>
+                                                    class="en">Investment Plan to be Change</span>
                                             </th>
                                         </tr>
                                         <tr>
                                             <th colspan="1">
                                                 <span class="mm">မြန်မာကျပ်ငွေစုစုပေါင်းပမာဏ<br>(ကျပ်သန်း) </span> <span
-                                                    class="eng">Total Amount in Myanmar Kyat</span>
+                                                    class="en">Total Amount in Myanmar Kyat</span>
                                             </th>
                                             <th colspan="1">
                                                 <span
                                                     class="mm">မြန်မာကျပ်ငွေစုစုပေါင်းပမာဏနှင့်တူညီသော<br>(အမေရိကန်ဒေါ်လာသန်း)
-                                                </span> <span class="eng">Equivalent Amount in USD</span>
+                                                </span> <span class="en">Equivalent Amount in USD</span>
                                             </th>
                                             <th colspan="1">
                                                 <span class="mm">စုစုပေါင်းပမာဏ
                                                     {{ $capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span>
-                                                <span class="eng">Total Amount
+                                                <span class="en">Total Amount
                                                     {{ $capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
                                             </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td> <span class="mm">ငွေသား </span> <span class="eng">Cash and
+                                            <td> <span class="mm">ငွေသား </span> <span class="en">Cash and
                                                     Equivalents</span> </td>
                                             <td><input type="number" class="form-control " min="0" name="cashMMK"
                                                     value="{{ $capital->cashMMK }}"></td>
@@ -114,7 +114,7 @@
                                         </tr>
                                         <tr>
                                             <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span
-                                                    class="eng"> Machinery and Equipment</span></td>
+                                                    class="en"> Machinery and Equipment</span></td>
                                             <td><input type="number" class="form-control " min="0" name="machineMMK"
                                                     value="{{ $capital->machineMMK }}"></td>
                                             <td><input type="number" class="form-control " min="0" name="machineUSD"
@@ -123,7 +123,7 @@
                                                     name="machineTotal" value="{{ $capital->machineTotal }}"></td>
                                         </tr>
                                         <tr>
-                                            <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="eng"> Raw
+                                            <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="en"> Raw
                                                     Materials</span></td>
 
                                             <td><input type="number" class="form-control " min="0" name="rawMMK"
@@ -135,7 +135,7 @@
                                         </tr>
                                         <tr>
                                             <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
-                                                    class="eng">Construction Materials</span> </td>
+                                                    class="en">Construction Materials</span> </td>
                                             <td><input type="number" class="form-control " min="0"
                                                     name="constructionMMK" value="{{ $capital->constructionMMK }}"></td>
                                             <td><input type="number" class="form-control " min="0"
@@ -146,7 +146,7 @@
                                         </tr>
                                         <tr>
                                             <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span
-                                                    class="eng">Vehicles</span> </td>
+                                                    class="en">Vehicles</span> </td>
                                             <td><input type="number" class="form-control " min="0"
                                                     name="vehicleMMK" value="{{ $capital->vehicleMMK }}"></td>
                                             <td><input type="number" class="form-control " min="0"
@@ -156,7 +156,7 @@
                                         </tr>
                                         <tr>
                                             <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span>
-                                                <span class="eng">Land and Building</span>
+                                                <span class="en">Land and Building</span>
                                             </td>
                                             <td><input type="number" class="form-control " min="0"
                                                     name="buildingMMK" value="{{ $capital->buildingMMK }}"></td>
@@ -167,7 +167,7 @@
                                         </tr>
                                         <tr>
                                             <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
-                                                    class="eng">Furniture and Fixtures</span> </td>
+                                                    class="en">Furniture and Fixtures</span> </td>
                                             <td><input type="number" class="form-control " min="0"
                                                     name="furnitureMMK" value="{{ $capital->furnitureMMK }}"></td>
                                             <td><input type="number" class="form-control " min="0"
@@ -180,7 +180,7 @@
                                                     ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့်
                                                     စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
                                                     (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
-                                                    class="eng">Itellectual property rights under any laws</span> </td>
+                                                    class="en">Itellectual property rights under any laws</span> </td>
                                             <td><input type="number" class="form-control " min="0"
                                                     name="intellectualMMK" value="{{ $capital->intellectualMMK }}"></td>
                                             <td><input type="number" class="form-control " min="0"

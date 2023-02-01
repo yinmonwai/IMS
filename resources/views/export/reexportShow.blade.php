@@ -158,7 +158,7 @@
                 <div class="m-4">
                     <div class="row p-2 bg-light my-2 {{ $application_head->reason == null ? 'd-none' : '' }}">
                         <div class="col">
-                            <span class="text-primary"><span class="eng">Reason</span><span
+                            <span class="text-primary"><span class="en">Reason</span><span
                                     class="mm">အကြောင်းအရာ</span> - {{ $application_head->reason }}</span>
                         </div>
                     </div>

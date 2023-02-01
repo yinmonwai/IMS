@@ -8,21 +8,21 @@
     <div id="headers-section" class="mx-auto" style="width: 90%;">
 
         <div class="d-flex justify-content-between">
-            <h4 class="text-secondary fw-bold"><span class="eng">Increase Employement</span><span
+            <h4 class="text-secondary fw-bold"><span class="en">Increase Employement</span><span
                     class="mm">ဝန်ထမ်းတိုးမြှင့်ခြင်း</span></h4>
             <p class="fw-bold">BO17</p>
         </div>
 
         <p class="mt-5 ">
-            <span class="mm">သို့</span><span class="eng">To </span>
+            <span class="mm">သို့</span><span class="en">To </span>
             <strong> <br /><br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span
-                    class="eng">Chairman </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar
+                    class="en">Chairman </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar
                     Investment Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
             </strong>
         </p>
-        <p class="mt-5" style="padding-left:30px;"><span class="eng" style="padding-right: 80px;">Subject:</span><span
+        <p class="mt-5" style="padding-left:30px;"><span class="en" style="padding-right: 80px;">Subject:</span><span
                 class="mm" style="padding-right: 80px;">အကြောင်းအရာ။</span>
-            <span class="eng"><b>Applying for an increase in the number of employee included in the proposal</b></span>
+            <span class="en"><b>Applying for an increase in the number of employee included in the proposal</b></span>
             <span class="mm"><b>အဆိုပြုချက်ပါ ဝန်ထမ်းအင်အား တိုးမြှင့်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>
         </p>
         {{-- <p class="mt-3 fst-italic eng">We hereby apply for approval to amend the investment approved by the Myanmar Investment Commission by providing the following particulars:</p>
@@ -33,7 +33,7 @@
 
         <div>
             <p class="mb-1 fw-bold text-secondary">
-                <span class="eng">Has the Quarterly Report for the last quarter already been submitted ?</span>
+                <span class="en">Has the Quarterly Report for the last quarter already been submitted ?</span>
                 <span class="mm">နောက်ဆုံးသုံးလပတ် အစီရင်ခံစာ တင်ပြထားခြင်း ရှိ/မရှိ။</span>
             </p>
 
@@ -74,13 +74,13 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">No.</span><span class="mm">စဉ်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Position</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Position</span><span
                             class="mm">ရာထူး</span></th>
-                    <th scope="col" style="width: 30%;"><span class="eng">Local/Foregin</span><span
+                    <th scope="col" style="width: 30%;"><span class="en">Local/Foregin</span><span
                             class="mm">ပြည်တွင်း/ပြည်ပ</span></th>
-                    <th scope="col" style="width: 20%;"><span class="eng">Total</span><span
+                    <th scope="col" style="width: 20%;"><span class="en">Total</span><span
                             class="mm">စုစုပေါင်း</span></th>
                     <th scope="col"></th>
                 </tr>
@@ -140,7 +140,7 @@
                 <div class="modal-body">
                     <div>
                         <p>
-                            <span class="eng">Local Employee or Foregin Employee ?</span>
+                            <span class="en">Local Employee or Foregin Employee ?</span>
                             <span class="mm">ပြည်တွင်းအလုပ်သမား (ဒါမှမဟုတ်) ပြည်ပအလုပ်သမား</span>
                         </p>
                         @foreach ($labourType as $result)
@@ -157,7 +157,7 @@
 
                     <div class="mt-4">
                         <p>
-                            <span class="eng">Apply Position</span>
+                            <span class="en">Apply Position</span>
                             <span class="mm">လျှောက်ထားမည့်ရာထူး</span>
                         </p>
                         {{-- Backend Modify - * Add name for Position Select Box  --}}
@@ -170,7 +170,7 @@
 
                     <div class="mt-4">
                         <label for="basic-url" class="form-label">
-                            <span class="eng">Total Employee</span>
+                            <span class="en">Total Employee</span>
                             <span class="mm">စုစုပေါင်း အလုပ်သမား</span>
                         </label>
                         {{-- Backend Modify - * Add name for Total Employee Input Box  --}}

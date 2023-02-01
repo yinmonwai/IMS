@@ -53,9 +53,9 @@
         <div>
             <div class="row">
                 <div class="col-6">
-                    <p class="mt-5 "><span class="mm">သို့</span><span class="eng">To </span> <strong> <br /><br />
-                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="eng">Chairman
-                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="eng"> Myanmar Investment
+                    <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                            &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                            </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                                 Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
                         </strong></p>
                 </div>
@@ -64,7 +64,7 @@
                 </div>
             </div>
             <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
-                <span class="eng"><b>Apply Initial Raw Materials with Form 6</b></span>
+                <span class="en"><b>Apply Initial Raw Materials with Form 6</b></span>
                 <span class="mm"><b>ကနဦး ကုန်ကြမ်းပစ္စည်းများအား အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းခွင့်ပြုပါရန်
                         ပုံစံ (၆) ဖြင့် တင်ပြခြင်း</b></span>
             </p>
@@ -79,16 +79,16 @@
                             <th colspan="10"><b>ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်း ပစ္စည်း</b></th>
                         </tr>
                         <tr>
-                            <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                            <th><span class="eng">Raw Name/ <br> HS Code</span><span class="mm">ကုန်ကြမ်းအမျိုးအမည်
+                            <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                            <th><span class="en">Raw Name/ <br> HS Code</span><span class="mm">ကုန်ကြမ်းအမျိုးအမည်
                                     <br> HS ကုတ်</span> </th>
-                            <th><span class="eng">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-                            <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                            <th><span class="eng">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
-                            <th><span class="eng">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
+                            <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+                            <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                            <th><span class="en">Unit Price</span><span class="mm">တစ်ခုချင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
+                            <th><span class="en">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
                                     နိုင်ငံ</span></th>
-                            <th><span class="eng">Import Qty</span><span class="mm">တင်သွင်းမည့် <br> အရေအတွက်</span>
+                            <th><span class="en">Import Qty</span><span class="mm">တင်သွင်းမည့် <br> အရေအတွက်</span>
                             </th>
                             <th></th>
                             <th></th>
@@ -108,19 +108,19 @@
                                 ဝန်ခံဂတိပြုပါသည်။</p>
                             <div class="row mt-3">
                                 <div class="col-md-4 px-4">
-                                    <label for="invoiceNo"><span class="eng">Invoice No</span><span
+                                    <label for="invoiceNo"><span class="en">Invoice No</span><span
                                             class="mm">ကုန်ပို့လွှာနံပါတ်</span></label>
                                     <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]"
                                         required>
                                 </div>
                                 <div class="col-md-4 px-4">
-                                    <label for="invoiceDate"><span class="eng">Invoice Date</span><span
+                                    <label for="invoiceDate"><span class="en">Invoice Date</span><span
                                             class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
                                     <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]"
                                         required>
                                 </div>
                                 <div class="col-md-4 px-4">
-                                    <label for="amount"><span class="eng">Amount</span><span
+                                    <label for="amount"><span class="en">Amount</span><span
                                             class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
                                     <input id="amount" type="number" step="any" min="0"
                                         class="form-control mt-1 invoiceAmt" name="amount[]">
@@ -128,13 +128,13 @@
                             </div>
                             <div class="row my-3">
                                 <div class="col-md-6 px-4">
-                                    <label for="termOfPayment"><span class="eng">Terms of Payment</span><span
+                                    <label for="termOfPayment"><span class="en">Terms of Payment</span><span
                                             class="mm">ငွေပေးချေမည့်စနစ်</span></label>
                                     <input id="termOfPayment" type="text" class="form-control mt-1"
                                         name="termOfPayment[]" required>
                                 </div>
                                 <div class="col-md-6 px-4">
-                                    <label for="invoice"><span class="eng">Invoice</span><span
+                                    <label for="invoice"><span class="en">Invoice</span><span
                                             class="mm">ကုန်ပို့လွှာ</span></label>
                                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required
                                         accept=".pdf">
@@ -148,11 +148,11 @@
                     </div>
                 </div>
                 <div class="row ms-2">
-                    <h5 class="my-2"><span class="eng">Attachments</span><span class="mm">ဖိုင်တွဲရန်</span>
+                    <h5 class="my-2"><span class="en">Attachments</span><span class="mm">ဖိုင်တွဲရန်</span>
                     </h5>
                     <div class="row">
                         <div class="col-6 mt-2">
-                            <label><span class="eng">Cover Letter</span><span
+                            <label><span class="en">Cover Letter</span><span
                                     class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
                             <div class="d-flex">
                                 <input type="file" class="form-control mt-1" accept="application/pdf"
@@ -160,13 +160,13 @@
                             </div>
                         </div>
                         <div class="col-md-6 mt-2">
-                            <label><span class="eng">Progress photo of factory</span><span
+                            <label><span class="en">Progress photo of factory</span><span
                                     class="mm">စက်ရုံတည်ဆောက်ပြီးစီးမှုနှင့်
                                     စက်တပ်ဆင်ပြီးစီးမှုအခြေအနေမှတ်တမ်းဓါတ်ပုံ</span></label>
                             <input type="file" class="form-control mt-1" name="progressImg" accept=".pdf" required>
                         </div>
                         <div class="col-6 mt-3">
-                            <label><span class="eng">Evidence of completed investment capital</span><span
+                            <label><span class="en">Evidence of completed investment capital</span><span
                                     class="mm">မတည်ငွေရင်းထည့်ဝင်ပြီးစီးမှု(ငွေသား/ပစ္စည်း)</span></label>
                             <div class="d-flex">
                                 <input type="file" class="form-control mt-1" accept="application/pdf"
@@ -174,7 +174,7 @@
                             </div>
                         </div>
                         <div class="col-6 mt-3">
-                            <label><span class="eng">Credit advise for investment capital</span><span
+                            <label><span class="en">Credit advise for investment capital</span><span
                                     class="mm">မတည်ငွေရင်း(ငွေသား)ထည့်ဝင်ပြီးစီးမှုအတွက် Credit advise</span></label>
                             <div class="d-flex">
                                 <input type="file" class="form-control mt-1" accept="application/pdf"
@@ -192,7 +192,7 @@
                         </div>
                         <div class="col-md-6">
                             <div id="dynamic-attach-area2" class="px-2">
-                                <label><span class="eng">Recommendation Letter</span> <span
+                                <label><span class="en">Recommendation Letter</span> <span
                                         class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထောက်ခံစာ</span> <span
                                         class="text-danger">(*.pdf)</span></label>
                                 <div class="d-flex">
@@ -207,7 +207,7 @@
                         </div>
                         <div class="col-md-6">
                             <div id="dynamic-attach-area4" class="px-2">
-                                <label><span class="eng">Other Approve Letter</span><span
+                                <label><span class="en">Other Approve Letter</span><span
                                         class="mm">အခြားခွင့်ပြုစာ</span> <span
                                         class="text-danger">(*.pdf)</span></label>
                                 <div class="d-flex">
@@ -239,7 +239,7 @@
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h5 class="modal-title-machine" id="exampleModalLabel">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">ကုန်ကြမ်းပစ္စည်းအချက်အလက်
-                            ပြင်ဆင်ဖြည့်စွက်ရန်</span><span class="eng">Update Raw Information </span>
+                            ပြင်ဆင်ဖြည့်စွက်ရန်</span><span class="en">Update Raw Information </span>
 
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -252,7 +252,7 @@
                     <div class="row mt-2">
                         <div class="col-md-12">
                             <label class="modallabel">
-                                <span class="eng">Description</span> <span class="mm">အကြောင်းအရာ </span>
+                                <span class="en">Description</span> <span class="mm">အကြောင်းအရာ </span>
                             </label>
                             <input type="text" class="form-control description" name="description" required>
 
@@ -262,7 +262,7 @@
                     <div class="row mt-2">
                         <div class="col-md-4">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
-                                    ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+                                    ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                             <select class="form-control hsCode_id" name="hsCode_id" required disabled>
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
@@ -273,14 +273,14 @@
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
-                                    ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+                                    ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                             <select class="form-control first_hsCode_id" name="first_hsCode_id" required disabled>
                                 <option value="">Select</option>
                             </select>
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
-                                    ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+                                    ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                             <select class="form-control sec_hsCode_id" name="sec_hsCode_id" required disabled>
                                 <option value="">Select</option>
                             </select>
@@ -305,13 +305,13 @@
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel">
-                                    <span class="eng">Unit</span> <span class="mm">ယူနစ် </span>
+                                    <span class="en">Unit</span> <span class="mm">ယူနစ် </span>
                                 </label>
                                 <input type="text" class="form-control unit" name="unit" required>
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                        class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
                                 <input type="number" class="form-control unitPrice" name="unitPrice" required
                                     min="0" step="any">
                             </div>
@@ -319,20 +319,20 @@
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
+                                        class="mm">အရေအတွက်</span><span class="en">Quantity</span></label>
                                 <input type="number" class="form-control qty" name="qty" required min="0"
                                     step="any" disabled>
                             </div>
                             <div class="col-md-6">
                                 <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                        class="mm">စုစုပေါင်း</span><span class="eng">Total Price</span></label>
+                                        class="mm">စုစုပေါင်း</span><span class="en">Total Price</span></label>
                                 <input type="text" class="form-control totalPrice" name="totalPrice" disabled>
                             </div>
                         </div>
                         <div class="row mt-2">
                             <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
-                                        class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="eng">Imported Country
+                                        class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="en">Imported Country
                                     </span></label>
                                 <select class="form-control country_id" name="country_id">
                                     <option value="">Select</option>
@@ -361,7 +361,7 @@
                 <div class="modal-header text-white" style="background-color: #00ab46;">
                     <h5 class="modal-title-product" id="exampleModalLabel">
                         <i class="fa fa-user-o" aria-hidden="true"></i><span
-                            class="mm">ထုတ်ကုန်ပစ္စည်းစာရင်း</span><span class="eng">The specific product(s) of the
+                            class="mm">ထုတ်ကုန်ပစ္စည်းစာရင်း</span><span class="en">The specific product(s) of the
                             investment </span>
 
                     </h5>
@@ -372,7 +372,7 @@
                     <div class="row mt-2">
                         <div class="col-md-12">
                             <label class="modallabel">
-                                <span class="eng">Description</span> <span class="mm">အကြောင်းအရာ </span>
+                                <span class="en">Description</span> <span class="mm">အကြောင်းအရာ </span>
                             </label>
                             <input type="text" class="form-control Pdescription" name="Pdescription" required>
                         </div>
@@ -380,7 +380,7 @@
                     <div class="row mt-2">
                         <div class="col-md-12">
                             <label class="modallabel col-md-12 " style="padding:0px;"><span class="mm">HS
-                                    ကုတ်နံပါတ်</span><span class="eng">HS Code </span></label>
+                                    ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                             <select class="form-control PhsCode_id" name="PhsCode_id" required autocomplete="off"
                                 disabled>
                                 <option value="">Select</option>
@@ -394,13 +394,13 @@
                     <div class="row mt-2">
                         <div class="col-md-6">
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                    class="mm">ဈေးနှုန်း</span><span class="eng">Unit Price</span></label>
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
                             <input type="number" class="form-control PunitPrice" name="PunitPrice" required
                                 min="0" step="any">
                         </div>
                         <div class="col-md-6">
                             <label class="modallabel col-md-6 " style="padding:0px;"><span
-                                    class="mm">အရေအတွက်</span><span class="eng">Qty</span></label>
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
                             <input type="number" class="form-control Pqty" name="Pqty" required min="0"
                                 step="any">
                         </div>

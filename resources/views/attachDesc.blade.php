@@ -6,9 +6,9 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
-        <h4 class="text-secondary"><span class="eng">Attach Description</span> </h4>
+        <h4 class="text-secondary"><span class="en">Attach Description</span> </h4>
         {{-- Backend Modify - * Add dynamic value to '12' --}}
-        {{-- <p><span class="eng">{{$details->count()}} Employees Left to apply</span><span class="mm">လျှောက်ထားရန် ဝန်ထမ်း {{$details->count()}} ဦး ကျန်ပါသည်။</span></p> --}}
+        {{-- <p><span class="en">{{$details->count()}} Employees Left to apply</span><span class="mm">လျှောက်ထားရန် ဝန်ထမ်း {{$details->count()}} ဦး ကျန်ပါသည်။</span></p> --}}
     </div>
 
     <div id="buttons-section" class="mt-5 d-flex mx-auto justify-content-end" style="width: 80%; max-width:1200px;">
@@ -20,11 +20,11 @@
         <table class="table table-bordered text-center" id="desc">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="eng">id.</span><span class="mm">id</span>
+                    <th scope="col" style="width: 10%;"><span class="en">id.</span><span class="mm">id</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">name </span><span class="mm">name</span>
+                    <th scope="col" style="width: 30%;"><span class="en">name </span><span class="mm">name</span>
                     </th>
-                    <th scope="col" style="width: 30%;"><span class="eng">name MM</span><span class="mm">name
+                    <th scope="col" style="width: 30%;"><span class="en">name MM</span><span class="mm">name
                             MM</span></th>
                     {{-- <th scope="col">Action</th> --}}
                 </tr>

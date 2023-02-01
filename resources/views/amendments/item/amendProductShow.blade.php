@@ -55,19 +55,19 @@
             <table class="table table-bordered hover cell-border data-table text-center" id="historyTable" width="100%">
                 <thead>
                     <tr class="tr">
-                        <th colspan="8"><span class="eng">Product list</span><span
+                        <th colspan="8"><span class="en">Product list</span><span
                                 class="mm">ထုတ်ကုန်ပစ္စည်းစာရင်း</span></th>
                     </tr>
                     <tr>
                         <th>#</th>
-                        <th><span class="eng">Product Name/ HS Code</span><span class="mm">ထုတ်ကုန်အမည်/ HS
+                        <th><span class="en">Product Name/ HS Code</span><span class="mm">ထုတ်ကုန်အမည်/ HS
                                 ကုတ်နံပါတ်</span></th>
-                        <th><span class="eng">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
-                        <th><span class="eng">Export Country</span><span class="mm">တင်ပို့မည့်နိုင်ငံ</span></th>
-                        <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                        <th><span class="eng">Unit Price</span><span class="mm">ဈေးနှုန်း</span></th>
-                        <th><span class="eng">Total Price</span><span class="mm">တန်ဖိုး</span></th>
-                        <th><span class="eng">Export Type</span><span class="mm">တင်ပို့မည့်ပုံစံ</span></th>
+                        <th><span class="en">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
+                        <th><span class="en">Export Country</span><span class="mm">တင်ပို့မည့်နိုင်ငံ</span></th>
+                        <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                        <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span></th>
+                        <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span></th>
+                        <th><span class="en">Export Type</span><span class="mm">တင်ပို့မည့်ပုံစံ</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -90,19 +90,19 @@
             <table class="table table-bordered hover cell-border data-table text-center" id="amendTable" width="100%">
                 <thead>
                     <tr>
-                        <th colspan="7"><span class="eng">Increase Raw List</span><span
+                        <th colspan="7"><span class="en">Increase Raw List</span><span
                                 class="mm">ပြင်ဆင်/ထပ်မံတင်သွင်းလိုသည့် ကုန်ကြမ်းစာရင်း</span></th>
                     </tr>
                     <tr>
-                        <th><span class="eng">No</span><span class="mm">စဉ်</span></th>
-                        <th><span class="eng">Raw Material Name/HS Code</span><span
+                        <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                        <th><span class="en">Raw Material Name/HS Code</span><span
                                 class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
-                        <th><span class="eng">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
-                        <th><span class="eng">Qty</span><span class="mm"> အရေအတွက်</span></th>
-                        <th><span class="eng">Unit Price in USD</span><span class="mm"> တစ်ခုချင်းတန်ဖိုး
+                        <th><span class="en">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
+                        <th><span class="en">Qty</span><span class="mm"> အရေအတွက်</span></th>
+                        <th><span class="en">Unit Price in USD</span><span class="mm"> တစ်ခုချင်းတန်ဖိုး
                                 (ဒေါ်လာ)</span></th>
-                        <th><span class="eng">Total Amount</span><span class="mm"> စုစုပေါင်းတန်ဖိုး</span></th>
-                        <th><span class="eng">Country of Origin</span><span class="mm"> တင်သွင်းသည့်နိုင်ငံ</span>
+                        <th><span class="en">Total Amount</span><span class="mm"> စုစုပေါင်းတန်ဖိုး</span></th>
+                        <th><span class="en">Country of Origin</span><span class="mm"> တင်သွင်းသည့်နိုင်ငံ</span>
                         </th>
                     </tr>
                 </thead>

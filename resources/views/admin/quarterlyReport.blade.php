@@ -173,7 +173,7 @@
                         </div>
                         @if (isset($quarterlyReport->expected_commence_date))
                             <div class="mt-3" id="ifno">
-                                <label for=""> <span class="eng">The Commencement Date is expected</span>
+                                <label for=""> <span class="en">The Commencement Date is expected</span>
                                     စီးပွားဖြစ်စတင်လုပ်ကိုင်ရန်မျော်မှန်းထားသောနေ့</span> </label>
                                 <input type="date" class="form-control" name="expectedCommencement"
                                     id="expectedCommencement" value="{{ $quarterlyReport->expected_commence_date }}"
@@ -268,7 +268,7 @@
                         <table class="table table-bordered mt-1" style="text-align: center;border-color:black;">
                             <thead>
                                 <tr>
-                                    <th>စဉ်</span><span class="eng">No </span> </th>
+                                    <th>စဉ်</span><span class="en">No </span> </th>
                                     <th>အစုရှယ်ယာပိုင်ဆိုင်သူ၏အမည်</th>
                                     <th>ပိုင်ဆိုင်သည့်ရာခိုင်နှုန်း</th>
                                     <th>ပင်ရင်းနိုင်ငံ</th>
@@ -374,7 +374,7 @@
                         </table>
                     </div>
                     <p style="color: red;"> မှတ်ချက် - ကနဦးအဆိုပြုချက်တွင် ဖော်ပြထားသည့် ဝန်ထမ်းအရေအတွက်
-                        နှင့်လက်ရှိခန့်ထားသည့်ဝန်ထမ်းအရေအတွက်တို့ကိုဖော်ပြရပါမည်။</span> <span class="eng">Note: the
+                        နှင့်လက်ရှိခန့်ထားသည့်ဝန်ထမ်းအရေအတွက်တို့ကိုဖော်ပြရပါမည်။</span> <span class="en">Note: the
                             answer should include the employees as per the initial proposal, and
                             also
                             the current employment.</span> </p>
@@ -518,7 +518,7 @@
                         ငွေသားမဟုတ်သောထည့်ဝင်မှုများအားလုံးကိုဆိုလိုသည်။မြန်မာနိုင်ငံသားပိုင်ဆိုင်သည့် ကုမ္ပဏီဖြစ်ပါက
                         မြန်မာကျပ်ငွေဖြင့် ဖော်ပြ၍ နိုင်ငံခြားသားပိုင်နှင့် ဖက်ဆက်လုပ်ငန်းဖြစ်ပါက
                         အမေရိကန်ဒေါ်လာဖြင့်ဖော်ပြရမည်။
-                        {{-- <span class="eng">Note: Capital Contribution refers to cash contributions to the investment
+                        {{-- <span class="en">Note: Capital Contribution refers to cash contributions to the investment
                     project,
                     whether the cash has been provided through loans or other capital. Non-Capital Commitment refers to
                     all

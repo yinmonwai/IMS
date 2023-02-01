@@ -55,27 +55,27 @@
                 <thead>
                     <tr>
                         <th rowspan="2">#</th>
-                        <th rowspan="2"><span class="eng">Item Name <br> HS Code</span><span class="mm">အမည်<br>HS
+                        <th rowspan="2"><span class="en">Item Name <br> HS Code</span><span class="mm">အမည်<br>HS
                                 ကုတ်</span></th>
-                        <th colspan="3"><span class="eng">Proposal</span><span class="mm">မူလခွင့်ပြု</span></th>
-                        <th colspan="2"><span class="eng">Imported</span><span class="mm">ခွင့်ပြုပြီး</span></th>
-                        <th colspan="2"><span class="eng">Returned</span><span class="mm">ပြန်လည်အပ်နှံပြီး</span>
+                        <th colspan="3"><span class="en">Proposal</span><span class="mm">မူလခွင့်ပြု</span></th>
+                        <th colspan="2"><span class="en">Imported</span><span class="mm">ခွင့်ပြုပြီး</span></th>
+                        <th colspan="2"><span class="en">Returned</span><span class="mm">ပြန်လည်အပ်နှံပြီး</span>
                         </th>
-                        <th colspan="2"><span class="eng">Appying</span><span class="mm">လျှောက်ထားဆဲ</span></th>
-                        <th colspan="2"><span class="eng">Remain</span><span class="mm">လက်ကျန်</span></th>
+                        <th colspan="2"><span class="en">Appying</span><span class="mm">လျှောက်ထားဆဲ</span></th>
+                        <th colspan="2"><span class="en">Remain</span><span class="mm">လက်ကျန်</span></th>
                     </tr>
                     <tr>
-                        <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                        <th><span class="eng">Unit<br>Price</span><span class="mm">တစ်ခုချင်း<br>တန်ဖိုး</span></th>
-                        <th><span class="eng">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
-                        <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                        <th><span class="eng">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
-                        <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                        <th><span class="eng">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
-                        <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                        <th><span class="eng">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
-                        <th><span class="eng">Qty</span><span class="mm">အရေအတွက်</span></th>
-                        <th><span class="eng">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
+                        <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                        <th><span class="en">Unit<br>Price</span><span class="mm">တစ်ခုချင်း<br>တန်ဖိုး</span></th>
+                        <th><span class="en">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
+                        <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                        <th><span class="en">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
+                        <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                        <th><span class="en">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
+                        <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                        <th><span class="en">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
+                        <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+                        <th><span class="en">Amount</span><span class="mm">စုစုပေါင်း <br> တန်ဖိုး</span></th>
                     </tr>
                 </thead>
                 <tbody>

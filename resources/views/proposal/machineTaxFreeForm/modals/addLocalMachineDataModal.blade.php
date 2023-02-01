@@ -5,14 +5,14 @@
             <div class="modal-header text-white" style="background-color: #00ab46;">
                 <h4 class="modal-title" id="exampleModalLabel">
                     <i class="fa fa-user-o" aria-hidden="true"></i><span class="mm">New Machinery & equipment (Local
-                        Purchase)</span><span class="eng">New Machinery & equipment (Local Purchase) </span>
+                        Purchase)</span><span class="en">New Machinery & equipment (Local Purchase) </span>
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body row">
                 <div class="col-6 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm"> HS Code</span><span class="eng"> HS Code</span></label>
+                        <label><span class="mm"> HS Code</span><span class="en"> HS Code</span></label>
                         <select class="form-control" name="sector_id" required>
 
                             <option value="">select</option>
@@ -25,26 +25,26 @@
                 </div>
                 <div class="col-6 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">ရေတွက်ပုံ</span><span class="eng">Unit</span></label>
+                        <label><span class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
                         <input type="number" value="" class="form-control" name="CompanyRegistrationNo">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">တစ်ခုချင်းတန်ဖိုး </span><span class="eng">Unit Price (1
+                        <label><span class="mm">တစ်ခုချင်းတန်ဖိုး </span><span class="en">Unit Price (1
                                 item)</span></label>
                         <input type="number" value="" class="form-control" name="CompanyRegistrationNo">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">အရေအတွက်</span><span class="eng">Quantity</span></label>
+                        <label><span class="mm">အရေအတွက်</span><span class="en">Quantity</span></label>
                         <input type="number" value="" class="form-control" name="CompanyRegistrationNo">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">စုစုပေါင်း တန်ဖိုး</span><span class="eng">Total
+                        <label><span class="mm">စုစုပေါင်း တန်ဖိုး</span><span class="en">Total
                                 Value</span></label>
                         <input type="number" value="" class="form-control" name="CompanyRegistrationNo">
                     </fieldset>

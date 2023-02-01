@@ -1300,10 +1300,10 @@
                                 @php $i = 0; @endphp
                                 @foreach ($oldLands as $val)
                                     @if (++$i === $oldCount)
-                                        <span class="eng">{{ $val->land_type->name }}</span>
+                                        <span class="en">{{ $val->land_type->name }}</span>
                                         <span class="mm">{{ $val->land_type->nameMM }}</span>
                                     @else
-                                        <span class="eng">{{ $val->land_type->name }}</span>/
+                                        <span class="en">{{ $val->land_type->name }}</span>/
                                         <span class="mm">{{ $val->land_type->nameMM }}</span>/
                                     @endif
                                 @endforeach
@@ -1313,10 +1313,10 @@
                                     @php $i = 0; @endphp
                                     @foreach ($newLands as $val)
                                         @if (++$i === $newCount)
-                                            <span class="eng">{{ $val->land_type->name }}</span>
+                                            <span class="en">{{ $val->land_type->name }}</span>
                                             <span class="mm">{{ $val->land_type->nameMM }}</span>
                                         @else
-                                            <span class="eng">{{ $val->land_type->name }}/ </span>
+                                            <span class="en">{{ $val->land_type->name }}/ </span>
                                             <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                                         @endif
                                     @endforeach
@@ -1326,10 +1326,10 @@
                                     @php $i = 0; @endphp
                                     @foreach ($deletedLands as $val)
                                         @if (++$i === $deleteCount)
-                                            <span class="eng">{{ $val->land_type->name }}</span>
+                                            <span class="en">{{ $val->land_type->name }}</span>
                                             <span class="mm">{{ $val->land_type->nameMM }}</span>
                                         @else
-                                            <span class="eng">{{ $val->land_type->name }}/ </span>
+                                            <span class="en">{{ $val->land_type->name }}/ </span>
                                             <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                                         @endif
                                     @endforeach
@@ -1517,16 +1517,16 @@
                             <td>မြေအမျိုးအစား</td>
                             <td>
                                 @foreach ($unEditedLands as $val)
-                                    <span class="eng">{{ $val->land_type->name }}/ </span>
+                                    <span class="en">{{ $val->land_type->name }}/ </span>
                                     <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                                 @endforeach
                                 @php $i = 0; @endphp
                                 @foreach ($newLands as $val)
                                     @if (++$i === $newCount)
-                                        <span class="eng">{{ $val->land_type->name }}</span>
+                                        <span class="en">{{ $val->land_type->name }}</span>
                                         <span class="mm">{{ $val->land_type->nameMM }}</span>
                                     @else
-                                        <span class="eng">{{ $val->land_type->name }}/ </span>
+                                        <span class="en">{{ $val->land_type->name }}/ </span>
                                         <span class="mm">{{ $val->land_type->nameMM }}/ </span>
                                     @endif
                                 @endforeach
@@ -1574,19 +1574,19 @@
                             <tr>
                                 <th>
                                     <span class="">အဖွဲ့အစည်းအမည်</span>
-                                    {{-- <span class="eng">Name of Lender</span> --}}
+                                    {{-- <span class="en">Name of Lender</span> --}}
                                 </th>
                                 <th>
                                     <span class="">ချေးငွေအမျိုးအစား</span>
-                                    {{-- <span class="eng">Name of Lender</span> --}}
+                                    {{-- <span class="en">Name of Lender</span> --}}
                                 </th>
                                 <th>
                                     <span class="">ချေးငွေပမာဏ(USD)</span>
-                                    {{-- <span class="eng">Loan Amount(USD)</span> --}}
+                                    {{-- <span class="en">Loan Amount(USD)</span> --}}
                                 </th>
                                 <th>
                                     <span class="">အတိုးနှုန်း</span>
-                                    {{-- <span class="eng">Interest Rate per annum</span> --}}
+                                    {{-- <span class="en">Interest Rate per annum</span> --}}
                                 </th>
                             </tr>
                         </thead>

@@ -616,7 +616,7 @@
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h5 class="modal-title" id="exampleModalLabel"><span
-                                        class="mm">ဘဏ္ဍာငွေအချက်အလက်</span><span class="eng"> Budget
+                                        class="mm">ဘဏ္ဍာငွေအချက်အလက်</span><span class="en"> Budget
                                         Information</span></h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                     aria-label="Close"></button>
@@ -628,14 +628,14 @@
                                 <div class="modal-body ">
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label><span class="eng">Budget Year </span> <span
+                                            <label><span class="en">Budget Year </span> <span
                                                     class="mm">ဘဏ္ဍာနှစ်</span> </label>
                                             <input type="text" class="form-control" id="budgetYear" name="budgetYear"
                                                 step="any" placeholder="၂၀၁၅-၂၀၁၆">
                                         </div>
                                         <div class="col-md-6">
                                             <label><span class="mm">အသားတင်အမြတ်/(အရှုံး)</span>
-                                                <class class="eng">Gross Profit And Loss</class>
+                                                <class class="en">Gross Profit And Loss</class>
                                             </label>
                                             <input type="number" class="form-control" step="any" name="gross"
                                                 id="gross">
@@ -644,14 +644,14 @@
                                     <div class="row mt-3">
                                         <div class="col-md-6">
                                             <label> <span class="mm">ချန်ထားအမြတ်ငွေ</span>
-                                                <class class="eng">Remain Profit</class>
+                                                <class class="en">Remain Profit</class>
                                             </label>
                                             <input type="number" class="form-control" step="any"
                                                 name="remainProfit" id="remainProfit">
                                         </div>
                                         <div class="col-md-6">
                                             <label> <span class="mm">ငွေကြေးပုံစံ</span>
-                                                <class class="eng">Currency</class>
+                                                <class class="en">Currency</class>
                                             </label>
                                             <select name="currency_id" class="form-control" id="currency_id">
                                                 <option value="">Select</option>
@@ -681,7 +681,7 @@
                             <div class="modal-header">
                                 <h5 class="modal-title" id="exampleModalLabel"> <span
                                         class="mm">နိုင်ငံခြားငွေလွှဲပြောင်းမှုနှင့်ပတ်သက်သည့်အချက်အလက်များ</span><span
-                                        class="eng">Information related to foreign capital repatriation</span></h5>
+                                        class="en">Information related to foreign capital repatriation</span></h5>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                     aria-label="Close"></button>
                             </div>
@@ -701,7 +701,7 @@
                                         <div class="col-md-6">
                                             <div class="row form-group">
                                                 <label class="col-md-12"><span class="mm">လွဲပြောင်းလိုသည့်ပမာဏ
-                                                        (သန်းဖြင့်ဖော်ပြရန်)</span> <span class="eng">Amount to be
+                                                        (သန်းဖြင့်ဖော်ပြရန်)</span> <span class="en">Amount to be
                                                         repatriated (In million)</span> </label>
                                                 <div class="col-md-9 mt-2">
                                                     <input class="form-control " type="number" min="0"
@@ -724,7 +724,7 @@
                                     <div class="row mt-3">
                                         <div class="col-md-6">
                                             <label> <span class="mm">လက်ခံမည့်နိုင်ငံ</span> <span
-                                                    class="eng">Country of beneficiary</span></label>
+                                                    class="en">Country of beneficiary</span></label>
                                             <select name="country_id" class="form-control mt-2" id="country_id">
                                                 <option value="">Select</option>
                                                 @foreach ($countries as $result)
@@ -735,7 +735,7 @@
 
                                         </div>
                                         <div class="col-md-6">
-                                            <label> <span class="mm">ဘဏ်အမည်</span> <span class="eng">Name of
+                                            <label> <span class="mm">ဘဏ်အမည်</span> <span class="en">Name of
                                                     receiving bank</span></label>
                                             <input type="text" class="form-control mt-2" name="receiver_bank"
                                                 id="receiver_bank">
@@ -744,12 +744,12 @@
                                     <div class="row mt-3">
                                         <div class="col-md-6">
                                             <label> <span class="mm">လွှဲပြောင်းမည့်ဘဏ်အမည်</span> <span
-                                                    class="eng">Name of bank to be transferred </span></label>
+                                                    class="en">Name of bank to be transferred </span></label>
                                             <input type="text" class="form-control mt-2" name="transfer_bank"
                                                 id="transfer_bank">
                                         </div>
                                         <div class="col-md-6">
-                                            <label> <span class="mm">ဘဏ်စာရင်းအမှတ်</span> <span class="eng">Bank
+                                            <label> <span class="mm">ဘဏ်စာရင်းအမှတ်</span> <span class="en">Bank
                                                     Account No.</span></label>
                                             <input type="text" class="form-control mt-2" name="bank_account_no"
                                                 id="bank_account_no">

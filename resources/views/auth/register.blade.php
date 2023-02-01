@@ -7,22 +7,26 @@
         }
     </style>
     {{-- <link href="{{ captcha_layout_stylesheet_url() }}" type="text/css" rel="stylesheet"> --}}
-    <div class="container" style="background-color: #f5f5f0;width:90%; border-radius:20px;margin-top:1.5em;">
-        <form method="POST" action="{{ route('register') }}" style="font-size: 15px">
+    <div class="container mt-4 g-0 overflow-hidden rounded-4" style="background: #f5f5f0">
+        <h1 class="fs-4 d-flex align-items-center py-2 px-3" style="background: rgba(0, 0, 0, 0.1)">
+            Registration
+            <x-lang class="ms-auto" />
+        </h1>
+        <form class="px-3 py-1" method="POST" action="{{ route('register') }}" style="font-size: 0.9rem;">
             @csrf
-            <h3 class="pt-3">Registration</h3>
-            <hr>
-            <div class="row py-1 px-3">
-                <div class="col-md-6">
+            <div class="row space-y">
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label class="" for="">{{ __('Company Registration No') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="registration_no">
+                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                <span class="en">Registeration No</span>
+                            </label>
                         </div>
-                        <div class="col-8">
+                        <div class="col-7">
                             <input id="registration_no" type="text"
-                                class="form-control form-control-sm input-sm @error('registration_no') is-invalid @enderror"
-                                name="registration_no" value="{{ old('registration_no') }}" required
-                                autocomplete="registration_no" autofocus>
+                                class="form-control @error('registration_no') is-invalid @enderror" name="registration_no"
+                                value="{{ old('registration_no') }}" required autocomplete="registration_no" autofocus>
 
                             @error('registration_no')
                                 <span class="invalid-feedback" role="alert">
@@ -32,15 +36,18 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label for="">{{ __('Company Name') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="company_name">
+                                <span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span>
+                                <span class="en">Company Name</span>
+                            </label>
                         </div>
-                        <div class="col-8">
+                        <div class="col-7">
                             <input id="company_name" type="text"
-                                class="form-control form-control-sm @error('company_name') is-invalid @enderror"
-                                name="company_name" value="{{ old('company_name') }}" autocomplete="company_name" required>
+                                class="form-control @error('company_name') is-invalid @enderror" name="company_name"
+                                value="{{ old('company_name') }}" autocomplete="company_name" required>
 
                             @error('company_name')
                                 <span class="invalid-feedback" role="alert">
@@ -50,17 +57,19 @@
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="row py-1 px-3 mt-3">
-                <div class="col-md-6">
+
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label for="">{{ __('Permit No') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="permit_no">
+                                <span class="mm">ခွင့်ပြုမိန့်အမှတ်</span>
+                                <span class="en">Permit No.</span>
+                            </label>
                         </div>
-                        <div class="col-8">
+                        <div class="col-7">
                             <input id="permit_no" type="text"
-                                class="form-control form-control-sm @error('permit_no') is-invalid @enderror"
-                                name="permit_no" value="{{ old('permit_no') }}" autocomplete="permit_no" required>
+                                class="form-control @error('permit_no') is-invalid @enderror" name="permit_no"
+                                value="{{ old('permit_no') }}" autocomplete="permit_no" required>
 
                             @error('permit_no')
                                 <span class="invalid-feedback" role="alert">
@@ -70,19 +79,23 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label for="">{{ __('Permit Type') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="permit_type">
+                                <span class="mm">ခွင့်ပြုမိန့်</span>
+                                <span class="en">Permit Type</span>
+                            </label>
                         </div>
-                        <div class="col-8">
+                        <div class="col-7">
                             <select name="permit_type" id="permit_type"
-                                class="form-control form-control-sm @error('registration_no') is-invalid @enderror"
-                                required>
+                                class="form-control @error('registration_no') is-invalid @enderror" required>
                                 <option selected disabled>Choose Permit Type</option>
                                 @foreach ($permit_types as $permit_type)
-                                    <option value="{{ $permit_type->id }}"
-                                        @if (old('permit_type') == $permit_type->id) selected @endif>{{ $permit_type->nameMM }}
+                                    <option data-lang_en="{{ $permit_type->nameENG }}"
+                                        data-lang_mm="{{ $permit_type->nameMM }}" value="{{ $permit_type->id }}"
+                                        @if (old('permit_type') == $permit_type->id) selected @endif>
+                                        {{ $permit_type->nameENG }}
                                     </option>
                                 @endforeach
                             </select>
@@ -94,18 +107,18 @@
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="row py-1 px-3 mt-3">
-                <div class="col-md-6">
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label for="">{{ __('Contact Person(Investor)') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="name" class="text-truncate">
+                                <span class="mm">ဆက်သွယ်ရမည့်ပုဂ္ဂိုလ် (Investor)</span>
+                                <span class="en">Contact Person(Investor)</span>
+                            </label>
                         </div>
-                        <div class="col-8">
-                            <input id="name" type="text"
-                                class="form-control form-control-sm @error('name') is-invalid @enderror" name="name"
-                                value="{{ old('name') }}" autocomplete="name" required>
+                        <div class="col-7">
+                            <input id="name" type="text" class="form-control @error('name') is-invalid @enderror"
+                                name="name" value="{{ old('name') }}" autocomplete="name" required>
 
                             @error('name')
                                 <span class="invalid-feedback" role="alert">
@@ -115,15 +128,17 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label for="">{{ __('Phone') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="phone">
+                                <span class="mm">ဖုန်းနံပါတ်</span>
+                                <span class="en">Phone</span>
+                            </label>
                         </div>
-                        <div class="col-8">
-                            <input id="phone" type="text"
-                                class="form-control form-control-sm @error('phone') is-invalid @enderror" name="phone"
-                                value="{{ old('phone') }}" autocomplete="phone" required>
+                        <div class="col-7">
+                            <input id="phone" type="text" class="form-control @error('phone') is-invalid @enderror"
+                                name="phone" value="{{ old('phone') }}" autocomplete="phone" required>
 
                             @error('phone')
                                 <span class="invalid-feedback" role="alert">
@@ -133,18 +148,18 @@
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="row py-1 px-3 mt-3">
-
-                <div class="col-md-6">
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label for="">{{ __('Company Email') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="email">
+                                <span class="mm">ကုမ္ပဏီအီးမေးလ်လိပ်စာ</span>
+                                <span class="en">Company Email</span>
+                            </label>
                         </div>
-                        <div class="col-8">
+                        <div class="col-7">
                             <input id="email" type="email"
-                                class="form-control form-control-sm @error('email') is-invalid @enderror" name="email"
+                                class="form-control @error('email') is-invalid @enderror" name="email"
                                 value="{{ old('email') }}" autocomplete="email" required>
 
                             @error('email')
@@ -155,18 +170,35 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6">
+
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label class="mt-1" for="">{{ __('Password') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label for="secondary_email">
+                                <span>Secondary Email</span>
+                            </label>
                         </div>
-                        <div class="col-8">
+                        <div class="col-7">
+                            <input type="email" class="form-control" name="secondary_email">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="my-2 col-lg-12 col-xl-6">
+                    <div class="row">
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label class="mt-1" for="password">
+                                Password
+                            </label>
+                        </div>
+                        <div class="col-7">
                             <div class="input-group">
                                 <input id="password" type="password"
-                                    class="form-control form-control-sm @error('password') is-invalid @enderror"
-                                    name="password" autocomplete="new-password" required onclick="textShow()">
+                                    class="form-control @error('password') is-invalid @enderror" name="password"
+                                    autocomplete="new-password" required onclick="textShow()">
 
-                                <div class="btn btn-secondary input-group-text" onmousedown="toggle_pass()">
+                                <div class="btn btn-secondary input-group-text d-flex justify-content-center"
+                                    onclick="toggle_pass()">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                         fill="currentColor" id="show_pass_icon" class="bi bi-eye-fill"
                                         viewBox="0 0 16 16">
@@ -194,30 +226,20 @@
                     </div>
                 </div>
 
-            </div>
 
-            <div class="row py-1 px-3 mt-3">
-                <div class="col-md-6">
+                <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label for="">{{ __('Secondry Email') }}</label>
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label class="mt-1" for="password_confirmation">
+                                {{ __('Confirm Password') }}
+                            </label>
                         </div>
-                        <div class="col-8">
-                            <input type="email" class="form-control form-control-sm" name="secondary_email">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <div class="row">
-                        <div class="col-4 d-flex justify-content-end">
-                            <label class="mt-1" for="">{{ __('Confirm Password') }}</label>
-                        </div>
-                        <div class="col-8">
+                        <div class="col-7">
                             <div class="input-group">
-                                <input id="password-confirm" type="password" class="form-control form-control-sm"
+                                <input id="password_confirmation" type="password" class="form-control"
                                     name="password_confirmation" autocomplete="new-password" required>
-                                <div class="btn btn-secondary input-group-text" onmousedown="toggle_confirm_pass()">
+                                <div class="btn btn-secondary input-group-text d-flex justify-content-center"
+                                    onclick="toggle_confirm_pass()">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15"
                                         fill="currentColor" id="show_pass_confirm_icon" class="bi bi-eye-fill"
                                         viewBox="0 0 16 16">
@@ -238,47 +260,37 @@
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="row py-1 px-3 mt-3">
-                <div class="col-md-6">
-                    <div class="form-outline d-flex" style="position: relative;float: right;">
-                        <div class="captcha">
-                            <span class="me-4">{!! captcha_img() !!}</span>
-                            <button type="button" class="btn-sm btn-danger" class="reload" id="reload">
-                                &#x21bb;
-                            </button>
-                        </div>
-                        <div>
-                            <input id="captcha" type="text"
-                                class="form-control form-control-sm @error('captcha') is-invalid @enderror"
-                                style="width: 200px;margin-left:20px;" placeholder="Enter Captcha" name="captcha">
+                <div class="my-2 col-lg-12 col-xl-6">
+                    <div class="row">
+                        <div class="offset-3 col-9 d-flex gap-2 align-items-center">
+                            <span style="min-width: 120px; min-height: 36px; outline: 2px solid #999;"
+                                class="captcha">{!! captcha_img() !!}</span>
+                            <button type="button" class="btn btn-danger" id="reload">&#x21bb;</button>
+                            <input id="captcha" class="form-control @error('captcha') is-invalid @enderror"
+                                placeholder="Enter Captcha" name="captcha">
                             @error('captcha')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
                                 </span>
                             @enderror
-
                         </div>
                     </div>
-
                 </div>
-                <div class="col-md-6" style="padding-bottom: 0px;">
-                    <div class="d-flex justify-content-end">
-                        <button type="submit" class="btn btn-primary" style="width: 200px;">
-                            {{ __('Register') }}
-                        </button>
 
-                    </div>
+                <div class="my-2 col-lg-12 col-xl-6 d-flex align-items-center">
+                    <button type="submit" class="btn btn-primary ms-auto">
+                        {{ __('Register') }}
+                    </button>
                 </div>
             </div>
 
 
         </form>
-        <div class="row mt-4 member_link d-flex justify-content-center"
+        <div class="row mt-4 member_link d-flex align-items-center"
             style="border-radius: 0px 0px 20px 20px; padding:2px;background-color: #E1EAEB;">
 
-            <p class=" text-center mt-2">
+            <p class="text-center mt-2">
                 Already a member ?
                 <a href="{{ route('login') }}" class="to_register btn btn-info ml-1"> Go to log in </a>
             </p>
@@ -292,9 +304,7 @@
             $.ajax({
                 type: 'GET',
                 url: 'reload-captcha',
-                success: function(data) {
-                    $(".captcha span").html(data.captcha);
-                }
+                success: data => $(".captcha").html(data)
             });
         });
 
@@ -308,7 +318,7 @@
         };
 
         function toggle_confirm_pass() {
-            let pass = document.getElementById('password-confirm');
+            let pass = document.getElementById('password_confirmation');
             let show_pass_confirm_icon = document.getElementById('show_pass_confirm_icon');
             let hide_pass_confirm_icon = document.getElementById('hide_pass_confirm_icon');
             pass.type == 'password' ? show_pass_confirm_icon.classList.add('d-none') : show_pass_confirm_icon.classList

@@ -55,10 +55,10 @@
 
             <table class="table table-bordered m-2 text-center {{ $history->count() == 0 ? 'd-none' : '' }}">
                 <thead>
-                    <th><span class="eng">Description</span><span class="mm">အကြောင်းအရာ</span></th>
-                    <th><span class="eng">Old Land Contract by MIC</span><span class="mm">ကော်မရှင်မှခွင့်ပြုခဲ့သည့်
+                    <th><span class="en">Description</span><span class="mm">အကြောင်းအရာ</span></th>
+                    <th><span class="en">Old Land Contract by MIC</span><span class="mm">ကော်မရှင်မှခွင့်ပြုခဲ့သည့်
                             ယခင်မြေငှားစာချုပ်</span></th>
-                    <th><span class="eng">New Land Contract</span><span class="mm">ယခုပြင်ဆင်ချုပ်ဆိုခဲ့သည့်
+                    <th><span class="en">New Land Contract</span><span class="mm">ယခုပြင်ဆင်ချုပ်ဆိုခဲ့သည့်
                             စာချုပ်</span></th>
                 </thead>
                 <tbody>
@@ -103,8 +103,8 @@
                         <th colspan="2">စာချုပ်ပါအချက်များ ပြင်ဆင်ချက်ပြ ဇယား</th>
                     </tr>
                     <tr>
-                        <th width="50%"><span class="eng">Original</span><span class="mm">မူလ</span></th>
-                        <th><span class="eng">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></th>
+                        <th width="50%"><span class="en">Original</span><span class="mm">မူလ</span></th>
+                        <th><span class="en">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -127,7 +127,7 @@
             ?>
             <br>
             <div class="mx-2">
-                <h4 class="mb-4"><span class="eng">Attachments</span><span class="mm">ဖိုင်တွဲများ</span></h4>
+                <h4 class="mb-4"><span class="en">Attachments</span><span class="mm">ဖိုင်တွဲများ</span></h4>
                 @foreach ($attaches as $attach)
                     <div class="row">
                         <div class="col">

@@ -97,10 +97,10 @@
                     <table class="table table-bordered table-responsive text-center">
                         <thead>
                             <tr>
-                                <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="eng">Company Name</span></th>
+                                <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="en">Company Name</span></th>
                                 <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span> <span
-                                        class="eng">Incorporated Country</span></th>
-                                <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="eng">Investment
+                                        class="en">Incorporated Country</span></th>
+                                <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="en">Investment
                                         Ratio</span></th>
                             </tr>
                         </thead>
@@ -130,10 +130,10 @@
                     <table class="table table-bordered table-responsive text-center">
                         <thead>
                             <tr>
-                                <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="eng">Company Name</span></th>
+                                <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="en">Company Name</span></th>
                                 <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ</span> <span
-                                        class="eng">Incorporated Country</span></th>
-                                <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="eng">Investment
+                                        class="en">Incorporated Country</span></th>
+                                <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="en">Investment
                                         Ratio</span></th>
                             </tr>
                         </thead>

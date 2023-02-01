@@ -155,19 +155,19 @@
 @endphp
 {{-- <li class="nav-item {{ Request::is('home') ? 'active' : '' }}" >
             <a href="{{url('home')}}">
-                <span class="eng">Home</span>
+                <span class="en">Home</span>
                 <span class="mm">မူလစာမျက်နှာ</span>
             </a>
         </li>
         <li class="nav-item {{ Request::is('profile') ? 'active' : '' }}">
             <a href="{{url('profile')}}">
-                <span class="eng">Profile</span>
+                <span class="en">Profile</span>
                 <span class="mm">ကုမ္ပဏီ အချက်အလက်များ</span>
             </a>
         </li>
         <li class="nav-item {{$profile == 0 ? 'd-none':''}} {{ Request::is('applyForms') ? 'active' : '' }}">
             <a href="{{ url('applyForms') }}">
-                <span class="eng">Apply Forms</span>
+                <span class="en">Apply Forms</span>
                 <span class="mm">လျှောက်လွှာများ</span>
             </a>
         </li>
@@ -203,19 +203,19 @@
             @endphp
             <li class="nav-item {{ Request::is('home') ? 'active' : '' }}">
                 <a href="{{ url('home') }}" style="padding:5px;margin-left: 10px;margin-right: 10px;" class="mx-1">
-                    <span class="eng">Home</span>
+                    <span class="en">Home</span>
                     <span class="mm">မူလစာမျက်နှာ</span>
                 </a>
             </li>
             <li class="nav-item {{ Request::is('profile') ? 'active' : '' }}">
                 <a href="{{ url('profile') }}" style="padding:5px;margin-left: 10px;margin-right: 10px;">
-                    <span class="eng">Profile</span>
+                    <span class="en">Profile</span>
                     <span class="mm">ကုမ္ပဏီ အချက်အလက်များ</span>
                 </a>
             </li>
             <li class="nav-item {{ $profile == 0 ? 'd-none' : '' }} {{ Request::is('applyForms') ? 'active' : '' }}">
                 <a href="{{ url('applyForms') }}" style="padding:5px;margin-left: 10px;margin-right: 10px;">
-                    <span class="eng">Apply Forms</span>
+                    <span class="en">Apply Forms</span>
                     <span class="mm">လျှောက်လွှာများ</span>
                 </a>
             </li>
@@ -226,15 +226,7 @@
         <!-- Right elements -->
         <div class="d-flex align-items-center">
             <!-- Icon -->
-            <span class="me-3" style="cursor:pointer" data-language-change="mm">
-                <img src="{{ asset('images/myanmar.png') }}" width="35" height="35">
-            </span>
-
-            <span class="me-3">/</span>
-
-            <span class="me-3" style="cursor:pointer" data-language-change="en">
-                <img src="{{ asset('images/uk.png') }}" width="35" height="35">
-            </span>
+            <x-lang />
 
             <div class="dropdown" style="padding-left:20px;">
                 <button onclick="myFunction()" class="dropbtn"
@@ -244,7 +236,7 @@
                     <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
                        onclick="event.preventDefault();
                                                 document.getElementById('logout-form').submit();">
-                        <span class="eng" style="color:black">Logout</span>
+                        <span class="en" style="color:black">Logout</span>
                         <span class="mm" style="color:black">ထွက်မည်</span>
                     </a>
 
@@ -279,7 +271,6 @@ toggle between hiding and showing the dropdown content */
         }
     }
 </script>
-<link rel="stylesheet" href="{{ asset('css/lang.css') }}">
 <style>
     .navbar {
         position: sticky;

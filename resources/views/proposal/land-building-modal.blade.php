@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 id="exampleModalLabel" class="modal-title"><span class="mm">အဆောက်အအုံများ၏
-                        အချက်အလက်များ</span><span class="eng">Building Information </span></h5>
+                        အချက်အလက်များ</span><span class="en">Building Information </span></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body row">
@@ -12,21 +12,21 @@
                 </div>
                 <div class="col-6 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="eng">Building
+                        <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="en">Building
                                 Quantity</span></label>
                         <input type="number" min="1" step="any" class="form-control buildingInfoQty">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="eng">Dimensions
+                        <label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="en">Dimensions
                                 (layers)</span></label>
                         <input type="number" min="0" class="form-control buildingInfoFloor">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">တိုင်းတာပုံယူနစ်</span><span class="eng">Unit</span></label>
+                        <label><span class="mm">တိုင်းတာပုံယူနစ်</span><span class="en">Unit</span></label>
                         <select class="form-control form-select buildingUnit">
                             <option value="feet">စတုရန်းပေ</option>
                             <option value="meter">စတုရန်းမီတာ</option>
@@ -35,7 +35,7 @@
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">ဧရိယာ</span><span class="eng">Area</span></label>
+                        <label><span class="mm">ဧရိယာ</span><span class="en">Area</span></label>
                         <input step="any" class="form-control buildingArea">
                     </fieldset>
                 </div>
