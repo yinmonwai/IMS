@@ -148,13 +148,13 @@
                     <div class="col-md-6">
                         <label for=""><span class="mm">သက်တမ်းတိုးမည့်ကာလ(နှစ်)</span><span
                                 class="en">Extend Foreign capital to be brought(In Year)</span></label>
-                        <input type="number" class="form-control mt-2" onchange="calculate()" id="year"
+                        <input required min="0" step="0" type="number" class="form-control mt-2" onchange="calculate()" id="year"
                             name="capitalExtendYear">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">သက်တမ်းတိုးမည့်ကာလ(လ)</span><span class="en">Extend
                                 Foreign capital to be brought(In Month)</span></label>
-                        <input type="number" class="form-control mt-2" onchange="calculate()" id="month"
+                        <input required min="0" step="0" type="number" class="form-control mt-2" onchange="calculate()" id="month"
                             name="capitalExtendMonth">
                     </div>
                 </div>
@@ -164,19 +164,19 @@
                         <label for=""><span
                                 class="mm">ယခုထည့်ဝင်ထားသည့်နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုပမာဏ</span><span
                                 class="en">Foreign Investment Amount Now</span></label>
-                        <input type="number" step="any" class="form-control mt-2" name="foreignAmount">
+                        <input type="number"  min="0" required step="0.01" class="form-control mt-2" name="foreignAmount">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">ထည့်ဝင်မှုပြီးစီးမှုရာခိုင်နှုန်း</span><span
                                 class="en"> Investment Ratio</span></label>
-                        <input type="number" step="any" class="form-control mt-2" name="foreignAmountRatio">
+                        <input type="number" required step="0.01" class="form-control mt-2" name="foreignAmountRatio">
                     </div>
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-12">
                         <label for=""><span class="mm">တိုးမြှင့်ရသည့်အကြောင်းအရင်း</span><span
                                 class="en">Extend Reasons</span></label>
-                        <textarea name="amendReason" id="" cols="30" rows="3" class="form-control mt-2"></textarea>
+                        <textarea name="amendReason" required id="" cols="30" rows="3" class="form-control mt-2"></textarea>
                     </div>
                 </div>
                 <hr>
@@ -184,12 +184,12 @@
                     <div class="col-md-6">
                         <label for=""><span class="en">Cover Letter (Reason Details)</span><span
                                 class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်)</span></label>
-                        <input type="file" class="form-control mt-1" name="coverLetter">
+                        <input required type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း)</span><span
                                 class="en">Board of Directors’ Resolution (Original)</span></label>
-                        <input type="file" class="form-control mt-1" name="bod">
+                        <input required type="file" class="form-control mt-1" name="bod">
                     </div>
                 </div>
 
@@ -197,7 +197,7 @@
                     <div class="col-md-6">
                         <label for=""><span class="mm">ယူဆောင်လာပြီးသည့်နိုင်ငံခြားရင်းနှီးငွေနှင့်အထောက်အထား
                             </span><span class="en">Capital brought amount and evidence </span></label>
-                        <input type="file" class="form-control mt-1" name="capitalBroughtEvidence">
+                        <input required type="file" class="form-control mt-1" name="capitalBroughtEvidence">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">နိုင်ငံခြားရင်းနှီးငွေထပ်မံယူဆောင်လာမည့်အစီအစဉ်
@@ -248,10 +248,6 @@
 @endsection
 @section('scripts')
     <script>
-        $('#year').val(0);
-        $('#month').val(0);
-
-
         function calculate() {
             var year = parseInt(document.getElementById('year').value);
             var month = parseInt(document.getElementById('month').value);
