@@ -19,11 +19,16 @@
     </style>
 
     <div class="container">
-        <div class="mb-5">
-            <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
-                    &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
-                    &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
-                        class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <div class="mb-5 row">
+            <div class="col-6">
+                <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
+                        &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
+                        &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
+                            class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+            </div>
+            <div class="col-6">
+                <p class="my-5 fw-bold text-end">IA4</p>
+            </div>
             <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Change Form Of Investment</b></span>
                 <span class="mm"><b>ရင်းနှီးမြှုပ်နှံမှုပုံစံပြောင်းလဲခွင့်ပြုပါရန်တင်ပြခြင်း ။</b></span>
@@ -62,7 +67,7 @@
                         <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
                             </span></label>
                         <br />
-                        <textarea class="form-control" name="amendReason"></textarea>
+                        <textarea required class="form-control" name="amendReason"></textarea>
                     </fieldset>
                 </div>
             </div>
@@ -72,12 +77,12 @@
                         <label for=""><span class="en">Cover Letter</span><span
                                 class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
                             </span></label>
-                        <input type="file" class="form-control mt-1" name="CVAttach">
+                        <input required type="file" class="form-control mt-1" name="CVAttach">
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">Board of Directors' resolution </span><span
                                 class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
-                        <input type="file" class="form-control mt-1" name="bod">
+                        <input required type="file" class="form-control mt-1" name="bod">
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">Amendment of JV agreement (Draft is acceptable)
