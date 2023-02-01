@@ -78,7 +78,7 @@
                         <fieldset class="form-group">
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့်ရက်စွဲ(မှ)
                                 </span><span class="en">Land rights authorization period Start Date </span></label>
-                            <input type="date" class="form-control mt-2" name="stopFrom" id="stopFrom"
+                            <input required type="date" class="form-control mt-2" name="stopFrom" id="stopFrom"
                                 onchange="calculatePeriod()">
                         </fieldset>
                     </div>
@@ -86,7 +86,7 @@
                         <fieldset class="form-group">
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့်ရက်စွဲ(ထိ)
                                 </span><span class="en">Land rights authorization period End Date</span></label>
-                            <input type="date" class="form-control mt-2" name="stopTo" id="stopTo"
+                            <input required type="date" class="form-control mt-2" name="stopTo" id="stopTo"
                                 onchange="calculatePeriod()">
                         </fieldset>
                     </div>
@@ -103,17 +103,17 @@
                         <label for=""><span class="en">Cover letter (Completely written application
                                 )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ ( ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ)</span></label>
-                        <input type="file" class="form-control mt-1" name="coverLetter">
+                        <input required type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
                         <label for="">အလုပ်သမားများနှင့် စပ်လျဉ်း၍ ဆက်လက်ဆောင်ရွက်မည့် အစီအစဉ်</label>
-                        <input type="file" class="form-control mt-1" name="labourPlan">
+                        <input required type="file" class="form-control mt-1" name="labourPlan">
                     </div>
                 </div>
                 <div class="row mt-4">
                     <div class="col-md-6">
                         <label for="">အခွန်ပေးဆောင်ပြီးစီးမှု အထောက်အထား/ အခွန်ပြေကြေကြောင်း အထောက်အထား</label>
-                        <input type="file" class="form-control mt-1" name="taxExemptedWork">
+                        <input required type="file" class="form-control mt-1" name="taxExemptedWork">
                     </div>
                 </div>
                 <div class="d-flex justify-content-end mt-4">
