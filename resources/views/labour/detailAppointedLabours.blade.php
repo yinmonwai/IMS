@@ -56,13 +56,17 @@
                     @endforeach
                 </select>
             </div>
-
-            <!-- Nationality -->
             <div class="col-md-6">
-                <label for="arrivalDate"><span class="en">Arrival Date</span><span
-                        class="mm">မြန်မာနိုင်ငံသို့ရောက်ရှိသည့်နေ့</span></label>
-                <input type="date" class="form-control" placeholder="Arrival Date" id="arrivalDate" name="arrivalDate"
-                    value="{{ $appointLabourOpening->ArrivalDate }}" disabled>
+                <label for="employeePositon"><span class="eng">Work Permit</span><span
+                        class="mm">အလုပ်လုပ်ခွင့်ကာလ</span></label>
+                <select id="gender" class="form-control" name="gender" id="gender" disabled>
+                    <option value="">Choose</option>
+                    @foreach ($stayExtension as $s)
+                        <option value="{{ $s->id }}"
+                            {{ $appointLabourOpening->stayExtension_id == $s->id ? 'selected' : '' }}>
+                            {{ $s->StayExtensionMM }}</option>
+                    @endforeach
+                </select>
             </div>
         </div>
 
@@ -110,11 +114,9 @@
                         ရှိ/မရှိ</span></label>
                 <select name="maritalStatus" id="maritalStatus" class="form-control" disabled>
                     <option value="">Choose</option>
-                    <option value="0" {{ $appointLabourOpening->MartialStatus == '0' ? 'selected' : '' }}>Married
+                    <option value="1" {{ $appointLabourOpening->MartialStatus == '1' ? 'selected' : '' }}>Married
                     </option>
-                    <option value="1" {{ $appointLabourOpening->MartialStatus == '1' ? 'selected' : '' }}>Unmarried
-                    </option>
-                    <option value="2" {{ $appointLabourOpening->MartialStatus == '2' ? 'selected' : '' }}>Divorced
+                    <option value="2" {{ $appointLabourOpening->MartialStatus == '2' ? 'selected' : '' }}>Unmarried
                     </option>
                 </select>
             </div>
@@ -189,15 +191,15 @@
         <div class="row mt-3">
             <!-- Comission Approval Letter No. -->
             <div class="col-md-6">
-                <label for="previousSalary"><span class="en">Comission Approval Letter No.</span><span
-                        class="mm">လစာ</span></label>
+                <label for="previousSalary"><span class="eng">Comission Approval Letter No.</span><span
+                        class="mm">ကော်မရှင်ခွင့်ပြုစာ အမှတ်</span></label>
                 <input type="text" class="form-control" name="approveLetterNo"
                     value="{{ $appointLabourOpening->ApproveLetterNo }}" disabled>
             </div>
             <div class="col-md-6">
                 <!-- Commision Approval Date -->
-                <label for="previousTerm"><span class="en">Comission Approval Date</span><span
-                        class="mm">ကာလ</span></label>
+                <label for="previousTerm"><span class="eng">Comission Approval Date</span><span
+                        class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
                 <input type="date" class="form-control" name="approveDate"
                     value="{{ $appointLabourOpening->ApproveDate }}" disabled>
             </div>
@@ -211,18 +213,7 @@
                 <input type="text" class="form-control" name="approveLetterNo"
                     value="{{ $appointLabourOpening->StayExtensionTime }}" disabled>
             </div>
-            <div class="col-md-6">
-                <label for="employeePositon"><span class="en">Work Permit</span><span
-                        class="mm">အလုပ်လုပ်ခွင့်ကာလ</span></label>
-                <select id="gender" class="form-control" name="gender" id="gender" disabled>
-                    <option value="">Choose</option>
-                    @foreach ($stayExtension as $s)
-                        <option value="{{ $s->id }}"
-                            {{ $appointLabourOpening->stayExtension_id == $s->id ? 'selected' : '' }}>
-                            {{ $s->StayExtensionMM }}</option>
-                    @endforeach
-                </select>
-            </div>
+
         </div>
         <hr>
 
