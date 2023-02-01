@@ -91,7 +91,7 @@ $(document).ready(function () {
         $("#errorAffiliate").html("");
         $(".affiliateCountry").val("").trigger("change");
         $("#fellowInvestCom").find("input").val("");
-        fetchAffiliateCompany();
+        
     });
     $(document).on("click", ".delete_affiliate", function (e) {
         e.preventDefault();

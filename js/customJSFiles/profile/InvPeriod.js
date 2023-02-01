@@ -62,7 +62,7 @@ $(document).ready(function () {
         $("#invPeriod_info").find("input").val("");
         $("#investmentStartDate").val("");
         $("#investmentEndDate").val("");
-        fetchdata();
+ 
     })
 
     $(document).on("click", ".deleteInvPeriod", function (event) {

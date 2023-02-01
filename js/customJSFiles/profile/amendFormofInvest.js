@@ -133,7 +133,7 @@ $(document).ready(function () {
         $(".Country2").val("");
         $(".sharenationality").val("");
         $(".shareHolderType").val('Individual').trigger('change');
-        fetchInvestorCompanyAmend();
+        
     });
     $(document).on("click", ".show_investmentCom", function (e) {
         e.preventDefault();

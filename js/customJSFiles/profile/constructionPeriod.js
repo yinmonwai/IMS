@@ -130,6 +130,6 @@ $(document).ready(function () {
         $("#construction_info").find("input").val("");
         $("#construction_info").find("select").val("");
         $("#errorConstruction").html("");
-        getConstructionInfo();
+      
     });
 });

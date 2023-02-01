@@ -90,7 +90,7 @@ $(document).ready(function () {
         $("#currency1").val("");
         $("#currency2_id").val("");
         $("#country2").val("");
-        fetchShareholder();
+      
     });
 
     function fetchShareholder() {

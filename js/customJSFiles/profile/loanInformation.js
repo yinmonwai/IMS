@@ -77,7 +77,7 @@ $(document).ready(function () {
         addTransferInfo.reset();
         $("#addTransferInfo").find("select, input").trigger('change');
         $(".loanAttach").hide(1000);
-        fetchLoanInfo();
+ 
     });
     // loan add
     $(document).on("submit", "#addTransferInfo", function (e) {

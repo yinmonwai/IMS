@@ -8,7 +8,7 @@ $(document).ready(function () {
         modal.find("form select").trigger("change");
         modal.find("#errorMachine").empty();
         $(".first_hsCode_id").prop("disabled", true);
-        hideMachineCountry();
+       
         btnSave.hide();
         btnUpdate.hide();
     });
