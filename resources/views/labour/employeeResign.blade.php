@@ -43,7 +43,7 @@
                     <p class="col-6"><span class="en">Resign Date</span><span
                             class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်ရက်စွဲ</span></p>
                     {{-- Backend Modify - * Add Employee Position --}}
-                    <input type="date" class="col-6 form-control" name="resign_date">
+                    <input required type="date" class="col-6 form-control" name="resign_date">
                 </div>
 
                 <div class="row mt-3">
