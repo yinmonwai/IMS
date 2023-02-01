@@ -221,9 +221,6 @@ class ProfileController extends Controller
      */
     public function store(Request $request)
     {
-
-        // dd($request);
-
         $profile = Auth::user()->profile;
         $profile->update([
             'InvestorPassport' => null,
@@ -257,7 +254,7 @@ class ProfileController extends Controller
             $attach = ProfileAttatchment::where('profile_id', $profile->id)
                 ->whereIn('profile_attach_description_id', array_values($ids))
                 ->pluck('profile_attach_description_id');
-            $rules = collect($ids)->mapWithKeys(fn ($v, $k) => $attach->contains($v) ? [] :  [$k => 'required'])->toArray();
+            $rules = collect($ids)->mapWithKeys(fn ($v, $k) => $attach->contains($v) ? [] : [$k => 'required'])->toArray();
 
             $request->validate($rules);
             $proposalEmp = ProposalEmployee::where('profile_id', $profile->id)->groupBy('labourType_id')->where('labourType_id', 1)->sum('PermittedList');
@@ -922,9 +919,9 @@ class ProfileController extends Controller
             $this->saveProfileAttachment('joint_operation_agreement_attach', $att, $fileSize, 27, $request, $profile);
             $this->saveProfileAttachment('transfer_agreement_attach', $att, $fileSize, 28, $request, $profile);
 
-            $this->saveOtherAttachments('addLicenseAtt', $att, $fileSize, 'license', $request, $profile);
-            $this->saveOtherAttachments('addContractAtt', $att, $fileSize, 'contract', $request, $profile);
-            $this->saveOtherAttachments('addOtherAtt', $att, $fileSize, 'other', $request, $profile);
+            $this->saveOtherAttachments('addLicenseAtt', $att, $fileSize, 'license', $profile);
+            $this->saveOtherAttachments('addContractAtt', $att, $fileSize, 'contract', $profile);
+            $this->saveOtherAttachments('addOtherAtt', $att, $fileSize, 'other', $profile);
 
             Alert::success('Your profile/ve been updated');
 
@@ -932,28 +929,17 @@ class ProfileController extends Controller
         }
     }
 
-    public function saveOtherAttachments($name, $att, $fileSize, $group, $request, $profile)
+    public function saveOtherAttachments($name, $att, $fileSize, $group, $profile)
     {
-        // dd($request->all());
-        // dd($name, $att, $fileSize, $group);
-        $attach = $request->$name;
-        // dd($attach);
-
-        if (array_key_exists('attach', $attach[0])) {
-            // dd($attach);
-
-            foreach ($attach as $key => $value) {
-                // dd($value['attach']);
-                $additional_attachment = ProfileAdditionalAttachment::where('description', $value['desc'])
-                    ->where('profile_id', $profile->id)->first();
-                // dd($additional_attachment);
-
-                $attach = $value['attach'];
-                $attach = $this->storeAttachments($attach);
-                $fileSize = $attach->fileSize;
-                $att = $attach->attachPath;
-                $this->createAdditionalAttach($value['desc'], $att, $fileSize, $group, $profile->id);
-            }
+        foreach (request($name, []) as $key => $value) {
+            if (!isset($value['desc']) || !isset($value['attach'])) continue;
+            $additional_attachment = ProfileAdditionalAttachment::where('description', $value['desc'])
+                ->where('profile_id', $profile->id)->first();
+            $attach = $value['attach'];
+            $attach = $this->storeAttachments($attach);
+            $fileSize = $attach->fileSize;
+            $att = $attach->attachPath;
+            $this->createAdditionalAttach($value['desc'], $att, $fileSize, $group, $profile->id);
         }
     }
 
@@ -1039,7 +1025,7 @@ class ProfileController extends Controller
             ]);
         }
     }
-   
+
     public function otherCapitalDelete($id)
     {
         $other = OtherProposalCapital::find($id);
@@ -1339,29 +1325,25 @@ class ProfileController extends Controller
             $rules['shareNationality'] = 'required';
             $rules['sharePassport'] = 'required';
 
-            if ($request->incash != "" || $request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
-
+            if ($request->incash != '' || $request->inkind != '' || $request->loan != '' || $request->currency2_id != '' || $request->totalpercent != '') {
                 $rules['currency2_id'] = 'required';
                 $rules['totalpercent'] = 'required';
             }
-        } else if ($request->type == 'Government') {
-
+        } elseif ($request->type == 'Government') {
             $rules['shareGovernmentName'] = 'required';
             $rules['shareGovAddress'] = 'required';
 
-            if ($request->incash != "" || $request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
-
+            if ($request->incash != '' || $request->inkind != '' || $request->loan != '' || $request->currency2_id != '' || $request->totalpercent != '') {
                 $rules['currency2_id'] = 'required';
                 $rules['totalpercent'] = 'required';
             }
-        } else if ($request->type == 'Company') {
-
+        } elseif ($request->type == 'Company') {
             $rules['shareCompanyName'] = 'required';
             $rules['shareCompanyRegNo'] = 'required';
             $rules['shareCompanyRegDate'] = 'required';
             $rules['country2'] = 'required';
 
-            if ($request->incash != "" || $request->inkind != "" || $request->loan != "" || $request->currency2_id != "" || $request->totalpercent != "") {
+            if ($request->incash != '' || $request->inkind != '' || $request->loan != '' || $request->currency2_id != '' || $request->totalpercent != '') {
                 $rules['currency2_id'] = 'required';
                 $rules['totalpercent'] = 'required';
             }
@@ -1629,7 +1611,7 @@ class ProfileController extends Controller
                         fn ($input) => $input->information != 3,
                         Rule::unique(ProposalLandLease::class, 'information')
                             ->where('profile_id', Auth::user()->profile->id)
-                    )
+                    ),
                 ],
             ],
             [
@@ -1691,7 +1673,9 @@ class ProfileController extends Controller
             'landType' => 'required',
             'landLeasePrice' => 'required',
             'information' => ['required', function ($attr, $value, $fail) {
-                if ($value == 3) return;
+                if ($value == 3) {
+                    return;
+                }
                 $count = ProposalLandArea::where('information', $value)
                     ->where('profile_id', Auth::user()->profile->id)->count();
                 if ($count) {
@@ -1812,10 +1796,10 @@ class ProfileController extends Controller
         ];
         if ($request->landOwnerType == '1') {
             $rules['landIndName'] = 'required';
-        } else if ($request->landOwnerType == '2') {
+        } elseif ($request->landOwnerType == '2') {
             $rules['landComName'] = 'required';
             $rules['landComReg'] = 'required';
-        } else if ($request->landOwnerType == '3') {
+        } elseif ($request->landOwnerType == '3') {
             $rules['landGovName'] = 'required';
         }
         $validator = Validator::make($request->all(), $rules);
@@ -2041,8 +2025,6 @@ class ProfileController extends Controller
         }
     }
 
-
-
     public function fetchReinvest()
     {
         $data = AppDetailReinvestmentAmount::with(['reinvestCur:id,type', 'taxCur:id,type'])
@@ -2072,7 +2054,6 @@ class ProfileController extends Controller
 
     public function createProfitTransfer(Request $request)
     {
-
         $validator = Validator::make($request->all(), [
             'transferYear' => 'required|string',
             'transferAmount' => 'required|integer',
@@ -2097,6 +2078,7 @@ class ProfileController extends Controller
                 'country_id' => $request->transferCountry,
             ]);
         }
+
         return response()->json([
             'status' => 200,
             'message' => 'Successfully added data.',
@@ -2215,9 +2197,11 @@ class ProfileController extends Controller
         $validator = Validator::make($request->all(), [
             'foreignCapitalType' => ['required', function ($attr, $value, $fail) {
                 $unique = [
-                    0 // မူလ
+                    0, // မူလ
                 ];
-                if (!in_array($value, $unique)) return;
+                if (!in_array($value, $unique)) {
+                    return;
+                }
                 $count = ForeignCapitalBroughtInfo::where('type', $value)
                     ->where('user_id', Auth::user()->id)->count();
                 if ($count) {
@@ -2343,7 +2327,7 @@ class ProfileController extends Controller
                         2, // ဒုတိယအကြိမ်
                     ]),
                     Rule::unique(ConstructionPeriodInformation::class, 'ApplyTimes')->where('user_id', Auth::user()->id),
-                )
+                ),
             ],
         ]);
 
@@ -2545,7 +2529,6 @@ class ProfileController extends Controller
             'approveDate' => 'required',
         ]);
 
-
         if (is_null($request->labourId)) {
             // save file in folder and store name in db
             $file1 = null;
@@ -2739,7 +2722,9 @@ class ProfileController extends Controller
             if (isset($descs[$m->id]) && !isset($files[$m->id])) {
                 $m->name = $descs[$m->id];
                 $m->save();
-            } else $m->delete();
+            } else {
+                $m->delete();
+            }
         }
 
         foreach ($files as $id => $file) {
@@ -2762,6 +2747,7 @@ class ProfileController extends Controller
             ->get();
 
         $profile = Profile::where('user_id', Auth::user()->id)->get();
+
         return compact('appointedLabours', 'profile');
     }
 
