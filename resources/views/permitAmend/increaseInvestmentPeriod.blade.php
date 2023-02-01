@@ -191,7 +191,7 @@
                 <div class=" d-flex justify-content-end">
                     <button class="btn btn-green me-2" id="btnSubmit"
                         {{ $profile->land->OwnerType == 'Government' ? 'disabled' : '' }}>Submit</button>
-                    <a href="" class="btn btn-outline-danger">Cancel</a>
+                        <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
                 </div>
             </div>
         </form>
