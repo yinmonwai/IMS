@@ -38,15 +38,18 @@ class RegionSeeder extends Seeder
         $keyed_zones = json_decode(file_get_contents(__DIR__ . '/business_zones.json'));
 
 
-        foreach ($data as [, $region_name, $district_name, $township_name]) {
-            $region = Region::firstOrCreate(['RegionName' => $region_name], ['RegionNameMM' => '']);
-            foreach ($keyed_zones?->$region_name ?? [] as $zone) {
-                $region->business_zones()->firstOrCreate(['name' => $zone->name], ['nameMM' => $zone->nameMM]);
+        DB::transaction(function () use ($data, $keyed_zones) {
+            foreach ($data as $key => [, $region_name, $district_name, $township_name]) {
+                printf("seed: %s\n", join(' | ', [$key, $region_name, $district_name, $township_name]));
+                $region = Region::firstOrCreate(['RegionName' => $region_name], ['RegionNameMM' => '']);
+                foreach ($keyed_zones?->$region_name ?? [] as $zone) {
+                    $region->business_zones()->firstOrCreate(['name' => $zone->name], ['nameMM' => $zone->nameMM]);
+                }
+                $district = $region->districts()->firstOrCreate(['DistrictName' => $district_name], ['DistrictNameMM' => '']);
+                $district->townships()->firstOrCreate(['TownshipName' => $township_name], ['TownshipNameEN' => '']);
             }
-            $district = $region->districts()->firstOrCreate(['DistrictName' => $district_name], ['DistrictNameMM' => '']);
-            $district->townships()->firstOrCreate(['TownshipName' => $township_name], ['TownshipNameEN' => '']);
-        }
-        $township = Township::firstWhere('TownshipName', 'ပုသိမ်');
-        $township && Subtownship::factory()->count(10)->for($township)->create();
+            $township = Township::firstWhere('TownshipName', 'ပုသိမ်');
+            $township && Subtownship::factory()->count(10)->for($township)->create();
+        });
     }
 }
