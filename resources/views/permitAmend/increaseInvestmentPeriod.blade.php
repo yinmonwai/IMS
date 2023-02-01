@@ -18,11 +18,16 @@
     </style>
 
     <div class="container">
-        <div>
+        <div class="row">
+            <div class="col-6">
             <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
                     &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
                     &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
                         class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+            </div>
+            <div class="col-6">
+                <p class="my-5 fw-bold text-end">IA3</p>
+            </div>
             <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Applying for a permit extension or endorsement extension</b></span>
                 <span class="mm"><b>ခွင့်ပြုမိန့် သို့မဟုတ် အတည်ပြုမိန့် သက်တမ်း တိုးမြှင့်ခွင့်ပြုပါရန်
@@ -101,9 +106,9 @@
             {{-- <div class="row mt-3">
             <div class="col-4">
                 <fieldset class="form-group">
-                    <label ><span class="mm">ပိုင်ရှင်အမျိုးအစား 
+                    <label ><span class="mm">ပိုင်ရှင်အမျိုးအစား
                         </span><span class="en">Owner of Land</span></label>
-                        <select class="form-control landOwnerType mt-2" name="landOwnerType" @if ($profile != null)  disabled @endif>  
+                        <select class="form-control landOwnerType mt-2" name="landOwnerType" @if ($profile != null)  disabled @endif>
                             <option value="Individual" @if ($profile != null) {{$profile->land->OwnerType == 'Individual' ? 'selected':''}} @endif>Individual</option>
                             <option value="Company"  @if ($profile != null) {{$profile->land->OwnerType == 'Company' ? 'selected':''}} @endif>Company</option>
                             <option value="Government"  @if ($profile != null) {{$profile->land->OwnerType == 'Government' ? 'selected':''}} @endif>Govermment</option>
@@ -125,7 +130,7 @@
                     <input type="date" class="form-control mt-2" name="landRentTo" @if ($profile != null) value="{{$profile->land->leaseEndDate}}" disabled @endif>
                 </fieldset>
             </div>
-            
+
         </div> --}}
 
             <div class="row mt-2">
@@ -251,7 +256,7 @@
                 `
         <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
             <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-            
+
             <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
         </div>
         `);
