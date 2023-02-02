@@ -442,7 +442,7 @@
         <br>
     </div>
     {{-- building information --}}
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <form class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="building_info" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -497,7 +497,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </form>
     <script type="text/javascript">
         var addBuilding = "{{ URL::route('addBuilding') }}";
         var getBuilding = "{{ URL::route('getBuilding') }}";
@@ -655,7 +655,7 @@
                         $('#errorBuilding').html("");
                         alert(response.message);
                         $('#building_info').modal("hide");
-                        $('#building_info').find("input").val("");
+                        building_info.reset();
                         fetchBuildingInfo();
                     }
                 },
@@ -666,8 +666,7 @@
         });
         $("#building_info").on("hidden.bs.modal",function(){
             $('#errorBuilding').html("");
-            $('#building_info').find("input").val("");
-            $('#building_info').find("select").val("feet");
+            this.reset();
         });
 
         function fetchBuildingInfo() {
