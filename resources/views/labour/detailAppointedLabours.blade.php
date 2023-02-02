@@ -63,8 +63,10 @@
                     <option value="">Choose</option>
                     @foreach ($stayExtension as $s)
                         <option value="{{ $s->id }}"
-                            {{ $appointLabourOpening->stayExtension_id == $s->id ? 'selected' : '' }}>
-                            {{ $s->StayExtensionMM }}</option>
+                            {{ $appointLabourOpening->stayExtension_id == $s->id ? 'selected' : '' }}
+                            data-lang_en="{{ $s->StayExtension }}" data-lang_mm="{{ $s->StayExtensionMM }}">
+                            {{ $s->StayExtension }}
+                        </option>
                     @endforeach
                 </select>
             </div>
@@ -163,8 +165,9 @@
                     <div class="col-3">
                         <span>
                             <select class="form-control text-center" name="currency_id" disabled>
-                                <option value="1" @if ($appointLabourOpening->currency_id === '1') selected @endif>$</option>
-                                <option value="2" @if ($appointLabourOpening->currency_id === '2') selected @endif>MMK</option>
+                                <option value="{{ $appointLabourOpening->currency_id }}">
+                                    {{ $appointLabourOpening->currency->type }}
+                                </option>
                             </select>
                         </span>
                     </div>
@@ -249,7 +252,7 @@
             <a href="{{ route('appointedLabour.index') }}" class="btn btn-danger">Back</a>
         </div>
 
-
+        {{-- TODO: add additional file attachments  --}}
     </div>
 @endsection
 
