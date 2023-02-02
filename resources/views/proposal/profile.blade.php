@@ -1,4 +1,4 @@
-<div id="companyProfile" class="bordercontent tabcontentHead mb-5">
+<div id="companyProfile" class="border border-2 tabcontentHead pb-5 mb-5">
     @if (session()->has('error'))
         <div class="alert alert-danger m-2">
             {{ session()->get('error') }}
@@ -15,10 +15,10 @@
                 style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>
         </ul>
     @endif
-    <h3 class="mt-4 text-center"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">COMPANY
+    <h3 class="text-center my-3"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">COMPANY
             PROFILE‌</span></h3>
     <hr>
-    <form id="myForm" class="form-inline" method="POST" action="{{ route('profile.store') }}"
+    <form id="myForm" class="form-inline container" method="POST" action="{{ route('profile.store') }}"
         enctype="multipart/form-data">
         @csrf
         <!-- --------------------------Profile Start------------------------------------------ -->
@@ -146,38 +146,41 @@
         </div>
         <div class="row mt-3">
             {{-- <div class="col-4">
-    <fieldset class="form-group">
-        <label ><span class="mm">ပြည်နယ်/ တိုင်းဒေသကြီး</span><span class="en">Region/State</span></label>
-        <select name="officeRegion" class="form-control abc" id="office-region" data-val="1" disabled>
-            <option value="" >Select</option>
-            @foreach ($region as $result)
-            <option value="{{$result->id}}" {{$profile->office_region_id == $result->id ? 'selected':''}} >{{$result->RegionName}}</option>
-            @endforeach
-        </select>
-    </fieldset>
-</div>
-<div class="col-4">
-    <fieldset class="form-group">
-        <label ><span class="mm">ခရိုင် </span><span class="en">District </span></label>
-        <select disabled name="officeDistrict" class="form-control" id="office-district" disabled >
-            <option value="">Select</option>
-            @foreach ($district as $result)
-            <option value="{{$result->id}}" {{$profile->office_district_id == $result->id ? 'selected':''}}>{{$result->DistrictName}}</option>
-            @endforeach
-        </select>
-    </fieldset>
-</div>
-<div class="col-4">
-    <fieldset class="form-group">
-        <label ><span class="mm">မြို့နယ်</span><span class="en">Township</span></label>
-        <select disabled name="officeTownship" class="form-control" id="office-township" disabled>
-            <option value="">Select</option>
-            @foreach ($township as $result)
-            <option value="{{$result->id}}" {{$profile->office_township_id == $result->id ? 'selected':''}}>{{$result->TownshipName}}</option>
-            @endforeach
-        </select>
-    </fieldset>
-</div> --}}
+                <fieldset class="form-group">
+                    <label><span class="mm">ပြည်နယ်/ တိုင်းဒေသကြီး</span><span class="en">Region/State</span></label>
+                    <select name="officeRegion" class="form-control abc" id="office-region" data-val="1" disabled>
+                        <option value="">Select</option>
+                        @foreach ($region as $result)
+                            <option value="{{ $result->id }}" {{ $profile->office_region_id == $result->id ? 'selected' : '' }}>
+                                {{ $result->RegionName }}</option>
+                        @endforeach
+                    </select>
+                </fieldset>
+            </div> --}}
+            {{-- <div class="col-4">
+                <fieldset class="form-group">
+                    <label><span class="mm">ခရိုင် </span><span class="en">District </span></label>
+                    <select disabled name="officeDistrict" class="form-control" id="office-district" disabled>
+                        <option value="">Select</option>
+                        @foreach ($district as $result)
+                            <option value="{{ $result->id }}" {{ $profile->office_district_id == $result->id ? 'selected' : '' }}>
+                                {{ $result->DistrictName }}</option>
+                        @endforeach
+                    </select>
+                </fieldset>
+            </div> --}}
+            {{-- <div class="col-4">
+                <fieldset class="form-group">
+                    <label><span class="mm">မြို့နယ်</span><span class="en">Township</span></label>
+                    <select disabled name="officeTownship" class="form-control" id="office-township" disabled>
+                        <option value="">Select</option>
+                        @foreach ($township as $result)
+                            <option value="{{ $result->id }}" {{ $profile->office_township_id == $result->id ? 'selected' : '' }}>
+                                {{ $result->TownshipName }}</option>
+                        @endforeach
+                    </select>
+                </fieldset>
+            </div> --}}
             <div class="col-12 mt-3">
                 <fieldset class="form-group">
                     <label><span class="mm">ရုံးခန်းလိပ်စာ</span><span class="en">Office
@@ -272,7 +275,7 @@
             </div>
         </div>
         <!-- ---------------------------Profile End----------------------------------------------------- -->
-        <hr>
+        <hr class="row mt-3">
         <!-- Tabs Start------------------------------------------------------------------------------------- -->
         <div class="tab row">
             <div class="col-md-12 col-sm-6" style="padding-left: 0px;">
