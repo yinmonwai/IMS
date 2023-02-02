@@ -1025,7 +1025,17 @@ class ProfileController extends Controller
             ]);
         }
     }
-
+    public function fetchothercapital()
+    {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $otherCapital = OtherProposalCapital::where('profile_id', $profile->id)->get();
+        
+        return response()->json([
+            'otherCapital' => $otherCapital,
+            'profile' => $profile,
+        ]);
+    }
+   
     public function otherCapitalDelete($id)
     {
         $other = OtherProposalCapital::find($id);

@@ -99,6 +99,7 @@ Route::controller(ProfileController::class)->group(function () {
 
     Route::get('/detail-investCom', 'detailInvestCom')->name('detailInvestCom');
     Route::delete('/otherCapitalDelete/{capitalId}', 'otherCapitalDelete')->name('otherCapitalDelete');
+    Route::get('/get-othercapital', 'fetchothercapital')->name('fetchothercapital');
 
     //export country
     Route::post('exportCountry', 'addExportCountry')->name('addExportCountry');

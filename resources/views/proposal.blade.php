@@ -1853,7 +1853,7 @@
                                             </tr>
                                             @if ($profile->other_capital != null)
                                                 @foreach ($profile->other_capital as $result)
-                                                    <tr>
+                                                    <tr class="othercapitaltb">
                                                         <td>{{ $result->description }} </td>
                                                         <td><input class="form-control mmk" min="0"
                                                                 value="{{ $result->otherMMK }}"
@@ -7185,6 +7185,7 @@
                     url: route('otherCapitalDelete', {capitalId}),
                     success: function (response) {
                         alert(response.message);
+                        getothercapital();
                     },
                     error: function (response) {
                         console.log(response);
@@ -7192,6 +7193,35 @@
                 });
             }
         }
+        function getothercapital() {
+            $.ajax({
+                url: route('fetchothercapital'),
+                type: "GET",
+                dataType: "json",
+                success: function (response) {
+                    $(".othercapitaltb").remove();
+                    let profileStatus = response.profile.status;
+                    let otherdata = '';
+                    $.each(response.otherCapital, function (key, item) {
+                        let othercapitaldata = 
+                        `<tr class="othercapitaltb">
+                            <td><input class="form-control text-center" name="otherDescription[]"  value="${item.description}"> </td>
+                            <td><input class="form-control" value="${item.otherMMK}" min="0" name="otherMMK[]" ></td>
+                            <td class="d-flex">
+                                <input class="form-control" value="${item.otherUSD}" min="0" name="otherUSD[]">
+                                <button type='button' onclick="othercapitaldeletebtn(${item.id})" class="ms-2 btn btn-sm btn-danger"><i class="far fa-trash-alt"></i></button>
+                            </td>
+                        </tr>`
+                        otherdata += othercapitaldata;
+                    });
+                    $('#other_items').after(otherdata);
+                },
+                error: function (response) {
+                    console.log(response);
+                },
+            });
+        }
+
     </script>
 
     <script type="text/javascript">
