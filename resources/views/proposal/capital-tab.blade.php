@@ -342,8 +342,8 @@
                             <td> <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
                                 <span class="en">Total Value</span>
                             </td>
-                            <td><input class="form-control totalMMK" min="0" name="totalMMK" readonly></td>
-                            <td><input class="form-control totalUSD" min="0" name="totalUSD" readonly></td>
+                            <td><input class="form-control totalMMK" min="0" name="totalMMK" disabled></td>
+                            <td><input class="form-control totalUSD" min="0" name="totalUSD" disabled></td>
                         </tr>
                     </tbody>
                 </table>
@@ -382,7 +382,7 @@
                                             </span><span class="en">Myanmar Kyats</span>
                                         </label>
                                         <input type="number" min="0" id="other_item_mmk"
-                                            class="form-control mmk mt-2" required>
+                                            class="form-control mt-2" required>
                                     </fieldset>
                                 </div>
                                 <div class="col-6">
@@ -391,7 +391,7 @@
                                             </span><span class="en">Total USD</span>
                                         </label>
                                         <input type="number" min="0" id="other_item_usd"
-                                            class="form-control usd mt-2" required>
+                                            class="form-control mt-2" required>
                                     </fieldset>
                                 </div>
                             </div>
@@ -620,14 +620,14 @@
             </p>
             <div class="form-check form-check-inline ms-2">
                 <input id="tranferYes" class="form-check-input" type="radio" name="tranferCur" value="1"
-                    {{ $transfer != 0 ? 'checked' : '' }}>
+                    {{ $profile->status == 2 ? 'disabled' : '' }} {{ $transfer != 0 ? 'checked' : '' }}>
                 <label class="form-check-label" for="tranferYes">
                     Yes
                 </label>
             </div>
             <div class="form-check form-check-inline ms-2">
                 <input id="tranferNo" class="form-check-input" type="radio" name="tranferCur" value="0"
-                    {{ $transfer == 0 ? 'checked' : '' }}>
+                    {{ $profile->status == 2 ? 'disabled' : '' }} {{ $transfer == 0 ? 'checked' : '' }}>
                 <label class="form-check-label" for="tranferNo">
                     No
                 </label>
@@ -657,3 +657,204 @@
         </div>
     </div>
 </div>
+@push('scripts')
+    <script>
+        /**
+         * Dynamic Add Other Investment Items
+         */
+        var i = 1;
+        const otherCapital = document.getElementById("otherCapital");
+
+        function addCapitalOther() {
+
+            let itemName = $('#other_item_dscp').val();
+            let mmk = $('#other_item_mmk').val();
+            let usd = $('#other_item_usd').val();
+            if (itemName == '' && mmk == '' && usd == '') {
+                $('#other_item_modal').modal('show');
+                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
+                $('#otherItemError ul').append(
+                    '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>'
+                );
+            } else if (itemName == '') {
+                $('#other_item_modal').modal('show');
+                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
+                $('#otherItemError ul').append(
+                    '<li>Item name is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
+                );
+            } else if (usd == '' && mmk == '') {
+                $('#other_item_modal').modal('show');
+                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
+                $('#otherItemError ul').append(
+                    '<li>USD is required.</li><li>Myanmar kyat is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
+                );
+            } else {
+                $('#otherItemError').html('');
+                $('#other_item_modal').modal('hide');
+                $('#other_items').after(
+                    `<tr id='dynamic-attach-input-${i}'>
+                    <td><input class="form-control text-center" name="otherDescription[]"  value="${document.getElementById('other_item_dscp').value}"> </td>
+                    <td><input class="form-control mmk" value="${document.getElementById('other_item_mmk').value}" min="0" value="33" name="otherMMK[]" ></td>
+                    <td class="d-flex">
+                        <input class="form-control usd" value="${document.getElementById('other_item_usd').value}" min="0" value="22" name="otherUSD[]">
+                        <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger"><i class="far fa-trash-alt"></i></button>
+                    </td>
+                </tr>`);
+
+                i++;
+            }
+            calcTotalMMK()
+            calcTotalUSD()
+        }
+
+        $(document).on('input', '.mmk', calcTotalMMK)
+        $(document).on('input', '.usd', calcTotalUSD)
+
+        function calcTotalUSD() {
+            var totalUSD = 0;
+            $('.usd').each(function() {
+                var value = $(this).val();
+                if ($.isNumeric(value)) {
+                    totalUSD += parseFloat(value);
+                }
+            })
+            $('.totalUSD').val(totalUSD);
+        }
+
+        function calcTotalMMK() {
+            var totalMMK = 0;
+            $('.mmk').each(function() {
+                var value = $(this).val();
+                if ($.isNumeric(value)) {
+                    totalMMK += parseFloat(value);
+                }
+            })
+            $('.totalMMK').val(totalMMK);
+        }
+
+        function deleteDyanmicAttach2(id) {
+            var childItem = document.getElementById(id);
+            var totalMMK = document.querySelector('.totalMMK').value;
+            var totalUSD = document.querySelector('.totalUSD').value;
+
+            var deletedItemMMKValue = childItem.childNodes[3].children[0].value;
+            var deletedItemUSDValue = childItem.childNodes[5].children[0].value;
+
+            var actualTotalMMK = totalMMK - deletedItemMMKValue;
+            var actualTotalUSD = totalUSD - deletedItemUSDValue;
+
+            document.querySelector('.totalMMK').value = actualTotalMMK;
+            document.querySelector('.totalUSD').value = actualTotalUSD;
+
+            otherCapital.removeChild(childItem);
+        }
+        other_item_modal.addEventListener('hidden.bs.modal', function() {
+            this.querySelector('form').reset()
+        })
+
+        /**
+         * Auto Add Investment Item Total Value When Page Load (Investment Capital)
+         */
+        var totalMMK = 0;
+        $('.mmk').each(function(i, v) {
+            var value = v.value;
+            if ($.isNumeric(value)) {
+                totalMMK += parseFloat(value);
+            }
+        })
+        $('.totalMMK').val(totalMMK);
+
+        var totalUSD = 0;
+        $('.usd').each(function(i, v) {
+            var value = v.value;
+            if ($.isNumeric(value)) {
+                totalUSD += parseFloat(value);
+            }
+        })
+        $('.totalUSD').val(totalUSD);
+
+
+        /**
+         * Auto Add Investment Item Value When User Enter Value (Investment Capital)
+         */
+        $('.mmk').on('input', function() {
+            var totalMMK = 0;
+            $('.mmk').each(function() {
+                var value = $(this).val();
+                if ($.isNumeric(value)) {
+                    totalMMK += parseFloat(value);
+                }
+            })
+            $('.totalMMK').val(totalMMK);
+        })
+
+        $('.usd').on('input', function() {
+            var totalUSD = 0;
+            $('.usd').each(function() {
+                var value = $(this).val();
+                if ($.isNumeric(value)) {
+                    totalUSD += parseFloat(value);
+                }
+            })
+            $('.totalUSD').val(totalUSD);
+        })
+    </script>
+
+    <script type="text/javascript">
+        function othercapitaldeletebtn(capitalId) {
+            if (confirm("Are you sure you want to delete this?") == true) {
+                $.ajaxSetup({
+                    headers: {
+                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
+                            "content"
+                        ),
+                    },
+                });
+                $.ajax({
+                    type: "delete",
+                    url: route('otherCapitalDelete', {
+                        capitalId
+                    }),
+                    success: function(response) {
+                        alert(response.message);
+                        getothercapital();
+                    },
+                    error: function(response) {
+                        console.log(response);
+                    },
+                });
+            }
+        }
+
+        function getothercapital() {
+            $.ajax({
+                url: route('fetchothercapital'),
+                type: "GET",
+                dataType: "json",
+                success: function(response) {
+                    $(".othercapitaltb").remove();
+                    let profileStatus = response.profile.status;
+                    let otherdata = '';
+                    $.each(response.otherCapital, function(key, item) {
+                        let othercapitaldata =
+                            `<tr class="othercapitaltb">
+                        <td><input class="form-control text-center" name="otherDescription[]"  value="${item.description}"> </td>
+                        <td><input class="form-control mmk" value="${item.otherMMK}" min="0" name="otherMMK[]" ></td>
+                        <td class="d-flex">
+                            <input class="form-control usd" value="${item.otherUSD}" min="0" name="otherUSD[]">
+                            <button type='button' onclick="othercapitaldeletebtn(${item.id})" class="ms-2 btn btn-sm btn-danger"><i class="far fa-trash-alt"></i></button>
+                        </td>
+                    </tr>`
+                        otherdata += othercapitaldata;
+                    });
+                    $('#other_items').after(otherdata);
+                    calcTotalMMK()
+                    calcTotalUSD()
+                },
+                error: function(response) {
+                    console.log(response);
+                },
+            });
+        }
+    </script>
+@endpush

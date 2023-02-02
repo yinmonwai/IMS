@@ -1,14 +1,7 @@
 @extends('layouts.customLayout')
 
-@section('script')
+@section('head')
     <script type="text/javascript" src="{{ asset('js/multiselect-dropdown.js') }}"></script>
-@endsection
-
-@section('navbar')
-    <x-navbar />
-@endsection
-
-@section('content')
     {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/css/bootstrap-select.css" /> --}}
     {{-- <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.bundle.min.js"></script> --}}
     {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.1/js/bootstrap-select.min.js"></script> --}}
@@ -229,18 +222,13 @@
             }
         }
     </style>
-    <script>
-        function validateFileSize(input) {
-            const fileSize = input.files[0].size
-            if (fileSize > 3145728) {
-                alert('Attach File Size Must Be Lower Than 3 MB');
-                input.value = '';
-            }
-        }
-    </script>
+@endsection
 
-    {{-- {{ dd($profile->profile_attaches, $profile->profile_additional_attaches) }} --}}
+@section('navbar')
+    <x-navbar />
+@endsection
 
+@section('content')
     <div class="container">
         @if ($profile->status == 1)
             <div style="margin-top: 100px;!important">
@@ -287,7 +275,19 @@
     @include('proposal.transfer-info-modal')
 
     @stack('modal')
+@endsection
 
+@section('scripts')
+    @stack('scripts')
+    <script>
+        function validateFileSize(input) {
+            const fileSize = input.files[0].size
+            if (fileSize > 3145728) {
+                alert('Attach File Size Must Be Lower Than 3 MB');
+                input.value = '';
+            }
+        }
+    </script>
     <script async>
         // $.fn.modal.Constructor.prototype.enforceFocus = function() {};
 
@@ -552,200 +552,7 @@
                 $('#Alert').empty();
             }
         }
-
-
-        /**
-         * Dynamic Add Other Investment Items
-         */
-        var i = 1;
-        const otherCapital = document.getElementById("otherCapital");
-
-        function addCapitalOther() {
-
-            let itemName = $('#other_item_dscp').val();
-            let mmk = $('#other_item_mmk').val();
-            let usd = $('#other_item_usd').val();
-            if (itemName == '' && mmk == '' && usd == '') {
-                $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
-                $('#otherItemError ul').append(
-                    '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>'
-                );
-            }else if (itemName == '') {
-                $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
-                $('#otherItemError ul').append(
-                    '<li>Item name is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
-                );
-            }else if (usd == '' && mmk == '') {
-                $('#other_item_modal').modal('show');
-                $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
-                $('#otherItemError ul').append(
-                    '<li>USD is required.</li><li>Myanmar kyat is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
-                );
-            } else {
-                $('#otherItemError').html('');
-                $('#other_item_modal').modal('hide');
-                $('#other_items').after(
-                    `<tr id='dynamic-attach-input-${i}'>
-                    <td><input class="form-control text-center" readonly name="otherDescription[]"  value="${document.getElementById('other_item_dscp').value}"> </td>
-                    <td><input class="form-control" readonly value="${document.getElementById('other_item_mmk').value}" min="0" value="33" name="otherMMK[]" ></td>
-                    <td class="d-flex">
-                        <input class="form-control" readonly value="${document.getElementById('other_item_usd').value}" min="0" value="22" name="otherUSD[]">
-                        <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger"><i class="far fa-trash-alt"></i></button>
-                    </td>
-                </tr>`);
-
-                i++;
-
-
-                // Auto Add Investment Item Value When User Click Other Button and Enter Value (Investment Capital)
-                $('.mmk').on('input', function() {
-                    var totalMMK = 0;
-                    $('.mmk').each(function() {
-                        var value = $(this).val();
-                        if ($.isNumeric(value)) {
-                            totalMMK += parseFloat(value);
-                        }
-                    })
-                    $('.totalMMK').val(totalMMK);
-                })
-
-                $('.usd').on('input', function() {
-                    var totalUSD = 0;
-                    $('.usd').each(function() {
-                        var value = $(this).val();
-                        if ($.isNumeric(value)) {
-                            totalUSD += parseFloat(value);
-                        }
-                    })
-                    $('.totalUSD').val(totalUSD);
-                })
-            }
-
-        }
-
-        function deleteDyanmicAttach2(id) {
-            var childItem = document.getElementById(id);
-            var totalMMK = document.querySelector('.totalMMK').value;
-            var totalUSD = document.querySelector('.totalUSD').value;
-
-            var deletedItemMMKValue = childItem.childNodes[3].children[0].value;
-            var deletedItemUSDValue = childItem.childNodes[5].children[0].value;
-
-            var actualTotalMMK = totalMMK - deletedItemMMKValue;
-            var actualTotalUSD = totalUSD - deletedItemUSDValue;
-
-            document.querySelector('.totalMMK').value = actualTotalMMK;
-            document.querySelector('.totalUSD').value = actualTotalUSD;
-
-            otherCapital.removeChild(childItem);
-        }
-        other_item_modal.addEventListener('hidden.bs.modal', function() {
-            this.querySelector('form').reset()
-        })
-
-        /**
-         * Auto Add Investment Item Total Value When Page Load (Investment Capital)
-         */
-        var totalMMK = 0;
-        $('.mmk').each(function(i, v) {
-            var value = v.value;
-            if ($.isNumeric(value)) {
-                totalMMK += parseFloat(value);
-            }
-        })
-        $('.totalMMK').val(totalMMK);
-
-        var totalUSD = 0;
-        $('.usd').each(function(i, v) {
-            var value = v.value;
-            if ($.isNumeric(value)) {
-                totalUSD += parseFloat(value);
-            }
-        })
-        $('.totalUSD').val(totalUSD);
-
-
-        /**
-         * Auto Add Investment Item Value When User Enter Value (Investment Capital)
-         */
-        $('.mmk').on('input', function() {
-            var totalMMK = 0;
-            $('.mmk').each(function() {
-                var value = $(this).val();
-                if ($.isNumeric(value)) {
-                    totalMMK += parseFloat(value);
-                }
-            })
-            $('.totalMMK').val(totalMMK);
-        })
-
-        $('.usd').on('input', function() {
-            var totalUSD = 0;
-            $('.usd').each(function() {
-                var value = $(this).val();
-                if ($.isNumeric(value)) {
-                    totalUSD += parseFloat(value);
-                }
-            })
-            $('.totalUSD').val(totalUSD);
-        })
     </script>
-    <script type="text/javascript">
-        function othercapitaldeletebtn(capitalId) {
-            if (confirm("Are you sure you want to delete this?") == true) {
-                $.ajaxSetup({
-                    headers: {
-                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
-                            "content"
-                        ),
-                    },
-                });
-                $.ajax({
-                    type: "delete",
-                    url: route('otherCapitalDelete', {capitalId}),
-                    success: function (response) {
-                        alert(response.message);
-                        getothercapital();
-                    },
-                    error: function (response) {
-                        console.log(response);
-                    },
-                });
-            }
-        }
-        function getothercapital() {
-            $.ajax({
-                url: route('fetchothercapital'),
-                type: "GET",
-                dataType: "json",
-                success: function (response) {
-                    $(".othercapitaltb").remove();
-                    let profileStatus = response.profile.status;
-                    let otherdata = '';
-                    $.each(response.otherCapital, function (key, item) {
-                        let othercapitaldata =
-                        `<tr class="othercapitaltb">
-                            <td><input class="form-control text-center" name="otherDescription[]"  value="${item.description}"> </td>
-                            <td><input class="form-control" value="${item.otherMMK}" min="0" name="otherMMK[]" ></td>
-                            <td class="d-flex">
-                                <input class="form-control" value="${item.otherUSD}" min="0" name="otherUSD[]">
-                                <button type='button' onclick="othercapitaldeletebtn(${item.id})" class="ms-2 btn btn-sm btn-danger"><i class="far fa-trash-alt"></i></button>
-                            </td>
-                        </tr>`
-                        otherdata += othercapitaldata;
-                    });
-                    $('#other_items').after(otherdata);
-                },
-                error: function (response) {
-                    console.log(response);
-                },
-            });
-        }
-
-    </script>
-
     <script type="text/javascript">
         function openCity(evt, cityName) {
             var i, tabcontent, tablinks;
@@ -777,9 +584,6 @@
 
         document.getElementById("defaultOpen").click();
     </script>
-@endsection
-
-@section('scripts')
     <script>
         function hideMachineCountry() {
             document.getElementById('importCtryContainer').classList.add('d-none');
@@ -1394,7 +1198,8 @@
                     $("#shareComName,#shareComRegNo,#shareIndividual,#individualName").addClass('d-none');
                     $('#shareIndividual').find("select").val("");
                     $("#shareGovName,#shareGov").removeClass('d-none');
-                    $('#shareIndividual,#shareComName,#individualName,#shareComRegNo').find("input").val("");
+                    $('#shareIndividual,#shareComName,#individualName,#shareComRegNo').find("input").val(
+                        "");
                     $('#shareComRegNo').find("select").val("");
                 }
 
@@ -1567,8 +1372,8 @@
             });
             $('#ckltotal').val(totalSum);
             let totalValue = $('#ckltotal').val();
-                $('#overText').html('');
-                $('#button100').prop('disabled', false);
+            $('#overText').html('');
+            $('#button100').prop('disabled', false);
         });
     </script>
 
@@ -1638,9 +1443,9 @@
         const moreAttach = document.getElementById("more-attach");
         const moreAttachAppendArea = document.getElementById("more-attach-append-area");
 
-        function addMoreAttachment(id= '', name = '', href = '') {
+        function addMoreAttachment(id = '', name = '', href = '') {
             let required = name ? '' : ' required';
-            let readonly = name ? ' readonly': '';
+            let readonly = name ? ' readonly' : '';
             let view = name ? `<a href="${href}" class='ms-2 btn btn-primary' target="_blank">View</a>` : '';
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
             <div id='more-attach-div-${i}' class="d-flex px-1 mt-3">
@@ -1693,16 +1498,16 @@
          * When User Enter Value (Investment Capital)
          */
         $('.mmK2').on('input', function() {
-                var totalMMK2 = 0;
-                $('.mmK2').each(function() {
-                    var value = $(this).val();
-                    if ($.isNumeric(value)) {
-                        totalMMK2 += parseFloat(value);
-                    }
-                })
-                $('#totalMMK2').val(totalMMK2);
-            });
-        $('.usdT2').on('input', function(){
+            var totalMMK2 = 0;
+            $('.mmK2').each(function() {
+                var value = $(this).val();
+                if ($.isNumeric(value)) {
+                    totalMMK2 += parseFloat(value);
+                }
+            })
+            $('#totalMMK2').val(totalMMK2);
+        });
+        $('.usdT2').on('input', function() {
             var totalUSDT2 = 0;
             $('.usdT2').each(function() {
                 var value = $(this).val();
@@ -1715,7 +1520,7 @@
     </script>
 
     <script>
-       $('input[name="tranferCur"]').click(function() {
+        $('input[name="tranferCur"]').click(function() {
             var checkVal = $(this).val();
             if (checkVal == 1) {
                 $('#transferDiv').removeClass('d-none');
@@ -1727,7 +1532,7 @@
     </script>
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
             var checkVal = $("input[name='commercialChecked']:checked").val();
             if (checkVal == null) {
                 $('#commercialDT').hide(500);
@@ -1742,13 +1547,13 @@
                 $('#commercialDT').hide(500);
             }
         });
-        ($("input[name='commercialChecked']")).click(function () {
-            if ( $(this).val() == 1) {
+        ($("input[name='commercialChecked']")).click(function() {
+            if ($(this).val() == 1) {
                 $('#commercialDT').show(500);
                 $('#commercialDT2').hide(500);
             }
 
-            if($(this).val() == 2) {
+            if ($(this).val() == 2) {
                 $('#commercialDT').hide(500);
                 $('#commercialDT2').show(500);
             }
