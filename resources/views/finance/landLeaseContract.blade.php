@@ -334,13 +334,7 @@
                                                         </th>
                                                         <th class="sorting" tabindex="0" aria-controls="DirectorTbl"
                                                             rowspan="1" colspan="1" style="width: 134px;">
-                                                            <span class="mm">အလျား</span> <span
-                                                                class="en">Width</span>
-                                                        </th>
-                                                        <th class="sorting" tabindex="0" aria-controls="DirectorTbl"
-                                                            rowspan="1" colspan="1" style="width: 134px;">
-                                                            <span class="mm">အနံ</span> <span
-                                                                class="en">Height</span>
+                                                            <span class="mm">ဧရိယာ</span> <span class="en">Area</span>
                                                         </th>
                                                         <th class="sorting" tabindex="0" aria-controls="DirectorTbl"
                                                             rowspan="1" colspan="1" style="width: 133px;">
@@ -599,10 +593,11 @@
                                 $('#buildingInfo').append('<tr>\
                                            <td>' + item.qty + '</td>\
                                            <td>' + item.unit + '</td>\
-                                           <td>' + item.width + '</td>\
-                                           <td>' + item.height + '</td>\
+                                           <td>' + item.area + '</td>\
                                            <td>' + item.floor + '</td>\
-                                           <td></td>\
+                                           <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="' +
+                                            item.id +
+                                            '" ><i class="far fa-trash-alt"></i></button></td>\
                                        </tr>');
                             });
                         } else {
@@ -681,8 +676,7 @@
                             $('#buildingInfo').append('<tr>\
                                <td>' + item.qty + '</td>\
                                <td>' + item.unit + '</td>\
-                               <td>' + item.width + '</td>\
-                               <td>' + item.height + '</td>\
+                               <td>' + item.area + '</td>\
                                <td>' + item.floor + '</td>\
                                <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="' + item
                                 .id + '" ><i class="far fa-trash-alt"></i></button></td>\
