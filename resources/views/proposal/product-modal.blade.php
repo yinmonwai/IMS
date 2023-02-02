@@ -1,0 +1,447 @@
+<div id="ProposalProductModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    role="dialog" aria-labelledby="ProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 90%;">
+        <div class="modal-content">
+            <div class="modal-header text-white" style="background-color: #00ab46;">
+                <h5 id="exampleModalLabel" class="modal-title-product">
+                    <span id="p_title_mm" class="mm"></span>
+                    <span id="p_title_eng" class="en"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="foreign_productForm" method="post">
+                @csrf
+                <div class="modal-body row container-fluid m-0">
+                    <input id="product_id" type="hidden" name="product_id">
+                    <input id="product_type" type="hidden" name="product_type">
+                    <input id="product_currency_id" type="hidden" name="product_currency_id">
+                    <div id="errorProduct">
+
+                    </div>
+                    <input type="hidden" class="profile_id" value='{{ $profile->id }}'>
+                    <div class="row mt-2">
+                        <div class="col-md-4">
+                            <label class="modallabel">
+                                <span id="p_label_eng" class="en"></span>
+                                <span id="p_label_mm" class="mm"></span>
+                            </label>
+                            <input class="form-control Description" name="Description">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
+                                    ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
+                            <select class="form-control proposalHsCode_id product_search" name="proposalHsCode_id"
+                                required autocomplete="off">
+                                <option value="">Select</option>
+                                @foreach ($hsCode as $code)
+                                    <option id="Pcode{{ $code->id }}" value="{{ $code->id }}">
+                                        {{ $code->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="en">Brands</span></label>
+                            <input class="form-control Brand" name="Brand" required min="0" step="any">
+                        </div>
+                    </div>
+
+                    <!--Start------ First Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">First Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-1-qty" name="product[qty][]" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-1-unit" name="product[unit][]" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-1-price" name="product[price][]" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-1-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ First Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Second Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Second Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-2-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-2-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-2-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-2-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Second Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Third Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Third Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-3-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-3-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-3-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-3-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Third Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Fourth Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Fourth Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-4-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-4-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-4-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-4-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Fourth Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Fifth Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Fifth Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-5-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-5-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-5-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-5-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Fifth Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Sixth Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Sixth Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-6-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-6-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-6-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-6-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Sixth Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Seventh Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Seventh Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-7-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-7-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-7-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-7-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Seventh Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Eighth Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Eighth Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-8-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-8-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-8-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-8-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Eighth Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Ninth Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Ninth Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-9-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-9-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-9-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-9-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Ninth Year Product Foreign ---------------------------------->
+
+                    <!--Start------ Tenth Year Product Foreign ---------------------------------->
+                    <div class="row mt-5">
+                        <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">Tenth Year</span>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
+                            <input class="form-control p-10-qty" name="Pqty" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
+                            <input class="form-control p-10-unit" name="Punit" min="0" step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
+                            <input class="form-control p-10-price" name="PunitPrice" required min="0"
+                                step="any">
+                        </div>
+
+                        <div class="col">
+                            <label class="modallabel col-md-12" style="padding:0px;"><span
+                                    class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></label>
+
+                            <input id="product_currency" class="form-control" disabled>
+                        </div>
+                        <div class="col">
+                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                                    class="mm">စုစုပေါင်း</span><span class="en">Total
+                                    Price</span></label>
+                            <input class="form-control p-10-total" name="PTotal" readonly>
+                        </div>
+
+                    </div>
+                    <!--End------ Tenth Year Product Foreign ---------------------------------->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success btnSaveProduct">Save</button>
+                    <button type="button" class="btn btn-success btnUpdateProduct">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

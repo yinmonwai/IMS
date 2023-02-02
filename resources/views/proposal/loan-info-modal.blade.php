@@ -1,0 +1,107 @@
+<div id="loan_info" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 id="exampleModalLabel" class="modal-title"><span class="mm">ချေးငွေဆိုင်ရာအချက်အလက်
+                    </span><span class="en">Loan Information </span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="addTransferInfo" method="POST" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div id="errorLoan">
+
+                    </div>
+                    <div class="row">
+                        <div class="col-6 form-group">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
+                                        Type</span></label>
+                                <select class="form-control" name="loanType">
+                                    <option value="">Select</option>
+                                    @foreach ($loanType as $result)
+                                        <option value="{{ $result->id }}">{{ $result->name }}</option>
+                                    @endforeach
+                                </select>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 form-group">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span
+                                        class="en">Foreign/Local Loan</span></label>
+                                <select class="form-control" name="loanInfo">
+                                    <option value="">Select</option>
+                                    <option value="Local">Local</option>
+                                    <option value="Foreign">Foreign</option>
+                                </select>
+                            </fieldset>
+                        </div>
+
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-3 form-group">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="en">Name of
+                                        Lender</span></label>
+                                <input class="form-control" name="loanOrg">
+                            </fieldset>
+                        </div>
+
+                        <div class="col-3 form-group">
+                            <fieldset class="form-group">
+                                <label><span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate
+                                        per annum</span></label>
+                                <input type="number" class="form-control" name="loanInterest">
+                            </fieldset>
+                        </div>
+                        <div class="col-4 form-group">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ချေးငွေပမာဏ</span> <span class="en">Loan
+                                        Amount</span></label>
+                                <input type="number" class="form-control" name="loanAmount">
+                            </fieldset>
+                        </div>
+                        <div class="col-2 form-group">
+                            <label><span class="mm">ငွေကြေး</span><span class="en">Currency</span></label>
+                            <select id="reinvestCurrency" class="form-control form-select" name="loneCurrency">
+                                <option value="">Select</option>
+                                @foreach ($currencies as $val)
+                                    <option value="{{ $val->type }}">{{ $val->type }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <div id="radiobuttonloan" class="mt-3">
+                        <h6><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ် ရှိ/မရှိ</span>
+                            <span class="en">Have Loan Agreement including Repayment schedule ?(Yes/No)</span>
+                        </h6>
+                        <div class="form-check form-check-inline">
+                            <input id="loanYes" class="form-check-input" type="radio" name="loanRadio"
+                                value="option1">
+                            <label class="form-check-label" for="loanYes">Yes</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input id="loanNo" class="form-check-input" type="radio" name="loanRadio"
+                                value="option2" checked>
+                            <label class="form-check-label" for="loanNo">No</label>
+                        </div>
+                        <div class="row loanAttach">
+                            <div class="col-12 form-group">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့်
+                                            ချေးငွေစာချုပ်</span> <span class="en">Loan Agreement including
+                                            Repayment schedule</span></label>
+                                    <input id="file" type="file" class="form-control" name="loanAtt">
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button id="loanInformationButton" type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
