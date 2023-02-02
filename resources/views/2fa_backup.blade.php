@@ -4,17 +4,17 @@
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 
     @php
-        
+
         $token = '12kEqRagWUfTJ1G5MbEgI8gRSfaNXFf0n4VXGxFptBKkBoDe-ox-ZgSIgBxh8UwN';
-        
+
         $data = [
             'to' => $phone,
             'message' => "Hello Your verification code is $code",
             'sender' => 'Unity',
         ];
-        
+
         //print_r($data);
-        
+
         // $ch = curl_init("https://smspoh.com/api/v2/send");
         // curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
         // curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
@@ -23,11 +23,11 @@
         //         'Authorization: Bearer ' . $token,
         //         'Content-Type: application/json'
         //     ]);
-        
+
         // $result = curl_exec($ch);
-        
+
         //echo $result;
-        
+
     @endphp
 
     <div class="container">
@@ -46,7 +46,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="alert alert-success alert-block">
-                                            <button type="button" class="close" data-dismiss="alert">×</button>
+                                            <button type="button" class="close" data-bs-dismiss="alert">×</button>
                                             <strong>{{ $message }}</strong>
                                         </div>
                                     </div>
@@ -57,7 +57,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="alert alert-danger alert-block">
-                                            <button type="button" class="close" data-dismiss="alert">×</button>
+                                            <button type="button" class="close" data-bs-dismiss="alert">×</button>
                                             <strong>{{ $message }}</strong>
                                         </div>
                                     </div>

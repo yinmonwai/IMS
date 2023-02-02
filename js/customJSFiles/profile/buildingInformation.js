@@ -32,7 +32,7 @@ $(document).ready(function () {
                             (value += "<li>" + err_values + "</li>")
                     );
                     value +=
-                        '<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
+                        '<span type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span></ul>';
                     $("#errorBuilding").html(value);
                 } else {
                     $("#errorBuilding").html("");

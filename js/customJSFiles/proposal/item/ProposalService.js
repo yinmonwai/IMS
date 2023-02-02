@@ -140,7 +140,7 @@ $(document).ready(function () {
                 $(".btnSaveService").attr("disabled", null);
             },
             error: function (res) {
-                const ul = $("#errorService").html('<ul class="alert alert-danger alert-dismissible"><button type="button" class="btn-close" data-dismiss="alert"/></ul>').find('ul');
+                const ul = $("#errorService").html('<ul class="alert alert-danger alert-dismissible"><button type="button" class="btn-close" data-bs-dismiss="alert"/></ul>').find('ul');
                 $.each(res.responseJSON.errors, function (key, error) {
                         ul.append("<li>" + error + "</li>");
                 });
@@ -272,7 +272,7 @@ $(document).ready(function () {
             error(response) {
                 $("#errorService").html(`
                 <ul class="alert alert-danger alert-dismissible">
-                    <button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     ${$.map(
                         response.responseJSON.errors,
                         (error) => `<li>${error}</li>`
@@ -435,7 +435,7 @@ $(function () {
                         .map(([k, v]) => `<li>${k} : ${v.join(" ")}</li>`)
                         .join(
                             ""
-                        )}<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">&times;</span></ul>`
+                        )}<span type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">&times;</span></ul>`
                 );
             },
             complete() {
@@ -462,7 +462,7 @@ $(function () {
                         .map(([k, v]) => `<li>${k} : ${v.join(" ")}</li>`)
                         .join(
                             ""
-                        )}<span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">&times;</span></ul>`
+                        )}<span type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">&times;</span></ul>`
                 );
             },
             complete() {

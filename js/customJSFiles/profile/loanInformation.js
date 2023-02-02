@@ -77,7 +77,7 @@ $(document).ready(function () {
         addTransferInfo.reset();
         $("#addTransferInfo").find("select, input").trigger('change');
         $(".loanAttach").hide(1000);
- 
+
     });
     // loan add
     $(document).on("submit", "#addTransferInfo", function (e) {
@@ -106,7 +106,7 @@ $(document).ready(function () {
                             (value += "<li>" + err_values + "</li>")
                     );
                     value +=
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorLoan").html(value);
                 } else {
                     $("#errorLoan").html("");

@@ -10,7 +10,7 @@ $(document).ready(function () {
         $("#transferCountry").val("");
         $("#transferCurrency").val("1");
     });
-    
+
     $.ajaxSetup({
         headers: {
             "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
@@ -46,7 +46,7 @@ $(document).ready(function () {
                         );
 
                         $("#profitTransfererror ul").append(
-                            '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                            '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                         );
                     });
                 } else {

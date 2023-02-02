@@ -37,7 +37,7 @@ $(document).ready(function () {
                         );
 
                         $("#errorInvPeriod ul").append(
-                            '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                            '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                         );
                     });
                 } else {
@@ -62,7 +62,7 @@ $(document).ready(function () {
         $("#invPeriod_info").find("input").val("");
         $("#investmentStartDate").val("");
         $("#investmentEndDate").val("");
- 
+
     })
 
     $(document).on("click", ".deleteInvPeriod", function (event) {

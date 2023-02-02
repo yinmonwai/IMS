@@ -273,7 +273,7 @@
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
-                            <span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>
+                            <span type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>
                         </ul>
                     @endif
                 <h3 class="mt-4 text-center"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">COMPANY
@@ -7047,19 +7047,19 @@
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button>'
+                    '<li>Item name is required.</li> <li>Myanmar kyat is required.</li><li>USD is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>'
                 );
             }else if (itemName == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>Item name is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                    '<li>Item name is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                 );
             }else if (usd == '' && mmk == '') {
                 $('#other_item_modal').modal('show');
                 $('#otherItemError').html('<ul class="alert alert-danger alert-dismissible"></ul>');
                 $('#otherItemError ul').append(
-                    '<li>USD is required.</li><li>Myanmar kyat is required.</li><button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                    '<li>USD is required.</li><li>Myanmar kyat is required.</li><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                 );
             } else {
                 $('#otherItemError').html('');
@@ -7203,7 +7203,7 @@
                     let profileStatus = response.profile.status;
                     let otherdata = '';
                     $.each(response.otherCapital, function (key, item) {
-                        let othercapitaldata = 
+                        let othercapitaldata =
                         `<tr class="othercapitaltb">
                             <td><input class="form-control text-center" name="otherDescription[]"  value="${item.description}"> </td>
                             <td><input class="form-control" value="${item.otherMMK}" min="0" name="otherMMK[]" ></td>
@@ -7444,7 +7444,7 @@
             }
         }
     </script>
-        
+
     <script>
         function calculate() {
             var year = parseInt(document.getElementById('year').value) || 0;

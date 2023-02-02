@@ -52,7 +52,7 @@ $(document).ready(function () {
                         ul.append("<li>" + err_values + "</li>");
                     });
                     ul.append(
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                     );
                 } else if (response.status == 250) {
                     const ul = $("#errorShareholder")
@@ -60,7 +60,7 @@ $(document).ready(function () {
                         .find("ul");
                     ul.append(
                         `<li>${response.errors}</li>`,
-                        '<button type="button" class="close" data-dismiss="alert" aria-label="Close"></button>'
+                        '<button type="button" class="close" data-bs-dismiss="alert" aria-label="Close"></button>'
                     );
                 } else {
                     $("#errorShareholder").html("");
@@ -90,7 +90,7 @@ $(document).ready(function () {
         $("#currency1").val("");
         $("#currency2_id").val("");
         $("#country2").val("");
-      
+
     });
 
     function fetchShareholder() {
@@ -308,7 +308,7 @@ $(document).ready(function () {
                                                             </fieldset>
                                                         </div>`;
                     } if (response.shareholder.currency2_id != null){
-                        
+
                         ifshare=
                         `<div class = "row mt-3">
                             <div class = "col-12 mt-3">
@@ -365,7 +365,7 @@ $(document).ready(function () {
                                         class="eng">Total %</span></label>
                                 <input id="sharetotalpercent" readonly value="${response.shareholder.totalpercent}" class="form-control">
                             </fieldset>
-                        </div> 
+                        </div>
                     </div>`
                     }
 

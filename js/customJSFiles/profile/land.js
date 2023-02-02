@@ -62,7 +62,7 @@ $(document).ready(function () {
                         );
                     });
                     $("#landError ul").append(
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button>'
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                     );
                 } else {
                     delete landDiv.dataset.temp;

@@ -108,7 +108,7 @@ $(document).ready(function () {
                         );
                     });
                     $("#errorConstruction ul").append(
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button>'
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button>'
                     );
                 } else {
                     $("#errorConstruction").html("");
@@ -130,6 +130,6 @@ $(document).ready(function () {
         $("#construction_info").find("input").val("");
         $("#construction_info").find("select").val("");
         $("#errorConstruction").html("");
-      
+
     });
 });

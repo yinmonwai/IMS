@@ -251,7 +251,7 @@ $(document).ready(function () {
                     )
                     .find("ul")
                     .append(
-                        '<button type="button" class="btn-close" data-dismiss="alert"/>',
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert"/>',
                         ...$.map(
                             res.responseJSON.errors,
                             (v) => `<li>${v}</li>`

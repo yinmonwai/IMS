@@ -8,7 +8,7 @@ $(document).ready(function () {
         modal.find("form select").trigger("change");
         modal.find("#errorMachine").empty();
         $(".first_hsCode_id").prop("disabled", true);
-       
+
         btnSave.hide();
         btnUpdate.hide();
     });
@@ -122,7 +122,7 @@ $(document).ready(function () {
                         (key, error) => (value += "<li>" + error + "</li>")
                     );
                     value +=
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorMachine").html(value);
                 } else if (response.success) {
                     $("#errorMachine").html("");
@@ -225,7 +225,7 @@ $(document).ready(function () {
                         (key, error) => (value += "<li>" + error + "</li>")
                     );
                     value +=
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorMachine").html(value);
                 } else if (response.success) {
                     alert(response.message);

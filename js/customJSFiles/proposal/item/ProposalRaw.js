@@ -116,7 +116,7 @@ $(document).ready(function () {
                         (key, error) => (value += "<li>" + error + "</li>")
                     );
                     value +=
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close" ></button></ul>';
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
                     $("#errorRaw").html(value);
                 } else if (response.success) {
                     alert(response.message);
@@ -247,7 +247,7 @@ $(document).ready(function () {
                         (key, error) => (value += "<li>" + error + "</li>")
                     );
                     value +=
-                        '<button type="button" class="btn-close" data-dismiss="alert" aria-label="Close"></button></ul>';
+                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></ul>';
                     $("#errorRaw").html(value);
                 } else if (response.success) {
                     $("#myRawTable1").DataTable().clear();

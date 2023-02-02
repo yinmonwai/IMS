@@ -136,7 +136,7 @@ $(document).ready(function () {
                         $("#errorMachine").append(
                             "<li>" +
                                 error +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                                '</li><span type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
                         );
                     });
                 } else if (response.message) {
@@ -343,7 +343,7 @@ $(document).ready(function () {
                         $("#errorMachine").append(
                             "<li>" +
                                 error +
-                                '</li><span type="button" class="close" data-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
+                                '</li><span type="button" class="close" data-bs-dismiss="alert" aria-label="Close" style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>'
                         );
                     });
                 } else if (response.message) {
