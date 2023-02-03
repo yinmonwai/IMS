@@ -427,22 +427,22 @@ $(document).ready(function () {
             switch (item.information) {
                 case 0:
                     landInform =
-                        '<td><span class="mm">မူလ</span><span class="en d-none">As Per Proposal</span></td>';
+                        '<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>';
                     break;
 
                 case 1:
                     landInform =
-                        '<td><span class="mm">ပထမအကြိမ်</span><span class="en d-none">First Time Extenstion</span></td>';
+                        '<td><span class="mm">ပထမအကြိမ်</span><span class="en">First Time Extenstion</span></td>';
                     break;
 
                 case 2:
                     landInform =
-                        '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en d-none">Second Times Extenstion</span></td>';
+                        '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en">Second Times Extenstion</span></td>';
                     break;
 
                 case 3:
                     landInform =
-                        '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
+                        '<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>';
                     break;
             }
             // console.log("this is land inform ", landInform);
@@ -563,28 +563,27 @@ function landrenttable(landRents, profileStatus) {
     let rows = "";
     $.each(landRents, (key, item) => {
         let landInform = "";
-        let [year, month, day] = item.leasePeriod.split(",");
-        let period = formatDateMM({ year, month, day });
+        let period = formatPeriod(item.leasePeriod.split(","));
 
         switch (item.information) {
             case 0:
                 landInform =
-                    '<td><span class="mm">မူလ</span><span class="en d-none">As Per Proposal</span></td>';
+                    '<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>';
                 break;
 
             case 1:
                 landInform =
-                    '<td><span class="mm">ပထမအကြိမ်</span><span class="en d-none">First Time Extenstion</span></td>';
+                    '<td><span class="mm">ပထမအကြိမ်</span><span class="en">First Time Extenstion</span></td>';
                 break;
 
             case 2:
                 landInform =
-                    '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en d-none">Second Times Extenstion</span></td>';
+                    '<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en">Second Times Extenstion</span></td>';
                 break;
 
             case 3:
                 landInform =
-                    '<td><span class="mm">ထပ်တိုး</span><span class="en d-none">Another Extension</span></td>';
+                    '<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>';
                 break;
         }
 

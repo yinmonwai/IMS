@@ -2,47 +2,39 @@ $(document).ready(function () {
     const noDataHTML =
         '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
     fetchForeignCapital();
-    // // console.log(directorGet);
     function fetchForeignCapital() {
-        let foreignCapitalInfoTable = "";
         $.ajax({
             type: "get",
             url: getForeignCapitalBrought,
             dataType: "json",
             success: function (response) {
-                //  console.log(response.director)
-                if (response.foreignCapital.length !== 0) {
-                    let profileStatus = response.profile[0].status;
-                    $("#foreignCapitalTable").html("");
-
-                    $.each(response.foreignCapital, function (key, item) {
-                        foreignCapitalInfoTable += `<tr>`;
-                        if (item.type == "0") {
-                            foreignCapitalInfoTable += `<td>မူလ</td>`;
-                        } else {
-                            foreignCapitalInfoTable += `<td>ထပ်တိုး</td>`;
-                        }
-                        foreignCapitalInfoTable += `<td>${item.CapitalBroughtDateFrom}</td>
-                                            			<td>${item.CapitalBroughtDateTo}</td>`;
-                        const date = [];
-                        if (item.capital_brought_year)
-                            date.push(item.capital_brought_year + " နှစ်");
-                        if (item.capital_brought_month)
-                            date.push(item.capital_brought_month + " လ");
-                        var formatted = date.join("၊ ");
-                        foreignCapitalInfoTable += `<td>${formatted}</td>`;
-
-                        if (profileStatus != 2) {
-                            foreignCapitalInfoTable += `<td><button class="btn btn-danger delete_foreignCapital btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
-										</tr>`;
-                        }
-
-                        $("#foreignCapitalTable").html(foreignCapitalInfoTable);
-                    });
-                } else {
-                    foreignCapitalInfoTable = noDataHTML;
-                    $("#foreignCapitalTable").html(foreignCapitalInfoTable);
+                if (!response.foreignCapital.length) {
+                    return $("#foreignCapitalTable").html(noDataHTML);
                 }
+
+                let profileStatus = response.profile[0].status;
+                const getActions = (id) =>
+                    profileStatus != 2
+                        ? `<td><button class="btn btn-danger delete_foreignCapital btn-sm" type="button" value="${id}"><i class="far fa-trash-alt"></i></button></td>`
+                        : "";
+                const getCol = (type) =>
+                    type == "0"
+                        ? `<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>`
+                        : `<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>`;
+                $("#foreignCapitalTable").html(
+                    response.foreignCapital.map(
+                        (item) => `<tr>
+                        ${getCol(item.type)}
+                        <td>${item.CapitalBroughtDateFrom}</td>
+                        <td>${item.CapitalBroughtDateTo}</td>
+                        <td>${formatPeriod(
+                            item.capital_brought_year,
+                            item.capital_brought_month
+                        )}</td>
+                        ${getActions(item.id)}
+                    </tr>`
+                    )
+                );
             },
         });
     }
@@ -74,12 +66,12 @@ $(document).ready(function () {
     });
 
     const modal = $(foreignCapital_info);
-    const errors = modal.find(".errors")
+    const errors = modal.find(".errors");
 
-    modal.on('hidden.bs.modal', () => {
-        errors.empty()
-        modal.find('form').get(0).reset()
-    })
+    modal.on("hidden.bs.modal", () => {
+        errors.empty();
+        modal.find("form").get(0).reset();
+    });
     // foreign capital brought period add
     $(document).on("submit", "#addForeignCapitalBrought", function (e) {
         $("#foreignCapitalButton").attr("disabled", true);
@@ -101,14 +93,16 @@ $(document).ready(function () {
                 $("#foreignCapitalButton").attr("disabled", null);
                 if (response.status == 400) {
                     const ul = errors
-                        .html('<ul class="alert alert-danger alert-dismissible"><button type="button" class="btn-close" data-bs-dismiss="alert" /></ul>')
+                        .html(
+                            '<ul class="alert alert-danger alert-dismissible"><button type="button" class="btn-close" data-bs-dismiss="alert" /></ul>'
+                        )
                         .find("ul");
 
                     $.each(response.errors, function (key, err_values) {
                         ul.append("<li>" + err_values + "</li>");
                     });
                 } else {
-                    errors.empty()
+                    errors.empty();
                     $("#foreignCapital_info").modal("hide");
                     fetchForeignCapital();
                     alert(response.message);
