@@ -378,8 +378,8 @@
                             <div class="row mt-2">
                                 <div class="col-6">
                                     <fieldset class="form-group">
-                                        <label><span class="mm">မြန်မာကျပ်ငွေ
-                                            </span><span class="en">Myanmar Kyats</span>
+                                        <label><span class="mm">မြန်မာကျပ်ငွေ(သန်း)
+                                            </span><span class="en">Myanmar Kyats(In Million)</span>
                                         </label>
                                         <input type="number" min="0" id="other_item_mmk"
                                             class="form-control mt-2" required>
@@ -387,8 +387,8 @@
                                 </div>
                                 <div class="col-6">
                                     <fieldset class="form-group">
-                                        <label><span class="mm">အမေရိကန်ဒေါ်လာ
-                                            </span><span class="en">Total USD</span>
+                                        <label><span class="mm">အမေရိကန်ဒေါ်လာ(သန်း)
+                                            </span><span class="en">Total USD(In Million)</span>
                                         </label>
                                         <input type="number" min="0" id="other_item_usd"
                                             class="form-control mt-2" required>
