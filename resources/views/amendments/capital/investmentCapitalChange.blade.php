@@ -41,11 +41,11 @@
                     <p class="my-5 fw-bold text-end">BO22</p>
                 </div>
             </div>
-            <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply Investment Amount Changes</b></span>
                 <span class="mm"><b>ရင်းနှီးမြှုပ်နှံမှု ပမာဏ တိုးမြှင့် / လျှော့ချ ခွင့်ပြုပါရန် တင်ပြခြင်း။</b></span>
             </p>
-            {{-- <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to define commercial date.</p>
+            {{-- <p class="mt-3 fst-italic en">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to define commercial date.</p>
         <p class="mt-3 fst-italic mm">စီးပွားဖြစ်စတင်ဆောင်ရွက်သည့်နေ့အား သတ်မှတ်ပေးပါရန်နှင့် ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ပြုပါရန် တင်ပြအပ်ပါသည်။</p> --}}
         </div>
         <div class="tabcontent mb-5" style="margin-bottom:100px;">
@@ -457,7 +457,7 @@
             <td><input type="number" class="form-control " min="0" name="otherCapitalUSD[]" ></td>
             <td class="d-flex">
                 <input type="number" class="form-control " min="0" name="otherCapitalTotal[]" required>
-            <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td> 
+            <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button></td>
         </tr>
         `);
 

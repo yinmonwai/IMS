@@ -63,7 +63,7 @@
                     <p class="mt-5 fw-bold text-end">BO4</p>
                 </div>
             </div>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply Initial Raw Materials with Form 6</b></span>
                 <span class="mm"><b>ကနဦး ကုန်ကြမ်းပစ္စည်းများအား အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းခွင့်ပြုပါရန်
                         ပုံစံ (၆) ဖြင့် တင်ပြခြင်း</b></span>

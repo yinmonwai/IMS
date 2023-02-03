@@ -36,11 +36,11 @@
                     <p class="my-5 text-end fw-bold">BO21</p>
                 </div>
             </div>
-            <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply Construction Period Extend</b></span>
                 <span class="mm"><b>တည်ဆောက်ရေးကာလတိုးမြှင့်ခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
             </p>
-            <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission
+            <p class="mt-3 fst-italic en">We hereby request for a letter of approval by the Myanmar Investment Commission
                 (MIC) to extend construction period.</p>
             <p class="mt-3 fst-italic mm">တည်ဆောက်ရေးကာလတိုးမြှင့်ခွင့်ပြုပါရန် တင်ပြအပ်ပါသည်။</p>
         </div>

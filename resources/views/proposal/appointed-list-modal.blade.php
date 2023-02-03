@@ -53,7 +53,7 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empNationality" class="eng mb-2"> Nationality </label> <label
+                            <label for="empNationality" class="en mb-2"> Nationality </label> <label
                                 for="empNationality" class="mm mb-2"> နိုင်ငံသား </label>
                             <select required id="empNationality" class="form-control" name="nationality_id">
                                 <option value="">Choose</option>
@@ -100,7 +100,7 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label for="empCountry" class="eng mb-2"> Country of Passport Issue </label> <label
+                            <label for="empCountry" class="en mb-2"> Country of Passport Issue </label> <label
                                 for="empCountry" class="mm mb-2"> နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </label>
                             <select required id="empCountry" class="form-control empCountry"
                                 name="passport_country_id">
@@ -113,7 +113,7 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empPosition" class="eng mb-2"> Labour Position </label> <label
+                            <label for="empPosition" class="en mb-2"> Labour Position </label> <label
                                 for="empPosition" class="mm mb-2"> ဝန်ထမ်းရာထူး </label>
                             <select required id="empPosition" class="form-control" name="position_id">
                                 <option value="">Choose</option>

@@ -1,7 +1,7 @@
 @php
     $uri = Route::getCurrentRoute()->uri;
     $isLoginRegisterPage = $uri === 'login' || $uri === 'admin' || $uri === 'register' || $uri === 'password/reset';
-    
+
 @endphp
 
 <style>
@@ -56,13 +56,13 @@
     <div class="d-flex justify-content-end px-3">
         <!-- <span id="myanmar" style="cursor: pointer" data-language-change="mm">မြန်မာ</span>
         <span>/</span>
-        <span id="english" style="cursor: pointer" data-language-change="eng">Eng</span> -->
+        <span id="english" style="cursor: pointer" data-language-change="en">Eng</span> -->
 
         <span style="cursor: pointer">
             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
             <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"></a>
 
-            <span style="cursor: pointer" data-language-change="eng">
+            <span style="cursor: pointer" data-language-change="en">
                 <!-- <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5" onclick="event.preventDefault();
                                             document.getElementById('logout-form').submit();">
                                 <span class="en">Logout</span>

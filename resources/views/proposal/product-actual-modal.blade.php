@@ -5,7 +5,7 @@
             <div class="modal-header text-white" style="background-color: #00ab46;">
                 <h5 class="modal-title">
                     <span class="mm p_title"></span>
-                    <span class="eng p_title"></span>
+                    <span class="en p_title"></span>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -17,7 +17,7 @@
                     <div class="row mt-2">
                         <div class="col-md-4">
                             <label class="modallabel">
-                                <span class="eng p_label"></span>
+                                <span class="en p_label"></span>
                                 <span class="mm p_label"></span>
                             </label>
                             <input class="form-control" name="desc" required>

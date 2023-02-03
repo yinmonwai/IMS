@@ -144,10 +144,10 @@
             sessionStorage.setItem("language", val)
 
             $('.mm').hide();
-            $('.eng').hide();
+            $('.en').hide();
 
-            if (val == "eng") {
-                $('.eng').show();
+            if (val == "en") {
+                $('.en').show();
 
             } else {
                 $('.mm').show();
@@ -159,7 +159,7 @@
             if (lan) {
                 changeLanguage(lan);
             } else {
-                changeLanguage("eng");
+                changeLanguage("en");
             }
         }
 
@@ -194,7 +194,7 @@
                 <div style="float: right;">
                     <a href="#" onclick="changeLanguage('mm')" style="text-decoration: none;"
                         class="text-reset">မြန်မာ /</a>
-                    <a href="#" onclick="changeLanguage('eng');" style="text-decoration: none;"
+                    <a href="#" onclick="changeLanguage('en');" style="text-decoration: none;"
                         class="text-reset">English</a>
 
                     &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;

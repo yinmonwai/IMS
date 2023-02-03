@@ -63,7 +63,7 @@
                 </div>
             </div>
 
-            <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply reinvestment amount</b></span>
                 <span class="mm"><b>ပြန်လည်ရင်းနှီးမြှုပ်နှံခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
             </p>

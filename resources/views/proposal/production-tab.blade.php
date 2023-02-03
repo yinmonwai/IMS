@@ -18,7 +18,7 @@
                 <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="en">Export
                         Type</span></label>
-                <select class="eng form-control PexportType" name="PexportType" autocomplete="off"
+                <select class="en form-control PexportType" name="PexportType" autocomplete="off"
                     onchange="ShowHideForm(this)">
                     <option value="">Select</option>
                     @foreach ($formOfInvest as $val)
@@ -464,7 +464,7 @@
                             class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="en">Service
                             Type</span></label>
 
-                    <select class="eng form-control SexportType" name="SexportType" autocomplete="off"
+                    <select class="en form-control SexportType" name="SexportType" autocomplete="off"
                         onchange="ShowHideServiceForm(this)">
                         <option value="">Select</option>
                         @foreach ($formOfInvest as $val)

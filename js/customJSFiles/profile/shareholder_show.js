@@ -32,7 +32,7 @@ $(document).ready(function () {
                     } else {
                         $("#currency_idu").val("MMK");
                     }
-                    
+
 
                     var nationName = "";
                     for (var i = 0; i < nationality.length; i++) {
@@ -131,14 +131,14 @@ $(document).ready(function () {
                                                             </fieldset>
                                                         </div>`;
                     } if (response.shareholder.totalpercent != null){
-                        
+
                         ifshare=
                         `<div class = "row mt-3">
                             <div class = "col-12 mt-3">
                                 <fieldset class="form-group">
                                         <h5>
                                             <span class="mm">အစုရှယ်ယာရှင်၏ ရင်းနှီးမြှုပ်နှံမှု ထည့်ဝင်မှု စာရင်း</span>
-                                            <span class="eng">List of shareholder's investment contributions</span>
+                                            <span class="en">List of shareholder's investment contributions</span>
                                         </h5>
                                         <hr style="color: green;"/>
                                 </fieldset>
@@ -147,14 +147,14 @@ $(document).ready(function () {
                         <div class="row mt-3">
                             <div class="col-4 mt-3">
                                 <fieldset class="form-group totalForm">
-                                    <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="eng">In
+                                    <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="en">In
                                             Cash</span></label>
                                     <input id="shareincash" class="form-control" value="${response.shareholder.incash}" readonly>
                                 </fieldset>
                             </div>
                             <div class="col-4 mt-3">
                                 <fieldset class="form-group totalForm">
-                                    <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="eng">In
+                                    <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="en">In
                                             Kind</span></label>
                                     <input id="shareinkind" class="form-control" value="${response.shareholder.inkind}" readonly>
                                 </fieldset>
@@ -162,7 +162,7 @@ $(document).ready(function () {
                             <div class="col-4 mt-3">
                                 <fieldset class="form-group totalForm">
                                     <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
-                                            class="eng">Loan</span></label>
+                                            class="en">Loan</span></label>
                                     <input id="shareloan" class="form-control" value="${response.shareholder.loan}" readonly>
                                 </fieldset>
                             </div>
@@ -171,13 +171,13 @@ $(document).ready(function () {
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
-                                        class="eng">Total Currency</span></label>
+                                        class="en">Total Currency</span></label>
                                 <input id="shareckltotal" class="form-control total" value="${response.shareholder.ckltotal}" readonly>
                             </fieldset>
                         </div>
                         <div class="col-4 mt-2">
                             <fieldset class="form-group">
-                                <label><span class="mm">ငွေကြေးပုံစံ</span><span class="eng">Currency
+                                <label><span class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency
                                     </span></label>
                                 <input id="sharecurrency" value="${response.shareholder.currency2.type}" class="form-control mt-2" disabled>
                             </fieldset>
@@ -185,10 +185,10 @@ $(document).ready(function () {
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
-                                        class="eng">Total %</span></label>
+                                        class="en">Total %</span></label>
                                 <input id="sharetotalpercent" readonly value="${response.shareholder.totalpercent}" class="form-control">
                             </fieldset>
-                        </div> 
+                        </div>
                     </div>`
                     }
 

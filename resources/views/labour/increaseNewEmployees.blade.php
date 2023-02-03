@@ -25,7 +25,7 @@
             <span class="en"><b>Applying for an increase in the number of employee included in the proposal</b></span>
             <span class="mm"><b>အဆိုပြုချက်ပါ ဝန်ထမ်းအင်အား တိုးမြှင့်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>
         </p>
-        {{-- <p class="mt-3 fst-italic eng">We hereby apply for approval to amend the investment approved by the Myanmar Investment Commission by providing the following particulars:</p>
+        {{-- <p class="mt-3 fst-italic en">We hereby apply for approval to amend the investment approved by the Myanmar Investment Commission by providing the following particulars:</p>
         <p class="mt-3 fst-italic mm">ကျွန်တော်/ကျွန်မသည် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ ၅၁ (က) နှင့် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေ ၂၀၆ တို့အရ နိုင်ငံခြားသားကျွမ်းကျင်သူ အလုပ်လုပ်ခွင့်ကို အောက်ပါအချက်
             အလက်များကို ဖော်ပြ၍ လျှောက်ထားအပ်ပါသည်-</p> --}}
     </div>

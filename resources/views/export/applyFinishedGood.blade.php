@@ -82,11 +82,11 @@
                     <p class="mt-5 fw-bold text-end me-5">B013</p>
                 </div>
             </div>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>{{ $title }}</b></span>
                 <span class="mm"><b>{{ $title1 }}</b></span>
             </p>
-            <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission
+            <p class="mt-3 fst-italic en">We hereby request for a letter of approval by the Myanmar Investment Commission
                 (MIC) to export finished goods with invoice.</p>
             <p class="mt-3 fst-italic mm">{{ $des }}</p>
         </div>
@@ -162,7 +162,7 @@
                                     $appliedAmount = 0;
                                     $applyingQty = 0;
                                     $applyingAmount = 0;
-                                    
+
                                     $applied = DB::table('application_detail_finished_goods as ad')
                                         ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportAmount) AS amount'))
                                         ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -172,7 +172,7 @@
                                         ->where('ad.user_id', Auth::user()->id)
                                         ->groupBy('ad.product_id')
                                         ->get();
-                                    
+
                                     $applying = DB::table('application_detail_finished_goods as ad')
                                         ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportQty) AS amount'))
                                         ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -184,29 +184,29 @@
                                         ->where('ad.user_id', Auth::user()->id)
                                         ->groupBy('ad.product_id')
                                         ->get();
-                                    
+
                                     $subtotal = $val->Qty * $val->UnitPrice;
                                     $total += $subtotal;
-                                    
+
                                     if ($applied->count() != 0) {
                                         $appliedQty = $applied[0]->qty;
                                         $appliedAmount = $applied[0]->amount;
                                     }
-                                    
+
                                     if ($applying->count() != 0) {
                                         $applyingQty = $applying[0]->qty;
                                         $applyingAmount = $applying[0]->amount;
                                     }
-                                    
+
                                     // for balance qty and amount
                                     $balanceQty = $val->Qty - ($appliedQty + $applyingQty);
-                                    
+
                                     if ($balanceQty == 0) {
                                         $balanceAmt = 0;
                                     } else {
                                         $balanceAmt = $val->Qty * $val->UnitPrice - ($appliedAmount + $applyingAmount);
                                     }
-                                    
+
                                     // total
                                     $appliedAmtTotal += $appliedAmount;
                                     $applyingAmtTotal += $applyingAmount;
@@ -355,7 +355,7 @@
                                     $appliedAmount = 0;
                                     $applyingQty = 0;
                                     $applyingAmount = 0;
-                                    
+
                                     $applied = DB::table('application_detail_finished_goods as ad')
                                         ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportAmount) AS amount'))
                                         ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -365,7 +365,7 @@
                                         ->where('ad.user_id', Auth::user()->id)
                                         ->groupBy('ad.product_id')
                                         ->get();
-                                    
+
                                     $applying = DB::table('application_detail_finished_goods as ad')
                                         ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportQty) AS amount'))
                                         ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -377,28 +377,28 @@
                                         ->where('ad.user_id', Auth::user()->id)
                                         ->groupBy('ad.product_id')
                                         ->get();
-                                    
+
                                     $total = $val->Qty * $val->UnitPrice;
-                                    
+
                                     if ($applied->count() != 0) {
                                         $appliedQty = $applied[0]->qty;
                                         $appliedAmount = $applied[0]->amount;
                                     }
-                                    
+
                                     if ($applying->count() != 0) {
                                         $applyingQty = $applying[0]->qty;
                                         $applyingAmount = $applying[0]->amount;
                                     }
-                                    
+
                                     // for balance qty and amount
                                     $balanceQty = $val->Qty - ($appliedQty + $applyingQty);
-                                    
+
                                     if ($balanceQty == 0) {
                                         $balanceAmt = 0;
                                     } else {
                                         $balanceAmt = $val->Qty * $val->UnitPrice - ($appliedAmount + $applyingAmount);
                                     }
-                                    
+
                                     // total
                                     $appliedAmtTotal += $appliedAmount;
                                     $applyingAmtTotal += $applyingAmount;
@@ -698,7 +698,7 @@
         function addDynamicAttach() {
             dynamicAttachArea.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -727,7 +727,7 @@
                     <input id="country" type="text" class="form-control mt-1" name="country[]" required>
                   </div>
               </div>
-                
+
               <div class="row mt-3">
                   <div class="col-md-6 px-4">
                     <label for="destination">Port of Destination</label>
@@ -763,17 +763,17 @@
                     <label for="invoice"><span class="text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
-                  
-               </div>   
-              
+
+               </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
               </div>
-                 
+
         </div>
-       
-   
-   
+
+
+
     `);
 
             i++;
@@ -797,7 +797,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);

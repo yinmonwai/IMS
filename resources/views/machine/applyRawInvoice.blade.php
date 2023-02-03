@@ -79,7 +79,7 @@
                     <p class="mt-5 text-end fw-bold me-5">{{ $BO }}</p>
                 </div>
             </div>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply raw materials for {{ $tmp1 }} with Invoice</b></span>
                 <span class="mm"><b>ကုန်ကြမ်းပစ္စည်းများအား {{ $tmp }} တင်သွင်းခွင့်ပြုပါရန်
                         တင်ပြခြင်း</b></span>
@@ -178,14 +178,14 @@
                                 @php
                                     $qty = $val->Qty;
                                     $subTotal = $val->TotalPrice;
-                                    
+
                                     $appliedQty = 0;
                                     $appliedAmount = 0;
                                     $applyingQty = 0;
                                     $applyingAmount = 0;
                                     $returnedQty = 0;
                                     $returnedAmt = 0;
-                                    
+
                                     $applied = DB::table('application_detail_raws as ad')
                                         ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
                                         ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -224,21 +224,21 @@
                                         $returnedQty = $isReturn[0]->qty;
                                         $returnedAmt = $isReturn[0]->amount;
                                     }
-                                    
+
                                     if ($applying->count() != 0) {
                                         $applyingQty = $applying[0]->qty;
                                         $applyingAmount = $applying[0]->amount;
                                     }
-                                    
+
                                     // for balance qty and amount
                                     $balanceQty = $val->Qty - ($appliedQty + $applyingQty) + $returnedQty;
-                                    
+
                                     if ($balanceQty == 0) {
                                         $balanceAmt = 0;
                                     } else {
                                         $balanceAmt = $val->TotalPrice - ($appliedAmount + $applyingAmount) + $returnedAmt;
                                     }
-                                    
+
                                     // total
                                     $total += $subTotal;
                                     $appliedAmtTotal += $appliedAmount;
@@ -580,7 +580,7 @@
         function addDynamicAttach() {
             dynamicAttachArea.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -612,17 +612,17 @@
                     <label for="invoice">Invoice</label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
-                  
-               </div>   
-              
+
+               </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
               </div>
-                 
+
         </div>
-       
-   
-   
+
+
+
     `);
 
             i++;
@@ -642,7 +642,7 @@
         function addDynamicAttach3() {
             dynamicAttachArea3.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -655,16 +655,16 @@
                   <div class="col-md-4 px-4">
                     <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
                     <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
-                  </div>   
+                  </div>
                   <div class="col-md-4 p-6">
                     <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
                     <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
-              </div>  
-              
+              </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach3('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
-              </div> 
+              </div>
         </div>
     `);
             i++;
@@ -714,7 +714,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -738,7 +738,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach4('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -756,7 +756,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>

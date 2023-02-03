@@ -70,7 +70,7 @@
                 <p class="text-end fw-bold mt-5">{{ $BO }}</p>
             </div>
         </div>
-        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+        <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
             <span class="en"><b>Apply Raw List Amend</b></span>
             <span class="mm"><b>{{ $tmp }} ကုန်ကြမ်းစာရင်းအား ပြင်ဆင်၊ဖြည့်စွက်ခွင့်တင်ပြလာခြင်း</b></span>
         </p>

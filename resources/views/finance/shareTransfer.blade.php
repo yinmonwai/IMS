@@ -32,11 +32,11 @@
                     <p class="my-5 text-end fw-bold">IC3</p>
                 </div>
             </div>
-            <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Change Share Transfer</b></span>
                 <span class="mm"><b>အစုရှယ်ယာလွှဲပြောင်းခွင့်ပြုပါရန် တင်ပြခြင်း ။</b></span>
             </p>
-            {{-- <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to define commercial date.</p>
+            {{-- <p class="mt-3 fst-italic en">We hereby request for a letter of approval by the Myanmar Investment Commission (MIC) to define commercial date.</p>
         <p class="mt-3 fst-italic mm">စီးပွားဖြစ်စတင်ဆောင်ရွက်သည့်နေ့အား သတ်မှတ်ပေးပါရန်နှင့် ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ပြုပါရန် တင်ပြအပ်ပါသည်။</p> --}}
         </div>
         <form action="{{ route('shareTransferStore') }}" class="formborder" method="post" enctype="multipart/form-data">
@@ -148,7 +148,7 @@
                 <div class="col  ">
                     <label for="" class=" text-danger">ရှယ်ရာလွှဲပြောင်းခြင်းကြောင့် ရင်နှီးမြုပ်နှံမှုပုံစံ
                         ပြောင်းလဲမှုရှိပါက ရင်နှီးမြုပ်နှံမှုပုံစံပြောင်းလဲခြင်းကို ထပ်မံလျှောက်ထားရန်လိုအပ်ပါသည်။ </label>
-                    {{-- <label for="" class="eng text-danger">If yes, please notify or request approval from MIC to change particulars related to the investment type. You can do this in the Permit Amendment section of the Investor Portal </label> --}}
+                    {{-- <label for="" class="en text-danger">If yes, please notify or request approval from MIC to change particulars related to the investment type. You can do this in the Permit Amendment section of the Investor Portal </label> --}}
                 </div>
             </div>
             <div class=" mt-3">

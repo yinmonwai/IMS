@@ -536,10 +536,11 @@ $(document).ready(function () {
                     // console.log(response.businessZone);
                     if (response.businessZone.length !== 0) {
                         $.each(response.businessZone, function (key, item) {
-                            businessZone += `<option value="${item.id}"> ${item.name}</option>`;
+                            businessZone += `<option data-lang_en="${item.name}" data-lang_mm="${item.nameMM}" value="${item.id}"> ${item.name}</option>`;
                         });
                         $(".businessZone").removeAttr("disabled");
                         $(".businessZone").html(businessZone);
+                        changeLang()
                         const value = self.businessZone._value;
                         delete self.businessZone._value;
                         value != null && (self.businessZone.value = value);

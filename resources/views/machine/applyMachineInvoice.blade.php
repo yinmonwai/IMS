@@ -76,7 +76,7 @@
                     <p class="fw-bold text-end mt-5 me-5">BO7</p>
                 </div>
             </div>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply Machinery for {{ $tmp1 }} with Invoice</b></span>
                 <span class="mm"><b>စက်ပစ္စည်း/ လုပ်ငန်းသုံးပစ္စည်း၊ ဆောက်လုပ်ရေးသုံးပစ္စည်းများအား {{ $tmp }}
                         တင်သွင်းခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
@@ -151,14 +151,14 @@
                             @php
                                 $qty = $val->Qty;
                                 $subTotal = $val->TotalPrice;
-                                
+
                                 $appliedQty = 0;
                                 $appliedAmount = 0;
                                 $applyingQty = 0;
                                 $applyingAmount = 0;
                                 $returnedQty = 0;
                                 $returnedAmt = 0;
-                                
+
                                 // ခွင့်ပြုပြီး
                                 $applied = DB::table('application_detail_machines as ad')
                                     ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
@@ -188,37 +188,37 @@
                                     ->where('ad.user_id', Auth::user()->id)
                                     ->groupBy('ad.proposal_machine_id')
                                     ->get();
-                                
+
                                 if ($applied->count() != 0) {
                                     $appliedQty = $applied[0]->qty;
                                     $appliedAmount = $applied[0]->amount;
                                 }
-                                
+
                                 // check imported qty for registered users
                                 // if($val->ImportQty != 0){
                                 //   $appliedQty = $appliedQty + $val->ImportQty;
                                 //   $appliedAmount = $appliedAmount + $val->ImportAmount;
                                 // }
-                                
+
                                 if ($isReturn->count() != 0) {
                                     $returnedQty = $isReturn[0]->qty;
                                     $returnedAmt = $isReturn[0]->amount;
                                 }
-                                
+
                                 if ($applying->count() != 0) {
                                     $applyingQty = $applying[0]->qty;
                                     $applyingAmount = $applying[0]->amount;
                                 }
-                                
+
                                 // for balance qty and amount
                                 $balanceQty = $val->Qty - ($appliedQty + $applyingQty) + $returnedQty;
-                                
+
                                 if ($balanceQty == 0) {
                                     $balanceAmt = 0;
                                 } else {
                                     $balanceAmt = $val->TotalPrice - ($appliedAmount + $applyingAmount) + $returnedAmt;
                                 }
-                                
+
                                 // total
                                 $total += $subTotal;
                                 $appliedAmtTotal += $appliedAmount;
@@ -421,7 +421,7 @@
                             @php
                                 $qty = $val->Qty;
                                 $subTotal = $val->TotalPrice;
-                                
+
                                 $appliedQty = 0;
                                 $appliedAmount = 0;
                                 $returnedQtyTotal = 0;
@@ -459,31 +459,31 @@
                                     ->where('ad.user_id', Auth::user()->id)
                                     ->groupBy('ad.proposal_machine_id')
                                     ->get();
-                                
+
                                 if ($applied->count() != 0) {
                                     $appliedQty = $applied[0]->qty;
                                     $appliedAmount = $applied[0]->amount;
                                 }
-                                
+
                                 if ($isReturn->count() != 0) {
                                     $returnedQty = $isReturn[0]->qty;
                                     $returnedAmt = $isReturn[0]->amount;
                                 }
-                                
+
                                 if ($applying->count() != 0) {
                                     $applyingQty = $applying[0]->qty;
                                     $applyingAmount = $applying[0]->amount;
                                 }
-                                
+
                                 // for balance qty and amount
                                 $balanceQty = $val->Qty - ($appliedQty + $applyingQty) + $returnedQty;
-                                
+
                                 if ($balanceQty == 0) {
                                     $balanceAmt = 0;
                                 } else {
                                     $balanceAmt = $val->TotalPrice - ($appliedAmount + $applyingAmount) + $returnedAmt;
                                 }
-                                
+
                                 // total
                                 $total += $subTotal;
                                 $appliedAmtTotal += $appliedAmount;
@@ -822,7 +822,7 @@
         function addDynamicAttach() {
             dynamicAttachArea.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -854,17 +854,17 @@
                     <label for="invoice">Invoice</label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
-                  
-               </div>   
-              
+
+               </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
               </div>
-                 
+
         </div>
-       
-   
-   
+
+
+
     `);
 
             i++;
@@ -884,7 +884,7 @@
         function addDynamicAttach3() {
             dynamicAttachArea3.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -897,16 +897,16 @@
                   <div class="col-md-4 px-4">
                     <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
                     <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
-                  </div>   
+                  </div>
                   <div class="col-md-4 p-6">
                     <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
                     <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
-              </div>  
-              
+              </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach3('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
-              </div> 
+              </div>
         </div>
     `);
             i++;
@@ -956,7 +956,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -980,7 +980,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach4('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -998,7 +998,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>

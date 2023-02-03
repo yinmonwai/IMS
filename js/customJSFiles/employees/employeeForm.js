@@ -64,49 +64,49 @@ $(document).ready(function () {
         i++;
 
         $("#dynamicForm").append(`
-                 <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">       
+                 <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">
                     <div class="col-md-12 mt-3">
-                        <label for="eduBackground"><span class="eng">Educational Background</span></label>
+                        <label for="eduBackground"><span class="en">Educational Background</span></label>
                         <input required type="text" name="eduBackground[]" class="mt-3 form-control" value="">
                     </div>
- 
+
                      <div class="col-md-12 mt-3">
                          <label for="institutionName">Institution Name</label>
                          <input required type="text" name="institutionName[]" class="form-control">
                      </div>
- 
+
                      <div class="row mt-4">
                         <div class="col-md-6">
-                            <label for="courseStartDate"><span class="eng">Start Date</span></label>
+                            <label for="courseStartDate"><span class="en">Start Date</span></label>
                             <input required type="date" class="mt-3 form-control" name="courseStartDate[]" id="startdate${i}">
                         </div>
-                
+
                         <div class="col-md-6">
-                            <label for="courseEndDate"><span class="eng">End Date</span></label>
+                            <label for="courseEndDate"><span class="en">End Date</span></label>
                             <input required type="date" class="mt-3 form-control" name="courseEndDate[]" id="enddate${i}">
                         </div>
 
                         <div class="col-md-4 mt-3">
-                            <label><span class="mm"></span><span class="eng">Year</span></label>
+                            <label><span class="mm"></span><span class="en">Year</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduYear" id="year${i}">
                         </div>
 
                         <div class="col-md-4 mt-3">
-                            <label><span class="mm"></span><span class="eng">Month</span></label>
+                            <label><span class="mm"></span><span class="en">Month</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduMonth" id="month${i}">
                         </div>
                         <div class="col-md-4 mt-3">
-                            <label><span class="mm"></span><span class="eng">Day</span></label>
+                            <label><span class="mm"></span><span class="en">Day</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduDay" id="day${i}">
                         </div>
-                     
+
                      </div>
 
- 
+
                      <div class="d-flex mt-3 pe-3 justify-content-end">
                          <button type="button" data-id="${i}" class="btn btn-danger remove"><i data-id="${i}" class="far fa-trash-alt text-white remove"></i></button></td></tr>
                      </div>
- 
+
                  </div>
              `);
         $(`#year${i}`).val(0);

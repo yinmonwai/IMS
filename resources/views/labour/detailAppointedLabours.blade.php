@@ -57,7 +57,7 @@
                 </select>
             </div>
             <div class="col-md-6">
-                <label for="employeePositon"><span class="eng">Work Permit</span><span
+                <label for="employeePositon"><span class="en">Work Permit</span><span
                         class="mm">အလုပ်လုပ်ခွင့်ကာလ</span></label>
                 <select id="gender" class="form-control" name="gender" id="gender" disabled>
                     <option value="">Choose</option>
@@ -194,14 +194,14 @@
         <div class="row mt-3">
             <!-- Comission Approval Letter No. -->
             <div class="col-md-6">
-                <label for="previousSalary"><span class="eng">Comission Approval Letter No.</span><span
+                <label for="previousSalary"><span class="en">Comission Approval Letter No.</span><span
                         class="mm">ကော်မရှင်ခွင့်ပြုစာ အမှတ်</span></label>
                 <input type="text" class="form-control" name="approveLetterNo"
                     value="{{ $appointLabourOpening->ApproveLetterNo }}" disabled>
             </div>
             <div class="col-md-6">
                 <!-- Commision Approval Date -->
-                <label for="previousTerm"><span class="eng">Comission Approval Date</span><span
+                <label for="previousTerm"><span class="en">Comission Approval Date</span><span
                         class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
                 <input type="date" class="form-control" name="approveDate"
                     value="{{ $appointLabourOpening->ApproveDate }}" disabled>

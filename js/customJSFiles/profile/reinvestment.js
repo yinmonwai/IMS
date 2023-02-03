@@ -164,6 +164,6 @@ function formatBudgetYear(year, from, to) {
     if (!year) return "-";
     return (
         `<span class="mm">${year} (${from} မှ ${to} အထိ)</span>` +
-        `<span class="eng">${year} (From ${from} To ${to})</span>`
+        `<span class="en">${year} (From ${from} To ${to})</span>`
     );
 }

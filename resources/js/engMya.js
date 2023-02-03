@@ -1,17 +1,17 @@
 /**
  * Function to change language
- * @param {String} lang - 'eng' or 'mm'
+ * @param {String} lang - 'en' or 'mm'
  */
 function changeLanguage(lang) {
     switch (lang) {
-        case "eng":
+        case "en":
             $(".mm").hide();
-            $(".eng").show();
+            $(".en").show();
             break;
 
         case "mm":
             $(".mm").show();
-            $(".eng").hide();
+            $(".en").hide();
             break;
     }
 }
@@ -21,25 +21,25 @@ function changeLanguage(lang) {
  */
 function listentLanguageChange() {
     const mm = document.querySelector("[data-language-change='mm']");
-    const eng = document.querySelector("[data-language-change='eng']");
+    const en = document.querySelector("[data-language-change='en']");
 
-    if (mm && eng) {
+    if (mm && en) {
         mm.addEventListener("click", () => {
             sessionStorage.setItem("language", "mm");
             changeLanguage("mm");
         });
-        eng.addEventListener("click", () => {
-            sessionStorage.setItem("language", "eng");
-            changeLanguage("eng");
+        en.addEventListener("click", () => {
+            sessionStorage.setItem("language", "en");
+            changeLanguage("en");
         });
     }
 }
- 
+
 // Load langauge when document is loaded
 document.onreadystatechange = () => {
     if (document.readyState === "complete") {
         const data = sessionStorage.getItem("language");
-        changeLanguage(data ?? "eng");
+        changeLanguage(data ?? "en");
         listentLanguageChange();
     }
 };

@@ -61,7 +61,7 @@
                 <p class="mt-5 fw-bold text-end">BO33</p>
             </div>
         </div>
-        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+        <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
             <span class="en"><b>Apply Machinery Import with Drawback/TI System</b></span>
             <span class="mm"><b>စက်ပစ္စည်းများ Draw Back/TI စနစ်ဖြင့် တင်သွင်းခွင့်ပြုပါရန် တင်ပြ လာခြင်း </b></span>
         </p>

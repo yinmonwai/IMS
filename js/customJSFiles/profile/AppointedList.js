@@ -33,7 +33,7 @@ $(document).ready(function () {
                             <td>${item.LabourName}</td>
                             <td>${item.position.PositionName}</td>
                             <td>
-                            <span class="eng">${
+                            <span class="en">${
                                 item.stay_extension.StayExtension
                             }</span>
                             <span class="mm">${

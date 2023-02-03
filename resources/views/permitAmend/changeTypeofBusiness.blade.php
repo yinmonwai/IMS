@@ -69,7 +69,7 @@
                 </div>
             </div>
 
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Applying for the right to change the type of investment business or expand
                         it</b></span>
                 <span class="mm"><b>ရင်းနှီးမြှုပ်နှံသည့်လုပ်ငန်းအမျိုးအစား ပြောင်းလဲခွင့် သို့မဟုတ်
@@ -494,7 +494,7 @@
                                     <select class="form-control exportType" name="exportType" autocomplete="off">
                                         <option value="">Select</option>
                                         @foreach ($formOfInvest as $val)
-                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
+                                            <option value="{{ $val->id }}" class="en export{{ $val->id }}">
                                                 {{ $val->ExportTypeEN }}</option>
                                             <option value="{{ $val->id }}" class="mm export{{ $val->id }}">
                                                 {{ $val->ExportTypeMM }}</option>

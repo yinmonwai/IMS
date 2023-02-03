@@ -62,11 +62,11 @@
                     <p class="my-5 text-end fw-bold">IA1</p>
                 </div>
             </div>
-            <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Amend Land Lease Contract</b></span>
                 <span class="mm"><b>အစိုးရဌာန/အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့် စာချုပ်ပြင်ဆင်ခြင်း</b></span>
             </p>
-            <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission
+            <p class="mt-3 fst-italic en">We hereby request for a letter of approval by the Myanmar Investment Commission
                 (MIC) to amend contract.</p>
             <p class="mt-3 fst-italic mm">အစိုးရဌာန/အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့် စာချုပ်အား ပြင်ဆင်ခွင့်ပြုပါရန်
                 တင်ပြအပ်ပါသည်။</p>
@@ -102,7 +102,7 @@
                 </div>
                 <div class="row mt-4">
                     <div class="col-md-6">
-                        <label for=""><span class="eng">Cover letter (Completely written application
+                        <label for=""><span class="en">Cover letter (Completely written application
                                 )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ)</span></label>
                         <input required type="file" class="form-control mt-1" name="coverLetter">

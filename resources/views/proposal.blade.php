@@ -272,7 +272,7 @@
     @include('proposal.construction-period-modal')
     @include('proposal.appointed-list-modal')
     @include('proposal.reinvestment-modal')
-    @include('proposal.transfer-info-modal')
+    @include('proposal.transfer-modal')
 
     @stack('modal')
 @endsection

@@ -485,9 +485,9 @@ $(function () {
         renderProductsFn = render;
         text(modal, {
             ".p_title.mm": "ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်",
-            ".p_title.eng": "Add new local product",
+            ".p_title.en": "Add new local product",
             ".p_label.mm": "ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအမည်",
-            ".p_label.eng": "Local Product Name",
+            ".p_label.en": "Local Product Name",
         });
 
         refill(form, e.currentTarget.dataset);
@@ -506,9 +506,9 @@ $(function () {
 
         text(modal, {
             ".p_title.mm": "ပြည်တွင်းထုတ်ကုန်ပစ္စည်းကိုပြင်ဆင်မည်",
-            ".p_title.eng": "Update local product",
+            ".p_title.en": "Update local product",
             ".p_label.mm": "ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအမည်",
-            ".p_label.eng": "Local Product Name",
+            ".p_label.en": "Local Product Name",
         });
 
         $modal.find(".update").show().val(id).prop("disabled", false);
@@ -545,9 +545,9 @@ $(function () {
 
         text(modal, {
             ".p_title.mm": "ပြည်ပထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်",
-            ".p_title.eng": "Add new foreign product",
+            ".p_title.en": "Add new foreign product",
             ".p_label.mm": "ပြည်ပထုတ်ကုန်ပစ္စည်းအမည်",
-            ".p_label.eng": "Foreign Product Name",
+            ".p_label.en": "Foreign Product Name",
         });
 
         refill(form, e.currentTarget.dataset);
@@ -567,9 +567,9 @@ $(function () {
 
         text(modal, {
             ".p_title.mm": "ပြည်ပထုတ်ကုန်ပစ္စည်းကိုပြင်ဆင်မည်",
-            ".p_title.eng": "Update foreign product",
+            ".p_title.en": "Update foreign product",
             ".p_label.mm": "ပြည်ပထုတ်ကုန်ပစ္စည်းအမည်",
-            ".p_label.eng": "Foreign Product Name",
+            ".p_label.en": "Foreign Product Name",
         });
 
         $modal.find(".update").show().val(id).prop("disabled", false);

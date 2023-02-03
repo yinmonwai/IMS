@@ -72,7 +72,7 @@
                 <p class="mt-5 fw-bold text-end">BO25</p>
             </div>
         </div>
-        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+        <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
             <span class="en"><b>Applying for permission to change or expand product categories</b></span>
             <span class="mm"><b>ထုတ်ကုန်အမျိုးအစား ပြောင်းလဲခြင်း သို့မဟုတ် တို့းမြှင့်ခွင့်ပြုပါရန်
                     လျှောက်ထားခြင်း</b></span>
@@ -441,7 +441,7 @@
                                     <select class="form-control exportType" name="exportType" autocomplete="off">
                                         <option value="">Select</option>
                                         @foreach ($formOfInvest as $val)
-                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
+                                            <option value="{{ $val->id }}" class="en export{{ $val->id }}">
                                                 {{ $val->ExportTypeEN }}</option>
                                             <option value="{{ $val->id }}" class="mm export{{ $val->id }}">
                                                 {{ $val->ExportTypeMM }}</option>

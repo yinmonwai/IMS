@@ -28,7 +28,7 @@
             <div class="col-6">
                 <p class="my-5 fw-bold text-end">IA3</p>
             </div>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Applying for a permit extension or endorsement extension</b></span>
                 <span class="mm"><b>ခွင့်ပြုမိန့် သို့မဟုတ် အတည်ပြုမိန့် သက်တမ်း တိုးမြှင့်ခွင့်ပြုပါရန်
                         လျှောက်ထားခြင်း</b></span>

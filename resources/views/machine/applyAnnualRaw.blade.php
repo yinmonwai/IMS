@@ -83,7 +83,7 @@
                 <p class="fw-bold mt-5 text-end">{{ $Bo5 }}</p>
             </div>
         </div>
-        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+        <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
             <span class="en"><b>{{ $title }}</b></span>
             <span class="mm"><b>{{ $titleMM }}</b></span>
         </p>
@@ -500,7 +500,7 @@
                                     <select class="form-control exportType" name="exportType" autocomplete="off">
                                         <option value="">Select</option>
                                         @foreach ($formOfInvest as $val)
-                                            <option value="{{ $val->id }}" class="eng export{{ $val->id }}">
+                                            <option value="{{ $val->id }}" class="en export{{ $val->id }}">
                                                 {{ $val->ExportTypeEN }}</option>
                                             <option value="{{ $val->id }}" class="mm export{{ $val->id }}">
                                                 {{ $val->ExportTypeMM }}</option>

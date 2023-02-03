@@ -38,7 +38,7 @@
             <span class="en"><b>Applying for permission to appoint foreign experts</b></span>
             <span class="mm"><b> နိုင်ငံခြားသားကျွမ်းကျင်သူ ခန့်အပ်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း </b></span>
         </p>
-        {{-- <p class="mt-3 fst-italic eng">We hereby apply for a work permit for foregin employee(s)under Section 51 of the Myanmar Investment Law and Myanmar Investment Rule 206 and/or notify of foregin employee(s) to the Myanmar Investment Comission(MIC):</p>
+        {{-- <p class="mt-3 fst-italic en">We hereby apply for a work permit for foregin employee(s)under Section 51 of the Myanmar Investment Law and Myanmar Investment Rule 206 and/or notify of foregin employee(s) to the Myanmar Investment Comission(MIC):</p>
         <p class="mt-3 fst-italic mm">ကျွန်တော်/ကျွန်မသည် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ ၅၁ (က) နှင့် မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေ ၂၀၆ တို့အရ နိုင်ငံခြားသားကျွမ်းကျင်သူ အလုပ်လုပ်ခွင့်ကို အောက်ပါအချက်
             အလက်များကို ဖော်ပြ၍ လျှောက်ထားအပ်ပါသည်-</p> --}}
     </div>

@@ -61,7 +61,7 @@
                 <p class="mt-5 fw-bold text-end">BO1</p>
             </div>
         </div>
-        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+        <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
             <span class="en"><b>Apply
                     {{ Request::route()->getName() === 'applyMachineTaxException' ? 'Machinery' : 'annual raw materials' }}
                     for Tax exemption with form 6</b></span>

@@ -59,7 +59,7 @@
                 <p class="mt-5 fw-bold text-end">BO15</p>
             </div>
         </div>
-        <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+        <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
             <span class="en"><b>Apply Invoice Amend</b></span>
             <span class="mm"><b>ကော်မရှင်ခွင့်ပြုပြီး ကုန်ပို့လွှာ (Invoice) ပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
         </p>

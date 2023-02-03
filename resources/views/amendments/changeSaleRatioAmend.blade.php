@@ -41,7 +41,7 @@
                     <p class="my-5 fw-bold text-end">BO28</p>
                 </div>
             </div>
-            <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Applying for permission to change domestic and foreign sale ratio</b></span>
                 <span class="mm"><b>ပြည်တွင်း ပြည်ပ ရောင်းချမှု အချိုးပြောင်းလဲခွင့်ပြုပါရန် တင်ပြခြင်း </b></span>
             </p>

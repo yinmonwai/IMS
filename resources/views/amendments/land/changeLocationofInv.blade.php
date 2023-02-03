@@ -39,7 +39,7 @@
                     <p class="fw-bold text-end mt-5">BO23</p>
                 </div>
             </div>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Locations of the investment project</b></span>
                 <span class="mm"><b>ရင်းနှီးမြှုပ်နှံသည့် တည်နေရာ အရပ်ဒေသ ပြင်ဆင်၊ ပြောင်းလဲဆောင်ရွက်ခြင်း</b></span>
             </p>

@@ -137,14 +137,14 @@
                             @endforeach
                         </select>
                     </div>
-                    {{-- <p style="color: red;" class="eng mt-2">  Note: the Main Economic Activity is based on the ISIC Code - Revision 4. Please
+                    {{-- <p style="color: red;" class="en mt-2">  Note: the Main Economic Activity is based on the ISIC Code - Revision 4. Please
                     refer
                     to the Annex on ISIC.Activities to choose your company's main industrial activity at the 'class'
                     level,
                     which will be a 4-digit classification. If your activities can be found in two or more of the
                     classes,
                     use the classification of your main activity.
-                   
+
                 </p> --}}
                     <p style="color: red;" class=" mt-2"> မှတ်ချက်: အဓိကစီးပွားရေးလုပ်ငန်းများမှာ (၄) ကြိမ်မြောက်
                         ပြန်လည်ပြင်ဆင်ထားသည့် ISIC Codeတွင်အခြေခံသည်။မိမိကုမ္ပဏီ၏ အဓိကစက်မှုလုပ်ငန်း၏ 'အမျိုးအစား' တွင်
@@ -186,7 +186,7 @@
                                     value="{{ $quarterlyReport->CommencementDate }}" disabled>
                             </div>
                         @endif
-                        {{-- <p style="color: red;" class="mt-2 eng">Note: Rule 146 of the Myanmar Investment Rules specifies when an
+                        {{-- <p style="color: red;" class="mt-2 en">Note: Rule 146 of the Myanmar Investment Rules specifies when an
                         investment has officia lly commenced . </p> --}}
                         <p style="color: red;" class="mt-2">မှတ်ချက် : မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှု နည်းဥပ‌ဒေများ။
                             နည်းဥပ‌ဒေ ၁၄၆ တွင်မည်သည့်အချိန်၌ တရားဝင် ရင်းနှီးမြှုပ်နှံမှု

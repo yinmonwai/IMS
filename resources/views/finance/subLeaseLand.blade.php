@@ -64,11 +64,11 @@
                         </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
                             Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong>
                 </p>
-                <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+                <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                     <span class="en"><b>Sub-lease Land or Building</b></span>
                     <span class="mm"><b>မြေကိုတစ်ဆင့်ပြန်လည်ငှားရမ်းခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
                 </p>
-                <p class="mt-3 fst-italic eng">We do hereby here notify for sub-lease or buildings to carry out the
+                <p class="mt-3 fst-italic en">We do hereby here notify for sub-lease or buildings to carry out the
                     investment activities with the following information according to the Myanamar Investment Rules 135:</p>
                 <p class="mt-3 fst-italic mm">မြေ၊ အဆောက်အအုံအား တစ်ဆင့်ပြန်လည်ငှားရမ်းထားပါကြောင်း အောက်ပါအချက်အလက်များကို
                     ဖော်ပြ၍ မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေ ၁၃၅ နှင့်အညီ အကြောင်းကြားအပ်ပါသည်-</p>

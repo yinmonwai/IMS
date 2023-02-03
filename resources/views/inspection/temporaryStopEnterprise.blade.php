@@ -62,11 +62,11 @@
                     <p class="my-5 fw-bold text-end">OI1</p>
                 </div>
             </div>
-            <p class="mt-4 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply Temporarily Stop Enterprise</b></span>
                 <span class="mm"><b>လုပ်ငန်းယာယီရပ်ဆိုင်းခွင့်ပြုပါရန် တင်ပြခြင်း</b></span>
             </p>
-            <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission
+            <p class="mt-3 fst-italic en">We hereby request for a letter of approval by the Myanmar Investment Commission
                 (MIC) to temporarily stop enterprise.</p>
             <p class="mt-3 fst-italic mm">လုပ်ငန်းယာယီရပ်ဆိုင်းခွင့်ပြုပါရန် တင်ပြအပ်ပါသည်။</p>
         </div>

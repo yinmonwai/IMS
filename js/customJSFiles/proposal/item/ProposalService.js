@@ -475,9 +475,9 @@ $(function () {
         renderServicesFn = render;
         text(modal, {
             ".p_title.mm": "ပြည်တွင်းဝန်ဆောင်မှုအသစ်ထည့်မည်",
-            ".p_title.eng": "Add new local service",
+            ".p_title.en": "Add new local service",
             ".p_label.mm": "ပြည်တွင်းဝန်ဆောင်မှုအမည်",
-            ".p_label.eng": "Local Service Name",
+            ".p_label.en": "Local Service Name",
         });
 
         refill(form, e.currentTarget.dataset);
@@ -496,9 +496,9 @@ $(function () {
 
         text(modal, {
             ".p_title.mm": "ပြည်တွင်းဝန်ဆောင်မှုကိုပြင်ဆင်မည်",
-            ".p_title.eng": "Update local service",
+            ".p_title.en": "Update local service",
             ".p_label.mm": "ပြည်တွင်းဝန်ဆောင်မှုအမည်",
-            ".p_label.eng": "Local Service Name",
+            ".p_label.en": "Local Service Name",
         });
 
         $modal.find(".update").show().val(id).prop("disabled", false);
@@ -535,9 +535,9 @@ $(function () {
 
         text(modal, {
             ".p_title.mm": "ပြည်ပဝန်ဆောင်မှုအသစ်ထည့်မည်",
-            ".p_title.eng": "Add new foreign service",
+            ".p_title.en": "Add new foreign service",
             ".p_label.mm": "ပြည်ပဝန်ဆောင်မှုအမည်",
-            ".p_label.eng": "Foreign Service Name",
+            ".p_label.en": "Foreign Service Name",
         });
 
         refill(form, e.currentTarget.dataset);
@@ -557,9 +557,9 @@ $(function () {
 
         text(modal, {
             ".p_title.mm": "ပြည်ပဝန်ဆောင်မှုကိုပြင်ဆင်မည်",
-            ".p_title.eng": "Update foreign service",
+            ".p_title.en": "Update foreign service",
             ".p_label.mm": "ပြည်ပဝန်ဆောင်မှုအမည်",
-            ".p_label.eng": "Foreign Service Name",
+            ".p_label.en": "Foreign Service Name",
         });
 
         $modal.find(".update").show().val(id).prop("disabled", false);

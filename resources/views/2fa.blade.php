@@ -28,12 +28,12 @@
         function changeLanguage(val) {
             sessionStorage.setItem("language", val);
 
-            if (val == "eng") {
+            if (val == "en") {
                 $('.mm').hide();
-                $('.eng').show();
+                $('.en').show();
 
             } else {
-                $('.eng').hide();
+                $('.en').hide();
                 $('.mm').show();
             }
         }
@@ -43,7 +43,7 @@
             if (lan) {
                 changeLanguage(lan);
             } else {
-                changeLanguage("eng");
+                changeLanguage("en");
             }
         }
     </script>

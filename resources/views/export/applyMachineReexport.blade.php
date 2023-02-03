@@ -63,7 +63,7 @@
                     <p class="text-end mt-5 fw-bold">BO31</p>
                 </div>
             </div>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Apply Reexport Machinery</b></span>
                 <span class="mm"><b>ခွင့်ပြုပြီး စက်ပစ္စည်းများ ပြည်ပသို့ ပြန်လည်တင်ပို့ခွင့်တင်ပြခြင်း</b></span>
             </p>
@@ -141,7 +141,7 @@
                                     ->groupBy('ar.invoice_machine_id')
                                     ->get();
                                 $id = $val->id;
-                                
+
                                 if ($isReexport->count() != 0) {
                                     $reexportedQty = $isReexport[0]->qty;
                                 }
@@ -149,7 +149,7 @@
                                 if ($isReturn->count() != 0) {
                                     $returnedQty = $isReturn[0]->qty;
                                 }
-                                
+
                                 $remain = $val->ImportQty - $returnedQty - $reexportedQty;
                             @endphp
                             <tr>
@@ -419,7 +419,7 @@
         function addDynamicAttach() {
             dynamicAttachArea.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -432,7 +432,7 @@
                     <label for="invoiceDate">Invoice Date</label>
                     <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]" required>
                   </div>
-                  
+
               </div>
 
               <div class="row my-3">
@@ -444,17 +444,17 @@
                     <label for="invoice"><span class="text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
-                  
-               </div>   
-              
+
+               </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
               </div>
-                 
+
         </div>
-       
-   
-   
+
+
+
     `);
 
             i++;
@@ -474,7 +474,7 @@
         function addDynamicAttach3() {
             dynamicAttachArea3.insertAdjacentHTML("beforeend",
                 `
-   
+
     <div class="mt-3" id='dynamic-attach-input-${i}'>
     <hr>
 
@@ -487,16 +487,16 @@
                   <div class="col-md-4 px-4">
                     <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
                     <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
-                  </div>   
+                  </div>
                   <div class="col-md-4 p-6">
                     <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
                     <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
-              </div>  
-              
+              </div>
+
                <div class="my-3 d-flex justify-content-center">
                <button type='button' onclick="deleteDyanmicAttach3('dynamic-attach-input-${i}')" class="ms-2 btn btn-danger mb-3" style="text-align:center;">Delete</button>
-              </div> 
+              </div>
         </div>
     `);
             i++;
@@ -518,7 +518,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -542,7 +542,7 @@
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach4('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);
@@ -560,7 +560,7 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>

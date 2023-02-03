@@ -58,11 +58,11 @@
                     &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
                     &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
                         class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
-            <p class="mt-5 "><span class="eng mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
+            <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Locations of the investment project</b></span>
                 <span class="mm"><b>ရင်းနှီးမြှုပ်နှံသည့် တည်နေရာ အရပ်ဒေသ ပြင်ဆင်၊ ပြောင်းလဲဆောင်ရွက်ခြင်း</b></span>
             </p>
-            <p class="mt-3 fst-italic eng">We hereby request for a letter of approval by the Myanmar Investment Commission
+            <p class="mt-3 fst-italic en">We hereby request for a letter of approval by the Myanmar Investment Commission
                 (MIC) to import items with invoice under a tax granted by MIC.</p>
             <p class="mt-3 fst-italic mm">ရင်းနှီးမြှုပ်နှံသည့် အရပ်ဒေသ ပြင်ဆင်၊ပြောင်းလဲဆောင်ရွက်ခွင့်ပြုပါရန် တင်ပြခြင်း
             </p>
