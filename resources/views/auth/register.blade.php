@@ -179,7 +179,7 @@
                             </label>
                         </div>
                         <div class="col-7">
-                            <input type="email" class="form-control" name="secondary_email">
+                            <input id="secondary_email" type="email" class="form-control" name="secondary_email">
                         </div>
                     </div>
                 </div>
@@ -230,7 +230,7 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label class="mt-1" for="password_confirmation">
+                            <label for="password_confirmation">
                                 {{ __('Confirm Password') }}<span class="text-danger"> *</span>
                             </label>
                         </div>
@@ -268,7 +268,7 @@
                                 class="captcha">{!! captcha_img() !!}</span>
                             <button type="button" class="btn btn-danger" id="reload">&#x21bb;</button>
                             <input id="captcha" class="form-control @error('captcha') is-invalid @enderror"
-                                placeholder="Enter Captcha" name="captcha">
+                                placeholder="Enter Captcha *" name="captcha">
                             @error('captcha')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
