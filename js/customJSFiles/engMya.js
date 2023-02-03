@@ -5,9 +5,13 @@ function changeLang(lang = sessionStorage.lang ?? "mm") {
         .forEach((e) => (e.textContent = e.dataset[`lang_${lang}`]));
 }
 
-addEventListener("DOMContentLoaded", () => changeLang());
+addEventListener("DOMContentLoaded", () => {
+    changeLang();
+});
+
 addEventListener("click", (e) => {
-    changeLang(e.target.closest("[data-language-change]")?.dataset.languageChange);
+    const ele = e.target.closest("[data-language-change]");
+    ele && changeLang(ele.dataset.languageChange);
 });
 
 changeLang();
