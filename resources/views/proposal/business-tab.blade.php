@@ -6,8 +6,9 @@
             <div class="col-9">
             </div>
             <div class="col-3 mt-2 text-center" style=" width:260px ;">
-                <a target="_blank" href="{{ asset(env('ISIC_PATH')) }}" class="fw-bold fs-5 mt-2">Download
-                    ICSC code pdf</a>
+                <a target="_blank" href="{{ asset(env('ISIC_PATH')) }}" class="fw-bold fs-5 mt-2">
+                    Download ISIC code pdf
+                </a>
             </div>
         </div>
         <div class="row">
