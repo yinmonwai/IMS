@@ -90,7 +90,7 @@ class RegisterController extends Controller
     protected function create(array $data)
     {
         $user = User::create([...$data, 'password' => Hash::make($data['password'])]);
-        Mail::to($data['email'])->cc($data['secondary_email'])->send(new RegisterMail($data));
+        // Mail::to($data['email'])->cc($data['secondary_email'])->send(new RegisterMail($data));
         return $user;
     }
 }
