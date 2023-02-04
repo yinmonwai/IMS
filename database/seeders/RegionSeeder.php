@@ -28,19 +28,18 @@ class RegionSeeder extends Seeder
 
         Schema::enableForeignKeyConstraints();
 
-        $csv = file(__DIR__ . '/regions.csv');
+        $csv = file(__DIR__.'/regions.csv');
         $data = [];
         foreach ($csv as $line) {
             $data[] = str_getcsv($line);
         }
         array_shift($data);
 
-        $keyed_zones = json_decode(file_get_contents(__DIR__ . '/business_zones.json'));
-
+        $keyed_zones = json_decode(file_get_contents(__DIR__.'/business_zones.json'));
 
         DB::transaction(function () use ($data, $keyed_zones) {
             foreach ($data as $key => [, $region_name, $district_name, $township_name]) {
-                printf("seed: %s\n", join(' | ', [$key, $region_name, $district_name, $township_name]));
+                printf("seed: %s\n", implode(' | ', [$key, $region_name, $district_name, $township_name]));
                 $region = Region::firstOrCreate(['RegionName' => $region_name], ['RegionNameMM' => '']);
                 foreach ($keyed_zones?->$region_name ?? [] as $zone) {
                     $region->business_zones()->firstOrCreate(['name' => $zone->name], ['nameMM' => $zone->nameMM]);
@@ -49,7 +48,15 @@ class RegionSeeder extends Seeder
                 $district->townships()->firstOrCreate(['TownshipName' => $township_name], ['TownshipNameEN' => '']);
             }
             $township = Township::firstWhere('TownshipName', 'ပုသိမ်');
-            $township && Subtownship::factory()->count(10)->for($township)->create();
+            $township && Subtownship::factory()->for($township)->createMany([
+                [
+                    'subtownship_name' => 'Shwe Thaung Yan',
+                    'subtownship_name_mm' => 'ရွှေသောင်ယံ',
+                ], [
+                    'subtownship_name' => 'Ngwe Thaung Yan',
+                    'subtownship_name_mm' => 'ငွေသောင်ယံ',
+                ],
+            ]);
         });
     }
 }
