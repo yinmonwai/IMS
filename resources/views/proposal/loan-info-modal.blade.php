@@ -39,29 +39,30 @@
 
                     </div>
                     <div class="row mt-3">
-                        <div class="col-3 form-group">
+                        <div class="col-12 form-group">
                             <fieldset class="form-group">
                                 <label><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="en">Name of
                                         Lender</span></label>
                                 <input class="form-control" name="loanOrg">
                             </fieldset>
                         </div>
-
-                        <div class="col-3 form-group">
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-4 form-group">
                             <fieldset class="form-group">
                                 <label><span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate
                                         per annum</span></label>
                                 <input type="number" class="form-control" name="loanInterest">
                             </fieldset>
                         </div>
-                        <div class="col-4 form-group">
+                        <div class="col-5 form-group">
                             <fieldset class="form-group">
                                 <label><span class="mm">ချေးငွေပမာဏ</span> <span class="en">Loan
                                         Amount</span></label>
                                 <input type="number" class="form-control" name="loanAmount">
                             </fieldset>
                         </div>
-                        <div class="col-2 form-group">
+                        <div class="col-3 form-group">
                             <label><span class="mm">ငွေကြေး</span><span class="en">Currency</span></label>
                             <select id="reinvestCurrency" class="form-control form-select" name="loneCurrency">
                                 <option value="">Select</option>
