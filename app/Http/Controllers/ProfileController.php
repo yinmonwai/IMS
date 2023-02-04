@@ -231,6 +231,11 @@ class ProfileController extends Controller
             'parentEstablishCountry' => null,
             'ParentRegistrationNo' => null,
             'ParentGovName' => null,
+            'ultimate_company_name' => null,
+            'ultimate_address' => null,
+            'ultimate_established_country' => null,
+            'ultimate_company_registration_no' => null,
+            'ultimate_gov_name' => null,
         ]);
 
         $profile->product_countries()->sync(collect($request->Pcountry)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => 'product']]));
@@ -364,6 +369,40 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
+            $ultimateType = 0;
+            $ultimateComName = null;
+            $ultimate_company_registration_date = null;
+            $ultimate_company_phone = null;
+            $ultimate_company_fax = null;
+            $ultimate_company_email = null;
+            $ultimateAddress = null;
+            $ultimateRegister = null;
+            $ultimateGov = null;
+            $ultimateCountry = null;
+            $ultimate_gov_ministry_name = null;
+            $ultimate_gov_phone = null;
+            $ultimate_gov_fax = null;
+            $ultimate_gov_email = null;
+
+            if ($request->ultimateRadio == 1) {
+                $ultimateType = $request->ultimateType;
+                $ultimateAddress = $request->ultimateAddress;
+                if ($ultimateType == 'Company') {
+                    $ultimateComName = $request->ultimateCompanyName;
+                    $ultimateRegister = $request->ultimateRegistrationNo;
+                    $ultimate_company_registration_date = $request->ultimate_company_registration_date;
+                    $ultimateCountry = $request->ultimateCountry;
+                    $ultimate_company_phone = $request->ultimate_company_phone;
+                    $ultimate_company_fax = $request->ultimate_company_fax;
+                    $ultimate_company_email = $request->ultimate_company_email;
+                } else {
+                    $ultimateGov = $request->ultimateGovName;
+                    $ultimate_gov_ministry_name = $request->ultimate_gov_ministry_name;
+                    $ultimate_gov_phone = $request->ultimate_gov_phone;
+                    $ultimate_gov_fax = $request->ultimate_gov_fax;
+                    $ultimate_gov_email = $request->ultimate_gov_email;
+                }
+            }
             if ($request->commercialChecked == 1) {
                 $requestCommercialdate = $request->comCommercialdate;
             } else {
@@ -451,6 +490,26 @@ class ProfileController extends Controller
                     'parent_gov_phone' => $parent_gov_phone,
                     'parent_gov_fax' => $parent_gov_fax,
                     'parent_gov_email' => $parent_gov_email,
+
+                    'ultimate_organization_type' => $ultimateType,
+                    // Common Fields
+                    'ultimate_address' => $ultimateAddress,
+
+                    // ultimate Company
+                    'ultimate_company_name' => $ultimateComName,
+                    'ultimate_company_registration_no' => $ultimateRegister,
+                    'ultimate_company_registration_date' => $ultimate_company_registration_date,
+                    'ultimate_established_country' => $ultimateCountry,
+                    'ultimate_company_phone' => $ultimate_company_phone,
+                    'ultimate_company_fax' => $ultimate_company_fax,
+                    'ultimate_company_email' => $ultimate_company_email,
+
+                    // ultimate Government
+                    'ultimate_gov_name' => $ultimateGov,
+                    'ultimate_gov_ministry_name' => $ultimate_gov_ministry_name,
+                    'ultimate_gov_phone' => $ultimate_gov_phone,
+                    'ultimate_gov_fax' => $ultimate_gov_fax,
+                    'ultimate_gov_email' => $ultimate_gov_email,
 
                     'local_sale_ratio' => $request['localBusinessRatio'],
                     'foreign_sale_ratio' => $request['foreignBusinessRatio'],
@@ -697,6 +756,41 @@ class ProfileController extends Controller
                     $parent_gov_email = $request->parent_gov_email;
                 }
             }
+
+            $ultimateType = 0;
+            $ultimateComName = null;
+            $ultimate_company_registration_date = null;
+            $ultimate_company_phone = null;
+            $ultimate_company_fax = null;
+            $ultimate_company_email = null;
+            $ultimateAddress = null;
+            $ultimateRegister = null;
+            $ultimateGov = null;
+            $ultimateCountry = null;
+            $ultimate_gov_ministry_name = null;
+            $ultimate_gov_phone = null;
+            $ultimate_gov_fax = null;
+            $ultimate_gov_email = null;
+
+            if ($request->ultimateRadio == 1) {
+                $ultimateType = $request->ultimateType;
+                $ultimateAddress = $request->ultimateAddress;
+                if ($ultimateType == 'Company') {
+                    $ultimateComName = $request->ultimateCompanyName;
+                    $ultimateRegister = $request->ultimateRegistrationNo;
+                    $ultimate_company_registration_date = $request->ultimate_company_registration_date;
+                    $ultimateCountry = $request->ultimateCountry;
+                    $ultimate_company_phone = $request->ultimate_company_phone;
+                    $ultimate_company_fax = $request->ultimate_company_fax;
+                    $ultimate_company_email = $request->ultimate_company_email;
+                } else {
+                    $ultimateGov = $request->ultimateGovName;
+                    $ultimate_gov_ministry_name = $request->ultimate_gov_ministry_name;
+                    $ultimate_gov_phone = $request->ultimate_gov_phone;
+                    $ultimate_gov_fax = $request->ultimate_gov_fax;
+                    $ultimate_gov_email = $request->ultimate_gov_email;
+                }
+            }
             if ($request->commercialChecked == 1) {
                 $requestCommercialdate = $request->comCommercialdate;
             } else {
@@ -782,6 +876,27 @@ class ProfileController extends Controller
                     'parent_gov_phone' => $parent_gov_phone,
                     'parent_gov_fax' => $parent_gov_fax,
                     'parent_gov_email' => $parent_gov_email,
+
+                    //Ultimates
+                    'ultimate_organization_type' => $ultimateType,
+                    // Common Fields
+                    'ultimate_address' => $ultimateAddress,
+
+                    // ultimate Company
+                    'ultimate_company_name' => $ultimateComName,
+                    'ultimate_company_registration_no' => $ultimateRegister,
+                    'ultimate_company_registration_date' => $ultimate_company_registration_date,
+                    'ultimate_established_country' => $ultimateCountry,
+                    'ultimate_company_phone' => $ultimate_company_phone,
+                    'ultimate_company_fax' => $ultimate_company_fax,
+                    'ultimate_company_email' => $ultimate_company_email,
+
+                    // ultimate Government
+                    'ultimate_gov_name' => $ultimateGov,
+                    'ultimate_gov_ministry_name' => $ultimate_gov_ministry_name,
+                    'ultimate_gov_phone' => $ultimate_gov_phone,
+                    'ultimate_gov_fax' => $ultimate_gov_fax,
+                    'ultimate_gov_email' => $ultimate_gov_email,
 
                     'local_sale_ratio' => $request['localBusinessRatio'],
                     'foreign_sale_ratio' => $request['foreignBusinessRatio'],
@@ -1029,13 +1144,13 @@ class ProfileController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $otherCapital = OtherProposalCapital::where('profile_id', $profile->id)->get();
-        
+
         return response()->json([
             'otherCapital' => $otherCapital,
             'profile' => $profile,
         ]);
     }
-   
+
     public function otherCapitalDelete($id)
     {
         $other = OtherProposalCapital::find($id);

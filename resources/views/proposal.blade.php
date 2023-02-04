@@ -481,6 +481,56 @@
             }
         });
 
+        /**
+         * Choose Ultimate Organization (radio)
+         */
+         $("input[name='ultimateRadio']").click(function() {
+            if ($("#ultimateYes").is(":checked")) {
+                $(".ultimateInfo").removeClass('d-none');
+                $(".ultimateInfo").show(1000);
+                $('.ultimateCom').show(800);
+                $('.ultimateGov').hide(1000);
+                $(".ultimateTypeSelect").find("select").val("Company");
+                $('.ultimate_company_country').val(null).trigger('change');
+
+            } else {
+                $(".ultimateInfo").hide(1000);
+                $(".ultimateInfo").find("input").val("");
+                $(".ultimateInfo").find("textarea").val("");
+                $(".ultimateTypeSelect").find("select").val("Company");
+                $('.ultimate_company_country').val(null).trigger('change');
+            }
+        });
+
+
+        /**
+         * Choose ultimate Organization Type (select)
+         */
+        let ultimate_type = "{{ $profile->ultimate_organization_type }}";
+        if (ultimate_type == 'Company') {
+            $('.ultimateCom').show(800);
+            $('.ultimateGov').hide(1000);
+        } else if (ultimate_type == 'Government') {
+            $('.ultimateGov').show(800);
+            $('.ultimateCom').hide(1000);
+        }
+        $('.ultimateType').change(function(e) {
+            e.preventDefault();
+            var select = $(this).val();
+            if (select == 'Company') {
+                $('.ultimateCom').show(800);
+                $(".ultimateGov").hide(1000);
+                $('.ultimateGov').find("input").val("");
+                $('.ultimateGov').find("textarea").val("");
+            } else if (select == 'Government') {
+                $('.ultimateGov').show(800);
+                $('.ultimateCom').hide(1000);
+                $('.ultimateCom').find("input").val("");
+                $('.ultimateCom').find("textarea").val("");
+                $('.ultimate_company_country').val(null).trigger('change');
+            }
+        });
+
 
         /**
          * Appointed Labour's MIC Approve Date From To Base on Work Permit
