@@ -810,8 +810,212 @@
                             </div>
                             <div class="mt-4">
                                 <p class="mb-1">
+                                    <span class="mm">အဆင့်အမြင့်ဆုံးအဖွဲ့အစည်း</span>
+                                    <span class="en">Ultimate Organization</span>
+                                </p>
+
+                                <div class="form-check form-check-inline">
+                                    <input id="ultimateYes" class="form-check-input" type="radio" name="ultimateRadio" value="1" disabled
+                                        {{ $profile->ultimate_organization_type != 0 || $profile->ultimate_organization_type == null ? 'checked' : '' }}
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <label class="form-check-label" for="ultimateYes">Yes</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input id="ultimateNo" class="form-check-input" type="radio" name="ultimateRadio" value="0" disabled
+                                        {{ $profile->ultimate_organization_type == 0 ? 'checked' : '' }}
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <label class="form-check-label" for="ultimateNo">No</label>
+                                </div>
+                                <div class="ultimateInfo {{ $profile->ultimate_organization_type == 0 ? 'd-none' : '' }} my-3">
+                                    <div class="row">
+                                        <div class="col-6 ultimateTypeSelect">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                                    <span class="en">Organization Type</span>
+                                                </label>
+                                                <select disabled class="form-control ultimateType" name="ultimateType"
+                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    <option value="Company"
+                                                        {{ $profile->ultimate_organization_type == 'Company' ? 'selected' : '' }}>
+                                                        Company
+                                                    </option>
+                                                    <option value="Government"
+                                                        {{ $profile->ultimate_organization_type == 'Government' ? 'selected' : '' }}>
+                                                        Government
+                                                    </option>
+                                                </select>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                    <div id="ultimate_company" class="ultimateCom">
+                                        <div class="row mt-3">
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ကုမ္ပဏီအမည်</span>
+                                                        <span class="en">Company Name</span>
+                                                    </label>
+                                                    <input disabled id="ultimateCompanyName" class="form-control" name="ultimateCompanyName"
+                                                        value="{{ $profile->ultimate_company_name }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                                        <span class="en">Company Registration No</span>
+                                                    </label>
+                                                    <input disabled id="ultimateRegistrationNo" class="form-control" name="ultimateRegistrationNo"
+                                                        value="{{ $profile->ultimate_company_registration_no }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                        <span class="en">Company Registration Date</span>
+                                                    </label>
+                                                    <input disabled id="ultimateCompanyRegistrationDate" type="date" class="form-control"
+                                                        name="ultimate_company_registration_date"
+                                                        value="{{ $profile->ultimate_company_registration_date }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">နိုင်ငံ</span>
+                                                        <span class="en">Country</span>
+                                                    </label>
+                                                    <select disabled name="ultimateCountry"
+                                                        class="form-control ultimate_company_country ultimateCountry search"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        <option value="">Select</option>
+                                                        @foreach ($countries as $result)
+                                                            <option value="{{ $result->id }}"
+                                                                {{ $result->id == $profile->ultimate_established_country ? 'selected' : '' }}>
+                                                                {{ $result->CountryName }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖုန်း</span>
+                                                        <span class="en">Phone</span>
+                                                    </label>
+                                                    <input disabled id="ultimateCompanyPhone" class="form-control" name="ultimate_company_phone"
+                                                        value="{{ $profile->ultimate_company_phone }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖက်စ်</span>
+                                                        <span class="en">Fax</span>
+                                                    </label>
+                                                    <input disabled id="ultimateCompanyFax" class="form-control" name="ultimate_company_fax"
+                                                        value="{{ $profile->ultimate_company_fax }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">အီးမေးလ်</span>
+                                                        <span class="en">Email</span>
+                                                    </label>
+                                                    <input disabled id="ultimateCompanyEmail" class="form-control" name="ultimate_company_email"
+                                                        value="{{ $profile->ultimate_company_email }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="government_company" class="ultimateGov">
+                                        <div class="row mt-3">
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">အစိုးရဌာနအမည်</span>
+                                                        <span class="en">Government Department Name</span>
+                                                    </label>
+                                                    <input disabled id="ultimateGovName" class="form-control" name="ultimateGovName"
+                                                        value="{{ $profile->ultimate_gov_name }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-6 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                                        <span class="en">Ministry Name</span>
+                                                    </label>
+                                                    <input disabled id="ultimateMinistryName" class="form-control" name="ultimate_gov_ministry_name"
+                                                        value="{{ $profile->ultimate_gov_ministry_name }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖုန်း</span>
+                                                        <span class="en">Phone/span>
+                                                    </label>
+                                                    <input disabled id="ultimateGovPhone" class="form-control" name="ultimate_gov_phone"
+                                                        value="{{ $profile->ultimate_gov_phone }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">ဖက်စ်</span>
+                                                        <span class="en">Fax</span>
+                                                    </label>
+                                                    <input disabled id="ultimateGovFax" class="form-control" name="ultimate_gov_fax"
+                                                        value="{{ $profile->ultimate_gov_fax }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                            <div class="col-4 mt-3">
+                                                <fieldset class="form-group">
+                                                    <label>
+                                                        <span class="mm">အီးမေးလ်</span>
+                                                        <span class="en">Email</span>
+                                                    </label>
+                                                    <input disabled id="ultimateGovEmail" class="form-control" name="ultimate_gov_email"
+                                                        value="{{ $profile->ultimate_gov_email }}"
+                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                </fieldset>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                                    <span class="en">Company Address</span>
+                                                </label>
+                                                <b class="text-danger">*</b>
+                                                <br />
+                                                <textarea disabled class="form-control" name="ultimateAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ultimate_address }}</textarea>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <p class="mb-1">
                                     <span class="mm">ပင်မအဖွဲ့အစည်း</span>
-                                    <span class="en">Priciple Organization</span>
+                                    <span class="en">Principal Organization</span>
                                 </p>
 
                                 <div class="form-check form-check-inline">
@@ -4797,6 +5001,55 @@
                 $('.parentCom').find("input").val("");
                 $('.parentCom').find("textarea").val("");
                 $('.parent_company_country').val(null).trigger('change');
+            }
+        });
+        /**
+         * Choose Ultimate Organization (radio)
+         */
+         $("input[name='ultimateRadio']").click(function() {
+            if ($("#ultimateYes").is(":checked")) {
+                $(".ultimateInfo").removeClass('d-none');
+                $(".ultimateInfo").show(1000);
+                $('.ultimateCom').show(800);
+                $('.ultimateGov').hide(1000);
+                $(".ultimateTypeSelect").find("select").val("Company");
+                $('.ultimate_company_country').val(null).trigger('change');
+
+            } else {
+                $(".ultimateInfo").hide(1000);
+                $(".ultimateInfo").find("input").val("");
+                $(".ultimateInfo").find("textarea").val("");
+                $(".ultimateTypeSelect").find("select").val("Company");
+                $('.ultimate_company_country').val(null).trigger('change');
+            }
+        });
+
+
+        /**
+         * Choose ultimate Organization Type (select)
+         */
+        let ultimate_type = "{{ $profile->ultimate_organization_type }}";
+        if (ultimate_type == 'Company') {
+            $('.ultimateCom').show(800);
+            $('.ultimateGov').hide(1000);
+        } else if (ultimate_type == 'Government') {
+            $('.ultimateGov').show(800);
+            $('.ultimateCom').hide(1000);
+        }
+        $('.ultimateType').change(function(e) {
+            e.preventDefault();
+            var select = $(this).val();
+            if (select == 'Company') {
+                $('.ultimateCom').show(800);
+                $(".ultimateGov").hide(1000);
+                $('.ultimateGov').find("input").val("");
+                $('.ultimateGov').find("textarea").val("");
+            } else if (select == 'Government') {
+                $('.ultimateGov').show(800);
+                $('.ultimateCom').hide(1000);
+                $('.ultimateCom').find("input").val("");
+                $('.ultimateCom').find("textarea").val("");
+                $('.ultimate_company_country').val(null).trigger('change');
             }
         });
     </script>

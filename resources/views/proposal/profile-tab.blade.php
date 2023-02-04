@@ -569,7 +569,7 @@
         <div class="mt-4">
             <p class="mb-1">
                 <span class="mm">ပင်မအဖွဲ့အစည်း</span>
-                <span class="en">Priciple Organization</span>
+                <span class="en">Principal Organization</span>
             </p>
 
             <div class="form-check form-check-inline">
