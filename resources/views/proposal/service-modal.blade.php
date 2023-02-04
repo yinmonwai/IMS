@@ -18,13 +18,22 @@
                     <input id="service_currency_id" type="hidden" name="service_currency_id">
                     <div id="errorService"></div>
                     <div class="row mt-2">
-
+                        <div class="col-md-6">
+                            <label><span class="mm">ဝန်ဆောင်မှုနှင့်ပတ်သက်သည့်အချက်အလက်
+                                </span><span class="en">Information of Service </span>
+                            </label>
+                            <select class="form-control mt-2" id="serviceinfoselect" name="serviceinfotype">
+                                <option value="">Select</option>
+                                <option data-lang_en="As Per Proposal" data-lang_mm="မူလ" value="0">As Per Proposal</option>
+                                <option data-lang_en="Another Extension" data-lang_mm="ထပ်တိုး" value="1">Another Extension</option>
+                            </select>
+                        </div>
                         <div class="col-md-6">
                             <label class="modallabel">
                                 <span id="s_label_eng" class="en"></span>
                                 <span id="s_label_mm" class="mm"></span>
                             </label>
-                            <input class="form-control Service_Description" required>
+                            <input class="form-control Service_Description mt-2" required>
                         </div>
 
                         <!--Start------ First Year Product Foreign ---------------------------------->

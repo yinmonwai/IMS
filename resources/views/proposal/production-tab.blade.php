@@ -83,6 +83,7 @@
                                     <th width="10%"><span class="en">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 @endunless
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span></th>
                                 <th><span class="en">Product Name/ HS Code</span><span class="mm">ထုတ်ကုန်အမည်/
                                         HS ကုတ်နံပါတ်</span></th>
                                 <th><span class="en">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
@@ -281,6 +282,8 @@
                                     <th width="10%"><span class="en">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 @endunless
+                                <th><span class="en">Information</span><span
+                                    class="mm">အကြောင်းအရာ</span></th>
                                 <th><span class="en">Product Name/ HS Code</span><span
                                         class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                 <th><span class="en">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
@@ -529,11 +532,13 @@
                                         <th width="10%"><span class="en">Action</span><span
                                                 class="mm">လုပ်ဆောင်ချက်</span></th>
                                     @endunless
-                                    <th><span class="en">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                    <th><span class="en">Information</span><span
+                                        class="mm">အကြောင်းအရာ</span></th>
+                                    <th><span class="en">Foreign Service Type</span><span
                                             class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
                                     <!-- First Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -548,7 +553,7 @@
                                     <!-- First Year End -->
 
                                     <!-- Second Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -563,7 +568,7 @@
                                     <!-- Second Year End -->
 
                                     <!-- Third Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -578,7 +583,7 @@
                                     <!-- Third Year End -->
 
                                     <!-- Fourth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -593,7 +598,7 @@
                                     <!-- Fourth Year End -->
 
                                     <!-- Fifth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -608,7 +613,7 @@
                                     <!-- Fifth Year End -->
 
                                     <!-- Sixth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -623,7 +628,7 @@
                                     <!-- Sixth Year End -->
 
                                     <!-- Seventh Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -638,7 +643,7 @@
                                     <!-- Seventh Year End -->
 
                                     <!-- Eighth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -653,7 +658,7 @@
                                     <!-- Eighth Year End -->
 
                                     <!-- Ninth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -668,7 +673,7 @@
                                     <!-- Ninth Year End -->
 
                                     <!-- Tenth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -682,7 +687,7 @@
                                     </th>
                                     <!-- Tenth Year End -->
 
-                                    <th><span class="en">မှတ်ချက်</span><span class="mm">မှတ်ချက်</span></th>
+                                    <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
 
                                 </tr>
                             </thead>
@@ -716,10 +721,10 @@
                                         <th width="10%"><span class="en">Action</span><span
                                                 class="mm">လုပ်ဆောင်ချက်</span></th>
                                     @endunless
-                                    <th><span class="en">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                    <th><span class="en">Foreign Service Type</span><span
                                             class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -730,7 +735,7 @@
                                     <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
                                     </th>
 
-                                    <th><span class="en">မှတ်ချက်</span><span class="mm">မှတ်ချက်</span></th>
+                                    <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
 
                                 </tr>
                             </thead>
@@ -786,12 +791,15 @@
                                         <th width="10%"><span class="en">Action</span><span
                                                 class="mm">လုပ်ဆောင်ချက်</span></th>
                                     @endunless
-                                    <th><span class="en">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                    <th><span class="en">Information</span><span
+                                        class="mm">အကြောင်းအရာ</span>
+                                    </th>
+                                    <th><span class="en">Local Service Type</span><span
                                             class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
                                     </th>
 
                                     <!-- First Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -806,7 +814,7 @@
                                     <!-- First Year End -->
 
                                     <!-- Second Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -821,7 +829,7 @@
                                     <!-- Second Year End -->
 
                                     <!-- Third Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -836,7 +844,7 @@
                                     <!-- Third Year End -->
 
                                     <!-- Fourth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -851,7 +859,7 @@
                                     <!-- Fourth Year End -->
 
                                     <!-- Fifth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -866,7 +874,7 @@
                                     <!-- Fifth Year End -->
 
                                     <!-- Sixth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -881,7 +889,7 @@
                                     <!-- Sixth Year End -->
 
                                     <!-- Seventh Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -896,7 +904,7 @@
                                     <!-- Seventh Year End -->
 
                                     <!-- Eighth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -911,7 +919,7 @@
                                     <!-- Eighth Year End -->
 
                                     <!-- Ninth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -926,7 +934,7 @@
                                     <!-- Ninth Year End -->
 
                                     <!-- Tenth Year Start -->
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -940,7 +948,7 @@
                                     </th>
                                     <!-- Tenth Year End -->
 
-                                    <th><span class="en">မှတ်ချက်</span><span class="mm">မှတ်ချက်</span></th>
+                                    <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
 
                                 </tr>
                             </thead>
@@ -972,10 +980,10 @@
                                         <th width="10%"><span class="en">Action</span><span
                                                 class="mm">လုပ်ဆောင်ချက်</span></th>
                                     @endunless
-                                    <th><span class="en">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
+                                    <th><span class="en">Foreign Service Type</span><span
                                             class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
-                                    <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span></th>
+                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
@@ -986,7 +994,7 @@
                                     <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
                                     </th>
 
-                                    <th><span class="en">မှတ်ချက်</span><span class="mm">မှတ်ချက်</span></th>
+                                    <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
 
                                 </tr>
                             </thead>

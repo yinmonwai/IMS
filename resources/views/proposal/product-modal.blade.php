@@ -19,18 +19,30 @@
 
                     </div>
                     <input type="hidden" class="profile_id" value='{{ $profile->id }}'>
-                    <div class="row mt-2">
-                        <div class="col-md-4">
+                    <div class="row">
+                        <div class="col-md-12">
                             <label class="modallabel">
                                 <span id="p_label_eng" class="en"></span>
                                 <span id="p_label_mm" class="mm"></span>
                             </label>
-                            <input class="form-control Description" name="Description">
+                            <input required class="form-control Description mt-2" name="Description">
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-4">
+                            <label><span class="mm">ထုတ်ကုန်နှင့်ပတ်သက်သည့်အချက်အလက်
+                                </span><span class="en">Information of Product </span>
+                            </label>
+                            <select required class="form-control mt-2" id="productinfoselect" name="productinfotype">
+                                <option value="">Select</option>
+                                <option data-lang_en="As Per Proposal" data-lang_mm="မူလ" value="0">As Per Proposal</option>
+                                <option data-lang_en="Another Extension" data-lang_mm="ထပ်တိုး" value="1">Another Extension</option>
+                            </select>
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
-                            <select class="form-control proposalHsCode_id product_search" name="proposalHsCode_id"
+                            <select class="form-control proposalHsCode_id product_search mt-2" name="proposalHsCode_id"
                                 required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
@@ -42,7 +54,7 @@
                         <div class="col-md-4">
                             <label class="modallabel col-md-6" style="padding:0px;"><span
                                     class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="en">Brands</span></label>
-                            <input class="form-control Brand" name="Brand" required min="0" step="any">
+                            <input class="form-control Brand mt-2" name="Brand" required min="0" step="any">
                         </div>
                     </div>
 

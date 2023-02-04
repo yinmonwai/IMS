@@ -725,6 +725,7 @@ class ProposalController extends Controller
         $is_product = array_search($request->product_type, $product_types) !== false;
         $rules = [
             'Description' => 'required',
+            'type' => 'required',
         ];
         if ($is_product) {
             $rules['proposalHsCode_id'] = 'required';
@@ -736,6 +737,7 @@ class ProposalController extends Controller
         $product = SpecificProduct::create([
             'user_id' => Auth::user()->id,
             'profile_id' => Auth::user()->profile->id,
+            'type' => $request->type,
             'Description' => $request->Description,
             'proposalHsCode_id' => $request->proposalHsCode_id,
             'Brand' => $request->Brand,
@@ -797,6 +799,7 @@ class ProposalController extends Controller
         $product = SpecificProduct::find($request->product_id);
         $rules = [
             'Description' => 'required',
+            'type' => 'required',
         ];
         if ($product->product_type == 'product_foreign' || $product->product_type == 'product_local') {
             $rules['proposalHsCode_id'] = 'required';
@@ -809,6 +812,7 @@ class ProposalController extends Controller
 
 
         $product->update([
+            'type' => $request->type,
             'Description' => $request->Description,
             'proposalHsCode_id' => $request->proposalHsCode_id,
             'Brand' => $request->Brand,

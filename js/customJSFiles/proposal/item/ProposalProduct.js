@@ -28,6 +28,7 @@ $(document).ready(function () {
             product_currency_inputs[i].value = "USD";
         }
         $(".proposalHsCode_id").val(null).trigger("change");
+        $("#productinfoselect").val("").trigger("change");
         $("#errorProduct").empty();
         $("#errorProduct").removeClass("alert alert-danger");
         modal.find("#p_title_mm").text("ပြည်ပထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်");
@@ -50,6 +51,7 @@ $(document).ready(function () {
             product_currency_inputs[i].value = "MMK";
         }
         $(".proposalHsCode_id").val(null).trigger("change");
+        $("#productinfoselect").val("").trigger("change");
         $("#errorProduct").empty();
         $("#errorProduct").removeClass("alert alert-danger");
         modal.find("#p_title_mm").text("ပြည်တွင်းထုတ်ကုန်ပစ္စည်းအသစ်ထည့်မည်");
@@ -69,6 +71,7 @@ $(document).ready(function () {
         e.preventDefault();
         var data = {
             Description: $(".Description").val(),
+            type: $('#productinfoselect').val(),
             proposalHsCode_id: $(".proposalHsCode_id").val(),
             Brand: $(".Brand").val(),
 
@@ -185,6 +188,7 @@ $(document).ready(function () {
                 }
                 $(".modal-body #product_id").val(res.product.id);
                 $(".Description").val(res.product.Description);
+                $("#productinfoselect").val(res.product.type);
                 $(".Brand").val(res.product.Brand);
 
                 // Remove selected value
@@ -220,7 +224,7 @@ $(document).ready(function () {
         btnUpdateProduct.prop("disabled", true);
         var data = {
             product_id: $("#product_id").val(),
-
+            type: $('#productinfoselect').val(),
             Description: $(".Description").val(),
             proposalHsCode_id: $(".proposalHsCode_id").val(),
             Brand: $(".Brand").val(),
@@ -350,10 +354,17 @@ $(document).ready(function () {
                             <button class="btn btn-danger btn-sm deleteProductBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>
                         </td>`
                                     : ""
+                            }`
+                            console.log(val.type);
+                            if (val.type == "0") {
+                                row += `<td>မူလ</td>`;
+                            }else if (val.type == "1") {
+                                row += `<td>ထပ်တိုး</td>`;
+                            }else{
+                                row += `<td>-</td>`;
                             }
-                            <td>${val.Description}<br>${code}</td>
-                            <td>${val.Brand}</td>
-                            `;
+                            row += `<td>${val.Description}<br>${code}</td>
+                                    <td>${val.Brand}</td>`;
 
                     $.each(res.yearly_products, function (ykey, yval) {
                         if (val.id == yval.product_id) {

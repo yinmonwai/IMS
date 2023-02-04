@@ -29,6 +29,7 @@ $(document).ready(function () {
         }
         $("#errorService").empty();
         $("#errorService").removeClass("alert alert-danger");
+        $("#serviceinfoselect").val("").trigger("change");
         modal.find("#s_title_mm").text("ပြည်ပဝန်ဆောင်မှုအသစ်ထည့်မည်");
         modal.find("#s_title_eng").text("Add new foreign service");
         modal.find("#s_label_mm").text("ပြည်ပဝန်ဆောင်မှုအမျိုးအမည်");
@@ -50,6 +51,7 @@ $(document).ready(function () {
         }
         $("#errorService").empty();
         $("#errorService").removeClass("alert alert-danger");
+        $("#serviceinfoselect").val("").trigger("change");
         modal.find("#s_title_mm").text("ပြည်တွင်းဝန်ဆောင်မှုအသစ်ထည့်မည်");
         modal.find("#s_title_eng").text("Add new local service");
         modal.find("#s_label_mm").text("ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအမည်");
@@ -68,6 +70,7 @@ $(document).ready(function () {
         e.preventDefault();
         var data = {
             Description: $(".Service_Description").val(),
+            type: $('#serviceinfoselect').val(),
             Remark: $(".Remark").val(),
 
             qty: [
@@ -183,6 +186,7 @@ $(document).ready(function () {
 
                 $(".modal-body #product_id").val(res.product.id);
                 $(".Service_Description").val(res.product.Description);
+                $("#serviceinfoselect").val(res.product.type);
                 $(".Remark").val(res.product.Remark);
 
                 for (let i = 1; i <= 10; i++) {
@@ -202,7 +206,7 @@ $(document).ready(function () {
 
         var data = {
             product_id: $("#product_id").val(),
-
+            type: $('#serviceinfoselect').val(),
             Description: $(".Service_Description").val(),
             Remark: $(".Remark").val(),
 
@@ -333,9 +337,15 @@ $(document).ready(function () {
                             <button class="btn btn-danger btn-sm deleteServiceBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>
                         </td>`
                                     : ""
+                            }`
+                            if (val.type == "0") {
+                                row += `<td>မူလ</td>`;
+                            }else if (val.type == "1") {
+                                row += `<td>ထပ်တိုး</td>`;
+                            }else{
+                                row += `<td>-</td>`;
                             }
-                            <td>${val.Description}</td>
-                            `;
+                            row += `<td>${val.Description}</td>`;
 
                     $.each(res.yearly_products, function (ykey, yval) {
                         if (val.id == yval.product_id) {

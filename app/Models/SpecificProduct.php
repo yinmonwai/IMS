@@ -9,7 +9,7 @@ class SpecificProduct extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'profile_id', 'status_id', 'product_type', 'Description', 'proposalHsCode_id', 'firstHsCode_id', 'hsCode_id', 'Unit', 'UnitPrice', 'Qty', 'TotalPrice', 'Brand', 'country_id', 'ExportType', 'IsProposal', 'IsAmendProposal', 'IsActive', 'IsApplying', 'Action', 'Remark'];
+    protected $fillable = ['user_id', 'type', 'profile_id', 'status_id', 'product_type', 'Description', 'proposalHsCode_id', 'firstHsCode_id', 'hsCode_id', 'Unit', 'UnitPrice', 'Qty', 'TotalPrice', 'Brand', 'country_id', 'ExportType', 'IsProposal', 'IsAmendProposal', 'IsActive', 'IsApplying', 'Action', 'Remark'];
 
     public function hscode()
     {
