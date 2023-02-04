@@ -432,13 +432,10 @@
                     <input id="otherNo" class="form-check-input" type="radio" name="otherCheck" checked>
                     <label class="form-check-label" for="otherNo">No</label>
                 </div><br>
-                <div id="otherRental" class="row d-none">
+                <div id="otherRental" class="d-none">
                     <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
-                    {{-- <input id="others" class="form-control mb-2" name="otherRental"> --}}
-                    <div>
-                        <textarea id="others" name="otherRental" class="form-control"></textarea>
+                    <textarea id="others" name="otherRental" class="form-control"></textarea>
                     <input id="land_land_id" type="hidden" name="land_land_id" class="land_id" value="">
-                    </div>
                 </div>
                 <!-- finance error no1 -->
                 <div id="buildingTable" class="row">
