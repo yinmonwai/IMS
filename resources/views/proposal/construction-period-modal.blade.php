@@ -40,7 +40,7 @@
                                     </span><span class="en">Construction Period (Start Date)</span>
                                 </label>
                                 <input id="conStartDate" type="date" class="form-control mt-2" name="conStartDate"
-                                    onchange="calculateConLastDate()">
+                                oninput="calculateConLastDate()">
                             </fieldset>
                         </div>
                         <div class="col-6 mt-3">
@@ -61,7 +61,7 @@
                                     </span><span class="en">Construction Period (In Year)</span>
                                 </label>
                                 <input id="conYear" type="number" class="form-control mt-2" min="0"
-                                    max="100" name="conYear" onchange="calculateConLastDate()">
+                                    max="100" name="conYear" oninput="calculateConLastDate()">
                             </fieldset>
                         </div>
                         <div class="col-4 mt-3">
@@ -70,7 +70,7 @@
                                     </span><span class="en">Construction Period (In Month)</span>
                                 </label>
                                 <input id="conMonth" type="number" class="form-control mt-2" min="0"
-                                    max="12" name="conMonth" onchange="calculateConLastDate()">
+                                    max="12" name="conMonth" oninput="calculateConLastDate()">
                             </fieldset>
                         </div>
                         <div class="col-4 mt-3">
@@ -79,7 +79,7 @@
                                     </span><span class="en">Construction Period (In Days)</span>
                                 </label>
                                 <input id="conDay" type="number" class="form-control mt-2" min="0"
-                                    max="31" name="conDay" onchange="calculateConLastDate()">
+                                    max="31" name="conDay" oninput="calculateConLastDate()">
                             </fieldset>
                         </div>
                     </div>

@@ -900,9 +900,9 @@
         // 		console.error(e);
         // 	}
         // }
-        $('#invYear').val(0);
-        $('#invMonth').val(0);
-        $('#invDay').val(0);
+        $('#invYear').val("");
+        $('#invMonth').val("");
+        $('#invDay').val("");
 
         function calculateInvLastDate() {
             var year = parseInt(document.getElementById('invYear').value) || 0;
@@ -913,12 +913,23 @@
             dt.setMonth(dt.getMonth() + noOfmonths);
             dt.setDate(dt.getDate() + day);
             dt.setDate(dt.getDate() - 1)
-            $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+
+            console.log("Year"+year);
+
+            if(year != 0){
+                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+            }else if(month!=0){
+                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+            }else if(day!=0){
+                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+            }else{
+                $('#investmentEndDate').val("");
+            }
         }
 
-        $('#conYear').val(0);
-        $('#conMonth').val(0);
-        $('#conDay').val(0);
+        $('#conYear').val("");
+        $('#conMonth').val("");
+        $('#conDay').val("");
 
         function calculateConLastDate() {
             var year = parseInt($('#conYear').val()) || 0;
@@ -933,7 +944,16 @@
             dt.setDate(dt.getDate() + day);
             dt.setDate(dt.getDate() - 1);
             // console.log(dt.toISOString().split('T')[0])
-            $('#conEndDate').val(dt.toISOString().split('T')[0]);
+
+            if(year != 0){
+                $('#conEndDate').val(dt.toISOString().split('T')[0]);
+            }else if(month!=0){
+                $('#conEndDate').val(dt.toISOString().split('T')[0]);
+            }else if(day!=0){
+                $('#conEndDate').val(dt.toISOString().split('T')[0]);
+            }else{
+                $('#conEndDate').val("");
+            }
         }
 
         function getDateDifference(startDate, endDate) {

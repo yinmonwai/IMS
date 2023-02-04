@@ -18,7 +18,7 @@
                                     </span><span class="en">Investment Start Date</span>
                                 </label>
                                 <input id="investmentStartDate" type="date" class="form-control mt-2" min="0"
-                                    max="100" name="investmentStartDate" onchange="calculateInvLastDate()">
+                                    max="100" name="investmentStartDate" oninput="calculateInvLastDate()">
                             </fieldset>
                         </div>
                         <div class="col-6 mt-3">
@@ -26,7 +26,7 @@
                                 <label><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)
                                     </span><span class="en">Investment End Date</span>
                                 </label>
-                                <input id="investmentEndDate" type="date" class="form-control mt-2" min="0"
+                                <input disabled id="investmentEndDate" type="date" class="form-control mt-2" min="0"
                                     max="100" name="investmentEndDate" readonly>
                             </fieldset>
                         </div>
@@ -37,7 +37,7 @@
                                 <label><span class="mm">နှစ်</span><span class="en">Year</span>
                                 </label>
                                 <input id="invYear" type="number" class="form-control mt-2" name="invYear"
-                                    onchange="calculateInvLastDate()">
+                                    oninput="calculateInvLastDate()">
                             </fieldset>
                         </div>
                         <div class="col-4">
@@ -45,7 +45,7 @@
                                 <label><span class="mm">လ</span><span class="en">Month</span>
                                 </label>
                                 <input id="invMonth" type="number" class="form-control mt-2" name="invMonth"
-                                    onchange="calculateInvLastDate()">
+                                oninput="calculateInvLastDate()">
                             </fieldset>
                         </div>
                         <div class="col-4">
@@ -53,7 +53,7 @@
                                 <label><span class="mm">ရက်</span><span class="en">Day</span>
                                 </label>
                                 <input id="invDay" type="number" class="form-control mt-2" name="invDay"
-                                    onchange="calculateInvLastDate()">
+                                oninput="calculateInvLastDate()">
                             </fieldset>
                         </div>
                     </div>
