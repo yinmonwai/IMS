@@ -193,7 +193,7 @@
                                                 class="en">Nationality</span>
                                         </th>
                                         <th class="sorting">
-                                            <span class="mm">မှတ်ပုံတင်နံပတ်/ပတ်စ်ပို့</span><span
+                                            <span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/ပတ်စ်ပို့</span><span
                                                 class="en">NRC/Passport</span>
                                         </th>
                                         <th class="sorting">
