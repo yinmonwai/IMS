@@ -40,8 +40,7 @@
                     <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
                             class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span><span class="en">
                             Bushiness Type (Detail) </span></label>
-                    <input name="businessTypeDes" class="form-control mt-2" value="{{ $profile->BusinessTypeDes }}"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <textarea name="businessTypeDes" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->BusinessTypeDes }}</textarea>
                 </fieldset>
             </div>
             <div class="col-6 mt-3">
