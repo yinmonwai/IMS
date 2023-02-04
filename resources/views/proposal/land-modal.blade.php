@@ -434,8 +434,11 @@
                 </div><br>
                 <div id="otherRental" class="row d-none">
                     <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
-                    <input id="others" class="form-control mb-2" name="otherRental">
+                    {{-- <input id="others" class="form-control mb-2" name="otherRental"> --}}
+                    <div>
+                        <textarea id="others" name="otherRental" class="form-control"></textarea>
                     <input id="land_land_id" type="hidden" name="land_land_id" class="land_id" value="">
+                    </div>
                 </div>
                 <!-- finance error no1 -->
                 <div id="buildingTable" class="row">
