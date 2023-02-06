@@ -32,7 +32,7 @@
                                 <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)
                                     </span><span class="en">Foreign capital to be brought(From)</span>
                                 </label>
-                                <input id="capitalFrom" type="date" class="form-control mt-2" onchange="calculate()"
+                                <input id="capitalFrom" type="date" class="form-control mt-2" oninput="calculate()"
                                     name="capitalFrom" value="{{ $profile->capital->CapitalBroughtDateFrom }}">
                             </fieldset>
                         </div>
@@ -52,8 +52,8 @@
                                 <label><span class="mm">နှစ်
                                     </span><span class="en">Year</span>
                                 </label>
-                                <input id="year" type="number" class="form-control mt-2" onchange="calculate()"
-                                    name="capitalYear" value="{{ $profile->capital->capital_brought_year ?? 0 }}">
+                                <input id="year" type="number" class="form-control mt-2" oninput="calculate()"
+                                    name="capitalYear" value="{{ $profile->capital->capital_brought_year }}">
                             </fieldset>
                         </div>
                         <div class="col-6">
@@ -61,8 +61,8 @@
                                 <label><span class="mm">လ
                                     </span><span class="en">Month</span>
                                 </label>
-                                <input id="month" class="form-control mt-2" onchange="calculate()" type="number"
-                                    name="capitalMonth" value="{{ $profile->capital->capital_brought_month ?? 0 }}">
+                                <input id="month" class="form-control mt-2" oninput="calculate()" type="number"
+                                    name="capitalMonth" value="{{ $profile->capital->capital_brought_month}}">
                             </fieldset>
                         </div>
                     </div>

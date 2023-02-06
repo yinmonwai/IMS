@@ -563,7 +563,7 @@ function landrenttable(landRents, profileStatus) {
     let rows = "";
     $.each(landRents, (key, item) => {
         let landInform = "";
-        let period = formatPeriod(item.leasePeriod.split(","));
+        let period = formatPeriod(...item.leasePeriod.split(","));
 
         switch (item.information) {
             case 0:

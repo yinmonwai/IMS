@@ -825,12 +825,18 @@
         function calculate() {
             var year = parseInt(document.getElementById('year').value) || 0;
             var month = parseInt(document.getElementById('month').value) || 0;
-            var noOfmonths = (year * 12) + month;
-            dt = new Date(document.getElementById('capitalFrom').value);
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() - 1)
-            console.log(dt);
-            $('#capitalTo').val(dt.toISOString().split('T')[0]);
+
+            if(year || month){
+                var noOfmonths = (year * 12) + month;
+                dt = new Date(document.getElementById('capitalFrom').value);
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() - 1)
+                // console.log(dt);
+                var foreign_capital_endDate = dt.toISOString().split('T')[0];
+                $('#capitalTo').val(foreign_capital_endDate);
+            }else{
+                $('#capitalTo').val("");
+            }
         }
 
         function calculateLandLeasePeriod() {
@@ -848,16 +854,19 @@
             var month = parseInt($('#leasePeriod_month').val()) || 0;
             var day = parseInt($('#leasePeriod_date').val()) || 0;
 
-            var noOfmonths = (year * 12) + month;
+            if(year || month || day){
+                var noOfmonths = (year * 12) + month;
+                dt = new Date($('#landRentFrom').val());
+                // console.log(dt.getDate(), dt.getMonth(), dt.getFullYear());
 
-            dt = new Date($('#landRentFrom').val());
-            console.log(dt.getDate(), dt.getMonth(), dt.getFullYear());
-
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() + day);
-            dt.setDate(dt.getDate() - 1);
-            // console.log(dt.toISOString().split('T')[0])
-            $('#landRentTo').val(dt.toISOString().split('T')[0]);
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1);
+                var land_endDate = dt.toISOString().split('T')[0];
+                $('#landRentTo').val(land_endDate);
+            }else{
+                $('#landRentTo').val("");
+            }
 
             // var fromDate = document.getElementById('landRentFrom').value;
             // var toDate = document.getElementById('landRentTo').value;
@@ -900,57 +909,41 @@
         // 		console.error(e);
         // 	}
         // }
-        $('#invYear').val("");
-        $('#invMonth').val("");
-        $('#invDay').val("");
 
         function calculateInvLastDate() {
             var year = parseInt(document.getElementById('invYear').value) || 0;
             var month = parseInt(document.getElementById('invMonth').value) || 0;
             var day = parseInt(document.getElementById('invDay').value) || 0;
-            var noOfmonths = (year * 12) + month;
-            dt = new Date(document.getElementById('investmentStartDate').value);
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() + day);
-            dt.setDate(dt.getDate() - 1)
 
-            console.log("Year"+year);
+            if(year || month || day){
+                var noOfmonths = (year * 12) + month;
+                dt = new Date(document.getElementById('investmentStartDate').value);
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1)
 
-            if(year != 0){
-                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
-            }else if(month!=0){
-                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
-            }else if(day!=0){
-                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+                var inv_endDate = dt.toISOString().split('T')[0];
+                $('#investmentEndDate').val(inv_endDate);
             }else{
                 $('#investmentEndDate').val("");
             }
         }
-
-        $('#conYear').val("");
-        $('#conMonth').val("");
-        $('#conDay').val("");
 
         function calculateConLastDate() {
             var year = parseInt($('#conYear').val()) || 0;
             var month = parseInt($('#conMonth').val()) || 0;
             var day = parseInt($('#conDay').val()) || 0;
 
-            var noOfmonths = (year * 12) + month;
+            if(year || month || day){
+                var noOfmonths = (year * 12) + month;
+                dt = new Date($('#conStartDate').val());
 
-            dt = new Date($('#conStartDate').val());
-
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() + day);
-            dt.setDate(dt.getDate() - 1);
-            // console.log(dt.toISOString().split('T')[0])
-
-            if(year != 0){
-                $('#conEndDate').val(dt.toISOString().split('T')[0]);
-            }else if(month!=0){
-                $('#conEndDate').val(dt.toISOString().split('T')[0]);
-            }else if(day!=0){
-                $('#conEndDate').val(dt.toISOString().split('T')[0]);
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1);
+                
+                var con_endDate = dt.toISOString().split('T')[0];
+                $('#conEndDate').val(con_endDate);
             }else{
                 $('#conEndDate').val("");
             }
