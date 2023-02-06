@@ -107,7 +107,7 @@ class ProfileController extends Controller
         $ISICBtype = BusinessTypeBySector::all();
         $reinvest = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)->where('applicationHead_id', null)->count();
         $transfer = ProfitTransfer::where('user_id', Auth::user()->id)->count();
-        $businessSystem = BusinessSystem::all();
+        $businessSystem = BusinessSystem::whereNull('profile_id')->get();
         $formOfInvest = FormOfInvestment::all();
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();

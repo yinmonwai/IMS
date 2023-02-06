@@ -25,18 +25,28 @@
                                 {{ $result->code }}-{{ $result->name }}</option>
                         @endforeach
                     </select>
-                    <label for="" class="modallabel col-md-12 mt-3"><span class="en">Business
-                            System</span><span class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></label>
-                    <select name="businessSystem" class="form-select mt-1"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
-                        <option value="">Select</option>
-                        @foreach ($businessSystem as $val)
-                            <option value="{{ $val->id }}"
-                                {{ $val->id == $profile->BusinessSystem ? 'selected' : '' }}>
-                                {{ $val->name }}</option>
-                        @endforeach
-                    </select>
-
+                    <div class="row">
+                        <div class="col">
+                            <label for="" class="modallabel col-md-12 mt-3"><span class="en">Business
+                                    System</span><span class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></label>
+                            <select name="businessSystem" class="form-select mt-1 businessSystem"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                <option value="">Select</option>
+                                @foreach ($businessSystem as $val)
+                                    <option value="{{ $val->id }}"
+                                        {{ $val->id == $profile->BusinessSystem ? 'selected' : '' }}>
+                                        {{ $val->name }}</option>
+                                @endforeach
+                                <option data-input value>Other</option>
+                            </select>
+                        </div>
+                        <div class="col" id="otherBS">
+                            <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
+                                class="mm">အခြားလုပ်ငန်းဆောင်ရွက်မှုစနစ်</span><span class="en">
+                                Other Business System </span></label>
+                            <input name="otherBusinessSystem" value="" class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }}/>
+                        </div>
+                    </div>
                     <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
                             class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span><span class="en">
                             Bushiness Type (Detail) </span></label>
@@ -272,3 +282,16 @@
         </div>
     </div>
 </div>
+<script>
+    $(document).ready(function() {
+        $(".businessSystem").change(function(){
+            if (this.selectedIndex !== 0 && this.value === '') {
+                $('#otherBS').show();
+            }
+            else {
+                $('#otherBS').hide();
+            }
+        }).change();
+
+    });
+</script>
