@@ -496,11 +496,11 @@
                                                 brought(To)</span>
                                         </th>
                                         <th>
-                                            <span class="mm"><span
+                                            <span
                                                     class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း
                                                 </span>
                                                 <span class="en">Foreign capital to be brought
-                                                    period</span></span>
+                                                    period</span>
                                         </th>
                                         <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
                                             <span class="mm">လုပ်ဆောင်ချက်</span> <span
