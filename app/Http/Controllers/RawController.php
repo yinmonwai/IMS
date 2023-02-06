@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Alert;
+use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\AppDetailAnnualRawBalance;
 use App\Models\AppDetailAnnualRawProduct;
 use App\Models\ApplicationDetailAnnualRawForm6;
@@ -27,11 +27,11 @@ use App\Models\ProposalRawEditHistory;
 use App\Models\SpecificProduct;
 use App\Models\SpecificProductHistory;
 use App\Traits\AppHeadTrait;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-use DataTables;
-use DB;
-use File;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;

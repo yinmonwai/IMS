@@ -55,7 +55,7 @@ use App\Models\SaleRatioAmendment;
 use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
 use App\Models\TypeofBusinessAmendHistory;
-use DB;
+use Illuminate\Support\Facades\DB;
 
 class FormController extends Controller
 {

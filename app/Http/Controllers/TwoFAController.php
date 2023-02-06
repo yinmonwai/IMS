@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\UserCode;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
-use Session;
+use Illuminate\Support\Facades\Session;
 
 class TwoFAController extends Controller
 {

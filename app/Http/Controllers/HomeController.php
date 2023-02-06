@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Alert;
+use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\AppDetailAnnualRawProduct;
 use App\Models\ApplicationDetailAnnualRawForm6;
 use App\Models\ApplicationDetailInitialRaw;
@@ -30,8 +30,8 @@ use App\Models\ProposalAmount;
 use App\Models\ProposalEmployee;
 use App\Models\ReplyLetterReceiver;
 use App\Models\Section;
-use Auth;
-use DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;

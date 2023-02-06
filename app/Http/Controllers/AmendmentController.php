@@ -75,7 +75,7 @@ use App\Models\SpecificProduct;
 use App\Models\Township;
 use App\Models\TypeofBusinessAmendHistory;
 use App\Traits\AppHeadTrait;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;

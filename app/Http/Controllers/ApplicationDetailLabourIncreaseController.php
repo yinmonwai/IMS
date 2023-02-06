@@ -12,7 +12,7 @@ use App\Models\LabourType;
 use App\Models\Position;
 use App\Models\Profile;
 use App\Traits\AppHeadTrait;
-use File;
+use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

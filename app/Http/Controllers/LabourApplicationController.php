@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Alert;
+use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\ApplicationDetailLabour;
 use App\Models\ApplicationDetailLabourDraft;
 use App\Models\ApplicationHead;
@@ -18,8 +18,8 @@ use App\Models\Profile;
 use App\Models\ProposalEmployee;
 use App\Models\StayExtension;
 use App\Traits\AppHeadTrait;
-use Auth;
-use DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Console\Application;
 use Illuminate\Http\Request;
