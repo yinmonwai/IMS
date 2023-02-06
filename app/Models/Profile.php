@@ -127,4 +127,14 @@ class Profile extends Model
     {
         return $this->belongsToMany(Country::class, ExportCountry::class, 'profile_id', 'country_id')->wherePivot('type', 'service');
     }
+
+    function proposal_employees()
+    {
+        return $this->hasMany(ProposalEmployee::class);
+    }
+
+    function appointed_labour_openings()
+    {
+        return $this->hasMany(AppointedLabourOpening::class);
+    }
 }

@@ -1,20 +1,4 @@
 <div id="companyProfile" class="border border-2 tabcontentHead pb-5 mb-5">
-    @if (session()->has('error'))
-        <div class="alert alert-danger m-2">
-            {{ session()->get('error') }}
-        </div>
-    @endif
-    {{-- File Error --}}
-
-    @if ($errors->all())
-        <ul class="alert alert-danger">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-            <span type="button" class="close" data-bs-dismiss="alert" aria-label="Close"
-                style="position:absolute;top:15px;right:15px;font-weight:bold;">X</span>
-        </ul>
-    @endif
     <h3 class="text-center my-3"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">COMPANY
             PROFILE‌</span></h3>
     <hr>

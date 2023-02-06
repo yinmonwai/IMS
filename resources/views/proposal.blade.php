@@ -1534,67 +1534,6 @@
     <script>
         var canEdit = @js($profile->status != 2);
     </script>
-
-    {{-- Local Capital // Foreign Capital // Total --}}
-    <script>
-        /**
-         * When Page Load (Investment Capital)
-         */
-        var totalMMK2 = 0;
-        $('.mmK2').each(function(i, v) {
-            var value = v.value;
-            if ($.isNumeric(value)) {
-                totalMMK2 += parseFloat(value);
-            }
-        })
-        $('#totalMMK2').val(totalMMK2);
-
-        var totalUSDT2 = 0;
-        $('.usdT2').each(function(i, v) {
-            var value = v.value;
-            if ($.isNumeric(value)) {
-                totalUSDT2 += parseFloat(value);
-            }
-        })
-        $('#totalUSDT2').val(totalUSDT2);
-
-        /**
-         * When User Enter Value (Investment Capital)
-         */
-        $('.mmK2').on('input', function() {
-            var totalMMK2 = 0;
-            $('.mmK2').each(function() {
-                var value = $(this).val();
-                if ($.isNumeric(value)) {
-                    totalMMK2 += parseFloat(value);
-                }
-            })
-            $('#totalMMK2').val(totalMMK2);
-        });
-        $('.usdT2').on('input', function() {
-            var totalUSDT2 = 0;
-            $('.usdT2').each(function() {
-                var value = $(this).val();
-                if ($.isNumeric(value)) {
-                    totalUSDT2 += parseFloat(value);
-                }
-            })
-            $('#totalUSDT2').val(totalUSDT2);
-        })
-    </script>
-
-    <script>
-        $('input[name="tranferCur"]').click(function() {
-            var checkVal = $(this).val();
-            if (checkVal == 1) {
-                $('#transferDiv').removeClass('d-none');
-            }
-            if (checkVal == 0) {
-                $('#transferDiv').addClass('d-none');
-            }
-        });
-    </script>
-
     <script>
         $(document).ready(function() {
             var checkVal = $("input[name='commercialChecked']:checked").val();
