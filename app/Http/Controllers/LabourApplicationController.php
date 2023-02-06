@@ -20,7 +20,7 @@ use App\Models\StayExtension;
 use App\Traits\AppHeadTrait;
 use Auth;
 use DB;
-use File;
+use Illuminate\Support\Facades\File;
 use Illuminate\Console\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
@@ -337,9 +337,7 @@ class LabourApplicationController extends Controller
 
             if ($request->hasfile('appointed_letter')) {
                 $appointed_letter = public_path().$labourDetailDraft->MICPermitAttach;
-                if (File::exists($appointed_letter) && $labourDetailDraft->MICPermitAttach != null) {
-                    unlink($appointed_letter);
-                }
+                File::delete($appointed_letter);
 
                 $file3 = $request->file('appointed_letter');
                 $upload_path3 = public_path().'/apply_labour_attach/';
@@ -352,9 +350,7 @@ class LabourApplicationController extends Controller
 
             if ($request->hasfile('resigned_letter')) {
                 $resigned_letter = public_path().$labourDetailDraft->CompanyResignAttach;
-                if (File::exists($resigned_letter) && $labourDetailDraft->CompanyResignAttach != null) {
-                    unlink($resigned_letter);
-                }
+                File::delete($resigned_letter);
 
                 $file5 = $request->file('resigned_letter');
                 $upload_path5 = public_path().'/apply_labour_attach/';
@@ -417,9 +413,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('passport_attach')) {
             $filePath1 = public_path().$labourDetailDraft->PassportCopyAttach;
-            if (File::exists($filePath1)) {
-                unlink($filePath1);
-            }
+            File::delete($filePath1);
 
             $file1 = $request->file('passport_attach');
             $upload_path1 = public_path().'/apply_labour_attach/';
@@ -432,9 +426,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('certificate_attach')) {
             $filePath2 = public_path().$labourDetailDraft->CertificateAttach;
-            if (File::exists($filePath2)) {
-                unlink($filePath2);
-            }
+            File::delete($filePath2);
 
             $file2 = $request->file('certificate_attach');
             $upload_path2 = public_path().'/apply_labour_attach/';
@@ -447,9 +439,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('notry_attach')) {
             $filePath3 = public_path().$labourDetailDraft->NotryAttach;
-            if (File::exists($filePath3)) {
-                unlink($filePath3);
-            }
+            File::delete($filePath3);
 
             $file3 = $request->file('notry_attach');
             $upload_path3 = public_path().'/apply_labour_attach/';
@@ -462,9 +452,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('labourPhoto_attach')) {
             $filePath5 = public_path().$labourDetailDraft->LabourPhotoAttach;
-            if (File::exists($filePath5)) {
-                unlink($filePath5);
-            }
+            File::delete($filePath5);
 
             $file5 = $request->file('labourPhoto_attach');
             $upload_path5 = public_path().'/apply_labour_attach/';
@@ -477,9 +465,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('company_agreement')) {
             $filePath6 = public_path().$labourDetailDraft->CompanyAgreementAttach;
-            if (File::exists($filePath6)) {
-                unlink($filePath6);
-            }
+            File::delete($filePath6);
 
             $file6 = $request->file('company_agreement');
             $upload_path6 = public_path().'/apply_labour_attach/';
@@ -492,9 +478,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('PledgeAllegiance')) {
             $filePath7 = public_path().$labourDetailDraft->PledgeAllegianceAttach;
-            if (File::exists($filePath7)) {
-                unlink($filePath7);
-            }
+            File::delete($filePath7);
 
             $file7 = $request->file('PledgeAllegiance');
             $upload_path7 = public_path().'/pledge_of_allegiance/';
@@ -544,34 +528,22 @@ class LabourApplicationController extends Controller
         $labourDetailDraft = ApplicationDetailLabourDraft::findOrFail($id);
 
         $passport = public_path().$labourDetailDraft->PassportCopyAttach;
-        if (File::exists($passport)) {
-            unlink($passport);
-        }
+        File::delete($passport);
 
         $cerficate = public_path().$labourDetailDraft->CertificateAttach;
-        if (File::exists($cerficate)) {
-            unlink($cerficate);
-        }
+        File::delete($cerficate);
 
         $notry = public_path().$labourDetailDraft->NotryAttach;
-        if (File::exists($notry)) {
-            unlink($notry);
-        }
+        File::delete($notry);
 
         $labourPhoto = public_path().$labourDetailDraft->LabourPhotoAttach;
-        if (File::exists($labourPhoto)) {
-            unlink($labourPhoto);
-        }
+        File::delete($labourPhoto);
 
         $appointed_letter = public_path().$labourDetailDraft->MICPermitAttach;
-        if (File::exists($appointed_letter) && $labourDetailDraft->MICPermitAttach != null) {
-            unlink($appointed_letter);
-        }
+        File::delete($appointed_letter);
 
         $resigned_letter = public_path().$labourDetailDraft->CompanyResignAttach;
-        if (File::exists($resigned_letter) && $labourDetailDraft->CompanyResignAttach != null) {
-            unlink($resigned_letter);
-        }
+        File::delete($resigned_letter);
 
         DB::table('education_drafts')->where('labourDetailDraft_id', '=', $id)->delete();
         DB::table('application_detail_labour_drafts')->where('id', '=', $id)->delete();
@@ -854,18 +826,12 @@ class LabourApplicationController extends Controller
         $openingAppointedLabour = AppointedLabourOpening::findOrFail($id);
 
         $passport = public_path().$openingAppointedLabour->PassportCopyAttach;
-        if (File::exists($passport)) {
-            unlink($passport);
-        }
+        File::delete($passport);
 
         $MICPermit = public_path().$openingAppointedLabour->MICPermitAttach;
-        if (File::exists($MICPermit)) {
-            unlink($MICPermit);
-        }
+        File::delete($MICPermit);
         $labourPhoto = public_path().$openingAppointedLabour->LabourPhotoAttach;
-        if (File::exists($labourPhoto)) {
-            unlink($labourPhoto);
-        }
+        File::delete($labourPhoto);
         Alert::success('Congrats', 'You\'ve Successfully Deleted.');
 
         return redirect()->back();
@@ -924,9 +890,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('passport_attach')) {
             $filePath1 = public_path().$appointedLabourOpening->PassportCopyAttach;
-            if (File::exists($filePath1)) {
-                unlink($filePath1);
-            }
+            File::delete($filePath1);
             $file1 = $request->file('passport_attach');
             $upload_path1 = public_path().'/apply_labour_attach/';
             $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
@@ -938,9 +902,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('labourPhoto_attach')) {
             $filePath5 = public_path().$appointedLabourOpening->LabourPhotoAttach;
-            if (File::exists($filePath5)) {
-                unlink($filePath5);
-            }
+            File::delete($filePath5);
 
             $file5 = $request->file('labourPhoto_attach');
             $upload_path5 = public_path().'/apply_labour_attach/';
@@ -956,9 +918,7 @@ class LabourApplicationController extends Controller
 
         if ($request->hasfile('appointed_letter')) {
             $appointed_letter = public_path().$appointedLabourOpening->MICPermitAttach;
-            if (File::exists($appointed_letter) && $appointedLabourOpening->MICPermitAttach != null) {
-                unlink($appointed_letter);
-            }
+            File::delete($appointed_letter);
 
             $file3 = $request->file('appointed_letter');
             $upload_path3 = public_path().'/apply_labour_attach/';

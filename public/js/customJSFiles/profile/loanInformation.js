@@ -30,7 +30,7 @@ $(document).ready(function () {
                         if (item.LoanAttah == null) {
                             loanInfoTable += `<td>-</td>`;
                         } else {
-                            loanInfoTable += `<td><a href="public/${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
+                            loanInfoTable += `<td><a href="${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
                         }
                         if (profileStatus != 2) {
                             loanInfoTable += `<td><button class="btn btn-danger delete_loan btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\

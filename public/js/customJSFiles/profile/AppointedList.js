@@ -179,7 +179,7 @@ $(document).ready(function () {
                                                             <label for="">MIC မှ ခန့်အပ်စာ</label>
                                                         </div>
                                                         <div class="col-md-3">
-                                                            <a href="public${item.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>
+                                                            <a href="${item.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -189,7 +189,7 @@ $(document).ready(function () {
                                                             <label for="">ဝန်ထမ်းဓာတ်ပုံ</label>
                                                         </div>
                                                         <div class="col-md-3">
-                                                            <a href="public${item.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>
+                                                            <a href="${item.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -201,7 +201,7 @@ $(document).ready(function () {
                                                             <label for="">နိုင်ငံကူးလက်မှတ် မိတ္တူ </label>
                                                         </div>
                                                         <div class="col-md-3">
-                                                            <a href="public${item.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>
+                                                            <a href="${item.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -211,7 +211,7 @@ $(document).ready(function () {
                                                             <label for="">ကတိဝန်ခံချက်</label>
                                                         </div>
                                                         <div class="col-md-3">
-                                                            <a href="public${item.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>
+                                                            <a href="${item.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>
                                                         </div>
                                                     </div>
                                                 </div>

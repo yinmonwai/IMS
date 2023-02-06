@@ -37,7 +37,7 @@ use App\Models\SubLeaseLandReport;
 use App\Traits\AppHeadTrait;
 use Auth;
 use DB;
-use File;
+use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -561,7 +561,7 @@ class FinanceController extends Controller
      {
          $profile = Profile::where('user_id', Auth::user()->id)
                     ->first();
-         
+
         if (!ShareTransfer::where('user_id', Auth::user()->id)
         ->where('applicationHead_id', null)
         ->where('finish', 'no')->count()) {
@@ -569,7 +569,7 @@ class FinanceController extends Controller
                 'information' => 'Table Information Required!',
             ])->withInput();
         }
-        
+
          $subject = 'အစုရှယ်ယာလွှဲပြောင်းခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
          $rId = $this->referenceIdGenerate();
 
@@ -1339,9 +1339,7 @@ class FinanceController extends Controller
 
          foreach ($attaches as $att) {
              $file = public_path().$att->path;
-             if (File::exists($file)) {
-                 unlink($file);
-             }
+            File::delete($file);
 
              $attach = $request->file('attach'.$att->id);
              $attach = $this->storeAttachments($attach);
@@ -1355,9 +1353,7 @@ class FinanceController extends Controller
          }
          foreach ($addAttaches as $addAttach) {
              $file = public_path().$addAttach->path;
-             if (File::exists($file)) {
-                 unlink($file);
-             }
+            File::delete($file);
 
              $attach = $request->file('add_attach'.$addAttach->id);
              if ($application_head->applicationType_id == 43) {

@@ -1062,9 +1062,7 @@ class ProfileController extends Controller
     {
         $additional_attachment = ProfileAdditionalAttachment::findOrFail($id);
         $file = public_path() . $additional_attachment->file_path;
-        if (File::exists($file)) {
-            File::delete($file);
-        }
+        File::delete($file);
         $additional_attachment->delete();
 
         return back();
@@ -1099,9 +1097,7 @@ class ProfileController extends Controller
 
             if ($profileAtt) {
                 $file = public_path() . $profileAtt->FilePath;
-                if (File::exists($file)) {
-                    unlink($file);
-                }
+                File::delete($file);
                 $profileAtt->update([
                     'FilePath' => $att,
                     'FileSize' => $fileSize,
@@ -2305,9 +2301,8 @@ class ProfileController extends Controller
     {
         $loanInfo = LoanInformation::find($request->deleteLoan);
         $loanAtt = public_path() . $loanInfo->LoanAttah;
-        if ($loanInfo->LoanAttah != null) {
-            unlink($loanAtt);
-        }
+
+        File::delete($loanInfo->LoanAttah);
         $loanInfo->delete();
 
         return response()->json([
@@ -2744,9 +2739,7 @@ class ProfileController extends Controller
 
             if ($request->hasfile('passport_attach')) {
                 $filePath1 = public_path() . $appointedLabour->PassportCopyAttach;
-                if (File::exists($filePath1)) {
-                    unlink($filePath1);
-                }
+                File::delete($filePath1);
                 $file1 = $request->file('passport_attach');
                 $upload_path1 = public_path() . '/apply_labour_attach/';
                 $name1 = Str::random(40) . 'PassportCopyAttach' . time() . '.' . $file1->getClientOriginalExtension();
@@ -2759,9 +2752,7 @@ class ProfileController extends Controller
             }
             if ($request->hasfile('labourPhoto_attach')) {
                 $filePath5 = public_path() . $appointedLabour->LabourPhotoAttach;
-                if (File::exists($filePath5)) {
-                    unlink($filePath5);
-                }
+                File::delete($filePath5);
 
                 $file5 = $request->file('labourPhoto_attach');
                 $upload_path5 = public_path() . '/apply_labour_attach/';
@@ -2776,9 +2767,7 @@ class ProfileController extends Controller
 
             if ($request->hasfile('appointed_letter')) {
                 $filePath1 = public_path() . $appointedLabour->MICPermitAttach;
-                if (File::exists($filePath1)) {
-                    unlink($filePath1);
-                }
+                File::delete($filePath1);
 
                 $file3 = $request->file('appointed_letter');
                 $upload_path3 = public_path() . '/apply_labour_attach/';
@@ -2793,9 +2782,7 @@ class ProfileController extends Controller
 
             if ($request->hasfile('PledgeAllegianceAttach')) {
                 $filePath4 = public_path() . $appointedLabour->PledgeAllegianceAttach;
-                if (File::exists($filePath4)) {
-                    unlink($filePath4);
-                }
+                File::delete($filePath4);
 
                 $file4 = $request->file('PledgeAllegianceAttach');
                 $upload_path4 = public_path() . '/pledge_of_allegiance/';

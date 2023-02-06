@@ -32,7 +32,7 @@ use App\Models\ReplyLetterReceiver;
 use App\Models\Section;
 use Auth;
 use DB;
-use File;
+use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -355,9 +355,7 @@ class HomeController extends Controller
 
         if ($request->hasfile('passport_attach')) {
             $filePath1 = public_path().$labourDetail->PassportCopyAttach;
-            if (File::exists($filePath1)) {
-                unlink($filePath1);
-            }
+            File::delete($filePath1);
 
             $file1 = $request->file('passport_attach');
             $upload_path1 = public_path().'/apply_labour_attach/';
@@ -370,9 +368,7 @@ class HomeController extends Controller
 
         if ($request->hasfile('certificate_attach')) {
             $filePath2 = public_path().$labourDetail->CertificateAttach;
-            if (File::exists($filePath2)) {
-                unlink($filePath2);
-            }
+            File::delete($filePath2);
 
             $file2 = $request->file('certificate_attach');
             $upload_path2 = public_path().'/apply_labour_attach/';
@@ -385,9 +381,7 @@ class HomeController extends Controller
 
         if ($request->hasfile('notry_attach')) {
             $filePath3 = public_path().$labourDetail->NotryAttach;
-            if (File::exists($filePath3)) {
-                unlink($filePath3);
-            }
+            File::delete($filePath3);
 
             $file3 = $request->file('notry_attach');
             $upload_path3 = public_path().'/apply_labour_attach/';
@@ -400,9 +394,7 @@ class HomeController extends Controller
 
         if ($request->hasfile('labourPhoto_attach')) {
             $filePath5 = public_path().$labourDetail->LabourPhotoAttach;
-            if (File::exists($filePath5)) {
-                unlink($filePath5);
-            }
+            File::delete($filePath5);
 
             $file5 = $request->file('labourPhoto_attach');
             $upload_path5 = public_path().'/apply_labour_attach/';
@@ -420,9 +412,7 @@ class HomeController extends Controller
 
         if ($request->hasfile('appointed_letter')) {
             $appointed_letter = public_path().$labourDetail->MICPermitAttach;
-            if (File::exists($appointed_letter) && $labourDetail->MICPermitAttach != null) {
-                unlink($appointed_letter);
-            }
+            File::delete($appointed_letter);
 
             $file3 = $request->file('appointed_letter');
             $upload_path3 = public_path().'/apply_labour_attach/';
@@ -435,9 +425,7 @@ class HomeController extends Controller
 
         if ($request->hasfile('resigned_letter')) {
             $resigned_letter = public_path().$labourDetail->CompanyResignAttach;
-            if (File::exists($resigned_letter) && $labourDetail->CompanyResignAttach != null) {
-                unlink($resigned_letter);
-            }
+            File::delete($resigned_letter);
 
             $file5 = $request->file('resigned_letter');
             $upload_path5 = public_path().'/apply_labour_attach/';
@@ -480,34 +468,22 @@ class HomeController extends Controller
         $labourDetail = ApplicationDetailLabour::findOrFail($id);
 
         $passport = public_path().$labourDetail->PassportCopyAttach;
-        if (File::exists($passport)) {
-            unlink($passport);
-        }
+        File::delete($passport);
 
         $cerficate = public_path().$labourDetail->CertificateAttach;
-        if (File::exists($cerficate)) {
-            unlink($cerficate);
-        }
+        File::delete($cerficate);
 
         $notry = public_path().$labourDetail->NotryAttach;
-        if (File::exists($notry)) {
-            unlink($notry);
-        }
+        File::delete($notry);
 
         $labourPhoto = public_path().$labourDetail->LabourPhotoAttach;
-        if (File::exists($labourPhoto)) {
-            unlink($labourPhoto);
-        }
+        File::delete($labourPhoto);
 
         $appointed_letter = public_path().$labourDetail->MICPermitAttach;
-        if (File::exists($appointed_letter) && $labourDetail->MICPermitAttach != null) {
-            unlink($appointed_letter);
-        }
+        File::delete($appointed_letter);
 
         $resigned_letter = public_path().$labourDetail->CompanyResignAttach;
-        if (File::exists($resigned_letter) && $labourDetail->CompanyResignAttach != null) {
-            unlink($resigned_letter);
-        }
+        File::delete($resigned_letter);
 
         DB::table('education')->where('labourDetail_id', '=', $id)->delete();
         DB::table('application_detail_labours')->where('id', '=', $id)->delete();
@@ -1360,12 +1336,8 @@ class HomeController extends Controller
             foreach ($invoices as $val) {
                 $file = public_path().$val->InvoiceAttach;
                 $contract = public_path().$val->SaleContractAttach;
-                if (File::exists($file)) {
-                    unlink($file);
-                }
-                if (File::exists($contract)) {
-                    unlink($contract);
-                }
+                File::delete($file);
+                File::delete($contract);
 
                 $attach = $request->file('invoice'.$val->id.'');
                 $upload_path = public_path().'/item_attach/';
@@ -1391,9 +1363,7 @@ class HomeController extends Controller
             }
             foreach ($micLetters as $att) {
                 $file = public_path().$att->LetterAttach;
-                if (File::exists($file)) {
-                    unlink($file);
-                }
+                File::delete($file);
 
                 $attach = $request->file('letter'.$att->id.'');
                 $upload_path = public_path().'/item_attach/';
@@ -1411,9 +1381,7 @@ class HomeController extends Controller
             }
             foreach ($item_attaches as $att) {
                 $file = public_path().$att->path;
-                if (File::exists($file)) {
-                    unlink($file);
-                }
+                File::delete($file);
 
                 $attach = $request->file('attach'.$att->id.'');
                 $upload_path = public_path().'/item_attach/';
@@ -1627,9 +1595,7 @@ class HomeController extends Controller
         // invoice
         foreach ($invoices as $val) {
             $file = public_path().$val->InvoiceAttach;
-            if (File::exists($file)) {
-                unlink($file);
-            }
+            File::delete($file);
 
             $attach = $request->file('invoice'.$val->id.'');
             $upload_path = public_path().'/item_attach/';
@@ -1647,9 +1613,7 @@ class HomeController extends Controller
         }
         foreach ($micLetters as $att) {
             $file = public_path().$att->LetterAttach;
-            if (File::exists($file)) {
-                unlink($file);
-            }
+            File::delete($file);
 
             $attach = $request->file('letter'.$att->id.'');
             $upload_path = public_path().'/item_attach/';
@@ -1668,9 +1632,7 @@ class HomeController extends Controller
         foreach ($item_attaches as $att) {
             // delete existing file
             $file = public_path().$att->path;
-            if (File::exists($file)) {
-                unlink($file);
-            }
+            File::delete($file);
 
             $attach = $request->file('attach'.$att->id.'');
             $upload_path = public_path().'/item_attach/';

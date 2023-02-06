@@ -76,7 +76,7 @@ use App\Models\Township;
 use App\Models\TypeofBusinessAmendHistory;
 use App\Traits\AppHeadTrait;
 use Auth;
-use File;
+use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
@@ -346,9 +346,7 @@ class AmendmentController extends Controller
             if ($request->file('CVAttach')) {
                 $CVLetter = $request->file('CVAttach');
                 $filePath1 = public_path().$saleRatioAmend->CVAttach;
-                if (File::exists($filePath1)) {
-                    unlink($filePath1);
-                }
+                File::delete($filePath1);
                 $CVLetter = $this->storeAttachments($CVLetter);
                 $coverLetterFileSize = $CVLetter->fileSize;
                 $att1 = $CVLetter->attachPath;
@@ -362,9 +360,7 @@ class AmendmentController extends Controller
             if ($request->file('bod')) {
                 $BOD = $request->file('bod');
                 $filePath2 = public_path().$saleRatioAmend->BODAttach;
-                if (File::exists($filePath2)) {
-                    unlink($filePath2);
-                }
+                File::delete($filePath2);
                 $BOD = $this->storeAttachments($BOD);
                 $BODFileSize = $BOD->fileSize;
                 $att2 = $BOD->attachPath;
@@ -379,9 +375,7 @@ class AmendmentController extends Controller
             if ($request->file('foreignInvestAtt')) {
                 $Invest = $request->file('foreignInvestAtt');
                 $filePath3 = public_path().$saleRatioAmend->CapitalBroughtAtt;
-                if (File::exists($filePath3)) {
-                    unlink($filePath3);
-                }
+                File::delete($filePath3);
                 $Invest = $this->storeAttachments($Invest);
                 $foreignInvestFileSize = $Invest->fileSize;
                 $att3 = $Invest->attachPath;
@@ -4233,9 +4227,7 @@ class AmendmentController extends Controller
     {
         foreach ($attaches as $att) {
             $file = public_path().$att->path;
-            if (File::exists($file)) {
-                unlink($file);
-            }
+            File::delete($file);
 
             $attach = $request->file('attach'.$att->id);
             $attach = $this->storeAttachments($attach);
