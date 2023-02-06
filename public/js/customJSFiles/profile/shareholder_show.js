@@ -149,21 +149,21 @@ $(document).ready(function () {
                                 <fieldset class="form-group totalForm">
                                     <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="en">In
                                             Cash</span></label>
-                                    <input id="shareincash" class="form-control" value="${response.shareholder.incash}" readonly>
+                                    <input id="shareincash" class="form-control" value="${response.shareholder.incash}" disabled>
                                 </fieldset>
                             </div>
                             <div class="col-4 mt-3">
                                 <fieldset class="form-group totalForm">
                                     <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="en">In
                                             Kind</span></label>
-                                    <input id="shareinkind" class="form-control" value="${response.shareholder.inkind}" readonly>
+                                    <input id="shareinkind" class="form-control" value="${response.shareholder.inkind}" disabled>
                                 </fieldset>
                             </div>
                             <div class="col-4 mt-3">
                                 <fieldset class="form-group totalForm">
                                     <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
                                             class="en">Loan</span></label>
-                                    <input id="shareloan" class="form-control" value="${response.shareholder.loan}" readonly>
+                                    <input id="shareloan" class="form-control" value="${response.shareholder.loan}" disabled>
                                 </fieldset>
                             </div>
                     </div>
@@ -172,7 +172,7 @@ $(document).ready(function () {
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
                                         class="en">Total Currency</span></label>
-                                <input id="shareckltotal" class="form-control total" value="${response.shareholder.ckltotal}" readonly>
+                                <input id="shareckltotal" class="form-control total" value="${response.shareholder.ckltotal}" disabled>
                             </fieldset>
                         </div>
                         <div class="col-4 mt-2">
@@ -186,7 +186,7 @@ $(document).ready(function () {
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
                                         class="en">Total %</span></label>
-                                <input id="sharetotalpercent" readonly value="${response.shareholder.totalpercent}" class="form-control">
+                                <input id="sharetotalpercent" disabled value="${response.shareholder.totalpercent}" class="form-control">
                             </fieldset>
                         </div>
                     </div>`
@@ -196,6 +196,7 @@ $(document).ready(function () {
                     $(".second_shareHolder").html(second_shareHolder);
                     $(".third_shareHolder").html(third_shareHolder);
                     $(".ifshare").html(ifshare);
+                    $('#shareholderDetail').modal('show')
                 }
             },
         });

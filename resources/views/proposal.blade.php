@@ -941,7 +941,7 @@
                 dt.setMonth(dt.getMonth() + noOfmonths);
                 dt.setDate(dt.getDate() + day);
                 dt.setDate(dt.getDate() - 1);
-                
+
                 var con_endDate = dt.toISOString().split('T')[0];
                 $('#conEndDate').val(con_endDate);
             }else{
@@ -996,6 +996,7 @@
     <script src="{{ asset('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/shareholder.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
