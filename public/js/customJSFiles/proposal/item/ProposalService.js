@@ -52,6 +52,7 @@ $(document).ready(function () {
         $("#errorService").empty();
         $("#errorService").removeClass("alert alert-danger");
         $("#serviceinfoselect").val("").trigger("change");
+        $(".Remark").val("");
         modal.find("#s_title_mm").text("ပြည်တွင်းဝန်ဆောင်မှုအသစ်ထည့်မည်");
         modal.find("#s_title_eng").text("Add new local service");
         modal.find("#s_label_mm").text("ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအမည်");
@@ -410,15 +411,11 @@ $(function () {
     });
 
     $form.find(".update").click(function () {
-        form.reportValidity();
-        if (!form.checkValidity()) return;
-        update($form.serialize(), this);
+        form.reportValidity() && update($form.serialize(), this);
     });
 
     $form.find(".save").click(function () {
-        form.reportValidity();
-        if (!form.checkValidity()) return;
-        save($form.serialize(), this);
+        form.reportValidity() && save($form.serialize(), this);
     });
 
     $.ajaxSetup({
@@ -435,6 +432,7 @@ $(function () {
             url: route("actual_services.create"),
             success(res) {
                 $modal.modal("hide");
+                alert('Service Created Successfully!');
                 renderServicesFn();
             },
             error(res) {
@@ -462,6 +460,7 @@ $(function () {
             url: route("actual_services.update", { id: ele.value }),
             success(res) {
                 $modal.modal("hide");
+                alert('Service Updated Successfully!');
                 renderServicesFn();
             },
             error(res) {

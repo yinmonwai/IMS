@@ -446,6 +446,7 @@ $(function () {
             url: route("actual_products.create"),
             success(res) {
                 $modal.modal("hide");
+                alert('Product Created Successfully!');
                 renderProductsFn();
             },
             error(res) {
@@ -473,6 +474,7 @@ $(function () {
             url: route("actual_products.update", { id: ele.value }),
             success(res) {
                 $modal.modal("hide");
+                alert('Product Updated Successfully!');
                 renderProductsFn();
             },
             error(res) {
