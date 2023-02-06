@@ -357,9 +357,9 @@ $(document).ready(function () {
                             }`
                             console.log(val.type);
                             if (val.type == "0") {
-                                row += `<td>မူလ</td>`;
+                                row += `<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>`;
                             }else if (val.type == "1") {
-                                row += `<td>ထပ်တိုး</td>`;
+                                row += `<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>`;
                             }else{
                                 row += `<td>-</td>`;
                             }

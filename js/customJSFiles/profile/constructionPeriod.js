@@ -18,13 +18,13 @@ $(document).ready(function () {
                     $.each(response.constructionPeriod, function (key, item) {
                         constructionTable += `<tr>`;
                         if (item.ApplyTimes == "0") {
-                            constructionTable += `<td>မူလ</td>`;
+                            constructionTable += `<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>`;
                         } else if (item.ApplyTimes == "1") {
-                            constructionTable += `<td>ပထမအကြိမ်</td>`;
+                            constructionTable += `<td><span class="mm">ပထမအကြိမ်</span><span class="en">First Time Extenstion</span></td>`;
                         } else if (item.ApplyTimes == "2") {
-                            constructionTable += `<td>ဒုတိယအကြိမ်</td>`;
+                            constructionTable += `<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en">Second Times Extenstion</span></td>`;
                         } else if (item.ApplyTimes == "3") {
-                            constructionTable += `<td>ထပ်တိုး</td>`;
+                            constructionTable += `<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>`;
                         }
                         constructionTable += `<td>${item.construction_date_from}</td>
 													<td>${item.construction_date_to}</td>`;
