@@ -1735,7 +1735,7 @@ class ProfileController extends Controller
                     Rule::when(
                         fn ($input) => $input->information != 3,
                         Rule::unique(ProposalLandLease::class, 'information')
-                            ->where('profile_id', Auth::user()->profile->id)
+                            ->where('proposal_land_id', request('proposal_land_id'))
                     ),
                 ],
             ],
@@ -1802,7 +1802,7 @@ class ProfileController extends Controller
                     return;
                 }
                 $count = ProposalLandArea::where('information', $value)
-                    ->where('profile_id', Auth::user()->profile->id)->count();
+                    ->where('proposal_land_id', request('proposal_land_id'))->count();
                 if ($count) {
                     $fail('Duplicating ApplyTimes.');
                 }
