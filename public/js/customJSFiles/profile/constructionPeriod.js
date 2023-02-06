@@ -28,17 +28,7 @@ $(document).ready(function () {
                         }
                         constructionTable += `<td>${item.construction_date_from}</td>
 													<td>${item.construction_date_to}</td>`;
-                        const date = [];
-                        if (item.ConstructionYear)
-                            date.push(item.ConstructionYear + " နှစ်");
-                        if (item.ConstructionMonth)
-                            date.push(item.ConstructionMonth + " လ");
-                        if (item.ConstructionDay)
-                            date.push(item.ConstructionDay + " ရက်");
-
-                        var formatted = date.join("၊ ");
-                        constructionTable += `<td>${formatted}</td>`;
-
+                        constructionTable += `<td>${formatPeriod(item.ConstructionYear,item.ConstructionMonth,item.ConstructionDay)}</td>`;
                         if (profileStatus != 2) {
                             constructionTable += `<td><button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>`;

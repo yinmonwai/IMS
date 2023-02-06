@@ -93,12 +93,6 @@ $(document).ready(function () {
                     $("#invPeriodTable").html("");
 
                     $.each(res.data, function (key, val) {
-                        const date = [];
-                        if (val.InvYear) date.push(val.InvYear + " နှစ်");
-                        if (val.InvMonth) date.push(val.InvMonth + " လ");
-                        if (val.InvDay) date.push(val.InvDay + " ရက်");
-
-                        var period = date.join("၊ ");
                         let perData =
                             "<tr>\
 					<td>" +
@@ -108,7 +102,7 @@ $(document).ready(function () {
                             val.InvestmentEndDate +
                             "</td>\
 					<td>" +
-                            period +
+                    formatPeriod(val.InvYear,val.InvMonth,val.InvDay) +
                             "</td>";
                         if (profileStatus != 2) {
                             perData +=
