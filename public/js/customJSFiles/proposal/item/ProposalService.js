@@ -30,6 +30,7 @@ $(document).ready(function () {
         $("#errorService").empty();
         $("#errorService").removeClass("alert alert-danger");
         $("#serviceinfoselect").val("").trigger("change");
+        $('.Remark').val("");
         modal.find("#s_title_mm").text("ပြည်ပဝန်ဆောင်မှုအသစ်ထည့်မည်");
         modal.find("#s_title_eng").text("Add new foreign service");
         modal.find("#s_label_mm").text("ပြည်ပဝန်ဆောင်မှုအမျိုးအမည်");
