@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <script type="text/javascript" src="{{ asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js" integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
@@ -343,22 +343,22 @@
                 if (Request::route()->getName() === 'machineForm6.print') {
                     $item1 = $machineItems;
                     $item2 = $buildingItems;
-                
+
                     $item1Tax = $machineItemTax;
                     $item2Tax = $buildingItemTax;
-                
+
                     $thead1 = 'ပြည်ပမှတင်သွင်းမည့် စက်ပစ္စည်း/လုပ်ငန်းသုံး ပစ္စည်းစာရင်း';
                     $thead2 = 'ပြည်ပမှတင်သွင်းမည့် ဆောက်လုပ်ရေးသုံး ပစ္စည်းစာရင်း';
-                
+
                     $des = 'ပြည်ပမှ အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းမည့် စက်ပစ္စည်း၊ လုပ်ငန်းသုံးပစ္စည်း၊ ဆောက်လုပ်ရေးသုံးပစ္စည်း စာရင်း';
                     $desTax = 'ပြည်ပမှ အခွန်ပေးဆောင်၍ တင်သွင်းမည့် စက်ပစ္စည်း၊ လုပ်ငန်းသုံးပစ္စည်း၊ ဆောက်လုပ်ရေးသုံးပစ္စည်း စာရင်း';
                 } else {
                     $item1 = $raws;
-                
+
                     $item1Tax = $rawTax;
-                
+
                     $thead1 = 'ကုန်ကြမ်းပစ္စည်း စာရင်း';
-                
+
                     $des = 'ပြည်ပမှ အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်း စာရင်း';
                     $desTax = 'ပြည်ပမှ အခွန်ပေးဆောင်၍ တင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်း စာရင်း';
                 }
@@ -389,7 +389,7 @@
                     $i = 1;
                     $total = 0;
                     $total_all = 0;
-                    
+
                 @endphp
                 @foreach ($item1 as $val)
                     @php

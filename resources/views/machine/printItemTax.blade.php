@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <script type="text/javascript" src="{{ asset('https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.3/jquery.min.js" integrity="sha512-STof4xm1wgkfm7heWqFJVn58Hm3EtS31XFaagaa8VMReCXAkQnJZ+jEy8PCC/iT18dFy95WcExNHFTqLyp72eQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     </script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
@@ -310,9 +310,9 @@
             @php
                 if (Request::route()->getName() === 'annualRawTax.print') {
                     $item1 = $raws;
-                
+
                     $thead1 = 'ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်း စာရင်း';
-                
+
                     $desTax = 'ပြည်ပမှ အခွန်ပေးဆောင်၍ တင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်း စာရင်း';
                 }
             @endphp
@@ -341,7 +341,7 @@
                     $i = 1;
                     $total = 0;
                     $total_all = 0;
-                    
+
                 @endphp
                 @foreach ($item1 as $val)
                     @php
