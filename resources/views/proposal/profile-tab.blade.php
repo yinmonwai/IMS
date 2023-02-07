@@ -520,7 +520,7 @@
                             <fieldset class="form-group">
                                 <label>
                                     <span class="mm">ဖုန်း</span>
-                                    <span class="en">Phone/span>
+                                    <span class="en">Phone</span>
                                 </label>
                                 <input id="ultimateGovPhone" class="form-control" name="ultimate_gov_phone"
                                     value="{{ $profile->ultimate_gov_phone }}"
@@ -724,7 +724,7 @@
                             <fieldset class="form-group">
                                 <label>
                                     <span class="mm">ဖုန်း</span>
-                                    <span class="en">Phone/span>
+                                    <span class="en">Phone</span>
                                 </label>
                                 <input id="parentGovPhone" class="form-control" name="parent_gov_phone"
                                     value="{{ $profile->parent_gov_phone }}"
