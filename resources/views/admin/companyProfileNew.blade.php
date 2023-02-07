@@ -359,7 +359,7 @@
                     <div class="col-6">
                         <fieldset class="form-group">
                             <label>ရင်းနှီးမြှုပ်နံမှုပုံစံ</label>
-                            <select name="comFormOfInvest" class="form-control comFormOfInvest" disabled>
+                            <select name="comFormOfInvest" id="comFormOfInvest" class="form-control comFormOfInvest" disabled>
                                 <option value="">Select</option>
                                 @foreach ($formOfInvest as $result)
                                     <option value="{{ $result->id }}"
@@ -6003,9 +6003,9 @@
     </script>
     <script>
         $(document).ready(function() {
-            let investmentFormValueO = $('#investmentForm').val()
-            console.log(investmentFormValueO);
-            if (investmentFormValueO == 8 || investmentFormValueO == 7) {
+            let investmentFormValueO = $('#comFormOfInvest').val()
+            // console.log(investmentFormValueO);
+            if (investmentFormValueO == 3 || investmentFormValueO == 4) {
                 $("#RomcDiv").show(500);
                 $("#RofiDiv").show(500);
             } else {
@@ -6025,25 +6025,29 @@
                 $(".romcInput").val(total - foreign);
             });
 
-            $('#investmentForm').on('change', function() {
-                let investmentFormValue = $('#investmentForm').val()
-                if (investmentFormValue == 4) {
+            $('#comFormOfInvest').on('change', function() {
+                $('.romcInput').val('');
+                $('.rofiInput').val('');
+                let investmentFormValue = $('#comFormOfInvest').val()
+                console.log(investmentFormValue);
+
+                if (investmentFormValue == 1) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 6) {
+                if (investmentFormValue == 2) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 'null') {
+                if (investmentFormValue == 0) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
                 }
-                if (investmentFormValue == 7) {
+                if (investmentFormValue == 3) {
                     $("#RomcDiv").show(500);
                     $("#RofiDiv").show(500);
                 }
-                if (investmentFormValue == 8) {
+                if (investmentFormValue == 4) {
                     $("#RomcDiv").show(500);
                     $("#RofiDiv").show(500);
                 }
