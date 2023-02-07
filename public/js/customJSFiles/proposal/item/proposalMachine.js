@@ -384,7 +384,7 @@ $(document).ready(function () {
     <td>${val.UnitPrice} $</td>
     <td>${val.TotalPrice} $</td>
     <td>${country}</td>
-    <td>${val.machinetype}</td>
+    <td><span class="en">${val.machinetype}</span><span class="mm">${val.machinetypemm}</span></td>
     <td>${val.ImportQty}</td>
     <td>${val.ImportAmount} $</td>
     <td>${action}</td>

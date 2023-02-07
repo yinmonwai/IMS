@@ -360,7 +360,7 @@ class ProposalController extends Controller
             ->leftjoin('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'am.firstHsCode_id')
             ->leftjoin('item_types', 'item_types.id', '=', 'am.itemType_id')
             ->leftjoin('machine_types', 'machine_types.id', '=', 'am.machineType_id')
-            ->select('am.*', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'machine_types.name as machinetype')
+            ->select('am.*', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'machine_types.name as machinetype', 'machine_types.name_mm as machinetypemm')
             ->where('user_id', Auth::user()->id)
             ->get();
 
