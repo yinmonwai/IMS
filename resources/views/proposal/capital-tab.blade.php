@@ -642,12 +642,12 @@
             <table class="table table-bordered text-center">
                 <thead>
                     <tr>
-                        <th>လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</th>
-                        <th>လွှဲပြောင်းခဲ့သည့် ပမာဏ</th>
-                        <th>ငွေအမျိုးအစား</th>
-                        <th>လွှဲပြောင်းလက်ခံသူ အမည်</th>
-                        <th>လွှဲပြောင်းလက်ခံသည့် နိုင်ငံ</th>
-                        <th>လုပ်ဆောင်ချက်</th>
+                        <th><span class="mm">လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</span><span class="en">Fiscal year transferred</span></th>
+                        <th><span class="mm">လွှဲပြောင်းခဲ့သည့် ပမာဏ</span><span class="en">Amount transferred</span></th>
+                        <th><span class="mm">ငွေအမျိုးအစား</span><span class="en">Currency type</span></th>
+                        <th><span class="mm">လွှဲပြောင်းလက်ခံသူ အမည်</span><span class="en">Name of transferee</span></th>
+                        <th><span class="mm">လွှဲပြောင်းလက်ခံသည့် နိုင်ငံ</span><span class="en">Transfer receiving country</span></th>
+                        <th><span class="mm">လုပ်ဆောင်ချက်</span><span class="en">Action</span></th>
                     </tr>
                 </thead>
                 <tbody id="tranferBody">

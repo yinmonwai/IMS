@@ -69,7 +69,7 @@
                                 class="form-control mt-2" name="workPermit">
                                 <option value="">Choose</option>
                                 @foreach ($work_permit_durations as $duration)
-                                    <option value="{{ $duration->id }}">{{ $duration->duration }}</option>
+                                    <option data-lang_en="{{ $duration->duration }}" data-lang_mm="{{ $duration->duration_mm }}"  value="{{ $duration->id }}">{{ $duration->duration }}</option>
                                 @endforeach
                             </select>
                         </div>

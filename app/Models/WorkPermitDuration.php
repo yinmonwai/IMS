@@ -11,5 +11,6 @@ class WorkPermitDuration extends Model
 
     protected $fillable = [
         'duration',
+        'duration_mm',
     ];
 }
