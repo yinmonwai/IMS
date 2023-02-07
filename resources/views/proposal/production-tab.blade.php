@@ -57,7 +57,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
                                 <th colspan="54" style="text-align:left"><span class="en">Foreign
-                                        Product list</span><span
+                                        Product list(Foreign Export)</span><span
                                         class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span></th>
                             </tr>
                             <tr>
@@ -208,8 +208,7 @@
                         width="100%">
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
-                                <th colspan="54" style="text-align:left;"><span class="en">Foreign
-                                        Product List</span><span class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span>
+                                <th colspan="54" style="text-align:left;"><span class="en">Exported products(Foreign)</span><span class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span>
                                 </th>
                             </tr>
                             <tr>
@@ -255,7 +254,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
                                 <th colspan="54" style="text-align:left;"><span class="en">Local
-                                        Products</span><span
+                                        Products(Local Sell)</span><span
                                         class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span>
                                 </th>
                             </tr>

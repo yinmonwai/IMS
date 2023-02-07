@@ -105,8 +105,8 @@
                                 class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="en">Tax
                                 incentive or Tax</span></label>
                         <select class="form-control isTaxExempt" name="isTaxExempt">
-                            <option class="isTaxExempt1" value="1">အခွန်ကင်းလွတ်</option>
-                            <option class="isTaxExempt2" value="0">အခွန်ပေးဆောင်</option>
+                            <option data-lang_en="Tax incentive" data-lang_mm="အခွန်ကင်းလွတ်" class="isTaxExempt1" value="1">Tax incentive</option>
+                            <option data-lang_en="Tax" data-lang_mm="အခွန်ပေးဆောင်" class="isTaxExempt2" value="0">Tax</option>
                         </select>
                     </div>
                     <div id="exportCtryContainer" class="col-md-6">

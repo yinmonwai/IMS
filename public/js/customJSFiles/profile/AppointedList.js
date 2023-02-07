@@ -176,7 +176,8 @@ $(document).ready(function () {
                                                 <div class="col-6">
                                                     <div class="row">
                                                         <div class="col-md-9">
-                                                            <label for="">MIC မှ ခန့်အပ်စာ</label>
+                                                            <label for=""><span class="en">Appointed Letter (MIC Permit)
+                                                            </span><span class="mm"> MIC မှ ခန့်အပ်စာ </span></label>
                                                         </div>
                                                         <div class="col-md-3">
                                                             <a href="${item.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>
@@ -186,7 +187,8 @@ $(document).ready(function () {
                                                 <div class="col-6">
                                                     <div class="row">
                                                         <div class="col-md-9">
-                                                            <label for="">ဝန်ထမ်းဓာတ်ပုံ</label>
+                                                            <label for=""><span class="en"> Labour's Photo </span><span
+                                                            class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
                                                         </div>
                                                         <div class="col-md-3">
                                                             <a href="${item.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>
@@ -198,7 +200,7 @@ $(document).ready(function () {
                                                 <div class="col-6">
                                                     <div class="row">
                                                         <div class="col-md-9">
-                                                            <label for="">နိုင်ငံကူးလက်မှတ် မိတ္တူ </label>
+                                                            <label for=""><span class="en"> Passport Copy </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ </span></label>
                                                         </div>
                                                         <div class="col-md-3">
                                                             <a href="${item.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>
@@ -208,7 +210,8 @@ $(document).ready(function () {
                                                 <div class="col-6">
                                                     <div class="row">
                                                         <div class="col-md-9">
-                                                            <label for="">ကတိဝန်ခံချက်</label>
+                                                            <label for=""><span class="en">Pledge of
+                                                            Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
                                                         </div>
                                                         <div class="col-md-3">
                                                             <a href="${item.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>
