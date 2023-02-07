@@ -28,8 +28,8 @@
                     <fieldset class="form-group">
                         <label><span class="mm">တိုင်းတာပုံယူနစ်</span><span class="en">Unit</span></label>
                         <select class="form-control form-select buildingUnit">
-                            <option value="feet">စတုရန်းပေ</option>
-                            <option value="meter">စတုရန်းမီတာ</option>
+                            <option data-lang_en="Square Feet" data-lang_mm="စတုရန်းပေ" value="feet">Square Feet</option>
+                                <option data-lang_en="Square Meter" data-lang_mm="စတုရန်းမီတာ" value="meter">Square Meter</option>
                         </select>
                     </fieldset>
                 </div>

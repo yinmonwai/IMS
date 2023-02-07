@@ -433,7 +433,7 @@
                     <label class="form-check-label" for="otherNo">No</label>
                 </div><br>
                 <div id="otherRental" class="d-none">
-                    <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
+                    <label class="mb-2"><span class="mm">အခြားငှားရမ်းပစ္စည်း</span><span class="en">Other Rental Item</span></label>
                     <textarea id="others" name="otherRental" class="form-control"></textarea>
                     <input id="land_land_id" type="hidden" name="land_land_id" class="land_id" value="">
                 </div>
