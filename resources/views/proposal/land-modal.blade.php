@@ -213,7 +213,8 @@
                             <select id="regionLandSelect" name="landRegion" class="form-control abc" data-val="1">
                                 <option value>Select Region/State</option>
                                 @foreach ($region as $result)
-                                    <option value="{{ $result->id }}">
+                                    <option data-lang_en="{{ $result->RegionName }}"
+                                        data-lang_mm="{{ $result->RegionNameMM }}" value="{{ $result->id }}">
                                         {{ $result->RegionName }}</option>
                                 @endforeach
                             </select>
@@ -225,9 +226,6 @@
                                 </span></label>
                             <select id="districtLandSelect" disabled name="landDistrict" class="form-control">
                                 <option value>Select District</option>
-                                {{-- @foreach ($district as $result)
-                <option value="{{$result->id}}">{{$result->DistrictName}}</option>
-                @endforeach --}}
                             </select>
                         </fieldset>
                     </div>
@@ -236,9 +234,6 @@
                             <label><span class="mm">မြို့နယ်</span><span class="en">Township</span></label>
                             <select id="townshipLandSelect" disabled name="landTownship" class="form-control">
                                 <option value>Select Township</option>
-                                {{-- @foreach ($township as $result)
-                <option value="{{$result->id}}">{{$result->TownshipName}}</option>
-                @endforeach --}}
                             </select>
                         </fieldset>
                     </div>
@@ -294,7 +289,8 @@
                             <select name="businessRegion" class="form-control businessRegion mt-2">
                                 <option value="">Select</option>
                                 @foreach ($region as $result)
-                                    <option value="{{ $result->id }}">
+                                    <option data-lang_en="{{ $result->RegionName }}"
+                                        data-lang_mm="{{ $result->RegionNameMM }}" value="{{ $result->id }}">
                                         {{ $result->RegionName }}</option>
                                 @endforeach
                             </select>
@@ -433,7 +429,8 @@
                     <label class="form-check-label" for="otherNo">No</label>
                 </div><br>
                 <div id="otherRental" class="d-none">
-                    <label class="mb-2"><span class="mm">အခြားငှားရမ်းပစ္စည်း</span><span class="en">Other Rental Item</span></label>
+                    <label class="mb-2"><span class="mm">အခြားငှားရမ်းပစ္စည်း</span><span class="en">Other
+                            Rental Item</span></label>
                     <textarea id="others" name="otherRental" class="form-control"></textarea>
                     <input id="land_land_id" type="hidden" name="land_land_id" class="land_id" value="">
                 </div>

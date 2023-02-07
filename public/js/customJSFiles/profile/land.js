@@ -211,7 +211,7 @@ $(document).ready(function () {
                     .append(
                         res.map(
                             (v) =>
-                                `<option value=${v.id}>${v.DistrictName}</option>`
+                                `<option data-lang_en="${v.DistrictName}" data-lang_mm="${v.DistrictNameMM}" value=${v.id}>${v.DistrictName}</option>`
                         )
                     )
                     .delay(200)
@@ -219,6 +219,7 @@ $(document).ready(function () {
                 const value = select.prop("_value");
                 select.prop("_value", null);
                 value != null && select.val(value).trigger("change");
+                changeLang();
             },
         });
     });
@@ -253,12 +254,17 @@ $(document).ready(function () {
                                     v.subtownships_count
                                         ? " data-subtownship"
                                         : ""
-                                }>${v.TownshipName}</option>`
+                                } data-lang_en="${
+                                    v.TownshipNameEN
+                                }" data-lang_mm="${v.TownshipName}">${
+                                    v.TownshipName
+                                }</option>`
                         )
                     );
                 const value = select.prop("_value");
                 select.prop("_value", null);
                 value != null && select.val(value).trigger("change");
+                changeLang();
             },
         });
     });
@@ -284,7 +290,7 @@ $(document).ready(function () {
             .append(
                 res.map(
                     (v) =>
-                        `<option value="${v.id}">${v.subtownship_name}</option>`
+                        `<option data-lang_en="${v.subtownship_name}" data-lang_mm="${v.subtownship_name_mm}" value="${v.id}">${v.subtownship_name}</option>`
                 )
             )
             .prop("disabled", false);
@@ -292,6 +298,7 @@ $(document).ready(function () {
         const value = select.prop("_value");
         select.prop("_value", null);
         value != null && select.val(value);
+        changeLang();
     });
 
     let shouldPrevent;
@@ -540,19 +547,19 @@ $(document).ready(function () {
                         });
                         $(".businessZone").removeAttr("disabled");
                         $(".businessZone").html(businessZone);
-                        changeLang()
                         const value = self.businessZone._value;
                         delete self.businessZone._value;
                         value != null && (self.businessZone.value = value);
                     } else {
-                        businessZone = `<option value=""> ဇုန်မရှိသေးပါ</option>`;
+                        businessZone = `<option data-lang_en="No Zone" data-lang_mm="ဇုန်မရှိသေးပါ" value="">No Zone</option>`;
                         $(".businessZone").html(businessZone);
                         $(".businessZone").attr("disabled", "true");
                     }
+                    changeLang();
                 },
             });
         } else {
-            businessZone = `<option value=""> </option>`;
+            businessZone = `<option value=""></option>`;
             $(".businessZone").html(businessZone);
             $(".businessZone").attr("disabled", "true");
         }
