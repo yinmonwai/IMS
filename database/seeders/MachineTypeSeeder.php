@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\MachineType;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Seeder;
 
 class MachineTypeSeeder extends Seeder
@@ -14,16 +15,20 @@ class MachineTypeSeeder extends Seeder
      */
     public function run()
     {
+        DB::table('machine_types')->truncate();
         MachineType::create([
-            'name' => 'စက်ပစ္စည်း',
+            'name_mm' => 'စက်ပစ္စည်း',
+            'name' => 'Machinery equipment'
         ]);
 
         MachineType::create([
-            'name' => 'လုပ်ငန်းသုံးပစ္စည်း',
+            'name_mm' => 'လုပ်ငန်းသုံးပစ္စည်း',
+            'name' => 'Business equipment',
         ]);
 
         MachineType::create([
-            'name' => 'ဆောက်လုပ်ရေးသုံးပစ္စည်း',
+            'name_mm' => 'ဆောက်လုပ်ရေးသုံးပစ္စည်း',
+            'name' => 'Construction material',
         ]);
     }
 }

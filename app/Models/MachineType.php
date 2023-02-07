@@ -11,5 +11,6 @@ class MachineType extends Model
 
     protected $fillable = [
         'name',
+        'name_mm',
     ];
 }

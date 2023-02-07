@@ -28,7 +28,7 @@
     </button>
     @foreach ($machine_types as $type)
         <section class="mt-3">
-            <h5 class="text-center">{{ $type->name }}</h5>
+            <h5 class="text-center"><span class="en">{{ $type->name }}</span><span class="mm">{{ $type->name_mm }}</span></h5>
             @include('proposal.machine-table', [
                 'id' => 'exempt-machine-' . $type->id,
                 'class' => 'exempted',
