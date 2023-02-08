@@ -1734,10 +1734,10 @@
                                                     <span class="en">Total Value</span>
                                                 </td>
                                                 <td class="d-flex">
-                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanLocal + $profile->capital?->cashLocal }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanLocal + $profile->capital?->cashLocal }}" disabled>
                                                 </td>
                                                 <td>
-                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanForeign + $profile->capital?->cashForeign }}" readonly>
+                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanForeign + $profile->capital?->cashForeign }}" disabled>
                                                 </td>
                                             </tr>
                                         </tbody>
