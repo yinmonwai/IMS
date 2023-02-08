@@ -2083,7 +2083,7 @@
                                 </div>
                             </div>
                             <div id="transferDiv" class="mt-2 {{ $transfer != 0 ? '' : 'd-none' }}">
-                                <table class="table table-bordered">
+                                <table class="table table-bordered text-center">
                                     <thead>
                                         <tr>
                                             <th>လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</th>
