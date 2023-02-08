@@ -13,23 +13,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
-        //$this->call(RankSeeder::class);
-        //$this->call(AdminSeeder::class);
-        //$this->call(StatusSeeder::class);
-
         $this->call([
-            // ItemTypeSeeder::class,
-            // ImportTypeSeeder::class,
-            // MachineTypeSeeder::class,
-            // ApprovedProposalMachinesSeeder::class,
-            // HsCodeSeeder::class,
-            // AttachDescriptionSeeder::class,
-            // RawTypeSeeder::class,
-            // ApprovedProposalRawSeeder::class,
-            //HsCodeSeeder::class,
-            //FirstHsCodeGpSeeder::class,
-            //SecHsCodeGpSeeder::class,
+            Fresh::class,
+            MachineTypeSeeder::class,
+            HsCodeSeeder::class,
+            RegionSeeder::class,
+            WorkPermitDurationSeeder::class,
         ]);
     }
 }
