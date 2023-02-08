@@ -2356,7 +2356,7 @@
                                                     <div class="col-3">
                                                         <fieldset class="form-group">
                                                             <label>ပြည်နယ်/ တိုင်းဒေသကြီး</label>
-                                                            <select name="landRegion" class="form-control abc"
+                                                            <select name="landRegion" class="form-control mt-2 abc"
                                                                 id="regionLandSelect" data-val="1" disabled>
                                                                 <option value="">Select</option>
                                                                 @foreach ($region as $result)
@@ -2371,7 +2371,7 @@
                                                     <div class="col-3">
                                                         <fieldset class="form-group">
                                                             <label>ခရိုင်</label>
-                                                            <select disabled name="landDistrict" class="form-control"
+                                                            <select disabled name="landDistrict" class="form-control mt-2"
                                                                 id="districtLandSelect" disabled>
                                                                 <option value="">Select</option>
                                                                 @foreach ($district as $result)
@@ -2386,7 +2386,7 @@
                                                     <div class="col-3">
                                                         <fieldset class="form-group">
                                                             <label>မြို့နယ်</label>
-                                                            <select disabled name="landTownship" class="form-control"
+                                                            <select disabled name="landTownship" class="form-control mt-2"
                                                                 id="townshipLandSelect" disabled>
                                                                 <option value="">Select</option>
                                                                 @foreach ($township as $result)
@@ -2398,6 +2398,16 @@
                                                             </select>
                                                         </fieldset>
                                                     </div>
+                                                    @isset($land->subtownship_id)
+                                                        <div class="col-3" id="subtownshipWrapper">
+                                                            <fieldset class="form-group">
+                                                                <label><span class="mm">မြို့နယ်ခွဲ</span><span
+                                                                        class="en">Subtownship</span></label>
+                                                                <input value="{{ $land->subtownship->subtownship_name }}" disabled name="landSubtownship" class="form-control mt-2 en"/>
+                                                                <input value="{{ $land->subtownship->subtownship_name_mm }}" disabled name="landSubtownship" class="form-control mt-2 mm"/>
+                                                            </fieldset>
+                                                        </div>
+                                                    @endisset
                                                     <div class="col-3 ">
                                                         <fieldset class="form-group">
                                                             <label>ရပ်ကွက်</label>
