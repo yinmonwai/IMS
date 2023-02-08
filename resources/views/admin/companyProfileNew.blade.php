@@ -2545,12 +2545,8 @@
                                                                                                 @endswitch
                                                                                                 <td>{{ $landArea->landAreaAcres }}
                                                                                                 </td>
-                                                                                                @foreach ($landTypes as $landType)
-                                                                                                    @if ($landArea->landType == $landType->id)
-                                                                                                        <td>{{ $landType->nameMM }}
-                                                                                                        </td>
-                                                                                                    @endif
-                                                                                                @endforeach
+                                                                                                <td>{{ $landArea->landType }}
+                                                                                                </td>
                                                                                                 <td>{{ $landArea->leasePriceOneYear ? $landArea->leasePriceOneYear : $landArea->leasePriceOneMonth }}
                                                                                                 </td>
                                                                                                 <td>{{ $landArea->paymentType == 1 ? 'Per Year' : 'Per Month' }}
@@ -2574,9 +2570,8 @@
                                                             <fieldset class="form-group">
                                                                 <label>ငှားရမ်းမည့် ပစ္စည်း </label> <b
                                                                     class="text-danger">*</b>
-                                                                <input value="{{ $land->otherRental }}" type="text"
-                                                                    class="form-control mt-2" name="rentTypes"
-                                                                    id="rentTypes" disabled>
+                                                                <textarea class="form-control mt-2" name="rentTypes"
+                                                                    id="rentTypes" disabled>{{ $land->otherRental }}</textarea>
                                                             </fieldset>
                                                         </div>
                                                     </div>
