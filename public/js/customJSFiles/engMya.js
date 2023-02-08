@@ -1,5 +1,5 @@
-function changeLang(lang = sessionStorage.lang ?? "mm") {
-    sessionStorage.lang = document.documentElement.lang = lang;
+function changeLang(lang = localStorage.lang ?? "mm") {
+    localStorage.lang = document.documentElement.lang = lang;
     document
         .querySelectorAll(`[data-lang_${lang}]`)
         .forEach((e) => (e.textContent = e.dataset[`lang_${lang}`]));
