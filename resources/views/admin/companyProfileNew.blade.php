@@ -3205,7 +3205,7 @@
 
                                         </tr>
                                     </thead>
-                                    <tbody id="exportProduct">
+                                    <tbody>
 
                                         @foreach ($product_foreign as $product_foreigner)
                                             <tr>
@@ -3214,10 +3214,10 @@
                                                 <td>{{ $product_foreigner->Brand }}</td>
                                                 @foreach ($yearlyProducts as $yearlyProduct)
                                                     @if ($yearlyProduct->product_id == $product_foreigner->id)
-                                                        <td>{{ $yearlyProduct->unit }}</td>
-                                                        <td>{{ $yearlyProduct->quantity }}</td>
-                                                        <td>{{ $yearlyProduct->price }}</td>
-                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->unit ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->price ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->total ?? '-' }}</td>
                                                         <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
                                                     @endif
                                                 @endforeach
@@ -3259,7 +3259,7 @@
                                             @foreach ($actual_products['foreign'] ?? [] as $item)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{ $item->desc }} / {{ $item->hs_code?->code }}</td>
+                                                    <td>{{ $item->desc  }} / {{ $item->hs_code?->code }}</td>
                                                     <td>{{ $item->brand }}</td>
                                                     <td>{{ $item->unit }}</td>
                                                     <td>{{ $item->qty }}</td>
@@ -3445,7 +3445,7 @@
 
                                         </tr>
                                     </thead>
-                                    <tbody id="exportProduct">
+                                    <tbody>
                                         @foreach ($product_local as $product_locate)
                                             <tr>
                                                 <td>{{ $product_locate->Description }}/{{ $product_locate->hscode?->code }}
@@ -3453,10 +3453,10 @@
                                                 <td>{{ $product_locate->Brand }}</td>
                                                 @foreach ($yearlyProducts as $yearlyProduct)
                                                     @if ($yearlyProduct->product_id == $product_locate->id)
-                                                        <td>{{ $yearlyProduct->unit }}</td>
-                                                        <td>{{ $yearlyProduct->quantity }}</td>
-                                                        <td>{{ $yearlyProduct->price }}</td>
-                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->unit ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->price ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->total ?? '-' }}</td>
                                                         <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
                                                     @endif
                                                 @endforeach
@@ -3731,21 +3731,21 @@
                                             <th>မှတ်ချက်</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="exportProduct">
+                                    <tbody>
                                         @foreach ($service_foreign as $service_foreigner)
                                             <tr>
                                                 <td>{{ $service_foreigner->Description }}</td>
 
                                                 @foreach ($yearlyProducts as $yearlyProduct)
                                                     @if ($yearlyProduct->product_id == $service_foreigner->id)
-                                                        <td>{{ $yearlyProduct->unit }}</td>
-                                                        <td>{{ $yearlyProduct->quantity }}</td>
-                                                        <td>{{ $yearlyProduct->price }}</td>
-                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->unit ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->price ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->total ?? '-' }}</td>
                                                         <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
                                                     @endif
                                                 @endforeach
-                                                <td>{{ $service_foreigner->Remark }}</td>
+                                                <td>{{ $service_foreigner->Remark ?? '-'}}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -3794,7 +3794,7 @@
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
                                                 <td>{{ $item->currency?->type }}</td>
-                                                <td>{{ $item->remark }}</td>
+                                                <td>{{ $item->remark ?? '-' }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -4003,21 +4003,21 @@
                                             <th>မှတ်ချက်</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="exportProduct">
+                                    <tbody>
                                         @foreach ($service_local as $service_localer)
                                             <tr>
                                                 <td>{{ $service_localer->Description }}</td>
 
                                                 @foreach ($yearlyProducts as $yearlyProduct)
                                                     @if ($yearlyProduct->product_id == $service_localer->id)
-                                                        <td>{{ $yearlyProduct->unit }}</td>
-                                                        <td>{{ $yearlyProduct->quantity }}</td>
-                                                        <td>{{ $yearlyProduct->price }}</td>
-                                                        <td>{{ $yearlyProduct->total }}</td>
+                                                        <td>{{ $yearlyProduct->unit ?? '-'}}</td>
+                                                        <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->price ?? '-' }}</td>
+                                                        <td>{{ $yearlyProduct->total ?? '-' }}</td>
                                                         <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
                                                     @endif
                                                 @endforeach
-                                                <td>{{ $service_localer->Remark }}</td>
+                                                <td>{{ $service_localer->Remark ?? '-' }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -4066,7 +4066,7 @@
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
                                                 <td>{{ $item->currency?->type }}</td>
-                                                <td>{{ $item->remark }}</td>
+                                                <td>{{ $item->remark ?? '-' }}</td>
                                             </tr>
                                         @endforeach
                                     </tbody>
