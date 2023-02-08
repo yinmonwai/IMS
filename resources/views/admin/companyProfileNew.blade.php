@@ -2990,19 +2990,20 @@
                                             <td>{{ $result->ApproveLetterNo }}</td>
                                             <td>{{ $result->ApproveDate }}</td>
                                             <td>{{ $result->StayExtensionTime }}</td>
-                                            <td><a href="{{ asset('public/' . $result->MICPermitAttach) }}"
+                                            <td><a href="{{ asset($result->MICPermitAttach) }}"
                                                     target="_blank" class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset('public/' . $result->LabourPhotoAttach) }}"
+                                            <td><a href="{{ asset($result->LabourPhotoAttach) }}"
                                                     target="_blank" class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset('public/' . $result->PassportCopyAttach) }}"
+                                            <td><a href="{{ asset($result->PassportCopyAttach) }}"
                                                     target="_blank" class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset('public/' . $result->PledgeAllegianceAttach) }}"
+                                            <td><a href="{{ asset($result->PledgeAllegianceAttach) }}"
                                                     target="_blank" class="btn btn-primary ">View</a></td>
                                             <td>
-                                                @foreach ($result->media as $m)
-                                                <a href="{{ $m->getFullUrl() }}"
-                                                    target="_blank" class="btn btn-primary">{{$m->name}}</a>
-                                                @endforeach
+                                                @forelse ($result->media as $m)
+                                                    <a href="{{ $m->getFullUrl() }}" target="_blank" class="btn btn-primary">{{$m->name}}</a>
+                                                @empty
+                                                    —
+                                                @endforelse
                                             </td>
                                         </tr>
                                     @endforeach
@@ -4086,7 +4087,7 @@
                                         </label>
                                     </div>
                                     <div class="col-md-3">
-                                        <a href="{{ asset('public/' . $val->FilePath) }}"
+                                        <a href="{{ asset($val->FilePath) }}"
                                             target="_blank" class="btn btn-primary ">View</a>
                                     </div>
                                 </div>
@@ -4117,7 +4118,7 @@
                                                     </label>
                                                 </div>
                                                 <div class="col-md-3">
-                                                    <a href="{{ asset('public/' . $val->file_path) }}"
+                                                    <a href="{{ asset($val->file_path) }}"
                                                         target="__blank" class="btn btn-primary">View</a>
                                                 </div>
                                             </div>
@@ -4143,7 +4144,7 @@
                                                         </label>
                                                     </div>
                                                     <div class="col-md-3">
-                                                        <a href="{{ asset('public/' . $val->file_path) }}"
+                                                        <a href="{{ asset($val->file_path) }}"
                                                             target="__blank" class="btn btn-primary">View</a>
                                                     </div>
                                                 </div>
@@ -4170,7 +4171,7 @@
                                                         </label>
                                                     </div>
                                                     <div class="col-md-3">
-                                                        <a href="{{ asset('public/' . $val->file_path) }}"
+                                                        <a href="{{ asset($val->file_path) }}"
                                                             target="__blank" class="btn btn-primary">View</a>
                                                     </div>
                                                 </div>
