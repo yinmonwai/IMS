@@ -141,6 +141,7 @@ class ProfileController extends Controller
         $machine_types = MachineType::all();
 
         return view('proposal', compact(
+            'user',
             'region',
             'district',
             'township',

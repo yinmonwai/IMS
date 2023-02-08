@@ -13,7 +13,7 @@
                         <span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span>
                         <span class="en">Company Name</span>
                     </label>
-                    <input class="form-control" value="{{ $profile->CompanyName }}" name="CompanyName"
+                    <input class="form-control" value="{{ $profile->CompanyName ?? $user->company_name }}" name="CompanyName"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
@@ -23,7 +23,7 @@
                         <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                         <span class="en">Registeration No</span>
                     </label>
-                    <input class="form-control" value="{{ $profile->CompanyRegistrationNo }}" name="comRegisterNo"
+                    <input class="form-control" value="{{ $profile->CompanyRegistrationNo ?? $user->registration_no }}" name="comRegisterNo"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
@@ -185,7 +185,7 @@
                         <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</span>
                         <span class="en">Permit / Endorsement No.</span>
                     </label>
-                    <input class="form-control" value="{{ $profile->PermitNo }}" name="comPermitno"
+                    <input class="form-control" value="{{ $profile->PermitNo ?? $user->permit_no }}" name="comPermitno"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
@@ -210,7 +210,7 @@
                         <option value="">Select</option>
                         @foreach ($permitType as $result)
                             <option value="{{ $result->id }}"
-                                {{ $result->id == $profile->formOfInvestment ? 'selected' : '' }}
+                                {{ $result->id == ($profile->formOfInvestment ?? $user->permit_type) ? 'selected' : '' }}
                                 data-lang_en="{{ $result->nameENG }}" data-lang_mm="{{ $result->nameMM }}">
                                 {{ $result->nameENG }}
                             </option>
