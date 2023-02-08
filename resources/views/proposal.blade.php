@@ -229,6 +229,7 @@
 @endsection
 
 @section('content')
+    @include('proposal.errors')
     <div class="container">
         @if ($profile->status == 1)
             <div style="margin-top: 100px;!important">

@@ -14,7 +14,7 @@ class AddExchangeRateToProposalCapitals extends Migration
     public function up()
     {
         Schema::table('proposal_capitals', function (Blueprint $table) {
-            $table->double('exchange_rate');
+            $table->double('exchange_rate')->default(0);
         });
     }
 

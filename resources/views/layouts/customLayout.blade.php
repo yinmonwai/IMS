@@ -60,7 +60,6 @@
 </head>
 
 <body>
-    @include('proposal.errors')
     {{-- Company Logo and Name  --}}
     <x-company-name-logo />
 

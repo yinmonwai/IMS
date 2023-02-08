@@ -77,42 +77,21 @@ class ProfileController extends Controller
      */
     public function index()
     {
-        $user = User::find(Auth::user()->id);
-        $profile = Profile::where('user_id', $user->id)->first();
-        // dd($profile);
-        if ($profile == null) {
-            $proposalProfile = Profile::create([
-                'user_id' => $user->id,
-                'status' => 0,
-            ]);
-            // dd($proposalProfile);
-            ProposalCapital::create([
-                'user_id' => $user->id,
-                'profile_id' => $proposalProfile->id,
-            ]);
+        /** @var User */
+        $user = Auth::user();
+        /** @var Profile */
+        $profile = $user->profile()->firstOrCreate([], ['status' => 0]);
+        $profile->capital()->firstOrCreate(['user_id' => $user->id]);
+        $profile->permit_land()->firstOrCreate(['user_id' => $user->id]);
+        $profile->proposal_plans()->firstOrCreate(['user_id' => $user->id]);
 
-            PermitLand::create([
-                'user_id' => $user->id,
-                'profile_id' => $proposalProfile->id,
-            ]);
+        $investDiv = DB::table('profiles')
+            ->join('business_activities', 'business_activities.id', '=', 'profiles.businessActivity_id')
+            ->join('investment_divisions', 'investment_divisions.id', '=', 'business_activities.investDiv_id')
+            ->select('investment_divisions.name')
+            ->where('user_id', '=', $user->id)
+            ->first();
 
-            ProposalEmploymentPlan::create([
-                'user_id' => $user->id,
-                'profile_id' => $proposalProfile->id,
-            ]);
-        }
-        $investDiv = null;
-
-        if ($profile) {
-            $investDiv = DB::table('profiles')
-                ->join('business_activities', 'business_activities.id', '=', 'profiles.businessActivity_id')
-                ->join('investment_divisions', 'investment_divisions.id', '=', 'business_activities.investDiv_id')
-                ->select('investment_divisions.name')
-                ->where('user_id', '=', $user->id)
-                ->first();
-        }
-
-        $profile = Profile::where('user_id', $user->id)->first();
         // $positionEmp= Position::whereNotIn('id',ProposalEmployee::select('position_id'))->get();
         $region = Region::all();
         $district = District::all();
