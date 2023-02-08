@@ -184,6 +184,7 @@ class ProfileController extends Controller
 
     public function validateProfile()
     {
+        /** @var Profile */
         $profile = Auth::user()->profile;
         $ids = collect([
             'permit_attach' => 1,
@@ -230,6 +231,11 @@ class ProfileController extends Controller
                 request('totalUSD') != $foreign_capital,
                 'totalUSD',
                 'Approved Foreign Total does not match Foreign Capital Amount'
+            )->addIf(
+                // 1 => Wholly Myanmar Citizen Investment
+                request('comFormOfInvest') != 1 && !$profile->proposal_inv_period()->count(),
+                'investment_period',
+                'Investment Period is required'
             )
         )->validate();
     }
