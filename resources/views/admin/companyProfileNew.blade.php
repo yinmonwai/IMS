@@ -4205,8 +4205,8 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
-                        {{-- <td>{{$val->machine_type?->name}}</td> --}}
+                        <td>{{$val->country?->CountryName}}</td>
+                        <td>{{$val->machine_type?->name_mm}}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -4245,8 +4245,8 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
-                        <td>{{ $val->machine_type?->name }}</td>
+                        <td>{{$val->country?->CountryName}}</td>
+                        <td>{{$val->machine_type?->name_mm}}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
@@ -4283,8 +4283,8 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        {{-- <td>{{$val->country?->CountryName}}</td> --}}
-                        <td>{{ $val->machine_type?->name }}</td>
+                        <td>{{$val->country?->CountryName}}</td>
+                        <td>{{$val->machine_type?->name_mm}}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
