@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             HsCodeSeeder::class,
             RegionSeeder::class,
             WorkPermitDurationSeeder::class,
+            BusinessSystemSeeder::class,
         ]);
     }
 }

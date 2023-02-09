@@ -1283,14 +1283,8 @@
                                                     {{ $result->code }}-{{ $result->name }}</option>
                                             @endforeach
                                         </select>
-                                        <label for="" class="modallabel col-md-12 mt-3">Business System</label>
-                                        <select name="businessSystem" class="form-select mt-1"disabled>
-                                            @foreach ($businessSystem as $val)
-                                                <option value="{{ $val->id }}"
-                                                    {{ $val->id == $profile->BusinessSystem ? 'selected' : '' }}>
-                                                    {{ $val->name }}</option>
-                                            @endforeach
-                                        </select>
+                                        <label for="" class="modallabel col-md-12 mt-3">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</label>
+                                        <input class="form-control" disabled value="{{ $profile->business_system?->name }}">
                                         <label class="modallabel col-md-12 mt-3" style="padding:0px;">လုပ်ငန်းအမျိုးအစား
                                             (အသေးစိတ်)</label>
                                         <input type="text" name="businessTypeDes" class="form-control mt-2"

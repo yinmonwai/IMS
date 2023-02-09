@@ -107,7 +107,7 @@ class ProfileController extends Controller
         $ISICBtype = BusinessTypeBySector::all();
         $reinvest = AppDetailReinvestmentAmount::where('user_id', Auth::user()->id)->where('applicationHead_id', null)->count();
         $transfer = ProfitTransfer::where('user_id', Auth::user()->id)->count();
-        $businessSystem = BusinessSystem::whereNull('profile_id')->get();
+        $businessSystems = BusinessSystem::whereNull('profile_id')->get();
         $formOfInvest = FormOfInvestment::all();
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();
@@ -158,7 +158,7 @@ class ProfileController extends Controller
             'ISICBtype',
             'reinvest',
             'transfer',
-            'businessSystem',
+            'businessSystems',
             'formOfInvest',
             'permitType',
             'currencies',
@@ -433,6 +433,22 @@ class ProfileController extends Controller
         }
 
         $status = 0; //request('btnDraft') ? 0 : 1;
+        if (
+            $request->businessSystem &&
+            ($request->businessSystem == -1 ||
+                $profile->other_business_system?->id == $request->businessSystem
+            )
+        ) {
+            $request->merge([
+                'businessSystem' => $profile->other_business_system()->updateOrCreate([], [
+                    'name' => request('otherBusinessSystem', ''),
+                    'nameMM' => request('otherBusinessSystem', ''),
+                ])->id
+            ]);
+        } else {
+            $profile->other_business_system()->delete();
+        }
+
         $profile->update([
             'status' => $status,
             'CompanyName' => $request->CompanyName,
@@ -534,7 +550,7 @@ class ProfileController extends Controller
 
             'businessActivity_id' => $request->comBusinessType,
             'BusinessTypeDes' => $request->businessTypeDes,
-            'BusinessSystem' => $request->businessSystem,
+            'business_system_id' => $request->businessSystem,
             'romc' => $request->romc,
             'rofi' => $request->rofi,
         ]);

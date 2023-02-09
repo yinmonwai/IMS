@@ -32,19 +32,25 @@
                             <select name="businessSystem" class="form-select mt-1 businessSystem"
                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
                                 <option value="">Select</option>
-                                @foreach ($businessSystem as $val)
-                                    <option value="{{ $val->id }}"
-                                        {{ $val->id == $profile->BusinessSystem ? 'selected' : '' }}>
-                                        {{ $val->name }}</option>
+                                @foreach ($businessSystems as $val)
+                                    <option data-profile="{{ $val->profile_id }}" value="{{ $val->id }}"
+                                        data-lang_en="{{ $val->name }}" data-lang_mm="{{ $val->nameMM }}"
+                                        {{ $val->id == $profile->business_system_id ? 'selected' : '' }}>
+                                        {{ $val->name }}
+                                    </option>
                                 @endforeach
-                                <option data-input value>Other</option>
+                                <option data-other value="{{ $profile->other_business_system?->id ?? -1 }}"
+                                    {{ $profile->other_business_system && $profile->other_business_system->id == $profile->business_system_id ? 'selected' : '' }}>
+                                    Other
+                                </option>
                             </select>
                         </div>
                         <div class="col" id="otherBS">
                             <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
-                                class="mm">အခြားလုပ်ငန်းဆောင်ရွက်မှုစနစ်</span><span class="en">
-                                Other Business System </span></label>
-                            <input name="otherBusinessSystem" value="" class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }}/>
+                                    class="mm">အခြားလုပ်ငန်းဆောင်ရွက်မှုစနစ်</span><span class="en">
+                                    Other Business System </span></label>
+                            <input name="otherBusinessSystem" value="{{ $profile->other_business_system?->name }}"
+                                class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }} />
                         </div>
                     </div>
                     <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
@@ -284,13 +290,10 @@
 </div>
 <script>
     $(document).ready(function() {
-        $(".businessSystem").change(function(){
-            if (this.selectedIndex !== 0 && this.value === '') {
-                $('#otherBS').show();
-            }
-            else {
+        $(".businessSystem").change(function() {
+            'other' in this.selectedOptions[0].dataset ?
+                $('#otherBS').show() :
                 $('#otherBS').hide();
-            }
         }).change();
 
     });

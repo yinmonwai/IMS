@@ -9,5 +9,5 @@ class BusinessSystem extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'nameMM'];
+    protected $fillable = ['name', 'nameMM', 'id'];
 }
