@@ -74,7 +74,7 @@
 					</div> --}}
                     <div id="nrcDiv" class="col-6 form-group">
                         <fieldset class="form-group">
-                            <label><span class="mm"> နိုင်ငံသားမှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span><span
+                            <label><span class="mm"> နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span><span
                                     class="en">NRC No./Passport No.</span></label>
                             <input class="form-control sharePassport" name="sharePassport">
                         </fieldset>

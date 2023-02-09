@@ -118,7 +118,7 @@ $(document).ready(function () {
 
                                                     <div class="col-6 form-group">
                                                         <fieldset class="form-group">
-                                                            <label ><span class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ်/ပတ်စ ပို.</span></label>
+                                                            <label ><span class="mm"> နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
                                                             <input type="text" disabled  class="form-control" value="${response.shareholder.passport}">
                                                         </fieldset>
                                                     </div>`;

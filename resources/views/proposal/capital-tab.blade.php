@@ -225,7 +225,7 @@
                 <h6><span class="mm">ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span>
                     <span class="en">Investment Amount as approved by MIC </span>
                 </h6>
-                <table class="table-bordered mt-3 table text-center">
+                <table class="table-bordered mt-3 table">
                     <thead>
                         <tr>
                             <th style="width: 50%">

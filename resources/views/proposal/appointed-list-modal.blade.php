@@ -46,8 +46,8 @@
                                 class="mm"> ကျား/မ </label>
                             <select required id="empGender" class="form-control" name="gender">
                                 <option value="">Choose</option>
-                                <option value="1">Male</option>
-                                <option value="2">Female</option>
+                                <option data-lang_mm="ကျား" data-lang_en="Male" value="1">Male</option>
+                                <option data-lang_mm="မ" data-lang_en="Female" value="2">Female</option>
                             </select>
                         </div>
                     </div>
@@ -95,8 +95,8 @@
                                 class="mm"> အိမ်ထောင် ရှိ/မရှိ </label>
                             <select required id="empMarital" class="form-control mt-2" name="maritalStatus">
                                 <option value="">Choose</option>
-                                <option value="1">Married</option>
-                                <option value="2">Unmarried</option>
+                                <option data-lang_mm="အိမ်ထောင်ရှိ" data-lang_en="Married" value="1">Married</option>
+                                <option data-lang_mm="အိမ်ထောင်မရှိ" data-lang_en="Unmarried" value="2">Unmarried</option>
                             </select>
                         </div>
                         <div class="col-md-6">
