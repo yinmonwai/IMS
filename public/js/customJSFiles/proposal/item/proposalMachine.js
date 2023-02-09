@@ -347,7 +347,7 @@ $(document).ready(function () {
                     const action =
                         res.profile.status == 2
                             ? ""
-                            : `<button class="btn btn-warning btn-sm edit" type="button" value="${
+                            : `<button class="btn btn-warning btn-sm me-1 edit" type="button" value="${
                                   val.id
                               }"  ${
                                   isLocal

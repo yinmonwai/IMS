@@ -44,7 +44,7 @@ $(document).ready(function () {
                             <td>${item.nationality.NationalityName}</td>
                             <td class="${
                                 profileStatus == 2 ? "d-none" : ""
-                            }"><button class="btn btn-warning btn-sm me-2 edit_appointedLabour" type="button" data-bs-toggle="modal" data-bs-target="#appointed_list" value="${
+                            }"><button class="btn btn-warning btn-sm edit_appointedLabour" type="button" data-bs-toggle="modal" data-bs-target="#appointed_list" value="${
                             item.id
                         }" ><i class="fas fa-edit"></i></button>
                                 <button class="btn btn-danger delete_appointedLabour btn-sm" type="button" value="${

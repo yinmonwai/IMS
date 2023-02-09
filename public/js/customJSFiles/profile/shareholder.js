@@ -137,7 +137,7 @@ $(document).ready(function () {
 
                         if (profileStatus != 2) {
                             sharedata +=
-                                '<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-2" value="' +
+                                '<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-1" value="' +
                                 item.id +
                                 '"><i class="fas fa-clipboard"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="' +
                                 item.id +
