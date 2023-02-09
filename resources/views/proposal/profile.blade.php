@@ -244,7 +244,7 @@
                     <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
                         <span class="en">Ratio Of Myanmar Citizen</span></label>
                     <input type="number" name="romc" class="form-control romcInput"
-                        value="{{ $profile->romc }}" min="1" max="100"
+                        value="{{ $profile->romc }}" min="1" max="99"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
@@ -253,7 +253,7 @@
                     <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
                             class="en">Ratio Of Foreign Investment</span></label>
                     <input type="number" name="rofi" class="form-control rofiInput"
-                        value="{{ $profile->rofi }}" min="1" max="100"
+                        value="{{ $profile->rofi }}" min="1" max="99"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
