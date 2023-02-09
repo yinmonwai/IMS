@@ -1333,28 +1333,9 @@
                                                     <tbody>
                                                         @foreach ($investPeriod as $result)
                                                             <tr>
-                                                                <td>{{ en2mmNumber(\Carbon\Carbon::parse($result->InvestmentStartDate)->format('d-m-Y')) }}
-                                                                </td>
-                                                                <td>{{ en2mmNumber(\Carbon\Carbon::parse($result->InvestmentEndDate)->format('d-m-Y')) }}
-                                                                </td>
-                                                                @if ($result->InvYear != 0 && $result->InvMonth != 0 && $result->InvDay != 0)
-                                                                    <td>{{ en2mmNumber($result->InvYear) }}နှစ်
-                                                                        {{ en2mmNumber($result->InvMonth) }}လ
-                                                                        {{ en2mmNumber($result->InvDay) }}ရက်</td>
-                                                                @elseif($result->InvYear != 0 && $result->InvMonth != 0 && $result->InvDay == 0)
-                                                                    <td>{{ en2mmNumber($result->InvYear) }}နှစ်
-                                                                        {{ en2mmNumber($result->InvMonth) }}လ </td>
-                                                                @elseif($result->InvYear != 0 && $result->InvMonth == 0 && $result->InvDay != 0)
-                                                                    <td>{{ en2mmNumber($result->InvYear) }}နှစ်
-                                                                        {{ en2mmNumber($result->InvDay) }}ရက်</td>
-                                                                @elseif($result->InvYear == 0 && $result->InvMonth != 0 && $result->InvDay != 0)
-                                                                    <td> {{ en2mmNumber($result->InvYear) }}လ
-                                                                        {{ en2mmNumber($result->InvDay) }}ရက်</td>
-                                                                @elseif($result->InvYear != 0 && $result->InvMonth == 0 && $result->InvDay == 0)
-                                                                    <td>{{ en2mmNumber($result->InvYear) }}နှစ် </td>
-                                                                @elseif($result->InvYear == 0 && $result->InvMonth != 0 && $result->InvDay == 0)
-                                                                    <td>{{ en2mmNumber($result->InvYear) }}လ </td>
-                                                                @endif
+                                                                <td>{{ formatDateMM($result->InvestmentStartDate) }}</td>
+                                                                <td>{{ formatDateMM($result->InvestmentEndDate) }}</td>
+                                                                <td>{{ formatPeriodMM($result->InvYear, $result->InvMonth, $result->InvDay) }}</td>
                                                             </tr>
                                                         @endforeach
                                                     </tbody>
