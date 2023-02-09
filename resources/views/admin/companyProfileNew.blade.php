@@ -1376,35 +1376,9 @@
                                                                         ထပ်တိုး
                                                                     @endif
                                                                 </td>
-                                                                <td>{{ en2mmNumber(\Carbon\Carbon::parse($result->construction_date_from)->format('d-m-Y')) }}
-                                                                </td>
-                                                                <td>{{ en2mmNumber(\Carbon\Carbon::parse($result->construction_date_to)->format('d-m-Y')) }}
-                                                                </td>
-                                                                @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                                                    <td>{{ en2mmNumber($result->ConstructionYear) }}နှစ်
-                                                                        {{ en2mmNumber($result->ConstructionMonth) }}လ
-                                                                        {{ en2mmNumber($result->ConstructionDay) }}ရက်
-                                                                    </td>
-                                                                @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                                                    <td>{{ en2mmNumber($result->ConstructionYear) }}နှစ်
-                                                                        {{ en2mmNumber($result->ConstructionMonth) }}လ
-                                                                    </td>
-                                                                @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay != null)
-                                                                    <td>{{ en2mmNumber($result->InvYConstructionYear) }}နှစ်
-                                                                        {{ en2mmNumber($result->ConstructionDay) }}ရက်
-                                                                    </td>
-                                                                @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                                                    <td> {{ en2mmNumber($result->ConstructionYear) }}လ
-                                                                        {{ en2mmNumber($result->ConstructionDay) }}ရက်
-                                                                    </td>
-                                                                @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay == null)
-                                                                    <td>{{ en2mmNumber($result->ConstructionYear) }}နှစ်
-                                                                    </td>
-                                                                @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                                                    <td>{{ en2mmNumber($result->ConstructionYear) }}လ
-                                                                    </td>
-                                                                @endif
-
+                                                                <td>{{ formatDateMM($result->construction_date_from) }}</td>
+                                                                <td>{{ formatDateMM($result->construction_date_to) }}</td>
+                                                                <td>{{ formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay) }}</td>
                                                             </tr>
                                                         @endforeach
                                                     </tbody>
@@ -4728,15 +4702,6 @@
     </div>
 
     {{-- modal end --}}
-    <?php
-    function en2mmNumber($content)
-    {
-        $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-        $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-
-        return str_replace($en, $my, (string) $content);
-    }
-    ?>
     <br>
 
 
