@@ -17,21 +17,12 @@ $(document).ready(function () {
         if ($(".currency_id").val() == 2) {
             $(".exchangeRate").prop("disabled", false);
         } else {
-            $(".exchangeRate").prop("disabled", true);
+            $(".exchangeRate").prop("disabled", true).val('');
         }
-    });
-
-    $(".exchangeRate").on("input", function () {
-        var qty = parseFloat($(".qty").val());
-        var price = parseFloat($(".unitPrice").val());
-        if ($(".currency_id").val() == 2) {
-            price = price / parseFloat($(".exchangeRate").val());
-        }
-        $(".totalPrice").val((qty * price ? qty * price : 0).toFixed(4));
     });
 
     // auto calculate total price
-    $(".qty, .unitPrice").on("input", function () {
+    $(".qty, .unitPrice, .exchangeRate, .currency_id").on("input", function () {
         var qty = parseFloat($(".qty").val());
         var price = parseFloat($(".unitPrice").val());
         if ($(".currency_id").val() == 2) {
