@@ -21,21 +21,12 @@ $(document).ready(function () {
         if ($(".currency_id1").val() == 2) {
             $(".exchangeRate1").prop("disabled", false);
         } else {
-            $(".exchangeRate1").prop("disabled", true);
+            $(".exchangeRate1").prop("disabled", true).val('');
         }
-    });
-
-    $(".exchangeRate1").on("input", function () {
-        var qty = parseFloat($(".qty1").val());
-        var price = parseFloat($(".unitPrice1").val());
-        if ($(".currency_id1").val() == 2) {
-            price = price / parseFloat($(".exchangeRate1").val());
-        }
-        $(".totalPrice1").val((qty * price ? qty * price : 0).toFixed(4));
     });
 
     // auto calculate total price
-    $(".qty1, .unitPrice1").on("input", function () {
+    $(".qty1, .unitPrice1, .exchangeRate1, .currency_id1").on("input", function () {
         var qty = parseFloat($(".qty1").val());
         var price = parseFloat($(".unitPrice1").val());
         if ($(".currency_id1").val() == 2) {
@@ -176,9 +167,7 @@ $(document).ready(function () {
                     .val(res.data.Description);
 
                 modal.find(".modal-body .unitPrice1").val(res.data.UnitPrice);
-                modal
-                    .find(".modal-body .currency1" + res.data.currency_id)
-                    .attr("selected", true);
+                modal.find(".modal-body .currency_id1").val(res.data.currency_id)
                 modal
                     .find(".modal-body .exchangeRate1")
                     .val(res.data.ExchangeRate);
