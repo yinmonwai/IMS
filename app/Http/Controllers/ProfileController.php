@@ -582,6 +582,7 @@ class ProfileController extends Controller
         });
 
         $profile->capital()->update($request->only([
+            'exchange_rate',
             'TotalInvestmentAmount',
             'total_currency_id',
 
@@ -599,6 +600,7 @@ class ProfileController extends Controller
             'buildingMMK',          'buildingUSD',
             'furnitureMMK',         'furnitureUSD',
             'intellectualMMK',      'intellectualUSD',
+            'totalMMK',             'totalUSD',
         ]));
 
         ProposalEmploymentPlan::where('user_id', Auth::user()->id)

@@ -1553,6 +1553,15 @@
                                         </select>
                                     </div>
                                 </div>
+                                <div class="col-6 row">
+                                    <fieldset class="">
+                                        <label for="exchange_rate" class="form-label">
+                                            <span class="mm">ငွေလဲလှယ်မှုနှုန်း</span>
+                                            <span class="en">Exchange Rate</span>
+                                        </label>
+                                        <input type="text" min="0" class="form-control" disabled value="{{ $profile->capital?->exchange_rate }}" {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    </fieldset>
+                                </div>
                             </div>
                             <div class="row mt-2">
                                 <div class="col-6 row">
