@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-key="admin" lang="mm">
 
 <head>
     {{-- JS File to handle language change --}}
