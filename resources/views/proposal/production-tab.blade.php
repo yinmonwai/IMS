@@ -56,13 +56,14 @@
                         class="table-bordered display hover cell-border data-table table text-center" width="100%">
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
-                                <th colspan="54" style="text-align:left"><span class="en">Foreign
+                                <th colspan="55" style="text-align:left"><span class="en">Foreign
                                         Product list(Foreign Export)</span><span
                                         class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span></th>
                             </tr>
                             <tr>
                                 <th></th>
                                 <th width="10%"></th>
+                                <th></th>
                                 <th></th>
                                 <th></th>
                                 <th colspan="5">First Year</th>
@@ -208,7 +209,7 @@
                         width="100%">
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
-                                <th colspan="54" style="text-align:left;"><span class="en">Exported products(Foreign)</span><span class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span>
+                                <th colspan="55" style="text-align:left;"><span class="en">Exported products(Foreign)</span><span class="mm">တင်ပို့ပြီးထုတ်ကုန်စာရင်း(ပြည်ပ)</span>
                                 </th>
                             </tr>
                             <tr>
@@ -253,7 +254,7 @@
                         width="100%">
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
-                                <th colspan="54" style="text-align:left;"><span class="en">Local
+                                <th colspan="55" style="text-align:left;"><span class="en">Local
                                         Products(Local Sell)</span><span
                                         class="mm">အဆိုပြုချက်ပါထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span>
                                 </th>
@@ -263,6 +264,7 @@
                                 <th width="10%"></th>
                                 <th></th>
                                 <th></th>
+                                <td>
                                 <th colspan="5">First Year</th>
                                 <th colspan="5">Second Year</th>
                                 <th colspan="5">Third Year</th>
@@ -409,7 +411,7 @@
                         width="100%">
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
-                                <th colspan="54" style="text-align:left;"><span class="en">Sold
+                                <th colspan="55" style="text-align:left;"><span class="en">Sold
                                         Products(Local)</span><span
                                         class="mm">ရောင်းချပြီးထုတ်ကုန်စာရင်း(ပြည်တွင်း)</span>
                                 </th>
@@ -504,7 +506,7 @@
                             class="table-bordered display hover cell-border table text-center" width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr" style="text-align:left;">
-                                    <th colspan="54">
+                                    <th colspan="55">
                                         <span class="en">Foreign Services</span>
                                         <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                     </th>
@@ -513,6 +515,7 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
+                                    <td>
                                     <th colspan="5">First Year</th>
                                     <th colspan="5">Second Year</th>
                                     <th colspan="5">Third Year</th>
@@ -709,7 +712,7 @@
                         <table class="table-bordered display hover cell-border table text-center" width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr" style="text-align:left;">
-                                    <th colspan="54"><span class="en">Sold
+                                    <th colspan="55"><span class="en">Sold
                                             Services(Foreign)</span><span
                                             class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                     </th>
@@ -763,7 +766,7 @@
                             width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr" style="text-align:left;">
-                                    <th colspan="54">
+                                    <th colspan="55">
                                         <span class="en">Local Services</span>
                                         <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                     </th>
@@ -772,6 +775,7 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
+                                    <td>
                                     <th colspan="5">First Year</th>
                                     <th colspan="5">Second Year</th>
                                     <th colspan="5">Third Year</th>
@@ -968,7 +972,7 @@
                         <table class="table-bordered display hover cell-border table text-center" width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr" style="text-align:left;">
-                                    <th colspan="54">
+                                    <th colspan="55">
                                         <span class="en">Sold Services(Local)</span>
                                         <span class="mm">ရောင်းချပြီးဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                     </th>
