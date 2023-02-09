@@ -107,7 +107,7 @@
                         <select class="form-control machineType_id" name="machineType_id" required>
                             <option value="">Select</option>
                             @foreach ($machine_types as $type)
-                                <option value="{{ $type->id }}">{{ $type->name }}</option>
+                                <option data-lang_mm="{{$type->name_mm}}" data-lang_en="{{ $type->name }}" value="{{ $type->id }}">{{ $type->name }}</option>
                             @endforeach
                         </select>
                     </div>
