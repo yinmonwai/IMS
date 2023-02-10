@@ -1407,6 +1407,12 @@
                                                                 အီးမေးလ်လိပ်စာ
                                                             </th>
                                                             <th>
+                                                                နိုင်ငံသား
+                                                            </th>
+                                                            <th>
+                                                                နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/ပတ်စ်ပို့
+                                                            </th>
+                                                            <th>
                                                                 ပြည်တွင်း/ပြည်ပလိပ်စာ
                                                             </th>
                                                         </tr>
@@ -1417,6 +1423,8 @@
                                                                 <td>{{ $result->name }}</td>
                                                                 <td>{{ $result->phone }}</td>
                                                                 <td>{{ $result->email }}</td>
+                                                                <td>{{ $result->nationality }}</td>
+                                                                <td>{{ $result->nrcandpassport }}</td>
                                                                 <td>{{ $result->address }}</td>
                                                             </tr>
                                                         @endforeach
