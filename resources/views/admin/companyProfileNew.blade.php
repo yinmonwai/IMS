@@ -2493,7 +2493,7 @@
                                         </tr>
                                         <tr>
                                             <th><span class="en">Product Name/ HS Code</span><span
-                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုဒ်နံပါတ်</span></th>
                                             <th><span class="en">Brand</span><span
                                                     class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                             <!-- <th><span class="en">Export Country</span><span
@@ -2668,7 +2668,7 @@
                                             <tr>
                                                 <th>#</th>
                                                 <th><span class="en">Product Name/ HS Code</span><span
-                                                        class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                        class="mm">ထုတ်ကုန်အမည်/ HS ကုဒ်နံပါတ်</span></th>
                                                 <th><span class="en">Brand</span><span
                                                         class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
 
@@ -2735,7 +2735,7 @@
                                         </tr>
                                         <tr>
                                             <th><span class="en">Product Name/ HS Code</span><span
-                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                    class="mm">ထုတ်ကုန်အမည်/ HS ကုဒ်နံပါတ်</span></th>
                                             <th><span class="en">Brand</span><span
                                                     class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
 
@@ -2906,7 +2906,7 @@
                                             <tr>
                                                 <th>#</th>
                                                 <th><span class="en">Product Name/ HS Code</span><span
-                                                        class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
+                                                        class="mm">ထုတ်ကုန်အမည်/ HS ကုဒ်နံပါတ်</span></th>
                                                 <th><span class="en">Brand</span><span
                                                         class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
 
