@@ -244,7 +244,7 @@
                                 <thead>
                                     <tr>
                                         <th>
-                                            <span class="mm">ရင်းနှီးမြှုပ်နံသူအမျိုးအစား:</span>
+                                            <span class="mm">ရင်းနှီးမြှုပ်နံသူအမျိုးအစား</span>
                                             <span class="en">Shareholder Type</span>
                                         </th>
                                         <th>
