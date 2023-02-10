@@ -1813,6 +1813,9 @@
                                                                 အတိုးနှုန်း
                                                             </th>
                                                             <th>
+                                                                ငွေကြေး
+                                                            </th>
+                                                            <th>
                                                                 ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ်
                                                             </th>
                                                         </tr>
@@ -1825,6 +1828,7 @@
                                                                 <td>{{ $result->LoanOrganization }}</td>
                                                                 <td>{{ $result->LoanAmount }}</td>
                                                                 <td>{{ $result->interest }}</td>
+                                                                <td>{{ $result->currency}} </td>
 
                                                                 <td>
                                                                     @if ($result->LoanAttah != null)
