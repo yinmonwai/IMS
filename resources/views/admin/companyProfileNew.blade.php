@@ -3667,7 +3667,7 @@
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
                     <th>#</th>
-                    <th>ပစ္စည်းအမည် <br> HS ကုတ်နံပါတ်</th>
+                    <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
                     <th> ရေတွက်ပုံ</th>
                     <th> အရေအတွက်</th>
                     <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
@@ -3684,7 +3684,7 @@
                     {{-- {{ dd($val->machine_type?->name)}} --}}
                     <tr>
                         <td>{{ $i++ }}</td>
-                        <td>{{ $val->Description }}</td>
+                        <td>{{ $val->Description}}</td>
                         {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
@@ -3708,7 +3708,7 @@
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
                     <th>#</th>
-                    <th>ပစ္စည်းအမည်</th>
+                    <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
                     <th> ရေတွက်ပုံ</th>
                     <th> အရေအတွက်</th>
                     <th>တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
@@ -3746,7 +3746,7 @@
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
                     <th>#</th>
-                    <th>ပစ္စည်းအမည်</th>
+                    <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
                     <th> ရေတွက်ပုံ</th>
                     <th> အရေအတွက်</th>
                     <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
