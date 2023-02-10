@@ -2105,8 +2105,7 @@
                                                                 ဝန်ထမ်းအမျိုးအစား <br> (according to ISCO-08)
                                                             </th>
                                                             <th colspan="8" style="text-align:center;"
-                                                                rowspan="1"> ၁၀နှစ်မှာအများဆုံးခန့်ထားမည့်
-                                                                စုစုပေါင်းဝန်ထမ်း</th>
+                                                                rowspan="1"> ၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့် စုစုပေါင်းဝန်ထမ်း</th>
                                                         </tr>
                                                         <tr>
                                                             <th colspan="4" style="text-align:center;"
@@ -2123,25 +2122,25 @@
                                                                 အဆိုပြုချက်ပါအရေအတွက်
                                                             </th>
                                                             <th style="width: 100px;text-align:center;">
-                                                                လစာနှုန်း ထား <br>(MMK)
+                                                                ပျမ်းမျှလစာနှုန်းထား<br>(MMK)
                                                             </th>
                                                             <th style="width: 50px;text-align:center;">
                                                                 ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်
                                                             </th>
                                                             <th style="width: 100px;text-align:center;">
-                                                                တိုးထားသည့်၀န်ထမ်းအရေအတွက်
+                                                                တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက်
                                                             </th>
                                                             <th style="width: 50px;text-align:center;">
                                                                 အဆိုပြုချက်ပါအရေအတွက်
                                                             </th>
                                                             <th style="width: 100px;text-align:center;">
-                                                                တစ်လ လစာနှုန်း ထား <br>(USD)
+                                                                ပျမ်းမျှလစာနှုန်းထား<br>(USD)
                                                             </th>
                                                             <th style="width: 50px;text-align:center;">
                                                                 ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်
                                                             </th>
                                                             <th style="width: 100px;text-align:center;">
-                                                                တိုးထားသည့်၀န်ထမ်းအရေအတွက်
+                                                                တိုးမြှင့်ပြီး၀န်ထမ်းအရေအတွက်
                                                             </th>
                                                         </tr>
                                                     </thead>
