@@ -2474,6 +2474,9 @@
                                         </tr>
                                         <tr>
 
+
+                                            <th width="10%"></th>
+                                            <th></th>
                                             <th></th>
                                             <th></th>
                                             <!-- <th><span class="en">Export Country</span><span
@@ -2491,6 +2494,8 @@
 
                                         </tr>
                                         <tr>
+                                            <th>#</th>
+                                            <th>အကြောင်းအရာ</th>
                                             <th><span class="en">Product Name/ HS Code</span><span
                                                     class="mm">ထုတ်ကုန်အမည်/ HS ကုဒ်နံပါတ်</span></th>
                                             <th><span class="en">Brand</span><span
@@ -2635,6 +2640,8 @@
 
                                         @foreach ($product_foreign as $product_foreigner)
                                             <tr>
+                                                <td>{{ $loop->index + 1 }}</td>
+                                                <td>{{$product_foreigner->type == 1 ?'ထပ်တိုး' :'မူလ'}}</td>
                                                 <td>{{ $product_foreigner->Description }}/{{ $product_foreigner->hscode?->code }}
                                                 </td>
                                                 <td>{{ $product_foreigner->Brand }}</td>
@@ -2720,6 +2727,8 @@
 
                                             <th></th>
                                             <th></th>
+                                            <th></th>
+                                            <th></th>
                                             <th colspan="5">First Year</th>
                                             <th colspan="5">Second Year</th>
                                             <th colspan="5">Third Year</th>
@@ -2733,6 +2742,8 @@
 
                                         </tr>
                                         <tr>
+                                            <th>#</th>
+                                            <th>အကြောင်းအရာ</th>
                                             <th><span class="en">Product Name/ HS Code</span><span
                                                     class="mm">ထုတ်ကုန်အမည်/ HS ကုဒ်နံပါတ်</span></th>
                                             <th><span class="en">Brand</span><span
@@ -2874,6 +2885,8 @@
                                     <tbody>
                                         @foreach ($product_local as $product_locate)
                                             <tr>
+                                                <td>{{ $loop->index + 1 }}</td>
+                                                <td>{{$product_locate->type == 1 ? 'ထပ်တိုး' : 'မူလ'}}</td>
                                                 <td>{{ $product_locate->Description }}/{{ $product_locate->hscode?->code }}
                                                 </td>
                                                 <td>{{ $product_locate->Brand }}</td>
@@ -2966,6 +2979,8 @@
                                         </tr>
                                         <tr>
                                             <th></th>
+                                            <th></th>
+                                            <th></th>
                                             <th colspan="5">First Year</th>
                                             <th colspan="5">Second Year</th>
                                             <th colspan="5">Third Year</th>
@@ -2979,6 +2994,8 @@
                                             <th></th>
                                         </tr>
                                         <tr>
+                                            <th>#</th>
+                                            <th>အကြောင်းအရာ</th>
                                             <th><span class="en">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
                                                     class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
@@ -3160,6 +3177,8 @@
                                     <tbody>
                                         @foreach ($service_foreign as $service_foreigner)
                                             <tr>
+                                                <td>{{$loop->index + 1}}</td>
+                                                <td>{{$service_foreigner->type == 1 ? 'ထပ်တိုး' : 'မူလ'}}</td>
                                                 <td>{{ $service_foreigner->Description }}</td>
 
                                                 @foreach ($yearlyProducts as $yearlyProduct)
@@ -3238,6 +3257,8 @@
                                         </tr>
                                         <tr>
                                             <th></th>
+                                            <th></th>
+                                            <th></th>
                                             <th colspan="5">First Year</th>
                                             <th colspan="5">Second Year</th>
                                             <th colspan="5">Third Year</th>
@@ -3251,6 +3272,8 @@
                                             <th></th>
                                         </tr>
                                         <tr>
+                                            <th>#</th>
+                                            <th>အကြောင်းအရာ</th>
                                             <th><span class="en">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
                                                     class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
@@ -3432,6 +3455,8 @@
                                     <tbody>
                                         @foreach ($service_local as $service_localer)
                                             <tr>
+                                                <td>{{$loop->index + 1}}</td>
+                                                <td>{{$service_localer->type == 1 ? 'ထပ်တိုး' : 'မူလ'}}</td>
                                                 <td>{{ $service_localer->Description }}</td>
 
                                                 @foreach ($yearlyProducts as $yearlyProduct)
