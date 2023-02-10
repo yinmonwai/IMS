@@ -4,7 +4,7 @@
     <thead class="align-middle">
         <tr>
             <th><span class="en">No</span><span class="mm">စဉ်</span></th>
-            <th><span class="en">Item Name/HS Code</span><span class="mm">ပစ္စည်းအမည်</span></th>
+            <th><span class="en">Item Name/HS Code</span><span class="mm">ပစ္စည်းအမည်/HSကုဒ်နံပါတ်</span></th>
             <th><span class="en">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
             <th><span class="en">Qty</span><span class="mm"> အရေအတွက်</span></th>
             <th><span class="en">Unit Price in USD</span><span class="mm">

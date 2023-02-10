@@ -20,7 +20,7 @@
             <tr>
                 <th><span class="en">No</span><span class="mm">စဉ်</span></th>
                 <th><span class="en">Raw Material Name/HS Code</span><span
-                        class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
+                        class="mm">ကုန်ကြမ်းအမည်/HSကုဒ်</span></th>
                 <th><span class="en">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
                 <th><span class="en">Qty</span><span class="mm"> အရေအတွက်</span></th>
                 <th><span class="en">Unit Price in USD</span><span class="mm">
@@ -58,7 +58,7 @@
             <tr>
                 <th><span class="en">No</span><span class="mm">စဉ်</span></th>
                 <th><span class="en">Raw Material Name/HS Code</span><span
-                        class="mm">ကုန်ကြမ်းအမည်/HSကုတ်</span></th>
+                        class="mm">ကုန်ကြမ်းအမည်/HSကုဒ်</span></th>
                 <th><span class="en">Unit</span><span class="mm"> ရေတွက်ပုံ</span></th>
                 <th><span class="en">Qty</span><span class="mm"> အရေအတွက်</span></th>
                 <th><span class="en">Unit Price in USD</span><span class="mm">
