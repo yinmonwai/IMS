@@ -3794,7 +3794,7 @@
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
                     <th>#</th>
-                    <th>ကုန်ကြမ်းအမည်/HSကုတ်</th>
+                    <th>ကုန်ကြမ်းအမည်/HSကုဒ်</th>
                     <th> ရေတွက်ပုံ</th>
                     <th> အရေအတွက်</th>
                     <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
@@ -3833,7 +3833,7 @@
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
                     <th>#</th>
-                    <th>ကုန်ကြမ်းအမည်/HSကုတ်</th>
+                    <th>ကုန်ကြမ်းအမည်/HSကုဒ်</th>
                     <th> ရေတွက်ပုံ</th>
                     <th> အရေအတွက်</th>
                     <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
@@ -3849,7 +3849,7 @@
                     <tr>
                         <td>{{ $i++ }}</td>
                         {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
-                        <td>{{ $val->Description }}</td>
+                        <td>{{ $val->Description }}  <br> {{ $val->hs_code?->code }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
