@@ -224,15 +224,13 @@
                                                                             <td> - </td>
                                                                         @break
                                                                     @endswitch
-                                                                    <td>{{ $landRent->leaseStartDate }}
+                                                                    <td>{{ formatDateMM($landRent->leaseStartDate) }}
                                                                     </td>
-                                                                    <td>{{ $landRent->leaseEndDate }}</td>
+                                                                    <td>{{ formatDateMM($landRent->leaseEndDate) }}</td>
                                                                     @php
                                                                         $periodArr = explode(',', $landRent->leasePeriod);
                                                                     @endphp
-                                                                    <td>{{ $periodArr[0] }}နှစ်၊
-                                                                        {{ $periodArr[1] }}လ၊
-                                                                        {{ $periodArr[2] }}ရက်</td>
+                                                                    <td>{{formatPeriodMM($periodArr[0],$periodArr[1],$periodArr[2])}}</td>
                                                                 </tr>
                                                             @endif
                                                         @endforeach
