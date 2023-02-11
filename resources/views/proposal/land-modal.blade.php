@@ -269,8 +269,6 @@
                         ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</span>
                     <span class="en">Is location located in specific zone?</span>
                 </h6>
-
-                <br>
                 <div class="form-check form-check-inline mb-2">
                     <input id="zoneYes" class="form-check-input checkZone" type="radio" name="checkZone"
                         value="1">

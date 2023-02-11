@@ -350,7 +350,7 @@
                                 @foreach ($permitType as $result)
                                     <option class="" value="{{ $result->id }}"
                                         {{ $result->id == $profile->formOfInvestment ? 'selected' : '' }}>
-                                        {{ $result->nameENG }}</option>
+                                        {{ $result->nameMM }}</option>
                                 @endforeach
                             </select>
                         </fieldset>
@@ -1892,20 +1892,13 @@
                                                                     @endif
                                                                 </td>
                                                                 <td>
-                                                                    {{ \Carbon\Carbon::parse($result->CapitalBroughtDateFrom)->format('d-m-Y') }}
+                                                                    {{formatDateMM($result->CapitalBroughtDateFrom)}}
                                                                 </td>
                                                                 <td>
-                                                                    {{ \Carbon\Carbon::parse($result->CapitalBroughtDateTo)->format('d-m-Y') }}
+                                                                    {{ formatDateMM($result->CapitalBroughtDateTo)}}
                                                                 </td>
                                                                 <td>
-                                                                    @if ($result->capital_brought_year != 0 && $result->capital_brought_month != 0)
-                                                                        {{ $result->capital_brought_year }}နှစ်
-                                                                        {{ $result->capital_brought_month }}လ
-                                                                    @elseif($result->capital_brought_year == 0 && $result->capital_brought_month != 0)
-                                                                        {{ $result->capital_brought_month }}လ
-                                                                    @else
-                                                                        {{ $result->capital_brought_year }}နှစ်
-                                                                    @endif
+                                                                    {{formatPeriodMM($result->capital_brought_year,$result->capital_brought_month,$result->capital_brought_day)}}
                                                                 </td>
                                                             </tr>
                                                         @endforeach
@@ -2416,13 +2409,13 @@
                                             <td>{{ $result->phone }}</td>
                                             <td>{{ $result->email }}</td>
                                             <td>{{ $result->PassportNo }}</td>
-                                            <td>{{ $result->DateOfBirth }}</td>
-                                            <td>{{ $result->gender == 1 ? 'Male' : 'Female' }}</td>
+                                            <td>{{ formatDateMM($result->DateOfBirth) }}</td>
+                                            <td>{{ $result->gender == 1 ? 'ကျား' : 'မ' }}</td>
                                             <td>{{ $result->nationality?->NationalityName }}</td>
                                             <td>{{ $result->stay_extension?->StayExtensionMM }}</td>
-                                            <td>{{ $result->StartWorkingDate }}</td>
-                                            <td>{{ $result->EndWorkingDate }}</td>
-                                            <td>{{ $result->MartialStatus == 1 ? 'Married' : 'Unmarried' }}</td>
+                                            <td>{{ formatDateMM($result->StartWorkingDate) }}</td>
+                                            <td>{{ formatDateMM($result->EndWorkingDate) }}</td>
+                                            <td>{{ $result->MartialStatus == 1 ? 'အိမ်ထောင်ရှိ' : 'အိမ်ထောင်မရှိ' }}</td>
                                             <td>{{ $result->country?->CountryName }}</td>
                                             <td>{{ $result->position?->PositionName }}</td>
                                             <td>{{ $result->CurrentSalary }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}
@@ -2430,7 +2423,7 @@
                                             <td>{{ $result->LocalAddress }}</td>
                                             <td>{{ $result->ForeignAddress }}</td>
                                             <td>{{ $result->ApproveLetterNo }}</td>
-                                            <td>{{ $result->ApproveDate }}</td>
+                                            <td>{{ formatDateMM($result->ApproveDate) }}</td>
                                             <td>{{ $result->StayExtensionTime }}</td>
                                             <td><a href="{{ asset($result->MICPermitAttach) }}"
                                                     target="_blank" class="btn btn-primary ">View</a></td>

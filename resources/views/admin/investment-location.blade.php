@@ -70,9 +70,8 @@
                                 {{ $heading }}</span>
                         </button>
                     </div>
-                    <div id="land{{ $key }}"
-                        class="accordion-collapse collapse"
-                        data-bs-parent="" style="width: 100%;">
+                    <div id="land{{ $key }}" class="accordion-collapse collapse" data-bs-parent=""
+                        style="width: 100%;">
                         <div class="container p-4">
                             <div class="row">
                                 <h5>မြေပိုင်ရှင်</h5>
@@ -80,8 +79,7 @@
                                     <fieldset class="form-group">
                                         <label>ပိုင်ရှင်အမျိုးအစား </label>
                                         <select class="form-control mt-2"
-                                            @if ($profile->status == 1) disabled @endif
-                                             disabled>
+                                            @if ($profile->status == 1) disabled @endif disabled>
                                             @foreach ($ownerTypes as $val)
                                                 <option @if ($val->id == $land->OwnerType) selected @endif
                                                     value="{{ $val->id }}">{{ $val->name }}
@@ -98,8 +96,7 @@
                                     <div class="col-12 ">
                                         <fieldset class="form-group">
                                             <label>မြေပိုင်ရှင်အမည်</label>
-                                            <input type="text" value="{{ $land->Name }}"
-                                                class="form-control mt-2"
+                                            <input type="text" value="{{ $land->Name }}" class="form-control mt-2"
                                                 disabled>
                                     </div>
                                 </div>
@@ -110,16 +107,14 @@
                                         <fieldset class="form-group">
                                             <label>ကုမ္ပဏီအမည်</label>
                                             <input type="text" value="{{ $land->CompanyName }}"
-                                                class="form-control mt-2"
-                                                disabled>
+                                                class="form-control mt-2" disabled>
                                         </fieldset>
                                     </div>
                                     <div class="col-6">
                                         <fieldset class="form-group">
                                             <label>ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</label>
                                             <input type="text" value="{{ $land->CompanyRegistrationNo }}"
-                                                class="form-control mt-2"
-                                                disabled>
+                                                class="form-control mt-2" disabled>
                                         </fieldset>
                                     </div>
                                 </div>
@@ -130,8 +125,7 @@
                                         <fieldset class="form-group">
                                             <label>အစိုးရဌာနအမည်</label>
                                             <input type="text" value="{{ $land->GovernmentName }}"
-                                                class="form-control mt-2"
-                                                disabled>
+                                                class="form-control mt-2" disabled>
                                         </fieldset>
                                     </div>
                                 </div>
@@ -144,8 +138,8 @@
                                     <fieldset class="form-group">
                                         <label>အမည်</label>
                                         <input type="text" value="{{ $land->ContactName }}"
-                                            class="form-control mt-2" name="landContactName"
-                                            id="landContactName" disabled>
+                                            class="form-control mt-2" name="landContactName" id="landContactName"
+                                            disabled>
                                     </fieldset>
                                 </div>
                                 <div class="col-6">
@@ -160,16 +154,16 @@
                                     <fieldset class="form-group">
                                         <label>ဖုန်းနံပါတ်</label>
                                         <input type="text" value="{{ $land->ContactPhone }}"
-                                            class="form-control mt-2" name="landContactPhone"
-                                            id="landContactPhone" disabled>
+                                            class="form-control mt-2" name="landContactPhone" id="landContactPhone"
+                                            disabled>
                                     </fieldset>
                                 </div>
                                 <div class="col-6 mt-2">
                                     <fieldset class="form-group">
                                         <label>အီးမေးလ်လိပ်စာ</label>
                                         <input type="text" value="{{ $land->ContactEmail }}"
-                                            class="form-control mt-2" name="landContactEmail"
-                                            id="landContactEmail" disabled>
+                                            class="form-control mt-2" name="landContactEmail" id="landContactEmail"
+                                            disabled>
                                     </fieldset>
                                 </div>
                             </div>
@@ -226,11 +220,13 @@
                                                                     @endswitch
                                                                     <td>{{ formatDateMM($landRent->leaseStartDate) }}
                                                                     </td>
-                                                                    <td>{{ formatDateMM($landRent->leaseEndDate) }}</td>
+                                                                    <td>{{ formatDateMM($landRent->leaseEndDate) }}
+                                                                    </td>
                                                                     @php
                                                                         $periodArr = explode(',', $landRent->leasePeriod);
                                                                     @endphp
-                                                                    <td>{{formatPeriodMM($periodArr[0],$periodArr[1],$periodArr[2])}}</td>
+                                                                    <td>{{ formatPeriodMM($periodArr[0], $periodArr[1], $periodArr[2]) }}
+                                                                    </td>
                                                                 </tr>
                                                             @endif
                                                         @endforeach
@@ -248,13 +244,15 @@
                                 <div class="col-3">
                                     <fieldset class="form-group">
                                         <label>ပြည်နယ်/ တိုင်းဒေသကြီး</label>
-                                        <select name="landRegion" class="form-control mt-2 abc"
-                                            id="regionLandSelect" data-val="1" disabled>
+                                        <select name="landRegion" class="form-control mt-2 abc" id="regionLandSelect"
+                                            data-val="1" disabled>
                                             <option value="">Select</option>
                                             @foreach ($region as $result)
-                                                <option @if ($result->id == $land->region_id) selected @endif
+                                                <option data-lang_mm="{{ $result->RegionNameMM }}"
+                                                    data-lang_en="{{ $result->RegionName }}"
+                                                    @if ($result->id == $land->region_id) selected @endif
                                                     value="{{ $result->id }}">
-                                                    {{ $result->RegionName }}</option>
+                                                    {{ $result->RegionNameMM }}</option>
                                             @endforeach
                                         </select>
                                     </fieldset>
@@ -269,7 +267,7 @@
                                             @foreach ($district as $result)
                                                 <option @if ($result->id == $land->district_id) selected @endif
                                                     value="{{ $result->id }}">
-                                                    {{ $result->DistrictName }}</option>
+                                                    {{ $result->DistrictNameMM }}</option>
                                             @endforeach
                                         </select>
                                     </fieldset>
@@ -295,17 +293,18 @@
                                         <fieldset class="form-group">
                                             <label><span class="mm">မြို့နယ်ခွဲ</span><span
                                                     class="en">Subtownship</span></label>
-                                            <input value="{{ $land->subtownship->subtownship_name }}" disabled name="landSubtownship" class="form-control mt-2 en"/>
-                                            <input value="{{ $land->subtownship->subtownship_name_mm }}" disabled name="landSubtownship" class="form-control mt-2 mm"/>
+                                            <input value="{{ $land->subtownship->subtownship_name }}" disabled
+                                                name="landSubtownship" class="form-control mt-2 en" />
+                                            <input value="{{ $land->subtownship->subtownship_name_mm }}" disabled
+                                                name="landSubtownship" class="form-control mt-2 mm" />
                                         </fieldset>
                                     </div>
                                 @endisset
                                 <div class="col-3 ">
                                     <fieldset class="form-group">
                                         <label>ရပ်ကွက်</label>
-                                        <input type="text" value="{{ $land->ward }}"
-                                            class="form-control mt-2" name="landWard" id="landWard"
-                                            disabled>
+                                        <input type="text" value="{{ $land->ward }}" class="form-control mt-2"
+                                            name="landWard" id="landWard" disabled>
                                     </fieldset>
                                 </div>
 
@@ -318,23 +317,31 @@
                                 </div>
                             </div>
 
-                            <h6 class="mt-3"><span class="mm ">တည်နေရာသည် သက်ဆိုင်ရာ ဇုန်အတွင်း ရှိ၊
-                                    မရှိ ဖော်ပြပါ။</span>
-                            </h6>
+                            <h6 class="mt-3 mm">တည်နေရာသည် သက်ဆိုင်ရာ ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</h6>
+                            <div class="form-check form-check-inline mt-2">
+                                <input disabled id="zoneYes" class="form-check-input" type="radio"
+                                    name="checkZone" @if ($land->businessZone_id) checked @endif value="1">
+                                <label class="form-check-label" for="zoneYes">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input disabled id="zoneNo" class="form-check-input" type="radio"
+                                    name="checkZone" @if (!$land->businessZone_id) checked @endif value="0">
+                                <label class="form-check-label" for="zoneNo">No</label>
+                            </div>
+                            @if ($land->businessZone_id)
                                 <div class="row mt-1">
                                     <div class="col-6 mt-2 ">
                                         <fieldset class="form-group">
                                             <label>ပြည်နယ်/ တိုင်းဒေသကြီး</label>
-                                            <select name="businessRegion"
-                                                class="form-control mt-2 businessRegion" disabled>
+                                            <select name="businessRegion" class="form-control mt-2 businessRegion"
+                                                disabled>
                                                 <option value="">Select</option>
                                                 @foreach ($zones as $zone)
                                                     @if ($zone->id == $land->businessZone_id)
                                                         @foreach ($region as $result)
-                                                            <option
-                                                                @if ($result->id == $zone->region_id) selected @endif
+                                                            <option @if ($result->id == $zone->region_id) selected @endif
                                                                 value="{{ $result->id }}">
-                                                                {{ $result->RegionName }}</option>
+                                                                {{ $result->RegionNameMM }}</option>
                                                         @endforeach
                                                     @endif
                                                 @endforeach
@@ -347,10 +354,12 @@
                                             <label>စီးပွားရေး ဇုန်</label>
                                             <select name="businessZone" id="businessZone"
                                                 class="form-control mt-2 businessZone" disabled>
+                                                <option value="">Select</option>
                                                 @foreach ($zones as $zone)
-                                                    <option
+                                                    <option data-lang_mm="{{ $zone->nameMM }}"
+                                                        data-lang_en="{{ $zone->name }}"
                                                         @if ($zone->id == $land->businessZone_id) selected @endif
-                                                        value="{{ $zone->id }}">{{ $zone->name }}
+                                                        value="{{ $zone->id }}">{{ $zone->nameMM }}
                                                     </option>
                                                 @endforeach
                                             </select>
@@ -358,167 +367,156 @@
                                     </div>
 
                                 </div>
+                            @endif
 
-                                <div class="row mt-2">
-                                    <div class="row" id="LandAeraTable">
-                                        <div class="col-md-12 mt-3">
-                                            <h5>
-                                                <label>
-                                                    မြေဧရိယာ
-                                                </label>
-                                            </h5>
-                                            <div class="form-group">
-                                                <div class="row">
-                                                    <div class="col-sm-12">
-                                                        <table class="table table-bordered text-center">
-                                                            <thead class="align-middle">
-                                                                <tr>
-                                                                    <th class="sorting">
-                                                                        <label>အကြောင်းအရာ</label>
-                                                                    </th>
-                                                                    <th class="sorting" tabindex="0"
-                                                                        aria-controls="DirectorTbl"
-                                                                        rowspan="1" colspan="1">
-                                                                        <label>အကျယ်အဝန်း(ဧက)</label>
-                                                                    </th>
-                                                                    <th class="sorting">
-                                                                        <label>မြေအမျိုးအစား</label>
-                                                                    </th>
-                                                                    <th class="sorting sorting_asc"
-                                                                        tabindex="0"
-                                                                        aria-controls="DirectorTbl"
-                                                                        rowspan="1" colspan="1"
-                                                                        aria-sort="ascending"
-                                                                        id="buildingActionCol">
-                                                                        <label>မြေငှားရမ်းခနှုန်းထား</label>
-                                                                    </th>
-                                                                    <th class="sorting sorting_asc"
-                                                                        tabindex="0"
-                                                                        aria-controls="DirectorTbl"
-                                                                        rowspan="1" colspan="1"
-                                                                        aria-sort="ascending"
-                                                                        id="buildingActionCol">
-                                                                        <label>မြေငှားရမ်းခပေးချေမှု</label>
-                                                                    </th>
-                                                                    <th class="sorting sorting_asc"
-                                                                        tabindex="0"
-                                                                        aria-controls="DirectorTbl"
-                                                                        rowspan="1" colspan="1"
-                                                                        aria-sort="ascending"
-                                                                        id="buildingActionCol">
-                                                                        <label>ငွေကြေးပုံစံ</label>
-                                                                    </th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody id="landArea">
-                                                                @foreach ($landAreas as $landArea)
-                                                                    @if ($landArea->proposal_land_id == $land->id)
-                                                                        <tr>
-                                                                            @switch($landArea->information)
-                                                                                @case(0)
-                                                                                    <td> မူလ </td>
-                                                                                @break
-
-                                                                                @case(1)
-                                                                                    <td> ပထမအကြိမ် </td>
-                                                                                @break
-
-                                                                                @case(2)
-                                                                                    <td> ဒုတိယအကြိမ် </td>
-                                                                                @break
-
-                                                                                @case(3)
-                                                                                    <td> ထပ်တိုး </td>
-                                                                                @break
-
-                                                                                @default
-                                                                                    <td> - </td>
-                                                                                @break
-                                                                            @endswitch
-                                                                            <td>{{ $landArea->landAreaAcres }}
-                                                                            </td>
-                                                                            <td>{{ $landArea->landType }}
-                                                                            </td>
-                                                                            <td>{{ $landArea->leasePriceOneYear ? $landArea->leasePriceOneYear : $landArea->leasePriceOneMonth }}
-                                                                            </td>
-                                                                            <td>{{ $landArea->paymentType == 1 ? 'Per Year' : 'Per Month' }}
-                                                                            </td>
-                                                                            <td>{{ $landArea->currency_id == 1 ? 'USD' : 'MMK' }}
-                                                                            </td>
-                                                                        </tr>
-                                                                    @endif
-                                                                @endforeach
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-3">
-                                    <div class="col-12">
-                                        <fieldset class="form-group">
-                                            <label>ငှားရမ်းမည့် ပစ္စည်း </label> <b
-                                                class="text-danger">*</b>
-                                            <textarea class="form-control mt-2" name="rentTypes"
-                                                id="rentTypes" disabled>{{ $land->otherRental }}</textarea>
-                                        </fieldset>
-                                    </div>
-                                </div>
-
-                                <div class="row">
+                            <div class="row mt-2">
+                                <div class="row" id="LandAeraTable">
                                     <div class="col-md-12 mt-3">
-                                        အဆောက်အဦးအချက်အလက်</span>
-                                        <br>
-
+                                        <h5>
+                                            <label>
+                                                မြေဧရိယာ
+                                            </label>
+                                        </h5>
                                         <div class="form-group">
                                             <div class="row">
                                                 <div class="col-sm-12">
                                                     <table class="table table-bordered text-center">
-                                                        <thead>
+                                                        <thead class="align-middle">
                                                             <tr>
-                                                                <th class="sorting" tabindex="0"
-                                                                    rowspan="1" colspan="1"
-                                                                    style="width: 133px;">
-                                                                    အရေအတွက်
+                                                                <th class="sorting">
+                                                                    <label>အကြောင်းအရာ</label>
                                                                 </th>
                                                                 <th class="sorting" tabindex="0"
-                                                                    rowspan="1" colspan="1"
-                                                                    style="width: 134px;">
-                                                                    အတိုင်းအတာ
+                                                                    aria-controls="DirectorTbl" rowspan="1"
+                                                                    colspan="1">
+                                                                    <label>အကျယ်အဝန်း(ဧက)</label>
                                                                 </th>
-                                                                <th class="sorting" tabindex="0"
-                                                                    rowspan="1" colspan="1"
-                                                                    style="width: 134px;">
-                                                                    ဧရိယာ
+                                                                <th class="sorting">
+                                                                    <label>မြေအမျိုးအစား</label>
                                                                 </th>
-                                                                <th class="sorting" tabindex="0"
-                                                                    rowspan="1" colspan="1"
-                                                                    style="width: 133px;">
-                                                                    အလွှာ
+                                                                <th class="sorting sorting_asc" tabindex="0"
+                                                                    aria-controls="DirectorTbl" rowspan="1"
+                                                                    colspan="1" aria-sort="ascending"
+                                                                    id="buildingActionCol">
+                                                                    <label>မြေငှားရမ်းခနှုန်းထား</label>
                                                                 </th>
-
+                                                                <th class="sorting sorting_asc" tabindex="0"
+                                                                    aria-controls="DirectorTbl" rowspan="1"
+                                                                    colspan="1" aria-sort="ascending"
+                                                                    id="buildingActionCol">
+                                                                    <label>မြေငှားရမ်းခပေးချေမှု</label>
+                                                                </th>
+                                                                <th class="sorting sorting_asc" tabindex="0"
+                                                                    aria-controls="DirectorTbl" rowspan="1"
+                                                                    colspan="1" aria-sort="ascending"
+                                                                    id="buildingActionCol">
+                                                                    <label>ငွေကြေးပုံစံ</label>
+                                                                </th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody id="buildingInfo">
-                                                            @foreach ($land->buildings as $building)
-                                                                <tr>
-                                                                    <td>{{ $building->qty }}</td>
-                                                                    <td>{{ $building->unit }}</td>
-                                                                    <td>{{ $building->area }}</td>
-                                                                    <td>{{ $building->floor }}</td>
-                                                                </tr>
+                                                        <tbody id="landArea">
+                                                            @foreach ($landAreas as $landArea)
+                                                                @if ($landArea->proposal_land_id == $land->id)
+                                                                    <tr>
+                                                                        @switch($landArea->information)
+                                                                            @case(0)
+                                                                                <td> မူလ </td>
+                                                                            @break
+
+                                                                            @case(1)
+                                                                                <td> ပထမအကြိမ် </td>
+                                                                            @break
+
+                                                                            @case(2)
+                                                                                <td> ဒုတိယအကြိမ် </td>
+                                                                            @break
+
+                                                                            @case(3)
+                                                                                <td> ထပ်တိုး </td>
+                                                                            @break
+
+                                                                            @default
+                                                                                <td> - </td>
+                                                                            @break
+                                                                        @endswitch
+                                                                        <td>{{ $landArea->landAreaAcres }}
+                                                                        </td>
+                                                                        <td>{{ $landArea->landType }}
+                                                                        </td>
+                                                                        <td>{{ $landArea->leasePriceOneYear ? $landArea->leasePriceOneYear : $landArea->leasePriceOneMonth }}
+                                                                        </td>
+                                                                        <td>{{ $landArea->paymentType == 1 ? 'Per Year' : 'Per Month' }}
+                                                                        </td>
+                                                                        <td>{{ $landArea->currency_id == 1 ? 'USD' : 'MMK' }}
+                                                                        </td>
+                                                                    </tr>
+                                                                @endif
                                                             @endforeach
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <fieldset class="form-group">
+                                        <label>ငှားရမ်းမည့် ပစ္စည်း </label> <b class="text-danger">*</b>
+                                        <textarea class="form-control mt-2" name="rentTypes" id="rentTypes" disabled>{{ $land->otherRental }}</textarea>
+                                    </fieldset>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 mt-3">
+                                    အဆောက်အဦးအချက်အလက်</span>
+                                    <br>
+
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <table class="table table-bordered text-center">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="sorting" tabindex="0" rowspan="1"
+                                                                colspan="1" style="width: 133px;">
+                                                                အရေအတွက်
+                                                            </th>
+                                                            <th class="sorting" tabindex="0" rowspan="1"
+                                                                colspan="1" style="width: 134px;">
+                                                                အတိုင်းအတာ
+                                                            </th>
+                                                            <th class="sorting" tabindex="0" rowspan="1"
+                                                                colspan="1" style="width: 134px;">
+                                                                ဧရိယာ
+                                                            </th>
+                                                            <th class="sorting" tabindex="0" rowspan="1"
+                                                                colspan="1" style="width: 133px;">
+                                                                အလွှာ
+                                                            </th>
+
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="buildingInfo">
+                                                        @foreach ($land->buildings as $building)
+                                                            <tr>
+                                                                <td>{{ $building->qty }}</td>
+                                                                <td>{{ $building->unit }}</td>
+                                                                <td>{{ $building->area }}</td>
+                                                                <td>{{ $building->floor }}</td>
+                                                            </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
