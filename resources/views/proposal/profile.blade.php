@@ -13,8 +13,8 @@
                         <span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span>
                         <span class="en">Company Name</span>
                     </label>
-                    <input class="form-control" value="{{ $profile->CompanyName ?? $user->company_name }}" name="CompanyName"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <input class="form-control" value="{{ $profile->CompanyName ?? $user->company_name }}"
+                        name="CompanyName" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
             <div class="col-4">
@@ -23,8 +23,8 @@
                         <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                         <span class="en">Registeration No</span>
                     </label>
-                    <input class="form-control" value="{{ $profile->CompanyRegistrationNo ?? $user->registration_no }}" name="comRegisterNo"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <input class="form-control" value="{{ $profile->CompanyRegistrationNo ?? $user->registration_no }}"
+                        name="comRegisterNo" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
             <div class="col-4">
@@ -40,35 +40,38 @@
         <div class="row mt-3">
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား? </span><span
-                            class="en">Commercial Date </span></label>
-                    <label><input type="radio" class="form-check-input ml-3" name="commercialChecked" value="1"
-                            {{ $profile->commercialChecked == '1' ? 'checked' : '' }}><span class="text-dark">
-                            Yes</span></label>
-                    <label><input type="radio" class="form-check-input" name="commercialChecked" value="2"
-                            {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark">
-                            No</span></label>
-                    <div class="row mt-2" id="commercialDT">
-                        <div class="col-4">
-                            <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ :</span><span class="en">Commercia
-                                    Date :</span></label>
-                        </div>
-                        <div class="col-8">
-                            <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                                name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
-                        </div>
-                    </div>
-                    <div class="row mt-2" id="commercialDT2">
-                        <div class="col-5">
-                            <label><span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ :</span><span
-                                    class="en">Commercia Date :</span></label>
-                        </div>
-                        <div class="col-7">
-                            <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
-                                name="CommercialDatePre" {{ $profile->status == 2 ? 'disabled' : '' }}>
-                        </div>
-                    </div>
+                    <label class="text-danger">
+                        <span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား? </span>
+                        <span class="en">Commercial Date </span>
+                    </label>
+                    <label class="ms-2">
+                        <input type="radio" class="form-check-input" name="commercialChecked" value="1"
+                            {{ $profile->commercialChecked == '1' ? 'checked' : '' }}>
+                        <span class="text-dark">Yes</span>
+                    </label>
+                    <label class="ms-2">
+                        <input type="radio" class="form-check-input" name="commercialChecked" value="2"
+                            {{ $profile->commercialChecked == '2' ? 'checked' : '' }}>
+                        <span class="text-dark">No</span>
+                    </label>
                 </fieldset>
+                <div class="row mt-2" style="display: none;" id="commercialDT">
+                    <label class="col-auto col-form-label"><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ
+                            :</span><span class="en">Commercia
+                            Date :</span></label>
+                    <div class="col">
+                        <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
+                            name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    </div>
+                </div>
+                <div class="row mt-2" style="display: none;" id="commercialDT2">
+                    <label class="col-auto col-form-label"><span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ
+                            :</span><span class="en">Estimated Commercia Date :</span></label>
+                    <div class="col">
+                        <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
+                            name="CommercialDatePre" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    </div>
+                </div>
             </div>
             <div class="col-6">
                 <fieldset class="form-group">
@@ -185,8 +188,8 @@
                         <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</span>
                         <span class="en">Permit / Endorsement No.</span>
                     </label>
-                    <input class="form-control" value="{{ $profile->PermitNo ?? $user->permit_no }}" name="comPermitno"
-                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <input class="form-control" value="{{ $profile->PermitNo ?? $user->permit_no }}"
+                        name="comPermitno" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>
             <div class="col-6">

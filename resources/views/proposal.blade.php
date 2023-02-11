@@ -485,7 +485,7 @@
         /**
          * Choose Ultimate Organization (radio)
          */
-         $("input[name='ultimateRadio']").click(function() {
+        $("input[name='ultimateRadio']").click(function() {
             if ($("#ultimateYes").is(":checked")) {
                 $(".ultimateInfo").removeClass('d-none');
                 $(".ultimateInfo").show(1000);
@@ -827,7 +827,7 @@
             var year = parseInt(document.getElementById('year').value) || 0;
             var month = parseInt(document.getElementById('month').value) || 0;
 
-            if(year || month){
+            if (year || month) {
                 var noOfmonths = (year * 12) + month;
                 dt = new Date(document.getElementById('capitalFrom').value);
                 dt.setMonth(dt.getMonth() + noOfmonths);
@@ -835,7 +835,7 @@
                 // console.log(dt);
                 var foreign_capital_endDate = dt.toISOString().split('T')[0];
                 $('#capitalTo').val(foreign_capital_endDate);
-            }else{
+            } else {
                 $('#capitalTo').val("");
             }
         }
@@ -855,7 +855,7 @@
             var month = parseInt($('#leasePeriod_month').val()) || 0;
             var day = parseInt($('#leasePeriod_date').val()) || 0;
 
-            if(year || month || day){
+            if (year || month || day) {
                 var noOfmonths = (year * 12) + month;
                 dt = new Date($('#landRentFrom').val());
                 // console.log(dt.getDate(), dt.getMonth(), dt.getFullYear());
@@ -865,7 +865,7 @@
                 dt.setDate(dt.getDate() - 1);
                 var land_endDate = dt.toISOString().split('T')[0];
                 $('#landRentTo').val(land_endDate);
-            }else{
+            } else {
                 $('#landRentTo').val("");
             }
 
@@ -916,7 +916,7 @@
             var month = parseInt(document.getElementById('invMonth').value) || 0;
             var day = parseInt(document.getElementById('invDay').value) || 0;
 
-            if(year || month || day){
+            if (year || month || day) {
                 var noOfmonths = (year * 12) + month;
                 dt = new Date(document.getElementById('investmentStartDate').value);
                 dt.setMonth(dt.getMonth() + noOfmonths);
@@ -925,7 +925,7 @@
 
                 var inv_endDate = dt.toISOString().split('T')[0];
                 $('#investmentEndDate').val(inv_endDate);
-            }else{
+            } else {
                 $('#investmentEndDate').val("");
             }
         }
@@ -935,7 +935,7 @@
             var month = parseInt($('#conMonth').val()) || 0;
             var day = parseInt($('#conDay').val()) || 0;
 
-            if(year || month || day){
+            if (year || month || day) {
                 var noOfmonths = (year * 12) + month;
                 dt = new Date($('#conStartDate').val());
 
@@ -945,7 +945,7 @@
 
                 var con_endDate = dt.toISOString().split('T')[0];
                 $('#conEndDate').val(con_endDate);
-            }else{
+            } else {
                 $('#conEndDate').val("");
             }
         }
@@ -1537,30 +1537,16 @@
     </script>
     <script>
         $(document).ready(function() {
-            var checkVal = $("input[name='commercialChecked']:checked").val();
-            if (checkVal == null) {
-                $('#commercialDT').hide(500);
-                $('#commercialDT2').hide(500);
-            }
-            if (checkVal == 1) {
-                $('#commercialDT').show(500);
-                $('#commercialDT2').hide(500);
-            }
-            if (checkVal == 2) {
-                $('#commercialDT2').show(500);
-                $('#commercialDT').hide(500);
-            }
-        });
-        ($("input[name='commercialChecked']")).click(function() {
-            if ($(this).val() == 1) {
-                $('#commercialDT').show(500);
-                $('#commercialDT2').hide(500);
-            }
-
-            if ($(this).val() == 2) {
-                $('#commercialDT').hide(500);
-                $('#commercialDT2').show(500);
-            }
+            $("input[name='commercialChecked']").change(function() {
+                const value = $("input[name='commercialChecked']:checked").val()
+                if (value == 1) {
+                    $('#commercialDT').show();
+                    $('#commercialDT2').hide();
+                } else if (value == 2) {
+                    $('#commercialDT').hide();
+                    $('#commercialDT2').show();
+                }
+            }).trigger('change');
         });
     </script>
 @endsection
