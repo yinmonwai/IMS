@@ -319,14 +319,14 @@
 
                             <h6 class="mt-3 mm">တည်နေရာသည် သက်ဆိုင်ရာ ဇုန်အတွင်း ရှိ၊ မရှိ ဖော်ပြပါ။</h6>
                             <div class="form-check form-check-inline mt-2">
-                                <input disabled id="zoneYes" class="form-check-input" type="radio"
-                                    name="checkZone" @if ($land->businessZone_id) checked @endif value="1">
-                                <label class="form-check-label" for="zoneYes">Yes</label>
+                                <input disabled class="form-check-input" type="radio"
+                                    @if ($land->businessZone_id) checked @endif value="1">
+                                <label class="form-check-label">Yes</label>
                             </div>
                             <div class="form-check form-check-inline">
-                                <input disabled id="zoneNo" class="form-check-input" type="radio"
-                                    name="checkZone" @if (!$land->businessZone_id) checked @endif value="0">
-                                <label class="form-check-label" for="zoneNo">No</label>
+                                <input disabled class="form-check-input" type="radio"
+                                    @if (!$land->businessZone_id) checked @endif value="0">
+                                <label class="form-check-label">No</label>
                             </div>
                             @if ($land->businessZone_id)
                                 <div class="row mt-1">

@@ -5084,13 +5084,6 @@
                     $('#buildingTable').addClass('d-none');
                 }
             });
-            $('input[name="checkZone"]').click(function() {
-                if ($('#zoneYes').is(":checked")) {
-                    $('#zoneDiv').removeClass('d-none');
-                } else {
-                    $('#zoneDiv').addClass('d-none');
-                }
-            });
         });
     </script>
 
