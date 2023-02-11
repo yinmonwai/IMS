@@ -256,7 +256,7 @@ class AdminController extends Controller
                             ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
                             ->join('sections', 'application_types.section_id', '=', 'sections.id')
                             ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionNaame', 'status.name')
+                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name')
                             ->where('application_heads.status_id', 1)
                             ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
