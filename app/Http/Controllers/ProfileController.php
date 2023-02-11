@@ -1538,12 +1538,6 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            if ($request->checkZone == 1) {
-                $businessZone = $request['businessZone'];
-            } else {
-                $businessZone = null;
-            }
-
             // if($request->paymentType == 1){
             //     $perYear = $request['landLeasePriceYear'];
             //     $perMonth = NULL;
@@ -1576,7 +1570,7 @@ class ProfileController extends Controller
                 'subtownship_id' => $request['landSubtownship'],
                 'ward' => $request['landWard'],
                 'DetailAddress' => $request['landAddress'],
-                'businessZone_id' => $businessZone,
+                'businessZone_id' => $request->checkZone ? $request->businessZone : null,
                 // 'landAreaAcres'=>$request['landArea'],
                 // 'landType'=>$request['landType'],
                 // 'leasePriceOneYear' => $perYear,

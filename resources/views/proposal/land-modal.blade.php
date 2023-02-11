@@ -490,7 +490,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button id="landSave" type="button" class="btn btn-success mt-2">Save</button>
+                <button id="landSave" type="button" class="btn btn-success">Save</button>
             </div>
         </div>
     </div>

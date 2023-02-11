@@ -32,7 +32,7 @@ $(document).ready(function () {
             landSubtownship: $("#subtownshipSelect").val(),
             landWard: $("#landWard").val(),
             landAddress: $("#landAddress").val(),
-            checkZone: $(".checkZone").val(),
+            checkZone: $(".checkZone:checked").val(),
             businessZone: $("#businessZone").val(),
             // 'landArea': $('#landArea').val(),
             // 'landType': $('#landType').val(),
@@ -351,7 +351,7 @@ $(document).ready(function () {
         // $('#landRentFrom').val(res.land['leaseStartDate']);
         // $('#landRentTo').val(res.land['leaseEndDate']);
         // $('#leasePeriod').val(res.land['leasePeriod']);
-        $(".landOwnerType").val(res.land["OwnerType"]);
+        $(".landOwnerType").val(res.land["OwnerType"]).trigger('change');
         $("#landIndName").val(res.land["Name"]);
         $("#landIndNRC").val(res.land["NRC"]);
         $("#landIndPhone").val(res.land["phone"]);
@@ -373,10 +373,9 @@ $(document).ready(function () {
 
         $("#landWard").val(res.land["ward"]);
         $("#landAddress").val(res.land["DetailAddress"]);
-        zoneYes.checked = res.land.businessZone_id != null;
+        $(zoneYes).prop('checked', res.land.businessZone_id).trigger("change");
         businessZone._value = res.land.businessZone_id;
         $(".businessRegion").val(res.regionId).trigger("change");
-        $(zoneYes).trigger("change");
         // $('#landArea').val(res.land['landAreaAcres']);
         // $('#landType').val(res.land['landType']);
         // if(res.land['leasePriceOneYear'] != null){
@@ -389,20 +388,6 @@ $(document).ready(function () {
         // }
         // $('#currency option[value='+res.land["currency_id"]+']').attr('selected', 'selected');
         $("#others").val(res.land["otherRental"]);
-
-        if (res.land["OwnerType"] == "1") {
-            $("#LandInd").show();
-            $(".landGov").hide();
-            $(".landCompany").hide();
-        } else if (res.land["OwnerType"] == "2") {
-            $("#LandInd").hide();
-            $(".landGov").hide();
-            $(".landCompany").show();
-        } else if (res.land["OwnerType"] == "3") {
-            $("#LandInd").hide();
-            $(".landGov").show();
-            $(".landCompany").hide();
-        }
         $("#buildingInfo").html("");
 
         $.each(res.buildings, function (key, item) {
