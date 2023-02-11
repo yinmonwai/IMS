@@ -600,10 +600,10 @@ class AdminController extends Controller
                                                                 ->where('group', 'contract')->get();
         $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
                                                                 ->where('group', 'other')->get();
-        $product_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_foreign')->get();
-        $product_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_local')->get();
-        $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->get();
-        $service_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_local')->get();
+        $product_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_foreign')->orderBy('type')->get();
+        $product_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_local')->orderBy('type')->get();
+        $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->orderBy('type')->get();
+        $service_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_local')->orderBy('type')->get();
 
         $product_countries = $profile->product_countries->unique();
         $service_countries = $profile->service_countries->unique();
