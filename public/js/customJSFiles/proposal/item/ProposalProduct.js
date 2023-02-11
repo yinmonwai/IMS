@@ -334,7 +334,9 @@ $(document).ready(function () {
             type: "GET",
             success: function (res) {
                 $("#foreign_exportProduct").empty();
+                $("#foreign_exportProduct1").empty();
                 $("#local_exportProduct").empty();
+                $("#local_exportProduct1").empty();
                 var i = 1; // Product Foreign
                 var j = 1; // Product Local
                 $.each(res.products, function (key, val) {
@@ -395,10 +397,14 @@ $(document).ready(function () {
                     });
 
                     row += "</tr>";
-                    if (val.product_type == "product_foreign") {
+                    if (val.product_type == "product_foreign" && val.type == "0") {
                         $("#foreign_exportProduct").append(row);
-                    } else if (val.product_type == "product_local") {
+                    } else if (val.product_type == "product_local" && val.type == "0") {
                         $("#local_exportProduct").append(row);
+                    } else if (val.product_type == "product_foreign" && val.type == "1") {
+                        $("#foreign_exportProduct1").append(row);
+                    }else if (val.product_type == "product_local" && val.type == "1") {
+                        $("#local_exportProduct1").append(row);
                     }
                 });
             },

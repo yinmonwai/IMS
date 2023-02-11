@@ -319,7 +319,9 @@ $(document).ready(function () {
             success: function (res) {
                 // console.log(res)
                 $("#foreign_exportService").empty();
+                $("#foreign_exportService1").empty();
                 $("#local_exportService").empty();
+                $("#local_exportService1").empty();
                 var k = 1; // Service Foreign
                 var l = 1; // Service Local
                 $.each(res.products, function (key, val) {
@@ -383,10 +385,14 @@ $(document).ready(function () {
                         Remark +
                         "</td>\
                             </tr>";
-                    if (val.product_type == "service_foreign") {
+                    if (val.product_type == "service_foreign" && val.type == "0") {
                         $("#foreign_exportService").append(row);
-                    } else if (val.product_type == "service_local") {
+                    } else if (val.product_type == "service_local" && val.type == "0") {
                         $("#local_exportService").append(row);
+                    }else if (val.product_type == "service_foreign" && val.type == "1") {
+                        $("#foreign_exportService1").append(row);
+                    }else if (val.product_type == "service_local" && val.type == "1") {
+                        $("#local_exportService1").append(row);
                     }
                 });
             },
