@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\AffiliateInvestCompany;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppointedLabourOpening;
-use App\Models\Attachment;
 use App\Models\BuildingInformation;
 use App\Models\BusinessActivity;
 use App\Models\BusinessInformation;
@@ -40,7 +39,6 @@ use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttachDescription;
 use App\Models\ProfileAttatchment;
 use App\Models\ProfitTransfer;
-use App\Models\ProposalCapital;
 use App\Models\ProposalEmployee;
 use App\Models\ProposalEmploymentPlan;
 use App\Models\ProposalLand;
@@ -59,6 +57,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -113,10 +112,16 @@ class ProfileController extends Controller
         $currencies = Currency::all();
         $loanType = LoanType::all();
         $ownerTypes = OwnerType::all();
-        $attachFile = ProfileAttachDescription::where('group', 0)->get();
-        $attachFileOne = ProfileAttachDescription::where('group', 1)->get();
-        $foreignCurrency = Currency::where('id', 1)->first();
-        $localCurrency = Currency::where('id', 2)->first();
+
+        View::share([
+            'profile' => $profile,
+            'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
+            'attach' => [$profile, 'attach'],
+            'attaches' => [$profile, 'attaches'],
+        ]);
+
+        $foreignCurrency = Currency::find(1);
+        $localCurrency = Currency::find(2);
 
         $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
             ->where('group', 'license')->get();
@@ -164,8 +169,6 @@ class ProfileController extends Controller
             'currencies',
             'loanType',
             'ownerTypes',
-            'attachFile',
-            'attachFileOne',
             'additional_license_attaches',
             'additional_contract_attaches',
             'additional_other_attaches',
@@ -233,7 +236,7 @@ class ProfileController extends Controller
                 'Approved Foreign Total does not match Foreign Capital Amount'
             )->addIf(
                 // 1 => Wholly Myanmar Citizen Investment
-                request('comFormOfInvest') != 1 && !$profile->proposal_inv_period()->count(),
+                request('comFormOfInvest') != 1 && ! $profile->proposal_inv_period()->count(),
                 'investment_period',
                 'Investment Period is required'
             )
@@ -266,7 +269,7 @@ class ProfileController extends Controller
             'ultimate_gov_name' => null,
         ]);
 
-        $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k . $t), [
+        $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
             'cash',
             'machine',
             'raw',
@@ -274,14 +277,14 @@ class ProfileController extends Controller
             'vehicle',
             'building',
             'furniture',
-            'intellectual'
-        ]))->merge(request('otherCapital.other' . $t))->sum();
+            'intellectual',
+        ]))->merge(request('otherCapital.other'.$t))->sum();
         request()->merge([
             'totalMMK' => $getTotal('MMK'),
             'totalUSD' => $getTotal('USD'),
         ]);
 
-        $mapper = fn ($v, $t) =>  collect($v)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => $t]]);
+        $mapper = fn ($v, $t) => collect($v)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => $t]]);
 
         $profile->product_countries()->sync($mapper($request->Pcountry, 'product'));
         SpecificProduct::where('user_id', Auth::user()->id)
@@ -443,11 +446,15 @@ class ProfileController extends Controller
                 'businessSystem' => $profile->other_business_system()->updateOrCreate([], [
                     'name' => request('otherBusinessSystem', ''),
                     'nameMM' => request('otherBusinessSystem', ''),
-                ])->id
+                ])->id,
             ]);
         } else {
             $profile->other_business_system()->delete();
         }
+
+        // dd($request->has('comCommercialdate'));
+
+        $request->commenced || $profile->attach('commencement_date_attach')?->delete();
 
         $profile->update([
             'status' => $status,
@@ -456,9 +463,9 @@ class ProfileController extends Controller
             'PermitDate' => $request->comPermitdate,
             'CompanyRegistrationNo' => $request->comRegisterNo,
             'CompanyRegistrationDate' => $request->comRegisterDate,
-            'CommercialDate' => $request->commercialChecked == 1 ? $request->comCommercialdate : null,
-            'CommercialDatePre' => $request->commercialChecked == 2 ? $request->CommercialDatePre : null,
-            'commercialChecked' => $request->commercialChecked,
+            'CommercialDate' => $request->commenced ? $request->comCommercialdate : null,
+            'CommercialDatePre' => ! $request->commenced ? $request->CommercialDatePre : null,
+            'commercialChecked' => $request->commenced,
             'InvestmentType' => $request->comFormOfInvest,
             'formOfInvestment' => $request->comInvestmentType,
             'companyType_id' => $request->comType,
@@ -566,9 +573,9 @@ class ProfileController extends Controller
                 ->delete();
 
             foreach (request('otherCapital.description', []) as $index => $description) {
-                $id = request('otherCapital.id.' . $index);
-                $otherMMK = request('otherCapital.otherMMK.' . $index);
-                $otherUSD = request('otherCapital.otherUSD.' . $index);
+                $id = request('otherCapital.id.'.$index);
+                $otherMMK = request('otherCapital.otherMMK.'.$index);
+                $otherUSD = request('otherCapital.otherUSD.'.$index);
                 if ($otherMMK || $otherUSD || $description) {
                     $profile->other_capital()->updateOrCreate(
                         compact('id'),
@@ -630,8 +637,23 @@ class ProfileController extends Controller
         $att = null;
         $fileSize = null;
 
-        foreach (ProfileAttachDescription::all() as $desc) {
-            $this->saveProfileAttachment($desc->tag_name, $att, $fileSize, $desc->id, $request, $profile);
+        $descs = ProfileAttachDescription::all();
+        $profile->profile_attaches()
+            ->whereNotIn(
+                'id',
+                $descs->flatMap(fn ($d) => request($d->tag_name.'_id'))->filter()->toArray()
+            )->delete();
+
+        foreach ($descs as $desc) {
+            $ids = request($desc->tag_name.'_id', []);
+            foreach ($request->file($desc->tag_name, []) as $index => $file) {
+                $file = $this->storeAttachments($file);
+                $profile->profile_attaches()->updateOrCreate(['id' => $ids[$index]], [
+                    'FilePath' => $file->attachPath,
+                    'FileSize' => $file->fileSize,
+                    'profile_attach_description_id' => $desc->id,
+                ]);
+            }
         }
 
         $other = [
@@ -648,13 +670,14 @@ class ProfileController extends Controller
         Alert::success($message);
 
         $to = request('btnDraft') ? '/profile' : '/home';
+
         return redirect($to);
     }
 
     public function saveOtherAttachments($name, $att, $fileSize, $group, $request, $profile)
     {
         foreach (request($name, []) as $key => $value) {
-            if (!isset($value['desc']) || !isset($value['attach'])) continue;
+            if (! isset($value['desc']) || ! isset($value['attach'])) continue;
             $additional_attachment = ProfileAdditionalAttachment::where('description', $value['desc'])
                 ->where('profile_id', $profile->id)->first();
             $attach = $value['attach'];
@@ -668,7 +691,7 @@ class ProfileController extends Controller
     public function deleteProfileAtt($id)
     {
         $additional_attachment = ProfileAdditionalAttachment::findOrFail($id);
-        $file = public_path() . $additional_attachment->file_path;
+        $file = public_path().$additional_attachment->file_path;
         File::delete($file);
         $additional_attachment->delete();
 
@@ -703,7 +726,7 @@ class ProfileController extends Controller
             $att = $attach->attachPath;
 
             if ($profileAtt) {
-                $file = public_path() . $profileAtt->FilePath;
+                $file = public_path().$profileAtt->FilePath;
                 File::delete($file);
                 $profileAtt->update([
                     'FilePath' => $att,
@@ -721,11 +744,11 @@ class ProfileController extends Controller
 
     public function storeAttachments($attach)
     {
-        $path = public_path() . '/profile_attach/';
-        $name = Str::random(40) . 'profile_attach' . time() . '.' . $attach->getClientOriginalExtension();
+        $path = public_path().'/profile_attach/';
+        $name = Str::random(40).'profile_attach'.time().'.'.$attach->getClientOriginalExtension();
         $attach->move($path, $name);
-        $this->attachPath = '/profile_attach/' . $name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3) . ' MB';
+        $this->attachPath = '/profile_attach/'.$name;
+        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
         // dd($this);
         return $this;
     }
@@ -743,6 +766,7 @@ class ProfileController extends Controller
             ]);
         }
     }
+
     public function fetchothercapital()
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
@@ -827,7 +851,7 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $director = new DirectorProfile();
+            $director = new DirectorProfile;
             $director->name = $request->input('name');
             $director->phone = $request->input('phone');
             $director->email = $request->input('email');
@@ -881,7 +905,7 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $jointCom = new JointCompany();
+            $jointCom = new JointCompany;
             $jointCom->name = $request->input('name');
             $jointCom->address = $request->input('address');
             $jointCom->phone = $request->input('phoneno');
@@ -939,7 +963,7 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $affiliateCom = new AffiliateInvestCompany();
+            $affiliateCom = new AffiliateInvestCompany;
             $affiliateCom->name = $request->input('affiliateName');
             $affiliateCom->country_id = $request->input('affiliateCountry');
             $affiliateCom->user_id = Auth::user()->id;
@@ -1099,7 +1123,7 @@ class ProfileController extends Controller
                 } else {
                     $country = $request->country2;
                 }
-                $shareholder = new Shareholder();
+                $shareholder = new Shareholder;
                 $shareholder->type = $request->input('type');
                 $shareholder->country_id = $country;
                 $shareholder->name = $request->input('shareHolderName');
@@ -1236,7 +1260,7 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $exportCountry = new ExportCountry();
+            $exportCountry = new ExportCountry;
             $exportCountry->country_id = $request->input('country');
             $exportCountry->user_id = Auth::user()->id;
             $exportCountry->profile_id = Auth::user()->profile->id;
@@ -1287,7 +1311,7 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $buildingInfo = new BuildingInformation();
+            $buildingInfo = new BuildingInformation;
             $buildingInfo->qty = $request->input('qty');
             $buildingInfo->unit = $request->input('unit');
             $buildingInfo->area = $request->input('area');
@@ -1859,13 +1883,13 @@ class ProfileController extends Controller
 
             if ($request->file('loanAtt')) {
                 $loanAttach = $request->file('loanAtt');
-                $upload_path1 = public_path() . '/profile_attach/';
-                $name1 = Str::random(40) . 'profile_attach' . time() . '.' . $loanAttach->getClientOriginalExtension();
+                $upload_path1 = public_path().'/profile_attach/';
+                $name1 = Str::random(40).'profile_attach'.time().'.'.$loanAttach->getClientOriginalExtension();
                 $loanAttach->move($upload_path1, $name1);
-                $att1 = '/profile_attach/' . $name1;
-                $loanFileSize = number_format(File::size(public_path($att1)) / 1048576, 3) . ' MB';
+                $att1 = '/profile_attach/'.$name1;
+                $loanFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
             }
-            $loanInfo = new LoanInformation();
+            $loanInfo = new LoanInformation;
             $loanInfo->LoanType = $request->input('loanType');
             $loanInfo->LoanInfo = $request->input('loanInfo');
             $loanInfo->LoanOrganization = $request->input('loanOrg');
@@ -1901,7 +1925,7 @@ class ProfileController extends Controller
     public function deleteLoanInfo(Request $request)
     {
         $loanInfo = LoanInformation::find($request->deleteLoan);
-        $loanAtt = public_path() . $loanInfo->LoanAttah;
+        $loanAtt = public_path().$loanInfo->LoanAttah;
 
         File::delete($loanInfo->LoanAttah);
         $loanInfo->delete();
@@ -1920,7 +1944,7 @@ class ProfileController extends Controller
                 $unique = [
                     0, // မူလ
                 ];
-                if (!in_array($value, $unique)) {
+                if (! in_array($value, $unique)) {
                     return;
                 }
                 $count = ForeignCapitalBroughtInfo::where('type', $value)
@@ -1998,7 +2022,7 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $transferInfo = new CapitalTransferInformation();
+            $transferInfo = new CapitalTransferInformation;
             $transferInfo->TransfereeType = $request->input('TransfereeType');
             $transferInfo->TransfereeName = $request->input('TransfereeName');
             $transferInfo->AmountUSD = $request->input('amount');
@@ -2154,7 +2178,7 @@ class ProfileController extends Controller
                 } else {
                     $country = $request->country2;
                 }
-                $shareholder = new ShareTransfer();
+                $shareholder = new ShareTransfer;
                 $shareholder->type = $request->input('type');
                 $shareholder->country_id = $country;
                 $shareholder->name = $request->input('shareHolderName');
@@ -2257,22 +2281,22 @@ class ProfileController extends Controller
             $passportSize = null;
             if ($request->file('passport_attach')) {
                 $file1 = $request->file('passport_attach');
-                $upload_path1 = public_path() . '/apply_labour_attach/';
-                $name1 = Str::random(40) . 'PassportCopyAttach' . time() . '.' . $file1->getClientOriginalExtension();
+                $upload_path1 = public_path().'/apply_labour_attach/';
+                $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
                 $file1->move($upload_path1, $name1);
-                $passport = '/apply_labour_attach/' . $name1;
-                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3) . ' MB';
+                $passport = '/apply_labour_attach/'.$name1;
+                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
             }
             $file4 = null;
             $labourPhoto = null;
             $labourPhotoSize = null;
             if ($request->file('labourPhoto_attach')) {
                 $file4 = $request->file('labourPhoto_attach');
-                $upload_path4 = public_path() . '/apply_labour_attach/';
-                $name4 = Str::random(40) . 'LabourPhotoAttach' . time() . '.' . $file4->getClientOriginalExtension();
+                $upload_path4 = public_path().'/apply_labour_attach/';
+                $name4 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file4->getClientOriginalExtension();
                 $file4->move($upload_path4, $name4);
-                $labourPhoto = '/apply_labour_attach/' . $name4;
-                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3) . ' MB';
+                $labourPhoto = '/apply_labour_attach/'.$name4;
+                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
             }
 
             $file7 = null;
@@ -2280,11 +2304,11 @@ class ProfileController extends Controller
             $appointed_letterSize = null;
             if ($request->file('appointed_letter')) {
                 $file7 = $request->file('appointed_letter');
-                $upload_path7 = public_path() . '/apply_labour_attach/';
-                $name7 = Str::random(40) . 'AppointedLetter' . time() . '.' . $file7->getClientOriginalExtension();
+                $upload_path7 = public_path().'/apply_labour_attach/';
+                $name7 = Str::random(40).'AppointedLetter'.time().'.'.$file7->getClientOriginalExtension();
                 $file7->move($upload_path7, $name7);
-                $appointed_letter = '/apply_labour_attach/' . $name7;
-                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3) . ' MB';
+                $appointed_letter = '/apply_labour_attach/'.$name7;
+                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
             }
 
             $file8 = null;
@@ -2292,11 +2316,11 @@ class ProfileController extends Controller
             $PledgeAllegianceSize = null;
             if ($request->file('PledgeAllegianceAttach')) {
                 $file8 = $request->file('PledgeAllegianceAttach');
-                $upload_path8 = public_path() . '/pledge_of_allegiance/';
-                $name8 = Str::random(40) . 'PledgeAllegiance' . time() . '.' . $file8->getClientOriginalExtension();
+                $upload_path8 = public_path().'/pledge_of_allegiance/';
+                $name8 = Str::random(40).'PledgeAllegiance'.time().'.'.$file8->getClientOriginalExtension();
                 $file8->move($upload_path8, $name8);
-                $PledgeAllegiance = '/pledge_of_allegiance/' . $name8;
-                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3) . ' MB';
+                $PledgeAllegiance = '/pledge_of_allegiance/'.$name8;
+                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
             }
 
             $profile = Profile::where('user_id', Auth::user()->id)->first();
@@ -2339,58 +2363,58 @@ class ProfileController extends Controller
             $appointedLabour = AppointedLabourOpening::find($request->labourId);
 
             if ($request->hasfile('passport_attach')) {
-                $filePath1 = public_path() . $appointedLabour->PassportCopyAttach;
+                $filePath1 = public_path().$appointedLabour->PassportCopyAttach;
                 File::delete($filePath1);
                 $file1 = $request->file('passport_attach');
-                $upload_path1 = public_path() . '/apply_labour_attach/';
-                $name1 = Str::random(40) . 'PassportCopyAttach' . time() . '.' . $file1->getClientOriginalExtension();
+                $upload_path1 = public_path().'/apply_labour_attach/';
+                $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
                 $file1->move($upload_path1, $name1);
-                $passport = '/apply_labour_attach/' . $name1;
-                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3) . ' MB';
+                $passport = '/apply_labour_attach/'.$name1;
+                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
             } else {
                 $passport = $appointedLabour->PassportCopyAttach;
                 $passportSize = $appointedLabour->PassportCopyFileSize;
             }
             if ($request->hasfile('labourPhoto_attach')) {
-                $filePath5 = public_path() . $appointedLabour->LabourPhotoAttach;
+                $filePath5 = public_path().$appointedLabour->LabourPhotoAttach;
                 File::delete($filePath5);
 
                 $file5 = $request->file('labourPhoto_attach');
-                $upload_path5 = public_path() . '/apply_labour_attach/';
-                $name5 = Str::random(40) . 'LabourPhotoAttach' . time() . '.' . $file5->getClientOriginalExtension();
+                $upload_path5 = public_path().'/apply_labour_attach/';
+                $name5 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file5->getClientOriginalExtension();
                 $file5->move($upload_path5, $name5);
-                $labourPhoto = '/apply_labour_attach/' . $name5;
-                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3) . ' MB';
+                $labourPhoto = '/apply_labour_attach/'.$name5;
+                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
             } else {
                 $labourPhoto = $appointedLabour->LabourPhotoAttach;
                 $labourPhotoSize = $appointedLabour->LabourPhotoFileSize;
             }
 
             if ($request->hasfile('appointed_letter')) {
-                $filePath1 = public_path() . $appointedLabour->MICPermitAttach;
+                $filePath1 = public_path().$appointedLabour->MICPermitAttach;
                 File::delete($filePath1);
 
                 $file3 = $request->file('appointed_letter');
-                $upload_path3 = public_path() . '/apply_labour_attach/';
-                $name3 = Str::random(40) . 'AppointedAttach' . time() . '.' . $file3->getClientOriginalExtension();
+                $upload_path3 = public_path().'/apply_labour_attach/';
+                $name3 = Str::random(40).'AppointedAttach'.time().'.'.$file3->getClientOriginalExtension();
                 $file3->move($upload_path3, $name3);
-                $appointed_letter = '/apply_labour_attach/' . $name3;
-                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3) . ' MB';
+                $appointed_letter = '/apply_labour_attach/'.$name3;
+                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
             } else {
                 $appointed_letter = $appointedLabour->MICPermitAttach;
                 $appointed_letterSize = $appointedLabour->MICPermitFileSize;
             }
 
             if ($request->hasfile('PledgeAllegianceAttach')) {
-                $filePath4 = public_path() . $appointedLabour->PledgeAllegianceAttach;
+                $filePath4 = public_path().$appointedLabour->PledgeAllegianceAttach;
                 File::delete($filePath4);
 
                 $file4 = $request->file('PledgeAllegianceAttach');
-                $upload_path4 = public_path() . '/pledge_of_allegiance/';
-                $name4 = Str::random(40) . 'PledgeAllegiance' . time() . '.' . $file4->getClientOriginalExtension();
+                $upload_path4 = public_path().'/pledge_of_allegiance/';
+                $name4 = Str::random(40).'PledgeAllegiance'.time().'.'.$file4->getClientOriginalExtension();
                 $file4->move($upload_path4, $name4);
-                $PledgeAllegiance = '/pledge_of_allegiance/' . $name4;
-                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3) . ' MB';
+                $PledgeAllegiance = '/pledge_of_allegiance/'.$name4;
+                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
             } else {
                 $PledgeAllegiance = $appointedLabour->PledgeAllegianceAttach;
                 $PledgeAllegianceSize = $appointedLabour->PledgeAllegianceFileSize;
@@ -2432,7 +2456,7 @@ class ProfileController extends Controller
         $files = $request->file('addAttach') ?? [];
         $media = $appointedLabour->getMedia();
         foreach ($media as $m) {
-            if (isset($descs[$m->id]) && !isset($files[$m->id])) {
+            if (isset($descs[$m->id]) && ! isset($files[$m->id])) {
                 $m->name = $descs[$m->id];
                 $m->save();
             } else {
@@ -2448,7 +2472,7 @@ class ProfileController extends Controller
 
         return response()->json([
             'status' => 200,
-            'message' => ($request->labourId ? 'Update ' : '') . 'Success',
+            'message' => ($request->labourId ? 'Update ' : '').'Success',
         ]);
     }
 

@@ -15,4 +15,8 @@ class ProfileAttachDescription extends Model
         'group',
         'tag_name',
     ];
+
+    public function attaches() {
+        return $this->hasMany(ProfileAttatchment::class);
+    }
 }

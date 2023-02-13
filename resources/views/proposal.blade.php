@@ -1535,18 +1535,4 @@
     <script>
         var canEdit = @js($profile->status != 2);
     </script>
-    <script>
-        $(document).ready(function() {
-            $("input[name='commercialChecked']").change(function() {
-                const value = $("input[name='commercialChecked']:checked").val()
-                if (value == 1) {
-                    $('#commercialDT').show();
-                    $('#commercialDT2').hide();
-                } else if (value == 2) {
-                    $('#commercialDT').hide();
-                    $('#commercialDT2').show();
-                }
-            }).trigger('change');
-        });
-    </script>
 @endsection

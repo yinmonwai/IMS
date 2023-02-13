@@ -4,7 +4,6 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AmendmentController;
 use App\Http\Controllers\ApplicationDetailLabourIncreaseController;
 use App\Http\Controllers\AppointedLabourOpeningController;
-use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\FormController;
 use App\Http\Controllers\HomeController;

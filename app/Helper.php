@@ -1,6 +1,7 @@
 <?php
 
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
 
 function en2mm($content)
 {
@@ -13,13 +14,15 @@ function en2mm($content)
 function formatPeriodMM($year, $month, $day)
 {
     $units = ['နှစ်', 'လ', 'ရက်'];
-    return collect([$year, $month, $day])->map(fn ($c, $i) => ($c ? en2mm($c) . ' ' . $units[$i] : ''))->join(' ');
+
+    return collect([$year, $month, $day])->map(fn ($c, $i) => ($c ? en2mm($c).' '.$units[$i] : ''))->join(' ');
 }
 
 function formatPeriodEN($year, $month, $day)
 {
     $units = ['year', 'month', 'day'];
-    return collect([$year, $month, $day])->map(fn ($c, $i) => ($c ? $c . ' ' . \Illuminate\Support\Str::plural($units[$i], $c) : ''))->join(' ');
+
+    return collect([$year, $month, $day])->map(fn ($c, $i) => ($c ? $c.' '.\Illuminate\Support\Str::plural($units[$i], $c) : ''))->join(' ');
 }
 
 function formatDateMM($date)
@@ -30,4 +33,9 @@ function formatDateMM($date)
 function formatDateEN($date)
 {
     return Carbon::parse($date)->format('d - m - Y');
+}
+
+function css($arr)
+{
+    return Arr::toCssClasses($arr);
 }

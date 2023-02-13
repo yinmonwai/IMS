@@ -131,7 +131,12 @@
                 </div>
             </div>
 
-            <div class="col-md-12 mt-3">
+            <x-yes-no-file multiple name="investment_extension">
+                <span class="en">Have you ever increased Investment Period?</span>
+                <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်းတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
+            </x-yes-no-file>
+
+            <div class="col-md-12 mt-4">
                 <span class="mm">တည်ဆောက်ရေးကာလ <span
                         class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                 </span>
@@ -178,6 +183,12 @@
                     </div>
                 </div>
             </div>
+
+            <x-yes-no-file multiple name="construction_extension">
+                <span class="en">Have you ever increased Construction Period?</span>
+                <span class="mm">တည်ဆောက်ရေးကာလတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
+            </x-yes-no-file>
+
             <div class="col-md-12 mt-3">
                 <b><span class="mm">ဒါရိုက်တာစာရင်း</span><span class="en"> Director
                         List</span></b>

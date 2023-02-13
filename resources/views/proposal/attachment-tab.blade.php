@@ -69,18 +69,9 @@
     </div> --}}
     <div class="{{ $profile->status == 2 ? 'd-none' : '' }} container my-5">
         {{-- 23 att Start --}}
-        <div class="row profile-attach">
-            @foreach ($attachFile as $attch)
-                <div class="col-12 form-group mt-3">
-                    <fieldset class="form-group">
-                        <label>
-                            <span class="mm">{{ $attch->nameMM }}</span>
-                            <span class="en">{{ $attch->name }}</span>
-                        </label>
-                        <input type="file" accept="application/pdf" class="form-control mt-2"
-                            name="{{ $attch->tag_name }}">
-                    </fieldset>
-                </div>
+        <div class="row gap-3 profile-attach">
+            @foreach ($files->where('group', 0) as $item)
+                <x-file :item="$item" />
             @endforeach
         </div>
         {{-- 23 att end --}}
@@ -109,18 +100,9 @@
                 <span class="en">Agreements concerning with Investment Project</span>
             </h6>
             {{-- att 5 start --}}
-            <div class="row profile-attach">
-                @foreach ($attachFileOne as $attchOne)
-                    <div class="col-12 form-group mt-3">
-                        <fieldset class="form-group">
-                            <label>
-                                <span class="mm">{{ $attchOne->nameMM }}</span>
-                                <span class="en">{{ $attchOne->name }}</span>
-                            </label>
-                            <input type="file" accept="application/pdf" class="form-control mt-2"
-                                name="{{ $attchOne->tag_name }}">
-                        </fieldset>
-                    </div>
+            <div class="row gap-3 profile-attach">
+                @foreach ($files->where('group', 1) as $item)
+                    <x-file :item="$item" />
                 @endforeach
             </div>
             {{-- att 5 end --}}
@@ -156,26 +138,6 @@
         </div>
     </div>
     <hr>
-    <div class="attach_show_area row mt-2">
-        @if (count($profile->profile_attaches))
-            @foreach ($profile->profile_attaches as $val)
-                <div class="col-6 my-2">
-                    <div class="row mt-3">
-                        <div class="col-md-9">
-                            <label for="">
-                                <span class="en">{{ $val->profile_attach_description->name }}</span>
-                                <span class="mm">{{ $val->profile_attach_description->nameMM }}</span>
-                            </label>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="{{ asset('public/' . $val->FilePath) }}" target="__blank"
-                                class="btn btn-primary">View</a>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-        @endif
-    </div>
 
     {{-- Show Uploaded Attachments --}}
     @if (count($profile->profile_additional_attaches))

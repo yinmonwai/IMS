@@ -656,6 +656,11 @@
                 </tbody>
             </table>
         </div>
+
+        <div class="row mt-2">
+            <x-file class="col" :item="$files->pull('investment_plan_attach')" />
+            <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
+        </div>
     </div>
 </div>
 @push('scripts')

@@ -28,7 +28,8 @@
     </button>
     @foreach ($machine_types as $type)
         <section class="mt-3">
-            <h5 class="text-center"><span class="en">{{ $type->name }}</span><span class="mm">{{ $type->name_mm }}</span></h5>
+            <h5 class="text-center"><span class="en">{{ $type->name }}</span><span
+                    class="mm">{{ $type->name_mm }}</span></h5>
             @include('proposal.machine-table', [
                 'id' => 'exempt-machine-' . $type->id,
                 'class' => 'exempted',
@@ -68,4 +69,38 @@
     <span class="en">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
         id="machineTotal"></span> $
 </span> --}}
+
+    <x-yes-no-file class="mt-3" name="amend_machinery_list">
+        <span class="en">Have you ever amended Machinery List?</span>
+        <span class="mm">စက်ပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+    </x-yes-no-file>
+
+    <x-yes-no-file class="mt-3" name="updated_machinery_list">
+        <span class="en">Have you ever updated Machinery List?</span>
+        <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် စက်ပစ္စည်းစာရင်းရှိပါသလား</span>
+    </x-yes-no-file>
+
+    <div class="row mt-2">
+        <x-file class="col" :item="$files->pull('machinery_list_attach')" />
+        <x-file class="col" :item="$files->pull('balance_machinery_list_attach')" />
+    </div>
+
+    <br>
+
+    <x-yes-no-file class="mt-3" name="amend_constrction_list">
+        <span class="en">Have you ever amended Construction Material List?</span>
+        <span class="mm">ဆောက်လုပ်ရေးပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+    </x-yes-no-file>
+
+    <x-yes-no-file class="mt-3" name="updated_construction_list">
+        <span class="en">Have you ever updated Construction Material List?</span>
+        <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ဆောက်လုပ်ရေးပစ္စည်းစာရင်းရှိပါသလား</span>
+    </x-yes-no-file>
+
+    <div class="row mt-2">
+        <x-file class="col" :item="$files->pull('construction_list_attach')" />
+    </div>
+    <div class="row mt-2">
+        <x-file class="col" :item="$files->pull('balance_construction_list_attach')" />
+    </div>
 </div>

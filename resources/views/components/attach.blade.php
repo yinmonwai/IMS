@@ -1,0 +1,8 @@
+@props([
+    'file' => null
+])
+@if ($file)
+    <a class="col-auto mt-auto px-4 btn btn-primary" href="{{ asset($file->FilePath) }}" target="_blank">
+        View
+    </a>
+@endif

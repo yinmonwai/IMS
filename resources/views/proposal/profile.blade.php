@@ -38,46 +38,41 @@
         </div>
         {{-- CommercialDate --}}
         <div class="row mt-3">
-            <div class="col-6">
-                <fieldset class="form-group">
-                    <label class="text-danger">
-                        <span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား? </span>
-                        <span class="en">Commercial Date </span>
-                    </label>
-                    <label class="ms-2">
-                        <input type="radio" class="form-check-input" name="commercialChecked" value="1"
-                            {{ $profile->commercialChecked == '1' ? 'checked' : '' }}>
-                        <span class="text-dark">Yes</span>
-                    </label>
-                    <label class="ms-2">
-                        <input type="radio" class="form-check-input" name="commercialChecked" value="2"
-                            {{ $profile->commercialChecked == '2' ? 'checked' : '' }}>
-                        <span class="text-dark">No</span>
-                    </label>
-                </fieldset>
-                <div class="row mt-2" style="display: none;" id="commercialDT">
-                    <label class="col-auto col-form-label"><span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ
-                            :</span><span class="en">Commercia
-                            Date :</span></label>
-                    <div class="col">
-                        <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                            name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
-                    </div>
-                </div>
-                <div class="row mt-2" style="display: none;" id="commercialDT2">
-                    <label class="col-auto col-form-label"><span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ
-                            :</span><span class="en">Estimated Commercia Date :</span></label>
-                    <div class="col">
-                        <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
-                            name="CommercialDatePre" {{ $profile->status == 2 ? 'disabled' : '' }}>
-                    </div>
-                </div>
+            <x-yes-no class="col-12" name="commenced" :yes="$profile->commercialChecked === 1" data-yes-target="commencement_date_yes"
+                :no="$profile->commercialChecked === 0" data-no-target="commencement_date_no">
+                <x-slot name="title">
+                    <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား? *</span>
+                    <span class="en">Commercial Date </span>
+                </x-slot>
+            </x-yes-no>
+        </div>
+        <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)]) id="commencement_date_yes">
+            <div class="col">
+                <label class="form-label">
+                    <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span>
+                    <span class="en">Commercial Date</span>
+                </label>
+                <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
+                    name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
             </div>
+            <x-file class="col" :item="$files->pull('commencement_date_attach')" />
+        </div>
+        <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)]) id="commencement_date_no">
+            <div class="col-6">
+                <label class="form-label">
+                    <span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ</span>
+                    <span class="en">Expected Commercial Date</span>
+                </label>
+                <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
+                    name="CommercialDatePre" {{ $profile->status == 2 ? 'disabled' : '' }}>
+            </div>
+        </div>
+        <div class="row mt-3">
             <div class="col-6">
                 <fieldset class="form-group">
                     <label><span class="mm">ကုမ္ပဏီအမျိုးအစား</span><span class="en">Company
                             Type</span></label>
-                    <select name="comType" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <select name="comType" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
                         @foreach ($companyType as $result)
                             <option value="{{ $result->id }}"
@@ -87,9 +82,7 @@
                     </select>
                 </fieldset>
             </div>
-        </div>
-        <div class="row mt-3">
-            <div class="col-4">
+            <div class="col-2">
                 <fieldset class="form-group">
                     <label><span class="mm">ကုမ္ပဏီအခြေအနေ</span><span class="en">Company
                             Status</span></label>
@@ -103,7 +96,7 @@
                     </select>
                 </fieldset>
             </div>
-            <div class="col-4">
+            <div class="col-2">
                 <fieldset class="form-group">
                     <label><span class="mm">နိုင်ငံခြားကုမ္ပဏီ</span><span class="en">Foregin
                             Company</span></label>
@@ -116,7 +109,7 @@
                     </select>
                 </fieldset>
             </div>
-            <div class="col-4">
+            <div class="col-2">
                 <fieldset class="form-group">
                     <label>
                         <span class="mm">အသေးစား ကုမ္ပဏီ</span>
@@ -329,9 +322,9 @@
         @endpush
         @include('proposal.labour-tab')
         @include('proposal.production-tab')
-        @include('proposal.attachment-tab')
         @include('proposal.machine-tab')
         @include('proposal.raw-tab')
+        @include('proposal.attachment-tab')
         @if ($profile->status == 0)
             <div class="d-flex justify-content-end mt-3">
                 <button class="bg-secondary btn btn-green button btnDraft" name="btnDraft" value="1"

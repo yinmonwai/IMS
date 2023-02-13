@@ -1,8 +1,9 @@
 <div id="Labour" class="tabcontent">
-    <h4 class="mt-2 text-center" style="text-transform: uppercase;"><span class="mm">ဆောင်ရွက်မည့်
-            ရင်းနှီးမြှုပ်နှံမှု ၏ ပထမ (၁၀) နှစ် တွင် ခန့်အပ်ရန်
-            စီစဉ်ထားသောဝန်ထမ်းအင်အား</span>
-        <span class="en"> Employment plan for the first initial 10 years of investment</span>
+    <h4 class="mt-2 text-center" style="text-transform: uppercase;">
+        <span class="mm">
+            ဆောင်ရွက်မည့် ရင်းနှီးမြှုပ်နှံမှု၏ ပထမ (၁၀) နှစ်တွင် ခန့်အပ်ရန် စီစဉ်ထားသောဝန်ထမ်းအင်အား
+        </span>
+        <span class="en">Employment plan for the first initial 10 years of investment</span>
     </h4>
     <br />
     <div class="row">
@@ -428,5 +429,13 @@
                 </tbody>
             </table>
         </div>
+    </div>
+
+    <div class="row mt-2">
+        <x-file class="col" :item="$files->pull('employment_list_attach')" />
+    </div>
+    <div class="row mt-2">
+        <x-files class="col" :item="$files->pull('appointed_employment_list_attach')" />
+        <x-files class="col" :item="$files->pull('increased_employment_list_attach')" />
     </div>
 </div>

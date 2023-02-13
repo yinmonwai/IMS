@@ -45,6 +45,21 @@ class AttachDescriptionSeeder extends Seeder
                 'group' => '0',
                 'tag_name' => 'investment_plan_approved_attach'
             ], [
+                'name' => 'Production List (as per proposal)',
+                'nameMM' => 'မူလအဆိုပြုချက်ပါ ထုတ်ကုန်စာရင်း',
+                'group' => '0',
+                'tag_name' => 'production_list_attach'
+            ], [
+                'name' => 'Amendment of Production List (if applicable)',
+                'nameMM' => 'ပြင်ဆင်ထုတ်ကုန်စာရင်း (ရှိပါက)',
+                'group' => '0',
+                'tag_name' => 'amend_production_list_attach'
+            ], [
+                'name' => 'Service List (as per proposal)',
+                'nameMM' => 'မူလအဆိုပြုချက်ပါ ဝန်ဆောင်မှုစာရင်း',
+                'group' => '0',
+                'tag_name' => 'service_list_attach'
+            ], [
                 'name' => 'Machinery List (as per proposal)',
                 'nameMM' => 'မူလအဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်း',
                 'group' => '0',

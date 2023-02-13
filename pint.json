@@ -7,7 +7,9 @@
             "anonymous_class": false,
             "named_class": false
         },
-        "method_chaining_indentation": true
+        "method_chaining_indentation": true,
+        "statement_indentation": true,
+        "array_indentation": true
     },
     "exclude": ["DOC", "resources"]
 }

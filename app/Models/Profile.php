@@ -117,6 +117,14 @@ class Profile extends Model
         return $this->hasMany(ProposalInvPeriod::class, 'profile_id', 'id');
     }
 
+    public function attach($tag) {
+        return $this->attaches($tag)->first();
+    }
+
+    public function attaches($tag) {
+        return $this->profile_attaches()->tag($tag)->get();
+    }
+
     public function profile_attaches()
     {
         return $this->hasMany(ProfileAttatchment::class, 'profile_id', 'id');
