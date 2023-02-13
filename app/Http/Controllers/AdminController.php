@@ -47,7 +47,6 @@ use App\Models\Attachment;
 use App\Models\BudgetInformation;
 use App\Models\BuildingInformation;
 use App\Models\BusinessActivity;
-use App\Models\BusinessSystem;
 use App\Models\BusinessZone;
 use App\Models\CapitalTransferInformation;
 use App\Models\ChangeBuildingofLocation;
@@ -619,12 +618,12 @@ class AdminController extends Controller
         $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
         $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
 
-        return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest','transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
-        'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
-        'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
-        'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches',
-        'yearlyProducts', 'product_foreign', 'product_local', 'actual_products', 'service_foreign', 'service_local', 'actual_services', 'product_countries', 'service_countries',
-        'lands', 'landRents', 'landAreas', 'landTypes', 'zones'));
+        return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
+            'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
+            'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
+            'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches',
+            'yearlyProducts', 'product_foreign', 'product_local', 'actual_products', 'service_foreign', 'service_local', 'actual_services', 'product_countries', 'service_countries',
+            'lands', 'landRents', 'landAreas', 'landTypes', 'zones'));
     }
 
     public function profileRemarkStore(Request $request)

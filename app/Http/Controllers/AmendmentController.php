@@ -75,10 +75,10 @@ use App\Models\SpecificProduct;
 use App\Models\Township;
 use App\Models\TypeofBusinessAmendHistory;
 use App\Traits\AppHeadTrait;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -583,7 +583,7 @@ class AmendmentController extends Controller
         $profile = Profile::where('user_id', Auth::user()->id)
                         ->first();
 
-        $subject = 'ပင်မအဖွှဲ့အစည်းအမည် ၊ လိပ်စာနှင့် ဖွဲ့စည်းရာအရပ်ပြောင်းလဲခွင့်ပြုပါရန် တင်ပြခြင်း';
+        $subject = 'ပင်မအဖွဲ့အစည်းအမည် ၊ လိပ်စာနှင့် ဖွဲ့စည်းရာအရပ်ပြောင်းလဲခွင့်ပြုပါရန် တင်ပြခြင်း';
 
         $rId = $this->referenceIdGenerate();
 
