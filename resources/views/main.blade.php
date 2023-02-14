@@ -10,12 +10,11 @@
     {{-- For Ajax --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <script src="{{ asset('js/customJSFiles/engMya.js') }} "></script>
+    <link rel="stylesheet" href="{{ asset('css/lang.css') }}">
     {{-- Pyidaungsu Font --}}
     {{-- <link rel="stylesheet" href="{{asset('css/customCssFiles/font.css') }}">
     --}}
-
-    {{-- Css file link for login and register screen design --}}
-    <link rel="stylesheet" type="text/css" href="css/register.css">
 
     {{-- Bootstrap CDN --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
@@ -146,6 +145,7 @@
     <div class="mb-2 px-3 d-flex align-items-center border-bottom">
         <img class="my-2 me-3" src="{{ asset('images/MIC-Logo.png') }}" height="35" alt="">
         <span style="font-size: 0.8rem;" class="text-green">Myanmar Investment Online (MyInO)</span>
+        <x-lang class="ms-auto" />
     </div>
     {{-- Logo, Company Name and Eng/Mya Button --}}
     <div class="py-3 d-flex justify-content-center bd-highlight">
@@ -173,8 +173,8 @@
         </div>
     </div> -->
 
-    <div id="buttonArea">
-        <div class="row" style="justify-content:center;gap:30px;">
+    <div id="buttonArea" class="container mx-auto">
+        <div class="row gap-5 justify-content-center">
 
 
             <div class="col-md-4">
