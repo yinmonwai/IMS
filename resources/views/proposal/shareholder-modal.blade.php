@@ -201,7 +201,7 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
                                         class="en">Total Currency</span></label>
-                                <input id="ckltotal" class="form-control total" readonly name="ckltotal">
+                                <input id="ckltotal" class="form-control total" disabled name="ckltotal">
                             </fieldset>
                         </div>
                         <div class="col-4 mt-2">

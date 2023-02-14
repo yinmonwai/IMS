@@ -178,8 +178,8 @@
             <div class="col-6">
                 <fieldset class="form-group">
                     <label>
-                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</span>
-                        <span class="en">Permit / Endorsement No.</span>
+                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ် <span style="color:red">*</span></span>
+                        <span class="en">Permit / Endorsement No. <span style="color:red">*</span> </span>
                     </label>
                     <input class="form-control" value="{{ $profile->PermitNo ?? $user->permit_no }}"
                         name="comPermitno" {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -187,8 +187,8 @@
             </div>
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ</span><span
-                            class="en">Permit / Endorsement Date</span></label>
+                    <label><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ <span style="color:red">*</span></span><span
+                            class="en">Permit / Endorsement Date <span style="color:red">*</span></span></label>
                     <input type="date" class="form-control" value="{{ $profile->PermitDate }}"
                         name="comPermitdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>

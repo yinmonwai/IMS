@@ -209,10 +209,10 @@
                             </td>
                             <td>
                                 <input type="number" min="0" class="form-control" value=""
-                                    id="totalMMK2" readonly>
+                                    id="totalMMK2" disabled>
                             </td>
                             <td>
-                                <input type="number" min="0" class="form-control" id="totalUSDT2" readonly>
+                                <input type="number" min="0" class="form-control" id="totalUSDT2" disabled>
                             </td>
                         </tr>
 

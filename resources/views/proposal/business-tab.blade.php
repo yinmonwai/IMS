@@ -15,8 +15,8 @@
 
             <div class="col-12 mt-3">
                 <fieldset class="form-group">
-                    <label><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား*</span><span class="en">Type of
-                            Business</span></label> <br>
+                    <label><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား <span style="color:red">*</span> </span><span class="en">Type of
+                            Business<span style="color:red">*</span></span></label> <br>
                     <select name="comBusinessType" class="form-select search"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
@@ -54,8 +54,8 @@
                         </div>
                     </div>
                     <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
-                            class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span><span class="en">
-                            Bushiness Type (Detail) </span></label>
+                            class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်) <span style="color:red">*</span></span><span class="en">
+                            Bushiness Type (Detail) <span style="color:red">*</span> </span></label>
                     <textarea name="businessTypeDes" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->BusinessTypeDes }}</textarea>
                 </fieldset>
             </div>
