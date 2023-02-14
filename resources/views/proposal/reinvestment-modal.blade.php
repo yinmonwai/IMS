@@ -13,12 +13,12 @@
                     <div class="col-6">
                         <label><span class="en">Budget Year</span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့်
                                 ဘဏ္ဍာနှစ်</span></label>
-                        <input name="budgetYear" class="form-control budgetYear mt-1" placeholder="၂၀၁၈-၂၀၁၉">
+                        <input name="budgetYear" class="form-control budgetYear mt-1" placeholder="2018-2019">
                     </div>
                     <div class="col-6">
                         <label><span class="en">Reinvestment Budget Year</span><span
                                 class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
-                        <input name="reinvestYear" class="form-control reinvestYear mt-1" placeholder="၂၀၁၉-၂၀၂၀">
+                        <input name="reinvestYear" class="form-control reinvestYear mt-1" placeholder="2019-2020">
                     </div>
                 </div>
                 <div class="row mt-3">
@@ -49,8 +49,10 @@
                     </div>
                 </div>
                 <div class="mt-3">
-                    <label class="text-danger mb-2">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ခြင်းမှ
-                        ဝင်ငွေခွန်ကင်းလွတ်ခွင့်(သို့မဟုတ်) သက်သာခွင့်ခံစားခဲ့ခြင်းရှိပါသလား။</label><br>
+                    <label class="text-danger mb-2">
+                        <span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ခြင်းမှဝင်ငွေခွန်ကင်းလွတ်ခွင့်(သို့မဟုတ်) သက်သာခွင့်ခံစားခဲ့ခြင်းရှိပါသလား။</span>
+                        <span class="en">Have you ever got a benefit of an income tax exemption (or) income relief from the reinvestment?</span>
+                    </label><br>
                     <div class="form-check form-check-inline ms-2">
                         <input id="taxYes" class="form-check-input" type="radio" name="reinvestTaxExempt"
                             value="1">
@@ -67,7 +69,7 @@
                     <div class="col-4">
                         <label><span class="en">Approved budget year</span><span class="mm">ခွင့်ပြုခဲ့သည့်
                                 ဘဏ္ဍာနှစ်</span></label>
-                        <input name="approvedYear" class="form-control approvedYear mt-1" placeholder="၂၀၁၈-၂၀၁၉">
+                        <input name="approvedYear" class="form-control approvedYear mt-1" placeholder="2018-2019">
                     </div>
                     <div class="col-4">
                         <label><span class="en">Approved Budget year(From)</span><span
@@ -83,17 +85,17 @@
                         <label><span class="en">Tax-incentive budget year</span><span
                                 class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
                         <input name="taxIncentiveYear" class="form-control taxIncentiveYear mt-1"
-                            placeholder="၂၀၁၈-၂၀၁၉">
+                            placeholder="2018-2019">
                     </div>
                     <div class="col-4 mt-2">
                         <label><span class="en">Tax-incentive year(From)</span><span
                                 class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်(မှ)</span></label>
-                        <input type="month" name="taxYearFrom" class="form-control taxYearFrom mt-1">
+                        <input type="month" name="taxYearFrom" class="form-control taxYearFrom mt-2">
                     </div>
                     <div class="col-4 mt-2">
                         <label><span class="en">Tax-incentive year(To)</span><span
                                 class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်(အထိ)</span></label>
-                        <input type="month" name="taxYearTo" class="form-control taxYearTo mt-1">
+                        <input type="month" name="taxYearTo" class="form-control taxYearTo mt-2">
                     </div>
                     <div class="col-6 mt-2">
                         <label><span class="en">Reinvestment Profit</span><span
@@ -103,7 +105,7 @@
                     </div>
                     <div class="col-2 mt-2">
                         <label></label>
-                        <select class="form-control mt-2 form-select" id="taxCurrency">
+                        <select class="form-control mt-1 form-select" id="taxCurrency">
                             @foreach ($currencies as $val)
                                 <option value="{{ $val->id }}">{{ $val->type }}</option>
                             @endforeach

@@ -112,7 +112,7 @@ $(document).ready(function () {
                     // console.log("item.id ", item.id);
                     let finalLeaseDate = null;
                     let actions = `<td><button class="btn btn-danger btn-sm" type="button" value="${item.id}" id="deleteLandBtn"><i class="far fa-trash-alt"></i></button>
-                        <button data-show-modal="landDiv" class="btn btn-info btn-sm" type="button" data-id="${item.id}"><i class="fas fa-clipboard"></i></button></td>`;
+                        <button data-show-modal="landDiv" class="btn btn-warning btn-sm" type="button" data-id="${item.id}"><i class="fas fa-edit"></i></button></td>`;
                     let cells = "";
 
                     let leaseStartDate;

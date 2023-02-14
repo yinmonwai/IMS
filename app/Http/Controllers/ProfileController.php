@@ -2272,6 +2272,7 @@ class ProfileController extends Controller
             'position_id' => 'required',
             'approveLetterNo' => 'required',
             'approveDate' => 'required',
+            'labourPhoto_attach' => 'max:2048',
         ]);
 
         if (is_null($request->labourId)) {

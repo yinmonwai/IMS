@@ -48,7 +48,7 @@
                                 <label><span class="mm">တည်ဆောက်ရေးကာလ (ပြီဆုံး)
                                     </span><span class="en">Construction Period (End Date)</span>
                                 </label>
-                                <input id="conEndDate" type="date" class="form-control mt-2" readonly
+                                <input id="conEndDate" type="date" class="form-control mt-2" disabled
                                     name="conEndDate">
                             </fieldset>
                         </div>

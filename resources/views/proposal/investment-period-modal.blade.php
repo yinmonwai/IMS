@@ -27,7 +27,7 @@
                                     </span><span class="en">Investment End Date</span>
                                 </label>
                                 <input disabled id="investmentEndDate" type="date" class="form-control mt-2" min="0"
-                                    max="100" name="investmentEndDate" readonly>
+                                    max="100" name="investmentEndDate" >
                             </fieldset>
                         </div>
                         <p class="mt-3"><span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span

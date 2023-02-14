@@ -11,7 +11,7 @@
                     <div class="col-4">
                         <label><span class="en">Fiscal year transferred</span><span
                                 class="mm">လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</span></label>
-                        <input name="transferYear" id="transferYear" class="form-control mt-1" placeholder="၂၀၁၈-၂၀၁၉">
+                        <input name="transferYear" id="transferYear" class="form-control mt-1" placeholder="2018-2019">
                     </div>
                     <div class="col-4">
                         <label><span class="en">Amount transferred</span><span class="mm">လွှဲပြောင်းခဲ့သည့်

@@ -75,6 +75,7 @@ $(document).ready(function () {
         $("#constructionPeriodButton").attr("disabled", true);
         e.preventDefault();
         let formData = new FormData($("#addConstructionInfo")[0]);
+        formData.append(conEndDate.name, conEndDate.value);
         $.ajaxSetup({
             headers: {
                 "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
