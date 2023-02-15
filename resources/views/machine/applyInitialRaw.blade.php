@@ -76,7 +76,8 @@
                 <table class="hover cell-border text-center compact" id="myTableRaw">
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr class="tr">
-                            <th colspan="10"><b>ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်း ပစ္စည်း</b></th>
+                            <th colspan="10"><span class="mm"><b>ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်း ပစ္စည်း</b></span>
+                            <span class="en"><b>Raw materials to be imported from abroad</b></span></th>
                         </tr>
                         <tr>
                             <th><span class="en">No</span><span class="mm">စဉ်</span></th>
@@ -103,9 +104,11 @@
                             $i = 0;
                         @endphp
                         <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
-                            <p class="text-danger mt-3">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
+                            <p class="text-danger mt-3">
+                                <span class="mm">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
                                 တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
-                                ဝန်ခံဂတိပြုပါသည်။</p>
+                                ဝန်ခံဂတိပြုပါသည်။</span>
+                                <span class="en">** The type, quantity, and quantity of items submitted for import I agree to confirm that the values and the information in the attached invoice are consistent.</span></p>
                             <div class="row mt-3">
                                 <div class="col-md-4 px-4">
                                     <label for="invoiceNo"><span class="en">Invoice No</span><span
@@ -184,11 +187,16 @@
                     </div>
                     <div class="row mt-2">
                         <div class="col-6">
-                            <p class="text-danger my-2">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက ဖိုင်တွဲရန် *</p>
+                            <p class="text-danger my-2">
+                                <span class="en">If there is an endorsement from the relevant association committee, attach the file *</span>
+                                <span class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက ဖိုင်တွဲရန် *</span>
+                            </p>
                         </div>
                         <div class="col-6">
-                            <p class="text-danger my-2">ကော်မရှင်ရည်ညွှန်းစာများအပြင် အခြားခွင့်ပြုစာများရှိပါက ဖိုင်တွဲရန်
-                                *</p>
+                            <p class="text-danger my-2">
+                                <span class="en">Apart from commission reference letters, if there are any other approval letters, attach the file *</span>
+                                <span class="mm">ကော်မရှင်ရည်ညွှန်းစာများအပြင် အခြားခွင့်ပြုစာများရှိပါက ဖိုင်တွဲရန် *</span>
+                            </p>
                         </div>
                         <div class="col-md-6">
                             <div id="dynamic-attach-area2" class="px-2">
