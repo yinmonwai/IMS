@@ -166,13 +166,15 @@
                             <label class="mb-2"><span class="en">Cover Letter</span><span
                                     class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
                             <input type="file" class="form-control mt-1" name="comAppLetter" accept=".pdf">
-                            <small class="text-danger">မူလခွင့်ပြုချက်ပါ အချက်အလက်များနှင့် ကွဲလွဲမှုရှိပါက
-                                အကြောင်းအရင်း</small>
+                            <small class="text-danger">
+                                <span class="en">If there is any discrepancy with the information in the original consent, the reason</span>
+                                <span class="mm"> မူလခွင့်ပြုချက်ပါ အချက်အလက်များနှင့် ကွဲလွဲမှုရှိပါက အကြောင်းအရင်း</span>
+                            </small>
                         </div>
                         <div class="col-md-6 p-3">
                             <label class="mb-2"><span class="en">Form 6</span><span
                                     class="mm">ပုံစံ(၆)</span></label>
-                            <input type="file" class="form-control mt-1" name="form6" accept=".pdf">
+                            <input type="file" class="form-control mt-1" name="form6" accept=".pdf" required>
                         </div>
                     </div>
                 </div>
