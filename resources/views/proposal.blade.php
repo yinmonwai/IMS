@@ -636,51 +636,6 @@
         document.getElementById("defaultOpen").click();
     </script>
     <script>
-        function hideMachineCountry() {
-            document.getElementById('importCtryContainer').classList.add('d-none');
-            // document.getElementsByClassName('country_id')[0].classList.add('d-none');
-            document.getElementById('m_type_container').classList.replace('col-md-6', 'col-md-12');
-        }
-
-        function showMachineCountry() {
-            document.getElementById('importCtryContainer').classList.remove('d-none');
-            // document.getElementsByClassName('country_id')[0].classList.remove('d-none');
-            document.getElementById('m_type_container').classList.replace('col-md-12', 'col-md-6');
-        }
-
-        function hideRawCountry() {
-            document.getElementById('exportCtryContainer').classList.add('d-none');
-            // document.getElementsByClassName('country_id1')[0].classList.add('d-none');
-            document.getElementById('r_type_container').classList.replace('col-md-6', 'col-md-12');
-        }
-
-        function showRawCountry() {
-            document.getElementById('exportCtryContainer').classList.remove('d-none');
-            // document.getElementsByClassName('country_id1')[0].classList.remove('d-none');
-            document.getElementById('r_type_container').classList.replace('col-md-12', 'col-md-6');
-        }
-
-        $('#table3').click(() => {
-            hideMachineCountry();
-        });
-
-        $('#table2').click(() => {
-            showMachineCountry();
-        });
-
-        $('#table1').click(() => {
-            showMachineCountry();
-        });
-
-        $('#rawTable1').click(() => {
-            showRawCountry();
-        });
-
-        $('#rawTable2').click(() => {
-            hideRawCountry();
-        });
-    </script>
-    <script>
         var nationality = @json($nationality);
         var country = @json($countries);
     </script>

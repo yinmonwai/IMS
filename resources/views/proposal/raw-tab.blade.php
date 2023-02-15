@@ -14,7 +14,7 @@
         <i class="fa fa-plus-circle"></i>
         <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
     </button>
-    <table id="myRawTable1" class="table-bordered display hover cell-border data-table table text-center"
+    <table id="myRawTable1" class="raw table-bordered display hover cell-border data-table table text-center"
         width="100%">
         <thead style="vertical-align:middle; text-align:center;">
             <tr>
@@ -52,7 +52,7 @@
         <i class="fa fa-plus-circle"></i>
         <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
     </button>
-    <table id="myRawTable2" class="table-bordered display hover cell-border data-table table text-center"
+    <table id="myRawTable2" class="raw table-bordered display hover cell-border data-table table text-center"
         width="100%">
         <thead style="vertical-align:middle; text-align:center;">
             <tr>

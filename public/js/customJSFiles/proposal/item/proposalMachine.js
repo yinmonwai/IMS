@@ -2,6 +2,7 @@ $(document).ready(function () {
     const modal = $("#MachineModal");
     const btnSave = $(".btnSave").hide();
     const btnUpdate = $(".btnUpdate").hide();
+    const countrySelect = $(importCtryContainer).hide();
 
     modal.on("hidden.bs.modal", () => {
         modal.find("form").get(0).reset();
@@ -11,6 +12,7 @@ $(document).ready(function () {
 
         btnSave.hide();
         btnUpdate.hide();
+        countrySelect.hide();
     });
 
     $(".currency_id").change(function () {
@@ -49,21 +51,22 @@ $(document).ready(function () {
     $("#table1").click(function () {
         // foreign purchase (tax exempt)
         modal.find(".modal-title-machine").text("Add New Machine Information");
-        $("#countryDiv").show(); // foreign purchase show country
+        countrySelect.show(); // foreign purchase show country
         $("#table_id").val(1);
         btnSave.show();
     });
+
     $("#table2").click(function () {
         // foreign purchase (tax)
         modal.find(".modal-title-machine").text("Add New Machine Information");
-        $("#countryDiv").show(); // foreign purchase show country
+        countrySelect.show(); // foreign purchase show country
         $("#table_id").val(2);
         btnSave.show();
     });
+
     $("#table3").click(function () {
         // local purchase
         modal.find(".modal-title-machine").text("Add New Machine Information");
-        $("#countryDiv").hide(); // local purchase hide country
         $("#table_id").val(3);
         btnSave.show();
     });
@@ -101,7 +104,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "post",
-            url: route('proposal.addMachine'),
+            url: route("proposal.addMachine"),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -135,9 +138,10 @@ $(document).ready(function () {
     $(document).on("click", ".machine .edit", function () {
         modal.find(".modal-title-machine").text("Update Machine Information");
         btnUpdate.show();
+        countrySelect.toggle("foreign" in this.dataset);
 
         $.ajax({
-            url: route('proposal.editMachine'),
+            url: route("proposal.editMachine"),
             dataType: "json",
             data: { id: $(this).val() },
             success: function (res) {
@@ -207,7 +211,7 @@ $(document).ready(function () {
         //console.log(data["tableNo"]);
         $.ajax({
             type: "POST",
-            url: route('proposal.updateMachine'),
+            url: route("proposal.updateMachine"),
             data: data,
             success: function (response) {
                 if (response.status == 400) {
@@ -246,7 +250,7 @@ $(document).ready(function () {
 
             $.ajax({
                 type: "delete",
-                url: route('proposal.deleteProposalMachine'),
+                url: route("proposal.deleteProposalMachine"),
                 data: { id: $(this).val() },
 
                 success: function (response) {
@@ -268,7 +272,7 @@ $(document).ready(function () {
             $(".first_hsCode_id").prop("disabled", false);
             $.ajax({
                 type: "GET",
-                url: route('get_firstHscode'),
+                url: route("get_firstHscode"),
                 data: { code_id: hsCode_id },
                 success: function (res) {
                     $.each(res, function (key, value) {
@@ -318,7 +322,7 @@ $(document).ready(function () {
             type: "GET",
             dataType: "json",
             success: function (res) {
-                console.log("hello machine", res);
+                // console.log("hello machine", res);
                 tables.forEach((v) => v.clear().draw());
                 let exemptedTotal = 0;
                 const idx = {};
@@ -345,14 +349,11 @@ $(document).ready(function () {
                         country = "-";
                     }
 
-                    const isLocal = val.countries_id == 151;
-                    const click = isLocal
-                        ? ""
-                        : 'onclick="showMachineCountry()"';
+                    const item_types = { 1: "foreign", 2: "local" };
                     const action = freezed
                         ? `<td class="d-none"></td>`
                         : `<td>
-                            <button class="btn btn-warning btn-sm me-1 edit" type="button" value="${val.id}" ${click}><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-warning btn-sm me-1 edit" type="button" value="${val.id}" data-${item_types[val.itemType_id]}><i class="fas fa-edit"></i></button>
                             <button class="btn btn-danger btn-sm delete" type="button" value="${val.id}"><i class="far fa-trash-alt"></i></button>
                         </td>`;
                     let exempted;

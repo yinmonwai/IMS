@@ -100,7 +100,7 @@
                     </div>
                 </div>
                 <div class="row mt-2">
-                    <div id="m_type_container" class="col-md-6">
+                    <div id="m_type_container" class="col">
                         <label class="modallabel col-md-12" style="padding:0px;"><span
                                 class="mm">ပစ္စည်းအမျိုးအစား</span><span class="en">Type of Machine
                             </span></label>
@@ -111,7 +111,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div id="importCtryContainer" class="col-md-6">
+                    <div id="importCtryContainer" class="col">
                         <label id="country_label" class="modallabel col-md-12" style="padding:0px;"><span
                                 class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="en">Country of
                                 Origin</span></label>

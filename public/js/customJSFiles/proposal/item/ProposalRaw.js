@@ -4,6 +4,7 @@ $(document).ready(function () {
     var modal = $("#RawModal");
     const btnSaveRaw = $(".btnSaveRaw").hide();
     const btnUpdateRaw = $(".btnUpdateRaw").hide();
+    const countrySelect = $(exportCtryContainer).hide();
 
     getRaw();
 
@@ -12,6 +13,7 @@ $(document).ready(function () {
         $("#errorRaw").html("");
         modal.find("input, select").trigger("change");
         modal.find(".first_hsCode_id1").prop("disabled", true);
+        countrySelect.hide();
         btnSaveRaw.hide();
         btnUpdateRaw.hide();
     });
@@ -21,20 +23,23 @@ $(document).ready(function () {
         if ($(".currency_id1").val() == 2) {
             $(".exchangeRate1").prop("disabled", false);
         } else {
-            $(".exchangeRate1").prop("disabled", true).val('');
+            $(".exchangeRate1").prop("disabled", true).val("");
         }
     });
 
     // auto calculate total price
-    $(".qty1, .unitPrice1, .exchangeRate1, .currency_id1").on("input", function () {
-        var qty = parseFloat($(".qty1").val());
-        var price = parseFloat($(".unitPrice1").val());
-        if ($(".currency_id1").val() == 2) {
-            price = price / parseFloat($(".exchangeRate1").val());
+    $(".qty1, .unitPrice1, .exchangeRate1, .currency_id1").on(
+        "input",
+        function () {
+            var qty = parseFloat($(".qty1").val());
+            var price = parseFloat($(".unitPrice1").val());
+            if ($(".currency_id1").val() == 2) {
+                price = price / parseFloat($(".exchangeRate1").val());
+            }
+            $(".totalPrice1").val((qty * price ? qty * price : 0).toFixed(4));
+            //console.log(price);
         }
-        $(".totalPrice1").val((qty * price ? qty * price : 0).toFixed(4));
-        //console.log(price);
-    });
+    );
 
     $(".importQty1, .importPrice1").on("input", function () {
         var qty = parseFloat($(".importQty1").val());
@@ -52,6 +57,7 @@ $(document).ready(function () {
     // pass data to controller by click btn add (1- machine with taxexempted/ 2- machine with tax, etc)
     $("#rawTable1").click(function () {
         modal.find(".modal-title-raw").text("Add New Raw Information");
+        countrySelect.show()
         $("#rawTable_id").val(1);
 
         btnSaveRaw.show();
@@ -95,13 +101,14 @@ $(document).ready(function () {
 
         $.ajax({
             type: "post",
-            url: route('proposal.addRaw'),
+            url: route("proposal.addRaw"),
             data: data,
             dataType: "json",
             success: function (response) {
                 $(".btnSaveRaw").prop("disabled", false);
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger alert-dismissible">';
+                    let value =
+                        '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, error) => (value += "<li>" + error + "</li>")
@@ -129,16 +136,17 @@ $(document).ready(function () {
         });
     });
 
-    $(document).on("click", ".editRawBtn", function () {
+    $(document).on("click", ".raw .edit", function () {
         $("#errorRaw").empty();
         $("#errorRaw").removeClass("alert alert-danger");
         btnUpdateRaw.show();
+        countrySelect.toggle("foreign" in this.dataset);
         modal.find(".modal-title-raw").text("Update Raw Information");
 
         var table_id = $(this).data("table_id");
 
         $.ajax({
-            url: route('proposal.editRaw'),
+            url: route("proposal.editRaw"),
             dataType: "json",
             data: { id: $(this).val() },
             success: function (res) {
@@ -167,7 +175,9 @@ $(document).ready(function () {
                     .val(res.data.Description);
 
                 modal.find(".modal-body .unitPrice1").val(res.data.UnitPrice);
-                modal.find(".modal-body .currency_id1").val(res.data.currency_id)
+                modal
+                    .find(".modal-body .currency_id1")
+                    .val(res.data.currency_id);
                 modal
                     .find(".modal-body .exchangeRate1")
                     .val(res.data.ExchangeRate);
@@ -225,7 +235,7 @@ $(document).ready(function () {
         //console.log(data["tableNo"]);
         $.ajax({
             type: "POST",
-            url: route('proposal.updateRaw'),
+            url: route("proposal.updateRaw"),
             data: data,
             success: function (response) {
                 if (response.status == 400) {
@@ -252,7 +262,7 @@ $(document).ready(function () {
         });
     });
 
-    $(document).on("click", ".deleteRawBtn", function (e) {
+    $(document).on("click", ".raw .delete", function (e) {
         e.preventDefault();
         if (confirm("Are you sure you want to delete this raw") == true) {
             $.ajaxSetup({
@@ -265,7 +275,7 @@ $(document).ready(function () {
 
             $.ajax({
                 type: "delete",
-                url: route('proposal.deleteProposalRaw'),
+                url: route("proposal.deleteProposalRaw"),
                 data: { id: $(this).val() },
 
                 success: function (response) {
@@ -289,7 +299,7 @@ $(document).ready(function () {
             $(".first_hsCode_id1").removeAttr("disabled");
             $.ajax({
                 type: "GET",
-                url: route('get_firstHscode'),
+                url: route("get_firstHscode"),
                 data: { code_id: hsCode_id },
                 success: function (res) {
                     $.each(res, function (key, value) {
@@ -343,227 +353,22 @@ $(document).ready(function () {
 
     function getRaw() {
         $.ajax({
-            url: route('proposal.fetchRaw'),
+            url: route("proposal.fetchRaw"),
             type: "GET",
             dataType: "json",
             success: function (res) {
                 $("#rawForeign").empty();
                 $("#rawLocal").empty();
                 var total = 0;
-                var i = 1;
-                var j = 1;
+                var indexes = {};
                 let profileStatus = res.profile[0].status;
-                // console.log(res);
                 $.each(res.data, function (key, val) {
-                    // console.log(val);
-                    let country = "";
-                    if (val.countries_id != null) {
-                        // console.log("This is hello", val.countries_id);
-                        var countriesArr = val.countries_id.split(",");
-                        // console.log("this is country arr ", countriesArr);
-                        $.each(countriesArr, function (index, val1) {
-                            if (index != countriesArr.length - 1) {
-                                country =
-                                    country +
-                                    $("#importCountry" + val1 + "").text() +
-                                    ", ";
-                            } else {
-                                country =
-                                    country +
-                                    $("#importCountry" + val1 + "").text();
-                            }
-                        });
-                    } else {
-                        country = "-";
-                    }
-                    // console.log("this is country arr text ", country);
-                    if (val.itemType_id == 1) {
-                        var table = $("#myRawTable1").DataTable();
-                        var isTax = "";
-                        if (val.IsTaxExempted == 1) isTax = "<span class='mm'>အခွန်ကင်းလွတ်</span><span class='en'>Tax incentive</span>";
-                        else isTax = "<span class='mm'>အခွန်ပေးဆောင်</span><span class='en'>Tax</span>";
-                        var row = "";
-                        if (profileStatus == 2) {
-                            row +=
-                                "<tr>\
-                                <td>" +
-                                i++ +
-                                "</td>\
-                                <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                                <td>" +
-                                val.Unit +
-                                "</td>\
-                                <td>" +
-                                val.Qty +
-                                "</td>\
-                                <td>" +
-                                val.UnitPrice +
-                                "</td>\
-                                <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                                <td>" +
-                                country +
-                                "</td>\
-                                <td>" +
-                                isTax +
-                                "</td>\
-                                <td>" +
-                                val.ImportQty +
-                                "</td>\
-                                <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                                <td class="d-none"><button class="btn btn-warning btn-sm editRawBtn" type="button" value="' +
-                                val.id +
-                                '" onclick="showRawCountry()"><i class="fas fa-edit"></i></button>\
-                                <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="' +
-                                val.id +
-                                '"><i class="far fa-trash-alt"></i></button></td>\
-                            </tr>';
-                        } else {
-                            row +=
-                                "<tr>\
-                            <td>" +
-                                i++ +
-                                "</td>\
-                            <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                            <td>" +
-                                val.Unit +
-                                "</td>\
-                            <td>" +
-                                val.Qty +
-                                "</td>\
-                            <td>" +
-                                val.UnitPrice +
-                                "</td>\
-                            <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                            <td>" +
-                                country +
-                                "</td>\
-                            <td>" +
-                                isTax +
-                                "</td>\
-                            <td>" +
-                                val.ImportQty +
-                                "</td>\
-                            <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                            <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="' +
-                                val.id +
-                                '" onclick="showRawCountry()"><i class="fas fa-edit"></i></button>\
-                            <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                            </tr>';
-                        }
-                        table.row.add($(row)).draw();
-                        total += val.TotalPrice;
-                    } // local raw
-                    if (val.itemType_id == 2) {
-                        var table = $("#myRawTable2").DataTable();
-                        if (val.IsTaxExempted == 1) isTax = "<span class='mm'>အခွန်ကင်းလွတ်</span><span class='en'>Tax incentive</span>";
-                        else isTax = "<span class='mm'>အခွန်ပေးဆောင်</span><span class='en'>Tax</span>";
-                        var row = "";
-                        if (profileStatus == 2) {
-                            row +=
-                                "<tr>\
-                            <td>" +
-                                j++ +
-                                "</td>\
-                            <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                            <td>" +
-                                val.Unit +
-                                "</td>\
-                            <td>" +
-                                val.Qty +
-                                "</td>\
-                            <td>" +
-                                val.UnitPrice +
-                                "</td>\
-                            <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                            <td>" +
-                                country +
-                                "</td>\
-                            <td>" +
-                                isTax +
-                                "</td>\
-                            <td>" +
-                                val.ImportQty +
-                                "</td>\
-                            <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                            <td class="d-none"><button class="btn btn-warning btn-sm editRawBtn" type="button" value="' +
-                                val.id +
-                                '" onclick="hideRawCountry()"><i class="fas fa-edit"></i></button>\
-                            <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        } else {
-                            row +=
-                                "<tr>\
-                            <td>" +
-                                j++ +
-                                "</td>\
-                            <td>" +
-                                val.Description +
-                                "<br>" +
-                                val.code +
-                                "</td>\
-                            <td>" +
-                                val.Unit +
-                                "</td>\
-                            <td>" +
-                                val.Qty +
-                                "</td>\
-                            <td>" +
-                                val.UnitPrice +
-                                "</td>\
-                            <td>" +
-                                val.TotalPrice +
-                                " $</td>\
-                            <td>" +
-                                country +
-                                "</td>\
-                            <td>" +
-                                isTax +
-                                "</td>\
-                            <td>" +
-                                val.ImportQty +
-                                "</td>\
-                            <td>" +
-                                val.ImportAmount +
-                                ' $</td>\
-                            <td><button class="btn btn-warning btn-sm editRawBtn" type="button" value="' +
-                                val.id +
-                                '" onclick="hideRawCountry()"><i class="fas fa-edit"></i></button>\
-                            <button class="btn btn-danger btn-sm deleteRawBtn" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td>\
-                        </tr>';
-                        }
-                        table.row.add($(row)).draw();
-                        total += val.TotalPrice;
-                    }
+                    indexes[val.itemType_id] ??= 0;
+                    var table = $(`#myRawTable${val.itemType_id}`).DataTable();
+                    table.row
+                        .add($(getRow(val, ++indexes[val.itemType_id])))
+                        .draw();
+                    total += val.TotalPrice;
                     $("#rawTotal").text(total);
                 });
             },
@@ -573,3 +378,40 @@ $(document).ready(function () {
         });
     }
 });
+
+function getRow(val, index) {
+    let country =
+        val.countries_id
+            ?.split(",")
+            .map((v) => $("#importCountry" + v).text())
+            .join(", ") ?? "-";
+    var isTax =
+        val.IsTaxExempted == 1
+            ? "<span class='mm'>အခွန်ကင်းလွတ်</span><span class='en'>Tax incentive</span>"
+            : "<span class='mm'>အခွန်ပေးဆောင်</span><span class='en'>Tax</span>";
+
+    return `<tr>
+    <td>${index}</td>
+    <td>${val.Description}<br>${val.code}</td>
+    <td>${val.Unit}</td>
+    <td>${val.Qty}</td>
+    <td>${val.UnitPrice}</td>
+    <td>${val.TotalPrice} $</td>
+    <td>${country}</td>
+    <td>${isTax}</td>
+    <td>${val.ImportQty}</td>
+    <td>${val.ImportAmount} $</td>
+    <td class="${freezed ? "d-none" : ""}">${getAction(val)}</td>
+</tr>`;
+}
+
+const item_types = { 1: "foreign", 2: "local" };
+function getAction(val) {
+    const type = item_types[val.itemType_id];
+    return `<button class="btn btn-warning btn-sm edit" type="button" data-${type} value="${val.id}">
+    <i class="fas fa-edit"></i>
+</button>
+<button class="btn btn-danger btn-sm delete" type="button" value="${val.id}">
+    <i class="far fa-trash-alt"></i>
+</button>`;
+}

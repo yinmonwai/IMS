@@ -100,16 +100,18 @@
                     </div>
                 </div>
                 <div class="row mt-2">
-                    <div id="r_type_container" class="col-md-6">
+                    <div id="r_type_container" class="col">
                         <label class="modallabel col-md-12" style="padding:0px;"><span
                                 class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="en">Tax
                                 incentive or Tax</span></label>
                         <select class="form-control isTaxExempt" name="isTaxExempt">
-                            <option data-lang_en="Tax incentive" data-lang_mm="အခွန်ကင်းလွတ်" class="isTaxExempt1" value="1">Tax incentive</option>
-                            <option data-lang_en="Tax" data-lang_mm="အခွန်ပေးဆောင်" class="isTaxExempt2" value="0">Tax</option>
+                            <option data-lang_en="Tax incentive" data-lang_mm="အခွန်ကင်းလွတ်" class="isTaxExempt1"
+                                value="1">Tax incentive</option>
+                            <option data-lang_en="Tax" data-lang_mm="အခွန်ပေးဆောင်" class="isTaxExempt2"
+                                value="0">Tax</option>
                         </select>
                     </div>
-                    <div id="exportCtryContainer" class="col-md-6">
+                    <div id="exportCtryContainer" class="col">
                         <label id="country_label1" class="modallabel col-md-12" style="padding:0px;"><span
                                 class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="en">Country of
                                 Origin</span></label>
