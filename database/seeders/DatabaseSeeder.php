@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             RegionSeeder::class,
             WorkPermitDurationSeeder::class,
             BusinessSystemSeeder::class,
+            AttachDescriptionSeeder::class,
         ]);
     }
 }

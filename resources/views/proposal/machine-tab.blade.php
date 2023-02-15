@@ -82,6 +82,9 @@
 
     <div class="row mt-2">
         <x-file class="col" :item="$files->pull('machinery_list_attach')" />
+    </div>
+
+    <div class="row mt-2">
         <x-file class="col" :item="$files->pull('balance_machinery_list_attach')" />
     </div>
 
