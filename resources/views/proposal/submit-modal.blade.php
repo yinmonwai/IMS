@@ -13,10 +13,9 @@
                         Submit လုပ်ပီးပါက ပြင်ဆင်၍ မရတော့ပါ။
                     </span>
                     <span class="en">
-                        [en]
-                        လျှောက်ထားသူမှပေးအပ်သည့် ဖြည်သွင်းထားသော အချက်အလက်အားလုံးသည် မှန်ကန်မှုရှိကြောင်းအာမခံပါသလား
+                        Is it guaranteed that all the extracted information provided by the applicant is correct?
                         <br />
-                        Submit လုပ်ပီးပါက ပြင်ဆင်၍ မရတော့ပါ။
+                        Once submitted, it cannot be modified.
                     </span>
                 </p>
                 <div>
