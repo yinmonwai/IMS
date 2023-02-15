@@ -5,7 +5,7 @@ $(document).ready(function () {
     function fetchForeignCapital() {
         $.ajax({
             type: "get",
-            url: getForeignCapitalBrought,
+            url: route('getForeignCapitalBrought'),
             dataType: "json",
             success: function (response) {
                 if (!response.foreignCapital.length) {
@@ -52,7 +52,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: delForeignCapitalBrought,
+                url: route('delForeignCapitalBrought'),
                 data: { foreignCapital_id: foreignCapital_id },
                 success: function (response) {
                     fetchForeignCapital();
@@ -85,7 +85,7 @@ $(document).ready(function () {
         // console.log(formData);
         $.ajax({
             type: "post",
-            url: addForeignCapitalBrought,
+            url: route('addForeignCapitalBrought'),
             data: formData,
             contentType: false,
             processData: false,

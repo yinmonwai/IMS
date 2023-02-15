@@ -54,7 +54,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: addReinvest,
+            url: route('proposal.addReinvest'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -83,7 +83,7 @@ $(document).ready(function () {
     function fetchReinvestAmount() {
         $.ajax({
             type: "get",
-            url: fetchReinvest,
+            url: route('proposal.fetchReinvest'),
             dataType: "json",
             success: function (response) {
                 $("#reinvestTbody").html("");
@@ -144,7 +144,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteReinvest,
+                url: route('proposal.deleteReinvest'),
                 data: { id: id },
                 success: function (response) {
                     alert(response.message);

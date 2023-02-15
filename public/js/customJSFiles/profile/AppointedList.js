@@ -19,7 +19,7 @@ $(document).ready(function () {
         let appointedListTable = "";
         $.ajax({
             type: "get",
-            url: getAppointedEmployee,
+            url: route('getAppointedEmployee'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -78,7 +78,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteAppointedEmployee,
+                url: route('deleteAppointedEmployee'),
                 data: { appointedLabour_id: appointedLabour_id },
                 success: function (response) {
                     getAppointedEmpList();
@@ -98,7 +98,7 @@ $(document).ready(function () {
         $("#labourId").val($(this).val());
         $.ajax({
             type: "GET",
-            url: getIndividualEmployee,
+            url: route('getIndividualEmployee'),
             data: { appointedLabour_id: appointedLabour_id },
             dataType: "json",
             success: function (response) {
@@ -237,7 +237,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: addAppointedEmployee,
+            url: route('addAppointedEmployee'),
             data: new FormData(this),
             contentType: false,
             processData: false,

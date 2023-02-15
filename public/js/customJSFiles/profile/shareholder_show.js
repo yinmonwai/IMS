@@ -5,7 +5,7 @@ $(document).ready(function () {
         console.log(shareholder_id);
         $.ajax({
             type: "GET",
-            url: shareholderDetail,
+            url: route('detailShareholder'),
             data: { sharholderID: shareholder_id },
             dataType: "json",
             success: function (response) {

@@ -101,7 +101,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "post",
-            url: addMachine,
+            url: route('proposal.addMachine'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -137,7 +137,7 @@ $(document).ready(function () {
         btnUpdate.show();
 
         $.ajax({
-            url: editMachine,
+            url: route('proposal.editMachine'),
             dataType: "json",
             data: { id: $(this).val() },
             success: function (res) {
@@ -207,7 +207,7 @@ $(document).ready(function () {
         //console.log(data["tableNo"]);
         $.ajax({
             type: "POST",
-            url: updateMachine,
+            url: route('proposal.updateMachine'),
             data: data,
             success: function (response) {
                 if (response.status == 400) {
@@ -246,7 +246,7 @@ $(document).ready(function () {
 
             $.ajax({
                 type: "delete",
-                url: deleteProposalMachine,
+                url: route('proposal.deleteProposalMachine'),
                 data: { id: $(this).val() },
 
                 success: function (response) {
@@ -268,7 +268,7 @@ $(document).ready(function () {
             $(".first_hsCode_id").prop("disabled", false);
             $.ajax({
                 type: "GET",
-                url: get_firstHsCode,
+                url: route('get_firstHscode'),
                 data: { code_id: hsCode_id },
                 success: function (res) {
                     $.each(res, function (key, value) {

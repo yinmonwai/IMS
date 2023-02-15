@@ -341,16 +341,5 @@
 @endsection
 
 @section('scripts')
-    <script>
-        var addMachine = "{{ URL::route('proposal.addMachine') }}";
-        var updateMachine = "{{ URL::route('proposal.updateMachine') }}";
-        var deleteProposalMachine = "{{ URL::route('proposal.deleteProposalMachine') }}";
-        var fetchMachineTaxExempted = "{{ URL::route('proposal.fetchMachineTaxExempted') }}";
-        var fetchMachineTax = "{{ URL::route('proposal.fetchMachineTax') }}";
-        var fetchWorkingMachineTaxExempted = "{{ URL::route('proposal.fetchWorkingMachineTaxExempted') }}";
-        var fetchWorkingMachineTax = "{{ URL::route('proposal.fetchWorkingMachineTax') }}";
-        var fetchBuildingMachineTaxExempted = "{{ URL::route('proposal.fetchBuildingMachineTaxExempted') }}";
-        var fetchBuildingMachineTax = "{{ URL::route('proposal.fetchBuildingMachineTax') }}";
-    </script>
     <script src="{{ asset('js/customJSFiles/proposal/machine/proposalMachine.js') }}"></script>
 @endsection

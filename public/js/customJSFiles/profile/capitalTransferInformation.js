@@ -7,7 +7,7 @@ $(document).ready(function () {
         let transferInfoTable = "";
         $.ajax({
             type: "get",
-            url: capitalInfoGet,
+            url: route('getCapitalInfo'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -44,7 +44,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: capitalInfoDel,
+                url: route('deleteCapitalInfo'),
                 data: { deleteCapital: capital_id },
                 success: function (response) {
                     fetchCapitalInfo();
@@ -69,7 +69,7 @@ $(document).ready(function () {
         console.log(formData);
         $.ajax({
             type: "post",
-            url: capitalInfoAdd,
+            url: route('addCapitalInfo'),
             data: formData,
             contentType: false,
             processData: false,

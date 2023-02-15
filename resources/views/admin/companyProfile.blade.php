@@ -2881,9 +2881,6 @@
     <script>
         var nationality = @json($nationality);
         var country = @json($countries);
-        var shareholderDetail = "{{ URL::route('detailShareholder') }}";
-
-        var fetchLandAdmin = "{{ URL::route('fetchLandAdmin') }}";
 
         $(document).ready(function() {
             $('#myTable1').DataTable();
@@ -2902,7 +2899,7 @@
                 console.log(shareholder_id);
                 $.ajax({
                     type: "GET",
-                    url: shareholderDetail,
+                    url: route('detailShareholder'),
                     data: {
                         sharholderID: shareholder_id
                     },

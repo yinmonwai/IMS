@@ -47,7 +47,7 @@ $(document).ready(function () {
         let formData = new FormData($("#foreign_serviceForm")[0]);
         $.ajax({
             type: "post",
-            url: addProduct,
+            url: route('proposal.addProduct'),
             data: formData,
             contentType: false,
             processData: false,
@@ -88,7 +88,7 @@ $(document).ready(function () {
         modal.find(".modal-title-product").text("Update Product Information");
 
         $.ajax({
-            url: editProposalProduct,
+            url: route('editProposalProduct'),
             data: { id: $(this).val() },
             success: function (res) {
                 $(".PhsCode_id option").removeAttr("selected");
@@ -134,7 +134,7 @@ $(document).ready(function () {
         let formData = new FormData($("#productForm")[0]);
         $.ajax({
             type: "POST",
-            url: updateProduct,
+            url: route('updateProposalProduct'),
             data: formData,
             contentType: false,
             processData: false,
@@ -166,7 +166,7 @@ $(document).ready(function () {
         if (confirm("Are you sure you want to delete") == true) {
             $.ajax({
                 type: "delete",
-                url: deleteProposalProduct,
+                url: route('proposal.deleteProduct'),
                 data: { id: $(this).val() },
                 success: function (response) {
                     $("#ForeignServiceTable").DataTable().clear();
@@ -182,7 +182,7 @@ $(document).ready(function () {
     });
     function getProduct() {
         $.ajax({
-            url: fetchProduct,
+            url: route('proposal.fetchProduct'),
             type: "GET",
             success: function (res) {
                 $("#exportProduct").empty();

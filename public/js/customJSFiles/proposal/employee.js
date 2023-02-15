@@ -5,7 +5,7 @@ $(document).ready(function () {
     function fetchEmployee() {
         $.ajax({
             type: "get",
-            url: empGet,
+            url: route('employee.get'),
             dataType: "json",
             success: function (response) {
                 // console.log(response.investor);
@@ -167,7 +167,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: empDel,
+                url: route('employee.delete'),
                 data: { position: position_id },
                 success: function (response) {
                     alert(response.message);
@@ -226,7 +226,7 @@ $(document).ready(function () {
         $(".addProposalEmp").prop("disabled", true);
         $.ajax({
             type: "post",
-            url: empAdd,
+            url: route('employee.add'),
             data: data,
             dataType: "json",
             success: function (response) {

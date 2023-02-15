@@ -7,7 +7,7 @@ $(document).ready(function () {
         let constructionTable = "";
         $.ajax({
             type: "get",
-            url: fetchConstructionInfo,
+            url: route('fetchConstructionInfo'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -56,7 +56,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteConstructionInfo,
+                url: route('deleteConstructionInfo'),
                 data: { construction_id: construction_id },
                 success: function (response) {
                     getConstructionInfo();
@@ -83,7 +83,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: addConstructionInfo,
+            url: route('addConstructionInfo'),
             data: formData,
             contentType: false,
             processData: false,

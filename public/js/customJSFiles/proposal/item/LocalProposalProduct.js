@@ -141,7 +141,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "post",
-            url: addProduct,
+            url: route('proposal.addProduct'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -180,7 +180,7 @@ $(document).ready(function () {
         modal.modal("show");
 
         $.ajax({
-            url: editProposalProduct,
+            url: route('editProposalProduct'),
             data: { id: $(this).val() },
             success: function (res) {
                 $(".modal-body #product_id").val(res.product.id);
@@ -307,7 +307,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "POST",
-            url: updateProduct,
+            url: route('updateProposalProduct'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -338,7 +338,7 @@ $(document).ready(function () {
         if (confirm("Are you sure you want to delete") == true) {
             $.ajax({
                 type: "delete",
-                url: deleteProposalProduct,
+                url: route('proposal.deleteProduct'),
                 data: { id: $(this).val() },
                 success: function (response) {
                     getProduct();
@@ -355,7 +355,7 @@ $(document).ready(function () {
     // Get Local Products List
     function getLocalProduct() {
         $.ajax({
-            url: fetchLocalProduct,
+            url: route('proposal.fetchLocalProduct'),
             type: "GET",
             success: function (res) {
                 $("#local_exportProduct").empty();

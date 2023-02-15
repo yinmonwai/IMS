@@ -681,105 +681,8 @@
         });
     </script>
     <script>
-        // Machine Route
-        var addMachine = "{{ URL::route('proposal.addMachine') }}";
-        var editMachine = "{{ URL::route('proposal.editMachine') }}";
-        var updateMachine = "{{ URL::route('proposal.updateMachine') }}";
-        var deleteProposalMachine = "{{ URL::route('proposal.deleteProposalMachine') }}";
-
-        // Raw Route
-        var addRaw = "{{ URL::route('proposal.addRaw') }}";
-        var editRaw = "{{ URL::route('proposal.editRaw') }}";
-        var updateRaw = "{{ URL::route('proposal.updateRaw') }}";
-        var deleteProposalRaw = "{{ URL::route('proposal.deleteProposalRaw') }}";
-
-        var fetchRaw = "{{ URL::route('proposal.fetchRaw') }}";
-
-        var get_firstHsCode = "{{ route('get_firstHscode') }}";
-        var get_secHsCode = "{{ route('get_secHscode') }}";
-
-        // Product Route
-        var addProduct = "{{ URL::route('proposal.addProduct') }}";
-        var editProposalProduct = "{{ URL::route('editProposalProduct') }}";
-        var updateProduct = "{{ URL::route('updateProposalProduct') }}";
-        var deleteProposalProduct = "{{ URL::route('proposal.deleteProduct') }}";
-        var fetchProduct = "{{ URL::route('proposal.fetchProduct') }}";
-        var fetchLocalProduct = "{{ URL::route('proposal.fetchLocalProduct') }}"
-
-        var addReinvest = "{{ URL::route('proposal.addReinvest') }}";
-        var deleteReinvest = "{{ URL::route('proposal.deleteReinvest') }}";
-        var fetchReinvest = "{{ URL::route('proposal.fetchReinvest') }}";
-
-        var addInvPeriod = "{{ URL::route('addInvPeriod') }}";
-        var deleteInvPeriod = "{{ URL::route('deleteInvPeriod') }}";
-        var fetchInvPeriod = "{{ URL::route('fetchInvPeriod') }}";
-    </script>
-    <script>
         var nationality = @json($nationality);
         var country = @json($countries);
-        var jointComAdd = "{{ route('addJointCompany') }}";
-        var jointComGet = "{{ route('getJointCompany') }}";
-        var jointComDel = "{{ route('deleteJointCompany') }}";
-        var affiliateComAdd = "{{ route('addAffiliateCompany') }}";
-        var affiliateComGet = "{{ route('getAffiliateCompany') }}";
-        var affiliateComDel = "{{ route('deleteAffiliateCom') }}";
-
-        var empAdd = "{{ URL::route('employee.add') }}";
-        var empGet = "{{ URL::route('employee.get') }}";
-        var empDel = "{{ URL::route('employee.delete') }}";
-
-        var directorAdd = "{{ URL::route('addDirector') }}";
-        var directorGet = "{{ URL::route('getDirector') }}";
-        var directorDelete = "{{ URL::route('deleteDirector') }}";
-
-        var shareholderAdd = "{{ URL::route('addShareholder') }}";
-        var shareholderGet = "{{ URL::route('getShareholder') }}";
-        var shareholderDel = "{{ URL::route('deleteShareholder') }}";
-        var shareholderDetail = "{{ URL::route('detailShareholder') }}";
-        var buildingInfoAdd = "{{ URL::route('addBuildingInfo') }}";
-        var buildingInfoGet = "{{ URL::route('getBuildingInfo') }}";
-        var buildingInfoDel = "{{ URL::route('deleteBuildingInfo') }}";
-
-        var landRentAdd = "{{ URL::route('addLandRent') }}";
-        var landRentDel = "{{ URL::route('deleteLandRent') }}";
-
-        var landAreaAdd = "{{ URL::route('addLandArea') }}";
-        var landAreaGet = "{{ URL::route('getLandArea') }}";
-        var landAreaDel = "{{ URL::route('deleteLandArea') }}";
-
-        var loanInfoAdd = "{{ URL::route('addLoanInfo') }}";
-        var loanInfoGet = "{{ URL::route('getLoanInfo') }}";
-        var loanInfoDel = "{{ URL::route('deleteLoanInfo') }}";
-
-        var addForeignCapitalBrought = "{{ URL::route('addForeignCapitalBrought') }}";
-        var getForeignCapitalBrought = "{{ URL::route('getForeignCapitalBrought') }}";
-        var delForeignCapitalBrought = "{{ URL::route('delForeignCapitalBrought') }}";
-
-        var exportCountryAdd = "{{ URL::route('addExportCountry') }}";
-        var exportCountryGet = "{{ URL::route('getExportCountry') }}";
-        var exportCountryDel = "{{ URL::route('deleteExportCountry') }}";
-
-        var capitalInfoAdd = "{{ URL::route('addCapitalInfo') }}";
-        var capitalInfoGet = "{{ URL::route('getCapitalInfo') }}";
-        var capitalInfoDel = "{{ URL::route('deleteCapitalInfo') }}";
-
-        var fetchBusinessZone = "{{ URL::route('fetchBusinessZone') }}";
-        var fetchBusinessSector = "{{ URL::route('fetchbusinessSector') }}";
-
-        var addLandInfo = "{{ URL::route('addLandInfo') }}";
-        var fetchLandInfo = "{{ URL::route('fetchLandInfo') }}";
-        var viewLandInfo = "{{ URL::route('viewLandInfo') }}";
-        var deleteLandInfo = "{{ URL::route('deleteLandInfo') }}";
-
-        var addConstructionInfo = "{{ URL::route('addConstructionInfo') }}";
-        var fetchConstructionInfo = "{{ URL::route('fetchConstructionInfo') }}";
-        var deleteConstructionInfo = "{{ URL::route('deleteConstructionInfo') }}";
-
-        //appointed employee
-        var addAppointedEmployee = "{{ URL::route('addAppointedEmployee') }}";
-        var getAppointedEmployee = "{{ URL::route('getAppointedEmployee') }}";
-        var deleteAppointedEmployee = "{{ URL::route('deleteAppointedEmployee') }}";
-        var getIndividualEmployee = "{{ URL::route('getIndividualEmployee') }}";
     </script>
     <script>
         function checkImportQty() {
@@ -1217,7 +1120,7 @@
                     var select = $(this).find(':selected').attr('data-id');
                     $.ajax({
                         type: "get",
-                        url: fetchBusinessSector,
+                        url: route('fetchbusinessSector'),
                         data: {
                             id: select
                         },

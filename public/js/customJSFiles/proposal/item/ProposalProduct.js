@@ -68,10 +68,12 @@ $(document).ready(function () {
 
     // Insert Foreign Product Into DB
     btnSaveProduct.click(function (e) {
+        btnSaveProduct.prop("disabled", true);
+
         e.preventDefault();
         var data = {
             Description: $(".Description").val(),
-            type: $('#productinfoselect').val(),
+            type: $("#productinfoselect").val(),
             proposalHsCode_id: $(".proposalHsCode_id").val(),
             Brand: $(".Brand").val(),
 
@@ -131,28 +133,28 @@ $(document).ready(function () {
             product_type: $("#product_type").val(),
         };
 
-    $.ajax({
-        type: "post",
-        url: addProduct,
-        data: data,
-        dataType: "json",
-        success(response) {
-            getProduct();
-            alert(response.message);
-            modal.modal("hide");
-        },
-        error(response) {
-            $("#errorProduct").html(`
+        $.post({
+            url: route('proposal.addProduct'),
+            data: data,
+            dataType: "json",
+            success(response) {
+                getProduct();
+                alert(response.message);
+                modal.modal("hide");
+            },
+            complete: () => btnSaveProduct.prop("disabled", false),
+            error(response) {
+                $("#errorProduct").html(`
             <ul class="alert alert-danger alert-dismissible">
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 ${$.map(
                     response.responseJSON.errors,
                     (error) => `<li>${error}</li>`
-                ).join('')}
+                ).join("")}
             </ul>`);
-        },
+            },
+        });
     });
-});
 
     $(document).on("click", ".editProductBtn", function () {
         btnUpdateProduct.attr("disabled", false);
@@ -169,7 +171,7 @@ $(document).ready(function () {
         modal.modal("show");
 
         $.ajax({
-            url: editProposalProduct,
+            url: route('editProposalProduct'),
             data: { id: $(this).val() },
             success: function (res) {
                 var currency = res.yearly_products[0].currency_id;
@@ -224,7 +226,7 @@ $(document).ready(function () {
         btnUpdateProduct.prop("disabled", true);
         var data = {
             product_id: $("#product_id").val(),
-            type: $('#productinfoselect').val(),
+            type: $("#productinfoselect").val(),
             Description: $(".Description").val(),
             proposalHsCode_id: $(".proposalHsCode_id").val(),
             Brand: $(".Brand").val(),
@@ -282,38 +284,38 @@ $(document).ready(function () {
             ],
         };
 
-    $.ajax({
-        type: "POST",
-        url: updateProduct,
-        data: data,
-        dataType: "json",
-        success(response) {
-            getProduct();
-            alert(response.message);
-            modal.modal("hide");
-        },
-        error(response) {
-            $("#errorProduct").html(`
+        $.ajax({
+            type: "POST",
+            url: route('updateProposalProduct'),
+            data: data,
+            dataType: "json",
+            success(response) {
+                getProduct();
+                alert(response.message);
+                modal.modal("hide");
+            },
+            error(response) {
+                $("#errorProduct").html(`
             <ul class="alert alert-danger alert-dismissible">
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 ${$.map(
                     response.responseJSON.errors,
                     (error) => `<li>${error}</li>`
-                ).join('')}
+                ).join("")}
             </ul>`);
-        },
-        complete() {
-            btnUpdateProduct.prop("disabled", false);
-        },
+            },
+            complete() {
+                btnUpdateProduct.prop("disabled", false);
+            },
+        });
     });
-});
 
     $(document).on("click", ".deleteProductBtn", function (e) {
         e.preventDefault();
         if (confirm("Are you sure you want to delete") == true) {
             $.ajax({
                 type: "delete",
-                url: deleteProposalProduct,
+                url: route('proposal.deleteProduct'),
                 data: { id: $(this).val() },
                 success: function (response) {
                     getProduct();
@@ -330,7 +332,7 @@ $(document).ready(function () {
     // Get Products List
     function getProduct() {
         $.ajax({
-            url: fetchProduct,
+            url: route('proposal.fetchProduct'),
             type: "GET",
             success: function (res) {
                 $("#foreign_exportProduct").empty();
@@ -356,16 +358,16 @@ $(document).ready(function () {
                             <button class="btn btn-danger btn-sm deleteProductBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>
                         </td>`
                                     : ""
-                            }`
-                            console.log(val.type);
-                            if (val.type == "0") {
-                                row += `<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>`;
-                            }else if (val.type == "1") {
-                                row += `<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>`;
-                            }else{
-                                row += `<td>-</td>`;
-                            }
-                            row += `<td>${val.Description}<br>${code}</td>
+                            }`;
+                    console.log(val.type);
+                    if (val.type == "0") {
+                        row += `<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>`;
+                    } else if (val.type == "1") {
+                        row += `<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>`;
+                    } else {
+                        row += `<td>-</td>`;
+                    }
+                    row += `<td>${val.Description}<br>${code}</td>
                                     <td>${val.Brand}</td>`;
 
                     $.each(res.yearly_products, function (ykey, yval) {
@@ -397,13 +399,25 @@ $(document).ready(function () {
                     });
 
                     row += "</tr>";
-                    if (val.product_type == "product_foreign" && val.type == "0") {
+                    if (
+                        val.product_type == "product_foreign" &&
+                        val.type == "0"
+                    ) {
                         $("#foreign_exportProduct").append(row);
-                    } else if (val.product_type == "product_local" && val.type == "0") {
+                    } else if (
+                        val.product_type == "product_local" &&
+                        val.type == "0"
+                    ) {
                         $("#local_exportProduct").append(row);
-                    } else if (val.product_type == "product_foreign" && val.type == "1") {
+                    } else if (
+                        val.product_type == "product_foreign" &&
+                        val.type == "1"
+                    ) {
                         $("#foreign_exportProduct1").append(row);
-                    }else if (val.product_type == "product_local" && val.type == "1") {
+                    } else if (
+                        val.product_type == "product_local" &&
+                        val.type == "1"
+                    ) {
                         $("#local_exportProduct1").append(row);
                     }
                 });
@@ -452,7 +466,7 @@ $(function () {
             url: route("actual_products.create"),
             success(res) {
                 $modal.modal("hide");
-                alert('Product Created Successfully!');
+                alert("Product Created Successfully!");
                 renderProductsFn();
             },
             error(res) {
@@ -480,7 +494,7 @@ $(function () {
             url: route("actual_products.update", { id: ele.value }),
             success(res) {
                 $modal.modal("hide");
-                alert('Product Updated Successfully!');
+                alert("Product Updated Successfully!");
                 renderProductsFn();
             },
             error(res) {

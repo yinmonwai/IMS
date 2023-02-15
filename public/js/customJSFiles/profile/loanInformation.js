@@ -8,7 +8,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "get",
-            url: loanInfoGet,
+            url: route('getLoanInfo'),
             dataType: "json",
             success: function (response) {
                 // console.log(response)
@@ -60,7 +60,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: loanInfoDel,
+                url: route('deleteLoanInfo'),
                 data: { deleteLoan: loan_id },
                 success: function (response) {
                     fetchLoanInfo();
@@ -92,7 +92,7 @@ $(document).ready(function () {
         // console.log(formData);
         $.ajax({
             type: "post",
-            url: loanInfoAdd,
+            url: route('addLoanInfo'),
             data: formData,
             contentType: false,
             processData: false,

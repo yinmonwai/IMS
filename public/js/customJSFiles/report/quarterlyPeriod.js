@@ -13,7 +13,7 @@ $(document).ready(function () {
         var shareRatio = 0;
         $.ajax({
             type: "get",
-            url: fetchQuarterlyReportShare,
+            url: route('fetchQuarterlyReportShare'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -53,7 +53,7 @@ $(document).ready(function () {
 											<td><input type="number" class="capital"  name="capital${item.id}" type="any" onchange="calculateTotal('capital${item.id}','nonCapital${item.id}','retain${item.id}','reserve${item.id}','totalEquity${item.id}','EquityTotal','totalEquity'),calculateRowTotal('capital','CapitalTotal')" id="capital${item.id}" type="any" value="0"></td>
 
 											<td><input type="number" class="nonCapital"  name="nonCapital${item.id}" type="any" onchange="calculateTotal('capital${item.id}','nonCapital${item.id}','retain${item.id}','reserve${item.id}','totalEquity${item.id}','EquityTotal','totalEquity'),calculateRowTotal('nonCapital','NonCapitalAmount')" id="nonCapital${item.id}" type="any" value="0"></td>
-											
+
 											<td><input type="number" class="retain"   name="retain${item.id}" type="any" onchange="calculateTotal('capital${item.id}','nonCapital${item.id}','retain${item.id}','reserve${item.id}','totalEquity${item.id}','EquityTotal','totalEquity'),calculateRowTotal('retain','RetainTotal')" id="retain${item.id}" type="any" value="0"></td>
 											<td><input type="number" class="reserve"   name="reserve${item.id}" type="any" onchange="calculateTotal('capital${item.id}','nonCapital${item.id}','retain${item.id}','reserve${item.id}','totalEquity${item.id}','EquityTotal','totalEquity'),calculateRowTotal('reserve','ReserveTotal')" id="reserve${item.id}" type="any" value="0"></td>
 											<td><input type="number" class="totalEquity"  name="equity${item.id}" type="any" id="totalEquity${item.id}" onchange="totalAmount('EquityTotal','totalEquity')" value="0"></td>
@@ -127,7 +127,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteQuarterlyReportShare,
+                url: route('deleteQuarterlyReportShare'),
                 data: { share_id: share_id },
                 success: function (response) {
                     fetchQuarterlyShare();
@@ -151,7 +151,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "GET",
-            url: getIndividualShareHolder,
+            url: route('getIndividualShareHolder'),
             data: { share_id: share_id },
             dataType: "json",
             success: function (response) {
@@ -181,7 +181,7 @@ $(document).ready(function () {
         // console.log(formData);
         $.ajax({
             type: "post",
-            url: quarterlyReportShare,
+            url: route('quarterlyReportShare'),
             data: formData,
             contentType: false,
             processData: false,
@@ -227,7 +227,7 @@ $(document).ready(function () {
         // console.log(formData);
         $.ajax({
             type: "post",
-            url: updateIndividualShareHolder,
+            url: route('updateIndividualShareHolder'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -268,7 +268,7 @@ $(document).ready(function () {
         // console.log(formData);
         $.ajax({
             type: "post",
-            url: quarterlyReportInsurance,
+            url: route('quarterlyReportInsurance'),
             data: formData,
             contentType: false,
             processData: false,
@@ -303,7 +303,7 @@ $(document).ready(function () {
         let insuranceTable = "";
         $.ajax({
             type: "get",
-            url: fetchQuarterlyReportInsurance,
+            url: route('fetchQuarterlyReportInsurance'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -344,7 +344,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteQuarterlyReportInsurance,
+                url: route('deleteQuarterlyReportInsurance'),
                 data: { insurance_id: insurance_id },
                 success: function (response) {
                     alert(response.message);
@@ -369,7 +369,7 @@ $(document).ready(function () {
         // console.log(formData);
         $.ajax({
             type: "post",
-            url: quarterlyReportLocalEmp,
+            url: route('quarterlyReportLocalEmp'),
             data: formData,
             contentType: false,
             processData: false,
@@ -404,7 +404,7 @@ $(document).ready(function () {
         let localEmpTable = "";
         $.ajax({
             type: "get",
-            url: fetchQuarterlyReportLocalEmp,
+            url: route('fetchQuarterlyReportLocalEmp'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -447,7 +447,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteQuarterlyReportLocalEmp,
+                url: route('deleteQuarterlyReportLocalEmp'),
                 data: { localEmp_id: localEmp_id },
                 success: function (response) {
                     alert(response.message);
@@ -472,7 +472,7 @@ $(document).ready(function () {
         // console.log(formData);
         $.ajax({
             type: "post",
-            url: quarterlyReportPrduct,
+            url: route('quarterlyReportPrduct'),
             data: formData,
             contentType: false,
             processData: false,
@@ -504,7 +504,7 @@ $(document).ready(function () {
         let quarterlyProduct = "";
         $.ajax({
             type: "get",
-            url: fetchQuarterlyReportProduct,
+            url: route('fetchQuarterlyReportProduct'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -550,7 +550,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteQuarterlyReportProduct,
+                url: route('deleteQuarterlyReportProduct'),
                 data: { product_id: product_id },
                 success: function (response) {
                     alert(response.message);

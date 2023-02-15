@@ -21,7 +21,7 @@ $(document).ready(function () {
         };
 
         $.ajax({
-            url: addInvPeriod,
+            url: route('addInvPeriod'),
             type: "POST",
             dataType: "json",
             data: data,
@@ -69,7 +69,7 @@ $(document).ready(function () {
         event.preventDefault();
         if (confirm("Are you sure you want to delete") == true) {
             $.ajax({
-                url: deleteInvPeriod,
+                url: route('deleteInvPeriod'),
                 type: "delete",
                 data: { id: $(this).val() },
                 success: function (res) {
@@ -85,7 +85,7 @@ $(document).ready(function () {
 
     function fetchdata() {
         $.ajax({
-            url: fetchInvPeriod,
+            url: route('fetchInvPeriod'),
             type: "GET",
             success: function (res) {
                 if (res.data.length !== 0) {

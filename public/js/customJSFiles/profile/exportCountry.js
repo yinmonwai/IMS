@@ -5,7 +5,7 @@ $(document).ready(function () {
     function fetchExportCountry() {
         $.ajax({
             type: "get",
-            url: exportCountryGet,
+            url: route('getExportCountry'),
             dataType: "json",
             success: function (response) {
                 if (response.exportCountry.length !== 0) {
@@ -46,7 +46,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: exportCountryDel,
+                url: route('deleteExportCountry'),
                 data: { country: country },
                 success: function (response) {
                     alert(response.message);
@@ -72,7 +72,7 @@ $(document).ready(function () {
         // console.log(data);
         $.ajax({
             type: "post",
-            url: exportCountryAdd,
+            url: route('addExportCountry'),
             data: data,
             dataType: "json",
             success: function (response) {

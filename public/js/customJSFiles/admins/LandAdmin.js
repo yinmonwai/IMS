@@ -12,7 +12,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "get",
-            url: fetchLandAdmin,
+            url: route('fetchLandAdmin'),
             data: data,
             dataType: "json",
             success: function (res) {

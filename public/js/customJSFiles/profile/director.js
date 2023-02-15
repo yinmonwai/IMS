@@ -7,7 +7,7 @@ $(document).ready(function () {
     function fetchDirector() {
         $.ajax({
             type: "get",
-            url: directorGet,
+            url: route('getDirector'),
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
@@ -69,7 +69,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: directorDelete,
+                url: route('deleteDirector'),
                 data: { deleteDirector: director_id },
                 success: function (response) {
                     fetchDirector();
@@ -104,7 +104,7 @@ $(document).ready(function () {
         // console.log(data);
         $.ajax({
             type: "post",
-            url: directorAdd,
+            url: route('addDirector'),
             data: data,
             dataType: "json",
             success: function (response) {

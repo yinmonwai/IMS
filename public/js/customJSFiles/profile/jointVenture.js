@@ -24,7 +24,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: jointComAdd,
+            url: route('addJointCompany'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -51,7 +51,7 @@ $(document).ready(function () {
     function fetchjointCompany() {
         $.ajax({
             type: "get",
-            url: jointComGet,
+            url: route('getJointCompany'),
             dataType: "json",
             success: function (response) {
                 $(".jointCompanyTable").html("");
@@ -109,7 +109,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: jointComDel,
+                url: route('deleteJointCompany'),
                 data: { jointcom: jointCom_id },
                 success: function (response) {
                     alert(response.message);

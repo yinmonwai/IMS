@@ -34,7 +34,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: landRentAdd,
+            url: route('addLandRent'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -53,7 +53,7 @@ $(document).ready(function () {
                     $("#errorLandRent ul").append(
                         '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>'
                     );
-                    
+
                 } else {
                     $("#errorLandRent").html("");
                     alert(response.message);
@@ -98,7 +98,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: landRentDel,
+                url: route('deleteLandRent'),
                 data: { toDelLandRent: toDelLandRent },
                 success: function (response) {
                     alert(response.message);

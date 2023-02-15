@@ -175,7 +175,7 @@ $(document).ready(function ($) {
             if (first_hscode_id) {
                 $.ajax({
                     type: "GET",
-                    url: get_secHsCode,
+                    url: route('get_secHscode'),
                     data: { code_id: first_hscode_id },
                     success: function (res) {
                         if (res) {
@@ -203,7 +203,7 @@ $(document).ready(function ($) {
 
         $.ajax({
             type: "GET",
-            url: get_firstHsCode,
+            url: route('get_firstHscode'),
             data: { code_id: rowData.proposalCode },
             success: function (res) {
                 $(".first_hsCode_id").removeAttr("disabled");
@@ -243,7 +243,7 @@ $(document).ready(function ($) {
 
         $.ajax({
             type: "GET",
-            url: get_secHsCode,
+            url: route('get_secHscode'),
             data: { code_id: rowData.firstHsCode_id },
             success: function (res) {
                 if (res) {
@@ -382,7 +382,7 @@ $(document).ready(function ($) {
         if (hsCode_id) {
             $.ajax({
                 type: "GET",
-                url: get_firstHsCode,
+                url: route('get_firstHscode'),
                 data: { code_id: hsCode_id },
                 success: function (res) {
                     $(".first_hsCode_id").empty();
@@ -411,7 +411,7 @@ $(document).ready(function ($) {
         if (first_hscode_id) {
             $.ajax({
                 type: "GET",
-                url: get_secHsCode,
+                url: route('get_secHscode'),
                 data: { code_id: first_hscode_id },
                 success: function (res) {
                     if (res) {

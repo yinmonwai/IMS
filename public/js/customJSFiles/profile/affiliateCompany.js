@@ -19,7 +19,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: affiliateComAdd,
+            url: route('addAffiliateCompany'),
             data: data,
             dataType: "json",
             error: (e) => {
@@ -55,7 +55,7 @@ $(document).ready(function () {
     function fetchAffiliateCompany() {
         $.ajax({
             type: "get",
-            url: affiliateComGet,
+            url: route('getAffiliateCompany'),
             dataType: "json",
             success: function (response) {
                 $(".affiliateComList").html("");
@@ -106,7 +106,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: affiliateComDel,
+                url: route('deleteAffiliateCom'),
                 data: { afflilateCom: affiliateCom_id },
                 success: function (response) {
                     alert(response.message);

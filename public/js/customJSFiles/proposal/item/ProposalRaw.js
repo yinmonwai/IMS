@@ -95,7 +95,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "post",
-            url: addRaw,
+            url: route('proposal.addRaw'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -138,7 +138,7 @@ $(document).ready(function () {
         var table_id = $(this).data("table_id");
 
         $.ajax({
-            url: editRaw,
+            url: route('proposal.editRaw'),
             dataType: "json",
             data: { id: $(this).val() },
             success: function (res) {
@@ -225,7 +225,7 @@ $(document).ready(function () {
         //console.log(data["tableNo"]);
         $.ajax({
             type: "POST",
-            url: updateRaw,
+            url: route('proposal.updateRaw'),
             data: data,
             success: function (response) {
                 if (response.status == 400) {
@@ -265,7 +265,7 @@ $(document).ready(function () {
 
             $.ajax({
                 type: "delete",
-                url: deleteProposalRaw,
+                url: route('proposal.deleteProposalRaw'),
                 data: { id: $(this).val() },
 
                 success: function (response) {
@@ -289,7 +289,7 @@ $(document).ready(function () {
             $(".first_hsCode_id1").removeAttr("disabled");
             $.ajax({
                 type: "GET",
-                url: get_firstHsCode,
+                url: route('get_firstHscode'),
                 data: { code_id: hsCode_id },
                 success: function (res) {
                     $.each(res, function (key, value) {
@@ -315,7 +315,7 @@ $(document).ready(function () {
     //     if (first_hscode_id) {
     //         $.ajax({
     //             type: "GET",
-    //             url: get_secHsCode,
+    //             url: route('get_secHscode'),
     //             data: { code_id: first_hscode_id },
     //             success: function (res) {
     //                 if (res) {
@@ -343,7 +343,7 @@ $(document).ready(function () {
 
     function getRaw() {
         $.ajax({
-            url: fetchRaw,
+            url: route('proposal.fetchRaw'),
             type: "GET",
             dataType: "json",
             success: function (res) {

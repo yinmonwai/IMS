@@ -46,7 +46,7 @@ $(document).ready(function () {
         // console.log("land id id ", data);
         $.ajax({
             type: "post",
-            url: addLandInfo,
+            url: route('addLandInfo'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -90,7 +90,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: deleteLandInfo,
+                url: route('deleteLandInfo'),
                 data: { id: id },
                 success: function (response) {
                     alert(response.message);
@@ -103,7 +103,7 @@ $(document).ready(function () {
     function fetchLand() {
         $.ajax({
             type: "get",
-            url: fetchLandInfo,
+            url: route('fetchLandInfo'),
             dataType: "json",
             success: function (response) {
                 $("#landInfo").empty();
@@ -332,7 +332,7 @@ $(document).ready(function () {
     }
 
     async function viewLand(id) {
-        const res = await $.get(viewLandInfo, { id });
+        const res = await $.get(route('viewLandInfo'), { id });
 
         let profileStatus = res.profile[0].status;
         if (res.land["rentTypes"] == "1") {
@@ -521,7 +521,7 @@ $(document).ready(function () {
             var businessZone = "";
             $.ajax({
                 type: "get",
-                url: fetchBusinessZone,
+                url: route('fetchBusinessZone'),
                 data: {
                     select: select,
                 },

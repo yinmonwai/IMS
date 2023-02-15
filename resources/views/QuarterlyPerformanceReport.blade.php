@@ -1356,25 +1356,6 @@
 	    });
 
     </script> --}}
-        <script>
-            var quarterlyReportShare = "{{ URL::route('quarterlyReportShare') }}";
-            var fetchQuarterlyReportShare = "{{ URL::route('fetchQuarterlyReportShare') }}";
-            var deleteQuarterlyReportShare = "{{ URL::route('deleteQuarterlyReportShare') }}";
-            var getIndividualShareHolder = "{{ URL::route('getIndividualShareHolder') }}";
-            var updateIndividualShareHolder = "{{ URL::route('updateIndividualShareHolder') }}";
-
-            var quarterlyReportInsurance = "{{ URL::route('quarterlyReportInsurance') }}";
-            var fetchQuarterlyReportInsurance = "{{ URL::route('fetchQuarterlyReportInsurance') }}";
-            var deleteQuarterlyReportInsurance = "{{ URL::route('deleteQuarterlyReportInsurance') }}";
-
-            var quarterlyReportLocalEmp = "{{ URL::route('quarterlyReportLocalEmp') }}";
-            var fetchQuarterlyReportLocalEmp = "{{ URL::route('fetchQuarterlyReportLocalEmp') }}";
-            var deleteQuarterlyReportLocalEmp = "{{ URL::route('deleteQuarterlyReportLocalEmp') }}";
-
-            var quarterlyReportPrduct = "{{ URL::route('quarterlyReportPrduct') }}";
-            var fetchQuarterlyReportProduct = "{{ URL::route('fetchQuarterlyReportProduct') }}";
-            var deleteQuarterlyReportProduct = "{{ URL::route('deleteQuarterlyReportProduct') }}";
-        </script>
         <script src="js/quarterlyPerformance.js"></script>
         <script src="{{ asset('js/customJSFiles/report/quarterlyPeriod.js') }}"></script>
         <script>

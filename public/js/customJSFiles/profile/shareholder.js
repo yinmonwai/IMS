@@ -38,7 +38,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: shareholderAdd,
+            url: route('addShareholder'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -95,7 +95,7 @@ $(document).ready(function () {
     function fetchShareholder() {
         $.ajax({
             type: "get",
-            url: shareholderGet,
+            url: route('getShareholder'),
             dataType: "json",
             success: function (response) {
                 $(".shareHolderTable").html("");
@@ -166,7 +166,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: shareholderDel,
+                url: route('deleteShareholder'),
                 data: { shareholder: shareholder_id },
                 success: function (response) {
                     alert(response.message);

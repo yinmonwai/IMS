@@ -23,7 +23,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: landAreaAdd,
+            url: route('addLandArea'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -61,7 +61,7 @@ $(document).ready(function () {
     function fetchLandArea() {
         $.ajax({
             type: "get",
-            url: landAreaGet,
+            url: route('getLandArea'),
             dataType: "json",
             success: function (response) {
                 // console.log("This is land rents : ", response.landAeras);
@@ -157,7 +157,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: landAreaDel,
+                url: route('deleteLandArea'),
                 data: { toDelLandArea: toDelLandArea },
                 success: function (response) {
                     alert(response.message);

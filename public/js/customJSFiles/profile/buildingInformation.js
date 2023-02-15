@@ -20,7 +20,7 @@ $(document).ready(function () {
         });
         $.ajax({
             type: "post",
-            url: buildingInfoAdd,
+            url: route('addBuildingInfo'),
             data: data,
             dataType: "json",
             success: function (response) {
@@ -57,7 +57,7 @@ $(document).ready(function () {
     function fetchBuildingInfo() {
         $.ajax({
             type: "get",
-            url: buildingInfoGet,
+            url: route('getBuildingInfo'),
             dataType: "json",
             success: function (response) {
                 $("#buildingInfo").html("");
@@ -108,7 +108,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: buildingInfoDel,
+                url: route('deleteBuildingInfo'),
                 data: { buildingInfo: buildingInfo },
                 success: function (response) {
                     alert(response.message);

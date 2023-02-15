@@ -976,7 +976,7 @@
                     var businessZone = '';
                     $.ajax({
                         type: "get",
-                        url: fetchBusinessZone,
+                        url: route('fetchBusinessZone'),
                         data: {
                             select: select
                         },
@@ -1011,7 +1011,7 @@
                     var select = $(this).find(':selected').attr('data-id');
                     $.ajax({
                         type: "get",
-                        url: fetchBusinessSector,
+                        url: route('fetchbusinessSector'),
                         data: {
                             id: select
                         },
