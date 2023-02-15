@@ -80,8 +80,8 @@
                                 Payment
                                 Type</span></label>
                         <select id="paymentType" class="form-select mt-2" name="paymentType">
-                            <option value="1">Per Year</option>
-                            <option value="2">Per Month</option>
+                            <option data-lang_en="Per Year" data-lang_mm="နှစ်စဉ်" value="1">Per Year</option>
+                            <option data-lang_en="Per Month" data-lang_mm="လစဉ်" value="2">Per Month</option>
                         </select>
                     </div>
                     <div class="col-3">
