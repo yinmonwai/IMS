@@ -38,13 +38,18 @@
 </div>
 
 @unless($profile->freezed)
+    <style>
+        .file:first-of-type .delete {
+            display: none;
+        }
+    </style>
     <script>
         $('#{{ $btn }}').click(function() {
             $(this).before($(
                 `<div class="file d-flex gap-2">
                     <input type="hidden" name="{{ $item->tag_name }}_id[]" value="" />
                     <input type="file" accept="application/pdf" class="form-control" name="{{ $item->tag_name }}[]">
-                    <button class="btn btn-danger" type="button" onclick="this.closest('.file').remove()"><i class="fa fa-trash"></i></button>
+                    <button class="delete btn btn-danger" type="button" onclick="this.closest('.file').remove()"><i class="fa fa-trash"></i></button>
                 </div>`
             ))
         }) @if (!count($items))

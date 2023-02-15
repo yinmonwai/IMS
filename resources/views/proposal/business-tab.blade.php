@@ -95,7 +95,7 @@
                         investment period)</span>
                 </span>
                 <br>
-                <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mt-1"
+                <a class="mb-2 btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} mt-1"
                     data-bs-toggle="modal" data-bs-target="#invPeriod_info"><i class="fa fa-plus-circle"></i>
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></a>
                 <div class="form-group">
@@ -144,7 +144,7 @@
                         construction extend)</span>
                 </span>
                 <br>
-                <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}" data-bs-toggle="modal"
+                <a class="mb-2 btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}" data-bs-toggle="modal"
                     data-bs-target="#construction_info"><i class="fa fa-plus-circle"></i> <span
                         class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></a>
                 <div class="form-group">
@@ -193,7 +193,7 @@
                 <b><span class="mm">ဒါရိုက်တာစာရင်း</span><span class="en"> Director
                         List</span></b>
                 <br>
-                <button type="button" class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
+                <button type="button" class="mb-2 btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
                     data-bs-toggle="modal" data-bs-target="#director_list"><i class="fa fa-plus-circle"></i>
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></button>
                 <div class="form-group">
@@ -245,7 +245,7 @@
                     </span><span class="en">Shareholder
                     </span></b>
                 <br>
-                <a class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}" data-bs-toggle="modal"
+                <a class="mb-2 btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}" data-bs-toggle="modal"
                     data-bs-target="#shareholder_info"><i class="fa fa-plus-circle"></i> <span
                         class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></a>
                 <div class="form-group">
