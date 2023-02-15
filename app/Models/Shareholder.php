@@ -9,23 +9,25 @@ class Shareholder extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'type',
-        'name',
-        'nationality_id',
-        'passport',
-        'CompanyName',
-        'CompanyRegistrationNo',
-        'CompanyRegistrationDate',
-        'GovernmentName',
-        'GovernmentAddress',
-        'qty',
-        'rate', 'currency_id',
-        'ratio',
-        'total', 'currency2_id',
-        'totalpercent',
-        'user_id', 'profile_id', 'country_id',
-    ];
+    // protected $fillable = [
+    //     'type',
+    //     'name',
+    //     'nationality_id',
+    //     'passport',
+    //     'CompanyName',
+    //     'CompanyRegistrationNo',
+    //     'CompanyRegistrationDate',
+    //     'GovernmentName',
+    //     'GovernmentAddress',
+    //     'qty',
+    //     'rate', 'currency_id',
+    //     'ratio',
+    //     'total', 'currency2_id',
+    //     'totalpercent',
+    //     'user_id', 'profile_id', 'country_id',
+    // ];
+
+    protected $guarded = [];
 
     public function country()
     {
@@ -39,10 +41,11 @@ class Shareholder extends Model
 
     public function currency()
     {
-        return $this->belongsTo(Currency::class,'currency_id', 'id');
+        return $this->belongsTo(Currency::class, 'currency_id', 'id');
     }
+
     public function currency2()
     {
-        return $this->belongsTo(Currency::class,'currency2_id', 'id');
+        return $this->belongsTo(Currency::class, 'currency2_id', 'id');
     }
 }

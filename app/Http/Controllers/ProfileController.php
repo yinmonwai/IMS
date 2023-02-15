@@ -53,6 +53,7 @@ use App\Models\Subtownship;
 use App\Models\Township;
 use App\Models\User;
 use App\Models\WorkPermitDuration;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -80,7 +81,10 @@ class ProfileController extends Controller
         $user = Auth::user();
         /** @var Profile */
         $profile = $user->profile()->firstOrCreate([], ['status' => 0]);
-        $profile->capital()->firstOrCreate(['user_id' => $user->id]);
+        $profile->capital()->firstOrCreate(['user_id' => $user->id], [
+            'local_currency_id' => 2, // MMK
+            'foreign_currency_id' => 1, // USD
+        ]);
         $profile->permit_land()->firstOrCreate(['user_id' => $user->id]);
         $profile->proposal_plans()->firstOrCreate(['user_id' => $user->id]);
 
@@ -598,7 +602,7 @@ class ProfileController extends Controller
             'total_currency_id',
 
             'LocalCapitalAmount',   'ForeignCapitalAmount',
-            'local_currency_id',    'foreign_currency_id',
+            // 'local_currency_id',    'foreign_currency_id',
 
             'cashLocal',            'cashForeign',
             'loanLocal',            'loanForeign',
@@ -1031,80 +1035,43 @@ class ProfileController extends Controller
         } else {
             $ratio = $ratio - $invest->sumRatio;
         }
-        if ($request->type == 'Individual') {
-            $validator = validator($request->all(), [
-                'type' => 'required',
-                'shareQty' => 'required',
-                'shareRate' => 'required',
-                'shareRatio' => 'required',
-                'shareTotal' => 'required',
-                'currency_id' => 'required',
-                'shareHolderName' => 'required',
-                'shareNationality' => 'required',
-                'sharePassport' => 'required',
-            ]);
-        } elseif ($request->type == 'Government') {
-            $validator = validator($request->all(), [
-                'type' => 'required',
-                'shareQty' => 'required',
-                'shareRate' => 'required',
-                'shareRatio' => 'required',
-                'shareTotal' => 'required',
-                'currency_id' => 'required',
-                'shareGovernmentName' => 'required',
-                'shareGovAddress' => 'required',
-            ]);
-        } elseif ($request->type == 'Company') {
-            $validator = validator($request->all(), [
-                'type' => 'required',
-                'shareQty' => 'required',
-                'shareRate' => 'required',
-                'shareRatio' => 'required',
-                'shareTotal' => 'required',
-                'currency_id' => 'required',
-                'shareCompanyName' => 'required',
-                'shareCompanyRegNo' => 'required',
-                'shareCompanyRegDate' => 'required',
-            ]);
-        }
 
-        $rules = [
+        $validator = validator($request->all(), [
             'type' => 'required',
-            'shareQty' => 'required',
-            'shareRate' => 'required',
-            'shareRatio' => 'required',
-            'shareTotal' => 'required',
-            'currency_id' => 'required',
-        ];
-        if ($request->type == 'Individual') {
-            $rules['shareHolderName'] = 'required';
-            $rules['shareNationality'] = 'required';
-            $rules['sharePassport'] = 'required';
+            'shareQty' => ['required', 'integer'],
+            'shareRate' => ['required', 'integer'],
+            'shareRatio' => ['required', 'integer'],
+            'shareTotal' => ['required', 'integer'],
+            'currency_id' => ['required', 'exists:currencies,id'],
 
-            if ($request->incash != '' || $request->inkind != '' || $request->loan != '' || $request->currency2_id != '' || $request->totalpercent != '') {
-                $rules['currency2_id'] = 'required';
-                $rules['totalpercent'] = 'required';
-            }
-        } elseif ($request->type == 'Government') {
-            $rules['shareGovernmentName'] = 'required';
-            $rules['shareGovAddress'] = 'required';
+            'shareHolderName' => 'required_if:type,Individual',
+            'shareNationality' => 'required_if:type,Individual',
+            'sharePassport' => 'required_if:type,Individual',
 
-            if ($request->incash != '' || $request->inkind != '' || $request->loan != '' || $request->currency2_id != '' || $request->totalpercent != '') {
-                $rules['currency2_id'] = 'required';
-                $rules['totalpercent'] = 'required';
-            }
-        } elseif ($request->type == 'Company') {
-            $rules['shareCompanyName'] = 'required';
-            $rules['shareCompanyRegNo'] = 'required';
-            $rules['shareCompanyRegDate'] = 'required';
-            $rules['country2'] = 'required';
+            'shareCompanyName' => 'required_if:type,Company',
+            'shareCompanyRegNo' => 'required_if:type,Company',
+            'shareCompanyRegDate' => 'required_if:type,Company',
+            'country2' => 'required_if:type,Company',
 
-            if ($request->incash != '' || $request->inkind != '' || $request->loan != '' || $request->currency2_id != '' || $request->totalpercent != '') {
-                $rules['currency2_id'] = 'required';
-                $rules['totalpercent'] = 'required';
-            }
-        }
-        $validator = validator($request->all(), [...$rules]);
+            'shareGovernmentName' => 'required_if:type,Government',
+            'shareGovAddress' => 'required_if:type,Government',
+        ])->sometimes(
+            ['currency2_id', 'totalpercent', 'incash', 'inkind', 'loan'],
+            [
+                'currency2_id' => ['required', 'exists:currencies,id'],
+                'totalpercent' => ['required', 'integer'],
+                'incash' => ['required', 'integer'],
+                'inkind' => ['required', 'integer'],
+                'loan' => ['required', 'integer'],
+            ],
+            fn ($input) => request('incash') || request('inkind') || request('loan') || request('currency2_id') || request('totalpercent')
+        )->after(fn (Validator $v) => $v->errors()
+            ->addIf(
+                $ratio < $request->shareRatio,
+                'shareRatio',
+                'Invest Ratio total cannot be greater than 100 %'
+            )
+        );
 
         // dd($request);
         if ($validator->fails()) {
@@ -1112,54 +1079,48 @@ class ProfileController extends Controller
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
-        } else {
-            if ($ratio < $request->shareRatio) {
-                return response()->json([
-                    'status' => 250,
-                    'errors' => 'Invest Ratio total cannot be greater than 100 %',
-                ]);
-            } else {
-                $country = 0;
-                if ($request->type == 'Government') {
-                    $country = 151;
-                } elseif ($request->type == 'Individual') {
-                    $country = $request->country1;
-                } else {
-                    $country = $request->country2;
-                }
-                $shareholder = new Shareholder;
-                $shareholder->type = $request->input('type');
-                $shareholder->country_id = $country;
-                $shareholder->name = $request->input('shareHolderName');
-                $shareholder->nationality_id = $request->input('shareNationality');
-                $shareholder->passport = $request->input('sharePassport');
-                $shareholder->CompanyName = $request->input('shareCompanyName');
-                $shareholder->CompanyRegistrationNo = $request->input('shareCompanyRegNo');
-                $shareholder->CompanyRegistrationDate = $request->input('shareCompanyRegDate');
-                $shareholder->GovernmentName = $request->input('shareGovernmentName');
-                $shareholder->GovernmentAddress = $request->input('shareGovAddress');
-                $shareholder->qty = $request->input('shareQty');
-                $shareholder->rate = $request->input('shareRate');
-                $shareholder->ratio = $request->input('shareRatio');
-                $shareholder->total = $request->input('shareTotal');
-                $shareholder->currency_id = $request->input('currency_id');
-                $shareholder->user_id = Auth::user()->id;
-                $shareholder->profile_id = Auth::user()->profile->id;
-                $shareholder->incash = $request->input('incash');
-                $shareholder->inkind = $request->input('inkind');
-                $shareholder->loan = $request->input('loan');
-                $shareholder->ckltotal = $request->input('ckltotal');
-                $shareholder->currency2_id = $request->input('currency2_id');
-                $shareholder->totalpercent = $request->input('totalpercent');
-                $shareholder->save();
-
-                return response()->json([
-                    'status' => 200,
-                    'message' => 'Shareholder Added Already',
-                    'date' => $request->shareCompanyRegDate,
-                ]);
-            }
         }
+
+        $country = 0;
+        if ($request->type == 'Government') {
+            $country = 151;
+        } elseif ($request->type == 'Individual') {
+            $country = $request->country1;
+        } else {
+            $country = $request->country2;
+        }
+        Shareholder::create([
+            'type' => request('type'),
+            'country_id' => $country,
+            'name' => request('shareHolderName'),
+            'nationality_id' => request('shareNationality'),
+            'passport' => request('sharePassport'),
+            'CompanyName' => request('shareCompanyName'),
+            'CompanyRegistrationNo' => request('shareCompanyRegNo'),
+            'CompanyRegistrationDate' => request('shareCompanyRegDate'),
+            'GovernmentName' => request('shareGovernmentName'),
+            'GovernmentAddress' => request('shareGovAddress'),
+            'qty' => request('shareQty'),
+            'rate' => request('shareRate'),
+            'ratio' => request('shareRatio'),
+            'total' => request('shareTotal'),
+            'currency_id' => request('currency_id'),
+            'user_id' => Auth::user()->id,
+            'profile_id' => Auth::user()->profile->id,
+            'incash' => request('incash'),
+            'inkind' => request('inkind'),
+            'loan' => request('loan'),
+            'ckltotal' => request('ckltotal'),
+            'currency2_id' => request('currency2_id'),
+            'totalpercent' => request('totalpercent'),
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'message' => 'Shareholder Added Already',
+            'date' => $request->shareCompanyRegDate,
+        ]);
+
     }
 
     public function fetchShareholder()
