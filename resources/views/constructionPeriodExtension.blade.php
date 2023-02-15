@@ -75,30 +75,32 @@
                                 @foreach ($profile->construction_period as $result)
                                     <tr>
                                         @if ($result->ApplyTimes == 0)
-                                            <td>မူလ</td>
+                                            <td>
+                                                <span class="mm">မူလ</span>
+                                                <span class="en">As Per Proposal</span>
+                                            </td>
                                         @elseif($result->ApplyTimes == 1)
-                                            <td>ပထမအကြိမ်</td>
+                                            <td>
+                                                <span class="mm">ပထမအကြိမ်</span>
+                                                <span class="en">First Time Extension</span>
+                                            </td>
                                         @elseif($result->ApplyTimes == 2)
-                                            <td>ဒုတိယအကြိမ်</td>
+                                            <td>
+                                                <span class="mm">ဒုတိယအကြိမ်</span>
+                                                <span class="en">Second Time Extension</span>
+                                            </td>
                                         @elseif($result->ApplyTimes == 3)
-                                            <td>ထပ်တိုး</td>
+                                            <td>
+                                                <span class="mm">ထပ်တိုး</span>
+                                                <span class="en">Another Extension</span>
+                                            </td>
                                         @endif
-                                        <td>{{ $result->construction_date_from }} မှ {{ $result->construction_date_to }} ထိ
+                                        <td><span class="en">from</span> {{ $result->construction_date_from }} <span class="mm">မှ</span> <span class="en">to</span>  {{ $result->construction_date_to }} <span class="mm">ထိ</span>  
                                         </td>
-                                        @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                            <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
-                                                {{ $result->ConstructionDay }}ရက်</td>
-                                        @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                            <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ </td>
-                                        @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay != null)
-                                            <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionDay }}ရက်</td>
-                                        @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                            <td> {{ $result->ConstructionMonth }}လ {{ $result->ConstructionDay }}ရက်</td>
-                                        @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay == null)
-                                            <td>{{ $result->ConstructionYear }}နှစ် </td>
-                                        @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                            <td>{{ $result->ConstructionMonth }}လ </td>
-                                        @endif
+                                        <td>
+                                            <span class="mm">{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                            <span class="en">{{formatPeriodEN($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                        </td>
                                     </tr>
                                 @endforeach
 
