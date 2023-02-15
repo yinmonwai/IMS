@@ -123,14 +123,14 @@
                         <fieldset class="form-group">
                             <label><span class="mm">အရေအတွက်</span><span class="en">Number of
                                     Share</span></label>
-                            <input class="form-control shareQty mt-2" name="shareQty">
+                            <input class="form-control shareQty mt-2" type="number" name="shareQty">
                         </fieldset>
                     </div>
                     <div class="col-6">
                         <fieldset class="form-group">
                             <label><span class="mm">ရှယ်ယာအချိုး</span><span class="en">Share Ratio
                                 </span></label>
-                            <input class="form-control shareRatio mt-2" name="shareRatio">
+                            <input class="form-control shareRatio mt-2" type="number" name="shareRatio">
                         </fieldset>
                     </div>
                 </div>
@@ -139,14 +139,14 @@
                         <fieldset class="form-group">
                             <label><span class="mm">တစ်စုနှုန်းထား</span><span class="en">Share issued
                                     price</span></label>
-                            <input class="form-control shareRate mt-2" name="shareRate">
+                            <input class="form-control shareRate mt-2" type="number" name="shareRate">
                         </fieldset>
                     </div>
                     <div class="col-4">
                         <fieldset class="form-group">
                             <label><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total
                                     Amount</span></label>
-                            <input class="form-control shareTotal mt-2" name="shareTotal">
+                            <input class="form-control shareTotal mt-2" type="number" name="shareTotal">
                         </fieldset>
                     </div>
                     <div class="col-4">
@@ -178,21 +178,21 @@
                             <fieldset class="form-group totalForm">
                                 <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="en">In
                                         Cash</span></label>
-                                <input id="incash" class="form-control amout" name="incash">
+                                <input id="incash" type="number" class="form-control amout" name="incash">
                             </fieldset>
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group totalForm">
                                 <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="en">In
                                         Kind</span></label>
-                                <input id="inkind" class="form-control amout" name="inkind">
+                                <input id="inkind" type="number" class="form-control amout" name="inkind">
                             </fieldset>
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group totalForm">
                                 <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
                                         class="en">Loan</span></label>
-                                <input id="loan" class="form-control amout" name="loan">
+                                <input id="loan" type="number" class="form-control amout" name="loan">
                             </fieldset>
                         </div>
                     </div>
@@ -201,7 +201,7 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
                                         class="en">Total Currency</span></label>
-                                <input id="ckltotal" class="form-control total" disabled name="ckltotal">
+                                <input id="ckltotal" class="form-control total" disabled Number of Share type="number" name="ckltotal">
                             </fieldset>
                         </div>
                         <div class="col-4 mt-2">
@@ -220,7 +220,7 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
                                         class="en">Total %</span></label>
-                                <input id="totalpercent" oninput="Percentvalidate()" class="form-control total"
+                                <input id="totalpercent" type="number" oninput="Percentvalidate()" class="form-control total"
                                     name="totalpercent">
                             </fieldset>
                         </div>
