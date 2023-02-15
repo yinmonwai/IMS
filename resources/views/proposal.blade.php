@@ -1316,6 +1316,29 @@
 
     <!--  Domestic and foreign products table show hide function -->
     <script>
+        function setLocal(opt) {
+            opt._value = $(opt).val()
+            opt.value = 151
+        }
+
+        function restore(opt, value) {
+            const local = value == "2"
+            
+            if (!local && opt._value) {
+                $(opt).val(opt._value)
+                delete opt._value
+            }
+
+            $(opt)
+                .attr("multiselect-hide-x", local)
+                .next()
+                .css({
+                    'pointer-events': local ? 'none' : '',
+                    'background': local ? '#eee' : '',
+                })
+            opt.loadOptions()
+        }
+
         function ShowHideForm(status) {
             if (status.value == "0") {
                 document.querySelector("#localForm").classList.add("d-none");
@@ -1326,6 +1349,7 @@
             } else if (status.value == "2") {
                 document.querySelector("#localForm").classList.remove("d-none");
                 document.querySelector("#foreignForm").classList.add("d-none");
+                setLocal(productCountries)
             } else if (status.value == "3") {
                 document.querySelector("#localForm").classList.add("d-none");
                 document.querySelector("#foreignForm").classList.remove("d-none");
@@ -1333,6 +1357,7 @@
                 document.querySelector("#localForm").classList.remove("d-none");
                 document.querySelector("#foreignForm").classList.remove("d-none");
             }
+            restore(productCountries, status.value)
         };
     </script>
 
@@ -1348,6 +1373,7 @@
             } else if (status.value == "2") {
                 document.querySelector("#localServiceForm").classList.remove("d-none");
                 document.querySelector("#foreignServiceForm").classList.add("d-none");
+                setLocal(serviceCountries)
             } else if (status.value == "3") {
                 document.querySelector("#localServiceForm").classList.add("d-none");
                 document.querySelector("#foreignServiceForm").classList.remove("d-none");
@@ -1355,6 +1381,7 @@
                 document.querySelector("#localServiceForm").classList.remove("d-none");
                 document.querySelector("#foreignServiceForm").classList.remove("d-none");
             }
+            restore(serviceCountries, status.value)
         };
     </script>
     <script>

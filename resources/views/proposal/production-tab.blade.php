@@ -3,6 +3,21 @@
         <h3 class="text-center"><span class="mm">ထုတ်ကုန်အချက်အလက်</span><span class="en">Production</span></h3>
         <div class="row mt-5">
             <div class="col-md-3">
+                <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
+                        class="mm">တင်ပို့မည့်ပုံစံ</span><span class="en">Export
+                        Type</span></label>
+                <select @disabled($profile->freezed) class="form-control PexportType" name="PexportType"
+                    autocomplete="off" onchange="ShowHideForm(this)">
+                    <option value="">Select</option>
+                    @foreach ($formOfInvest as $val)
+                        <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
+                            value="{{ $val->id }}" class="export{{ $val->id }}"
+                            @selected($product?->ExportType == $val->id)>
+                            {{ $val->ExportTypeEN }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-3">
                 <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                         class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="en">Export
                         Country</span></label>
@@ -21,22 +36,6 @@
                         @endforeach
                     </select>
                 @endif
-            </div>
-            <div class="col-md-3">
-                <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
-                        class="mm">တင်ပို့မည့်ပုံစံ</span><span class="en">Export
-                        Type</span></label>
-                <select @disabled($profile->freezed) class="form-control PexportType" name="PexportType"
-                    autocomplete="off" onchange="ShowHideForm(this)">
-                    <option value="">Select</option>
-                    @foreach ($formOfInvest as $val)
-                        <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
-                            value="{{ $val->id }}" class="export{{ $val->id }}"
-                            @if ($product) @if ($product->ExportType == $val->id) selected @endif
-                            @endif>
-                            {{ $val->ExportTypeEN }}</option>
-                    @endforeach
-                </select>
             </div>
         </div>
         <hr style="color:black;height:5px;">
@@ -740,6 +739,21 @@
         <div class="row mt-5">
             <div class="col-md-3">
 
+                <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
+                        class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="en">Service
+                        Type</span></label>
+                <select @disabled($profile->freezed) class="form-control SexportType" name="SexportType"
+                    autocomplete="off" onchange="ShowHideServiceForm(this)">
+                    <option value="">Select</option>
+                    @foreach ($formOfInvest as $val)
+                        <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
+                            value="{{ $val->id }}" class="export{{ $val->id }}"
+                            @selected($service?->ExportType == $val->id)>
+                            {{ $val->ExportTypeEN }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-3">
                 <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                         class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span class="en">Service
                         Country</span></label>
@@ -759,26 +773,6 @@
                         @endforeach
                     </select>
                 @endif
-
-            </div>
-
-            <div class="col-md-3">
-
-                <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
-                        class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="en">Service
-                        Type</span></label>
-
-                <select @disabled($profile->freezed) class="form-control SexportType" name="SexportType"
-                    autocomplete="off" onchange="ShowHideServiceForm(this)">
-                    <option value="">Select</option>
-                    @foreach ($formOfInvest as $val)
-                        <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
-                            value="{{ $val->id }}" class="export{{ $val->id }}"
-                            @if ($service) @if ($service->ExportType == $val->id) selected @endif
-                            @endif>
-                            {{ $val->ExportTypeEN }}</option>
-                    @endforeach
-                </select>
             </div>
         </div>
         <!--Start ---------------------------------ပြည်ပဝန်ဆောင်မှုကုန်ပစ္စည်းစာရင်း-------------------------------------------- -->
