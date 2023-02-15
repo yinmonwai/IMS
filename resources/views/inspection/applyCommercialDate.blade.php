@@ -80,14 +80,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label for=""><span class="en">Date</span><span class="mm">ရက်စွဲ</span></label>
-                        <input type="date" class="form-control mt-1" name="commercialDate">
+                        <input type="date" required class="form-control mt-1" name="commercialDate">
                     </div>
                 </div>
                 <div class="row mt-2">
                     <div>
                         <label for=""><span class="en">Reason</span><span
                                 class="mm">အကြောင်းအရာ</span></label>
-                        <textarea name="reason" id="" cols="30" rows="3" class="form-control mt-1"></textarea>
+                        <textarea name="reason" required id="" cols="30" rows="3" class="form-control mt-1"></textarea>
                     </div>
                 </div>
                 <div class="row mt-3">
@@ -95,13 +95,13 @@
                         <label for=""><span class="en">Cover letter (Completely written application
                                 )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ ( ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ)</span></label>
-                        <input type="file" class="form-control mt-1" name="coverLetter">
+                        <input required type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="en">Form 14 (Submission of commercial operation
                                 Date)</span><span class="mm">လျှောက်ထားလွှာပုံစံ (၁၄)
                                 (စီးပွားဖြစ်စတင်ဆောင်ရွက်သည့်နေ့ရက် တင်ပြခြင်း)</span></label>
-                        <input type="file" class="form-control mt-1" name="form14Att">
+                        <input required type="file" class="form-control mt-1" name="form14Att">
                     </div>
                 </div>
 
@@ -118,7 +118,7 @@
                     <div class="col-md-6">
                         <label for=""><span class="en">BOD Resolution</span><span
                                 class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
-                        <input type="file" class="form-control mt-1" name="bod">
+                        <input type="file" required class="form-control mt-1" name="bod">
                     </div>
                 </div>
 
@@ -127,7 +127,7 @@
                         <label for=""><span class="en"> License , Permit and approval of Relevant ministries
                             </span><span class="mm">သက်ဆိုင်ရာဝန်ကြီးဌာနများ၏ လိုင်စင်/ပါမစ်ကဲ့သို့သော
                                 လုပ်ငန်းခွင့်ပြုချက် </span></label>
-                        <input type="file" class="form-control mt-1" name="permitAtt">
+                        <input required type="file" class="form-control mt-1" name="permitAtt">
                         <small><span style="color:red;"><span class="en">( eg Hotel Licenses, logging Licenses, Private
                                     Industrial Licenses)</span><span class="mm">(သစ်လုပ်ငန်း - သစ်ထုတ်လုပ်မှုလိုင်စင် ၊
                                     ပုဂ္ဂလိက စက်မှုလိုင်စင်၊ ဟိုတယ်လုပ်ငန်းလိုင်စင်)</span></span></small>
@@ -136,7 +136,7 @@
                         <label for=""><span class="en">Permitted machinery List , Imported machinery List,
                                 Remaining List to be imported.</span><span class="mm">မူလတင်သွင်းခွင့်ပြုစာရင်း၊
                                 တင်သွင်းပြီးစာရင်း နှင့် တင်သွင်းရန်ကျန်စာရင်းများ နှိုင်းယှဉ်မှုဇယား </span></label>
-                        <input type="file" class="form-control mt-1" name="permittedListAtt">
+                        <input type="file" required class="form-control mt-1" name="permittedListAtt">
                     </div>
                 </div>
                 <hr>
