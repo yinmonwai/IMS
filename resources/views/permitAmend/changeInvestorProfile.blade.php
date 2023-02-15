@@ -33,6 +33,7 @@
                     <p class="my-5 fw-bold text-end">IA6</p>
                 </div>
             </div>
+            {{-- <div>{{ $profile }}</div> --}}
             <p class="mt-4 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
                 <span class="en"><b>Change Name of Investor and Address </b></span>
                 <span class="mm"><b>ကော်မရှင် ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံသူအမည် ၊ နိုင်ငံသား ၊
@@ -43,15 +44,15 @@
         </div>
         <div class="formborder">
 
-            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
+            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်စပ်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
                 မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p>
 
             <form action="{{ route('investor.amendment.store') }}" enctype="multipart/form-data" method="POST">
                 @csrf
-                <h4 style="font-size: 20px;"><span class="en">Old Information</span><span
-                        class="mm">အချက်အလက်အဟောင်း</span></h4>
 
-                <div class="row">
+                @include('permitAmend.oldInvestorInfo')
+
+                {{-- <div class="row">
                     <div class="col-md-6">
                         <label for=""><span class="en"> Name of Investor</span><span
                                 class="mm">ရင်းနှီးမြှုပ်နှံသူအမည်</span></label>
@@ -60,7 +61,7 @@
                     <div class="col-md-6">
                         <label for=""><span class="en"> Nationality</span><span class="mm">နိုင်ငံသား
                             </span></label>
-                        <input type="text" class="form-control mt-1" value="{{ $profile->nationality->NationalityName }}"
+                        <input type="text" class="form-control mt-1" value="{{ $profile->nationality?->NationalityName }}"
                             disabled>
                     </div>
                     @if ($profile->InvestorPassport != null)
@@ -106,12 +107,16 @@
                             <textarea class="form-control" disabled>{{ $profile->LocalAddress }}</textarea>
                         </fieldset>
                     </div>
-                </div>
+                </div> --}}
                 <!-- Name -->
-                <div id="nameBox">
-                    <div class="row my-3">
+                {{-- <div id="nameBox"> --}}
+                    {{-- <h4 style="font-size: 20px;"><span class="en">New Information</span><span
+                        class="mm">အချက်အလက်အသစ်</span></h4> --}}
+
+                    {{-- <div class="row my-3">
                         <h4 style="font-size: 20px;"><span class="en">New Information</span><span
                                 class="mm">အချက်အလက်အသစ်</span></h4>
+
                         <div class="col " id="investorName">
                             <label for=""><span class="en">Investor Name</span><span
                                     class="mm">အမည်</span></label>
@@ -128,8 +133,8 @@
                             </select>
                         </div>
 
-                    </div>
-                    <div class="row">
+                    </div> --}}
+                    {{-- <div class="row">
                         <div class="col-6">
                             <label for=""><span class="en">Phone Number</span><span
                                     class="mm">ဖုန်းနံပါတ်</span></label>
@@ -145,12 +150,12 @@
                                     class="mm">နိုင်ငံသားစိစစ်ရေးကတ်</span></label>
                             <input type="text" class="form-control mt-1" name="nrc">
                         </div>
-                    </div>
+                    </div> --}}
 
-                </div>
+                {{-- </div> --}}
 
                 <!-- Address -->
-                <div class="mt-3">
+                {{-- <div class="mt-3">
                     <div class="row mt-2" id="addressBox">
                         <div class="col-12 ">
                             <fieldset class="form-group">
@@ -171,7 +176,7 @@
                             </fieldset>
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <div class="row mt-2">
                     <div class="col-12 ">
@@ -283,36 +288,280 @@
             });
         });
     </script>
-    <script>
-        $(document).ready(function() {
-            $(".passport").hide();
-            $(".nrc").hide();
-            $("#shareAtt").hide();
-            $('.nationality').change(function(e) {
-                e.preventDefault();
-                var select = $(this).val();
-                if (select == 119) {
-                    $(".passport").hide();
-                    $(".nrc").show(1000);
-                    $(".passport").find("input").val("");
-                    $("#addressBox").hide();
-                } else {
-                    $(".nrc").hide();
-                    $(".passport").show(1000);
-                    $(".nrc").find("input").val("");
-                    $("#addressBox").show();
-                }
+    <script async>
+        /**
+         * Choose Investor Type (select)
+         */
+         $(document).ready(function() {
+            console.log("Investor Profile");
 
-            });
-            $("input[name='shareType']").click(function() {
-                if ($("#shareYes").is(":checked")) {
-                    $("#shareAtt").show(1000);
+        var affiliateComGet = "{{ route('getAffiliateCompany') }}";
+
+            const noData =
+                '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+
+            fetchAffiliateCompany();
+
+            function fetchAffiliateCompany() {
+                $.ajax({
+                    type: "get",
+                    url: affiliateComGet,
+                    dataType: "json",
+                    success: function (response) {
+                        console.log(response);
+                        $(".old_affiliateComList").html("");
+                        if (response.affiliateCompany.length !== 0) {
+                            let profileStatus = response.profile[0].status;
+                            $.each(response.affiliateCompany, function (key, item) {
+                                // console.log(response.affiliateCompany);
+                                let companyData =
+                                    "<tr>\
+                                            <td>" +
+                                    item.name +
+                                    "</td>\
+                                            <td>" +
+                                    item.CountryName +
+                                    "</td>";
+                                if (profileStatus != 2) {
+                                    companyData +=
+                                        '<td><button class="btn btn-danger delete_affiliate btn-sm" type="button" value="' +
+                                        item.id +
+                                        '" ><i class="far fa-trash-alt"></i></button></td></tr>';
+                                } else {
+                                    companyData += "</tr>";
+                                }
+                                $(".old_affiliateComList").append(companyData);
+                                $(".affiliateComList").append(companyData);
+
+                            });
+                        } else {
+                            $(".old_affiliateComList").append(noData);
+                            $(".affiliateComList").append(noData);
+                        }
+                    },
+                });
+            }
+
+            let investor_type = "{{ $profile->main_investor_type }}";
+            console.log(typeof(investor_type)+investor_type);
+
+            if (investor_type == "1") {
+
+                $('#old_inv_individual').show(800);
+                $('#old_inv_company').hide(1000);
+                $('#old_inv_government').hide(1000);
+
+                $('#inv_individual').show(800);
+                $('#inv_company').hide(1000);
+                $('#inv_government').hide(1000);
+
+            } else if (investor_type == "2") {
+
+                $('#old_inv_company').show();
+                $('#old_inv_individual').hide();
+                $('#old_inv_government').hide();
+
+                $('#inv_company').show();
+                $('#inv_individual').hide();
+                $('#inv_government').hide();
+
+            } else if (investor_type == "3") {
+
+                $('#old_inv_government').show(800);
+                $('#old_inv_individual').hide(1000);
+                $('#old_inv_company').hide(1000);
+
+                $('#inv_government').show(800);
+                $('#inv_individual').hide(1000);
+                $('#inv_company').hide(1000);
+            } else {
+                $('#old_inv_government').hide(1000);
+                $('#old_inv_individual').hide(1000);
+                $('#old_inv_company').hide(1000);
+
+                $('#inv_government').hide(1000);
+                $('#inv_individual').hide(1000);
+                $('#inv_company').hide(1000);
+            }
+
+            $('#investor_type').on('change', function() {
+                let inv_type = $(this).val();
+                let individual = document.querySelectorAll('#individual_field');
+                let company = document.querySelectorAll('#company_field');
+                let government = document.querySelectorAll('#government_field');
+
+                individual.forEach(ind => {
+                    ind.value = '';
+                });
+                $('.individual_field').val(null).trigger('change');
+
+                company.forEach(com => {
+                    com.value = '';
+                });
+                $('.company_field').val(null).trigger('change');
+
+                government.forEach(gov => {
+                    gov.value = '';
+                });
+
+
+                if (inv_type == 1) {
+                    console.log("indi")
+                    $('#inv_individual').show(800);
+                    $('#inv_company').hide(1000);
+                    $('#inv_government').hide(1000);
+                } else if (inv_type == 2) {
+                    console.log("com")
+                    $('#inv_company').show(800);
+                    $('#inv_individual').hide(1000);
+                    $('#inv_government').hide(1000);
+                } else if (inv_type == 3) {
+                    console.log("gov")
+                    $('#inv_government').show(800);
+                    $('#inv_individual').hide(1000);
+                    $('#inv_company').hide(1000);
                 } else {
-                    $("#shareAtt").hide(1000);
-                    $("#shareAtt").find("input").val("");
+                    $('#inv_government').hide(1000);
+                    $('#inv_individual').hide(1000);
+                    $('#inv_company').hide(1000);
                 }
             });
-
         });
+
+
+        /**
+         * Choose Individual Type (radio)
+         */
+        $("input[name='investorRadio']").click(function() {
+            let individual = document.querySelectorAll('#individual_field');
+            individual.forEach(ind => {
+                ind.value = '';
+            });
+            $('.individual_field').val(null).trigger('change');
+
+            if ($("#investorForeign").is(":checked")) {
+                $('.foreignInvestor').removeClass('d-none');
+                $(".foreignInvestor").show(1000);
+                $(".localInvestor").hide(1000);
+            } else {
+                $('.localInvestor').removeClass('d-none');
+                $(".foreignInvestor").hide(1000);
+                $(".localInvestor").show(1000);
+            }
+        });
+
+
+        /**
+         * Choose Parent Organization (radio)
+         */
+        $("input[name='parentRadio']").click(function() {
+            if ($("#parentYes").is(":checked")) {
+                $(".parentInfo").removeClass('d-none');
+                $(".parentInfo").show(1000);
+                $('.parentCom').show(800);
+                $('.parentGov').hide(1000);
+                $(".parentTypeSelect").find("select").val("Company");
+                $('.parent_company_country').val(null).trigger('change');
+
+            } else {
+                $(".parentInfo").hide(1000);
+                $(".parentInfo").find("input").val("");
+                $(".parentInfo").find("textarea").val("");
+                $(".parentTypeSelect").find("select").val("Company");
+                $('.parent_company_country').val(null).trigger('change');
+            }
+        });
+
+
+        /**
+         * Choose Parent Organization Type (select)
+         */
+        let parent_type = "{{ $profile->ParentOrganizationType }}";
+        if (parent_type == 'Company') {
+            $('.old_parentCom').show(800);
+            $('.old_parentGov').hide(1000);
+
+            $('.parentCom').show(800);
+            $('.parentGov').hide(1000);
+        } else if (parent_type == 'Government') {
+            $('.old_parentGov').show(800);
+            $('.old_parentCom').hide(1000);
+
+            $('.parentGov').show(800);
+            $('.parentCom').hide(1000);
+        }
+        $('.parentType').change(function(e) {
+            e.preventDefault();
+            var select = $(this).val();
+            if (select == 'Company') {
+                $('.parentCom').show(800);
+                $(".parentGov").hide(1000);
+                $('.parentGov').find("input").val("");
+                $('.parentGov').find("textarea").val("");
+            } else if (select == 'Government') {
+                $('.parentGov').show(800);
+                $('.parentCom').hide(1000);
+                $('.parentCom').find("input").val("");
+                $('.parentCom').find("textarea").val("");
+                $('.parent_company_country').val(null).trigger('change');
+            }
+        });
+
+        /**
+         * Choose Ultimate Organization (radio)
+         */
+        $("input[name='ultimateRadio']").click(function() {
+            if ($("#ultimateYes").is(":checked")) {
+                $(".ultimateInfo").removeClass('d-none');
+                $(".ultimateInfo").show(1000);
+                $('.ultimateCom').show(800);
+                $('.ultimateGov').hide(1000);
+                $(".ultimateTypeSelect").find("select").val("Company");
+                $('.ultimate_company_country').val(null).trigger('change');
+
+            } else {
+                $(".ultimateInfo").hide(1000);
+                $(".ultimateInfo").find("input").val("");
+                $(".ultimateInfo").find("textarea").val("");
+                $(".ultimateTypeSelect").find("select").val("Company");
+                $('.ultimate_company_country').val(null).trigger('change');
+            }
+        });
+
+
+        /**
+         * Choose ultimate Organization Type (select)
+         */
+        let ultimate_type = "{{ $profile->ultimate_organization_type }}";
+        if (ultimate_type == 'Company') {
+            $('.old_ultimateCom').show(800);
+            $('.old_ultimateGov').hide(1000);
+
+            $('.ultimateCom').show(800);
+            $('.ultimateGov').hide(1000);
+        } else if (ultimate_type == 'Government') {
+            $('.old_ultimateGov').show(800);
+            $('.old_ultimateCom').hide(1000);
+
+            $('.ultimateGov').show(800);
+            $('.ultimateCom').hide(1000);
+        }
+        $('.ultimateType').change(function(e) {
+            e.preventDefault();
+            var select = $(this).val();
+            if (select == 'Company') {
+                $('.ultimateCom').show(800);
+                $(".ultimateGov").hide(1000);
+                $('.ultimateGov').find("input").val("");
+                $('.ultimateGov').find("textarea").val("");
+            } else if (select == 'Government') {
+                $('.ultimateGov').show(800);
+                $('.ultimateCom').hide(1000);
+                $('.ultimateCom').find("input").val("");
+                $('.ultimateCom').find("textarea").val("");
+                $('.ultimate_company_country').val(null).trigger('change');
+            }
+        });
+
     </script>
 @endsection

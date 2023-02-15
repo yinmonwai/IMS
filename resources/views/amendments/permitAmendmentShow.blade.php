@@ -5,6 +5,7 @@
     $isFormOfInvest = Request::route()->getName() === 'formofInvestShow';
     $increaseInvPeriod = Request::route()->getName() === 'increaseInvPeriodShow';
     $changeBusinessShow = Request::route()->getName() === 'changeBusinessShow';
+    $changeLocofInv='';
 @endphp
 
 @extends('layouts.customLayout')
@@ -107,7 +108,10 @@
                     </div>
                 </div>
                 <div class="row mt-3 ">
-                    <table class="table table-bordered table-responsive text-center" id="TableHeader">
+
+                    @include('amendments.investorAmendmentChangeTable')
+
+                    {{-- <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>
                                 <th></th>
@@ -116,7 +120,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {{-- investor amend --}}
+
                             @if ($isInvestor)
                                 <tr>
                                     <td>
@@ -153,10 +157,10 @@
                                         နိုင်ငံသား
                                     </td>
                                     <td>
-                                        {{ $investorAmendHistory->nationality->NationalityName }}
+                                        {{ $investorAmendHistory->nationality?->NationalityName }}
                                     </td>
                                     <td>
-                                        {{ $investorAmend->nationality->NationalityName }}
+                                        {{ $investorAmend->nationality?->NationalityName }}
                                     </td>
                                 </tr>
                                 @if ($investorAmend->InvestorNationality_id == 119)
@@ -196,7 +200,6 @@
                                     </tr>
                                 @endif
 
-                                {{-- company amend --}}
                             @elseif($isCompany)
                                 <tr>
                                     <td>
@@ -337,7 +340,7 @@
                                 </tr>
                             @endif
                         </tbody>
-                    </table>
+                    </table> --}}
                     <div class="col-md-6" style="align">
                         @if ($application_head->status_id == 11)
                             <a href="{{ route('amendment.payment', $application_head->id) }}"class="btn btn-success">Make A

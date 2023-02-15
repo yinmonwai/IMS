@@ -93,8 +93,9 @@ class AmendmentController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $nationality = Nationality::orderBy('NationalityName', 'asc')->get();
+        $country = Country::all();
 
-        return view('permitAmend.changeInvestorProfile', compact('profile', 'nationality'));
+        return view('permitAmend.changeInvestorProfile', compact('profile', 'nationality','country'));
     }
 
     public function storeInvestorAmend(Request $request)
@@ -206,16 +207,73 @@ class AmendmentController extends Controller
         }
         $this->createAttach($att8, $ComRegFileSize, 52, $application_head->id);
 
+        $new_investorType = null;
+        $new_investor_phone = null;
+        $new_investor_email = null;
+        if($request->main_investor_type == "1"){
+            $new_investorType = $request->investorRadio;
+        }
+        if($request->investorRadio == "1"){
+            $new_investor_phone = $request->phoneNoLocal;
+            $new_investor_email = $request->emailLocal;
+        }else if($request->investorRadio == "0"){
+            $new_investor_phone = $request->phoneNoForeign;
+            $new_investor_email = $request->emailForeign;
+        }
         InvestorAmendment::create([
-            'InvestorName' => $request->newName,
-            'InvestorNationality_id' => $request->nationality,
+            // 'InvestorName' => $request->newName,
+            // 'InvestorNationality_id' => $request->nationality,
             'applicationHead_id' => $application_head->id,
-            'LocalAddress' => $request->newLocalAddress,
-            'ForeignAddress' => $request->newForeignAddress,
-            'InvestorPassport' => $request->passport,
-            'NRC' => $request->nrc,
-            'phoneNo' => $request->phoneNo,
+            // 'LocalAddress' => $request->newLocalAddress,
+            // 'ForeignAddress' => $request->newForeignAddress,
+            // 'InvestorPassport' => $request->passport,
+            // 'NRC' => $request->nrc,
+            // 'phoneNo' => $request->phoneNo,
+
+            'main_investor_type' => $request->main_investor_type,
+
+            // Common Fileds
+            'InvestorName' =>  $request->InvestorName,
+            'LocalAddress' => $request->comLocalAddress,
+            'phoneNo' => $new_investor_phone,
+            'emailAddress' => $new_investor_email,
+
+            // Investor Individual
+                'investorType' => $new_investorType,
+                'NRC' => $request->localInvestorNRC,
+                'investor_individual_local_fax' => $request->investor_individual_local_fax,
+                'InvestorPassport' => $request->investorPassport,
+                'InvestorNationality_id' => $request->investorNationality,
+                'ForeignAddress' => $request->comIncorporateAddress,
+                'investor_individual_foreign_fax' => $request->investor_individual_foreign_fax,
+
+            // Investor Company
+                'investor_company_name' => $request->investor_company_name,
+                'investor_company_registration_no' => $request->investor_company_registration_no,
+                'investor_company_registration_date' => $request->investor_company_registration_date,
+                'investor_company_country_id' => $request->investor_company_country_id,
+                'investor_company_phone' => $request->investor_company_phone,
+                'investor_company_fax' => $request->investor_company_fax,
+                'investor_company_email' => $request->investor_company_email,
+                'investor_company_address' => $request->investor_company_address,
+
+
+            // Investor Government
+                'investor_gov_department_name' => $request->investor_gov_department_name,
+                'investor_gov_ministry_name' => $request->investor_gov_ministry_name,
+                'investor_gov_phone' => $request->investor_gov_phone,
+                'investor_gov_fax' => $request->investor_gov_fax,
+                'investor_gov_email' => $request->investor_gov_email,
+                'investor_gov_address' => $request->investor_gov_address,
         ]);
+
+        $old_investorType =null;
+        if($profile->investorType =="foreign"){
+            $old_investorType = "0";
+        }else if($profile->investorType =="local"){
+            $old_investorType = "1";
+        }
+
         InvestorAmendmentHistory::create([
             'InvestorName' => $profile->InvestorName,
             'InvestorNationality_id' => $profile->InvestorNationality_id,
@@ -226,6 +284,36 @@ class AmendmentController extends Controller
             'InvestorPassport' => $profile->InvestorPassport,
             'NRC' => $profile->NRC,
             'phoneNo' => $profile->phoneNo,
+
+            'main_investor_type' => $profile->main_investor_type,
+
+            // Common Fileds
+            'emailAddress' => $profile->emailAddress,
+
+            // Investor Individual
+                'investorType' => $old_investorType,
+                'investor_individual_local_fax' => $profile->investor_individual_local_fax,
+                'InvestorNationality_id' => $profile->InvestorNationality_id,
+                'investor_individual_foreign_fax' => $profile->investor_individual_foreign_fax,
+
+            // Investor Company
+                'investor_company_name' => $profile->investor_company_name,
+                'investor_company_registration_no' => $profile->investor_company_registration_no,
+                'investor_company_registration_date' => $profile->investor_company_registration_date,
+                'investor_company_country_id' => $profile->investor_company_country_id,
+                'investor_company_phone' => $profile->investor_company_phone,
+                'investor_company_fax' => $profile->investor_company_fax,
+                'investor_company_email' => $profile->investor_company_email,
+                'investor_company_address' => $profile->investor_company_address,
+
+
+            // Investor Government
+                'investor_gov_department_name' => $profile->investor_gov_department_name,
+                'investor_gov_ministry_name' => $profile->investor_gov_ministry_name,
+                'investor_gov_phone' => $profile->investor_gov_phone,
+                'investor_gov_fax' => $profile->investor_gov_fax,
+                'investor_gov_email' => $profile->investor_gov_email,
+                'investor_gov_address' => $profile->investor_gov_address,
         ]);
 
         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
@@ -241,7 +329,10 @@ class AmendmentController extends Controller
         $investorAmendHistory = InvestorAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
 
-        return view('amendments.permitAmendmentShow', compact('investorAmendHistory', 'application_head', 'investorAmend', 'attaches'));
+        $country = Country::all();
+        $nationality = Nationality::orderBy('NationalityName', 'asc')->get();
+
+        return view('amendments.permitAmendmentShow', compact('investorAmendHistory', 'application_head', 'investorAmend', 'attaches','country','nationality'));
     }
 
     public function sendbackInvestorAmend($id)

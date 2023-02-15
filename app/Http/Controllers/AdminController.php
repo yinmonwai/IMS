@@ -243,7 +243,7 @@ class AdminController extends Controller
     // show application form
     public function showApplication($id)
     {
-        //$sections = Section::all();
+        $sections = Section::all();
         $admin_id = Auth::user()->id;
         $section = collect(Auth::user()->sections);
         // new case
@@ -3686,7 +3686,9 @@ class AdminController extends Controller
                     ->orwhereNull('s.section_id');
             })->get();
 
-        return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'investorAmend', 'profile', 'investorAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo'));
+        $country = Country::all();
+        $nationality = Nationality::orderBy('NationalityName', 'asc')->get();
+        return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'investorAmend', 'profile', 'investorAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo','country','nationality'));
     }
 
     //amendment investor
