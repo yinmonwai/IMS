@@ -17,7 +17,7 @@ $(document).ready(function () {
         if ($(".currency_id").val() == 2) {
             $(".exchangeRate").prop("disabled", false);
         } else {
-            $(".exchangeRate").prop("disabled", true).val('');
+            $(".exchangeRate").prop("disabled", true).val("");
         }
     });
 
@@ -107,7 +107,8 @@ $(document).ready(function () {
             success: function (response) {
                 $(".btnSave").prop("disabled", false);
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger alert-dismissible">';
+                    let value =
+                        '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, error) => (value += "<li>" + error + "</li>")
@@ -210,7 +211,8 @@ $(document).ready(function () {
             data: data,
             success: function (response) {
                 if (response.status == 400) {
-                    let value = '<ul class="alert alert-danger alert-dismissible">';
+                    let value =
+                        '<ul class="alert alert-danger alert-dismissible">';
                     $.each(
                         response.errors,
                         (key, error) => (value += "<li>" + error + "</li>")
@@ -312,11 +314,11 @@ $(document).ready(function () {
 
     function getMachine() {
         $.ajax({
-            url: fetchMachine,
+            url: route("proposal.fetchMachine"),
             type: "GET",
             dataType: "json",
             success: function (res) {
-                // console.log("hello machine", res);
+                console.log("hello machine", res);
                 tables.forEach((v) => v.clear().draw());
                 let exemptedTotal = 0;
                 const idx = {};
@@ -344,17 +346,15 @@ $(document).ready(function () {
                     }
 
                     const isLocal = val.countries_id == 151;
-                    const action =
-                        res.profile.status == 2
-                            ? ""
-                            : `<button class="btn btn-warning btn-sm me-1 edit" type="button" value="${
-                                  val.id
-                              }"  ${
-                                  isLocal
-                                      ? ""
-                                      : 'onclick="showMachineCountry()"'
-                              }><i class="fas fa-edit"></i></button>` +
-                              `<button class="btn btn-danger btn-sm delete" type="button" value="${val.id}"><i class="far fa-trash-alt"></i></button>`;
+                    const click = isLocal
+                        ? ""
+                        : 'onclick="showMachineCountry()"';
+                    const action = freezed
+                        ? `<td class="d-none"></td>`
+                        : `<td>
+                            <button class="btn btn-warning btn-sm me-1 edit" type="button" value="${val.id}" ${click}><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-danger btn-sm delete" type="button" value="${val.id}"><i class="far fa-trash-alt"></i></button>
+                        </td>`;
                     let exempted;
                     const id =
                         val.itemType_id == 1
@@ -364,6 +364,7 @@ $(document).ready(function () {
                                 : "#myTable2"
                             : "#myTable3";
                     var datatable = tables.get(id);
+                    const type = `<span class="en">${val.machinetype}</span><span class="mm">${val.machinetypemm}</span>`;
 
                     datatable.row.add(
                         $(`\
@@ -375,10 +376,10 @@ $(document).ready(function () {
     <td>${val.UnitPrice} $</td>
     <td>${val.TotalPrice} $</td>
     <td>${country}</td>
-    <td><span class="en">${val.machinetype}</span><span class="mm">${val.machinetypemm}</span></td>
+    <td>${type}</td>
     <td>${val.ImportQty}</td>
     <td>${val.ImportAmount} $</td>
-    <td>${action}</td>
+    ${action}
 </tr>`)
                     );
                     if (exempted) exemptedTotal += val.TotalPrice;

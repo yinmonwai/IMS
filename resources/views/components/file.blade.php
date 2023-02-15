@@ -15,9 +15,11 @@
         <span class="en">{{ $item->name }}</span>
     </label>
     <div class="d-flex gap-2">
-        <input type="hidden" name="{{ $item->tag_name }}_id[]" value="{{ $file?->id }}" />
-        <input id="{{ $input_id }}" type="file" accept="application/pdf" class="form-control"
-            name="{{ $item->tag_name }}[]">
+        @unless($profile->freezed)
+            <input type="hidden" name="{{ $item->tag_name }}_id[]" value="{{ $file?->id }}" />
+            <input id="{{ $input_id }}" type="file" accept="application/pdf" class="form-control"
+                name="{{ $item->tag_name }}[]">
+        @endunless
         <x-attach :file="$file" />
     </div>
 </div>

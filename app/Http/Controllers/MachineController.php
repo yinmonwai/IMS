@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
-use Yajra\DataTables\Facades\DataTables;
+use Yajra\DataTables\DataTables;
 
 class MachineController extends Controller
 {
@@ -58,15 +58,11 @@ class MachineController extends Controller
             ->get();
 
         if ($request->ajax()) {
-            $data = $machines;
+            $btn = '<a href="javascript:void(0)" class="btn-edit btn btn-warning btn-sm" data-table_id="1"><i class="fas fa-edit"></i></a> '; // table_id used for displaying table correspondin with machineType and Istaxexempted
 
-            return DataTables::of($data)
+            return DataTables::of($machines)
                 ->addIndexColumn()
-                ->addColumn('action', function ($row) {
-                    $actionBtn = '<a href="javascript:void(0)" class="btn-edit btn btn-warning btn-sm" data-table_id="1"><i class="fas fa-edit"></i></a> '; // table_id used for displaying table correspondin with machineType and Istaxexempted
-
-                    return $actionBtn;
-                })
+                ->addColumn('action', $btn)
                 ->rawColumns(['action'])
                 ->make(true);
         }

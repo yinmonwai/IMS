@@ -154,4 +154,8 @@ class Profile extends Model
     {
         return $this->hasMany(AppointedLabourOpening::class);
     }
+
+    function getFreezedAttribute() {
+        return $this->status === 2;
+    }
 }

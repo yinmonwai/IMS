@@ -622,12 +622,14 @@
             </div>
         </div>
         <div id="transferDiv" class="mt-2 {{ $transfer != 0 ? '' : 'd-none' }}">
-            <button type="button" class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
-                data-bs-toggle="modal" data-bs-target="#transferModal">
-                <i class="fa fa-plus-circle"></i>
-                <span class="mm">အသစ်ထည့်ပါ</span>
-                <span class="en">Add</span>
-            </button>
+            @unless($profile->freezed)
+                <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal"
+                    data-bs-target="#transferModal">
+                    <i class="fa fa-plus-circle"></i>
+                    <span class="mm">အသစ်ထည့်ပါ</span>
+                    <span class="en">Add</span>
+                </button>
+            @endunless
             <table class="table table-bordered text-center">
                 <thead>
                     <tr>
@@ -646,9 +648,11 @@
                         <th><span class="mm">လွှဲပြောင်းလက်ခံသည့် နိုင်ငံ</span>
                             <span class="en">Transfer receiving country</span>
                         </th>
-                        <th><span class="mm">လုပ်ဆောင်ချက်</span>
-                            <span class="en">Action</span>
-                        </th>
+                        @unless($profile->freezed)
+                            <th><span class="mm">လုပ်ဆောင်ချက်</span>
+                                <span class="en">Action</span>
+                            </th>
+                        @endunless
                     </tr>
                 </thead>
                 <tbody id="tranferBody">

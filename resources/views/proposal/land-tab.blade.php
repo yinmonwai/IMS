@@ -13,10 +13,12 @@
         <table id="landTable" class="table-bordered nowrap table text-center" style="width: 100%; overflow-x: scroll">
             <thead>
                 <tr>
-                    <td width="10%" rowspan="2" style="text-align:center;font-weight:bold;">
-                        <span class="mm">လုပ်ဆောင်ချက်</span>
-                        <span class="en">Action</span>
-                    </td>
+                    @unless($profile->freezed)
+                        <td width="10%" rowspan="2" style="text-align:center;font-weight:bold;">
+                            <span class="mm">လုပ်ဆောင်ချက်</span>
+                            <span class="en">Action</span>
+                        </td>
+                    @endunless
                     <td colspan="2" style="text-align:center;font-weight:bold">
                         <span class="en">Period of land grant validity</span>
                         <span class="mm">မြေငှားခွင့်ပြုသည့်ကာလ</span>

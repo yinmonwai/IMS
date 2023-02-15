@@ -6,37 +6,35 @@
                 <label for="" class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                         class="mm">တင်ပို့မည့်နိုင်ငံ</span><span class="en">Export
                         Country</span></label>
-                <select id="productCountries" class="form-control" multiple name="Pcountry[]" multiselect-search="true"
-                    multiselect-max-items="4" multiselect-hide-x="false">
-                    @foreach ($countries as $country)
-                        <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
-                            {{ $country->CountryName }} </option>
-                    @endforeach
-                </select>
+                @if ($profile->freezed)
+                    <div>
+                        @foreach ($profile->product_countries as $country)
+                            <div class="badge bg-primary">{{ $country->CountryName }}</div>
+                        @endforeach
+                    </div>
+                @else
+                    <select id="productCountries" class="form-control" multiple name="Pcountry[]"
+                        multiselect-search="true" multiselect-max-items="4" multiselect-hide-x="false">
+                        @foreach ($countries as $country)
+                            <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
+                                {{ $country->CountryName }} </option>
+                        @endforeach
+                    </select>
+                @endif
             </div>
             <div class="col-md-3">
                 <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="en">Export
                         Type</span></label>
-                <select class="en form-control PexportType" name="PexportType" autocomplete="off"
-                    onchange="ShowHideForm(this)">
+                <select @disabled($profile->freezed) class="form-control PexportType" name="PexportType"
+                    autocomplete="off" onchange="ShowHideForm(this)">
                     <option value="">Select</option>
                     @foreach ($formOfInvest as $val)
-                        <option value="{{ $val->id }}" class="export{{ $val->id }}"
+                        <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
+                            value="{{ $val->id }}" class="export{{ $val->id }}"
                             @if ($product) @if ($product->ExportType == $val->id) selected @endif
                             @endif>
                             {{ $val->ExportTypeEN }}</option>
-                    @endforeach
-                </select>
-
-                <select class="mm form-control PexportType" name="PexportType" autocomplete="off"
-                    onchange="ShowHideForm(this)">
-                    <option value="">Select</option>
-                    @foreach ($formOfInvest as $val)
-                        <option value="{{ $val->id }}" class="export{{ $val->id }}"
-                            @if ($product) @if ($product->ExportType == $val->id) selected @endif
-                            @endif>
-                            {{ $val->ExportTypeMM }}</option>
                     @endforeach
                 </select>
             </div>
@@ -227,8 +225,10 @@
                                     <th width="10%"><span class="en">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 @endunless
-                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span></th>
-                                <th><span class="en">Product Name/ HS Code</span><span class="mm">ထုတ်ကုန်အမည်/
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
+                                </th>
+                                <th><span class="en">Product Name/ HS Code</span><span
+                                        class="mm">ထုတ်ကုန်အမည်/
                                         HS ကုတ်နံပါတ်</span></th>
                                 <th><span class="en">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                 <!-- First Start -->
@@ -575,8 +575,8 @@
                                     <th width="10%"><span class="en">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 @endunless
-                                <th><span class="en">Information</span><span
-                                    class="mm">အကြောင်းအရာ</span></th>
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
+                                </th>
                                 <th><span class="en">Product Name/ HS Code</span><span
                                         class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                 <th><span class="en">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
@@ -722,8 +722,8 @@
                                     <th width="10%"><span class="en">Action</span><span
                                             class="mm">လုပ်ဆောင်ချက်</span></th>
                                 @endunless
-                                <th><span class="en">Information</span><span
-                                    class="mm">အကြောင်းအရာ</span></th>
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
+                                </th>
                                 <th><span class="en">Product Name/ HS Code</span><span
                                         class="mm">ထုတ်ကုန်အမည်/ HS ကုတ်နံပါတ်</span></th>
                                 <th><span class="en">Brand</span><span class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
@@ -890,13 +890,21 @@
                         class="mm">ဝန်ဆောင်မှုပေးမည့်နိုင်ငံ</span><span class="en">Service
                         Country</span></label>
 
-                <select id="serviceCountries" class="form-control" multiple name="Scountry[]"
-                    multiselect-search="true" multiselect-max-items="4" multiselect-hide-x="false">
-                    @foreach ($countries as $country)
-                        <option id="serviceCountry{{ $country->id }}" value="{{ $country->id }}">
-                            {{ $country->CountryName }} </option>
-                    @endforeach
-                </select>
+                @if ($profile->freezed)
+                    <div>
+                        @foreach ($profile->service_countries as $country)
+                            <div class="badge bg-primary">{{ $country->CountryName }}</div>
+                        @endforeach
+                    </div>
+                @else
+                    <select id="serviceCountries" class="form-control" multiple name="Scountry[]"
+                        multiselect-search="true" multiselect-max-items="4" multiselect-hide-x="false">
+                        @foreach ($countries as $country)
+                            <option id="serviceCountry{{ $country->id }}" value="{{ $country->id }}">
+                                {{ $country->CountryName }} </option>
+                        @endforeach
+                    </select>
+                @endif
 
             </div>
 
@@ -906,24 +914,15 @@
                         class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="en">Service
                         Type</span></label>
 
-                <select class="en form-control SexportType" name="SexportType" autocomplete="off"
-                    onchange="ShowHideServiceForm(this)">
+                <select @disabled($profile->freezed) class="form-control SexportType" name="SexportType"
+                    autocomplete="off" onchange="ShowHideServiceForm(this)">
                     <option value="">Select</option>
                     @foreach ($formOfInvest as $val)
-                        <option value="{{ $val->id }}" class="export{{ $val->id }}"
+                        <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
+                            value="{{ $val->id }}" class="export{{ $val->id }}"
                             @if ($service) @if ($service->ExportType == $val->id) selected @endif
                             @endif>
                             {{ $val->ExportTypeEN }}</option>
-                    @endforeach
-                </select>
-                <select class="mm form-control SexportType" name="SexportType" autocomplete="off"
-                    onchange="ShowHideServiceForm(this)">
-                    <option value="">Select</option>
-                    @foreach ($formOfInvest as $val)
-                        <option value="{{ $val->id }}" class="export{{ $val->id }}"
-                            @if ($service) @if ($service->ExportType == $val->id) selected @endif
-                            @endif>
-                            {{ $val->ExportTypeMM }}</option>
                     @endforeach
                 </select>
             </div>
@@ -939,43 +938,43 @@
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
                 </button>
 
-                    <div class="table-responsive">
-                        <table id="ForeignServiceTable"
-                            class="table-bordered display hover cell-border table text-center" width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr class="tr" style="text-align:left;">
-                                    <th colspan="55">
-                                        <span class="en">Foreign Services</span>
-                                        <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်ပ)</span>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                    <th width="10%"></th>
-                                    <th></th>
-                                    <td>
-                                    <th colspan="5">First Year</th>
-                                    <th colspan="5">Second Year</th>
-                                    <th colspan="5">Third Year</th>
-                                    <th colspan="5">Fourth Year</th>
-                                    <th colspan="5">Fifth Year</th>
-                                    <th colspan="5">Sixth Year</th>
-                                    <th colspan="5">Seventh Year</th>
-                                    <th colspan="5">Eighth Year</th>
-                                    <th colspan="5">Ninth Year</th>
-                                    <th colspan="5">Tenth Year</th>
-                                    <th></th>
-                                </tr>
-                                <tr>
-                                    <th>#</th>
-                                    @unless($profile->status == 2)
-                                        <th width="10%"><span class="en">Action</span><span
-                                                class="mm">လုပ်ဆောင်ချက်</span></th>
-                                    @endunless
-                                    <th><span class="en">Information</span><span
-                                        class="mm">အကြောင်းအရာ</span></th>
-                                    <th><span class="en">Foreign Service Type</span><span
-                                            class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                <div class="table-responsive">
+                    <table id="ForeignServiceTable" class="table-bordered display hover cell-border table text-center"
+                        width="100%">
+                        <thead style="vertical-align:middle; text-align:center;">
+                            <tr class="tr" style="text-align:left;">
+                                <th colspan="55">
+                                    <span class="en">Foreign Services</span>
+                                    <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်ပ)</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th width="10%"></th>
+                                <th></th>
+                                <td>
+                                <th colspan="5">First Year</th>
+                                <th colspan="5">Second Year</th>
+                                <th colspan="5">Third Year</th>
+                                <th colspan="5">Fourth Year</th>
+                                <th colspan="5">Fifth Year</th>
+                                <th colspan="5">Sixth Year</th>
+                                <th colspan="5">Seventh Year</th>
+                                <th colspan="5">Eighth Year</th>
+                                <th colspan="5">Ninth Year</th>
+                                <th colspan="5">Tenth Year</th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                @unless($profile->status == 2)
+                                    <th width="10%"><span class="en">Action</span><span
+                                            class="mm">လုပ်ဆောင်ချက်</span></th>
+                                @endunless
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
+                                </th>
+                                <th><span class="en">Foreign Service Type</span><span
+                                        class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
                                 <!-- First Year Start -->
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
@@ -1129,212 +1128,213 @@
 
                                 <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
 
-                                </tr>
-                            </thead>
-                            <tbody id="foreign_exportService"></tbody>
-                        </table>
-                    </div>
-                    <br>
-                    <div class="table-responsive">
-                        <table id="ForeignServiceTable"
-                            class="table-bordered display hover cell-border table text-center" width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr class="tr" style="text-align:left;">
-                                    <th colspan="55">
-                                        <span class="en">Foreign Services</span>
-                                        <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုထပ်တိုးပမာဏ(ပြည်ပ)</span>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                    <th width="10%"></th>
-                                    <th></th>
-                                    <td>
-                                    <th colspan="5">First Year</th>
-                                    <th colspan="5">Second Year</th>
-                                    <th colspan="5">Third Year</th>
-                                    <th colspan="5">Fourth Year</th>
-                                    <th colspan="5">Fifth Year</th>
-                                    <th colspan="5">Sixth Year</th>
-                                    <th colspan="5">Seventh Year</th>
-                                    <th colspan="5">Eighth Year</th>
-                                    <th colspan="5">Ninth Year</th>
-                                    <th colspan="5">Tenth Year</th>
-                                    <th></th>
-                                </tr>
-                                <tr>
-                                    <th>#</th>
-                                    @unless($profile->status == 2)
-                                        <th width="10%"><span class="en">Action</span><span
-                                                class="mm">လုပ်ဆောင်ချက်</span></th>
-                                    @endunless
-                                    <th><span class="en">Information</span><span
-                                        class="mm">အကြောင်းအရာ</span></th>
-                                    <th><span class="en">Foreign Service Type</span><span
-                                            class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
-
-                                    <!-- First Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- First Year End -->
-
-                                    <!-- Second Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Second Year End -->
-
-                                    <!-- Third Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Third Year End -->
-
-                                    <!-- Fourth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Fourth Year End -->
-
-                                    <!-- Fifth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Fifth Year End -->
-
-                                    <!-- Sixth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Sixth Year End -->
-
-                                    <!-- Seventh Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Seventh Year End -->
-
-                                    <!-- Eighth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Eighth Year End -->
-
-                                    <!-- Ninth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Ninth Year End -->
-
-                                    <!-- Tenth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Tenth Year End -->
-
-                                    <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
-
-                                </tr>
-                            </thead>
-                            <tbody id="foreign_exportService1"></tbody>
-                        </table>
-                    </div>
+                            </tr>
+                        </thead>
+                        <tbody id="foreign_exportService"></tbody>
+                    </table>
                 </div>
+                <br>
+                <div class="table-responsive">
+                    <table id="ForeignServiceTable" class="table-bordered display hover cell-border table text-center"
+                        width="100%">
+                        <thead style="vertical-align:middle; text-align:center;">
+                            <tr class="tr" style="text-align:left;">
+                                <th colspan="55">
+                                    <span class="en">Foreign Services</span>
+                                    <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုထပ်တိုးပမာဏ(ပြည်ပ)</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th width="10%"></th>
+                                <th></th>
+                                <td>
+                                <th colspan="5">First Year</th>
+                                <th colspan="5">Second Year</th>
+                                <th colspan="5">Third Year</th>
+                                <th colspan="5">Fourth Year</th>
+                                <th colspan="5">Fifth Year</th>
+                                <th colspan="5">Sixth Year</th>
+                                <th colspan="5">Seventh Year</th>
+                                <th colspan="5">Eighth Year</th>
+                                <th colspan="5">Ninth Year</th>
+                                <th colspan="5">Tenth Year</th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                @unless($profile->status == 2)
+                                    <th width="10%"><span class="en">Action</span><span
+                                            class="mm">လုပ်ဆောင်ချက်</span></th>
+                                @endunless
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
+                                </th>
+                                <th><span class="en">Foreign Service Type</span><span
+                                        class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+
+                                <!-- First Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- First Year End -->
+
+                                <!-- Second Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Second Year End -->
+
+                                <!-- Third Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Third Year End -->
+
+                                <!-- Fourth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Fourth Year End -->
+
+                                <!-- Fifth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Fifth Year End -->
+
+                                <!-- Sixth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Sixth Year End -->
+
+                                <!-- Seventh Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Seventh Year End -->
+
+                                <!-- Eighth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Eighth Year End -->
+
+                                <!-- Ninth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Ninth Year End -->
+
+                                <!-- Tenth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Tenth Year End -->
+
+                                <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="foreign_exportService1"></tbody>
+                    </table>
+                </div>
+            </div>
 
             <div class="col-md-12">
 
-                <button id="addActualForeignService" type="button" data-currency_id="1" data-export_type="foreign"
+                <button id="addActualForeignService" type="button" data-currency_id="1"
+                    data-export_type="foreign"
                     class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                     data-bs-toggle="modal" data-bs-target="#ActualProposalServiceModal">
                     <i class="fa fa-plus-circle"></i>
@@ -1393,46 +1393,45 @@
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
                 </button>
 
-                    <div class="table-responsive">
-                        <table id="LocalServiceTable"
-                            class="table-bordered display hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr class="tr" style="text-align:left;">
-                                    <th colspan="55">
-                                        <span class="en">Local Services</span>
-                                        <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်တွင်း)</span>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                    <th width="10%"></th>
-                                    <th></th>
-                                    <td>
-                                    <th colspan="5">First Year</th>
-                                    <th colspan="5">Second Year</th>
-                                    <th colspan="5">Third Year</th>
-                                    <th colspan="5">Fourth Year</th>
-                                    <th colspan="5">Fifth Year</th>
-                                    <th colspan="5">Sixth Year</th>
-                                    <th colspan="5">Seventh Year</th>
-                                    <th colspan="5">Eighth Year</th>
-                                    <th colspan="5">Ninth Year</th>
-                                    <th colspan="5">Tenth Year</th>
-                                    <th></th>
-                                </tr>
-                                <tr>
-                                    <th>#</th>
-                                    @unless($profile->status == 2)
-                                        <th width="10%"><span class="en">Action</span><span
-                                                class="mm">လုပ်ဆောင်ချက်</span></th>
-                                    @endunless
-                                    <th><span class="en">Information</span><span
-                                        class="mm">အကြောင်းအရာ</span>
-                                    </th>
-                                    <th><span class="en">Local Service Type</span><span
-                                            class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
-                                    </th>
+                <div class="table-responsive">
+                    <table id="LocalServiceTable"
+                        class="table-bordered display hover cell-border data-table table text-center"
+                        width="100%">
+                        <thead style="vertical-align:middle; text-align:center;">
+                            <tr class="tr" style="text-align:left;">
+                                <th colspan="55">
+                                    <span class="en">Local Services</span>
+                                    <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်တွင်း)</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th width="10%"></th>
+                                <th></th>
+                                <td>
+                                <th colspan="5">First Year</th>
+                                <th colspan="5">Second Year</th>
+                                <th colspan="5">Third Year</th>
+                                <th colspan="5">Fourth Year</th>
+                                <th colspan="5">Fifth Year</th>
+                                <th colspan="5">Sixth Year</th>
+                                <th colspan="5">Seventh Year</th>
+                                <th colspan="5">Eighth Year</th>
+                                <th colspan="5">Ninth Year</th>
+                                <th colspan="5">Tenth Year</th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                @unless($profile->status == 2)
+                                    <th width="10%"><span class="en">Action</span><span
+                                            class="mm">လုပ်ဆောင်ချက်</span></th>
+                                @endunless
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
+                                </th>
+                                <th><span class="en">Local Service Type</span><span
+                                        class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
+                                </th>
 
                                 <!-- First Year Start -->
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
@@ -1586,211 +1585,210 @@
 
                                 <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
 
-                                </tr>
-                            </thead>
-                            <tbody id="local_exportService"></tbody>
-                        </table>
-                    </div>
-                    <div class="table-responsive">
-                        <table id="LocalServiceTable"
-                            class="table-bordered display hover cell-border data-table table text-center"
-                            width="100%">
-                            <thead style="vertical-align:middle; text-align:center;">
-                                <tr class="tr" style="text-align:left;">
-                                    <th colspan="55">
-                                        <span class="en">Local Services</span>
-                                        <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုထပ်တိုးပမာဏ(ပြည်တွင်း)</span>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                    <th width="10%"></th>
-                                    <th></th>
-                                    <td>
-                                    <th colspan="5">First Year</th>
-                                    <th colspan="5">Second Year</th>
-                                    <th colspan="5">Third Year</th>
-                                    <th colspan="5">Fourth Year</th>
-                                    <th colspan="5">Fifth Year</th>
-                                    <th colspan="5">Sixth Year</th>
-                                    <th colspan="5">Seventh Year</th>
-                                    <th colspan="5">Eighth Year</th>
-                                    <th colspan="5">Ninth Year</th>
-                                    <th colspan="5">Tenth Year</th>
-                                    <th></th>
-                                </tr>
-                                <tr>
-                                    <th>#</th>
-                                    @unless($profile->status == 2)
-                                        <th width="10%"><span class="en">Action</span><span
-                                                class="mm">လုပ်ဆောင်ချက်</span></th>
-                                    @endunless
-                                    <th><span class="en">Information</span><span
-                                        class="mm">အကြောင်းအရာ</span>
-                                    </th>
-                                    <th><span class="en">Local Service Type</span><span
-                                            class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
-                                    </th>
-
-                                    <!-- First Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- First Year End -->
-
-                                    <!-- Second Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Second Year End -->
-
-                                    <!-- Third Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Third Year End -->
-
-                                    <!-- Fourth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Fourth Year End -->
-
-                                    <!-- Fifth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Fifth Year End -->
-
-                                    <!-- Sixth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Sixth Year End -->
-
-                                    <!-- Seventh Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Seventh Year End -->
-
-                                    <!-- Eighth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Eighth Year End -->
-
-                                    <!-- Ninth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Ninth Year End -->
-
-                                    <!-- Tenth Year Start -->
-                                    <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
-
-                                    <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
-                                    <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
-                                    </th>
-
-                                    <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
-                                    </th>
-
-                                    <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
-                                    </th>
-                                    <!-- Tenth Year End -->
-
-                                    <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
-
-                                </tr>
-                            </thead>
-                            <tbody id="local_exportService1"></tbody>
-                        </table>
-                    </div>
+                            </tr>
+                        </thead>
+                        <tbody id="local_exportService"></tbody>
+                    </table>
                 </div>
-                <div class="col-md-12">
+                <div class="table-responsive">
+                    <table id="LocalServiceTable"
+                        class="table-bordered display hover cell-border data-table table text-center"
+                        width="100%">
+                        <thead style="vertical-align:middle; text-align:center;">
+                            <tr class="tr" style="text-align:left;">
+                                <th colspan="55">
+                                    <span class="en">Local Services</span>
+                                    <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုထပ်တိုးပမာဏ(ပြည်တွင်း)</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th width="10%"></th>
+                                <th></th>
+                                <td>
+                                <th colspan="5">First Year</th>
+                                <th colspan="5">Second Year</th>
+                                <th colspan="5">Third Year</th>
+                                <th colspan="5">Fourth Year</th>
+                                <th colspan="5">Fifth Year</th>
+                                <th colspan="5">Sixth Year</th>
+                                <th colspan="5">Seventh Year</th>
+                                <th colspan="5">Eighth Year</th>
+                                <th colspan="5">Ninth Year</th>
+                                <th colspan="5">Tenth Year</th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th>#</th>
+                                @unless($profile->status == 2)
+                                    <th width="10%"><span class="en">Action</span><span
+                                            class="mm">လုပ်ဆောင်ချက်</span></th>
+                                @endunless
+                                <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
+                                </th>
+                                <th><span class="en">Local Service Type</span><span
+                                        class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
+                                </th>
+
+                                <!-- First Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- First Year End -->
+
+                                <!-- Second Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Second Year End -->
+
+                                <!-- Third Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Third Year End -->
+
+                                <!-- Fourth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Fourth Year End -->
+
+                                <!-- Fifth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Fifth Year End -->
+
+                                <!-- Sixth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Sixth Year End -->
+
+                                <!-- Seventh Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Seventh Year End -->
+
+                                <!-- Eighth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Eighth Year End -->
+
+                                <!-- Ninth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Ninth Year End -->
+
+                                <!-- Tenth Year Start -->
+                                <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
+
+                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
+
+                                <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
+                                </th>
+
+                                <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
+                                </th>
+
+                                <th><span class="en">Currency</span><span class="mm">ငွေကြေးပုံစံ</span>
+                                </th>
+                                <!-- Tenth Year End -->
+
+                                <th><span class="en">Remark</span><span class="mm">မှတ်ချက်</span></th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="local_exportService1"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-12">
 
                 <button id="addActualLocalService" type="button" data-currency_id="2" data-export_type="local"
                     class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"

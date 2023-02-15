@@ -12,12 +12,12 @@
     <div class="d-flex gap-2">
         <div class="form-check form-check-inline">
             <input id="{{ $name }}_yes_input" type="radio" class="form-check-input" name="{{ $name }}"
-                value="1" @if ($yes ?? $value) checked @endif>
+                value="1" @checked($yes ?? $value) @disabled($profile->freezed)>
             <label class="form-check-label text-dark" for="{{ $name }}_yes_input">Yes</label>
         </div>
         <div class="form-check form-check-inline">
             <input id="{{ $name }}_no_input" type="radio" class="form-check-input" name="{{ $name }}"
-                value="0" @if ($no ?? !$value) checked @endif>
+                value="0" @checked($no ?? !$value) @disabled($profile->freezed)>
             <label class="form-check-label text-dark" for="{{ $name }}_no_input">
                 No
             </label>

@@ -687,8 +687,6 @@
         var updateMachine = "{{ URL::route('proposal.updateMachine') }}";
         var deleteProposalMachine = "{{ URL::route('proposal.deleteProposalMachine') }}";
 
-        var fetchMachine = "{{ URL::route('proposal.fetchMachine') }}";
-
         // Raw Route
         var addRaw = "{{ URL::route('proposal.addRaw') }}";
         var editRaw = "{{ URL::route('proposal.editRaw') }}";
@@ -1461,7 +1459,6 @@
     <!--  Domestic and foreign products table show hide function -->
     <script>
         function ShowHideForm(status) {
-            document.querySelectorAll('.PexportType').forEach(v => v.value = status.value)
             if (status.value == "0") {
                 document.querySelector("#localForm").classList.add("d-none");
                 document.querySelector("#foreignForm").classList.add("d-none");
@@ -1484,7 +1481,6 @@
     <!--  Domestic and foreign Service products table show hide function -->
     <script>
         function ShowHideServiceForm(status) {
-            document.querySelectorAll('.SexportType').forEach(v => v.value = status.value)
             if (status.value == "0") {
                 document.querySelector("#localServiceForm").classList.add("d-none");
                 document.querySelector("#foreignServiceForm").classList.add("d-none");
@@ -1533,6 +1529,7 @@
         }
     </script>
     <script>
-        var canEdit = @js($profile->status != 2);
+        var freezed = @js($profile->freezed);
+        var canEdit = !freezed;
     </script>
 @endsection

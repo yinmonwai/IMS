@@ -25,7 +25,7 @@
     </thead>
     <tbody></tbody>
     <tfoot>
-        <tr style="display: none;">
+        <tr>
             <td style="border-bottom:inherit" colspan="5">Subtotal</td>
             <td style="border-bottom:inherit"></td>
             <td style="border-bottom:inherit" colspan="5"></td>

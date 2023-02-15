@@ -111,7 +111,9 @@ $(document).ready(function () {
                 $.each(response.lands, function (key, item) {
                     // console.log("item.id ", item.id);
                     let finalLeaseDate = null;
-                    let actions = `<td><button class="btn btn-danger btn-sm" type="button" value="${item.id}" id="deleteLandBtn"><i class="far fa-trash-alt"></i></button>
+                    let actions = freezed
+                        ? ""
+                        : `<td><button class="btn btn-danger btn-sm" type="button" value="${item.id}" id="deleteLandBtn"><i class="far fa-trash-alt"></i></button>
                         <button data-show-modal="landDiv" class="btn btn-warning btn-sm" type="button" data-id="${item.id}"><i class="fas fa-edit"></i></button></td>`;
                     let cells = "";
 
@@ -351,7 +353,7 @@ $(document).ready(function () {
         // $('#landRentFrom').val(res.land['leaseStartDate']);
         // $('#landRentTo').val(res.land['leaseEndDate']);
         // $('#leasePeriod').val(res.land['leasePeriod']);
-        $(".landOwnerType").val(res.land["OwnerType"]).trigger('change');
+        $(".landOwnerType").val(res.land["OwnerType"]).trigger("change");
         $("#landIndName").val(res.land["Name"]);
         $("#landIndNRC").val(res.land["NRC"]);
         $("#landIndPhone").val(res.land["phone"]);
@@ -373,7 +375,7 @@ $(document).ready(function () {
 
         $("#landWard").val(res.land["ward"]);
         $("#landAddress").val(res.land["DetailAddress"]);
-        $(zoneYes).prop('checked', res.land.businessZone_id).trigger("change");
+        $(zoneYes).prop("checked", res.land.businessZone_id).trigger("change");
         businessZone._value = res.land.businessZone_id;
         $(".businessRegion").val(res.regionId).trigger("change");
         // $('#landArea').val(res.land['landAreaAcres']);

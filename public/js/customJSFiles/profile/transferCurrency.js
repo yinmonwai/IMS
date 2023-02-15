@@ -75,7 +75,6 @@ $(document).ready(function () {
                 console.log(res.data);
                 $("#tranferBody").html("");
                 if (res.data.length != 0) {
-                    let profileStatus = res.data[0].status;
                     $.each(res.data, function (key, item) {
                         let directorData =
                             "<tr class='text-center'>\
@@ -95,7 +94,7 @@ $(document).ready(function () {
                             item.country.CountryName +
                             "</td>";
 
-                        if (profileStatus != 2) {
+                        if (canEdit) {
                             directorData +=
                                 '<td><button class="btn btn-danger delete_transfer btn-sm" type="button" value="' +
                                 item.id +
