@@ -209,7 +209,12 @@ class ProfileController extends Controller
         $total_capital_in_mmk = request('LocalCapitalAmount') + request('ForeignCapitalAmount') * request('exchange_rate');
         $total_investment_in_mmk = request('TotalInvestmentAmount') * (request('total_currency_id', 1) == 1 ? request('exchange_rate') : 1);
 
-        validator(request()->all(), $attach_rules->toArray())->after(
+        validator(request()->all(), $attach_rules->merge([
+            'comPermitno' => 'required',
+            'comPermitdate' => 'date|required',
+            'comBusinessType' => ['required', 'exists:business_activities,id'],
+            'businessTypeDes' => 'required',
+        ])->toArray())->after(
             fn ($v) => $v->errors()->addIf(
                 $proposalEmp != $appointedLabour,
                 'appointed_labour',
@@ -253,6 +258,36 @@ class ProfileController extends Controller
     {
         /** @var Profile */
         $profile = Auth::user()->profile;
+        $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
+            'cash',
+            'machine',
+            'raw',
+            'construction',
+            'vehicle',
+            'building',
+            'furniture',
+            'intellectual',
+        ]))->merge(request('otherCapital.other'.$t))->sum();
+        request()->merge([
+            'totalMMK' => $getTotal('MMK'),
+            'totalUSD' => $getTotal('USD'),
+            'status' => 0, //request('btnDraft') ? 0 : 1
+        ]);
+
+        $request->btnApprove && $this->validateProfile();
+
+        $mapper = fn ($v, $t) => collect($v)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => $t]]);
+        $profile->product_countries()->sync($mapper($request->Pcountry, 'product'));
+        SpecificProduct::where('user_id', Auth::user()->id)
+            ->whereIn('product_type', ['product_foreign', 'product_local'])
+            ->update(['ExportType' => $request->PexportType]);
+
+        $profile->service_countries()->sync($mapper($request->Scountry, 'service'));
+
+        SpecificProduct::where('user_id', Auth::user()->id)
+            ->whereIn('product_type', ['service_foreign', 'service_local'])
+            ->update(['ExportType' => $request->SexportType]);
+
         $profile->update([
             'InvestorPassport' => null,
             'NRC' => null,
@@ -268,36 +303,6 @@ class ProfileController extends Controller
             'ultimate_company_registration_no' => null,
             'ultimate_gov_name' => null,
         ]);
-
-        $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
-            'cash',
-            'machine',
-            'raw',
-            'construction',
-            'vehicle',
-            'building',
-            'furniture',
-            'intellectual',
-        ]))->merge(request('otherCapital.other'.$t))->sum();
-        request()->merge([
-            'totalMMK' => $getTotal('MMK'),
-            'totalUSD' => $getTotal('USD'),
-        ]);
-
-        $mapper = fn ($v, $t) => collect($v)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => $t]]);
-
-        $profile->product_countries()->sync($mapper($request->Pcountry, 'product'));
-        SpecificProduct::where('user_id', Auth::user()->id)
-            ->whereIn('product_type', ['product_foreign', 'product_local'])
-            ->update(['ExportType' => $request->PexportType]);
-
-        $profile->service_countries()->sync($mapper($request->Scountry, 'service'));
-
-        SpecificProduct::where('user_id', Auth::user()->id)
-            ->whereIn('product_type', ['service_foreign', 'service_local'])
-            ->update(['ExportType' => $request->SexportType]);
-
-        $request->btnApprove && $this->validateProfile();
 
         $investorType = null;
         $phone = null;
@@ -435,7 +440,6 @@ class ProfileController extends Controller
             }
         }
 
-        $status = 0; //request('btnDraft') ? 0 : 1;
         if (
             $request->businessSystem &&
             ($request->businessSystem == -1 ||
@@ -457,7 +461,7 @@ class ProfileController extends Controller
         $request->commenced || $profile->attach('commencement_date_attach')?->delete();
 
         $profile->update([
-            'status' => $status,
+            'status' => $request->status,
             'CompanyName' => $request->CompanyName,
             'PermitNo' => $request->comPermitno,
             'PermitDate' => $request->comPermitdate,
