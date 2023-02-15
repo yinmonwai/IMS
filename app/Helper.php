@@ -39,3 +39,7 @@ function css($arr)
 {
     return Arr::toCssClasses($arr);
 }
+
+function num_to_word($i) {
+    return app('number.formatter')->format($i);
+}

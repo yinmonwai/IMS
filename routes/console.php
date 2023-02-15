@@ -22,11 +22,10 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-
 Artisan::command('hello', function () {
     function csv($name, $data)
     {
-        $f = fopen($name . '.csv', 'w');
+        $f = fopen($name.'.csv', 'w');
         $data->each(fn ($d) => fputcsv($f, [$d]));
         fclose($f);
     }
