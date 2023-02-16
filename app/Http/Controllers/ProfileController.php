@@ -197,7 +197,7 @@ class ProfileController extends Controller
             'permit_attach' => 1,
             'land_evidence_attach' => 2,
             'investment_plan_attach' => 3,
-            'employment_list_attach' => 21,
+            'employment_list_attach' => 25,
         ]);
         $attach = ProfileAttatchment::where('profile_id', $profile->id)
             ->whereIn('profile_attach_description_id', $ids->values())
@@ -275,7 +275,7 @@ class ProfileController extends Controller
         request()->merge([
             'totalMMK' => $getTotal('MMK'),
             'totalUSD' => $getTotal('USD'),
-            'status' => 0, //request('btnDraft') ? 0 : 1
+            'status' => request('btnDraft') ? 0 : 1
         ]);
 
         $request->btnApprove && $this->validateProfile();
