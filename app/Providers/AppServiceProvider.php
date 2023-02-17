@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         $attrs = ['disabled', 'checked', 'selected'];
-        foreach($attrs as $attr) {
+        foreach ($attrs as $attr) {
             $this->attr($attr);
         }
 

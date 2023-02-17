@@ -72,10 +72,12 @@ class ProposalLand extends Model
     {
         return $this->hasMany(ProposalLandArea::class);
     }
+
     public function owner_type()
     {
         return $this->belongsTo(OwnerType::class, 'OwnerType', 'id');
     }
+
     public function subtownship()
     {
         return $this->belongsTo(Subtownship::class);

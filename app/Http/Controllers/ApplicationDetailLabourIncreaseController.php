@@ -12,10 +12,10 @@ use App\Models\LabourType;
 use App\Models\Position;
 use App\Models\Profile;
 use App\Traits\AppHeadTrait;
-use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -152,21 +152,21 @@ class ApplicationDetailLabourIncreaseController extends Controller
         //  dd($request->reason);
 
         $profile = Profile::where('user_id', Auth::user()->id)
-                        ->first();
+            ->first();
 
         $local = DB::table('detail_labour_increase_drafts')
-                        ->select('labourType_id', DB::raw('SUM(quantity) as qty'))
-                        ->where('user_id', Auth::user()->id)
-                        ->where('labourType_id', 2)
-                        ->groupBy('labourType_id')
-                        ->get();
+            ->select('labourType_id', DB::raw('SUM(quantity) as qty'))
+            ->where('user_id', Auth::user()->id)
+            ->where('labourType_id', 2)
+            ->groupBy('labourType_id')
+            ->get();
 
         $foreign = DB::table('detail_labour_increase_drafts')
-                    ->select('labourType_id', DB::raw('SUM(quantity) as qty'))
-                    ->where('user_id', Auth::user()->id)
-                    ->where('labourType_id', 1)
-                    ->groupBy('labourType_id')
-                    ->get();
+            ->select('labourType_id', DB::raw('SUM(quantity) as qty'))
+            ->where('user_id', Auth::user()->id)
+            ->where('labourType_id', 1)
+            ->groupBy('labourType_id')
+            ->get();
         $applicationType = ApplicationType::where('id', $id)->first();
 
         $subject = 'ဝန်ထမ်းအရေအတွက် တိုးမြှင့်ခွင့်တင်ပြလာခြင်း';

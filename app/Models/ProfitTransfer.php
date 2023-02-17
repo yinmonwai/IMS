@@ -19,12 +19,13 @@ class ProfitTransfer extends Model
         'profile_id',
     ];
 
-    public function country(){
+    public function country()
+    {
         return $this->belongsTo(Country::class);
     }
 
-    public function currency(){
+    public function currency()
+    {
         return $this->belongsTo(Currency::class);
     }
-
 }

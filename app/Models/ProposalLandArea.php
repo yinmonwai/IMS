@@ -27,7 +27,7 @@ class ProposalLandArea extends Model
     //     return $this->belongsTo(ProposalLand::class, 'proposal_land_id', 'id');
     // }
 
-    function currency()
+    public function currency()
     {
         return $this->belongsTo(Currency::class);
     }

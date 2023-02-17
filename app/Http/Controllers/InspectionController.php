@@ -15,9 +15,9 @@ use App\Models\ConstructionPeriodRenewHistory;
 use App\Models\MICInformation;
 use App\Models\Profile;
 use App\Traits\AppHeadTrait;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -37,7 +37,7 @@ class InspectionController extends Controller
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $constructionExtend = ApplicationHead::join('construction_period_extends', 'construction_period_extends.applicationHead_id', '=', 'application_heads.id')
-                    ->where('application_heads.profile_id', $profile->id)->count();
+            ->where('application_heads.profile_id', $profile->id)->count();
         $subject = 'တည်ဆောက်ရေးကာလတိုးမြှင့်ပေးပါရန်တင်ပြလာခြင်းကိစ္စ';
 
         $appType = ApplicationType::find(32);
@@ -133,16 +133,16 @@ class InspectionController extends Controller
         $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
         $constructionPeriod = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                            ->where('ApplyTimes', null)->first();
+            ->where('ApplyTimes', null)->first();
         $constructionPeriodAdmin = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                ->where('ApplyTimes', '!=', null)->get();
+            ->where('ApplyTimes', '!=', null)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
         $dateFrom = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->orderBy('ApplyTimes', 'asc')->first();
+            ->orderBy('ApplyTimes', 'asc')->first();
 
         $dateTo = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->orderBy('ApplyTimes', 'desc')->first();
+            ->orderBy('ApplyTimes', 'desc')->first();
 
         $micInfo = MICInformation::first();
 
@@ -153,8 +153,8 @@ class InspectionController extends Controller
     {
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id', $id)
-                                    ->where('status_id', 0)
-                                    ->get();
+            ->where('status_id', 0)
+            ->get();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         return view('inspection.constructionExtendSendback', compact('profile', 'application_head', 'attaches'));
@@ -166,13 +166,13 @@ class InspectionController extends Controller
         $constructionPeriodAdmin = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)->get();
         $profile = Profile::where('user_id', $application_head->user_id)->first();
         $dateFrom = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->orderBy('ApplyTimes', 'asc')->first();
+            ->orderBy('ApplyTimes', 'asc')->first();
 
         $dateTo = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->orderBy('ApplyTimes', 'desc')->first();
+            ->orderBy('ApplyTimes', 'desc')->first();
         $history = ConstructionPeriodExtendHistory::where('applicationHead_id', $application_head->id)
-                                        ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
-                                        ->groupBy('applicationHead_id')->first();
+            ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
+            ->groupBy('applicationHead_id')->first();
 
         return view('inspection.constructionExtendReplyLetter', compact('profile', 'application_head', 'constructionPeriodAdmin', 'dateFrom', 'dateTo', 'history'));
     }
@@ -183,16 +183,16 @@ class InspectionController extends Controller
         $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
         $constructionPeriodAdmin = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                ->where('ApplyTimes', '!=', null)->get();
+            ->where('ApplyTimes', '!=', null)->get();
         $profile = Profile::where('user_id', $application_head->user_id)->first();
         $dateFrom = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->orderBy('ApplyTimes', 'asc')->first();
+            ->orderBy('ApplyTimes', 'asc')->first();
 
         $dateTo = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->orderBy('ApplyTimes', 'desc')->first();
+            ->orderBy('ApplyTimes', 'desc')->first();
         $history = ConstructionPeriodExtendHistory::where('applicationHead_id', $application_head->id)
-                                            ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
-                                            ->groupBy('applicationHead_id')->first();
+            ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
+            ->groupBy('applicationHead_id')->first();
         $micInfo = MICInformation::first();
 
         return view('inspection.printConstructionExtendReplyLetter', compact('profile', 'application_head', 'letter_head', 'constructionPeriodAdmin', 'dateFrom', 'dateTo', 'history', 'micInfo'));
@@ -204,13 +204,13 @@ class InspectionController extends Controller
         $constructionPeriodAdmin = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)->get();
         $profile = Profile::where('user_id', $application_head->user_id)->first();
         $history = ConstructionPeriodExtendHistory::where('applicationHead_id', $application_head->id)
-                                        ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
-                                        ->groupBy('applicationHead_id')->first();
+            ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
+            ->groupBy('applicationHead_id')->first();
         $dateFrom = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                        ->orderBy('ApplyTimes', 'asc')->first();
+            ->orderBy('ApplyTimes', 'asc')->first();
 
         $dateTo = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                        ->orderBy('ApplyTimes', 'desc')->first();
+            ->orderBy('ApplyTimes', 'desc')->first();
 
         return view('inspection.printConstructionExtendAmendCard', compact('profile', 'application_head', 'constructionPeriodAdmin', 'history', 'dateFrom', 'dateTo'));
     }
@@ -323,7 +323,7 @@ class InspectionController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $constructionPeriod = ConstructionPeriodInformation::where('profile_id', $profile->id)
-                            ->where('ApplyTimes', 0)->first();
+            ->where('ApplyTimes', 0)->first();
 
         return view('inspection.constructionPeriodRenew', compact('profile', 'constructionPeriod'));
     }
@@ -332,7 +332,7 @@ class InspectionController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $constructionPeriod = ConstructionPeriodInformation::where('profile_id', $profile->id)
-                                ->where('ApplyTimes', 0)->first();
+            ->where('ApplyTimes', 0)->first();
         $subject = 'တည်ဆောက်ရေးကာလစတင်သည့်နေ့အားပြန်လည် သတ်မှတ်ပေးပါရန် တင်ပြလာခြင်းကိစ္စ';
 
         $rId = $this->referenceIdGenerate();

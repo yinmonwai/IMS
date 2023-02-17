@@ -32,7 +32,7 @@ class PaymentController extends Controller
         $amount = $request->amount;
         $currencyCode = $request->currencyCode;
 
-        $payment = new Payment();
+        $payment = new Payment;
         $payment->application_head_id = session('applicationHeadId');
         $payment->invoiceNo = $invoiceNo;
         $payment->save();

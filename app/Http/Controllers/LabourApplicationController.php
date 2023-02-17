@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\ApplicationDetailLabour;
 use App\Models\ApplicationDetailLabourDraft;
 use App\Models\ApplicationHead;
@@ -18,13 +17,14 @@ use App\Models\Profile;
 use App\Models\ProposalEmployee;
 use App\Models\StayExtension;
 use App\Traits\AppHeadTrait;
+use Illuminate\Console\Application;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
-use Illuminate\Console\Application;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class LabourApplicationController extends Controller
 {
@@ -36,36 +36,36 @@ class LabourApplicationController extends Controller
 
         $details = ApplicationDetailLabourDraft::where('user_id', $user_id)->get();
         $foreign = LabourIncreaseOpening::where('user_id', Auth::user()->id)
-                ->select(DB::raw('SUM(quantity) as qty'))
-                ->where('labourType_id', 1)
-                ->where('finish', 'yes')
-                ->groupBy('labourType_id')
-                ->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('labourType_id', 1)
+            ->where('finish', 'yes')
+            ->groupBy('labourType_id')
+            ->first();
 
         $proposalForeign = ProposalEmployee::where('user_id', Auth::user()->id)
-                                ->select(DB::raw('SUM(quantity) as qty'))
-                                ->where('labourType_id', 1)
-                                ->groupBy('labourType_id')->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('labourType_id', 1)
+            ->groupBy('labourType_id')->first();
 
         $labourIncreaseForeign = DB::table('application_heads as appHead')
-                            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
-                            ->where('appHead.user_id', Auth::user()->id)
-                            ->where('appIncrese.labourType_id', 1)
-                            ->where('appHead.status_id', 9)
-                            ->groupBy('appIncrese.labourType_id')
-                            ->first();
+            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
+            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+            ->where('appHead.user_id', Auth::user()->id)
+            ->where('appIncrese.labourType_id', 1)
+            ->where('appHead.status_id', 9)
+            ->groupBy('appIncrese.labourType_id')
+            ->first();
         $detailLabour = DB::table('application_heads as appHead')
-                            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
-                            ->where('appHead.user_id', Auth::user()->id)
-                            ->where('appHead.status_id', 9)
-                            ->where('appLabour.ResignStatus', 'no')
-                            ->count();
+            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+            ->where('appHead.user_id', Auth::user()->id)
+            ->where('appHead.status_id', 9)
+            ->where('appLabour.ResignStatus', 'no')
+            ->count();
         $detailLabourDraft = ApplicationDetailLabourDraft::where('user_id', Auth::user()->id)
-                            ->count();
+            ->count();
         $appointedLabour = AppointedLabourOpening::where('user_id', Auth::user()->id)
-                            ->where('finish', 'yes')
-                            ->where('ResignStatus', 'no')->count();
+            ->where('finish', 'yes')
+            ->where('ResignStatus', 'no')->count();
         if ($foreign != null) {
             $foreign = $foreign->qty;
         } else {
@@ -96,9 +96,9 @@ class LabourApplicationController extends Controller
         $countries = Country::all();
 
         $appHeads = ApplicationHead::where('user_id', Auth::user()->id)
-                            ->where('applicationType_id', 1)
-                            ->where('status_id', '!=', 9)
-                            ->get();
+            ->where('applicationType_id', 1)
+            ->where('status_id', '!=', 9)
+            ->get();
 
         return view('labour.employeeForm', compact('nationalities', 'positions', 'countries', 'appHeads'));
     }
@@ -303,9 +303,9 @@ class LabourApplicationController extends Controller
         $countries = Country::all();
 
         $appHeads = ApplicationHead::where('user_id', Auth::user()->id)
-                            ->where('applicationType_id', 1)
-                            ->where('status_id', '!=', 9)
-                            ->get();
+            ->where('applicationType_id', 1)
+            ->where('status_id', '!=', 9)
+            ->get();
 
         return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads'));
     }
@@ -707,9 +707,9 @@ class LabourApplicationController extends Controller
         $appointedOpeningLabour = AppointedLabourOpening::where('user_id', $user_id)
             ->where('finish', 'no')->get();
         $proposalEmployee = ProposalEmployee::where('labourType_id', 1)
-                            ->where('user_id', $user_id)->sum('PermittedList');
+            ->where('user_id', $user_id)->sum('PermittedList');
         $appointedEmp = AppointedLabourOpening::where('user_id', $user_id)
-                       ->where('finish', 'yes')->get()->count();
+            ->where('finish', 'yes')->get()->count();
         // dd($appointedEmp);
         return view('labour.applyOpeningLabours', compact('appointedOpeningLabour', 'proposalEmployee', 'appointedEmp'));
     }

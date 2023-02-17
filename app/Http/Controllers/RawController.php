@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use RealRashid\SweetAlert\Facades\Alert;
 use App\Models\AppDetailAnnualRawBalance;
 use App\Models\AppDetailAnnualRawProduct;
 use App\Models\ApplicationDetailAnnualRawForm6;
@@ -27,14 +26,15 @@ use App\Models\ProposalRawEditHistory;
 use App\Models\SpecificProduct;
 use App\Models\SpecificProductHistory;
 use App\Traits\AppHeadTrait;
-use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
-use Yajra\DataTables\DataTables;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use RealRashid\SweetAlert\Facades\Alert;
+use Yajra\DataTables\DataTables;
 
 class RawController extends Controller
 {
@@ -54,27 +54,27 @@ class RawController extends Controller
     public function fetchRawForm6(Request $request)
     {
         $raws = DB::table('approved_proposal_raws')
-                        ->join('countries', 'approved_proposal_raws.country_id', '=', 'countries.id')
-                        ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'approved_proposal_raws.hsCode_id')
-                        ->join('hs_codes', 'hs_codes.id', '=', 'approved_proposal_raws.proposalHsCode_id')
-                        ->select('approved_proposal_raws.*', 'countries.CountryName', 'approved_proposal_raws.proposalHsCode_id as proposalCode', 'sec_hs_code_gps.code as HsCode', 'hs_codes.code as PHSCode')
-                        ->where('user_id', Auth::user()->id)
-                        ->where('itemType_id', '=', 1)
-                        ->where('IsActive', '!=', 0)
-                        ->get();
+            ->join('countries', 'approved_proposal_raws.country_id', '=', 'countries.id')
+            ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'approved_proposal_raws.hsCode_id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'approved_proposal_raws.proposalHsCode_id')
+            ->select('approved_proposal_raws.*', 'countries.CountryName', 'approved_proposal_raws.proposalHsCode_id as proposalCode', 'sec_hs_code_gps.code as HsCode', 'hs_codes.code as PHSCode')
+            ->where('user_id', Auth::user()->id)
+            ->where('itemType_id', '=', 1)
+            ->where('IsActive', '!=', 0)
+            ->get();
 
         if ($request->ajax()) {
             $data = $raws;
 
             return DataTables::of($data)
-                            ->addIndexColumn()
-                            ->addColumn('action', function ($row) {
-                                $actionBtn = '<a href="javascript:void(0)" class="btn-edit btn btn-warning btn-sm" data-table_id="1"><i class="fas fa-edit"></i></a> <a href="javascript:void(0)" class="btn-delete btn btn-danger btn-sm" data-table_id="1"><i class="far fa-trash-alt"></i></a>'; // table_id used for displaying table correspondin with rawType and Istaxexempted
+                ->addIndexColumn()
+                ->addColumn('action', function ($row) {
+                    $actionBtn = '<a href="javascript:void(0)" class="btn-edit btn btn-warning btn-sm" data-table_id="1"><i class="fas fa-edit"></i></a> <a href="javascript:void(0)" class="btn-delete btn btn-danger btn-sm" data-table_id="1"><i class="far fa-trash-alt"></i></a>'; // table_id used for displaying table correspondin with rawType and Istaxexempted
 
-                                return $actionBtn;
-                            })
-                            ->rawColumns(['action'])
-                            ->make(true);
+                    return $actionBtn;
+                })
+                ->rawColumns(['action'])
+                ->make(true);
         }
     }
 
@@ -184,13 +184,13 @@ class RawController extends Controller
     public function fetchSpecificProduct(Request $request)
     {
         $products = DB::table('specific_products as s')
-                    ->join('hs_codes', 'hs_codes.id', '=', 's.proposalHsCode_id')
-                    ->leftjoin('countries', 'countries.id', 's.country_id')
-                    ->leftjoin('form_of_investments as f', 'f.id', 's.ExportType')
-                    ->select('s.*', 'hs_codes.code', 'countries.CountryName', 'f.ExportTypeMM')
-                    ->where('user_id', Auth::user()->id)
-                    ->where('IsActive', '!=', 0)
-                    ->get();
+            ->join('hs_codes', 'hs_codes.id', '=', 's.proposalHsCode_id')
+            ->leftjoin('countries', 'countries.id', 's.country_id')
+            ->leftjoin('form_of_investments as f', 'f.id', 's.ExportType')
+            ->select('s.*', 'hs_codes.code', 'countries.CountryName', 'f.ExportTypeMM')
+            ->where('user_id', Auth::user()->id)
+            ->where('IsActive', '!=', 0)
+            ->get();
         $countries = Country::all();
 
         return response()->json([
@@ -283,8 +283,8 @@ class RawController extends Controller
             $isActive = 4;
         }
         $history = SpecificProductHistory::where('user_id', Auth::user()->id)
-                            ->whereNull('applicationHead_id')
-                            ->where('product_id', $request->id)->count();
+            ->whereNull('applicationHead_id')
+            ->where('product_id', $request->id)->count();
         if ($history == 0) {
             SpecificProductHistory::create([
                 'user_id' => Auth::user()->id,
@@ -340,7 +340,7 @@ class RawController extends Controller
     public function fetchRawHistory()
     {
         $history = AppDetailAnnualRawBalance::where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)->get();
+            ->where('applicationHead_id', null)->get();
 
         return response()->json([
             'data' => $history,
@@ -411,11 +411,11 @@ class RawController extends Controller
         $permitType_id = $this->permitTypeGenerate($appType, $profile);
 
         $year = ApplicationHead::where('user_id', $user_id)
-                            ->where('applicationType_id', $request->appType_id)
-                            ->where('status_id', '9')
-                            ->select('Year')
-                            ->distinct('Year')
-                            ->get();
+            ->where('applicationType_id', $request->appType_id)
+            ->where('status_id', '9')
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
         if ($year->count() == 0) {
             $year = 1;
         } else {
@@ -445,14 +445,14 @@ class RawController extends Controller
 
         // classify tax exempt or not according to application type id
         ApprovedProposalRaw::where('user_id', $user_id)
-                            ->where('itemType_id', 1)->update([
+            ->where('itemType_id', 1)->update([
                                 'IsTaxExempted' => $isTaxExempt,
                                 'IsTaxExemptedCO' => $isTaxExempt,
                             ]);
         // save detail annual raw yearly
         $proposals = ApprovedProposalRaw::where('user_id', $user_id)
-                                    ->where('itemType_id', 1)
-                                    ->get();
+            ->where('itemType_id', 1)
+            ->get();
         foreach ($proposals as $val) {
             ApplicationDetailAnnualRawForm6::create([
                 'applicationHead_id' => $application_head->id,
@@ -498,13 +498,13 @@ class RawController extends Controller
         }
 
         SpecificProductHistory::where('user_id', Auth::user()->id)
-                    ->whereNull('applicationHead_id')->update([
+            ->whereNull('applicationHead_id')->update([
                         'applicationHead_id' => $application_head->id,
                     ]);
 
         AppDetailAnnualRawBalance::where('user_id', Auth::user()->id)
-                    ->whereNull('applicationHead_id')
-                    ->update(['applicationHead_id' => $application_head->id]);
+            ->whereNull('applicationHead_id')
+            ->update(['applicationHead_id' => $application_head->id]);
         // company application letter
         $att1 = null;
         $comAppLetterFileSize = null;
@@ -623,30 +623,30 @@ class RawController extends Controller
         $year = $request->year;
 
         $years = ApplicationHead::where('applicationType_id', 5)
-                        ->where('user_id', Auth::user()->id)
-                        ->where(function ($query) {
-                            $query->where('status_id', 9)
-                                ->orWhere('reRegisterStatus', 1);
-                        })
-                        ->select('Year')
-                        ->distinct('Year')
-                        ->get();
+            ->where('user_id', Auth::user()->id)
+            ->where(function ($query) {
+                $query->where('status_id', 9)
+                    ->orWhere('reRegisterStatus', 1);
+            })
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
         $raws = '';
         if ($year != null) {
             $raws = DB::table('application_detail_annual_raw_form6s as am')
-                    ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->select('am.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedLetterNo')
-                    ->where('ah.applicationType_id', 5)
-                    ->where('ah.user_id', Auth::user()->id)
-                    ->where('ah.Year', $year)
-                    ->where(function ($query) {
-                        $query->where('ah.status_id', 9)
-                            ->orWhere('ah.reRegisterStatus', 1);
-                    })
-                    ->where('am.IsTaxExempted', 1)
-                    ->where('IsActive', '!=', 0)
-                    ->get();
+                ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->select('am.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedLetterNo')
+                ->where('ah.applicationType_id', 5)
+                ->where('ah.user_id', Auth::user()->id)
+                ->where('ah.Year', $year)
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('am.IsTaxExempted', 1)
+                ->where('IsActive', '!=', 0)
+                ->get();
         }
 
         return view('machine.applyRawInvoice', compact('raws', 'years', 'application_type', 'year'));
@@ -659,30 +659,30 @@ class RawController extends Controller
         $year = $request->year;
 
         $years = ApplicationHead::where('applicationType_id', 9)
-                        ->where('user_id', Auth::user()->id)
-                        ->where(function ($query) {
-                            $query->where('status_id', 9)
-                                ->orWhere('reRegisterStatus', 1);
-                        })
-                        ->select('Year')
-                        ->distinct('Year')
-                        ->get();
+            ->where('user_id', Auth::user()->id)
+            ->where(function ($query) {
+                $query->where('status_id', 9)
+                    ->orWhere('reRegisterStatus', 1);
+            })
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
         $raws = '';
         if ($year != null) {
             $raws = DB::table('application_detail_annual_raw_form6s as am')
-                    ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->select('am.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedLetterNo')
-                    ->where('ah.applicationType_id', 9)
-                    ->where('ah.user_id', Auth::user()->id)
-                    ->where('ah.Year', $year)
-                    ->where(function ($query) {
-                        $query->where('ah.status_id', 9)
-                            ->orWhere('ah.reRegisterStatus', 1);
-                    })
-                    ->where('am.IsTaxExempted', 0)
-                    ->where('IsActive', '!=', 0)
-                    ->get();
+                ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->select('am.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedLetterNo')
+                ->where('ah.applicationType_id', 9)
+                ->where('ah.user_id', Auth::user()->id)
+                ->where('ah.Year', $year)
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('am.IsTaxExempted', 0)
+                ->where('IsActive', '!=', 0)
+                ->get();
         }
 
         return view('machine.applyRawInvoice', compact('raws', 'years', 'application_type', 'year'));
@@ -697,34 +697,34 @@ class RawController extends Controller
         if ($request->appType_id == 6) {
             // raw approved by form 6 of each year (year အလိုက်လျှောက်ထားတဲ့ form 6 data)
             $raws = DB::table('application_detail_annual_raw_form6s as am')
-                        ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                        ->select('am.*')
-                        ->where('ah.applicationType_id', 5)
-                        ->where(function ($query) {
-                            $query->where('ah.status_id', 9)
-                                ->orWhere('ah.reRegisterStatus', 1);
-                        })
-                        ->where('ah.user_id', $user_id)
-                        ->where('ah.Year', $year)
-                        ->where('IsActive', '!=', 0)
-                        ->get();
+                ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+                ->select('am.*')
+                ->where('ah.applicationType_id', 5)
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('ah.user_id', $user_id)
+                ->where('ah.Year', $year)
+                ->where('IsActive', '!=', 0)
+                ->get();
 
             $isTaxExempt = 1;
             $redirectRoute = 'applyRawWithInvoice';
         } else {
             // raw approved by tax of each year (year အလိုက်လျှောက်ထားတဲ့ tax data)
             $raws = DB::table('application_detail_annual_raw_form6s as am')
-                        ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                        ->select('am.*')
-                        ->where('ah.applicationType_id', 9)
-                        ->where(function ($query) {
-                            $query->where('ah.status_id', 9)
-                                ->orWhere('ah.reRegisterStatus', 1);
-                        })
-                        ->where('ah.user_id', $user_id)
-                        ->where('ah.Year', $year)
-                        ->where('IsActive', '!=', 0)
-                        ->get();
+                ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+                ->select('am.*')
+                ->where('ah.applicationType_id', 9)
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('ah.user_id', $user_id)
+                ->where('ah.Year', $year)
+                ->where('IsActive', '!=', 0)
+                ->get();
             $isTaxExempt = 0;
             $redirectRoute = 'applyRawWithInvoiceTax';
         }
@@ -744,31 +744,31 @@ class RawController extends Controller
         // balance total (from previous apply raw) [ခွင့်ပြုပြီး/ လျှောက်ထားဆဲ/ reregistered]
         // ခွင့်ပြုပြီး (year အလိုက် Invoice နဲ့ခွင့်ပြုပြီး amount)
         $invoice = DB::table('application_detail_raws as ad')
-                            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ad.proposal_raw_id')
-                            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                            ->where(function ($query) {
-                                $query->where('ah.status_id', '!=', 8)
-                                      ->orWhere('ah.reRegisterStatus', 1);
-                            })
-                            ->where('am.IsTaxExempted', $isTaxExempt)
-                            ->select(DB::raw('SUM(ad.ImportAmount) as total'))
-                            ->where('ad.user_id', '=', $user_id)
-                            ->where('ah.Year', $year)
-                            ->where('am.IsActive', '!=', 0)
-                            ->get();
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ad.proposal_raw_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->where(function ($query) {
+                $query->where('ah.status_id', '!=', 8)
+                    ->orWhere('ah.reRegisterStatus', 1);
+            })
+            ->where('am.IsTaxExempted', $isTaxExempt)
+            ->select(DB::raw('SUM(ad.ImportAmount) as total'))
+            ->where('ad.user_id', '=', $user_id)
+            ->where('ah.Year', $year)
+            ->where('am.IsActive', '!=', 0)
+            ->get();
         $invoiceTotal = $invoice[0]->total;
 
         // ပြန်အပ်ပြီး (tax exempt)
         $returnRaws = DB::table('application_detail_return_raws as ar')
-                            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
-                            ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
-                            ->where('am.IsTaxExempted', $isTaxExempt)
-                            ->where('ah.status_id', 9)
-                            ->select(DB::raw('SUM(ReturnAmount) as total'))
-                            ->where('ar.user_id', '=', $user_id)
-                            ->where('ah.Year', $year)
-                            ->where('am.IsActive', '!=', 0)
-                            ->get();
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
+            ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
+            ->where('am.IsTaxExempted', $isTaxExempt)
+            ->where('ah.status_id', 9)
+            ->select(DB::raw('SUM(ReturnAmount) as total'))
+            ->where('ar.user_id', '=', $user_id)
+            ->where('ah.Year', $year)
+            ->where('am.IsActive', '!=', 0)
+            ->get();
         $returnedTotal = $returnRaws[0]->total;
 
         // substract return amount from appproved invoice amount (ခွင့်ပြုပြီး - အပ်နှံ့ပြီး)
@@ -778,8 +778,8 @@ class RawController extends Controller
         $total = $importTotal + $balanceTotal;
 
         $proposaltotal = ProposalAmount::where('user_id', $user_id) // year အလိုက် amount
-                            ->where('Year', $year)
-                            ->first();
+            ->where('Year', $year)
+            ->first();
         if ($request->appType_id == 6) {
             $proposaltotal = $proposaltotal->TaxExemptedRaw;
         } else {
@@ -981,14 +981,14 @@ class RawController extends Controller
     public function fetchInitialRaw(Request $request)
     {
         $raws = DB::table('approved_proposal_raws as am')
-                        ->leftjoin('countries', 'am.country_id', '=', 'countries.id')
-                        ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                        ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-                        ->select('am.*', 'countries.CountryName', 'am.proposalHsCode_id as proposalCode', 'sec_hs_code_gps.code as HsCode', 'hs_codes.code as code')
-                        ->where('user_id', Auth::user()->id)
-                        ->where('itemType_id', '=', 1)
-                        ->where('IsActive', '!=', 0)
-                        ->get();
+            ->leftjoin('countries', 'am.country_id', '=', 'countries.id')
+            ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->select('am.*', 'countries.CountryName', 'am.proposalHsCode_id as proposalCode', 'sec_hs_code_gps.code as HsCode', 'hs_codes.code as code')
+            ->where('user_id', Auth::user()->id)
+            ->where('itemType_id', '=', 1)
+            ->where('IsActive', '!=', 0)
+            ->get();
 
         return response()->json([
             'data' => $raws,
@@ -1070,9 +1070,9 @@ class RawController extends Controller
             'FinalApplyDate' => now(),
         ]);
         $raws = ApprovedProposalRaw::where('user_id', Auth::user()->id)
-                                    ->where('itemType_id', 1)
-                                    ->where('IsActive', '!=', 0)
-                                    ->get();
+            ->where('itemType_id', 1)
+            ->where('IsActive', '!=', 0)
+            ->get();
         foreach ($raws as $raw) {
             if ($request->has('checkbox'.$raw->id)) {
                 ApplicationDetailInitialRaw::create([
@@ -1226,33 +1226,33 @@ class RawController extends Controller
         $year = $request->year;
 
         $years = ApplicationHead::where('user_id', Auth::user()->id)
-                        ->where(function ($query) {
-                            $query->where('status_id', 9)
-                                  ->orWhere('reRegisterStatus', 1);
-                        })
-                        ->where(function ($query) {
-                            $query->where('applicationType_id', 6) // raw invoice(no tax)
-                                  ->orWhere('applicationType_id', 10); // raw (tax)
-                        })
-                        ->select('Year')
-                        ->distinct('Year')
-                        ->get();
+            ->where(function ($query) {
+                $query->where('status_id', 9)
+                    ->orWhere('reRegisterStatus', 1);
+            })
+            ->where(function ($query) {
+                $query->where('applicationType_id', 6) // raw invoice(no tax)
+                    ->orWhere('applicationType_id', 10); // raw (tax)
+            })
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
 
         $raws = '';
         if ($year != null) {
             $raws = DB::table('application_detail_raws as ad')
-                    ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ad.proposal_raw_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->select('ad.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedDate', 'am.Description', 'am.Qty', 'am.UnitPrice', 'ah.ApprovedLetterNo')
-                    ->where(function ($query) {
-                        $query->where('ah.status_id', 9)
-                              ->orWhere('ah.reRegisterStatus', 1);
-                    })
-                    ->where('ah.user_id', Auth::user()->id)
-                    ->where('ah.Year', $year)
-                    ->where('am.IsActive', '!=', 0)
-                    ->get();
+                ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ad.proposal_raw_id')
+                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->select('ad.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedDate', 'am.Description', 'am.Qty', 'am.UnitPrice', 'ah.ApprovedLetterNo')
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('ah.user_id', Auth::user()->id)
+                ->where('ah.Year', $year)
+                ->where('am.IsActive', '!=', 0)
+                ->get();
         }
 
         return view('export.applyRawReexport', compact('raws', 'years', 'application_type', 'year'));
@@ -1266,18 +1266,18 @@ class RawController extends Controller
         $year = $request->year;
 
         $raws = DB::table('application_detail_raws as ad')
-                ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
-                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                ->select('ad.*')
-                ->where('ad.user_id', '=', $user_id)
-                ->where('am.itemType_id', '=', 1)
-                ->where('am.IsActive', '!=', 0)
-                ->where(function ($query) {
-                    $query->where('ah.status_id', 9)
-                          ->orWhere('ah.reRegisterStatus', '=', 1);
-                })
-                ->where('ah.Year', $year)
-                ->get();
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->select('ad.*')
+            ->where('ad.user_id', '=', $user_id)
+            ->where('am.itemType_id', '=', 1)
+            ->where('am.IsActive', '!=', 0)
+            ->where(function ($query) {
+                $query->where('ah.status_id', 9)
+                    ->orWhere('ah.reRegisterStatus', '=', 1);
+            })
+            ->where('ah.Year', $year)
+            ->get();
         $subject = 'ခွင့်ပြုပြီး ကုန်ကြမ်းပစ္စည်းများအား ပြည်ပသို့ ပြန်လည်တင်ပို့ခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $rId = $this->referenceIdGenerate();
@@ -1446,32 +1446,32 @@ class RawController extends Controller
         $application_type = 16;
         $year = $request->year;
         $years = ApplicationHead::where('user_id', Auth::user()->id)
-                    ->where(function ($query) {
-                        $query->where('status_id', 9)
-                              ->orWhere('reRegisterStatus', 1);
-                    })
-                    ->where(function ($query) {
-                        $query->where('applicationType_id', 6) // raw invoice(no tax)
-                              ->orWhere('applicationType_id', 10); // raw (tax)
-                    })
-                    ->select('Year')
-                    ->distinct('Year')
-                    ->get();
+            ->where(function ($query) {
+                $query->where('status_id', 9)
+                    ->orWhere('reRegisterStatus', 1);
+            })
+            ->where(function ($query) {
+                $query->where('applicationType_id', 6) // raw invoice(no tax)
+                    ->orWhere('applicationType_id', 10); // raw (tax)
+            })
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
         $raws = '';
         if ($year != null) { // raw invoice data(tax exempt/tax)
             $raws = DB::table('application_detail_raws as ad')
-                    ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ad.proposal_raw_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->select('ad.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedDate', 'am.Description', 'am.Qty', 'am.UnitPrice', 'ah.ApprovedLetterNo')
-                    ->where(function ($query) {
-                        $query->where('ah.status_id', 9)
-                              ->orWhere('ah.reRegisterStatus', 1);
-                    })
-                    ->where('ah.user_id', Auth::user()->id)
-                    ->where('ah.Year', $year)
-                    ->where('am.IsActive', '!=', 0)
-                    ->get();
+                ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ad.proposal_raw_id')
+                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->select('ad.*', 'sec_hs_code_gps.code', 'ah.Year', 'ah.ApprovedDate', 'am.Description', 'am.Qty', 'am.UnitPrice', 'ah.ApprovedLetterNo')
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('ah.user_id', Auth::user()->id)
+                ->where('ah.Year', $year)
+                ->where('am.IsActive', '!=', 0)
+                ->get();
         }
 
         return view('import.applyReturnRaw', compact('raws', 'years', 'application_type', 'year'));
@@ -1521,17 +1521,17 @@ class RawController extends Controller
         $year = $request->year;
 
         $raws = DB::table('application_detail_raws as ad')
-                ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
-                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                ->where('ad.user_id', '=', $user_id)
-                ->where('am.IsActive', '!=', 0)
-                ->where(function ($query) {
-                    $query->where('ah.status_id', 9)
-                          ->orWhere('ah.reRegisterStatus', 1);
-                })
-                ->where('ah.Year', $year)
-                ->select('ad.*')
-                ->get();
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->where('ad.user_id', '=', $user_id)
+            ->where('am.IsActive', '!=', 0)
+            ->where(function ($query) {
+                $query->where('ah.status_id', 9)
+                    ->orWhere('ah.reRegisterStatus', 1);
+            })
+            ->where('ah.Year', $year)
+            ->select('ad.*')
+            ->get();
 
         $subject = 'ခွင့်ပြုပြီးကုန်ကြမ်းပစ္စည်းများ ပြန်လည်အပ်နှံခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
         $profile = Profile::where('user_id', Auth::user()->id)->first();
@@ -1739,36 +1739,36 @@ class RawController extends Controller
         $year = $request->year;
 
         $years = ApplicationHead::where('applicationType_id', 5)
-                        ->where('user_id', Auth::user()->id)
-                        ->where('status_id', '!=', 8)
-                        ->select('Year')
-                        ->distinct('Year')
-                        ->get();
+            ->where('user_id', Auth::user()->id)
+            ->where('status_id', '!=', 8)
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
         $products = '';
         $productTax = '';
         if ($year != null) {
             $products = DB::table('app_detail_annual_raw_products as am')
-                    ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                    ->join('hs_codes', 'hs_codes.id', 'am.proposalHsCode_id')
-                    ->select('am.*', 'hs_codes.code', 'ah.Year')
-                    ->where(function ($query) {
-                        $query->where('ah.applicationType_id', 5);
-                    })
-                    ->where('ah.user_id', Auth::user()->id)
-                    ->where('ah.Year', $year)
-                    ->where('IsActive', '!=', 0)
-                    ->get();
+                ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+                ->join('hs_codes', 'hs_codes.id', 'am.proposalHsCode_id')
+                ->select('am.*', 'hs_codes.code', 'ah.Year')
+                ->where(function ($query) {
+                    $query->where('ah.applicationType_id', 5);
+                })
+                ->where('ah.user_id', Auth::user()->id)
+                ->where('ah.Year', $year)
+                ->where('IsActive', '!=', 0)
+                ->get();
             $productTax = DB::table('app_detail_annual_raw_products as am')
-                    ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                    ->join('hs_codes', 'hs_codes.id', 'am.proposalHsCode_id')
-                    ->select('am.*', 'hs_codes.code', 'ah.Year')
-                    ->where(function ($query) {
-                        $query->where('ah.applicationType_id', 9);
-                    })
-                    ->where('ah.user_id', Auth::user()->id)
-                    ->where('ah.Year', $year)
-                    ->where('IsActive', '!=', 0)
-                    ->get();
+                ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+                ->join('hs_codes', 'hs_codes.id', 'am.proposalHsCode_id')
+                ->select('am.*', 'hs_codes.code', 'ah.Year')
+                ->where(function ($query) {
+                    $query->where('ah.applicationType_id', 9);
+                })
+                ->where('ah.user_id', Auth::user()->id)
+                ->where('ah.Year', $year)
+                ->where('IsActive', '!=', 0)
+                ->get();
         }
 
         return view('export.applyFinishedGood', compact('products', 'years', 'application_type', 'year', 'productTax'));
@@ -1780,22 +1780,22 @@ class RawController extends Controller
         $year = $request->year;
 
         $products = DB::table('app_detail_annual_raw_products as am')
-                    ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                    ->select('am.*')
-                    ->where(function ($query) {
-                        $query->where('ah.applicationType_id', 5)
-                              ->orWhere('ah.applicationType_id', 9);
-                    })
-                    ->where('ah.user_id', $user_id)
-                    ->where('ah.Year', $year)
+            ->leftjoin('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+            ->select('am.*')
+            ->where(function ($query) {
+                $query->where('ah.applicationType_id', 5)
+                    ->orWhere('ah.applicationType_id', 9);
+            })
+            ->where('ah.user_id', $user_id)
+            ->where('ah.Year', $year)
                     // ->where('IsTaxExempted', 1)
-                    ->where('IsActive', '!=', 0)
-                    ->get();
+            ->where('IsActive', '!=', 0)
+            ->get();
 
         $subject = 'ကုန်ချောပစ္စည်းများအား ပြည်ပသို့တင်ပို့ခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
 
         $profile = Profile::where('user_id', $user_id)
-                    ->get();
+            ->get();
 
         $referenceId = ApplicationHead::select('ReferenceID')
             ->where('FirstApplyDate', '=', Carbon::now()->format('Y-m-d'))

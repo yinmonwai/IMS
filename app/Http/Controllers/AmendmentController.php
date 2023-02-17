@@ -100,7 +100,7 @@ class AmendmentController extends Controller
     {
         // dd($request);
         $profile = Profile::where('user_id', Auth::user()->id)
-                        ->first();
+            ->first();
 
         $subject = 'ကော်မရှင် ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံသူအမည် ၊ နိုင်ငံသား ၊ နေရပ်လိပ်စာပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြခြင်း';
 
@@ -250,7 +250,7 @@ class AmendmentController extends Controller
         $investorAmend = InvestorAmendment::where('applicationHead_id', $application_head->id)->first();
         $investorAmendHistory = InvestorAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)
-                    ->where('status_id', 0)->get();
+            ->where('status_id', 0)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $nationality = Nationality::orderBy('NationalityName', 'asc')->get();
 
@@ -264,7 +264,7 @@ class AmendmentController extends Controller
         $companyAmend = CompanyAmendment::where('applicationHead_id', $application_head->id)->first();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)
-                    ->where('status_id', 0)->get();
+            ->where('status_id', 0)->get();
 
         return view('amendments.permitAmendmentSendback', compact('profile', 'application_head', 'companyAmend', 'attaches'));
     }
@@ -443,7 +443,7 @@ class AmendmentController extends Controller
     {
         // dd($request);
         $profile = Profile::where('user_id', Auth::user()->id)
-                        ->first();
+            ->first();
 
         $subject = 'ကုမ္ပဏီအမည်ပြောင်းလဲခွင့်ပြုပါရန် လျှောက်ထားခြင်း';
 
@@ -581,7 +581,7 @@ class AmendmentController extends Controller
     {
         // dd($request);
         $profile = Profile::where('user_id', Auth::user()->id)
-                        ->first();
+            ->first();
 
         $subject = 'ပင်မအဖွဲ့အစည်းအမည် ၊ လိပ်စာနှင့် ဖွဲ့စည်းရာအရပ်ပြောင်းလဲခွင့်ပြုပါရန် တင်ပြခြင်း';
 
@@ -723,7 +723,7 @@ class AmendmentController extends Controller
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $country = Country::all();
         $attaches = AmendAttachment::where('applicationHead_id', $id)
-                    ->where('status_id', 0)->get();
+            ->where('status_id', 0)->get();
 
         return view('amendments.permitAmendmentSendback', compact('profile', 'application_head', 'parentComAmend', 'country', 'attaches'));
     }
@@ -752,7 +752,7 @@ class AmendmentController extends Controller
     public function storeFormofInvestmentAmend(Request $request)
     {
         $profile = Profile::where('user_id', Auth::user()->id)
-                    ->first();
+            ->first();
 
         $subject = 'ကော်မရှင်ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ ပြင်ဆင်ခြင်း';
         $rId = $this->referenceIdGenerate();
@@ -876,7 +876,7 @@ class AmendmentController extends Controller
         $investForm = InvestmentFormAmendment::where('applicationHead_id', $application_head->id)->first();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)
-                    ->where('status_id', 0)->get();
+            ->where('status_id', 0)->get();
 
         return view('amendments.permitAmendmentSendback', compact('profile', 'application_head', 'investForm', 'attaches'));
     }
@@ -1009,10 +1009,10 @@ class AmendmentController extends Controller
 
         $invPeriodStart = ProposalInvPeriod::where('user_id', Auth::user()->id)->first();
         $invPeriodEnd = ProposalInvPeriod::where('user_id', Auth::user()->id)
-                        ->latest()->first();
+            ->latest()->first();
 
         $proposalPeriod = ProposalInvPeriod::where('user_id', Auth::user()->id)
-                            ->get();
+            ->get();
         $period = '';
         $i = 0;
         $numItems = count($proposalPeriod);
@@ -1064,7 +1064,7 @@ class AmendmentController extends Controller
         ]);
 
         $invPeriod = ProposalInvPeriod::where('user_id', Auth::user()->id)
-                        ->orderBy('updated_at', 'desc')->first();
+            ->orderBy('updated_at', 'desc')->first();
 
         IncreaseInvPeriodAmendHistory::create([
             'applicationHead_id' => $application_head->id,
@@ -1197,7 +1197,7 @@ class AmendmentController extends Controller
     {
         $application_head = ApplicationHead::find($id);
         $amend = AppDetailIncreaseInvPeriod::where('applicationHead_id', $id)
-                ->where('status_id', 0)->first();
+            ->where('status_id', 0)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
 
         return view('amendments.permitAmendmentSendback', compact('application_head', 'amend', 'attaches'));
@@ -1226,18 +1226,18 @@ class AmendmentController extends Controller
         $formOfInvest = FormOfInvestment::all();
         // get original products
         $products = SpecificProduct::where('user_id', Auth::user()->id)
-                    ->where('IsActive', '!=', 0)->get();
+            ->where('IsActive', '!=', 0)->get();
         $history = ProductAmendHistory::where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->count();
+            ->where('applicationHead_id', null)
+            ->count();
         $amend = AppDetailProductAmend::where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->count();
+            ->where('applicationHead_id', null)
+            ->count();
         // check product amend is in-process state
         $application_head = ApplicationHead::where('user_id', Auth::user()->id)
-                                ->where('applicationType_id', 41)
-                                ->where('status_id', '!=', 8)
-                                ->where('status_id', '!=', 9)->count();
+            ->where('applicationType_id', 41)
+            ->where('status_id', '!=', 8)
+            ->where('status_id', '!=', 9)->count();
 
         // check if original product is already saved in product amend
         // if it's not saved ? save
@@ -1279,10 +1279,10 @@ class AmendmentController extends Controller
             }
         }
         $approvedDate = ApplicationHead::where('user_id', Auth::user()->id)
-                        ->where(function ($query) {
-                            $query->where('applicationType_id', 5)
-                                  ->orWhere('applicationType_id', 9);
-                        })->latest()->first();
+            ->where(function ($query) {
+                $query->where('applicationType_id', 5)
+                    ->orWhere('applicationType_id', 9);
+            })->latest()->first();
 
         return view('permitAmend.changeTypeofBusiness', compact('profile', 'businessTypes', 'approvedDate', 'hsCode', 'countries', 'formOfInvest', 'application_head'));
     }
@@ -1363,14 +1363,14 @@ class AmendmentController extends Controller
 
         if ($request->productChange) {
             ProductAmendHistory::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->update(['applicationHead_id' => $application_head->id]);
+                ->where('applicationHead_id', null)
+                ->update(['applicationHead_id' => $application_head->id]);
             AppDetailProductAmend::where('user_id', Auth::user()->id)
-                            ->where('applicationHead_id', null)
-                            ->update(['applicationHead_id' => $application_head->id]);
+                ->where('applicationHead_id', null)
+                ->update(['applicationHead_id' => $application_head->id]);
             AppDetailProductAmendIncreaseRaw::where('user_id', Auth::user()->id)
-                            ->where('applicationHead_id', null)
-                            ->update(['applicationHead_id' => $application_head->id]);
+                ->where('applicationHead_id', null)
+                ->update(['applicationHead_id' => $application_head->id]);
         }
         $att1 = null;
         $coverLetterFileSize = null;
@@ -1499,7 +1499,7 @@ class AmendmentController extends Controller
     {
         $application_head = ApplicationHead::find($id);
         $amend = AppDetailTypeofBusinessAmend::where('applicationHead_id', $id)
-                 ->where('status_id', 0)->first();
+            ->where('status_id', 0)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
 
         return view('amendments.permitAmendmentSendback', compact('application_head', 'amend', 'attaches'));
@@ -1531,13 +1531,13 @@ class AmendmentController extends Controller
     public function fetchProductRatio()
     {
         $products = DB::table('specific_products as ad')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'ad.proposalHsCode_id')
-                    ->leftjoin('countries', 'countries.id', 'ad.country_id')
-                    ->leftjoin('form_of_investments as f', 'f.id', 'ad.ExportType')
-                    ->select('ad.*', 'hs_codes.code as code', 'countries.CountryName', 'f.ExportTypeMM')
-                    ->where('ad.user_id', Auth::user()->id)
-                    ->where('ad.IsActive', '!=', 0)
-                    ->get();
+            ->join('hs_codes', 'hs_codes.id', '=', 'ad.proposalHsCode_id')
+            ->leftjoin('countries', 'countries.id', 'ad.country_id')
+            ->leftjoin('form_of_investments as f', 'f.id', 'ad.ExportType')
+            ->select('ad.*', 'hs_codes.code as code', 'countries.CountryName', 'f.ExportTypeMM')
+            ->where('ad.user_id', Auth::user()->id)
+            ->where('ad.IsActive', '!=', 0)
+            ->get();
         $countries = Country::all();
 
         return response()->json([
@@ -1628,8 +1628,8 @@ class AmendmentController extends Controller
         ]);
 
         ProductSaleRatioHistory::where('user_id', Auth::user()->id)
-                ->where('applicationHead_id', null)
-                ->update(['applicationHead_id' => $application_head->id]);
+            ->where('applicationHead_id', null)
+            ->update(['applicationHead_id' => $application_head->id]);
 
         $att1 = null;
         $coverLetterFileSize = null;
@@ -1808,8 +1808,8 @@ class AmendmentController extends Controller
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $capitalInfoStartDate = ForeignCapitalBroughtInfo::where('profile_id', $profile->id)
-                                ->orderBy('CapitalBroughtDateTo', 'desc')
-                                ->first();
+            ->orderBy('CapitalBroughtDateTo', 'desc')
+            ->first();
 
         return view('amendments.capital.foreignCapitalExtend', compact('profile', 'capitalInfoStartDate'));
     }
@@ -2203,14 +2203,14 @@ class AmendmentController extends Controller
     {
         $balanceAmtTotal = 0;
         ApplicationDetailMachineAmend::where('applicationHead_id', null)
-                                ->where('user_id', Auth::user()->id)->delete();
+            ->where('user_id', Auth::user()->id)->delete();
         MachineAmendHistory::where('applicationHead_id', null)
-                                ->where('user_id', Auth::user()->id)->delete();
+            ->where('user_id', Auth::user()->id)->delete();
         $machines = ApprovedProposalMachine::where('user_id', Auth::user()->id)
-                        ->where('itemType_id', 1)
-                        ->where('IsTaxExempted', 1)
-                        ->where('IsActive', '!=', 0)
-                        ->get();
+            ->where('itemType_id', 1)
+            ->where('IsTaxExempted', 1)
+            ->where('IsActive', '!=', 0)
+            ->get();
         foreach ($machines as $val) {
             $appliedQty = 0;
             $appliedAmount = 0;
@@ -2221,32 +2221,32 @@ class AmendmentController extends Controller
             $balanceQty = 0;
             $balanceAmt = 0;
             $applied = DB::table('application_detail_machines as ad')
-                    ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
-                    ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                    ->where(function ($query) {
-                        $query->where('ah.status_id', 9)
-                              ->orWhere('ah.reRegisterStatus', 1);
-                    })
-                    ->where('ad.proposal_machine_id', '=', $val->id)
-                    ->where('ad.user_id', Auth::user()->id)
-                    ->groupBy('ad.proposal_machine_id')
-                    ->get();
+                ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
+                ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('ad.proposal_machine_id', '=', $val->id)
+                ->where('ad.user_id', Auth::user()->id)
+                ->groupBy('ad.proposal_machine_id')
+                ->get();
             $isReturn = DB::table('application_detail_return_machines as ar')
-                            ->select(DB::raw('SUM(ReturnQty) AS qty, SUM(ReturnAmount) as amount'))
-                            ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
-                            ->where('ah.status_id', 9)
-                            ->where('ar.proposal_machine_id', $val->id)
-                            ->groupBy('ar.proposal_machine_id')
-                            ->get();
+                ->select(DB::raw('SUM(ReturnQty) AS qty, SUM(ReturnAmount) as amount'))
+                ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
+                ->where('ah.status_id', 9)
+                ->where('ar.proposal_machine_id', $val->id)
+                ->groupBy('ar.proposal_machine_id')
+                ->get();
             $applying = DB::table('application_detail_machines as ad')
-                        ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where('ah.status_id', '!=', 9)
-                        ->where('ah.status_id', '!=', 8)
-                        ->where('ad.proposal_machine_id', '=', $val->id)
-                        ->where('ad.user_id', Auth::user()->id)
-                        ->groupBy('ad.proposal_machine_id')
-                        ->get();
+                ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
+                ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+                ->where('ah.status_id', '!=', 9)
+                ->where('ah.status_id', '!=', 8)
+                ->where('ad.proposal_machine_id', '=', $val->id)
+                ->where('ad.user_id', Auth::user()->id)
+                ->groupBy('ad.proposal_machine_id')
+                ->get();
             if ($applied->count() != 0) {
                 $appliedQty = $applied[0]->qty;
                 $appliedAmount = $applied[0]->amount;
@@ -2300,9 +2300,9 @@ class AmendmentController extends Controller
             ]);
         }
         $amendBalanceAmt = AmendBalanceAmt::where('user_id', Auth::user()->id)
-                            ->where('applicationHead_id', null)
-                            ->where('AmendType', 2)
-                            ->delete();
+            ->where('applicationHead_id', null)
+            ->where('AmendType', 2)
+            ->delete();
         // save origin balance amount
         AmendBalanceAmt::create([
             'user_id' => Auth::user()->id,
@@ -2314,12 +2314,12 @@ class AmendmentController extends Controller
     public function fetchMachineAmendList(Request $request)
     {
         $machinesAmends = DB::table('application_detail_machine_amends as h')
-                                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'h.hsCode_id')
-                                ->select('sec_hs_code_gps.code', 'h.*')
-                                ->where('applicationHead_id', null)
-                                ->where('user_id', Auth::user()->id)
-                                ->where('IsActive', '!=', 0)
-                                ->get();
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'h.hsCode_id')
+            ->select('sec_hs_code_gps.code', 'h.*')
+            ->where('applicationHead_id', null)
+            ->where('user_id', Auth::user()->id)
+            ->where('IsActive', '!=', 0)
+            ->get();
 
         return response()->json([
             'data' => $machinesAmends,
@@ -2376,7 +2376,7 @@ class AmendmentController extends Controller
 
         if ($amendMachine->IsActive != 3) {
             $history = MachineAmendHistory::where('machine_amend_id', $request->id)
-                        ->count();
+                ->count();
             if ($history == 0) {
                 // save app detail raw amend history
                 MachineAmendHistory::create([
@@ -2441,7 +2441,7 @@ class AmendmentController extends Controller
             $amendMachine->delete();
         } else {
             $history = MachineAmendHistory::where('machine_amend_id', $request->id)
-                        ->count();
+                ->count();
             if ($history == 0) {
                 // save app detail raw amend history
                 MachineAmendHistory::create([
@@ -2489,15 +2489,15 @@ class AmendmentController extends Controller
             $subject = 'ခွင့်ပြုပြီးစက်ပစ္စည်းများ အစားထိုးတင်သွင်းခွင့်/ ပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြလာခြင်း';
         }
         $amendBalance = DB::table('application_detail_machine_amends as ad')
-                            ->select(DB::raw('SUM(BalanceAmt) as amount'))
-                            ->where('IsActive', '!=', 0)
-                            ->get();
+            ->select(DB::raw('SUM(BalanceAmt) as amount'))
+            ->where('IsActive', '!=', 0)
+            ->get();
         $amendBalanceAmt = $amendBalance[0]->amount;
 
         $originBalanceAmt = AmendBalanceAmt::where('user_id', Auth::user()->id)
-                            ->where('applicationHead_id', null)
-                            ->where('AmendType', 2) // machine amend
-                            ->first();
+            ->where('applicationHead_id', null)
+            ->where('AmendType', 2) // machine amend
+            ->first();
         $originBalanceAmt = $originBalanceAmt->OriginBalanceAmt;
 
         if (abs($amendBalanceAmt) > abs($originBalanceAmt)) {
@@ -2523,20 +2523,20 @@ class AmendmentController extends Controller
                 'FinalApplyDate' => now(),
             ]);
             AmendBalanceAmt::where('user_id', $user_id)
-                            ->where('applicationHead_id', null)
-                            ->where('AmendType', 2) //machine amend
-                            ->update([
-                                'AmendBalanceAmt' => $amendBalanceAmt,
-                                'applicationHead_id' => $application_head->id,
-                            ]);
+                ->where('applicationHead_id', null)
+                ->where('AmendType', 2) //machine amend
+                ->update([
+                    'AmendBalanceAmt' => $amendBalanceAmt,
+                    'applicationHead_id' => $application_head->id,
+                ]);
             // update head-id in amend histories table
             MachineAmendHistory::where('user_id', $user_id)
-                    ->where('applicationHead_id', null)
-                    ->update(['applicationHead_id' => $application_head->id]);
+                ->where('applicationHead_id', null)
+                ->update(['applicationHead_id' => $application_head->id]);
             // update head-id in application detail amend
             ApplicationDetailMachineAmend::where('user_id', $user_id)
-                    ->where('applicationHead_id', null)
-                    ->update(['applicationHead_id' => $application_head->id]);
+                ->where('applicationHead_id', null)
+                ->update(['applicationHead_id' => $application_head->id]);
 
             // Save approve letter and attach
             if ($request->hasfile('permit')) {
@@ -2585,15 +2585,15 @@ class AmendmentController extends Controller
         $year = $request->year;
 
         $years = ApplicationHead::where('user_id', Auth::user()->id)
-                        ->where('status_id', 9)
-                        ->where('applicationType_id', 5)
-                        ->select('Year')
-                        ->distinct('Year')
-                        ->get();
+            ->where('status_id', 9)
+            ->where('applicationType_id', 5)
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
         $yearCount = ApplicationHead::where('user_id', Auth::user()->id)
-                        ->where('status_id', 9)
-                        ->where('applicationType_id', 5)
-                        ->count();
+            ->where('status_id', 9)
+            ->where('applicationType_id', 5)
+            ->count();
 
         return view('amendments.item.applyRawAmend', compact('hsCode', 'countries', 'appType_id', 'years', 'year', 'yearCount'));
     }
@@ -2607,15 +2607,15 @@ class AmendmentController extends Controller
         $year = $request->year;
 
         $years = ApplicationHead::where('user_id', Auth::user()->id)
-                        ->where('status_id', 9)
-                        ->where('applicationType_id', 9)
-                        ->select('Year')
-                        ->distinct('Year')
-                        ->get();
+            ->where('status_id', 9)
+            ->where('applicationType_id', 9)
+            ->select('Year')
+            ->distinct('Year')
+            ->get();
         $yearCount = ApplicationHead::where('user_id', Auth::user()->id)
-                        ->where('status_id', 9)
-                        ->where('applicationType_id', 9)
-                        ->count();
+            ->where('status_id', 9)
+            ->where('applicationType_id', 9)
+            ->count();
 
         return view('amendments.item.applyRawAmend', compact('hsCode', 'countries', 'appType_id', 'years', 'year', 'yearCount'));
     }
@@ -2632,27 +2632,27 @@ class AmendmentController extends Controller
         $balanceAmtTotal = 0;
         if ($year != null) {
             $raws = DB::table('application_detail_annual_raw_form6s as am')
-                    ->join('application_heads as ah', 'ah.id', 'am.applicationHead_id')
-                    ->select('am.*', 'ah.Year', 'ah.ApprovedLetterNo')
-                    ->where('ah.applicationType_id', $appType_id)
-                    ->where(function ($query) {
-                        $query->where('ah.status_id', 9)
-                              ->orWhere('ah.reRegisterStatus', 1);
-                    })
-                    ->where('ah.user_id', Auth::user()->id)
-                    ->where('ah.Year', $year)
-                    ->where('IsActive', '!=', 0)
-                    ->get();
+                ->join('application_heads as ah', 'ah.id', 'am.applicationHead_id')
+                ->select('am.*', 'ah.Year', 'ah.ApprovedLetterNo')
+                ->where('ah.applicationType_id', $appType_id)
+                ->where(function ($query) {
+                    $query->where('ah.status_id', 9)
+                        ->orWhere('ah.reRegisterStatus', 1);
+                })
+                ->where('ah.user_id', Auth::user()->id)
+                ->where('ah.Year', $year)
+                ->where('IsActive', '!=', 0)
+                ->get();
         } else {
             $raws = ApprovedProposalRaw::where('user_id', Auth::user()->id)
-                    ->where('itemType_id', 1)
-                    ->where('IsActive', '!=', 0)->get();
+                ->where('itemType_id', 1)
+                ->where('IsActive', '!=', 0)->get();
         }
         // delete raw amend and history
         AppDetailRawAmend::where('applicationHead_id', null)
-                                ->where('user_id', Auth::user()->id)->delete();
+            ->where('user_id', Auth::user()->id)->delete();
         AppDetailRawAmendHistory::where('applicationHead_id', null)
-                                ->where('user_id', Auth::user()->id)->delete();
+            ->where('user_id', Auth::user()->id)->delete();
         foreach ($raws as $val) {
             $appliedQty = 0;
             $appliedAmount = 0;
@@ -2664,35 +2664,35 @@ class AmendmentController extends Controller
             $balanceAmt = 0;
             if ($year != null) {
                 $applied = DB::table('application_detail_raws as ad')
-                        ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where(function ($query) {
-                            $query->where('ah.status_id', 9)
-                                  ->orWhere('ah.reRegisterStatus', 1);
-                        })
-                        ->where('ah.Year', $val->Year)
-                        ->where('ad.proposal_raw_id', '=', $val->id)
-                        ->where('ad.user_id', Auth::user()->id)
-                        ->groupBy('ad.proposal_raw_id')
-                        ->get();
+                    ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
+                    ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+                    ->where(function ($query) {
+                        $query->where('ah.status_id', 9)
+                            ->orWhere('ah.reRegisterStatus', 1);
+                    })
+                    ->where('ah.Year', $val->Year)
+                    ->where('ad.proposal_raw_id', '=', $val->id)
+                    ->where('ad.user_id', Auth::user()->id)
+                    ->groupBy('ad.proposal_raw_id')
+                    ->get();
                 $isReturn = DB::table('application_detail_return_raws as ar')
-                                ->select(DB::raw('SUM(ReturnQty) AS qty, SUM(ReturnAmount) as amount'))
-                                ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
-                                ->where('ah.status_id', 9)
-                                ->where('ah.Year', $val->Year)
-                                ->where('ar.proposal_raw_id', $val->id)
-                                ->groupBy('ar.proposal_raw_id')
-                                ->get();
+                    ->select(DB::raw('SUM(ReturnQty) AS qty, SUM(ReturnAmount) as amount'))
+                    ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
+                    ->where('ah.status_id', 9)
+                    ->where('ah.Year', $val->Year)
+                    ->where('ar.proposal_raw_id', $val->id)
+                    ->groupBy('ar.proposal_raw_id')
+                    ->get();
                 $applying = DB::table('application_detail_raws as ad')
-                            ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
-                            ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                            ->where('ah.status_id', '!=', 9)
-                            ->where('ah.status_id', '!=', 8)
-                            ->where('ah.Year', $val->Year)
-                            ->where('ad.proposal_raw_id', '=', $val->id)
-                            ->where('ad.user_id', Auth::user()->id)
-                            ->groupBy('ad.proposal_raw_id')
-                            ->get();
+                    ->select(DB::raw('SUM(ImportQty) AS qty, SUM(ImportAmount) AS amount'))
+                    ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+                    ->where('ah.status_id', '!=', 9)
+                    ->where('ah.status_id', '!=', 8)
+                    ->where('ah.Year', $val->Year)
+                    ->where('ad.proposal_raw_id', '=', $val->id)
+                    ->where('ad.user_id', Auth::user()->id)
+                    ->groupBy('ad.proposal_raw_id')
+                    ->get();
                 if ($applied->count() != 0) {
                     $appliedQty = $applied[0]->qty;
                     $appliedAmount = $applied[0]->amount;
@@ -2745,9 +2745,9 @@ class AmendmentController extends Controller
             ]);
         }
         $amendBalanceAmt = AmendBalanceAmt::where('user_id', Auth::user()->id)
-                            ->where('applicationHead_id', null)
-                            ->where('AmendType', 1)
-                            ->delete();
+            ->where('applicationHead_id', null)
+            ->where('AmendType', 1)
+            ->delete();
         // save origin balance amount
         AmendBalanceAmt::create([
             'user_id' => Auth::user()->id,
@@ -2763,12 +2763,12 @@ class AmendmentController extends Controller
     public function fetchRawBalance(Request $request)
     {
         $rawAmends = DB::table('app_detail_raw_amends as h')
-                                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'h.hsCode_id')
-                                ->select('sec_hs_code_gps.code', 'h.*')
-                                ->where('applicationHead_id', null)
-                                ->where('user_id', Auth::user()->id)
-                                ->where('IsActive', '!=', 0)
-                                ->get();
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'h.hsCode_id')
+            ->select('sec_hs_code_gps.code', 'h.*')
+            ->where('applicationHead_id', null)
+            ->where('user_id', Auth::user()->id)
+            ->where('IsActive', '!=', 0)
+            ->get();
 
         return response()->json([
             'data' => $rawAmends,
@@ -2823,7 +2823,7 @@ class AmendmentController extends Controller
 
         if ($amendRaw->IsActive != 3) {
             $history = AppDetailRawAmendHistory::where('raw_amend_id', $request->id)
-                        ->count();
+                ->count();
             if ($history == 0) {
                 // save app detail raw amend history
                 AppDetailRawAmendHistory::create([
@@ -2887,7 +2887,7 @@ class AmendmentController extends Controller
             $amendRaw->delete();
         } else {
             $history = AppDetailRawAmendHistory::where('raw_amend_id', $request->id)
-                        ->count();
+                ->count();
             if ($history == 0) {
                 // save app detail raw amend history
                 AppDetailRawAmendHistory::create([
@@ -2941,15 +2941,15 @@ class AmendmentController extends Controller
             $subject = 'မူလအဆိုပြုချက်ပါ ကုန်ကြမ်းစာရင်းအား ပြင်ဆင်၊ဖြည့်စွက်ခွင့်ပြုပါရန် တင်ပြလာခြင်း';
         }
         $amendBalance = DB::table('app_detail_raw_amends as ad')
-                            ->select(DB::raw('SUM(BalanceAmt) as amount'))
-                            ->where('IsActive', '!=', 0)
-                            ->get();
+            ->select(DB::raw('SUM(BalanceAmt) as amount'))
+            ->where('IsActive', '!=', 0)
+            ->get();
         $amendBalanceAmt = $amendBalance[0]->amount;
 
         $originBalanceAmt = AmendBalanceAmt::where('user_id', Auth::user()->id)
-                            ->where('applicationHead_id', null)
-                            ->where('AmendType', 1)
-                            ->first();
+            ->where('applicationHead_id', null)
+            ->where('AmendType', 1)
+            ->first();
         $originBalanceAmt = $originBalanceAmt->OriginBalanceAmt;
 
         if (abs($amendBalanceAmt) > abs($originBalanceAmt)) {
@@ -2976,20 +2976,20 @@ class AmendmentController extends Controller
                 'FinalApplyDate' => now(),
             ]);
             AmendBalanceAmt::where('user_id', $user_id)
-                            ->where('applicationHead_id', null)
-                            ->where('AmendType', 1)
-                            ->update([
-                                'AmendBalanceAmt' => $amendBalanceAmt,
-                                'applicationHead_id' => $application_head->id,
-                            ]);
+                ->where('applicationHead_id', null)
+                ->where('AmendType', 1)
+                ->update([
+                    'AmendBalanceAmt' => $amendBalanceAmt,
+                    'applicationHead_id' => $application_head->id,
+                ]);
             // update head-id in amend histories table
             AppDetailRawAmendHistory::where('user_id', $user_id)
-                    ->where('applicationHead_id', null)
-                    ->update(['applicationHead_id' => $application_head->id]);
+                ->where('applicationHead_id', null)
+                ->update(['applicationHead_id' => $application_head->id]);
             // update head-id in application detail amend
             AppDetailRawAmend::where('user_id', $user_id)
-                    ->where('applicationHead_id', null)
-                    ->update(['applicationHead_id' => $application_head->id]);
+                ->where('applicationHead_id', null)
+                ->update(['applicationHead_id' => $application_head->id]);
 
             // Save approve letter and attach
             if ($request->hasfile('permit')) {
@@ -3214,8 +3214,8 @@ class AmendmentController extends Controller
     {
         $lands = ProposalLand::where('user_id', Auth::user()->id)->get();
         $isApplyingOldCase = ApplicationHead::where('user_id', Auth::user()->id)
-                            ->where('applicationType_id', 31)
-                            ->where('status_id', '!=', 9)->count();
+            ->where('applicationType_id', 31)
+            ->where('status_id', '!=', 9)->count();
 
         //$profile = Profile::where('user_id', Auth::user()->id)->get();
         $region = Region::all();
@@ -3226,8 +3226,8 @@ class AmendmentController extends Controller
         $currencies = Currency::all();
 
         $invAmends = ChangeLocationofInvAmendHistory::where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->count();
+            ->where('applicationHead_id', null)
+            ->count();
 
         // store all histories only one time on click form if it does not have previous old form (အရင်လျှောက်ထားတဲ့ case approve ကျမှ ထည့်မယ်)
         if ($invAmends == 0 && $isApplyingOldCase == 0) {
@@ -3281,8 +3281,8 @@ class AmendmentController extends Controller
 
         // store permit only one time on click form
         $oldPermitLand = PermitLandOld::where('user_id', Auth::user()->id)
-                            ->where('applicationHead_id', null)
-                            ->count();
+            ->where('applicationHead_id', null)
+            ->count();
         $permitLand = PermitLand::where('user_id', Auth::user()->id)->first();
 
         if ($oldPermitLand == 0) {
@@ -3358,10 +3358,10 @@ class AmendmentController extends Controller
             ]);
 
             ChangeBuildingofLocation::where('user_id', Auth::user()->id)
-                                ->where('land_id', null)
-                                ->update([
-                                    'land_id' => $land->id,
-                                ]);
+                ->where('land_id', null)
+                ->update([
+                    'land_id' => $land->id,
+                ]);
 
             return response()->json([
                 'status' => 200,
@@ -3373,13 +3373,13 @@ class AmendmentController extends Controller
     public function fetchLandFormInfo()
     {
         $oldLands = ChangeLocationofInvAmendHistory::where('status_id', '!=', 0)
-                    ->where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->get();
+            ->where('user_id', Auth::user()->id)
+            ->where('applicationHead_id', null)
+            ->get();
 
         $newLands = AppDetailChangeLocationofInv::where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->get();
+            ->where('applicationHead_id', null)
+            ->get();
 
         return response()->json([
             'oldLands' => $oldLands,
@@ -3458,7 +3458,7 @@ class AmendmentController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $buildingInfo = new ChangeBuildingofLocation();
+            $buildingInfo = new ChangeBuildingofLocation;
             $buildingInfo->user_id = Auth::user()->id;
             $buildingInfo->qty = $request->qty;
             $buildingInfo->unit = $request->unit;
@@ -3476,8 +3476,8 @@ class AmendmentController extends Controller
     public function fetchBuildingAmend()
     {
         $buildingInfo = ChangeBuildingofLocation::where('user_id', Auth::user()->id)
-                        ->where('land_id', null)
-                        ->get();
+            ->where('land_id', null)
+            ->get();
 
         return response()->json([
             'buildingInfo' => $buildingInfo,
@@ -3543,19 +3543,19 @@ class AmendmentController extends Controller
         ]);
 
         ChangeBuildingofLocation::where('applicationHead_id', null)
-                ->where('user_id', Auth::user()->id)
-                ->update(['applicationHead_id' => $application_head->id]);
+            ->where('user_id', Auth::user()->id)
+            ->update(['applicationHead_id' => $application_head->id]);
 
         ChangeLocationofInvAmendHistory::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->update(['applicationHead_id' => $application_head->id]);
+            ->where('applicationHead_id', null)
+            ->update(['applicationHead_id' => $application_head->id]);
 
         AppDetailChangeLocationofInv::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->update(['applicationHead_id' => $application_head->id]);
+            ->where('applicationHead_id', null)
+            ->update(['applicationHead_id' => $application_head->id]);
         PermitLandOld::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->update(['applicationHead_id' => $application_head->id]);
+            ->where('applicationHead_id', null)
+            ->update(['applicationHead_id' => $application_head->id]);
 
         PermitLandNew::create([
             'applicationHead_id' => $application_head->id,
@@ -3676,19 +3676,19 @@ class AmendmentController extends Controller
 
         // get original products
         $products = SpecificProduct::where('user_id', Auth::user()->id)
-                    ->where('IsActive', '!=', 0)->get();
+            ->where('IsActive', '!=', 0)->get();
 
         $history = ProductAmendHistory::where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->count();
+            ->where('applicationHead_id', null)
+            ->count();
         $amend = AppDetailProductAmend::where('user_id', Auth::user()->id)
-                    ->where('applicationHead_id', null)
-                    ->count();
+            ->where('applicationHead_id', null)
+            ->count();
         // check product amend is in-process state
         $application_head = ApplicationHead::where('user_id', Auth::user()->id)
-                                ->where('applicationType_id', 41)
-                                ->where('status_id', '!=', 8)
-                                ->where('status_id', '!=', 9)->count();
+            ->where('applicationType_id', 41)
+            ->where('status_id', '!=', 8)
+            ->where('status_id', '!=', 9)->count();
 
         // check if original product is already saved in product amend
         // if it's not saved ? save
@@ -3730,10 +3730,10 @@ class AmendmentController extends Controller
             }
         }
         $approvedDate = ApplicationHead::where('user_id', Auth::user()->id)
-                        ->where(function ($query) {
-                            $query->where('applicationType_id', 5)
-                                  ->orWhere('applicationType_id', 9);
-                        })->latest()->first();
+            ->where(function ($query) {
+                $query->where('applicationType_id', 5)
+                    ->orWhere('applicationType_id', 9);
+            })->latest()->first();
 
         return view('amendments.item.amendProduct', compact('hsCode', 'application_head', 'countries', 'formOfInvest', 'approvedDate'));
     }
@@ -3741,14 +3741,14 @@ class AmendmentController extends Controller
     public function fetchProductAmend()
     {
         $products = DB::table('app_detail_product_amends as ad')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'ad.proposalHsCode_id')
-                    ->leftjoin('countries', 'countries.id', 'ad.country_id')
-                    ->leftjoin('form_of_investments as f', 'f.id', 'ad.ExportType')
-                    ->select('ad.*', 'hs_codes.code as code', 'countries.CountryName', 'f.ExportTypeMM')
-                    ->where('ad.user_id', Auth::user()->id)
-                    ->where('ad.IsActive', '!=', 0)
-                    ->where('applicationHead_id', null)
-                    ->get();
+            ->join('hs_codes', 'hs_codes.id', '=', 'ad.proposalHsCode_id')
+            ->leftjoin('countries', 'countries.id', 'ad.country_id')
+            ->leftjoin('form_of_investments as f', 'f.id', 'ad.ExportType')
+            ->select('ad.*', 'hs_codes.code as code', 'countries.CountryName', 'f.ExportTypeMM')
+            ->where('ad.user_id', Auth::user()->id)
+            ->where('ad.IsActive', '!=', 0)
+            ->where('applicationHead_id', null)
+            ->get();
         $countries = Country::all();
 
         return response()->json([
@@ -3913,12 +3913,12 @@ class AmendmentController extends Controller
     public function fetchIncreaseRaw()
     {
         $increaseRaws = DB::table('app_detail_product_amend_increase_raws as ad')
-                        ->join('countries', 'countries.id', 'ad.country_id')
-                        ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', 'ad.hsCode_id')
-                        ->where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->select('ad.*', 'countries.CountryName', 'sec_hs_code_gps.code')
-                        ->get();
+            ->join('countries', 'countries.id', 'ad.country_id')
+            ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', 'ad.hsCode_id')
+            ->where('user_id', Auth::user()->id)
+            ->where('applicationHead_id', null)
+            ->select('ad.*', 'countries.CountryName', 'sec_hs_code_gps.code')
+            ->get();
 
         return response()->json([
             'data' => $increaseRaws,
@@ -4043,14 +4043,14 @@ class AmendmentController extends Controller
             'reason' => $request->reason,
         ]);
         ProductAmendHistory::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->update(['applicationHead_id' => $application_head->id]);
+            ->where('applicationHead_id', null)
+            ->update(['applicationHead_id' => $application_head->id]);
         AppDetailProductAmend::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->update(['applicationHead_id' => $application_head->id]);
+            ->where('applicationHead_id', null)
+            ->update(['applicationHead_id' => $application_head->id]);
         AppDetailProductAmendIncreaseRaw::where('user_id', Auth::user()->id)
-                        ->where('applicationHead_id', null)
-                        ->update(['applicationHead_id' => $application_head->id]);
+            ->where('applicationHead_id', null)
+            ->update(['applicationHead_id' => $application_head->id]);
         AskQuestion::create([
             'applicationHead_id' => $application_head->id,
             'user_id' => Auth::user()->id,

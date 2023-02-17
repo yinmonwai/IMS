@@ -23,7 +23,7 @@ class LabourIncreaseOpeningController extends Controller
         $position = Position::All();
         $labourType = LabourType::All();
         $labourIncreaseOpening = LabourIncreaseOpening::where('finish', 'no')
-                                ->where('profile_id', $profile->id)->get();
+            ->where('profile_id', $profile->id)->get();
 
         return view('labour.increaseOpeningEmployee', compact('position', 'labourType', 'labourIncreaseOpening'));
     }
@@ -81,7 +81,7 @@ class LabourIncreaseOpeningController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $labourIncreaseOpening = LabourIncreaseOpening::where('finish', 'no')
-                                ->where('profile_id', $profile->id)->get();
+            ->where('profile_id', $profile->id)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $position = Position::All();
         $labourType = LabourType::All();
@@ -149,8 +149,8 @@ class LabourIncreaseOpeningController extends Controller
 
         // dd($user_id);
         LabourIncreaseOpening::where('profile_id', $profile->id)
-                                ->where('finish', 'no')
-                                ->update(['finish' => 'yes']);
+            ->where('finish', 'no')
+            ->update(['finish' => 'yes']);
         Alert::success('Congrats', 'You\'ve Successfully Save .');
 
         return redirect()->back();

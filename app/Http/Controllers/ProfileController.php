@@ -700,7 +700,9 @@ class ProfileController extends Controller
     public function saveOtherAttachments($name, $att, $fileSize, $group, $request, $profile)
     {
         foreach (request($name, []) as $key => $value) {
-            if (! isset($value['desc']) || ! isset($value['attach'])) continue;
+            if (! isset($value['desc']) || ! isset($value['attach'])) {
+                continue;
+            }
             $additional_attachment = ProfileAdditionalAttachment::where('description', $value['desc'])
                 ->where('profile_id', $profile->id)->first();
             $attach = $value['attach'];
@@ -1135,7 +1137,6 @@ class ProfileController extends Controller
             'message' => 'Shareholder Added Already',
             'date' => $request->shareCompanyRegDate,
         ]);
-
     }
 
     public function fetchShareholder()

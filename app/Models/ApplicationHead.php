@@ -115,33 +115,33 @@ class ApplicationHead extends Model
     public function scopeLabourincrease($query, $headId, $labourType_id)
     {
         return $query->join('application_detail_labour_increases as appIncrese', 'application_heads.id', '=', 'appIncrese.applicationHead_id')
-                            ->where('application_heads.id', $headId)
-                            ->groupBy('appIncrese.labourType_id')
-                            ->where('appIncrese.labourType_id', $labourType_id)
-                            ->sum('appIncrese.quantity');
+            ->where('application_heads.id', $headId)
+            ->groupBy('appIncrese.labourType_id')
+            ->where('appIncrese.labourType_id', $labourType_id)
+            ->sum('appIncrese.quantity');
     }
 
     //previous labour increase
     public function scopePreviouslabourincrease($query, $headId, $user_id, $labourType_id)
     {
         return $query->join('application_detail_labour_increases as appIncrese', 'application_heads.id', '=', 'appIncrese.applicationHead_id')
-                        ->where('application_heads.id', '<', $headId)
-                        ->where('application_heads.user_id', $user_id)
-                        ->where('appIncrese.labourType_id', $labourType_id)
-                        ->where('application_heads.status_id', 9)
-                        ->groupBy('appIncrese.labourType_id')
-                        ->sum('appIncrese.quantity');
+            ->where('application_heads.id', '<', $headId)
+            ->where('application_heads.user_id', $user_id)
+            ->where('appIncrese.labourType_id', $labourType_id)
+            ->where('application_heads.status_id', 9)
+            ->groupBy('appIncrese.labourType_id')
+            ->sum('appIncrese.quantity');
     }
 
     //individual local and foreign labour
     public function scopeIndividualLabour($query, $headId, $labourType_id)
     {
         return $query->join('application_detail_labour_increases as ai', 'ai.applicationHead_id', 'application_heads.id')
-                    ->join('positions as p', 'p.id', 'ai.position_id')
-                    ->join('labour_types as lt', 'lt.id', 'ai.labourType_id')
-                    ->select('ai.*', 'p.PositionName', 'lt.name')
-                    ->where('ai.applicationHead_id', $headId)
-                    ->where('labourType_id', $labourType_id)
-                    ->get();
+            ->join('positions as p', 'p.id', 'ai.position_id')
+            ->join('labour_types as lt', 'lt.id', 'ai.labourType_id')
+            ->select('ai.*', 'p.PositionName', 'lt.name')
+            ->where('ai.applicationHead_id', $headId)
+            ->where('labourType_id', $labourType_id)
+            ->get();
     }
 }

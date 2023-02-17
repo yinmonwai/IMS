@@ -11,11 +11,13 @@ class AppDetailReinvestmentAmount extends Model
 
     protected $fillable = ['applicationHead_id', 'user_id', 'BudgetYear', 'ReinvestBudgetYear', 'FromDate', 'ToDate', 'Profit', 'ApprovedYear', 'ApprovedYearFrom', 'ApprovedYearTo', 'TaxIncentiveYear', 'TaxYearFrom', 'TaxYearTo', 'TaxIncentiveProfit', 'ReinvestCurrency', 'TaxCurrency', 'reinvest_tax_exempt'];
 
-    function reinvestCur() {
+    public function reinvestCur()
+    {
         return $this->belongsTo(Currency::class, 'ReinvestCurrency');
     }
 
-    function taxCur() {
+    public function taxCur()
+    {
         return $this->belongsTo(Currency::class, 'TaxCurrency');
     }
 }

@@ -10,7 +10,6 @@ use App\Models\ApplicationType;
 use App\Models\ApprovedProposalMachine;
 use App\Models\ApprovedProposalRaw;
 use App\Models\Country;
-use App\Models\ExportCountry;
 use App\Models\HsCode;
 use App\Models\LabourIncreaseOpening;
 use App\Models\Position;
@@ -385,7 +384,7 @@ class ProposalController extends Controller
             'qty' => 'required',
             'country_id' => $machine->itemType_id === 2 ? '' : 'required',
         ];
-        if ($request->currency_id == "2") {
+        if ($request->currency_id == '2') {
             $rules['exchangeRate'] = 'required';
         }
         $validator = Validator::make($request->all(), [...$rules]);
@@ -519,7 +518,7 @@ class ProposalController extends Controller
             'qty' => 'required',
             'country_id' => 2 == $request->tableNo ? '' : 'required',
         ];
-        if ($request->currency_id == "2") {
+        if ($request->currency_id == '2') {
             $rules['exchangeRate'] = 'required';
         }
         $validator = Validator::make($request->all(), [...$rules]);
@@ -804,12 +803,10 @@ class ProposalController extends Controller
         if ($product->product_type == 'product_foreign' || $product->product_type == 'product_local') {
             $rules['proposalHsCode_id'] = 'required';
             $rules['Brand'] = 'required';
-        } else if ($product->product_type == 'service_foreign' || $product->product_type == 'service_local') {
+        } elseif ($product->product_type == 'service_foreign' || $product->product_type == 'service_local') {
         }
 
         $request->validate($rules);
-
-
 
         $product->update([
             'type' => $request->type,

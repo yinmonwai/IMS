@@ -169,73 +169,73 @@ class AdminController extends Controller
         // dd($newcase);
         } else {
             $newcase = DB::table('application_types')
-                     ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                     ->where('application_heads.status_id', 1)
-                     ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+                ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', 1)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
             $inprocess = DB::table('application_types')
-                     ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                     ->where('application_heads.status_id', 3)
-                     ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+                ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', 3)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
             $approve = DB::table('application_types')
-                     ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                     ->where('application_heads.status_id', 9)
-                     ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+                ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', 9)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
             $reject = DB::table('application_types')
-                     ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                     ->where('application_heads.status_id', 8)
-                     ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+                ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', 8)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
         }
         $labourNewCase = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 1)
-                 ->where('application_types.section_id', 2)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 1)
+            ->where('application_types.section_id', 2)->count();
         $labourInprocess = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', '<>', 8)
-                 ->where('application_heads.status_id', '<>', 9)
-                 ->where('application_types.section_id', 2)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', '<>', 8)
+            ->where('application_heads.status_id', '<>', 9)
+            ->where('application_types.section_id', 2)->count();
         $labourApprove = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 9)
-                 ->where('application_types.section_id', 2)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 9)
+            ->where('application_types.section_id', 2)->count();
         $labourReject = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 8)
-                 ->where('application_types.section_id', 2)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 8)
+            ->where('application_types.section_id', 2)->count();
         $itemNewCase = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 1)
-                 ->where('application_types.section_id', 3)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 1)
+            ->where('application_types.section_id', 3)->count();
         $itemInprocess = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', '<>', 8)
-                 ->where('application_heads.status_id', '<>', 9)
-                 ->where('application_types.section_id', 3)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', '<>', 8)
+            ->where('application_heads.status_id', '<>', 9)
+            ->where('application_types.section_id', 3)->count();
         $itemApprove = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 9)
-                 ->where('application_types.section_id', 3)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 9)
+            ->where('application_types.section_id', 3)->count();
         $itemReject = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 8)
-                 ->where('application_types.section_id', 3)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 8)
+            ->where('application_types.section_id', 3)->count();
         $financeNewCase = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 1)
-                 ->where('application_types.section_id', 4)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 1)
+            ->where('application_types.section_id', 4)->count();
         $financeInprocess = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', '<>', 8)
-                 ->where('application_heads.status_id', '<>', 9)
-                 ->where('application_types.section_id', 4)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', '<>', 8)
+            ->where('application_heads.status_id', '<>', 9)
+            ->where('application_types.section_id', 4)->count();
         $financeApprove = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 9)
-                 ->where('application_types.section_id', 4)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 9)
+            ->where('application_types.section_id', 4)->count();
         $financeReject = DB::table('application_types')
-                 ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
-                 ->where('application_heads.status_id', 8)
-                 ->where('application_types.section_id', 4)->count();
+            ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->where('application_heads.status_id', 8)
+            ->where('application_types.section_id', 4)->count();
 
         return view('admin.dashboard', compact('newcase', 'inprocess', 'approve', 'reject', 'labourInprocess', 'labourApprove', 'labourReject', 'itemInprocess', 'itemApprove', 'itemReject', 'financeInprocess', 'financeApprove', 'financeReject', 'labourNewCase', 'itemNewCase', 'financeNewCase'));
     }
@@ -251,13 +251,13 @@ class AdminController extends Controller
             //dd(Auth::user()->rank->IsCaseAssignmentOfficer);
             if (Auth::user()->rank->IsCaseAssignmentOfficer == 1) {
                 $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name')
-                            ->where('application_heads.status_id', 1)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                    ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                    ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                    ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                    ->join('status', 'application_heads.status_id', '=', 'status.id')
+                    ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name')
+                    ->where('application_heads.status_id', 1)
+                    ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
                 // AD, DD, SO, DSO with section
                 if (! Auth::user()->sections->isEmpty()) {
@@ -265,7 +265,7 @@ class AdminController extends Controller
                 }
 
                 $application_heads = $heads->orderBy('created_at', 'desc')
-                            ->paginate(20);
+                    ->paginate(20);
             }
             // dd($application_heads);
             return view('admin.showApplication', compact('application_heads', 'id'));
@@ -274,16 +274,16 @@ class AdminController extends Controller
         // inbox
         elseif ($id == 1) {
             $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.status_id', '=', 2)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-                            ->where('application_heads.caseOfficer_id', '=', $admin_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 2)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where('application_heads.caseOfficer_id', '=', $admin_id);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -291,26 +291,26 @@ class AdminController extends Controller
             }
 
             $app_head_assign = $heads->orderBy('created_at', 'desc')
-                            ->paginate(20);
+                ->paginate(20);
             //dd($app_head_assign);
 
             $heads = DB::table('remarks')
-                                ->join('application_heads', 'remarks.applicationHead_id', '=', 'application_heads.id')
-                                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                                ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                                ->join('status', 'application_heads.status_id', '=', 'status.id')
-                                ->join('admins as a1', 'a1.id', '=', 'remarks.fromAdmin_id')
-                                ->join('admins as a2', 'application_heads.caseOfficer_id', '=', 'a2.id')
-                                ->join('admins as a3', 'application_heads.caseAssignOfficer_id', '=', 'a3.id')
-                                ->select('remarks.*', 'a1.UserName', 'a2.UserName as caseofficer', 'a3.UserName as caseAssignOfficer', 'profiles.CompanyName', 'application_heads.ReferenceID', 'application_heads.FirstApplyDate', 'status.name', 'application_heads.subject', 'sections.SectionName', 'application_heads.id', 'application_heads.applicationType_id')
-                                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-                                ->where([
-                                    ['remarks.toAdmin_id', '=', $admin_id],
-                                    ['application_heads.status_id', '>=', 3],
-                                    ['application_heads.status_id', '<=', 6],
-                                    ['remarks.SubmittedStatus', '0'],
-                                ]);
+                ->join('application_heads', 'remarks.applicationHead_id', '=', 'application_heads.id')
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'a1.id', '=', 'remarks.fromAdmin_id')
+                ->join('admins as a2', 'application_heads.caseOfficer_id', '=', 'a2.id')
+                ->join('admins as a3', 'application_heads.caseAssignOfficer_id', '=', 'a3.id')
+                ->select('remarks.*', 'a1.UserName', 'a2.UserName as caseofficer', 'a3.UserName as caseAssignOfficer', 'profiles.CompanyName', 'application_heads.ReferenceID', 'application_heads.FirstApplyDate', 'status.name', 'application_heads.subject', 'sections.SectionName', 'application_heads.id', 'application_heads.applicationType_id')
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where([
+                    ['remarks.toAdmin_id', '=', $admin_id],
+                    ['application_heads.status_id', '>=', 3],
+                    ['application_heads.status_id', '<=', 6],
+                    ['remarks.SubmittedStatus', '0'],
+                ]);
             // SELECT * FROM `application_heads` AS h JOIN ( select r.* from remarks as r where r.toAdmin_id = 2 and r.id in (SELECT max(id) FROM remarks GROUP BY applicationHead_id )) AS x ON h.id = x.applicationHead_id;
 
             // AD, DD, SO, DSO with section
@@ -319,20 +319,20 @@ class AdminController extends Controller
             }
 
             $app_head_inprocess = $heads->orderBy('created_at', 'desc')
-                            ->paginate(20);
+                ->paginate(20);
             //dd($app_head_inprocess);
 
             $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.status_id', '=', 10)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-                            ->where('application_heads.caseOfficer_id', '=', $admin_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 10)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where('application_heads.caseOfficer_id', '=', $admin_id);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -340,7 +340,7 @@ class AdminController extends Controller
             }
 
             $app_head_reapply = $heads->orderBy('created_at', 'desc')
-                            ->paginate(20);
+                ->paginate(20);
 
             return view('admin.showApplication', compact('app_head_assign', 'app_head_inprocess', 'app_head_reapply', 'id'));
         }
@@ -348,20 +348,20 @@ class AdminController extends Controller
         // outbox
         elseif ($id == 3) {
             $heads = DB::table('application_heads')
-                            ->join('remarks', 'application_heads.id', '=', 'remarks.applicationHead_id')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'status.name', 'sections.SectionName', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-                            ->where([
-                                ['remarks.fromAdmin_id', '=', $admin_id],
-                                ['application_heads.status_id', '>=', 3],
-                                ['application_heads.status_id', '<=', 5],
-                            ]);
+                ->join('remarks', 'application_heads.id', '=', 'remarks.applicationHead_id')
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'status.name', 'sections.SectionName', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where([
+                    ['remarks.fromAdmin_id', '=', $admin_id],
+                    ['application_heads.status_id', '>=', 3],
+                    ['application_heads.status_id', '<=', 5],
+                ]);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -369,8 +369,8 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->distinct()
-                                ->orderby('created_at', 'desc')
-                                ->paginate(20);
+                ->orderby('created_at', 'desc')
+                ->paginate(20);
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -378,15 +378,15 @@ class AdminController extends Controller
         // inprocess
         elseif ($id == 4) {
             $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.status_id', '=', 3)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 3)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -394,7 +394,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                                ->paginate(20);
+                ->paginate(20);
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -402,15 +402,15 @@ class AdminController extends Controller
         // rejected
         elseif ($id == 5) {
             $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.status_id', '=', 8)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 8)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -418,7 +418,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                                ->paginate(20);
+                ->paginate(20);
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -426,15 +426,15 @@ class AdminController extends Controller
         // approved
         elseif ($id == 6) {
             $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.status_id', '=', 9)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 9)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -442,7 +442,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                                ->paginate(20);
+                ->paginate(20);
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -452,15 +452,15 @@ class AdminController extends Controller
             //dd($app_head_assign);
 
             $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.status_id', '=', 7)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 7)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -468,7 +468,7 @@ class AdminController extends Controller
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                                ->paginate(20);
+                ->paginate(20);
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
@@ -476,23 +476,23 @@ class AdminController extends Controller
         //payment
         elseif ($id == 8) {
             $heads = DB::table('application_heads')
-            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-            ->join('status', 'application_heads.status_id', '=', 'status.id')
-            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-            ->where('application_heads.status_id', '=', 11)
-            ->orWhere('application_heads.status_id', '=', 12)
-            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 11)
+                ->orWhere('application_heads.status_id', '=', 12)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
             if (! Auth::user()->sections->isEmpty()) {
                 $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
             }
 
             $application_heads = $heads->orderBy('created_at', 'desc')
-                                ->paginate(20);
+                ->paginate(20);
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         } elseif ($id == 9) {
@@ -500,11 +500,11 @@ class AdminController extends Controller
                 $profile = Profile::where('status', 1)->orderBy('created_at', 'desc')->get();
             } else {
                 $remark = Profile::join('profile_remarks', 'profile_remarks.profile_id', '=', 'profiles.id')
-                ->select('profiles.id')
-                ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
+                    ->select('profiles.id')
+                    ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
                 $profile = Profile::whereNotIn('id', $remark)
-                                ->orderBy('created_at', 'desc')
-                                ->where('status', 1)->get();
+                    ->orderBy('created_at', 'desc')
+                    ->where('status', 1)->get();
             }
 
             return view('admin.profileList', compact('profile'));
@@ -513,16 +513,16 @@ class AdminController extends Controller
         // assign
         elseif ($id == 2) {
             $heads = DB::table('application_heads')
-                            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-                            ->join('sections', 'application_types.section_id', '=', 'sections.id')
-                            ->join('status', 'application_heads.status_id', '=', 'status.id')
-                            ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-                            ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-                            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-                            ->where('application_heads.status_id', '=', 2)
-                            ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-                            ->where('application_heads.caseOfficer_id', '=', $admin_id);
+                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->join('sections', 'application_types.section_id', '=', 'sections.id')
+                ->join('status', 'application_heads.status_id', '=', 'status.id')
+                ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+                ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+                ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+                ->where('application_heads.status_id', '=', 2)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where('application_heads.caseOfficer_id', '=', $admin_id);
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
@@ -530,7 +530,7 @@ class AdminController extends Controller
             }
 
             $app_head_assign = $heads->orderBy('created_at', 'desc')
-                            ->paginate(20);
+                ->paginate(20);
             //dd($app_head_assign);
             return view('admin.showApplication', compact('app_head_assign', 'id'));
         }
@@ -574,32 +574,32 @@ class AdminController extends Controller
         $ownerTypes = OwnerType::all();
         $reinvests = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)->get();
         $machineTaxExempts = ApprovedProposalMachine::where('user_id', $profile->user_id)
-                            ->where('itemType_id', 1)
-                            ->where('IsTaxExempted', 1)
-                            ->get();
+            ->where('itemType_id', 1)
+            ->where('IsTaxExempted', 1)
+            ->get();
         $machineTax = ApprovedProposalMachine::where('user_id', $profile->user_id)
-                            ->where('itemType_id', 1)
-                            ->where('IsTaxExempted', 0)
-                            ->get();
+            ->where('itemType_id', 1)
+            ->where('IsTaxExempted', 0)
+            ->get();
         $localMachines = ApprovedProposalMachine::where('user_id', $profile->user_id)
-                            ->where('itemType_id', 2)
-                            ->get();
+            ->where('itemType_id', 2)
+            ->get();
         $foreignRaws = ApprovedProposalRaw::where('user_id', $profile->user_id)
-                            ->where('itemType_id', 1)
-                            ->get();
+            ->where('itemType_id', 1)
+            ->get();
         $localRaws = ApprovedProposalRaw::where('user_id', $profile->user_id)
-                            ->where('itemType_id', 2)
-                            ->get();
+            ->where('itemType_id', 2)
+            ->get();
         $products = SpecificProduct::where('user_id', $profile->user_id)->get();
         $yearlyProducts = YearlyProduct::all();
         $appointedEmployee = AppointedLabourOpening::where('profile_id', $profile->id)->where('finish', 'no')->get();
 
         $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-                                                                ->where('group', 'license')->get();
+            ->where('group', 'license')->get();
         $additional_contract_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-                                                                ->where('group', 'contract')->get();
+            ->where('group', 'contract')->get();
         $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-                                                                ->where('group', 'other')->get();
+            ->where('group', 'other')->get();
         $product_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_foreign')->orderBy('type')->get();
         $product_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_local')->orderBy('type')->get();
         $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->orderBy('type')->get();
@@ -642,11 +642,11 @@ class AdminController extends Controller
     public function companyProfileApprove($id)
     {
         $profile = Profile::where('id', $id)
-                ->update([
-                    'status' => 2,
-                    'approved_by' => Auth::user()->id,
-                    'remark' => null,
-                ]);
+            ->update([
+                'status' => 2,
+                'approved_by' => Auth::user()->id,
+                'remark' => null,
+            ]);
 
         return redirect()->route('showApplication', ['id' => 9]);
     }
@@ -654,10 +654,10 @@ class AdminController extends Controller
     public function companyProfileSendback(Request $request, $id)
     {
         $profile = Profile::where('id', $id)
-                ->update([
-                    'status' => 0,
-                    'remark' => $request->remark,
-                ]);
+            ->update([
+                'status' => 0,
+                'remark' => $request->remark,
+            ]);
 
         $profileRemark = ProfileRemark::where('profile_id', $id);
         $remark = $profileRemark->get();
@@ -716,16 +716,16 @@ class AdminController extends Controller
 
         //application_heads and  application_detail_labours
         $detailLabour = DB::table('application_heads as appHead')
-                            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
-                            ->select(DB::raw('count(*) as qty'))
-                            ->where('appHead.user_id', $application_head->user_id)
-                            ->where('appHead.status_id', 9)
-                            ->where('appLabour.ResignStatus', 'no')
-                            ->first();
+            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+            ->select(DB::raw('count(*) as qty'))
+            ->where('appHead.user_id', $application_head->user_id)
+            ->where('appHead.status_id', 9)
+            ->where('appLabour.ResignStatus', 'no')
+            ->first();
 
         $appointedLabour = AppointedLabourOpening::where('user_id', $application_head->user_id)
-                        ->where('finish', 'no')
-                        ->where('ResignStatus', 'no')->count();
+            ->where('finish', 'no')
+            ->where('ResignStatus', 'no')->count();
 
         $finishLabour = 0;
         if ($detailLabour || $appointedLabour) {
@@ -770,7 +770,7 @@ class AdminController extends Controller
             ->get();
 
         $proposalLocalAppointed = ProposalEmployee::where('profile_id', $application_head->profile_id)
-                                            ->where('labourType_id', 2)->get();
+            ->where('labourType_id', 2)->get();
         // dd($proposalLocalAppointed);
 
         $micInfo = MICInformation::first();
@@ -792,9 +792,9 @@ class AdminController extends Controller
     public function toName(Request $request)
     {
         $toname = DB::table('admins')
-                ->join('ranks', 'admins.rank_id', '=', 'ranks.id')
-                ->select('admins.*', 'ranks.RankName', 'ranks.RankNameMM')
-                ->where('admins.id', $request->get('id'))->get();
+            ->join('ranks', 'admins.rank_id', '=', 'ranks.id')
+            ->select('admins.*', 'ranks.RankName', 'ranks.RankNameMM')
+            ->where('admins.id', $request->get('id'))->get();
 
         return response()->json($toname);
     }
@@ -839,16 +839,16 @@ class AdminController extends Controller
         $labourIncreaseLocal = ApplicationHead::Previouslabourincrease($id, $application_head->user_id, 2);
         //application_heads and  application_detail_labours
         $detailLabour = DB::table('application_heads as appHead')
-                            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
-                            ->select(DB::raw('count(*) as qty'))
-                            ->where('appHead.user_id', $application_head->user_id)
-                            ->where('appHead.status_id', 9)
-                            ->where('appLabour.ResignStatus', 'no')
-                            ->first();
+            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+            ->select(DB::raw('count(*) as qty'))
+            ->where('appHead.user_id', $application_head->user_id)
+            ->where('appHead.status_id', 9)
+            ->where('appLabour.ResignStatus', 'no')
+            ->first();
 
         $appointedLabour = AppointedLabourOpening::where('user_id', $application_head->user_id)
-                        ->where('finish', 'yes')
-                        ->where('ResignStatus', 'no')->count();
+            ->where('finish', 'yes')
+            ->where('ResignStatus', 'no')->count();
 
         $finishLabour = 0;
         if ($detailLabour || $appointedLabour) {
@@ -886,7 +886,7 @@ class AdminController extends Controller
             ->get();
 
         $proposalLocalAppointed = ProposalEmployee::where('profile_id', $application_head->profile_id)
-                                ->where('labourType_id', 2)->get();
+            ->where('labourType_id', 2)->get();
         // dd($applicationHead);
 
         // helper fun (Admin())
@@ -895,12 +895,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson'));
     }
@@ -923,38 +923,38 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $machineItems = ApprovedProposalMachine::where('applicationHead_id', $id)
-                    ->where('IsTaxExempted', '=', 1)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 1)
-                    ->get();
+            ->where('IsTaxExempted', '=', 1)
+            ->where('itemType_id', '=', 1)
+            ->where('machineType_id', '=', 1)
+            ->get();
 
         $buildingItems = ApprovedProposalMachine::where('applicationHead_id', $id)
-                    ->where('IsTaxExempted', '=', 1)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 2)
-                    ->get();
+            ->where('IsTaxExempted', '=', 1)
+            ->where('itemType_id', '=', 1)
+            ->where('machineType_id', '=', 2)
+            ->get();
         $items = ApprovedProposalMachine::where('applicationHead_id', $id)
-                    ->where('IsTaxExempted', '=', 1)
-                    ->where('itemType_id', '=', 1)
-                    ->get();
+            ->where('IsTaxExempted', '=', 1)
+            ->where('itemType_id', '=', 1)
+            ->get();
 
         //$user_id = $application_head->user_id;
         $taxexempted = DB::table('approved_proposal_machines as am')
-                        ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
-                        ->where('am.IsTaxExemptedCO', '=', 1)
-                        ->where('am.itemType_id', '=', 1)
-                        ->where('am.applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
+            ->where('am.IsTaxExemptedCO', '=', 1)
+            ->where('am.itemType_id', '=', 1)
+            ->where('am.applicationHead_id', '=', $id)
+            ->get();
 
         $tax = DB::table('approved_proposal_machines as am')
-                        ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
-                        ->where('am.IsTaxExemptedCO', '=', 0)
-                        ->where('am.itemType_id', '=', 1)
-                        ->where('am.applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
+            ->where('am.IsTaxExemptedCO', '=', 0)
+            ->where('am.itemType_id', '=', 1)
+            ->where('am.applicationHead_id', '=', $id)
+            ->get();
 
         $proposalAmt = ProposalAmount::where('user_id', $user_id)
-                        ->where('Year', 0)->first();
+            ->where('Year', 0)->first();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $applyItemData = ApplyItemData::where('applicationHead_id', $id)->first();
@@ -963,12 +963,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -993,13 +993,13 @@ class AdminController extends Controller
         $checklists = AppTypeChecklist::where('applicationType_id', $application_head->applicationType_id)->get();
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
         $applyMachines = DB::table('application_detail_machines as ad')
-                    ->join('approved_proposal_machines as am', 'am.id', '=', 'ad.proposal_machine_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Qty', 'am.UnitPrice', 'sec_hs_code_gps.code', 'hs_codes.name', 'countries.CountryName', 'am.Unit', 'am.TotalPrice')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+            ->join('approved_proposal_machines as am', 'am.id', '=', 'ad.proposal_machine_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->join('countries', 'countries.id', '=', 'am.country_id')
+            ->select('ad.*', 'am.Description', 'am.Qty', 'am.UnitPrice', 'sec_hs_code_gps.code', 'hs_codes.name', 'countries.CountryName', 'am.Unit', 'am.TotalPrice')
+            ->where('ad.applicationHead_id', $id)
+            ->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
@@ -1008,32 +1008,32 @@ class AdminController extends Controller
 
         // Proposal Amount balance sheet
         $proposalAmount = ProposalAmount::where('user_id', $user_id)
-                                ->where('Year', 0)
-                                ->first();
+            ->where('Year', 0)
+            ->first();
         $proposalAmount = $proposalAmount->TaxExemptedMachine;
 
         // applied Amount balance sheet
         $applied = DB::table('application_detail_machines as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where(function ($query) {
-                            $query->where('ah.status_id', 9)
-                                  ->orWhere('ah.reRegisterStatus', 1);
-                        })
-                        ->where('ad.applicationHead_id', '!=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+            ->where(function ($query) {
+                $query->where('ah.status_id', 9)
+                    ->orWhere('ah.reRegisterStatus', 1);
+            })
+            ->where('ad.applicationHead_id', '!=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($applied[0]->amount != null) {
             $appliedAmount = $applied[0]->amount;
         }
 
         // returned amount
         $returned = DB::table('application_detail_return_machines as ar')
-                        ->select(DB::raw('SUM(ReturnAmount) AS amount'))
-                        ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
-                        ->where('ah.status_id', 9)
-                        ->where('ar.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ReturnAmount) AS amount'))
+            ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
+            ->where('ah.status_id', 9)
+            ->where('ar.user_id', $user_id)
+            ->get();
         if ($returned[0]->amount != null) {
             $returnedAmount = $returned[0]->amount;
         }
@@ -1049,23 +1049,23 @@ class AdminController extends Controller
 
         // applying Amount balance sheet
         $applying = DB::table('application_detail_machines as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where('ah.status_id', '!=', 9)
-                        ->where('ah.status_id', '!=', 8)
-                        ->where('ad.applicationHead_id', '!=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+            ->where('ah.status_id', '!=', 9)
+            ->where('ah.status_id', '!=', 8)
+            ->where('ad.applicationHead_id', '!=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($applying[0]->amount != null) {
             $applyingAmount = $applying[0]->amount;
         }
 
         // applying Amount balance sheet
         $currentApply = DB::table('application_detail_machines as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->where('ad.applicationHead_id', '=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->where('ad.applicationHead_id', '=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($currentApply->count() != 0) {
             $currentApplyAmount = $currentApply[0]->amount;
         }
@@ -1078,12 +1078,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.itemDetail.appDetailItemInvoice', compact('application_head', 'admins', 'formId', 'letter_head', 'checklists', 'selectedLists', 'applyMachines', 'user_id', 'attaches', 'proposalAmount', 'micLetters', 'appliedAmount', 'returnedAmount', 'applyingAmount', 'currentApplyAmount', 'invoices', 'receiver', 'permitLand', 'micInfo', 'notesheet', 'adminPerson'));
     }
@@ -1104,15 +1104,15 @@ class AdminController extends Controller
         $rawHistories = AppDetailAnnualRawBalance::where('applicationHead_id', $id)->get();
 
         $taxexempted = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 1)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
+            ->where('IsTaxExemptedCO', '=', 1)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
         $tax = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 0)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
+            ->where('IsTaxExemptedCO', '=', 0)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
         $products = AppDetailAnnualRawProduct::where('applicationHead_id', $id)->get();
         $productHistories = SpecificProductHistory::where('applicationHead_id', $id)->get();
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
@@ -1121,12 +1121,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -1158,13 +1158,13 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $applyRaws = DB::table('application_detail_raws as ad')
-                    ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Qty', 'am.UnitPrice', 'sec_hs_code_gps.code', 'hs_codes.name', 'countries.CountryName', 'am.Unit', 'am.TotalPrice')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->join('countries', 'countries.id', '=', 'am.country_id')
+            ->select('ad.*', 'am.Description', 'am.Qty', 'am.UnitPrice', 'sec_hs_code_gps.code', 'hs_codes.name', 'countries.CountryName', 'am.Unit', 'am.TotalPrice')
+            ->where('ad.applicationHead_id', $id)
+            ->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
@@ -1172,59 +1172,59 @@ class AdminController extends Controller
 
         // Proposal Amount balance sheet
         $proposalAmount = ProposalAmount::where('user_id', $user_id)
-                                ->where('Year', $year)
-                                ->first();
+            ->where('Year', $year)
+            ->first();
         $proposalAmount = $proposalAmount->TaxExemptedRaw;
 
         // applied Amount balance sheet (ခွင့်ပြုပြီး) tax exempt
         $applied = DB::table('application_detail_raws as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where('ah.applicationType_id', 6)
-                        ->where(function ($query) {
-                            $query->where('ah.status_id', 9)
-                                  ->orWhere('ah.reRegisterStatus', 1);
-                        })
-                        ->where('ah.Year', $year)
-                        ->where('ad.applicationHead_id', '!=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+            ->where('ah.applicationType_id', 6)
+            ->where(function ($query) {
+                $query->where('ah.status_id', 9)
+                    ->orWhere('ah.reRegisterStatus', 1);
+            })
+            ->where('ah.Year', $year)
+            ->where('ad.applicationHead_id', '!=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($applied[0]->amount != null) {
             $appliedAmount = $applied[0]->amount;
         }
 
         // returned amount
         $returned = DB::table('application_detail_return_raws as ar')
-                        ->select(DB::raw('SUM(ReturnAmount) AS amount'))
-                        ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
-                        ->where('ah.status_id', 9)
-                        ->where('ar.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ReturnAmount) AS amount'))
+            ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
+            ->where('ah.status_id', 9)
+            ->where('ar.user_id', $user_id)
+            ->get();
         if ($returned[0]->amount != null) {
             $returnedAmount = $returned[0]->amount;
         }
 
         // applying Amount balance sheet
         $applying = DB::table('application_detail_raws as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where('ah.applicationType_id', 6)
-                        ->where('ah.status_id', '!=', 9)
-                        ->where('ah.status_id', '!=', 8)
-                        ->where('ah.Year', $year)
-                        ->where('ad.applicationHead_id', '!=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+            ->where('ah.applicationType_id', 6)
+            ->where('ah.status_id', '!=', 9)
+            ->where('ah.status_id', '!=', 8)
+            ->where('ah.Year', $year)
+            ->where('ad.applicationHead_id', '!=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($applying[0]->amount != null) {
             $applyingAmount = $applying[0]->amount;
         }
 
         // current apply Amount balance sheet
         $currentApply = DB::table('application_detail_raws as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->where('ad.applicationHead_id', '=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->where('ad.applicationHead_id', '=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($currentApply->count() != 0) {
             $currentApplyAmount = $currentApply[0]->amount;
         }
@@ -1236,12 +1236,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.itemDetail.appDetailItemInvoice', compact('application_head', 'admins', 'formId', 'letter_head', 'checklists', 'selectedLists', 'applyRaws', 'user_id', 'attaches', 'proposalAmount', 'micLetters', 'appliedAmount', 'returnedAmount', 'applyingAmount', 'currentApplyAmount', 'invoices', 'receiver', 'micInfo', 'notesheet', 'adminPerson'));
     }
@@ -1268,13 +1268,13 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $applyRaws = DB::table('application_detail_raws as ad')
-                    ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Qty', 'am.UnitPrice', 'sec_hs_code_gps.code', 'hs_codes.name', 'countries.CountryName', 'am.Unit', 'am.TotalPrice')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', '=', 'ad.proposal_raw_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->join('countries', 'countries.id', '=', 'am.country_id')
+            ->select('ad.*', 'am.Description', 'am.Qty', 'am.UnitPrice', 'sec_hs_code_gps.code', 'hs_codes.name', 'countries.CountryName', 'am.Unit', 'am.TotalPrice')
+            ->where('ad.applicationHead_id', $id)
+            ->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
@@ -1282,59 +1282,59 @@ class AdminController extends Controller
 
         // Proposal Amount balance sheet (tax)
         $proposalAmount = ProposalAmount::where('user_id', $user_id)
-                                ->where('Year', $year)
-                                ->first();
+            ->where('Year', $year)
+            ->first();
         $proposalAmount = $proposalAmount->TaxRaw;
 
         // applied Amount balance sheet (ခွင့်ပြုပြီး) tax
         $applied = DB::table('application_detail_raws as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where('ah.applicationType_id', 10)
-                        ->where(function ($query) {
-                            $query->where('ah.status_id', 9)
-                                  ->orWhere('ah.reRegisterStatus', 1);
-                        })
-                        ->where('ah.Year', $year)
-                        ->where('ad.applicationHead_id', '!=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+            ->where('ah.applicationType_id', 10)
+            ->where(function ($query) {
+                $query->where('ah.status_id', 9)
+                    ->orWhere('ah.reRegisterStatus', 1);
+            })
+            ->where('ah.Year', $year)
+            ->where('ad.applicationHead_id', '!=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($applied[0]->amount != null) {
             $appliedAmount = $applied[0]->amount;
         }
 
         // returned amount
         $returned = DB::table('application_detail_return_raws as ar')
-                        ->select(DB::raw('SUM(ReturnAmount) AS amount'))
-                        ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
-                        ->where('ah.status_id', 9)
-                        ->where('ar.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ReturnAmount) AS amount'))
+            ->join('application_heads as ah', 'ah.id', 'ar.applicationHead_id')
+            ->where('ah.status_id', 9)
+            ->where('ar.user_id', $user_id)
+            ->get();
         if ($returned[0]->amount != null) {
             $returnedAmount = $returned[0]->amount;
         }
 
         // applying Amount balance sheet
         $applying = DB::table('application_detail_raws as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
-                        ->where('ah.applicationType_id', 10)
-                        ->where('ah.status_id', '!=', 9)
-                        ->where('ah.status_id', '!=', 8)
-                        ->where('ah.Year', $year)
-                        ->where('ad.applicationHead_id', '!=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
+            ->where('ah.applicationType_id', 10)
+            ->where('ah.status_id', '!=', 9)
+            ->where('ah.status_id', '!=', 8)
+            ->where('ah.Year', $year)
+            ->where('ad.applicationHead_id', '!=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($applying[0]->amount != null) {
             $applyingAmount = $applying[0]->amount;
         }
 
         // current apply Amount balance sheet
         $currentApply = DB::table('application_detail_raws as ad')
-                        ->select(DB::raw('SUM(ImportAmount) AS amount'))
-                        ->where('ad.applicationHead_id', '=', $application_head->id)
-                        ->where('ad.user_id', $user_id)
-                        ->get();
+            ->select(DB::raw('SUM(ImportAmount) AS amount'))
+            ->where('ad.applicationHead_id', '=', $application_head->id)
+            ->where('ad.user_id', $user_id)
+            ->get();
         if ($currentApply->count() != 0) {
             $currentApplyAmount = $currentApply[0]->amount;
         }
@@ -1346,12 +1346,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.itemDetail.appDetailItemInvoice', compact('application_head', 'admins', 'formId', 'letter_head', 'checklists', 'selectedLists', 'applyRaws', 'user_id', 'attaches', 'proposalAmount', 'micLetters', 'appliedAmount', 'returnedAmount', 'applyingAmount', 'currentApplyAmount', 'invoices', 'receiver', 'micInfo', 'notesheet', 'adminPerson'));
     }
@@ -1377,10 +1377,10 @@ class AdminController extends Controller
         $rawHistories = AppDetailAnnualRawBalance::where('applicationHead_id', $id)->get();
 
         $tax = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 0)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
+            ->where('IsTaxExemptedCO', '=', 0)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
         $products = AppDetailAnnualRawProduct::where('applicationHead_id', $id)->get();
         $productHistories = SpecificProductHistory::where('applicationHead_id', $id)->get();
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
@@ -1392,12 +1392,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.itemDetail.appDetailRawForm6', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'raws', 'attaches', 'applyItemData', 'products', 'tax', 'rawHistories', 'receiver', 'micInfo', 'productHistories', 'notesheet', 'adminPerson'));
     }
@@ -1426,12 +1426,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -1466,12 +1466,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -1488,13 +1488,13 @@ class AdminController extends Controller
         if ($request->saveDraft) {
             if ($application_head->applicationType_id == 3) {
                 $items = ApprovedProposalMachine::where('applicationHead_id', $application_head->id)
-                        ->where('IsTaxExempted', 1)
-                        ->where('itemType_id', 1)
-                        ->get();
+                    ->where('IsTaxExempted', 1)
+                    ->where('itemType_id', 1)
+                    ->get();
             } elseif ($application_head->applicationType_id == 5) {
                 $items = ApplicationDetailAnnualRawForm6::where('applicationHead_id', $application_head->id)
-                        ->where('IsActive', '!=', 0)
-                        ->get();
+                    ->where('IsActive', '!=', 0)
+                    ->get();
             }
             foreach ($items as $item) {
                 if ($request->has('isTaxCheck'.$item->id)) {
@@ -1543,13 +1543,13 @@ class AdminController extends Controller
             if (($application_head->applicationType_id == 3 || $application_head->applicationType_id == 5) && (Auth::user()->rank->IsCaseOfficer == 1)) {
                 if ($application_head->applicationType_id == 3) {
                     $items = ApprovedProposalMachine::where('applicationHead_id', $application_head->id)
-                            ->where('IsTaxExempted', '=', 1)
-                            ->where('itemType_id', '=', 1)
-                            ->get();
+                        ->where('IsTaxExempted', '=', 1)
+                        ->where('itemType_id', '=', 1)
+                        ->get();
                 } elseif ($application_head->applicationType_id == 5) {
                     $items = ApplicationDetailAnnualRawForm6::where('applicationHead_id', $application_head->id)
-                            ->where('IsActive', '!=', 0)
-                            ->get();
+                        ->where('IsActive', '!=', 0)
+                        ->get();
                 }
 
                 foreach ($items as $item) {
@@ -1923,10 +1923,10 @@ class AdminController extends Controller
         elseif ($application_head->applicationType_id == 5) {
             // approved raw form 6 amount for each year
             $taxexempted = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 1)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+                ->select(DB::raw('SUM(TotalPrice) as amount'))
+                ->where('IsTaxExemptedCO', '=', 1)
+                ->where('applicationHead_id', '=', $id)
+                ->get();
             $amount = $taxexempted[0]->amount;
 
             $user_id = $application_head->user_id;
@@ -1934,8 +1934,8 @@ class AdminController extends Controller
 
             // to check if it is already exist currently approved year
             $proposal = ProposalAmount::where('user_id', $user_id)
-                                    ->where('Year', $year)
-                                    ->first();
+                ->where('Year', $year)
+                ->first();
             // save or update proposal amount for Invoice of each year
             if ($proposal == null) {
                 ProposalAmount::create([
@@ -1953,8 +1953,8 @@ class AdminController extends Controller
             //DB::statement("UPDATE `approved_proposal_raws` SET IsTaxExempted=0, IsTaxExemptedCO=0 WHERE id In (SELECT proposal_id FROM application_detail_annual_raw_form6s WHERE applicationHead_id = $id AND IsTaxExemptedCO=0)");
 
             SpecificProduct::where('user_id', $application_head->user_id)
-                            ->where('IsActive', '!=', 0)
-                            ->update(['IsActive' => 1]);
+                ->where('IsActive', '!=', 0)
+                ->update(['IsActive' => 1]);
 
             $startDate = $request->startDate;
             $endDate = $request->endDate;
@@ -1969,10 +1969,10 @@ class AdminController extends Controller
         elseif ($application_head->applicationType_id == 9) {
             // approved raw form 6 amount for each year
             $tax = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 0)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+                ->select(DB::raw('SUM(TotalPrice) as amount'))
+                ->where('IsTaxExemptedCO', '=', 0)
+                ->where('applicationHead_id', '=', $id)
+                ->get();
             $amount = $tax[0]->amount;
 
             $user_id = $application_head->user_id;
@@ -1980,8 +1980,8 @@ class AdminController extends Controller
 
             // to check if it is already exist currently approved year
             $proposal = ProposalAmount::where('user_id', $user_id)
-                                    ->where('Year', $year)
-                                    ->first();
+                ->where('Year', $year)
+                ->first();
             // save or update proposal amount for Invoice of each year
             if ($proposal->count() == 0) {
                 ProposalAmount::create([
@@ -1996,8 +1996,8 @@ class AdminController extends Controller
                 ]);
             }
             SpecificProduct::where('user_id', $application_head->user_id)
-                            ->where('IsActive', '!=', 0)
-                            ->update(['IsActive' => 1]);
+                ->where('IsActive', '!=', 0)
+                ->update(['IsActive' => 1]);
 
             $startDate = $request->startDate;
             $endDate = $request->endDate;
@@ -2017,16 +2017,16 @@ class AdminController extends Controller
                 $type = 'foreign';
             }
             Profile::where('id', $application_head->profile_id)
-                    ->update([
-                        'investorType' => $type,
-                        'InvestorName' => $investorAmend->InvestorName,
-                        'InvestorNationality_id' => $investorAmend->InvestorNationality_id,
-                        'LocalAddress' => $investorAmend->LocalAddress,
-                        'ForeignAddress' => $investorAmend->ForeignAddress,
-                        'InvestorPassport' => $investorAmend->InvestorPassport,
-                        'NRC' => $investorAmend->NRC,
-                        'phoneNo' => $investorAmend->phoneNo,
-                    ]);
+                ->update([
+                    'investorType' => $type,
+                    'InvestorName' => $investorAmend->InvestorName,
+                    'InvestorNationality_id' => $investorAmend->InvestorNationality_id,
+                    'LocalAddress' => $investorAmend->LocalAddress,
+                    'ForeignAddress' => $investorAmend->ForeignAddress,
+                    'InvestorPassport' => $investorAmend->InvestorPassport,
+                    'NRC' => $investorAmend->NRC,
+                    'phoneNo' => $investorAmend->phoneNo,
+                ]);
             $application_head->update([
                 'meetingDate' => $request->meetingDate,
                 'meetingTimes' => $request->meetingTimes,
@@ -2036,9 +2036,9 @@ class AdminController extends Controller
         elseif ($application_head->applicationType_id == 8) {
             $companyAmend = CompanyAmendment::where('applicationHead_id', $id)->first();
             Profile::where('id', $application_head->profile_id)
-                    ->update([
-                        'CompanyName' => $companyAmend->CompanyName,
-                    ]);
+                ->update([
+                    'CompanyName' => $companyAmend->CompanyName,
+                ]);
             $application_head->update([
                 'meetingDate' => $request->meetingDate,
                 'meetingTimes' => $request->meetingTimes,
@@ -2049,12 +2049,12 @@ class AdminController extends Controller
         elseif ($application_head->applicationType_id == 14) {
             $parentAmend = ParentCompanyAmendment::where('applicationHead_id', $id)->first();
             Profile::where('id', $application_head->profile_id)
-                    ->update([
-                        'ParentCompanyName' => $parentAmend->ParentCompanyName,
-                        'parentEstablishCountry' => $parentAmend->parentEstablishCountry,
-                        'parentAddress' => $parentAmend->parentAddress,
-                        'ParentRegistrationNo' => $parentAmend->ParentRegistrationNo,
-                    ]);
+                ->update([
+                    'ParentCompanyName' => $parentAmend->ParentCompanyName,
+                    'parentEstablishCountry' => $parentAmend->parentEstablishCountry,
+                    'parentAddress' => $parentAmend->parentAddress,
+                    'ParentRegistrationNo' => $parentAmend->ParentRegistrationNo,
+                ]);
             $application_head->update([
                 'meetingDate' => $request->meetingDate,
                 'meetingTimes' => $request->meetingTimes,
@@ -2062,18 +2062,18 @@ class AdminController extends Controller
         } elseif ($application_head->applicationType_id == 28) {
             $saleAmend = SaleRatioAmendment::where('applicationHead_id', $application_head->id)->first();
             Profile::where('id', $application_head->profile_id)
-                    ->update([
-                        'local_sale_ratio' => $saleAmend->local_sale_ratio,
-                        'foreign_sale_ratio' => $saleAmend->foreign_sale_ratio,
-                    ]);
+                ->update([
+                    'local_sale_ratio' => $saleAmend->local_sale_ratio,
+                    'foreign_sale_ratio' => $saleAmend->foreign_sale_ratio,
+                ]);
         }
         //form of invest amend
         elseif ($application_head->applicationType_id == 22) {
             $investForm = InvestmentFormAmendment::where('applicationHead_id', $application_head->id)->first();
             Profile::where('id', $application_head->profile_id)
-                    ->update([
-                        'InvestmentType' => $investForm->InvestmentType,
-                    ]);
+                ->update([
+                    'InvestmentType' => $investForm->InvestmentType,
+                ]);
             $application_head->update([
                 'meetingDate' => $request->meetingDate,
                 'meetingTimes' => $request->meetingTimes,
@@ -2117,22 +2117,22 @@ class AdminController extends Controller
         // commercial date
         elseif ($application_head->applicationType_id == 33) {
             AppDetailCommercialDate::where('applicationHead_id', $id)
-                        ->update([
-                            'CommercialDate' => $request->commercialDate,
-                            'TaxExemptedTerm' => $request->taxExemptedTerm,
-                            'TaxExemptedDate' => $request->taxExemptedDate,
-                            'Law' => $request->law,
-                            'TaxExemptedLaw' => $request->taxExemptedlaw,
-                        ]);
+                ->update([
+                    'CommercialDate' => $request->commercialDate,
+                    'TaxExemptedTerm' => $request->taxExemptedTerm,
+                    'TaxExemptedDate' => $request->taxExemptedDate,
+                    'Law' => $request->law,
+                    'TaxExemptedLaw' => $request->taxExemptedlaw,
+                ]);
         } elseif ($application_head->applicationType_id == 34) {
             $profile = Profile::where('id', $application_head->profile_id)->first();
             $foreignCapital = ForeignCapitalBroughtExtend::where('applicationHead_id', $application_head->id)
-                                        ->update([
-                                            'CapitalBroughtDateFrom' => $request->capitalExtendDateFrom,
-                                            'CapitalBroughtDateTo' => $request->capitalExtendDateTo,
-                                            'capital_brought_year' => $request->capitalExtendYear,
-                                            'capital_brought_month' => $request->capitalExtendMonth,
-                                        ]);
+                ->update([
+                    'CapitalBroughtDateFrom' => $request->capitalExtendDateFrom,
+                    'CapitalBroughtDateTo' => $request->capitalExtendDateTo,
+                    'capital_brought_year' => $request->capitalExtendYear,
+                    'capital_brought_month' => $request->capitalExtendMonth,
+                ]);
             $foreignCapital = ForeignCapitalBroughtExtend::where('applicationHead_id', $application_head->id)->first();
             ForeignCapitalBroughtInfo::create([
                 'profile_id' => $profile->id,
@@ -2295,32 +2295,32 @@ class AdminController extends Controller
             ]);
 
             InvestmentCapitalChange::where('applicationHead_id', $application_head->id)
-                                        ->update([
-                                            'permit_label' => $request->capitalAmendLabel,
-                                        ]);
+                ->update([
+                    'permit_label' => $request->capitalAmendLabel,
+                ]);
             $application_head->update([
                 'meetingDate' => $request->meetingDate,
                 'meetingTimes' => $request->meetingTimes,
             ]);
         } elseif ($application_head->applicationType_id == 36) {
             ConstructionPeriodRenew::where('applicationHead_id', $application_head->id)
-                                    ->update([
-                                        'construction_date_from' => $request->constructDateFrom,
-                                        'construction_date_to' => $request->constructDateTo,
-                                        'ConstructionYear' => $request->constructYear,
-                                        'ConstructionMonth' => $request->constructMonth,
-                                        'ConstructionDay' => $request->constructDay,
-                                    ]);
+                ->update([
+                    'construction_date_from' => $request->constructDateFrom,
+                    'construction_date_to' => $request->constructDateTo,
+                    'ConstructionYear' => $request->constructYear,
+                    'ConstructionMonth' => $request->constructMonth,
+                    'ConstructionDay' => $request->constructDay,
+                ]);
             $constructionPeriod = ConstructionPeriodRenew::where('applicationHead_id', $application_head->id)->first();
             ConstructionPeriodInformation::where('profile_id', $application_head->profile_id)
-                                        ->where('ApplyTimes', 0)
-                                        ->update([
-                                            'construction_date_from' => $constructionPeriod->construction_date_from,
-                                            'construction_date_to' => $constructionPeriod->construction_date_to,
-                                            'ConstructionYear' => $constructionPeriod->ConstructionYear,
-                                            'ConstructionMonth' => $constructionPeriod->ConstructionMonth,
-                                            'ConstructionDay' => $constructionPeriod->ConstructionDay,
-                                        ]);
+                ->where('ApplyTimes', 0)
+                ->update([
+                    'construction_date_from' => $constructionPeriod->construction_date_from,
+                    'construction_date_to' => $constructionPeriod->construction_date_to,
+                    'ConstructionYear' => $constructionPeriod->ConstructionYear,
+                    'ConstructionMonth' => $constructionPeriod->ConstructionMonth,
+                    'ConstructionDay' => $constructionPeriod->ConstructionDay,
+                ]);
             $application_head->update([
                 'meetingDate' => $request->meetingDate,
                 'meetingTimes' => $request->meetingTimes,
@@ -2362,8 +2362,8 @@ class AdminController extends Controller
 
             // update or delete product
             $amendProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                                    ->where('IsEdit', 1)
-                                    ->get();
+                ->where('IsEdit', 1)
+                ->get();
             foreach ($amendProducts as $val) {
                 SpecificProduct::where('id', $val->proposal_id)->update([
                     'IsActive' => $val->IsActive,
@@ -2379,9 +2379,9 @@ class AdminController extends Controller
             }
             // added product
             $addProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                                    ->where('IsEdit', 2) // added products
-                                    ->where('IsActive', '!=', 0)
-                                    ->get();
+                ->where('IsEdit', 2) // added products
+                ->where('IsActive', '!=', 0)
+                ->get();
             foreach ($addProducts as $val) {
                 SpecificProduct::create([
                     'user_id' => $user_id,
@@ -2460,7 +2460,7 @@ class AdminController extends Controller
             $oldLands = ChangeLocationofInvAmendHistory::where('applicationHead_id', $id)->where('status_id', 0)->get();
             foreach ($oldLands as $val) {
                 BuildingInformation::where('land_id', $val->land_id)
-                                ->where('user_id', $user_id)->delete();
+                    ->where('user_id', $user_id)->delete();
                 ProposalLand::where('id', $val->land_id)->delete();
             }
 
@@ -2515,9 +2515,9 @@ class AdminController extends Controller
             }
             // update proposal permit land
             $newPermitLand = PermitLandNew::where('applicationHead_id', $id)
-                            ->update([
-                                'LandName' => $request->permitLand,
-                            ]);
+                ->update([
+                    'LandName' => $request->permitLand,
+                ]);
             PermitLand::where('user_id', $user_id)->update([
                 'LandName' => $request->permitLand,
             ]);
@@ -2557,20 +2557,20 @@ class AdminController extends Controller
         // reinvest profit within one year
         elseif ($application_head->applicationType_id == 39) {
             AppDetailReinvestmentAmount::where('applicationHead_id', $id)
-                        ->update([
-                            'BudgetYear' => $request->budgetYear,
-                            'ReinvestBudgetYear' => $request->reinvestYear,
-                            'FromDate' => $request->fromDate,
-                            'ToDate' => $request->toDate,
-                            'Profit' => $request->profit,
-                            'ApprovedYear' => $request->approvedYear,
-                            'ApprovedYearFrom' => $request->approvedYearFrom,
-                            'ApprovedYearTo' => $request->approvedYearTo,
-                            'TaxIncentiveYear' => $request->taxIncentiveYear,
-                            'TaxYearFrom' => $request->taxYearFrom,
-                            'TaxYearTo' => $request->taxYearTo,
-                            'TaxIncentiveProfit' => $request->taxIncentiveProfit,
-                        ]);
+                ->update([
+                    'BudgetYear' => $request->budgetYear,
+                    'ReinvestBudgetYear' => $request->reinvestYear,
+                    'FromDate' => $request->fromDate,
+                    'ToDate' => $request->toDate,
+                    'Profit' => $request->profit,
+                    'ApprovedYear' => $request->approvedYear,
+                    'ApprovedYearFrom' => $request->approvedYearFrom,
+                    'ApprovedYearTo' => $request->approvedYearTo,
+                    'TaxIncentiveYear' => $request->taxIncentiveYear,
+                    'TaxYearFrom' => $request->taxYearFrom,
+                    'TaxYearTo' => $request->taxYearTo,
+                    'TaxIncentiveProfit' => $request->taxIncentiveProfit,
+                ]);
         }
         //investment plan change
         elseif ($application_head->applicationType_id == 46) {
@@ -2579,32 +2579,32 @@ class AdminController extends Controller
             $otherCapital = OtherInvestmentPlanChange::where('applicationHead_id', $id)->get();
 
             ProposalCapital::where('profile_id', $application_head->profile->id)
-                            ->update([
-                                'cashMMK' => $capital->cashMMK,
-                                'cashUSD' => $capital->cashUSD,
-                                'machineMMK' => $capital->machineMMK,
-                                'machineUSD' => $capital->machineUSD,
-                                'rawMMK' => $capital->rawMMK,
-                                'rawUSD' => $capital->rawUSD,
-                                'constructionMMK' => $capital->constructionMMK,
-                                'constructionUSD' => $capital->constructionUSD,
-                                'vehicleMMK' => $capital->vehicleMMK,
-                                'vehicleUSD' => $capital->vehicleUSD,
-                                'buildingMMK' => $capital->buildingMMK,
-                                'buildingUSD' => $capital->buildingUSD,
-                                'furnitureMMK' => $capital->furnitureMMK,
-                                'furnitureUSD' => $capital->furnitureUSD,
-                                'intellectualUSD' => $capital->intellectualUSD,
-                                'intellectualMMK' => $capital->intellectualMMK,
-                                'cashTotal' => $capital->cashTotal,
-                                'machineTotal' => $capital->machineTotal,
-                                'constructionTotal' => $capital->constructionTotal,
-                                'vehicleTotal' => $capital->vehicleTotal,
-                                'rawTotal' => $capital->rawTotal,
-                                'buildingTotal' => $capital->buildingTotal,
-                                'furnitureTotal' => $capital->furnitureTotal,
-                                'intellectualTotal' => $capital->intellectualTotal,
-                            ]);
+                ->update([
+                    'cashMMK' => $capital->cashMMK,
+                    'cashUSD' => $capital->cashUSD,
+                    'machineMMK' => $capital->machineMMK,
+                    'machineUSD' => $capital->machineUSD,
+                    'rawMMK' => $capital->rawMMK,
+                    'rawUSD' => $capital->rawUSD,
+                    'constructionMMK' => $capital->constructionMMK,
+                    'constructionUSD' => $capital->constructionUSD,
+                    'vehicleMMK' => $capital->vehicleMMK,
+                    'vehicleUSD' => $capital->vehicleUSD,
+                    'buildingMMK' => $capital->buildingMMK,
+                    'buildingUSD' => $capital->buildingUSD,
+                    'furnitureMMK' => $capital->furnitureMMK,
+                    'furnitureUSD' => $capital->furnitureUSD,
+                    'intellectualUSD' => $capital->intellectualUSD,
+                    'intellectualMMK' => $capital->intellectualMMK,
+                    'cashTotal' => $capital->cashTotal,
+                    'machineTotal' => $capital->machineTotal,
+                    'constructionTotal' => $capital->constructionTotal,
+                    'vehicleTotal' => $capital->vehicleTotal,
+                    'rawTotal' => $capital->rawTotal,
+                    'buildingTotal' => $capital->buildingTotal,
+                    'furnitureTotal' => $capital->furnitureTotal,
+                    'intellectualTotal' => $capital->intellectualTotal,
+                ]);
             $otherProposalCapital = OtherProposalCapital::where('profile_id', $application_head->profile_id)->get();
             foreach ($otherProposalCapital as $otherProposalCap) {
                 foreach ($otherCapital as $otherCap) {
@@ -2667,44 +2667,44 @@ class AdminController extends Controller
             DB::statement("UPDATE `approved_proposal_machines` SET IsTaxExempted = IsTaxExemptedCO WHERE applicationHead_id = $id");
 
             $taxexempted = DB::table('approved_proposal_machines as am')
-                        ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
-                        ->where('am.IsTaxExemptedCO', '=', 1)
-                        ->where('am.applicationHead_id', '=', $id)
-                        ->get();
+                ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
+                ->where('am.IsTaxExemptedCO', '=', 1)
+                ->where('am.applicationHead_id', '=', $id)
+                ->get();
             $taxexemptedAmt = $taxexempted[0]->amount;
 
             ProposalAmount::where('user_id', $user_id)
-                            ->where('Year', 0)
-                            ->update(['TaxExemptedMachine' => $taxexemptedAmt]);
+                ->where('Year', 0)
+                ->update(['TaxExemptedMachine' => $taxexemptedAmt]);
         }
         // machine amend (proposal amend, approved balance amend)
         elseif ($app_head->applicationType_id == 20 || $app_head->applicationType_id == 52) {
             // edit and delete machine
             $amendMachines = ApplicationDetailMachineAmend::where('applicationHead_id', $id)
-                                    ->where('IsEdit', 1)->get();
+                ->where('IsEdit', 1)->get();
             foreach ($amendMachines as $val) {
                 ApprovedProposalMachine::where('id', $val->proposal_id)
-                        ->update([
-                            'Description' => $val->Description,
-                            'proposalHsCode_id' => $val->proposalHsCode_id,
-                            'firstHsCode_id' => $val->firstHsCode_id,
-                            'hsCode_id' => $val->hsCode_id,
-                            'Unit' => $val->Unit,
-                            'UnitPrice' => $val->UnitPrice,
-                            'Qty' => $val->Qty,
-                            'TotalPrice' => $val->TotalPrice,
-                            'country_id' => $val->country_id,
-                            'itemType_id' => $val->itemType_id,
-                            'machineType_id' => $val->machineType_id,
-                            'IsTaxExempted' => $val->IsTaxExempted,
-                            'IsTaxExemptedCO' => $val->IsTaxExempted,
-                            'IsActive' => $val->IsActive,
-                        ]);
+                    ->update([
+                        'Description' => $val->Description,
+                        'proposalHsCode_id' => $val->proposalHsCode_id,
+                        'firstHsCode_id' => $val->firstHsCode_id,
+                        'hsCode_id' => $val->hsCode_id,
+                        'Unit' => $val->Unit,
+                        'UnitPrice' => $val->UnitPrice,
+                        'Qty' => $val->Qty,
+                        'TotalPrice' => $val->TotalPrice,
+                        'country_id' => $val->country_id,
+                        'itemType_id' => $val->itemType_id,
+                        'machineType_id' => $val->machineType_id,
+                        'IsTaxExempted' => $val->IsTaxExempted,
+                        'IsTaxExemptedCO' => $val->IsTaxExempted,
+                        'IsActive' => $val->IsActive,
+                    ]);
             }
             // added new machine
             $addMachines = ApplicationDetailMachineAmend::where('applicationHead_id', $id)
-                                        ->where('IsEdit', 2) // added machine
-                                        ->get();
+                ->where('IsEdit', 2) // added machine
+                ->get();
             foreach ($addMachines as $val) {
                 ApprovedProposalMachine::create([
                     'user_id' => $user_id,
@@ -2731,32 +2731,32 @@ class AdminController extends Controller
         elseif ($app_head->applicationType_id == 21 || $app_head->applicationType_id == 51) {
             // edit and delete raw
             $amendRaws = AppDetailRawAmend::where('applicationHead_id', $id)
-                                    ->where('IsEdit', 1)
-                                    ->get();
+                ->where('IsEdit', 1)
+                ->get();
             foreach ($amendRaws as $val) {
                 ApplicationDetailAnnualRawForm6::where('id', $val->proposal_id)
-                        ->update([
-                            'Description' => $val->Description,
-                            'proposalHsCode_id' => $val->proposalHsCode_id,
-                            'firstHsCode_id' => $val->firstHsCode_id,
-                            'hsCode_id' => $val->hsCode_id,
-                            'Unit' => $val->Unit,
-                            'UnitPrice' => $val->UnitPrice,
-                            'Qty' => $val->Qty,
-                            'TotalPrice' => $val->TotalPrice,
-                            'country_id' => $val->country_id,
-                            'itemType_id' => $val->itemType_id,
-                            'IsTaxExempted' => $val->IsTaxExempted,
-                            'IsTaxExemptedCO' => $val->IsTaxExempted,
-                            'IsActive' => $val->IsActive,
-                        ]);
+                    ->update([
+                        'Description' => $val->Description,
+                        'proposalHsCode_id' => $val->proposalHsCode_id,
+                        'firstHsCode_id' => $val->firstHsCode_id,
+                        'hsCode_id' => $val->hsCode_id,
+                        'Unit' => $val->Unit,
+                        'UnitPrice' => $val->UnitPrice,
+                        'Qty' => $val->Qty,
+                        'TotalPrice' => $val->TotalPrice,
+                        'country_id' => $val->country_id,
+                        'itemType_id' => $val->itemType_id,
+                        'IsTaxExempted' => $val->IsTaxExempted,
+                        'IsTaxExemptedCO' => $val->IsTaxExempted,
+                        'IsActive' => $val->IsActive,
+                    ]);
                 $annualRawHead_id = ApplicationDetailAnnualRawForm6::where('id', $val->proposal_id)->first();
                 $annualRawHead_id = $annualRawHead_id->applicationHead_id;
             }
             // added new raw
             $amendRaws = AppDetailRawAmend::where('applicationHead_id', $id)
-                                        ->where('IsEdit', 2) // added raw
-                                        ->get();
+                ->where('IsEdit', 2) // added raw
+                ->get();
             foreach ($amendRaws as $val) {
                 // link with previous form6 approve head id
                 ApplicationDetailAnnualRawForm6::create([
@@ -2784,30 +2784,30 @@ class AdminController extends Controller
         elseif ($app_head->applicationType_id == '') {
             // edit and delete raw
             $amendRaws = AppDetailRawAmend::where('applicationHead_id', $id)
-                                    ->where('IsEdit', 1)
-                                    ->get();
+                ->where('IsEdit', 1)
+                ->get();
             foreach ($amendRaws as $val) {
                 ApprovedProposalRaw::where('id', $val->proposal_id)
-                        ->update([
-                            'Description' => $val->Description,
-                            'proposalHsCode_id' => $val->proposalHsCode_id,
-                            'firstHsCode_id' => $val->firstHsCode_id,
-                            'hsCode_id' => $val->hsCode_id,
-                            'Unit' => $val->Unit,
-                            'UnitPrice' => $val->UnitPrice,
-                            'Qty' => $val->Qty,
-                            'TotalPrice' => $val->TotalPrice,
-                            'country_id' => $val->country_id,
-                            'itemType_id' => $val->itemType_id,
-                            'IsTaxExempted' => $val->IsTaxExempted,
-                            'IsTaxExemptedCO' => $val->IsTaxExempted,
-                            'IsActive' => $val->IsActive,
-                        ]);
+                    ->update([
+                        'Description' => $val->Description,
+                        'proposalHsCode_id' => $val->proposalHsCode_id,
+                        'firstHsCode_id' => $val->firstHsCode_id,
+                        'hsCode_id' => $val->hsCode_id,
+                        'Unit' => $val->Unit,
+                        'UnitPrice' => $val->UnitPrice,
+                        'Qty' => $val->Qty,
+                        'TotalPrice' => $val->TotalPrice,
+                        'country_id' => $val->country_id,
+                        'itemType_id' => $val->itemType_id,
+                        'IsTaxExempted' => $val->IsTaxExempted,
+                        'IsTaxExemptedCO' => $val->IsTaxExempted,
+                        'IsActive' => $val->IsActive,
+                    ]);
             }
             // added new raw
             $amendRaws = AppDetailRawAmend::where('applicationHead_id', $id)
-                                        ->where('IsEdit', 2) // added raw
-                                        ->get();
+                ->where('IsEdit', 2) // added raw
+                ->get();
             foreach ($amendRaws as $val) {
                 ApprovedProposalRaw::create([
                     'user_id' => $user_id,
@@ -2833,7 +2833,7 @@ class AdminController extends Controller
         elseif ($app_head->applicationType_id == 41) {
             // update or delete product
             $amendProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                                    ->where('IsEdit', 1)->get();
+                ->where('IsEdit', 1)->get();
             foreach ($amendProducts as $val) {
                 SpecificProduct::where('id', $val->proposal_id)->update([
                     'Action' => 1, // amend products
@@ -2850,9 +2850,9 @@ class AdminController extends Controller
             }
             // added product
             $addProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                                    ->where('IsEdit', 2) // added products
-                                    ->where('IsActive', '!=', 0)
-                                    ->get();
+                ->where('IsEdit', 2) // added products
+                ->where('IsActive', '!=', 0)
+                ->get();
             foreach ($addProducts as $val) {
                 SpecificProduct::create([
                     'Action' => 1, // increase products
@@ -3124,7 +3124,7 @@ class AdminController extends Controller
 
             // replace orginal proposal item from amend history to approved proposal item
             $amend_histories = AppDetailRawAmendHistory::where('applicationHead_id', $id)
-                                ->get();
+                ->get();
 
             foreach ($amend_histories as $val) {
                 DB::table('approved_proposal_raws')
@@ -3156,7 +3156,7 @@ class AdminController extends Controller
 
             // replace orginal proposal item from amend history to approved proposal item
             $amend_histories = MachineAmendHistory::where('applicationHead_id', $id)
-                                ->get();
+                ->get();
 
             foreach ($amend_histories as $val) {
                 DB::table('approved_proposal_machines')
@@ -3199,23 +3199,23 @@ class AdminController extends Controller
         ]);
 
         // $data = array(
-            //             'username' => $app_head->user->name,
-            //             // 'cmt' => $request->cmt,
-            //             'email' => $app_head->user->email,
-            //             'CompanyName' => $app_head->CompanyName,
-            //             'ReferenceID' => $app_head->ReferenceID,
-            //             'subject' => $app_head->subject,
-            //             'comment' => $app_head->RejectComment,
-            //         );
+        //             'username' => $app_head->user->name,
+        //             // 'cmt' => $request->cmt,
+        //             'email' => $app_head->user->email,
+        //             'CompanyName' => $app_head->CompanyName,
+        //             'ReferenceID' => $app_head->ReferenceID,
+        //             'subject' => $app_head->subject,
+        //             'comment' => $app_head->RejectComment,
+        //         );
 
         // \Mail::send(
-            //     'admin.labourDetail.rejectLabourMail',
-            //     ['data' => $data],
-            //     function ($message) use ($data) {
-            //         $message
-            //             ->from('htetyadana123@gmail.com', 'DICA')
-            //             ->to($data['email'])->subject('Your Application had been rejected.');
-            //     }
+        //     'admin.labourDetail.rejectLabourMail',
+        //     ['data' => $data],
+        //     function ($message) use ($data) {
+        //         $message
+        //             ->from('htetyadana123@gmail.com', 'DICA')
+        //             ->to($data['email'])->subject('Your Application had been rejected.');
+        //     }
         // );
 
         Alert::success('Congrats', 'You\'ve Successfully rejected.');
@@ -3499,13 +3499,13 @@ class AdminController extends Controller
         ];
 
         // \Mail::send(
-            //     'admin.labourDetail.sendBackLabourMail',
-            //     ['data' => $data],
-            //     function ($message) use ($data) {
-            //         $message
-            //             ->from('htetyadana123@gmail.com', 'DICA')
-            //             ->to($data['email'])->subject('Your Application had been rejected.');
-            //     }
+        //     'admin.labourDetail.sendBackLabourMail',
+        //     ['data' => $data],
+        //     function ($message) use ($data) {
+        //         $message
+        //             ->from('htetyadana123@gmail.com', 'DICA')
+        //             ->to($data['email'])->subject('Your Application had been rejected.');
+        //     }
         // );
 
         Alert::success('Congrats', 'You\'ve Successfully Send back.');
@@ -3677,12 +3677,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'investorAmend', 'profile', 'investorAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo'));
     }
@@ -3743,12 +3743,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         $micInfo = MICInformation::first();
 
@@ -3790,12 +3790,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         $micInfo = MICInformation::first();
 
         return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
@@ -3834,12 +3834,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
             'selectedLists', 'letter_head', 'profile', 'investForm', 'investFormHistory', 'attaches', 'micInfo', 'notesheet', 'adminPerson'));
@@ -3877,12 +3877,12 @@ class AdminController extends Controller
          $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
          $section = collect(Auth::user()->sections);
          $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                 ->select('admins.*')
-                 ->where('admins.permitType_id', Auth::user()->permitType_id)
-                 ->where(function ($query) use ($section) {
-                     $query->whereIn('s.section_id', $section->pluck('id')->all())
-                         ->orwhereNull('s.section_id');
-                 })->get();
+             ->select('admins.*')
+             ->where('admins.permitType_id', Auth::user()->permitType_id)
+             ->where(function ($query) use ($section) {
+                 $query->whereIn('s.section_id', $section->pluck('id')->all())
+                     ->orwhereNull('s.section_id');
+             })->get();
 
          return view('admin.amendment.saleRatioAmendment', compact('application_head', 'admins', 'formId', 'checklists',
              'selectedLists', 'letter_head', 'saleRatioAmend', 'profile', 'saleRatioHistory', 'receiver', 'adminPerson', 'micInfo', 'notesheet'));
@@ -3904,21 +3904,21 @@ class AdminController extends Controller
         }
 
         $constructionPeriod = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                     ->where('ApplyTimes', null)->first();
+            ->where('ApplyTimes', null)->first();
         $constructionPeriodAdmin = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                     ->where('ApplyTimes', '!=', null)->get();
+            ->where('ApplyTimes', '!=', null)->get();
 
         $dateFrom = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->where('ApplyTimes', '!=', null)
-                                                    ->orderBy('ApplyTimes', 'asc')->first();
+            ->where('ApplyTimes', '!=', null)
+            ->orderBy('ApplyTimes', 'asc')->first();
 
         $dateTo = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                                    ->where('ApplyTimes', '!=', null)
-                                                    ->orderBy('ApplyTimes', 'desc')->first();
+            ->where('ApplyTimes', '!=', null)
+            ->orderBy('ApplyTimes', 'desc')->first();
 
         $history = ConstructionPeriodExtendHistory::where('applicationHead_id', $application_head->id)
-                                        ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
-                                        ->groupBy('applicationHead_id')->first();
+            ->selectRaw('sum(ConstructionYear) as year,sum(ConstructionMonth) as month,sum(ConstructionDay) as day')
+            ->groupBy('applicationHead_id')->first();
 
         // checklists
         $checklists = AppTypeChecklist::where('applicationType_id', $application_head->applicationType_id)->get();
@@ -3987,12 +3987,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'history', 'profile', 'amend', 'attaches', 'land', 'micInfo', 'notesheet', 'adminPerson'));
     }
@@ -4022,9 +4022,9 @@ class AdminController extends Controller
 
         $historyProducts = ProductAmendHistory::where('applicationHead_id', $id)->get();
         $amendProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                        ->where('IsEdit', '!=', null)->where('IsActive', '!=', 0)->get();
+            ->where('IsEdit', '!=', null)->where('IsActive', '!=', 0)->get();
         $addProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                    ->where('proposal_id', null)->get();
+            ->where('proposal_id', null)->get();
 
         $amendRaws = AppDetailProductAmendIncreaseRaw::where('applicationHead_id', $id)->get();
         $question = AskQuestion::where('applicationHead_id', $id)->first();
@@ -4033,12 +4033,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -4120,12 +4120,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.amendment.appDetailForeginCapitalExtend', compact('application_head', 'admins', 'formId', 'checklists',
             'selectedLists', 'letter_head', 'foreignCapital', 'profile', 'attaches', 'foreignCapitalHistory', 'year', 'date', 'permit', 'additionalAtt', 'micInfo', 'notesheet', 'adminPerson'));
@@ -4239,19 +4239,19 @@ class AdminController extends Controller
         $invPeriodDateFrom = ProposalInvPeriod::where('profile_id', $profile->id)->orderBy('id', 'asc')->first();
         $invPeriodDateTo = ProposalInvPeriod::where('profile_id', $profile->id)->orderBy('id', 'desc')->first();
         $date = ConstructionPeriodInformation::where('profile_id', $profile->id)
-                ->orderBy('ApplyTimes', 'desc')->first();
+            ->orderBy('ApplyTimes', 'desc')->first();
 
         //investor amend
         if ($application_head->applicationType_id == 7) {
             $investorAmend = InvestorAmendment::where('applicationHead_id', $application_head->id)->first();
             $originalInvestor = ApplicationHead::join('investor_amendment_histories as ih', 'ih.applicationHead_id', 'application_heads.id')
-                                ->join('nationalities as n', 'n.id', 'ih.InvestorNationality_id')
-                                ->select('ih.*', 'n.NationalityName')
-                                ->where('ih.profile_id', $application_head->profile_id)
-                                ->where('application_heads.status_id', 9)
-                                ->where('application_heads.id', '<', $application_head->id)
-                                ->orderBy('ih.id', 'asc')
-                                ->first();
+                ->join('nationalities as n', 'n.id', 'ih.InvestorNationality_id')
+                ->select('ih.*', 'n.NationalityName')
+                ->where('ih.profile_id', $application_head->profile_id)
+                ->where('application_heads.status_id', 9)
+                ->where('application_heads.id', '<', $application_head->id)
+                ->orderBy('ih.id', 'asc')
+                ->first();
 
             $investorAmendHistory = InvestorAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
@@ -4260,12 +4260,12 @@ class AdminController extends Controller
         //company amend
         elseif ($application_head->applicationType_id == 8) {
             $originalCompanyName = ApplicationHead::join('company_amendment_histories as ch', 'ch.applicationHead_id', 'application_heads.id')
-                                ->select('ch.*')
-                                ->where('ch.profile_id', $application_head->profile_id)
-                                ->where('application_heads.status_id', 9)
-                                ->where('application_heads.id', '<', $application_head->id)
-                                ->orderBy('ch.id', 'asc')
-                                ->first();
+                ->select('ch.*')
+                ->where('ch.profile_id', $application_head->profile_id)
+                ->where('application_heads.status_id', 9)
+                ->where('application_heads.id', '<', $application_head->id)
+                ->orderBy('ch.id', 'asc')
+                ->first();
             $companyAmend = CompanyAmendment::where('applicationHead_id', $application_head->id)->first();
             $companyAmendHistory = CompanyAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
@@ -4275,15 +4275,15 @@ class AdminController extends Controller
         elseif ($application_head->applicationType_id == 14) {
             $parentComAmend = ParentCompanyAmendment::where('applicationHead_id', $application_head->id)->first();
             $originalParentCom = ApplicationHead::join('parent_company_amendment_histories as ph', 'ph.applicationHead_id', 'application_heads.id')
-                                ->join('countries as c', 'c.id', 'ph.parentEstablishCountry')
-                                ->select('ph.*', 'c.CountryName')
-                                ->where([
-                                    ['ph.profile_id', $application_head->profile_id],
-                                    ['application_heads.status_id', 9],
-                                    ['application_heads.id', '<', $application_head->id],
-                                ])
-                                ->orderBy('ph.id', 'asc')
-                                ->first();
+                ->join('countries as c', 'c.id', 'ph.parentEstablishCountry')
+                ->select('ph.*', 'c.CountryName')
+                ->where([
+                    ['ph.profile_id', $application_head->profile_id],
+                    ['application_heads.status_id', 9],
+                    ['application_heads.id', '<', $application_head->id],
+                ])
+                ->orderBy('ph.id', 'asc')
+                ->first();
             $parentComAmendHistory = ParentCompanyAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'parentComAmend', 'parentComAmendHistory', 'originalParentCom', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
@@ -4322,15 +4322,15 @@ class AdminController extends Controller
 
             //application_heads and  application_detail_labours
             $detailLabour = DB::table('application_heads as appHead')
-                                ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
-                                ->select(DB::raw('count(*) as qty'))
-                                ->where('appHead.user_id', $application_head->user_id)
-                                ->where('appHead.status_id', 9)
-                                ->where('appLabour.ResignStatus', 'no')
-                                ->first();
+                ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+                ->select(DB::raw('count(*) as qty'))
+                ->where('appHead.user_id', $application_head->user_id)
+                ->where('appHead.status_id', 9)
+                ->where('appLabour.ResignStatus', 'no')
+                ->first();
             $appointedLabour = AppointedLabourOpening::where('user_id', $application_head->user_id)
-                            ->where('finish', 'yes')
-                            ->where('ResignStatus', 'no')->count();
+                ->where('finish', 'yes')
+                ->where('ResignStatus', 'no')->count();
 
             $finishLabour = 0;
             if ($detailLabour || $appointedLabour) {
@@ -4394,9 +4394,9 @@ class AdminController extends Controller
             $amend = AppDetailTypeofBusinessAmend::where('applicationHead_id', $id)->first();
             $historyProducts = ProductAmendHistory::where('applicationHead_id', $id)->get();
             $amendProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                        ->where('IsEdit', '!=', null)->where('IsActive', '!=', 0)->get();
+                ->where('IsEdit', '!=', null)->where('IsActive', '!=', 0)->get();
             $addProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                    ->where('proposal_id', null)->get();
+                ->where('proposal_id', null)->get();
             $amendRaws = AppDetailProductAmendIncreaseRaw::where('applicationHead_id', $id)->get();
             $question = AskQuestion::where('applicationHead_id', $id)->first();
 
@@ -4407,7 +4407,7 @@ class AdminController extends Controller
             $history = ChangeBusinessSystemHistory::where('applicationHead_id', $id)->first();
             $amend = AppDetailChangeBusinessSystem::where('applicationHead_id', $id)->first();
             $products = SpecificProduct::where('user_id', $application_head->user_id)
-                        ->where('IsActive', '!=', 0)->get();
+                ->where('IsActive', '!=', 0)->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'history', 'amend', 'products', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
@@ -4422,10 +4422,10 @@ class AdminController extends Controller
         elseif ($application_head->applicationType_id == 41) {
             $historyProducts = ProductAmendHistory::where('applicationHead_id', $id)->get();
             $amendProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                            ->where('IsEdit', '!=', null)
-                            ->where('IsActive', '!=', 0)->get();
+                ->where('IsEdit', '!=', null)
+                ->where('IsActive', '!=', 0)->get();
             $addProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                        ->where('proposal_id', null)->get();
+                ->where('proposal_id', null)->get();
 
             $amendRaws = AppDetailProductAmendIncreaseRaw::where('applicationHead_id', $id)->get();
             $historyCount = $historyProducts->count();
@@ -4462,7 +4462,7 @@ class AdminController extends Controller
             }
             $rawHistories = AppDetailAnnualRawBalance::where('applicationHead_id', $id)->get();
             $products = AppDetailAnnualRawProduct::where('applicationHead_id', $id)
-                        ->where('IsActive', '!=', 0)->get();
+                ->where('IsActive', '!=', 0)->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws', 'rawHistories', 'taxexempted', 'tax', 'products'));
         }
@@ -4475,100 +4475,100 @@ class AdminController extends Controller
             }
 
             $machineItems = ApprovedProposalMachine::where('applicationHead_id', $application_head->id)
-                    ->where('IsTaxExemptedCO', '=', $isTaxExempt)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 1)
-                    ->get();
+                ->where('IsTaxExemptedCO', '=', $isTaxExempt)
+                ->where('itemType_id', '=', 1)
+                ->where('machineType_id', '=', 1)
+                ->get();
             $buildingItems = ApprovedProposalMachine::where('applicationHead_id', $application_head->id)
-                    ->where('IsTaxExemptedCO', '=', $isTaxExempt)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 2)
-                    ->get();
+                ->where('IsTaxExemptedCO', '=', $isTaxExempt)
+                ->where('itemType_id', '=', 1)
+                ->where('machineType_id', '=', 2)
+                ->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machineItems', 'buildingItems'));
         }
         // machine invoice(tax exempt/tax)
         elseif ($application_head->applicationType_id == 4 || $application_head->applicationType_id == 49) {
             $machineItems = DB::table('application_detail_machines as ad')
-                    ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
-                    ->where('ad.applicationHead_id', $id)
-                    ->where('am.machineType_id', 1)
-                    ->get();
+                ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+                ->join('countries', 'countries.id', '=', 'am.country_id')
+                ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
+                ->where('ad.applicationHead_id', $id)
+                ->where('am.machineType_id', 1)
+                ->get();
             $buildingItems = DB::table('application_detail_machines as ad')
-                    ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
-                    ->where('ad.applicationHead_id', $id)
-                    ->where('am.machineType_id', 2)
-                    ->get();
+                ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+                ->join('countries', 'countries.id', '=', 'am.country_id')
+                ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
+                ->where('ad.applicationHead_id', $id)
+                ->where('am.machineType_id', 2)
+                ->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machineItems', 'buildingItems'));
         }
         // raw invoice(tax exempt/tax)
         elseif ($application_head->applicationType_id == 6 || $application_head->applicationType_id == 10) {
             $raws = DB::table('application_detail_raws as ad')
-                    ->join('application_detail_annual_raw_form6s as am', 'ad.proposal_raw_id', '=', 'am.id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+                ->join('application_detail_annual_raw_form6s as am', 'ad.proposal_raw_id', '=', 'am.id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+                ->join('countries', 'countries.id', '=', 'am.country_id')
+                ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
+                ->where('ad.applicationHead_id', $id)
+                ->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws'));
         }
         // return machine
         elseif ($application_head->applicationType_id == 15) {
             $items = DB::table('application_detail_return_machines as ar')
-                        ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                        ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                        ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                        ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                        ->where('ar.applicationHead_id', $id)
-                        ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'am.Unit')
-                        ->get();
+                ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+                ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->where('ar.applicationHead_id', $id)
+                ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'am.Unit')
+                ->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // return raw
         elseif ($application_head->applicationType_id == 16) {
             $items = DB::table('application_detail_return_raws as ar')
-                        ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
-                        ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
-                        ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                        ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                        ->where('ar.applicationHead_id', $id)
-                        ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'am.Unit')
-                        ->get();
+                ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
+                ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+                ->where('ar.applicationHead_id', $id)
+                ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'am.Unit')
+                ->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // reexport machine
         elseif ($application_head->applicationType_id == 12) {
             $items = DB::table('application_detail_reexport_machines as ar')
-                    ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                    ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->where('ar.applicationHead_id', $id)
-                    ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
-                    ->get();
+                ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+                ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->where('ar.applicationHead_id', $id)
+                ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
+                ->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // reexport raw
         elseif ($application_head->applicationType_id == 13) {
             $items = DB::table('application_detail_reexport_raws as ar')
-                    ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
-                    ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->where('ar.applicationHead_id', $id)
-                    ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
-                    ->get();
+                ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
+                ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
+                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+                ->where('ar.applicationHead_id', $id)
+                ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
+                ->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
@@ -4599,14 +4599,14 @@ class AdminController extends Controller
         // raw amend (tax exempt/tax)
         elseif ($application_head->applicationType_id == 21 || $application_head->applicationType_id == 51) {
             $amends = AppDetailRawAmend::where('applicationHead_id', $id)
-                 ->where('IsActive', '!=', 0)->get();
+                ->where('IsActive', '!=', 0)->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends'));
         }
         // machine amend(proposal/approved amend)
         elseif ($application_head->applicationType_id == 20 || $application_head->applicationType_id == 52) {
             $amends = ApplicationDetailMachineAmend::where('applicationHead_id', $id)
-                 ->where('IsActive', '!=', 0)->get();
+                ->where('IsActive', '!=', 0)->get();
 
             return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends'));
         }
@@ -4637,8 +4637,8 @@ class AdminController extends Controller
             ]);
         } elseif ($application_head->applicationType_id == 32) {
             ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)
-                                    ->where('ApplyTimes', null)
-                                    ->delete();
+                ->where('ApplyTimes', null)
+                ->delete();
             $approve = $this->RequestPaymentWithReply($application_head, $id);
             $construction = ConstructionPeriodExtend::where('applicationHead_id', $application_head->id)->get();
 
@@ -4656,22 +4656,22 @@ class AdminController extends Controller
             }
 
             // $data = array(
-                //             'username' => $app_head->user->name,
-                //             // 'cmt' => $request->cmt,
-                //             'email' => $app_head->user->email,
-                //             'CompanyName' => $app_head->CompanyName,
-                //             'ReferenceID' => $app_head->ReferenceID,
-                //             'subject' => $app_head->subject,
-                //         );
+            //             'username' => $app_head->user->name,
+            //             // 'cmt' => $request->cmt,
+            //             'email' => $app_head->user->email,
+            //             'CompanyName' => $app_head->CompanyName,
+            //             'ReferenceID' => $app_head->ReferenceID,
+            //             'subject' => $app_head->subject,
+            //         );
 
             // \Mail::send(
-                //     'admin.labourDetail.approveLabourMail',
-                //     ['data' => $data],
-                //     function ($message) use ($data) {
-                //         $message
-                //             ->from('htetyadana123@gmail.com', 'DICA')
-                //             ->to($data['email'])->subject('Your Application had been approved.');
-                //     }
+            //     'admin.labourDetail.approveLabourMail',
+            //     ['data' => $data],
+            //     function ($message) use ($data) {
+            //         $message
+            //             ->from('htetyadana123@gmail.com', 'DICA')
+            //             ->to($data['email'])->subject('Your Application had been approved.');
+            //     }
             // );
         }
         $application_head->update([
@@ -4701,13 +4701,13 @@ class AdminController extends Controller
 
         // reexport raw (tax exempt)/ tax
         $raws = DB::table('application_detail_reexport_raws as ar')
-                ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
-                ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
-                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                ->where('ar.applicationHead_id', $id)
-                ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
-                ->get();
+            ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
+            ->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
@@ -4717,12 +4717,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -4746,13 +4746,13 @@ class AdminController extends Controller
 
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
         $machines = DB::table('application_detail_reexport_machines as ar')
-                    ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                    ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->where('ar.applicationHead_id', $id)
-                    ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
-                    ->get();
+            ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+            ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
+            ->get();
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
@@ -4761,12 +4761,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -4794,13 +4794,13 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $machines = DB::table('application_detail_return_machines as ar')
-                        ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                        ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                        ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                        ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                        ->where('ar.applicationHead_id', $id)
-                        ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
-                        ->get();
+            ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+            ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
+            ->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $item_data = ApplyItemData::where('applicationHead_id', $id)->first();
@@ -4811,12 +4811,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -4843,13 +4843,13 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $raws = DB::table('application_detail_return_raws as ar')
-                        ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
-                        ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
-                        ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                        ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                        ->where('ar.applicationHead_id', $id)
-                        ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
-                        ->get();
+            ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
+            ->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $item_data = ApplyItemData::where('applicationHead_id', $id)->first();
@@ -4860,12 +4860,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -4891,10 +4891,10 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $amends = ApplicationDetailMachineAmend::where('applicationHead_id', $id)
-                 ->where('IsActive', '!=', 0)->get();
+            ->where('IsActive', '!=', 0)->get();
         $amendHistories = MachineAmendHistory::where('applicationHead_id', $id)->get();
         $addItems = ApplicationDetailMachineAmend::where('applicationHead_id', $id)
-                                ->where('proposal_id', null)->get();
+            ->where('proposal_id', null)->get();
         $balanceAmt = AmendBalanceAmt::where('applicationHead_id', $id)->first();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
@@ -4903,12 +4903,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -4935,10 +4935,10 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $amends = AppDetailRawAmend::where('applicationHead_id', $id)
-                 ->where('IsActive', '!=', 0)->get();
+            ->where('IsActive', '!=', 0)->get();
         $amendHistories = AppDetailRawAmendHistory::where('applicationHead_id', $id)->get();
         $addItems = AppDetailRawAmend::where('applicationHead_id', $id)
-                                ->where('proposal_id', null)->get();
+            ->where('proposal_id', null)->get();
         $balanceAmt = AmendBalanceAmt::where('applicationHead_id', $id)->first();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
@@ -4947,12 +4947,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -4988,12 +4988,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
         return view('admin.importDetail.drawBackTI', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'drawback', 'attaches', 'id', 'user_id', 'appType_id', 'invoices', 'micInfo', 'receiver', 'notesheet', 'adminPerson', 'micLetters'));
@@ -5027,12 +5027,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.importDetail.drawBackTI', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'exportDrawback', 'attaches', 'id', 'user_id', 'appType_id', 'invoices', 'micInfo', 'receiver', 'notesheet', 'adminPerson', 'micLetters'));
     }
@@ -5056,13 +5056,13 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $machines = DB::table('application_detail_return_and_repairs as ar')
-                    ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                    ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->where('ar.applicationHead_id', $id)
-                    ->select('ar.*', 'am.Description', 'am.Qty', 'am.Unit', 'am.UnitPrice', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
-                    ->get();
+            ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+            ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'am.Unit', 'am.UnitPrice', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
+            ->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
@@ -5072,12 +5072,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
@@ -5105,12 +5105,12 @@ class AdminController extends Controller
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
         $products = DB::table('application_detail_finished_goods as ad')
-                    ->join('app_detail_annual_raw_products as am', 'ad.product_id', '=', 'am.id')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->select('ad.*', 'am.Description', 'hs_codes.code', 'am.Unit', 'am.UnitPrice', 'am.Qty', 'ah.Year')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+            ->join('app_detail_annual_raw_products as am', 'ad.product_id', '=', 'am.id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->select('ad.*', 'am.Description', 'hs_codes.code', 'am.Unit', 'am.UnitPrice', 'am.Qty', 'ah.Year')
+            ->where('ad.applicationHead_id', $id)
+            ->get();
 
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $item_attaches = ItemAttach::where('applicationHead_id', $id)->get();
@@ -5129,12 +5129,12 @@ class AdminController extends Controller
         $appType_id = $application_head->applicationType_id;
 
         $products = DB::table('application_detail_finished_goods as ad')
-                    ->join('app_detail_annual_raw_products as am', 'ad.product_id', '=', 'am.id')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->select('ad.*', 'am.Description', 'hs_codes.code', 'am.Unit', 'am.UnitPrice', 'am.Qty', 'ah.Year')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+            ->join('app_detail_annual_raw_products as am', 'ad.product_id', '=', 'am.id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->select('ad.*', 'am.Description', 'hs_codes.code', 'am.Unit', 'am.UnitPrice', 'am.Qty', 'ah.Year')
+            ->where('ad.applicationHead_id', $id)
+            ->get();
 
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $item_attaches = ItemAttach::where('applicationHead_id', $id)->get();
@@ -5188,12 +5188,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -5280,7 +5280,7 @@ class AdminController extends Controller
 
         // check if user also apply tax incentive
         $isTaxIncentive = AmendAttachment::where('applicationHead_id', $id)
-                            ->where('attach_description_id', 51)->count();
+            ->where('attach_description_id', 51)->count();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
         $micInfo = MICInformation::first();
 
@@ -5316,12 +5316,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -5377,9 +5377,9 @@ class AdminController extends Controller
 
         $historyProducts = ProductAmendHistory::where('applicationHead_id', $id)->get();
         $amendProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                        ->where('IsEdit', '!=', null)->where('IsActive', '!=', 0)->get();
+            ->where('IsEdit', '!=', null)->where('IsActive', '!=', 0)->get();
         $addProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                    ->where('proposal_id', null)->get();
+            ->where('proposal_id', null)->get();
 
         $amendRaws = AppDetailProductAmendIncreaseRaw::where('applicationHead_id', $id)->get();
 
@@ -5391,12 +5391,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -5421,7 +5421,7 @@ class AdminController extends Controller
         $history = ChangeBusinessSystemHistory::where('applicationHead_id', $id)->first();
         $amend = AppDetailChangeBusinessSystem::where('applicationHead_id', $id)->first();
         $products = SpecificProduct::where('user_id', $application_head->user_id)
-                    ->where('IsActive', '!=', 0)->get();
+            ->where('IsActive', '!=', 0)->get();
 
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
@@ -5430,12 +5430,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
@@ -5472,12 +5472,12 @@ class AdminController extends Controller
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $section = collect(Auth::user()->sections);
         $adminPerson = Admin::leftJoin('admin_sections as s', 'admins.id', 's.admin_id')->where('admins.id', '!=', 1)
-                ->select('admins.*')
-                ->where('admins.permitType_id', Auth::user()->permitType_id)
-                ->where(function ($query) use ($section) {
-                    $query->whereIn('s.section_id', $section->pluck('id')->all())
-                        ->orwhereNull('s.section_id');
-                })->get();
+            ->select('admins.*')
+            ->where('admins.permitType_id', Auth::user()->permitType_id)
+            ->where(function ($query) use ($section) {
+                $query->whereIn('s.section_id', $section->pluck('id')->all())
+                    ->orwhereNull('s.section_id');
+            })->get();
 
         return view('admin.financeDetail.appDetailShareTransfer', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'shareTransferHistory', 'attaches', 'shareTransfer', 'receiver', 'addAttaches', 'currencies', 'micInfo', 'notesheet', 'adminPerson'));
     }
@@ -5536,14 +5536,14 @@ class AdminController extends Controller
 
         $budgetYearStart = BudgetInformation::where('applicationHead_id', $application_head->id)->first();
         $budgetYearEnd = BudgetInformation::where('applicationHead_id', $application_head->id)
-                        ->orderBy('id', 'desc')->first();
+            ->orderBy('id', 'desc')->first();
         $budgetYearStart = $budgetYearStart->budgetYear;
         $budgetYearEnd = $budgetYearEnd->budgetYear;
         $fundData = FundRepatriationInformation::where('applicationHead_id', $application_head->id);
         $fundInfo = $fundData->get();
 
         $fundTotal = $fundData->select(DB::raw('SUM(repatriateAmount) as fundTotal'))
-                            ->groupBy('applicationHead_id')->first();
+            ->groupBy('applicationHead_id')->first();
         $fundTotal = $fundTotal->fundTotal;
 
         $foreignCurrency = ForeignCurrencyTransfer::where('applicationHead_id', $application_head->id)->first();
@@ -5729,10 +5729,10 @@ class AdminController extends Controller
         //  dd($approve_letter_id);
 
         $profile = DB::table('profiles')
-                    ->join('application_heads', 'application_heads.profile_id', '=', 'profiles.id')
-                    ->where('application_heads.id', '=', $id)
-                    ->select('profiles.*')
-                    ->get();
+            ->join('application_heads', 'application_heads.profile_id', '=', 'profiles.id')
+            ->where('application_heads.id', '=', $id)
+            ->select('profiles.*')
+            ->get();
 
         $app_head->update([
             'ApprovedDate' => now(),
@@ -5776,10 +5776,10 @@ class AdminController extends Controller
             $approve_letter_id = $approveLetter->approve_letter_no->id;
 
             $profile = DB::table('profiles')
-                        ->join('application_heads', 'application_heads.profile_id', '=', 'profiles.id')
-                        ->where('application_heads.id', '=', $id)
-                        ->select('profiles.*')
-                        ->get();
+                ->join('application_heads', 'application_heads.profile_id', '=', 'profiles.id')
+                ->where('application_heads.id', '=', $id)
+                ->select('profiles.*')
+                ->get();
             $permitLand = PermitLand::where('user_id', $app_head->user_id)->first();
 
             $app_head->update([
@@ -5835,15 +5835,15 @@ class AdminController extends Controller
         if (($application_head->status_id == 1 || $application_head->status_id == 5) and Auth::user()->rank->IsCaseAssignmentOfficer == 1) {
             if ($section->isEmpty()) {
                 $admins = Admin::where('admins.rank_id', '<', '5')
-                                ->where('admins.rank_id', '>', '1')
-                                ->where('permitType_id', Auth::user()->permitType_id)->get();
+                    ->where('admins.rank_id', '>', '1')
+                    ->where('permitType_id', Auth::user()->permitType_id)->get();
             } else {
                 $admins = Admin::join('admin_sections as as', 'as.admin_id', 'admins.id')
-                ->select('admins.*')
-                ->where('admins.rank_id', '<', '5')
-                ->where('admins.rank_id', '>', '1')
-                ->whereIn('as.section_id', $section->pluck('id')->all())
-                ->where('permitType_id', Auth::user()->permitType_id)->get();
+                    ->select('admins.*')
+                    ->where('admins.rank_id', '<', '5')
+                    ->where('admins.rank_id', '>', '1')
+                    ->whereIn('as.section_id', $section->pluck('id')->all())
+                    ->where('permitType_id', Auth::user()->permitType_id)->get();
             }
         }
 
@@ -5851,48 +5851,48 @@ class AdminController extends Controller
         // ****
         elseif ($application_head->status_id == 2 && Auth::user()->rank->IsCaseOfficer == 1) {
             $admins = Admin::leftJoin('admin_sections as as', 'as.admin_id', 'admins.id')
-                            ->select('admins.*')
-                            ->where('admins.rank_id', '>', Auth::user()->rank_id)
-                            ->where('permitType_id', Auth::user()->permitType_id)
-                            ->where(function ($query) use ($section) {
-                                $query->whereIn('as.section_id', $section->pluck('id')->all())
-                                        ->orwhereNull('as.section_id');
-                            })->get();
+                ->select('admins.*')
+                ->where('admins.rank_id', '>', Auth::user()->rank_id)
+                ->where('permitType_id', Auth::user()->permitType_id)
+                ->where(function ($query) use ($section) {
+                    $query->whereIn('as.section_id', $section->pluck('id')->all())
+                        ->orwhereNull('as.section_id');
+                })->get();
         }
 
         // inprocess (so, dso, ad, dd)
         elseif ($application_head->status_id == 3 && Auth::user()->rank_id < 6) {
             $admins = Admin::leftJoin('admin_sections as as', 'as.admin_id', 'admins.id')
-                            ->select('admins.*')
-                            ->where('admins.rank_id', '>', '1')
-                            ->where('permitType_id', Auth::user()->permitType_id)
-                            ->where('admins.id', '!=', Auth::user()->id)
-                            ->where(function ($query) use ($section) {
-                                $query->whereIn('as.section_id', $section->pluck('id')->all())
-                                        ->orwhereNull('as.section_id');
-                            })->get();
+                ->select('admins.*')
+                ->where('admins.rank_id', '>', '1')
+                ->where('permitType_id', Auth::user()->permitType_id)
+                ->where('admins.id', '!=', Auth::user()->id)
+                ->where(function ($query) use ($section) {
+                    $query->whereIn('as.section_id', $section->pluck('id')->all())
+                        ->orwhereNull('as.section_id');
+                })->get();
         }
 
         // reapply state (case officer)
         elseif ($application_head->status_id == 10) {
             $sendback_histories = SendBackHistory::where('applicationHead_id', $application_head->id)->get();
             $admins = Admin::leftJoin('admin_sections as as', 'as.admin_id', 'admins.id')
-                            ->select('admins.*')
-                            ->where('admins.rank_id', '>', Auth::user()->rank_id)
-                            ->where('permitType_id', Auth::user()->permitType_id)
-                            ->where('admins.id', '!=', Auth::user()->id)
-                            ->where(function ($query) use ($section) {
-                                $query->whereIn('as.section_id', $section->pluck('id')->all())
-                                        ->orwhereNull('as.section_id');
-                            })->get();
+                ->select('admins.*')
+                ->where('admins.rank_id', '>', Auth::user()->rank_id)
+                ->where('permitType_id', Auth::user()->permitType_id)
+                ->where('admins.id', '!=', Auth::user()->id)
+                ->where(function ($query) use ($section) {
+                    $query->whereIn('as.section_id', $section->pluck('id')->all())
+                        ->orwhereNull('as.section_id');
+                })->get();
         }
 
         // other rank (Director, DDG, DG) All Sections
         else {
             $admins = Admin::where('rank_id', '>', '1')
-                            ->where('permitType_id', Auth::user()->permitType_id)
-                            ->where('id', '!=', Auth::user()->id)
-                            ->get();
+                ->where('permitType_id', Auth::user()->permitType_id)
+                ->where('id', '!=', Auth::user()->id)
+                ->get();
         }
 
         return $admins;

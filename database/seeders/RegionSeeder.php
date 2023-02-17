@@ -49,7 +49,9 @@ class RegionSeeder extends Seeder
             foreach ($all as $key => [, $region_name, $district_name, $township_name, $subtownship_name]) {
                 printf("seed: %s\n", implode(' | ', [$key, $region_name, $district_name, $township_name, $subtownship_name]));
 
-                if (! $region_name) continue;
+                if (! $region_name) {
+                    continue;
+                }
                 $region = Region::firstOrCreate(
                     ['RegionName' => $t($region_name)],
                     ['RegionNameMM' => $region_name],
@@ -62,19 +64,25 @@ class RegionSeeder extends Seeder
                     );
                 }
 
-                if(! $district_name) continue;
+                if (! $district_name) {
+                    continue;
+                }
                 $district = $region->districts()->firstOrCreate(
                     ['DistrictName' => $t($district_name, 'district')],
                     ['DistrictNameMM' => $district_name],
                 );
 
-                if(! $township_name) continue;
+                if (! $township_name) {
+                    continue;
+                }
                 $township = $district->townships()->firstOrCreate(
                     ['TownshipName' => $township_name],
                     ['TownshipNameEN' => $t($township_name, 'township')],
                 );
 
-                if (! $subtownship_name) continue;
+                if (! $subtownship_name) {
+                    continue;
+                }
                 $township->subtownships()->firstOrCreate([
                     'subtownship_name' => $t($subtownship_name, 'subtownship'),
                     'subtownship_name_mm' => $subtownship_name,

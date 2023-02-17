@@ -35,10 +35,10 @@ use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
 use App\Models\SubLeaseLandReport;
 use App\Traits\AppHeadTrait;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -50,7 +50,7 @@ class FinanceController extends Controller
     public function loanApproval()
     {
         $loan = LoanInformation::where('user_id', Auth::user()->id)
-                             ->where('LoanInfo', 'Foreign')->get();
+            ->where('LoanInfo', 'Foreign')->get();
         $loanType = LoanType::all();
         $currency = Currency::all();
 
@@ -110,7 +110,7 @@ class FinanceController extends Controller
         ]);
 
         $loanInfo = LoanInformation::where('profile_id', $profile->id)
-                                ->where('LoanInfo', 'Foreign')->get();
+            ->where('LoanInfo', 'Foreign')->get();
 
         // loanRadio == 1 ? loanApproval:loanRemove
         LoanApproval::create([
@@ -327,7 +327,7 @@ class FinanceController extends Controller
      public function landLeaseContract()
      {
          $lands = ProposalLand::where('user_id', Auth::user()->id)
-                             ->get();
+             ->get();
          $landType = LandType::all();
          $searchLand = '';
 
@@ -381,8 +381,8 @@ class FinanceController extends Controller
      public function getBuilding(Request $request)
      {
          $buildingInfo = BuildingInformation::where('user_id', Auth::user()->id)
-                         ->where('land_id', $request->land_id)
-                         ->get();
+             ->where('land_id', $request->land_id)
+             ->get();
 
          return response()->json([
              'buildingInfo' => $buildingInfo,
@@ -560,15 +560,15 @@ class FinanceController extends Controller
      public function shareTransferStore(Request $request)
      {
          $profile = Profile::where('user_id', Auth::user()->id)
-                    ->first();
+             ->first();
 
-        if (!ShareTransfer::where('user_id', Auth::user()->id)
-        ->where('applicationHead_id', null)
-        ->where('finish', 'no')->count()) {
-            return back()->withErrors([
-                'information' => 'Table Information Required!',
-            ])->withInput();
-        }
+         if (! ShareTransfer::where('user_id', Auth::user()->id)
+             ->where('applicationHead_id', null)
+             ->where('finish', 'no')->count()) {
+             return back()->withErrors([
+                 'information' => 'Table Information Required!',
+             ])->withInput();
+         }
 
          $subject = 'အစုရှယ်ယာလွှဲပြောင်းခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
          $rId = $this->referenceIdGenerate();
@@ -701,11 +701,11 @@ class FinanceController extends Controller
          }
 
          ShareTransfer::where('user_id', Auth::user()->id)
-                             ->where('applicationHead_id', null)->where('finish', 'no')
-                             ->update([
-                                 'applicationHead_id' => $application_head->id,
-                                 'finish' => 'yes',
-                             ]);
+             ->where('applicationHead_id', null)->where('finish', 'no')
+             ->update([
+                 'applicationHead_id' => $application_head->id,
+                 'finish' => 'yes',
+             ]);
          Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
 
          return redirect()->route('home');
@@ -986,16 +986,16 @@ class FinanceController extends Controller
              'bod_accept' => $request->bodAccept,
          ]);
          BudgetInformation::where('profile_id', $profile->id)
-                         ->where('applicationHead_id', null)
-                         ->update([
-                             'applicationHead_id' => $application_head->id,
-                         ]);
+             ->where('applicationHead_id', null)
+             ->update([
+                 'applicationHead_id' => $application_head->id,
+             ]);
 
          FundRepatriationInformation::where('profile_id', $profile->id)
-                         ->where('applicationHead_id', null)
-                         ->update([
-                             'applicationHead_id' => $application_head->id,
-                         ]);
+             ->where('applicationHead_id', null)
+             ->update([
+                 'applicationHead_id' => $application_head->id,
+             ]);
 
          Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
 
@@ -1159,10 +1159,10 @@ class FinanceController extends Controller
      public function searchSubLeaseLand(Request $request)
      {
          $land = DB::table('proposal_lands as p')
-                 ->join('land_types as l', 'p.landType', 'l.id')
-                 ->where('p.id', $request->id)
-                 ->select('p.*', 'l.nameMM')
-                 ->first();
+             ->join('land_types as l', 'p.landType', 'l.id')
+             ->where('p.id', $request->id)
+             ->select('p.*', 'l.nameMM')
+             ->first();
          $profile = Profile::where('user_id', Auth::user()->id)->first();
 
          return response()->json([
@@ -1299,32 +1299,32 @@ class FinanceController extends Controller
              $otherCapital = OtherInvestmentPlanChange::where('applicationHead_id', $id)->get();
 
              InvestmentPlanChange::where('applicationHead_id', $id)
-             ->update([
-                 'cashMMK' => $request->cashMMK,
-                 'cashUSD' => $request->cashUSD,
-                 'machineMMK' => $request->machineMMK,
-                 'machineUSD' => $request->machineUSD,
-                 'rawMMK' => $request->rawMMK,
-                 'rawUSD' => $request->rawUSD,
-                 'constructionMMK' => $request->constructionMMK,
-                 'constructionUSD' => $request->constructionUSD,
-                 'vehicleMMK' => $request->vehicleMMK,
-                 'vehicleUSD' => $request->vehicleUSD,
-                 'buildingMMK' => $request->buildingMMK,
-                 'buildingUSD' => $request->buildingUSD,
-                 'furnitureMMK' => $request->furnitureMMK,
-                 'furnitureUSD' => $request->furnitureUSD,
-                 'intellectualUSD' => $request->intellectualUSD,
-                 'intellectualMMK' => $request->intellectualMMK,
-                 'cashTotal' => $request->cashTotal,
-                 'machineTotal' => $request->machineTotal,
-                 'constructionTotal' => $request->constructionTotal,
-                 'vehicleTotal' => $request->vehicleTotal,
-                 'rawTotal' => $request->rawTotal,
-                 'buildingTotal' => $request->buildingTotal,
-                 'furnitureTotal' => $request->furnitureTotal,
-                 'intellectualTotal' => $request->intellectualTotal,
-             ]);
+                 ->update([
+                     'cashMMK' => $request->cashMMK,
+                     'cashUSD' => $request->cashUSD,
+                     'machineMMK' => $request->machineMMK,
+                     'machineUSD' => $request->machineUSD,
+                     'rawMMK' => $request->rawMMK,
+                     'rawUSD' => $request->rawUSD,
+                     'constructionMMK' => $request->constructionMMK,
+                     'constructionUSD' => $request->constructionUSD,
+                     'vehicleMMK' => $request->vehicleMMK,
+                     'vehicleUSD' => $request->vehicleUSD,
+                     'buildingMMK' => $request->buildingMMK,
+                     'buildingUSD' => $request->buildingUSD,
+                     'furnitureMMK' => $request->furnitureMMK,
+                     'furnitureUSD' => $request->furnitureUSD,
+                     'intellectualUSD' => $request->intellectualUSD,
+                     'intellectualMMK' => $request->intellectualMMK,
+                     'cashTotal' => $request->cashTotal,
+                     'machineTotal' => $request->machineTotal,
+                     'constructionTotal' => $request->constructionTotal,
+                     'vehicleTotal' => $request->vehicleTotal,
+                     'rawTotal' => $request->rawTotal,
+                     'buildingTotal' => $request->buildingTotal,
+                     'furnitureTotal' => $request->furnitureTotal,
+                     'intellectualTotal' => $request->intellectualTotal,
+                 ]);
              foreach ($otherCapital as $other) {
                  $otherMMK = 'otherMMK'.$other->id;
                  $otherUSD = 'otherUSD'.$other->id;
@@ -1339,7 +1339,7 @@ class FinanceController extends Controller
 
          foreach ($attaches as $att) {
              $file = public_path().$att->path;
-            File::delete($file);
+             File::delete($file);
 
              $attach = $request->file('attach'.$att->id);
              $attach = $this->storeAttachments($attach);
@@ -1353,7 +1353,7 @@ class FinanceController extends Controller
          }
          foreach ($addAttaches as $addAttach) {
              $file = public_path().$addAttach->path;
-            File::delete($file);
+             File::delete($file);
 
              $attach = $request->file('add_attach'.$addAttach->id);
              if ($application_head->applicationType_id == 43) {

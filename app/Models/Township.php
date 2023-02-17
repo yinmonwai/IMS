@@ -11,7 +11,8 @@ class Township extends Model
 
     protected $fillable = ['TownshipName', 'TownshipNameEN', 'district_id', 'zone_id'];
 
-    function subtownships() {
+    public function subtownships()
+    {
         return $this->hasMany(Subtownship::class);
     }
 }

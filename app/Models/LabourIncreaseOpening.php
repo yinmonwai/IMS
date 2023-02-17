@@ -25,9 +25,9 @@ class LabourIncreaseOpening extends Model
     public function scopeLabouropening($query, $profile_id, $labourType_id)
     {
         return $query->where('profile_id', $profile_id)
-                        ->where('labourType_id', $labourType_id)
-                        ->where('finish', 'yes')
-                        ->groupBy('labourType_id')
-                        ->sum('quantity');
+            ->where('labourType_id', $labourType_id)
+            ->where('finish', 'yes')
+            ->groupBy('labourType_id')
+            ->sum('quantity');
     }
 }

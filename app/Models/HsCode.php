@@ -11,7 +11,8 @@ class HsCode extends Model
 
     protected $fillable = ['code', 'name'];
 
-    function codes() {
+    public function codes()
+    {
         return $this->hasMany(FirstHsCodeGp::class, 'code_id');
     }
 }

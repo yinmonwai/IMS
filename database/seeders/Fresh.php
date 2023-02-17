@@ -61,20 +61,20 @@ class Fresh extends Seeder
         'work_permit_durations',
         'zones',
     ];
+
     public function run()
     {
-
         Schema::disableForeignKeyConstraints();
-        Log::critical("disabled foreign key check");
+        Log::critical('disabled foreign key check');
         collect(DB::select('show tables'))
-            ->flatMap(fn ($v) => array_values(((array)$v)))
-            ->filter(fn ($t) => !in_array($t, $this->whitelist))
+            ->flatMap(fn ($v) => array_values(((array) $v)))
+            ->filter(fn ($t) => ! in_array($t, $this->whitelist))
             ->each(function ($t) {
-                Log::critical("truncating " . $t);
+                Log::critical('truncating '.$t);
                 DB::table($t)->truncate();
-                Log::critical("truncated " . $t);
+                Log::critical('truncated '.$t);
             });
         Schema::enableForeignKeyConstraints();
-        Log::critical("enabled foreign key check");
+        Log::critical('enabled foreign key check');
     }
 }

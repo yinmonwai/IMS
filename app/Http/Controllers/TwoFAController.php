@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\UserCode;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 class TwoFAController extends Controller
@@ -35,9 +35,9 @@ class TwoFAController extends Controller
         ]);
 
         $find = UserCode::where('user_id', auth()->user()->id)
-                        ->where('code', $request->code)
-                        ->where('updated_at', '>=', now()->subMinutes(2))
-                        ->first();
+            ->where('code', $request->code)
+            ->where('updated_at', '>=', now()->subMinutes(2))
+            ->first();
 
         if (! is_null($find)) {
             Session::put('user_2fa', auth()->user()->id);

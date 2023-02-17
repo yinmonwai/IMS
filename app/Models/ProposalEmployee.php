@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class ProposalEmployee extends Model
 {
@@ -25,17 +25,17 @@ class ProposalEmployee extends Model
             ->where('profile_id', $profile_id);
     }
 
-    function labour_type()
+    public function labour_type()
     {
         return $this->belongsTo(LabourType::class, 'labourType_id');
     }
 
-    function scopeForeign(Builder $query)
+    public function scopeForeign(Builder $query)
     {
         return $query->where('labourType_id', 1);
     }
 
-    function scopeLocal(Builder $query)
+    public function scopeLocal(Builder $query)
     {
         return $query->where('labourType_id', 2);
     }

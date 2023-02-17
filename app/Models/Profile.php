@@ -40,7 +40,8 @@ class Profile extends Model
         return $this->belongsTo(BusinessSystem::class);
     }
 
-    public function other_business_system() {
+    public function other_business_system()
+    {
         return $this->hasOne(BusinessSystem::class);
     }
 
@@ -124,11 +125,13 @@ class Profile extends Model
         return $this->hasMany(ProposalInvPeriod::class, 'profile_id', 'id');
     }
 
-    public function attach($tag) {
+    public function attach($tag)
+    {
         return $this->attaches($tag)->first();
     }
 
-    public function attaches(...$tag) {
+    public function attaches(...$tag)
+    {
         return $this->profile_attaches()->tag($tag)->get();
     }
 
@@ -152,17 +155,18 @@ class Profile extends Model
         return $this->belongsToMany(Country::class, ExportCountry::class, 'profile_id', 'country_id')->wherePivot('type', 'service');
     }
 
-    function proposal_employees()
+    public function proposal_employees()
     {
         return $this->hasMany(ProposalEmployee::class);
     }
 
-    function appointed_labour_openings()
+    public function appointed_labour_openings()
     {
         return $this->hasMany(AppointedLabourOpening::class);
     }
 
-    function getFreezedAttribute() {
+    public function getFreezedAttribute()
+    {
         return $this->status === 2;
     }
 }

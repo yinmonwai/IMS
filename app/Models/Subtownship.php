@@ -8,9 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Subtownship extends Model
 {
     use HasFactory;
+
     protected $fillable = ['subtownship_name', 'subtownship_name_mm', 'township_id'];
 
-    function township()
+    public function township()
     {
         return $this->belongsTo(Township::class);
     }

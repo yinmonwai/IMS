@@ -15,8 +15,8 @@ trait AppHeadTrait
     public function referenceIdGenerate()
     {
         $referenceId = ApplicationHead::select('ReferenceID')
-        ->where('FirstApplyDate', '=', Carbon::now()->format('Y-m-d'))
-        ->latest()->first();
+            ->where('FirstApplyDate', '=', Carbon::now()->format('Y-m-d'))
+            ->latest()->first();
 
         if ($referenceId == null) {
             $rId = str_replace('-', '', Carbon::now()->format('Y-m-d')).'0001';

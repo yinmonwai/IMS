@@ -19,11 +19,12 @@ class ProposalLandLease extends Model
         'profile_id',
         'proposal_land_id',
     ];
+
     // public function proposal_land()
     // {
     //     return $this->belongsTo(ProposalLand::class, 'proposal_land_id', 'id');
     // }
-    function currency()
+    public function currency()
     {
         return $this->belongsTo(Currency::class);
     }

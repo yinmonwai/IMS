@@ -10,9 +10,9 @@ use App\Models\PermitEndorsementType;
 use App\Models\Rank;
 use App\Models\Section;
 use App\Rules\MatchOldPassword;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
@@ -45,11 +45,11 @@ class SuperAdminController extends Controller
 
             // unchecked 0
             DB::table('ranks')
-                  ->whereNotIn('id', $caseAssign)
-                  ->update(['IsCaseAssignmentOfficer' => 0]);
+                ->whereNotIn('id', $caseAssign)
+                ->update(['IsCaseAssignmentOfficer' => 0]);
         } else {
             DB::table('ranks')
-                  ->update(['IsCaseAssignmentOfficer' => 0]);
+                ->update(['IsCaseAssignmentOfficer' => 0]);
         }
 
         if (! is_null($caseOfficer)) {
@@ -59,11 +59,11 @@ class SuperAdminController extends Controller
             }
 
             DB::table('ranks')
-                  ->whereNotIn('id', $caseOfficer)
-                  ->update(['IsCaseOfficer' => 0]);
+                ->whereNotIn('id', $caseOfficer)
+                ->update(['IsCaseOfficer' => 0]);
         } else {
             DB::table('ranks')
-                  ->update(['IsCaseOfficer' => 0]);
+                ->update(['IsCaseOfficer' => 0]);
         }
 
         return redirect()->back();

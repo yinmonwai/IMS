@@ -33,11 +33,11 @@ use App\Models\Region;
 use App\Models\TotalAnnualEquity;
 use App\Models\Township;
 use App\Models\TypeofBusiness;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\File;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -48,7 +48,7 @@ class ReportingController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $quarterlyReport = QuarterlyPeriodReport::where('profile_id', $profile->id)
-                         ->orderBy('id', 'desc')->get();
+            ->orderBy('id', 'desc')->get();
 
         return view('quarterlyReportList', compact('quarterlyReport', 'profile'));
     }
@@ -64,61 +64,61 @@ class ReportingController extends Controller
         $position = Position::all();
         //labour_increase_openings
         $local = DB::table('labour_increase_openings')
-               ->select(DB::raw('SUM(quantity) as qty'))
-               ->where('profile_id', $profile->id)
-               ->where('labourType_id', 2)
-               ->where('finish', 'yes')
-               ->groupBy('labourType_id')
-               ->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('profile_id', $profile->id)
+            ->where('labourType_id', 2)
+            ->where('finish', 'yes')
+            ->groupBy('labourType_id')
+            ->first();
 
         $foreign = DB::table('labour_increase_openings')
-                    ->select(DB::raw('SUM(quantity) as qty'))
-                    ->where('profile_id', $profile->id)
-                    ->where('labourType_id', 1)
-                    ->where('finish', 'yes')
-                    ->groupBy('labourType_id')
-                    ->first();
-    //    dd($foreign);
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('profile_id', $profile->id)
+            ->where('labourType_id', 1)
+            ->where('finish', 'yes')
+            ->groupBy('labourType_id')
+            ->first();
+        //    dd($foreign);
 
         $proposalLocal = ProposalEmployee::where('profile_id', $profile->id)
-                     ->select(DB::raw('SUM(quantity) as qty'))
-                     ->where('labourType_id', 2)
-                     ->groupBy('labourType_id')->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('labourType_id', 2)
+            ->groupBy('labourType_id')->first();
 
         $proposalForeign = ProposalEmployee::where('profile_id', $profile->id)
-                                        ->select(DB::raw('SUM(quantity) as qty'))
-                                        ->where('labourType_id', 1)
-                                        ->groupBy('labourType_id')->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('labourType_id', 1)
+            ->groupBy('labourType_id')->first();
 
         $labourIncreaseForeign = DB::table('application_heads as appHead')
-                                    ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                                    ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
-                                    ->where('appHead.profile_id', $profile->id)
-                                    ->where('appIncrese.labourType_id', 1)
-                                    ->where('appHead.status_id', 9)
-                                    ->groupBy('appIncrese.labourType_id')
-                                    ->first();
+            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
+            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+            ->where('appHead.profile_id', $profile->id)
+            ->where('appIncrese.labourType_id', 1)
+            ->where('appHead.status_id', 9)
+            ->groupBy('appIncrese.labourType_id')
+            ->first();
 
         //application_heads and  application_detail_labour_increases and labour id=2
         $labourIncreaseLocal = DB::table('application_heads as appHead')
-                            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
-                            ->where('appHead.profile_id', $profile->id)
-                            ->where('appIncrese.labourType_id', 2)
-                            ->where('appHead.status_id', 9)
-                            ->groupBy('appIncrese.labourType_id')
-                            ->first();
+            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
+            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+            ->where('appHead.profile_id', $profile->id)
+            ->where('appIncrese.labourType_id', 2)
+            ->where('appHead.status_id', 9)
+            ->groupBy('appIncrese.labourType_id')
+            ->first();
         $detailLabour = DB::table('application_heads as appHead')
-                            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
-                            ->select(DB::raw('count(*) as qty'))
-                            ->where('appHead.user_id', $profile->user_id)
-                            ->where('appHead.status_id', 9)
-                            ->where('appLabour.ResignStatus', 'no')
-                            ->first();
+            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+            ->select(DB::raw('count(*) as qty'))
+            ->where('appHead.user_id', $profile->user_id)
+            ->where('appHead.status_id', 9)
+            ->where('appLabour.ResignStatus', 'no')
+            ->first();
 
         $appointedLabour = AppointedLabourOpening::where('user_id', $profile->user_id)
-                        ->where('finish', 'yes')
-                        ->where('ResignStatus', 'no')->count();
+            ->where('finish', 'yes')
+            ->where('ResignStatus', 'no')->count();
 
         $finishLabour = 0;
         if ($detailLabour || $appointedLabour) {
@@ -178,7 +178,7 @@ class ReportingController extends Controller
             ]);
         } else {
             $profile = Profile::where('user_id', Auth::user()->id)->first();
-            $shareholder = new QuarterlyReportShareholder();
+            $shareholder = new QuarterlyReportShareholder;
             $shareholder->country_id = $request->input('country');
             $shareholder->name = $request->input('shareHolderName');
             $shareholder->ratio = $request->input('shareRatio');
@@ -226,9 +226,9 @@ class ReportingController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $shareholder = QuarterlyReportShareholder::join('countries', 'countries.id', '=', 'quarterly_report_shareholders.country_id')
-                        ->select('quarterly_report_shareholders.*', 'countries.CountryName')
-                        ->where('profile_id', $profile->id)
-                        ->where('quarterly_report_id', null)->get();
+            ->select('quarterly_report_shareholders.*', 'countries.CountryName')
+            ->where('profile_id', $profile->id)
+            ->where('quarterly_report_id', null)->get();
         $loanTypes = LoanType::all();
 
         return response()->json([
@@ -272,7 +272,7 @@ class ReportingController extends Controller
             ]);
         } else {
             $profile = Profile::where('user_id', Auth::user()->id)->first();
-            $insurance = new QuarterlyReportInsurance();
+            $insurance = new QuarterlyReportInsurance;
             $insurance->insuranceType = $request->input('insuranceType');
             $insurance->insuranceName = $request->input('insuranceCom');
             $insurance->profile_id = $profile->id;
@@ -290,7 +290,7 @@ class ReportingController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $insurance = QuarterlyReportInsurance::where('profile_id', $profile->id)
-                        ->where('quarterly_report_id', null)->get();
+            ->where('quarterly_report_id', null)->get();
 
         return response()->json([
             'insurance' => $insurance,
@@ -324,7 +324,7 @@ class ReportingController extends Controller
               ]);
           } else {
               $profile = Profile::where('user_id', Auth::user()->id)->first();
-              $localEmp = new QuarterlyReportLocalEmployee();
+              $localEmp = new QuarterlyReportLocalEmployee;
               $localEmp->position_id = $request->input('position');
               $localEmp->appointedQty = $request->input('appointedEmp');
               $localEmp->profile_id = $profile->id;
@@ -342,9 +342,9 @@ class ReportingController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $localEmp = QuarterlyReportLocalEmployee::join('positions', 'positions.id', '=', 'quarterly_report_local_employees.position_id')
-                        ->select('quarterly_report_local_employees.*', 'positions.PositionName')
-                        ->where('profile_id', $profile->id)
-                        ->where('quarterly_report_id', null)->get();
+            ->select('quarterly_report_local_employees.*', 'positions.PositionName')
+            ->where('profile_id', $profile->id)
+            ->where('quarterly_report_id', null)->get();
 
         return response()->json([
             'localEmp' => $localEmp,
@@ -404,9 +404,9 @@ class ReportingController extends Controller
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $product = QuarterlyReportProduct::join('countries', 'countries.id', '=', 'quarterly_report_products.country_id')
-                        ->select('quarterly_report_products.*', 'countries.CountryName')
-                        ->where('profile_id', $profile->id)
-                        ->where('quarterly_report_id', null)->get();
+            ->select('quarterly_report_products.*', 'countries.CountryName')
+            ->where('profile_id', $profile->id)
+            ->where('quarterly_report_id', null)->get();
 
         return response()->json([
             'product' => $product,
@@ -504,7 +504,7 @@ class ReportingController extends Controller
         ]);
 
         $shareHolders = QuarterlyReportShareholder::where('profile_id', $profile->id)
-                                                ->whereNull('quarterly_report_id')->get();
+            ->whereNull('quarterly_report_id')->get();
 
         foreach ($shareHolders as $shareHolder) {
             $currency_id = 'currencyCapital'.$shareHolder->id;
@@ -696,8 +696,8 @@ class ReportingController extends Controller
     public function annualReportList($value = '')
     {
         $reports = AnnualReport::where('user_id', Auth::user()->id)
-                    ->where('profile_id', '!=', null)
-                    ->get();
+            ->where('profile_id', '!=', null)
+            ->get();
 
         return view('annualReportList', compact('reports'));
     }
@@ -709,7 +709,7 @@ class ReportingController extends Controller
 
         // firstly pre save Annual report data one time when user create report
         $annualReport = AnnualReport::where('user_id', Auth::user()->id)
-                        ->where('profile_id', null)->count();
+            ->where('profile_id', null)->count();
         if ($annualReport == 0) {
             AnnualReport::create(['user_id' => Auth::user()->id]);
             ProposalAnnualEquity::create(['user_id' => Auth::user()->id]);
@@ -726,28 +726,28 @@ class ReportingController extends Controller
         }
 
         $annualReport = AnnualReport::where('user_id', Auth::user()->id)
-                        ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $proposalEquity = ProposalAnnualEquity::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $yearEquity = FiscalYearAnnualEquity::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $totalEquity = TotalAnnualEquity::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $annualLoan = AnnualReportLoanInfo::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $constructionReceipt = ConstructionReceipt::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $hotelReceipt = HotelTourismReceipt::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $costOfOperation = CostofOperation::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $oilAgriculture = AgricultureOilAndGasProduction::where('user_id', Auth::user()->id)->where('profile_id', null)->first();
         $electricProduct = ElectricityProduction::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $manPower = Manpower::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
         $financialPosition = FinancialPosition::where('user_id', Auth::user()->id)
-                                ->where('profile_id', null)->first();
+            ->where('profile_id', null)->first();
 
         return view('annualReport', compact('profile', 'typeOfBusiness', 'annualReport', 'proposalEquity', 'yearEquity', 'totalEquity', 'annualLoan', 'constructionReceipt', 'hotelReceipt', 'costOfOperation', 'oilAgriculture', 'electricProduct', 'manPower', 'financialPosition'));
     }
@@ -923,7 +923,7 @@ class ReportingController extends Controller
                 'TotalAmount' => $request->TotalAmount_T,
             ]);
         AnnualReportLoanInfo::where('user_id', Auth::user()->id)
-                ->where('profile_id', null)->update([
+            ->where('profile_id', null)->update([
                     'ProposalLoanPrincipal' => $request->ProposalLoanPrincipal,
                     'ProposalLoanInterest' => $request->ProposalLoanInterest,
                     'ProposalForeignPrincipal' => $request->ProposalForeignPrincipal,
@@ -1355,41 +1355,41 @@ class ReportingController extends Controller
             $profile = Profile::where('user_id', Auth::user()->id)->first();
             $profile_id = $profile->id;
             AnnualReport::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             ProposalAnnualEquity::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             FiscalYearAnnualEquity::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             TotalAnnualEquity::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             AnnualReportLoanInfo::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             ConstructionReceipt::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             HotelTourismReceipt::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             CostofOperation::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             AgricultureOilAndGasProduction::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             ElectricityProduction::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             Manpower::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
             FinancialPosition::where('user_id', Auth::user()->id)
-                            ->where('profile_id', null)
-                            ->update(['profile_id' => $profile_id]);
+                ->where('profile_id', null)
+                ->update(['profile_id' => $profile_id]);
 
             Alert::success('Your annual report/ve been submited');
 

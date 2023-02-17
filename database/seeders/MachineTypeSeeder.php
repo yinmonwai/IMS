@@ -3,8 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\MachineType;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class MachineTypeSeeder extends Seeder
 {
@@ -18,7 +18,7 @@ class MachineTypeSeeder extends Seeder
         DB::table('machine_types')->truncate();
         MachineType::create([
             'name_mm' => 'စက်ပစ္စည်း',
-            'name' => 'Machinery equipment'
+            'name' => 'Machinery equipment',
         ]);
 
         MachineType::create([

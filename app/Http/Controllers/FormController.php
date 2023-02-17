@@ -88,19 +88,19 @@ class FormController extends Controller
         $app_labourInc = $application_head->app_detail_labour_increases;
 
         $foreignIncreaseNow = DB::table('application_heads as appHead')
-                        ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                        ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
-                        ->where('appHead.id', $id)
-                        ->where('appIncrese.labourType_id', 1)
-                        ->groupBy('appIncrese.labourType_id')
-                        ->first();
+            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
+            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+            ->where('appHead.id', $id)
+            ->where('appIncrese.labourType_id', 1)
+            ->groupBy('appIncrese.labourType_id')
+            ->first();
         $localIncreaseNow = DB::table('application_heads as appHead')
-                    ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                    ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
-                    ->where('appHead.id', $id)
-                    ->where('appIncrese.labourType_id', 2)
-                    ->groupBy('appIncrese.labourType_id')
-                    ->first();
+            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
+            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+            ->where('appHead.id', $id)
+            ->where('appIncrese.labourType_id', 2)
+            ->groupBy('appIncrese.labourType_id')
+            ->first();
 
         if ($localIncreaseNow == null) {
             $localIncreaseNow = 0;
@@ -116,61 +116,61 @@ class FormController extends Controller
         // dd($foreignIncreaseNow);
         //labour_increase_openings
         $foreign = DB::table('labour_increase_openings')
-        ->select(DB::raw('SUM(quantity) as qty'))
-        ->where('profile_id', $application_head->profile_id)
-        ->where('labourType_id', 1)
-        ->where('finish', 'yes')
-        ->groupBy('labourType_id')
-        ->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('profile_id', $application_head->profile_id)
+            ->where('labourType_id', 1)
+            ->where('finish', 'yes')
+            ->groupBy('labourType_id')
+            ->first();
         // dd($foreign);
         //labour_increase_openings
         $local = DB::table('labour_increase_openings')
-        ->select(DB::raw('SUM(quantity) as qty'))
-        ->where('profile_id', $application_head->profile_id)
-        ->where('labourType_id', 2)
-        ->where('finish', 'yes')
-        ->groupBy('labourType_id')
-        ->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('profile_id', $application_head->profile_id)
+            ->where('labourType_id', 2)
+            ->where('finish', 'yes')
+            ->groupBy('labourType_id')
+            ->first();
         $proposalLocal = ProposalEmployee::where('user_id', $application_head->user_id)
-                        ->select(DB::raw('SUM(quantity) as qty'))
-                        ->where('labourType_id', 2)
-                        ->groupBy('labourType_id')->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('labourType_id', 2)
+            ->groupBy('labourType_id')->first();
 
         $proposalForeign = ProposalEmployee::where('user_id', $application_head->user_id)
-                ->select(DB::raw('SUM(quantity) as qty'))
-                ->where('labourType_id', 1)
-                ->groupBy('labourType_id')->first();
+            ->select(DB::raw('SUM(quantity) as qty'))
+            ->where('labourType_id', 1)
+            ->groupBy('labourType_id')->first();
         // dd($proposalForeign) ;
         //application_heads application_detail_labour_increases and labour id=1
         $labourIncreaseForeign = DB::table('application_heads as appHead')
-                ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
-                ->where('appHead.id', '<', $application_head->id)
-                ->where('appHead.user_id', $application_head->user_id)
-                ->where('appIncrese.labourType_id', 1)
-                ->where('appHead.status_id', 9)
-                ->groupBy('appIncrese.labourType_id')
-                ->first();
+            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
+            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+            ->where('appHead.id', '<', $application_head->id)
+            ->where('appHead.user_id', $application_head->user_id)
+            ->where('appIncrese.labourType_id', 1)
+            ->where('appHead.status_id', 9)
+            ->groupBy('appIncrese.labourType_id')
+            ->first();
 
         //application_heads and  application_detail_labour_increases and labour id=2
         $labourIncreaseLocal = DB::table('application_heads as appHead')
-                ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
-                ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
-                ->where('appHead.id', '<', $application_head->id)
-                ->where('appHead.user_id', $application_head->user_id)
-                ->where('appIncrese.labourType_id', 2)
-                ->where('appHead.status_id', 9)
-                ->groupBy('appIncrese.labourType_id')
-                ->first();
+            ->join('application_detail_labour_increases as appIncrese', 'appHead.id', '=', 'appIncrese.applicationHead_id')
+            ->select(DB::raw('SUM(appIncrese.quantity) as qty'))
+            ->where('appHead.id', '<', $application_head->id)
+            ->where('appHead.user_id', $application_head->user_id)
+            ->where('appIncrese.labourType_id', 2)
+            ->where('appHead.status_id', 9)
+            ->groupBy('appIncrese.labourType_id')
+            ->first();
 
         //application_heads and  application_detail_labours
         $detailLabour = DB::table('application_heads as appHead')
-                ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
-                ->select(DB::raw('count(*) as qty'))
-                ->where('appHead.user_id', $application_head->user_id)
-                ->where('appHead.status_id', 9)
-                ->where('appLabour.ResignStatus', 'no')
-                ->first();
+            ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+            ->select(DB::raw('count(*) as qty'))
+            ->where('appHead.user_id', $application_head->user_id)
+            ->where('appHead.status_id', 9)
+            ->where('appLabour.ResignStatus', 'no')
+            ->first();
 
         $appointedLabour = AppointedLabourOpening::where('user_id', $application_head->user_id)
             ->where('finish', 'yes')
@@ -232,42 +232,42 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $machineItems = ApprovedProposalMachine::where('applicationHead_id', '=', $id)
-                    ->where('IsTaxExemptedCO', '=', 1)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 1)
-                    ->get();
+            ->where('IsTaxExemptedCO', '=', 1)
+            ->where('itemType_id', '=', 1)
+            ->where('machineType_id', '=', 1)
+            ->get();
 
         $buildingItems = ApprovedProposalMachine::where('applicationHead_id', '=', $id)
-                    ->where('IsTaxExemptedCO', '=', 1)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 2)
-                    ->get();
+            ->where('IsTaxExemptedCO', '=', 1)
+            ->where('itemType_id', '=', 1)
+            ->where('machineType_id', '=', 2)
+            ->get();
 
         $machineItemTax = ApprovedProposalMachine::where('IsTaxExemptedCO', '=', 0)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 1)
-                    ->where('applicationHead_id', '=', $id)
-                    ->get();
+            ->where('itemType_id', '=', 1)
+            ->where('machineType_id', '=', 1)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
 
         $buildingItemTax = ApprovedProposalMachine::where('IsTaxExemptedCO', '=', 0)
-                    ->where('itemType_id', '=', 1)
-                    ->where('machineType_id', '=', 2)
-                    ->where('applicationHead_id', '=', $id)
-                    ->get();
+            ->where('itemType_id', '=', 1)
+            ->where('machineType_id', '=', 2)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
 
         $taxexempted = DB::table('approved_proposal_machines as am')
-                        ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
-                        ->where('am.IsTaxExemptedCO', '=', 1)
-                        ->where('am.itemType_id', '=', 1)
-                        ->where('am.applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
+            ->where('am.IsTaxExemptedCO', '=', 1)
+            ->where('am.itemType_id', '=', 1)
+            ->where('am.applicationHead_id', '=', $id)
+            ->get();
 
         $tax = DB::table('approved_proposal_machines as am')
-                        ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
-                        ->where('am.IsTaxExemptedCO', '=', 0)
-                        ->where('am.itemType_id', '=', 1)
-                        ->where('am.applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(am.TotalPrice) as amount'))
+            ->where('am.IsTaxExemptedCO', '=', 0)
+            ->where('am.itemType_id', '=', 1)
+            ->where('am.applicationHead_id', '=', $id)
+            ->get();
 
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
@@ -286,24 +286,24 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $raws = ApplicationDetailAnnualRawForm6::where('applicationHead_id', '=', $id)
-                    ->where('IsTaxExemptedCO', '=', 1)
-                    ->get();
+            ->where('IsTaxExemptedCO', '=', 1)
+            ->get();
 
         $rawTax = ApplicationDetailAnnualRawForm6::where('applicationHead_id', '=', $id)
-                    ->where('IsTaxExemptedCO', '=', 0)
-                    ->get();
+            ->where('IsTaxExemptedCO', '=', 0)
+            ->get();
 
         $taxexempted = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 1)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
+            ->where('IsTaxExemptedCO', '=', 1)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
 
         $tax = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 0)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
+            ->where('IsTaxExemptedCO', '=', 0)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
         return view('machine.printItemTaxExempted', compact('application_head', 'letter_head', 'raws', 'taxexempted', 'tax', 'rawTax', 'receiver', 'micInfo'));
@@ -323,10 +323,10 @@ class FormController extends Controller
         $raws = ApplicationDetailAnnualRawForm6::where('applicationHead_id', $id)->get();
 
         $tax = DB::table('application_detail_annual_raw_form6s')
-                        ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
-                        ->where('IsTaxExemptedCO', '=', 0)
-                        ->where('applicationHead_id', '=', $id)
-                        ->get();
+            ->select(DB::raw('COUNT(*) as count, SUM(TotalPrice) as amount'))
+            ->where('IsTaxExemptedCO', '=', 0)
+            ->where('applicationHead_id', '=', $id)
+            ->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
         return view('machine.printItemTax', compact('application_head', 'letter_head', 'raws', 'tax', 'receiver', 'micInfo'));
@@ -342,27 +342,27 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $machineItems = DB::table('application_detail_machines as ad')
-                    ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
-                    ->where('ad.applicationHead_id', $id)
-                    ->where('am.machineType_id', 1)
-                    ->get();
+            ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+            ->join('countries', 'countries.id', '=', 'am.country_id')
+            ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
+            ->where('ad.applicationHead_id', $id)
+            ->where('am.machineType_id', 1)
+            ->get();
 
         $buildingItems = DB::table('application_detail_machines as ad')
-                    ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
-                    ->where('ad.applicationHead_id', $id)
-                    ->where('am.machineType_id', 2)
-                    ->get();
+            ->join('approved_proposal_machines as am', 'ad.proposal_machine_id', '=', 'am.id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+            ->join('countries', 'countries.id', '=', 'am.country_id')
+            ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
+            ->where('ad.applicationHead_id', $id)
+            ->where('am.machineType_id', 2)
+            ->get();
 
         $amount = DB::table('application_detail_machines as ad')
-                    ->select(DB::raw('SUM(ad.ImportAmount) as total'))
-                    ->where('applicationHead_id', $id)
-                    ->get();
+            ->select(DB::raw('SUM(ad.ImportAmount) as total'))
+            ->where('applicationHead_id', $id)
+            ->get();
         $amount = $amount[0]->total;
 
         $invoices = Invoice::where('applicationHead_id', $id)->get();
@@ -383,17 +383,17 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $raws = DB::table('application_detail_raws as ad')
-                    ->join('application_detail_annual_raw_form6s as am', 'ad.proposal_raw_id', '=', 'am.id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-                    ->join('countries', 'countries.id', '=', 'am.country_id')
-                    ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+            ->join('application_detail_annual_raw_form6s as am', 'ad.proposal_raw_id', '=', 'am.id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+            ->join('countries', 'countries.id', '=', 'am.country_id')
+            ->select('ad.*', 'am.Description', 'am.Unit', 'sec_hs_code_gps.code', 'countries.CountryName')
+            ->where('ad.applicationHead_id', $id)
+            ->get();
 
         $amount = DB::table('application_detail_raws as ad')
-                    ->select(DB::raw('SUM(ad.ImportAmount) as total'))
-                    ->where('applicationHead_id', $id)
-                    ->get();
+            ->select(DB::raw('SUM(ad.ImportAmount) as total'))
+            ->where('applicationHead_id', $id)
+            ->get();
         $amount = $amount[0]->total;
 
         $invoices = Invoice::where('applicationHead_id', $id)->get();
@@ -521,14 +521,14 @@ class FormController extends Controller
 
         $budgetYearStart = BudgetInformation::where('applicationHead_id', $application_head->id)->first();
         $budgetYearEnd = BudgetInformation::where('applicationHead_id', $application_head->id)
-                        ->orderBy('id', 'desc')->first();
+            ->orderBy('id', 'desc')->first();
         $budgetYearStart = $budgetYearStart->budgetYear;
         $budgetYearEnd = $budgetYearEnd->budgetYear;
         $fundData = FundRepatriationInformation::where('applicationHead_id', $application_head->id);
         $fundInfo = $fundData->get();
 
         $fundTotal = $fundData->select(DB::raw('SUM(repatriateAmount) as fundTotal'))
-                            ->groupBy('applicationHead_id')->first();
+            ->groupBy('applicationHead_id')->first();
         $fundTotal = $fundTotal->fundTotal;
 
         $foreignCurrency = ForeignCurrencyTransfer::where('applicationHead_id', $application_head->id)->first();
@@ -552,13 +552,13 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $raws = DB::table('application_detail_reexport_raws as ar')
-                ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
-                ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
-                ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                ->where('ar.applicationHead_id', $id)
-                ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
-                ->get();
+            ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
+            ->get();
 
         $item_data = ApplyItemData::where('applicationHead_id', $id)->first();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
@@ -581,14 +581,14 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $machines = DB::table('application_detail_reexport_machines as ar')
-                        ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                        ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                        ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                        ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                        ->where('ar.applicationHead_id', $id)
-                        ->where('am.IsTaxExempted', 1)
-                        ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
-                        ->get();
+            ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+            ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->where('am.IsTaxExempted', 1)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
+            ->get();
 
         $item_data = ApplyItemData::where('applicationHead_id', $id)->first();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
@@ -609,13 +609,13 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $machines = DB::table('application_detail_return_machines as ar')
-                        ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                        ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                        ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                        ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                        ->where('ar.applicationHead_id', $id)
-                        ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
-                        ->get();
+            ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+            ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
+            ->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
@@ -633,13 +633,13 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $raws = DB::table('application_detail_return_raws as ar')
-                        ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
-                        ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
-                        ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                        ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                        ->where('ar.applicationHead_id', $id)
-                        ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
-                        ->get();
+            ->join('application_detail_raws as ad', 'ad.id', 'ar.invoice_raw_id')
+            ->join('application_detail_annual_raw_form6s as am', 'am.id', 'ar.proposal_raw_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
+            ->get();
         $item_data = ApplyItemData::where('applicationHead_id', $id)->first();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
@@ -659,7 +659,7 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $amends = ApplicationDetailMachineAmend::where('applicationHead_id', $id)
-                ->where('IsActive', '!=', 0)->get();
+            ->where('IsActive', '!=', 0)->get();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
@@ -678,7 +678,7 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $amends = AppDetailRawAmend::where('applicationHead_id', $id)
-                ->where('IsActive', '!=', 0)->get();
+            ->where('IsActive', '!=', 0)->get();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
@@ -743,13 +743,13 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $machines = DB::table('application_detail_return_and_repairs as ar')
-                    ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
-                    ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
-                    ->where('ar.applicationHead_id', $id)
-                    ->select('ar.*', 'am.Description', 'am.Qty', 'am.Unit', 'am.UnitPrice', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
-                    ->get();
+            ->join('application_detail_machines as ad', 'ad.id', 'ar.invoice_machine_id')
+            ->join('approved_proposal_machines as am', 'am.id', 'ar.proposal_machine_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->join('sec_hs_code_gps', 'sec_hs_code_gps.id', 'am.hsCode_id')
+            ->where('ar.applicationHead_id', $id)
+            ->select('ar.*', 'am.Description', 'am.Qty', 'am.Unit', 'am.UnitPrice', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate')
+            ->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
@@ -769,12 +769,12 @@ class FormController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
 
         $products = DB::table('application_detail_finished_goods as ad')
-                    ->join('app_detail_annual_raw_products as am', 'ad.product_id', '=', 'am.id')
-                    ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-                    ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
-                    ->select('ad.*', 'am.Description', 'hs_codes.code', 'am.Unit', 'am.UnitPrice', 'am.Qty', 'ah.Year')
-                    ->where('ad.applicationHead_id', $id)
-                    ->get();
+            ->join('app_detail_annual_raw_products as am', 'ad.product_id', '=', 'am.id')
+            ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+            ->join('application_heads as ah', 'ah.id', 'ad.applicationHead_id')
+            ->select('ad.*', 'am.Description', 'hs_codes.code', 'am.Unit', 'am.UnitPrice', 'am.Qty', 'ah.Year')
+            ->where('ad.applicationHead_id', $id)
+            ->get();
 
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $item_data = ApplyItemData::where('applicationHead_id', $id)->first();
@@ -932,7 +932,7 @@ class FormController extends Controller
 
         $reinvest = AppDetailReinvestmentAmount::where('applicationHead_id', $id)->first();
         $isTaxIncentive = AmendAttachment::where('applicationHead_id', $id)
-                            ->where('attach_description_id', 51)->count();
+            ->where('attach_description_id', 51)->count();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
         return view('finance.printReinvestProfit', compact('application_head', 'letter_head', 'reinvest', 'isTaxIncentive', 'receiver', 'micInfo'));
@@ -975,8 +975,8 @@ class FormController extends Controller
 
         $historyProducts = ProductAmendHistory::where('applicationHead_id', $id)->get();
         $amendProducts = AppDetailProductAmend::where('applicationHead_id', $id)
-                            ->where('IsEdit', '!=', null)
-                            ->where('IsActive', '!=', 0)->get();
+            ->where('IsEdit', '!=', null)
+            ->where('IsActive', '!=', 0)->get();
         $amendRaws = AppDetailProductAmendIncreaseRaw::where('applicationHead_id', $id)->get();
         $question = AskQuestion::where('applicationHead_id', $id)->first();
 
