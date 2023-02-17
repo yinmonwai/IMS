@@ -112,32 +112,32 @@
                 <label> <b> <span class="mm">ယခုတိုးမြှင့်ခြင်း</span> <span class="en">Construction Period
                             Extend</span> </b> </label>
                 <div class="row mt-2">
-                    <div class="col-md-4">
-                        <label for=""> <span class="en">Extend Construction Period (In Year)</span><span
-                                class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (နှစ်)</span></label>
-                        <input type="number" class="form-control mt-1" name="constructYear">
-                    </div>
-                    <div class="col-md-4">
-                        <label for=""><span class="en">Extend Construction Period (In Month) </span><span
-                                class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (လ)</span></label>
-                        <input type="number" class="form-control mt-1" name="constructMonth">
-                    </div>
-                    <div class="col-md-4">
-                        <label for=""><span class="en">Extend Construction Period (In Day) </span><span
-                                class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (ရက်)</span></label>
-                        <input type="number" class="form-control mt-1" name="constructDay">
-                    </div>
-                </div>
-                <div class="row mt-2">
                     <div class="col-md-6">
                         <label for=""> <span class="en">New Extention Date (From)</span><span
                                 class="mm">သက်တမ်းတိုးရက်စွဲ (မှ)</span></label>
-                        <input type="date" class="form-control mt-1" name="extendDateFrom" required>
+                        <input onchange="calculate()" type="date" class="form-control mt-1" id="extendDateFrom" name="extendDateFrom" required>
                     </div>
                     <div class="col-md-6">
                         <label for=""> <span class="en">New Extention Date (To)</span><span
                                 class="mm">သက်တမ်းတိုးရက်စွဲ (အထိ)</span></label>
-                        <input type="date" class="form-control mt-1" name="extendDateTo" required>
+                        <input onchange="calculate()" type="date" class="form-control mt-1" id="extendDateTo" name="extendDateTo" required>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-4">
+                        <label for=""> <span class="en">Extend Construction Period (In Year)</span><span
+                                class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (နှစ်)</span></label>
+                        <input disabled type="number" id="year" class="form-control mt-1" name="constructYear">
+                    </div>
+                    <div class="col-md-4">
+                        <label for=""><span class="en">Extend Construction Period (In Month) </span><span
+                                class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (လ)</span></label>
+                        <input disabled type="number" id="month" class="form-control mt-1" name="constructMonth">
+                    </div>
+                    <div class="col-md-4">
+                        <label for=""><span class="en">Extend Construction Period (In Day) </span><span
+                                class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (ရက်)</span></label>
+                        <input disabled type="number" id="day" class="form-control mt-1" name="constructDay">
                     </div>
                 </div>
                 <div class="row mt-2">
@@ -188,4 +188,54 @@
         </form>
         <br>
     </div>
+@endsection
+@section('scripts')
+    <script>
+        function calculate() {
+            var fromDate = document.getElementById('extendDateFrom').value;
+            var toDate = document.getElementById('extendDateTo').value;
+            console.log(fromDate);
+            try {
+                var result = getDateDifference(new Date(fromDate), new Date(toDate));
+                $("#year").val(result.years);
+                $("#month").val(result.months);
+                $("#day").val(result.days);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function getDateDifference(startDate, endDate) {
+            if (startDate > endDate) {
+                alert('Start date must be before end date');
+                $("#extendDateTo, #month, #day, #year").val("");
+                return null;
+            }
+            var startYear = startDate.getFullYear();
+            var startMonth = startDate.getMonth();
+            var startDay = startDate.getDate();
+
+            var endYear = endDate.getFullYear();
+            var endMonth = endDate.getMonth();
+            var endDay = endDate.getDate();
+
+            // We calculate February based on end year as it might be a leep year which might influence the number of days.
+            var february = (endYear % 4 == 0 && endYear % 100 != 0) || endYear % 400 == 0 ? 29 : 28;
+            var daysOfMonth = [31, february, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+            var startDateNotPassedInEndYear = (endMonth < startMonth) || endMonth == startMonth && endDay < startDay;
+            var years = endYear - startYear - (startDateNotPassedInEndYear ? 1 : 0);
+
+            var months = (12 + endMonth - startMonth - (endDay < startDay ? 1 : 0)) % 12;
+
+            // (12 + ...) % 12 makes sure index is always between 0 and 11
+            var days = startDay <= endDay ? endDay - startDay : daysOfMonth[(12 + endMonth - 1) % 12] - startDay + endDay;
+
+            return {
+                years: years,
+                months: months,
+                days: days
+            };
+        }
+    </script>
 @endsection
