@@ -53,7 +53,7 @@
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option id="Pcode{{ $code->id }}" value="{{ $code->id }}">
-                                        {{ $code->name }}</option>
+                                        {{ $code->code }} | {{ $code->name }}</option>
                                 @endforeach
                             </select>
                         </div>

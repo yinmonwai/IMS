@@ -28,7 +28,8 @@
                             <select class="form-control" name="hs_code_id" autocomplete="off" required>
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
-                                    <option value="{{ $code->id }}">{{ $code->name }}</option>
+                                    <option class="code{{ $code->id }}" value="{{ $code->id }}">
+                                        {{ $code->code }} | {{ $code->name }}</option>
                                 @endforeach
                             </select>
                         </div>

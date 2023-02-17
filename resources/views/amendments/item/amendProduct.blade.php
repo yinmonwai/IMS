@@ -384,7 +384,7 @@
                                         <option value="">Select</option>
                                         @foreach ($hsCode as $code)
                                             <option class="code{{ $code->id }}" value="{{ $code->id }}">
-                                                {{ $code->name }}</option>
+                                                {{ $code->code }} | {{ $code->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -493,7 +493,7 @@
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">
-                                        {{ $code->name }}</option>
+                                        {{ $code->code }} | {{ $code->name }}</option>
                                 @endforeach
                             </select>
                         </div>

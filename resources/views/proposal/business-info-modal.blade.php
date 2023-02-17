@@ -20,8 +20,9 @@
                                 </span></label>
                             <select class="form-control businessHS">
                                 <option value="">select</option>
-                                @foreach ($hsCode as $result)
-                                    <option value="{{ $result->id }}"> {{ $result->name }}</option>
+                                @foreach ($hsCode as $code)
+                                    <option class="code{{ $code->id }}" value="{{ $code->id }}">
+                                        {{ $code->code }} | {{ $code->name }}</option>
                                 @endforeach
                             </select>
                         </fieldset>
