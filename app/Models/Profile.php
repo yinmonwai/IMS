@@ -18,6 +18,13 @@ class Profile extends Model
 
     protected $guarded = [];
 
+    protected static function booted()
+    {
+        self::updated(function (self $self) {
+            $self->commenced || $self->attach('commencement_date_attach')?->delete();
+        });
+    }
+
     public function user()
     {
         return $this->hasOne(User::class);
@@ -121,7 +128,7 @@ class Profile extends Model
         return $this->attaches($tag)->first();
     }
 
-    public function attaches($tag) {
+    public function attaches(...$tag) {
         return $this->profile_attaches()->tag($tag)->get();
     }
 

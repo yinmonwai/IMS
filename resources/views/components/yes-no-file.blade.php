@@ -5,7 +5,7 @@
 ])
 @php
     $attach = $name . '_attach';
-    $value ??= $attaches($attach)->count();
+    $value ??= $attaches($attach)->count() ?: old($name);
 @endphp
 <div {{ $attributes->class(['row gap-2']) }}>
     <x-yes-no class="col-12" :name="$name" :value="$value">

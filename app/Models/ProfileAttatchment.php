@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\File;
@@ -36,8 +37,8 @@ class ProfileAttatchment extends Model
         return $this->belongsTo(ProfileAttachDescription::class, 'profile_attach_description_id', 'id');
     }
 
-    public function scopeTag($query, $tag)
+    public function scopeTag(Builder $query, ...$tag)
     {
-        return $query->whereRelation('profile_attach_description', 'tag_name', $tag);
+        return $query->whereHas('profile_attach_description', fn ($q) => $q->whereIn('tag_name', $tag));
     }
 }

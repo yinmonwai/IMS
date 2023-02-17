@@ -193,16 +193,6 @@ class ProfileController extends Controller
     {
         /** @var Profile */
         $profile = Auth::user()->profile;
-        $ids = collect([
-            'permit_attach' => 1,
-            'land_evidence_attach' => 2,
-            'investment_plan_attach' => 3,
-            'employment_list_attach' => 25,
-        ]);
-        $attach = ProfileAttatchment::where('profile_id', $profile->id)
-            ->whereIn('profile_attach_description_id', $ids->values())
-            ->pluck('profile_attach_description_id');
-        $attach_rules = $ids->mapWithKeys(fn ($v, $k) => $attach->contains($v) ? [] : [$k => 'required']);
 
         $proposalEmp = $profile->proposal_employees()->foreign()->sum('PermittedList');
         $appointedLabour = $profile->appointed_labour_openings()->count();
@@ -213,13 +203,43 @@ class ProfileController extends Controller
         $total_capital_in_mmk = request('LocalCapitalAmount') + request('ForeignCapitalAmount') * request('exchange_rate');
         $total_investment_in_mmk = request('TotalInvestmentAmount') * (request('total_currency_id', 1) == 1 ? request('exchange_rate') : 1);
 
-        validator(request()->all(), $attach_rules->merge([
-            'comPermitno' => 'required',
-            'comPermitdate' => 'date|required',
-            'comBusinessType' => ['required', 'exists:business_activities,id'],
-            'businessTypeDes' => 'required',
-        ])->toArray())->after(
-            fn ($v) => $v->errors()->addIf(
+        $required_attach = fn ($tag, $field = true) => Rule::requiredIf(request($field) && $profile->profile_attaches()->tag($tag)->doesntExist());
+        validator(
+            request()->all(),
+            collect([
+                'permit_attach',
+                // 'investment_plan_attach',
+                'investment_plan_approved_attach',
+                'employment_list_attach',
+                // 'machinery_list_attach',
+                // 'construction_list_attach',
+                // 'raw_list_attach',
+                // 'production_list_attach',
+                // 'service_list_attach',
+
+            ])->mapWithKeys(fn ($v) => [$v => $required_attach($v)])->merge([
+                'comPermitno' => 'required',
+                'comPermitdate' => 'date|required',
+                'comBusinessType' => ['required', 'exists:business_activities,id'],
+                'businessTypeDes' => 'required',
+                'comCommercialdate' => [request('commenced') ? 'required' : 'nullable', 'date'],
+                'CommercialDatePre' => [request('commenced') ? 'nullable' : 'required', 'date'],
+                'commencement_date_attach' => $required_attach('commencement_date_attach', 'commenced'),
+            ])->merge(collect([
+                'investment_extension',
+                'construction_extension',
+                'appointed_employment_list',
+                'increased_employment_list',
+                'amend_machinery_list',
+                'updated_machinery_list',
+                'amend_constrction_list',
+                'updated_construction_list',
+                'amend_raw_list',
+                'updated_raw_list',
+                'amend_production_list',
+            ])->mapWithKeys(fn ($v) => ["{$v}_attach" => $required_attach($v, $v)]))->toArray()
+        )->after(
+            fn (Validator $v) => $v->errors()->addIf(
                 $proposalEmp != $appointedLabour,
                 'appointed_labour',
                 'Appointed List must be equal to Foregin Technician List'
@@ -248,8 +268,7 @@ class ProfileController extends Controller
                 request('comFormOfInvest') != 1 && ! $profile->proposal_inv_period()->count(),
                 'investment_period',
                 'Investment Period is required'
-            )
-        )->validate();
+            ))->validate();
     }
 
     /**
@@ -272,13 +291,11 @@ class ProfileController extends Controller
             'furniture',
             'intellectual',
         ]))->merge(request('otherCapital.other'.$t))->sum();
+
         request()->merge([
             'totalMMK' => $getTotal('MMK'),
             'totalUSD' => $getTotal('USD'),
-            'status' => request('btnDraft') ? 0 : 1
         ]);
-
-        $request->btnApprove && $this->validateProfile();
 
         $mapper = fn ($v, $t) => collect($v)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => $t]]);
         $profile->product_countries()->sync($mapper($request->Pcountry, 'product'));
@@ -460,12 +477,7 @@ class ProfileController extends Controller
             $profile->other_business_system()->delete();
         }
 
-        // dd($request->has('comCommercialdate'));
-
-        $request->commenced || $profile->attach('commencement_date_attach')?->delete();
-
         $profile->update([
-            'status' => $request->status,
             'CompanyName' => $request->CompanyName,
             'PermitNo' => $request->comPermitno,
             'PermitDate' => $request->comPermitdate,
@@ -674,12 +686,15 @@ class ProfileController extends Controller
             $this->saveOtherAttachments($tag, $att, $fileSize, $name, $request, $profile);
         }
 
+        $request->btnApprove && $this->validateProfile();
+        $profile->update(['status' => request('btnDraft') ? 0 : 1]);
+
         $message = request('btnDraft') ? 'Your profile/ve been updated' : 'Your profile/ve been submitted';
         Alert::success($message);
 
         $to = request('btnDraft') ? '/profile' : '/home';
 
-        return redirect($to);
+        return redirect($to)->withInput();
     }
 
     public function saveOtherAttachments($name, $att, $fileSize, $group, $request, $profile)
