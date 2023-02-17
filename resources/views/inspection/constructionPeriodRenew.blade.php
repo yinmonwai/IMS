@@ -108,17 +108,17 @@
                     <div class="col-md-4">
                         <label for=""> <span class="en">New Construction Period (In Year)</span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (နှစ်)</span></label>
-                        <input type="number" class="form-control mt-1" name="constructYear" id="year" readonly>
+                        <input disabled type="number" class="form-control mt-1" name="constructYear" id="year" readonly>
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">New Construction Period (In Month) </span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (လ)</span></label>
-                        <input type="number" class="form-control mt-1" name="constructMonth" id="month" readonly>
+                        <input disabled type="number" class="form-control mt-1" name="constructMonth" id="month" readonly>
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">New Construction Period (In Day) </span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (ရက်)</span></label>
-                        <input type="number" class="form-control mt-1" name="constructDay" id="day" readonly>
+                        <input disabled type="number" class="form-control mt-1" name="constructDay" id="day" readonly>
                     </div>
                 </div>
 
@@ -187,7 +187,9 @@
 
         function getDateDifference(startDate, endDate) {
             if (startDate > endDate) {
+                alert('Start date must be before end date');
                 console.log('Start date must be before end date');
+                $("#constDateTo").val("");
                 return null;
             }
             var startYear = startDate.getFullYear();
