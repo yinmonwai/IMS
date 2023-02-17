@@ -77,6 +77,7 @@ $(document).ready(function () {
         $("#foreignCapitalButton").attr("disabled", true);
         e.preventDefault();
         let formData = new FormData($("#addForeignCapitalBrought")[0]);
+        formData.append(capitalTo.name, capitalTo.value);
         $.ajaxSetup({
             headers: {
                 "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),

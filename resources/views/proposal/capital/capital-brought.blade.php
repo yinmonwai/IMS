@@ -42,7 +42,7 @@
                                     </span><span class="en">Foreign capital to be brought(To)</span>
                                 </label>
                                 <input id="capitalTo" type="date" class="form-control mt-2" name="capitalTo"
-                                    value="{{ $profile->capital->CapitalBroughtDateTo }}" readonly>
+                                    value="{{ $profile->capital->CapitalBroughtDateTo }}" disabled>
                             </fieldset>
                         </div>
                     </div>
