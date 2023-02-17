@@ -15,6 +15,7 @@ use App\Models\ApplicationType;
 use App\Models\ApplyItemData;
 use App\Models\ApprovedProposalRaw;
 use App\Models\Country;
+use App\Models\ExportType;
 use App\Models\FormOfInvestment;
 use App\Models\HsCode;
 use App\Models\Invoice;
@@ -45,9 +46,9 @@ class RawController extends Controller
         $hsCode = HsCode::all();
         $countries = Country::all();
         $appType_id = $id;
-        $formOfInvest = FormOfInvestment::all();
+        $export_types = ExportType::all();
 
-        return view('machine.applyAnnualRaw', compact('hsCode', 'countries', 'appType_id', 'formOfInvest'));
+        return view('machine.applyAnnualRaw', compact('hsCode', 'countries', 'appType_id', 'export_types'));
     }
 
     // fetch raw
@@ -186,7 +187,7 @@ class RawController extends Controller
         $products = DB::table('specific_products as s')
             ->join('hs_codes', 'hs_codes.id', '=', 's.proposalHsCode_id')
             ->leftjoin('countries', 'countries.id', 's.country_id')
-            ->leftjoin('form_of_investments as f', 'f.id', 's.ExportType')
+            ->leftjoin('export_types as f', 'f.id', 's.ExportType')
             ->select('s.*', 'hs_codes.code', 'countries.CountryName', 'f.ExportTypeMM')
             ->where('user_id', Auth::user()->id)
             ->where('IsActive', '!=', 0)

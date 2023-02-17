@@ -147,7 +147,7 @@
                                 @php
                                     $history = DB::table('product_sale_ratio_histories as h')
                                         ->join('countries', 'countries.id', 'h.country_id')
-                                        ->join('form_of_investments as f', 'f.id', 'h.ExportType')
+                                        ->join('export_types as f', 'f.id', 'h.ExportType')
                                         ->select('h.*', 'countries.CountryName', 'f.ExportTypeMM')
                                         ->where('applicationHead_id', $application_head->id)
                                         ->where('h.proposal_id', $val->id)

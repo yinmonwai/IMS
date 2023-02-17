@@ -20,6 +20,7 @@ use App\Models\Currency;
 use App\Models\DirectorProfile;
 use App\Models\District;
 use App\Models\ExportCountry;
+use App\Models\ExportType;
 use App\Models\ForeignCapitalBroughtInfo;
 use App\Models\FormOfInvestment;
 use App\Models\HsCode;
@@ -112,6 +113,7 @@ class ProfileController extends Controller
         $transfer = ProfitTransfer::where('user_id', Auth::user()->id)->count();
         $businessSystems = BusinessSystem::whereNull('profile_id')->get();
         $formOfInvest = FormOfInvestment::all();
+        $export_types = ExportType::all();
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();
         $loanType = LoanType::all();
@@ -169,6 +171,7 @@ class ProfileController extends Controller
             'transfer',
             'businessSystems',
             'formOfInvest',
+            'export_types',
             'permitType',
             'currencies',
             'loanType',

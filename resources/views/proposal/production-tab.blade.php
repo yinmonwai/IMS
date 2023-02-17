@@ -9,7 +9,7 @@
                 <select @disabled($profile->freezed) class="form-control PexportType" name="PexportType"
                     autocomplete="off" onchange="ShowHideForm(this)">
                     <option value="">Select</option>
-                    @foreach ($formOfInvest as $val)
+                    @foreach ($export_types as $val)
                         <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
                             value="{{ $val->id }}" class="export{{ $val->id }}"
                             @selected($product?->ExportType == $val->id)>
@@ -745,7 +745,7 @@
                 <select @disabled($profile->freezed) class="form-control SexportType" name="SexportType"
                     autocomplete="off" onchange="ShowHideServiceForm(this)">
                     <option value="">Select</option>
-                    @foreach ($formOfInvest as $val)
+                    @foreach ($export_types as $val)
                         <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
                             value="{{ $val->id }}" class="export{{ $val->id }}"
                             @selected($service?->ExportType == $val->id)>

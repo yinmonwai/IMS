@@ -13,6 +13,6 @@ class ProductSaleRatioHistory extends Model
 
     public function export()
     {
-        return $this->belongsTo(FormOfInvestment::class, 'ExportType', 'id');
+        return $this->belongsTo(ExportType::class, 'ExportType', 'id');
     }
 }

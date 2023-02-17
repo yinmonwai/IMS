@@ -493,7 +493,7 @@
                                             System</span></label>
                                     <select class="form-control exportType" name="exportType" autocomplete="off">
                                         <option value="">Select</option>
-                                        @foreach ($formOfInvest as $val)
+                                        @foreach ($export_types as $val)
                                             <option value="{{ $val->id }}" class="en export{{ $val->id }}">
                                                 {{ $val->ExportTypeEN }}</option>
                                             <option value="{{ $val->id }}" class="mm export{{ $val->id }}">

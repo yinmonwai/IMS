@@ -24,6 +24,7 @@ class FormOfInvestmentSeeder extends Seeder
             [4, 'ဖက်စပ်ရင်းနှီးမြုပ်နှံမှု', 'Joint Venture', 'Foreign/Local Export', 'ပြည်တွင်း/ပြည်ပ တင်ပို့ရောင်းချခြင်း'],
         ];
 
+        FormOfInvestment::unguard(false);
         foreach ($items as $item) {
             FormOfInvestment::create(array_combine($columns, $item));
         }

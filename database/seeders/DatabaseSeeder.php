@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             WorkPermitDurationSeeder::class,
             BusinessSystemSeeder::class,
             AttachDescriptionSeeder::class,
+            FormOfInvestmentSeeder::class,
+            ExportTypeSeeder::class,
         ]);
     }
 }

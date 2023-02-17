@@ -1990,7 +1990,7 @@
                                 $amend = DB::table('app_detail_product_amends as am')
                                     ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
                                     ->leftjoin('countries', 'countries.id', 'am.country_id')
-                                    ->join('form_of_investments as f', 'f.id', 'am.ExportType')
+                                    ->join('export_types as f', 'f.id', 'am.ExportType')
                                     ->select('am.*', 'hs_codes.code', 'countries.CountryName', 'f.ExportTypeMM')
                                     ->where('applicationHead_id', $application_head->id)
                                     ->where('am.proposal_id', $val->proposal_id)

@@ -9,5 +9,5 @@ class FormOfInvestment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['descriptionNameMM', 'descriptionNameENG', 'ExportTypeEN', 'ExportTypeMM'];
+    protected $fillable = ['descriptionNameMM', 'descriptionNameENG'];
 }

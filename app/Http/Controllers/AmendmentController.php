@@ -33,6 +33,7 @@ use App\Models\CompanyAmendmentHistory;
 use App\Models\Country;
 use App\Models\Currency;
 use App\Models\District;
+use App\Models\ExportType;
 use App\Models\ForeignCapitalBroughtExtend;
 use App\Models\ForeignCapitalBroughtExtendHistory;
 use App\Models\ForeignCapitalBroughtInfo;
@@ -1223,7 +1224,7 @@ class AmendmentController extends Controller
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $hsCode = HsCode::all();
         $countries = Country::orderBy('CountryName', 'asc')->get();
-        $formOfInvest = FormOfInvestment::all();
+        $export_types = ExportType::all();
         // get original products
         $products = SpecificProduct::where('user_id', Auth::user()->id)
             ->where('IsActive', '!=', 0)->get();
@@ -1284,7 +1285,7 @@ class AmendmentController extends Controller
                     ->orWhere('applicationType_id', 9);
             })->latest()->first();
 
-        return view('permitAmend.changeTypeofBusiness', compact('profile', 'businessTypes', 'approvedDate', 'hsCode', 'countries', 'formOfInvest', 'application_head'));
+        return view('permitAmend.changeTypeofBusiness', compact('profile', 'businessTypes', 'approvedDate', 'hsCode', 'countries', 'export_types', 'application_head'));
     }
 
     public function submitChangeTypeofBusiness(Request $request)
@@ -1521,7 +1522,7 @@ class AmendmentController extends Controller
     {
         $businessSystem = BusinessSystem::all();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
-        $formOfInvest = FormOfInvestment::all();
+        $formOfInvest = ExportType::all();
         $hsCode = HsCode::all();
         $countries = Country::orderBy('CountryName', 'asc')->get();
 
@@ -1533,7 +1534,7 @@ class AmendmentController extends Controller
         $products = DB::table('specific_products as ad')
             ->join('hs_codes', 'hs_codes.id', '=', 'ad.proposalHsCode_id')
             ->leftjoin('countries', 'countries.id', 'ad.country_id')
-            ->leftjoin('form_of_investments as f', 'f.id', 'ad.ExportType')
+            ->leftjoin('export_types as f', 'f.id', 'ad.ExportType')
             ->select('ad.*', 'hs_codes.code as code', 'countries.CountryName', 'f.ExportTypeMM')
             ->where('ad.user_id', Auth::user()->id)
             ->where('ad.IsActive', '!=', 0)
@@ -3672,7 +3673,7 @@ class AmendmentController extends Controller
     {
         $hsCode = HsCode::all();
         $countries = Country::orderBy('CountryName', 'asc')->get();
-        $formOfInvest = FormOfInvestment::all();
+        $formOfInvest = ExportType::all();
 
         // get original products
         $products = SpecificProduct::where('user_id', Auth::user()->id)
@@ -3743,7 +3744,7 @@ class AmendmentController extends Controller
         $products = DB::table('app_detail_product_amends as ad')
             ->join('hs_codes', 'hs_codes.id', '=', 'ad.proposalHsCode_id')
             ->leftjoin('countries', 'countries.id', 'ad.country_id')
-            ->leftjoin('form_of_investments as f', 'f.id', 'ad.ExportType')
+            ->leftjoin('export_types as f', 'f.id', 'ad.ExportType')
             ->select('ad.*', 'hs_codes.code as code', 'countries.CountryName', 'f.ExportTypeMM')
             ->where('ad.user_id', Auth::user()->id)
             ->where('ad.IsActive', '!=', 0)
