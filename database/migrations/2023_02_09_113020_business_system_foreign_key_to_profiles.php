@@ -29,7 +29,8 @@ class BusinessSystemForeignKeyToProfiles extends Migration
     {
         Schema::table('profiles', function (Blueprint $table) {
             $table->string('BusinessSystem');
-            $table->dropColumn('business_system_id');
+            $table->dropForeign(['business_system_id']);
+            $table->dropColumn(['business_system_id']);
         });
     }
 }

@@ -28,7 +28,7 @@ class ChangeColumnsToNullableToParentCompanyAmendments extends Migration
      */
     public function down()
     {
-        Schema::table('nullable_to_parent_company_amendments', function (Blueprint $table) {
+        Schema::table('parent_company_amendments', function (Blueprint $table) {
             $table->text('ParentCompanyName')->change();
             $table->text('ParentRegistrationNo')->change();
             $table->unsignedBigInteger('parentEstablishCountry')->change();
