@@ -189,7 +189,7 @@
             if (startDate > endDate) {
                 alert('Start date must be before end date');
                 console.log('Start date must be before end date');
-                $("#constDateTo").val("");
+                $("#constDateTo, #month, #day, #year").val("");
                 return null;
             }
             var startYear = startDate.getFullYear();
