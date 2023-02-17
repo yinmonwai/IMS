@@ -11,21 +11,6 @@
                         <img src="{{ asset('images/dica-logo.jpg') }}" class="img-responsive logoImg1">
                         <form method="POST" action="{{ route('login') }}">
                             @csrf
-
-
-                            @if (Session::has('alert'))
-                                <div class="alert alert-success form-group">
-
-                                    {{ Session::get('alert') }}
-
-                                    @php
-                                        
-                                        Session::forget('alert');
-                                        
-                                    @endphp
-                                </div>
-                            @endif
-
                             <p>
                                 <label for="email"
                                     class="col-md-4 col-form-label text-md-right">{{ __('E-Mail Address') }}</label>
@@ -91,8 +76,6 @@
                 </div>
             </div>
         </div> <!-- end row -->
-
-
         <br>
     </div>
 @endsection
