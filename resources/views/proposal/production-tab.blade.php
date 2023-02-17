@@ -7,13 +7,13 @@
                         class="mm">တင်ပို့မည့်ပုံစံ</span><span class="en">Export
                         Type</span></label>
                 <select @disabled($profile->freezed) class="form-control PexportType" name="PexportType"
-                    autocomplete="off" onchange="ShowHideForm(this)">
+                    autocomplete="off">
                     <option value="">Select</option>
                     @foreach ($export_types as $val)
                         <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
-                            value="{{ $val->id }}" class="export{{ $val->id }}"
-                            @selected($product?->ExportType == $val->id)>
-                            {{ $val->ExportTypeEN }}</option>
+                            value="{{ $val->id }}" class="export{{ $val->id }}" @selected($profile->product_export_type_id == $val->id)>
+                            {{ $val->ExportTypeEN }}
+                        </option>
                     @endforeach
                 </select>
             </div>
@@ -31,8 +31,8 @@
                     <select id="productCountries" class="form-control" multiple name="Pcountry[]"
                         multiselect-search="true" multiselect-max-items="4" multiselect-hide-x="false">
                         @foreach ($countries as $country)
-                            <option id="productCountry{{ $country->id }}" value="{{ $country->id }}">
-                                {{ $country->CountryName }} </option>
+                            <option @selected($profile->product_countries()->find($country->id)) value="{{ $country->id }}">{{ $country->CountryName }}
+                            </option>
                         @endforeach
                     </select>
                 @endif
@@ -743,12 +743,12 @@
                         class="mm">ဝန်ဆောင်မှုပေးမည့်ပုံစံ</span><span class="en">Service
                         Type</span></label>
                 <select @disabled($profile->freezed) class="form-control SexportType" name="SexportType"
-                    autocomplete="off" onchange="ShowHideServiceForm(this)">
+                    autocomplete="off">
                     <option value="">Select</option>
                     @foreach ($export_types as $val)
                         <option data-lang_en="{{ $val->ExportTypeEN }}" data-lang_mm="{{ $val->ExportTypeMM }}"
                             value="{{ $val->id }}" class="export{{ $val->id }}"
-                            @selected($service?->ExportType == $val->id)>
+                            @selected($profile->service_export_type_id == $val->id)>
                             {{ $val->ExportTypeEN }}</option>
                     @endforeach
                 </select>
@@ -768,7 +768,7 @@
                     <select id="serviceCountries" class="form-control" multiple name="Scountry[]"
                         multiselect-search="true" multiselect-max-items="4" multiselect-hide-x="false">
                         @foreach ($countries as $country)
-                            <option id="serviceCountry{{ $country->id }}" value="{{ $country->id }}">
+                            <option @selected($profile->service_countries()->find($country->id)) value="{{ $country->id }}">
                                 {{ $country->CountryName }} </option>
                         @endforeach
                     </select>
@@ -1181,8 +1181,7 @@
 
             <div class="col-md-12">
 
-                <button id="addActualForeignService" type="button" data-currency_id="1"
-                    data-export_type="foreign"
+                <button id="addActualForeignService" type="button" data-currency_id="1" data-export_type="foreign"
                     class="btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }} my-3"
                     data-bs-toggle="modal" data-bs-target="#ActualProposalServiceModal">
                     <i class="fa fa-plus-circle"></i>
@@ -1705,3 +1704,79 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(window).on('load', () => {
+        $('.PexportType').change(ShowHideForm).trigger('change')
+        $('.SexportType').change(ShowHideServiceForm).trigger('change')
+    })
+
+    function setLocal(opt) {
+        opt._value = $(opt).val()
+        opt.value = 151
+    }
+
+    function restore(opt, value) {
+        const local = value == "2"
+        console.log(local)
+
+        if (!local && opt._value) {
+            $(opt).val(opt._value)
+            delete opt._value
+        }
+
+        $(opt)
+            .attr("multiselect-hide-x", local)
+            .next()
+            .css({
+                'pointer-events': local ? 'none' : '',
+                'background': local ? '#eee' : '',
+            })
+
+        opt.loadOptions?.()
+    }
+
+    function ShowHideForm() {
+        const status = this
+        if (status.value == "0") {
+            document.querySelector("#localForm").classList.add("d-none");
+            document.querySelector("#foreignForm").classList.add("d-none");
+        } else if (status.value == "1") {
+            document.querySelector("#localForm").classList.add("d-none");
+            document.querySelector("#foreignForm").classList.remove("d-none");
+        } else if (status.value == "2") {
+            document.querySelector("#localForm").classList.remove("d-none");
+            document.querySelector("#foreignForm").classList.add("d-none");
+            setLocal(productCountries)
+        } else if (status.value == "3") {
+            document.querySelector("#localForm").classList.add("d-none");
+            document.querySelector("#foreignForm").classList.remove("d-none");
+        } else if (status.value == "4") {
+            document.querySelector("#localForm").classList.remove("d-none");
+            document.querySelector("#foreignForm").classList.remove("d-none");
+        }
+        restore(productCountries, status.value)
+    };
+
+    function ShowHideServiceForm() {
+        const status = this
+        if (status.value == "0") {
+            document.querySelector("#localServiceForm").classList.add("d-none");
+            document.querySelector("#foreignServiceForm").classList.add("d-none");
+        } else if (status.value == "1") {
+            document.querySelector("#localServiceForm").classList.add("d-none");
+            document.querySelector("#foreignServiceForm").classList.remove("d-none");
+        } else if (status.value == "2") {
+            document.querySelector("#localServiceForm").classList.remove("d-none");
+            document.querySelector("#foreignServiceForm").classList.add("d-none");
+            setLocal(serviceCountries)
+        } else if (status.value == "3") {
+            document.querySelector("#localServiceForm").classList.add("d-none");
+            document.querySelector("#foreignServiceForm").classList.remove("d-none");
+        } else if (status.value == "4") {
+            document.querySelector("#localServiceForm").classList.remove("d-none");
+            document.querySelector("#foreignServiceForm").classList.remove("d-none");
+        }
+        restore(serviceCountries, status.value)
+    };
+</script>

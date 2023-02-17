@@ -165,6 +165,14 @@ class Profile extends Model
         return $this->hasMany(AppointedLabourOpening::class);
     }
 
+    public function product_export_type() {
+        return $this->belongsTo(ExportType::class);
+    }
+
+    public function service_export_type() {
+        return $this->belongsTo(ExportType::class);
+    }
+
     public function getFreezedAttribute()
     {
         return $this->status === 2;

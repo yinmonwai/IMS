@@ -290,58 +290,6 @@
         }
     </script>
     <script async>
-        // $.fn.modal.Constructor.prototype.enforceFocus = function() {};
-
-        if ("{{ $product }}") {
-            /**
-             * Show Specific Tables Based on Selected Export Type Value (Product & Service)
-             */
-            var PexportType = "{{ $productExportType }}";
-            if (PexportType == "1") {
-                $('#foreignForm').removeClass('d-none')
-            } else if (PexportType == "2") {
-                $('#localForm').removeClass('d-none')
-            } else if (PexportType == "3") {
-                $('#foreignForm').removeClass('d-none')
-            } else if (PexportType == "4") {
-                $('#foreignForm').removeClass('d-none')
-                $('#localForm').removeClass('d-none')
-            }
-
-            /**
-             * Show Selected Multiple Countires Value (Product)
-             */
-            @json($PECountryId).forEach((id) => {
-                self[`productCountry${id}`].selected = true;
-            });
-
-        } else {
-            console.log("there is no product");
-        }
-
-        if ("{{ $service }}") {
-            var SexportType = "{{ $serviceExportType }}";
-            if (SexportType == "1") {
-                $('#foreignServiceForm').removeClass('d-none')
-            } else if (SexportType == "2") {
-                $('#localServiceForm').removeClass('d-none')
-            } else if (SexportType == "3") {
-                $('#foreignServiceForm').removeClass('d-none')
-            } else if (SexportType == "4") {
-                $('#foreignServiceForm').removeClass('d-none')
-                $('#localServiceForm').removeClass('d-none')
-            }
-            /**
-             * Show Selected Multiple Countires Value (Service)
-             */
-            @json($SECountryId).forEach((id) => {
-                self[`serviceCountry${id}`].selected = true;
-            });
-        } else {
-            console.log("there is no service");
-        }
-
-
         /**
          * Choose Investor Type (select)
          */
@@ -1314,76 +1262,6 @@
         };
     </script>
 
-    <!--  Domestic and foreign products table show hide function -->
-    <script>
-        function setLocal(opt) {
-            opt._value = $(opt).val()
-            opt.value = 151
-        }
-
-        function restore(opt, value) {
-            const local = value == "2"
-            
-            if (!local && opt._value) {
-                $(opt).val(opt._value)
-                delete opt._value
-            }
-
-            $(opt)
-                .attr("multiselect-hide-x", local)
-                .next()
-                .css({
-                    'pointer-events': local ? 'none' : '',
-                    'background': local ? '#eee' : '',
-                })
-            opt.loadOptions()
-        }
-
-        function ShowHideForm(status) {
-            if (status.value == "0") {
-                document.querySelector("#localForm").classList.add("d-none");
-                document.querySelector("#foreignForm").classList.add("d-none");
-            } else if (status.value == "1") {
-                document.querySelector("#localForm").classList.add("d-none");
-                document.querySelector("#foreignForm").classList.remove("d-none");
-            } else if (status.value == "2") {
-                document.querySelector("#localForm").classList.remove("d-none");
-                document.querySelector("#foreignForm").classList.add("d-none");
-                setLocal(productCountries)
-            } else if (status.value == "3") {
-                document.querySelector("#localForm").classList.add("d-none");
-                document.querySelector("#foreignForm").classList.remove("d-none");
-            } else if (status.value == "4") {
-                document.querySelector("#localForm").classList.remove("d-none");
-                document.querySelector("#foreignForm").classList.remove("d-none");
-            }
-            restore(productCountries, status.value)
-        };
-    </script>
-
-    <!--  Domestic and foreign Service products table show hide function -->
-    <script>
-        function ShowHideServiceForm(status) {
-            if (status.value == "0") {
-                document.querySelector("#localServiceForm").classList.add("d-none");
-                document.querySelector("#foreignServiceForm").classList.add("d-none");
-            } else if (status.value == "1") {
-                document.querySelector("#localServiceForm").classList.add("d-none");
-                document.querySelector("#foreignServiceForm").classList.remove("d-none");
-            } else if (status.value == "2") {
-                document.querySelector("#localServiceForm").classList.remove("d-none");
-                document.querySelector("#foreignServiceForm").classList.add("d-none");
-                setLocal(serviceCountries)
-            } else if (status.value == "3") {
-                document.querySelector("#localServiceForm").classList.add("d-none");
-                document.querySelector("#foreignServiceForm").classList.remove("d-none");
-            } else if (status.value == "4") {
-                document.querySelector("#localServiceForm").classList.remove("d-none");
-                document.querySelector("#foreignServiceForm").classList.remove("d-none");
-            }
-            restore(serviceCountries, status.value)
-        };
-    </script>
     <script>
         var i = 2;
         const moreAttach = document.getElementById("more-attach");

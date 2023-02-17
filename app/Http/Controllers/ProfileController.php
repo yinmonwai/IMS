@@ -129,24 +129,9 @@ class ProfileController extends Controller
         $foreignCurrency = Currency::find(1);
         $localCurrency = Currency::find(2);
 
-        $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-            ->where('group', 'license')->get();
-        $additional_contract_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-            ->where('group', 'contract')->get();
-        $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-            ->where('group', 'other')->get();
-
-        $product = SpecificProduct::where('profile_id', $profile->id)
-            ->where('product_type', 'product_foreign')->first();
-
-        $productExportType = $product?->ExportType;
-        $PECountryId = $profile->product_countries->map->id;
-
-        $service = SpecificProduct::where('profile_id', $profile->id)
-            ->where('product_type', 'service_foreign')->first();
-
-        $serviceExportType = $service?->ExportType;
-        $SECountryId = $profile->service_countries->map->id;
+        $additional_license_attaches = $profile->profile_additional_attaches()->where('group', 'license')->get();
+        $additional_contract_attaches = $profile->profile_additional_attaches()->where('group', 'contract')->get();
+        $additional_other_attaches = $profile->profile_additional_attaches()->where('group', 'other')->get();
 
         $work_permit_durations = WorkPermitDuration::all();
         $machine_types = MachineType::all();
@@ -182,12 +167,6 @@ class ProfileController extends Controller
             'work_permit_durations',
             'foreignCurrency',
             'localCurrency',
-            'product',
-            'service',
-            'productExportType',
-            'serviceExportType',
-            'PECountryId',
-            'SECountryId',
             'machine_types',
         ));
     }
@@ -300,17 +279,8 @@ class ProfileController extends Controller
             'totalUSD' => $getTotal('USD'),
         ]);
 
-        $mapper = fn ($v, $t) => collect($v)->mapWithKeys(fn ($c) => [$c => ['user_id' => auth()->user()->id, 'type' => $t]]);
-        $profile->product_countries()->sync($mapper($request->Pcountry, 'product'));
-        SpecificProduct::where('user_id', Auth::user()->id)
-            ->whereIn('product_type', ['product_foreign', 'product_local'])
-            ->update(['ExportType' => $request->PexportType]);
-
-        $profile->service_countries()->sync($mapper($request->Scountry, 'service'));
-
-        SpecificProduct::where('user_id', Auth::user()->id)
-            ->whereIn('product_type', ['service_foreign', 'service_local'])
-            ->update(['ExportType' => $request->SexportType]);
+        $profile->service_countries()->syncWithPivotValues($request->Scountry, ['type' => 'service']);
+        $profile->product_countries()->syncWithPivotValues($request->Pcountry, ['type' => 'product']);
 
         $profile->update([
             'InvestorPassport' => null,
@@ -583,6 +553,9 @@ class ProfileController extends Controller
             'business_system_id' => $request->businessSystem,
             'romc' => $request->romc,
             'rofi' => $request->rofi,
+
+            'product_export_type_id' => $request->PexportType,
+            'service_export_type_id' => $request->SexportType,
         ]);
 
         PermitLand::where('user_id', Auth::user()->id)
