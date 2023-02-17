@@ -2309,6 +2309,7 @@ class AmendmentController extends Controller
             'user_id' => Auth::user()->id,
             'AmendType' => 2, // machine amend
             'OriginBalanceAmt' => $balanceAmtTotal,
+            'AmendBalanceAmt' => $amendBalanceAmt,
         ]);
     }
 
