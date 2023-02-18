@@ -42,7 +42,10 @@
         <form action="{{ route('shareTransferStore') }}" class="formborder" method="post" enctype="multipart/form-data">
             @csrf
             <br>
-            <label> <b> မူလ </b></label><br>
+            <label>
+                <span class="mm"><b> မူလ </b></span>
+                <span class="en"><b> As Per Proposal </b></span> 
+            </label><br>
             <div class="row">
                 <div class="col-md-12 mt-1">
 
@@ -80,7 +83,10 @@
                     </table>
                 </div>
             </div>
-            <h6 class="mt-2"> <b> ယခုပြောင်းလဲမည့်အကြောင်းအရာ</b></h6>
+            <h6 class="mt-2">
+                <span class="mm"><b> ယခုပြောင်းလဲမည့်အကြောင်းအရာ</b></span>
+                <span class="en"><b> Information to be changed now</b></span>
+            </h6>
             @error('information')
                 <div class="alert alert-danger alert-dismissible">
                         {{ $message }}

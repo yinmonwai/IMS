@@ -180,7 +180,10 @@ $(document).ready(function () {
 
                     first_shareHolder += ` <div class="col-6 form-group ">
                                                         <fieldset class="form-group">
-                                                            <label ><span class="">အဖွဲ့အစည်း အမျိုးအစား</span></label>
+                                                            <label >
+                                                                <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                                                <span class="en">Organization Type</span>
+                                                            </label>
                                                             <select class="form-control" disabled>
                                                                 <option value="">${response.shareholder.type}</option>            
                                                             </select> 
@@ -189,14 +192,20 @@ $(document).ready(function () {
                     if (response.shareholder.name != null) {
                         first_shareHolder += ` <div class="col-6 form-group" >
                                                     <fieldset class="form-group">
-                                                        <label ><span class="mm">အမည်</span></label>
+                                                        <label >
+                                                            <span class="mm">အမည်</span>
+                                                            <span class="en">Name</span>
+                                                        </label>
                                                         <input type="text" disabled  class="form-control" value="${response.shareholder.name}">
                                                     </fieldset>
                                                 </div>`;
                     } else if (response.shareholder.CompanyName != null) {
                         first_shareHolder += `    <div class="col-6 form-group " >
                                                         <fieldset class="form-group">
-                                                            <label ><span class="">ကုမ္ပဏီအမည်</span></label>
+                                                            <label >
+                                                                <span class="mm">ကုမ္ပဏီအမည်</span>
+                                                                <span class="en">Company Name</span>
+                                                            </label>
                                                             <input type="text" disabled  class="form-control " value="${response.shareholder.CompanyName}">
                                                         </fieldset>
                                                     </div>
@@ -204,19 +213,28 @@ $(document).ready(function () {
 
                         third_shareHolder += `<div class="col-4 form-group " >
                                                         <fieldset class="form-group">
-                                                            <label ><span class="">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span></label>
+                                                            <label >
+                                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                                                <span class="en">Registration Number</span>    
+                                                            </label>
                                                             <input type="text" disabled  class="form-control " value="${response.shareholder.CompanyRegistrationNo}">
                                                         </fieldset>
                                                 </div>
                                                 <div class="col-4 form-group " >
                                                         <fieldset class="form-group">
-                                                            <label ><span class="">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span></label>
+                                                            <label >
+                                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span>
+                                                                <span class="en">Company Registration Date</span>
+                                                            </label>
                                                             <input type="text" disabled  class="form-control " value="${response.shareholder.CompanyRegistrationDate}">
                                                         </fieldset>
                                                 </div>
                                                 <div class="col-4 form-group ">
                                                         <fieldset class="form-group">
-                                                            <label ><span class=""> နိုင်ငံ</span></label>
+                                                            <label >
+                                                                <span class="mm"> နိုင်ငံ</span>
+                                                                <span class="en"> Country</span>
+                                                            </label>
                                                             <select class="form-control" disabled>
                                                                 <option value="">${countryName}</option>            
                                                             </select> 
@@ -225,31 +243,43 @@ $(document).ready(function () {
                     } else if (response.shareholder.GovernmentName != null) {
                         first_shareHolder += `<div class="col-6 form-group ">
                                                             <fieldset class="form-group">
-                                                                <label ><span class="mm">အစိုးရဌာနအမည်</span></label>
+                                                                <label >
+                                                                    <span class="mm">အစိုးရဌာနအမည်</span>
+                                                                    <span class="en">Government Department/Organization</span>
+                                                                </label>
                                                                 <input type="text" disabled  class="form-control" value="${response.shareholder.GovernmentName}">
                                                             </fieldset>
                                                  </div>`;
                     }
 
                     if (response.shareholder.name != null) {
-                        second_shareHolder = `<div class="col-4 form-group ">
+                        second_shareHolder = `<div class="col-6 form-group ">
                                                         <fieldset class="form-group">
-                                                            <label ><span class="mm"> နိုင်ငံသား </span></label>
+                                                            <label >
+                                                                <span class="mm"> နိုင်ငံသား </span>
+                                                                <span class="en">Nationality</span>
+                                                            </label>
                                                             <select class="form-control" disabled>
                                                                 <option value="">${nationName}</option>            
                                                             </select> 
                                                         </fieldset>
                                                     </div>
-                                                    <div class="col-4 form-group">
+                                                    <div class="col-6 form-group">
                                                         <fieldset class="form-group">
-                                                            <label ><span class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
+                                                            <label >
+                                                                <span class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ်</span>
+                                                                <span class="en">NRC No./Passport No.</span>
+                                                            </label>
                                                             <input type="text" disabled  class="form-control" value="${response.shareholder.passport}">
                                                         </fieldset>
                                                     </div>`;
                     } else if (response.shareholder.GovernmentName != null) {
                         second_shareHolder = ` <div class="col-12 mt-3">
                                                             <fieldset class="form-group">
-                                                                <label ><span class="mm">နေရပ်လိပ်စာအသေးစိတ် (အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်၊ မြို့၊ နိုင်ငံ)</span></label> <b class="text-danger">*</b>
+                                                                <label >
+                                                                    <span class="mm">နေရပ်လိပ်စာအသေးစိတ် (အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်၊ မြို့၊ နိုင်ငံ)</span>
+                                                                    <span class="en">Detail Address</span>    
+                                                                </label> <b class="text-danger">*</b>
                                                                 <br/>
                                                                 <textarea class="form-control" disabled >${response.shareholder.GovernmentAddress}</textarea>
                                                             </fieldset>
