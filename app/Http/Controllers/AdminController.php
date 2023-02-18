@@ -544,7 +544,6 @@ class AdminController extends Controller
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();
         $profile = Profile::find($id);
-        $reinvest = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)->count();
         $transfers = ProfitTransfer::where('user_id', $profile->user_id)->get();
         $transfer = $transfers->count();
         $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
@@ -572,7 +571,10 @@ class AdminController extends Controller
         $township = Township::all();
         $proposalLands = ProposalLand::where('profile_id', $profile->id)->get();
         $ownerTypes = OwnerType::all();
-        $reinvests = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)->get();
+        $reinvests = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)
+        ->where('applicationHead_id', null)
+        ->get();
+        $reinvest = $reinvests->count();
         $machineTaxExempts = ApprovedProposalMachine::where('user_id', $profile->user_id)
             ->where('itemType_id', 1)
             ->where('IsTaxExempted', 1)
