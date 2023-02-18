@@ -106,13 +106,19 @@
                         <input required type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
-                        <label for="">အလုပ်သမားများနှင့် စပ်လျဉ်း၍ ဆက်လက်ဆောင်ရွက်မည့် အစီအစဉ်</label>
+                        <label for="">
+                            <span class="mm">အလုပ်သမားများနှင့် စပ်လျဉ်း၍ ဆက်လက်ဆောင်ရွက်မည့် အစီအစဉ်</span>
+                            <span class="en">Plan to continue with respect to workers</span>
+                        </label>
                         <input required type="file" class="form-control mt-1" name="labourPlan">
                     </div>
                 </div>
                 <div class="row mt-4">
                     <div class="col-md-6">
-                        <label for="">အခွန်ပေးဆောင်ပြီးစီးမှု အထောက်အထား/ အခွန်ပြေကြေကြောင်း အထောက်အထား</label>
+                        <label for="">
+                            <span class="mm">အခွန်ပေးဆောင်ပြီးစီးမှု အထောက်အထား/ အခွန်ပြေကြေကြောင်း အထောက်အထား</span>
+                            <span class="en">Proof of completion of tax payment / proof of tax settlement</span>
+                        </label>
                         <input required type="file" class="form-control mt-1" name="taxExemptedWork">
                     </div>
                 </div>
