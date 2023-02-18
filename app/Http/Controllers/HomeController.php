@@ -29,6 +29,10 @@ use App\Models\ProposalAmount;
 use App\Models\ProposalEmployee;
 use App\Models\ReplyLetterReceiver;
 use App\Models\Section;
+use App\Models\LoanInformation;
+use App\Models\LoanType;
+use App\Models\Currency;
+use App\Models\LoanApproval;
 use App\Models\ForeignCapitalBroughtExtend;
 use App\Models\ForeignCapitalBroughtExtendHistory;
 use App\Models\AmendAttachment;
@@ -133,6 +137,20 @@ class HomeController extends Controller
         $application_heads = $allheads->orderBy('created_at', 'desc')->get();
 
         return view('home', compact('application_heads', 'section', 'applicationType'));
+    }
+
+    //loanApprovalShow
+    public function loanApprovalShow($id){
+        $loan = LoanInformation::where('user_id', Auth::user()->id)
+            ->where('LoanInfo', 'Foreign')->get();
+
+        $loanType = LoanType::all();
+        $currency = Currency::all();
+        $status = 0;
+        $loan_approval = LoanApproval::where('applicationHead_id',$id)->first();
+        $application_head = ApplicationHead::find($id);
+
+        return view('finance.approvalForLoan',compact('loan', 'loanType', 'currency','status','loan_approval','application_head'));
     }
 
     // detail labour approve reply letter

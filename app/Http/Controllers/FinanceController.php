@@ -53,8 +53,12 @@ class FinanceController extends Controller
             ->where('LoanInfo', 'Foreign')->get();
         $loanType = LoanType::all();
         $currency = Currency::all();
+        
+        $status = 1;
+        $loan_approval ="";
+        $application_head ="";
 
-        return view('finance.approvalForLoan', compact('loan', 'loanType', 'currency'));
+        return view('finance.approvalForLoan', compact('loan', 'loanType', 'currency','status','loan_approval','application_head'));
     }
 
     public function loanApprovalStore(Request $request)
