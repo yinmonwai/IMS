@@ -71,7 +71,7 @@
                                         <td>{{ $result->GovernmentName }}</td>
                                     @endif
                                     <td>{{ $result->type }}</td>
-                                    <td>{{ $result->nationality->NationalityName }}</td>
+                                    <td>{{ $result->nationality?->NationalityName }}</td>
                                     <td>{{ $result->ratio }}</td>
                                 </tr>
                             @endforeach
