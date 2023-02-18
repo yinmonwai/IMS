@@ -72,13 +72,15 @@
                             <input class="form-check-input" type="radio" name="loanRadio" id="loanApproval"
                                 value="1">
                             <label class="form-check-label" for="loanApproval">
-                                ချေးငွေလျှောက်ထားမည်လား
+                                <span class="mm">ချေးငွေလျှောက်ထားမည်လား</span>
+                                <span class="en">Apply for a loan?</span>
                             </label>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="loanRadio" id="loanChanges" value="0">
                             <label class="form-check-label" for="loanChanges">
-                                ချေးငွေပြင်ဆင်မည်လား
+                                <span class="mm">ချေးငွေပြင်ဆင်မည်လား</span>
+                                <span class="en">Fix a loan?</span>
                             </label>
                         </div>
                     </div>
@@ -131,7 +133,10 @@
 
                             <div class="changeLoanInfo d-none">
                                 <div class="mt-3">
-                                    <label for="">ရွေးချယ်ထားသောအဖွဲ့အစည်းထံမှချေးငွေယူခြင်းကို </label>
+                                    <label for="">
+                                        <span class="mm">ရွေးချယ်ထားသောအဖွဲ့အစည်းထံမှချေးငွေယူခြင်းကို</span> 
+                                        <span class="en">Obtaining a loan from a selected institution</span>
+                                    </label>
                                     <input type="radio" id="changeLoan" name="loanChanges" value="0" class="ms-3"
                                         style="width: 15px; height:15px;">
                                     <label for="changeLoan" style="margin-right: 20px;"><span class="en"> Changes
@@ -168,8 +173,11 @@
                                 </div>
                                 <div class="row removeLoan d-none mt-3">
                                     <div class="col-md-12 text-center bg-light">
-                                        <label class="text-danger"> <span
-                                                class="changeOrg"></span>ထံမှချေးငွေယူချင်းကိုပယ်ဖျက်ပါမည် ။</label>
+                                        <label class="text-danger"> 
+                                            <span class="en">I will cancel the loan from </span> 
+                                            <span class="changeOrg"></span>
+                                            <span class="mm"> ထံမှချေးငွေယူချင်းကိုပယ်ဖျက်ပါမည် ။</span>
+                                        </label>
                                     </div>
                                 </div>
 
@@ -459,7 +467,9 @@
             if ($("#changeLoan").is(":checked")) {
                 $('.changeLoan').removeClass('d-none');
                 $('.removeLoan').addClass('d-none');
+                $('.changeOrg, #changeAmount, #changeRate').prop('required',true);
             } else {
+                $('.changeOrg, #changeAmount, #changeRate').prop('required',false);
                 $('.changeLoanOrg ').attr('required', true);
                 $('.changeLoan').addClass('d-none');
                 $('.removeLoan').removeClass('d-none');
