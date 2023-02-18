@@ -77,28 +77,31 @@
                 <div class="col-md-6">
                     <label><span class="en">Commercial operation date</span> <span
                             class="mm">စီးပွားဖြစ်စတင်သည့်နေ့ရက်</span> </label>
-                    <input type="date" class="form-control" name="commercialDate">
+                    <input required type="date" class="form-control" name="commercialDate">
                 </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-4">
                     <label><span class="en">Operation period of the business </span> <span
                             class="mm">လုပ်ငန်း၏အကောင်အထည်ပေါ်မှုကာလ </span> </label>
-                    <input type="text" class="form-control" name="operationPeriod">
+                    <input type="text" required class="form-control" name="operationPeriod">
                 </div>
                 <div class="col-md-4">
                     <label><span class="en">Funds repatriation period</span> <span class="mm">နိုင်ငံခြားငွေ
                             လွှဲပြောင်းမည့်အချိန်ကာလ</span> </label>
-                    <input type="text" class="form-control" name="repatriationPeriod">
+                    <input type="text" required class="form-control" name="repatriationPeriod">
                 </div>
                 <div class="col-md-4">
                     <label><span class="en">Funds repatriation frequency</span> <span class="mm">နိုင်ငံခြားငွေ
                             လွှဲပြောင်းမည့်အကြိမ်အရေအတွက်</span> </label>
-                    <input type="text" class="form-control" name="repatriationFrequency">
+                    <input type="text" required class="form-control" name="repatriationFrequency">
                 </div>
             </div>
             <div class="mt-3">
-                <label for="">ပြောင်းလဲမှုနှင့်ပတ်သက်ပြီး BOD အစည်းအဝေးမှသဘောတူညီမှုရှိပါသလား ?</label>
+                <label for="">
+                    <span class="mm">ပြောင်းလဲမှုနှင့်ပတ်သက်ပြီး BOD အစည်းအဝေးမှသဘောတူညီမှုရှိပါသလား ?</span>
+                    <span class="en">Is there consensus from the BOD meeting regarding the change?</span>
+                </label>
                 <input type="radio" id="bodyes" name="bodAccept" value="1" style="width: 15px; height:15px;">
                 <label for="bodyes" style="margin-right: 20px;"><span class="en">Yes </span><span
                         class="mm">Yes</span></label>
@@ -243,7 +246,7 @@
                                 <label><span class="en">Budget Year </span> <span class="mm">ဘဏ္ဍာနှစ်</span>
                                 </label>
                                 <input type="text" class="form-control" name="budgetYear" step="any"
-                                    placeholder="၂၀၁၅-၂၀၁၆" required>
+                                    placeholder="2015-2016" required>
                             </div>
                             <div class="col-md-6">
                                 <label><span class="mm">အသားတင်အမြတ်/(အရှုံး)</span>
@@ -270,8 +273,11 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <span class="text-danger mt-3">*ငွေပမာဏများ
+                            <span class="text-danger mt-3">
+                                <span class="mm">*ငွေပမာဏများ
                                 ထည့်သွင်းရာတွင်အမေရိကန်ဒေါ်လာသန်း(သို့မဟုတ်)မြန်မာကျပ်သန်းသို့ပြောင်းလဲပြီးထည့်သွင်းပေးပါရန်။</span>
+                                <span class="en">When entering amounts, convert them to million US dollars (or million Myanmar kyats) and enter them.</span> 
+                            </span>    
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -366,8 +372,11 @@
                                         No.</span></label>
                                 <input type="text" class="form-control mt-2" name="bank_account_no">
                             </div>
-                            <span class="text-danger mt-3">*ငွေပမာဏများ
+                            <span class="text-danger mt-3">
+                                <span class="mm">*ငွေပမာဏများ
                                 ထည့်သွင်းရာတွင်အမေရိကန်ဒေါ်လာသန်း(သို့မဟုတ်)မြန်မာကျပ်သန်းသို့ပြောင်းလဲပြီးထည့်သွင်းပေးပါရန်။</span>
+                                <span class="en">When entering amounts, convert them to million US dollars (or million Myanmar kyats) and enter them.</span>
+                            </span>
                         </div>
 
 
