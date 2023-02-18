@@ -246,13 +246,31 @@
             <div class="col-md-3">
                 <a href="{{ URL::to($appointLabourOpening->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
             </div>
+            <div class="col-md-3">
+                <label for=""><span class="en">Pledge of Allegiance</span><span
+                        class="mm">ကတိဝန်ခံချက်</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ URL::to($appointLabourOpening->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
+            </div>
 
+        </div>
+        <hr>
+        <div class="row mt-3">
+            @forelse ($appointLabourOpening->media as $m)
+            <div class="col-md-3 mt-3">
+                <label for=""><span class="en">{{$m->name}}</span><span
+                        class="mm">{{$m->name}}</span></label>
+                </div>
+                <div class="col-md-3 mt-3">
+                    <a href="{{ $m->getFullUrl() }}" class="btn btn-sm btn-info">View</a>
+                </div>
+            @empty
+            @endforelse
         </div>
         <div style="float:right;" class="my-5">
             <a href="{{ route('appointedLabour.index') }}" class="btn btn-danger">Back</a>
         </div>
-
-        {{-- TODO: add additional file attachments  --}}
     </div>
 @endsection
 
