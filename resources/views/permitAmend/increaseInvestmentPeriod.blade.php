@@ -66,12 +66,12 @@
                     <label for=""><span class="en">Investment Period Start Date(New)</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
                     <input type="date" class="form-control mt-1" name="investmentStartDate" required
-                        id="investmentStartDate" onchange="calculateInvLastDate()">
+                        id="investmentStartDate" oninput="calculateInvLastDate()">
                 </div>
                 <div class="col-md-6 mt-4">
                     <label for=""><span class="en">Investment Period End Date(New)</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
-                    <input type="date" class="form-control mt-1" name="investmentEndDate" required id="investmentEndDate"
+                    <input style="background-color:#e9ecef; opacity:1;" type="date" class="form-control mt-1" name="investmentEndDate" required id="investmentEndDate"
                         readonly>
                 </div>
             </div>
@@ -82,7 +82,7 @@
                     <fieldset class="form-group">
                         <label><span class="mm">နှစ်</span><span class="en">Year</span>
                         </label>
-                        <input type="number" class="form-control mt-2" name="invYear" onchange="calculateInvLastDate()"
+                        <input type="number" min="0" class="form-control mt-2" name="invYear" oninput="calculateInvLastDate()"
                             id="invYear">
                     </fieldset>
                 </div>
@@ -90,7 +90,7 @@
                     <fieldset class="form-group">
                         <label><span class="mm">လ</span><span class="en">Month</span>
                         </label>
-                        <input type="number" class="form-control mt-2" name="invMonth" onchange="calculateInvLastDate()"
+                        <input min="0" type="number" class="form-control mt-2" name="invMonth" oninput="calculateInvLastDate()"
                             id="invMonth">
                     </fieldset>
                 </div>
@@ -98,7 +98,7 @@
                     <fieldset class="form-group">
                         <label><span class="mm">ရက်</span><span class="en">Day</span>
                         </label>
-                        <input type="number" class="form-control mt-2" name="invDay" onchange="calculateInvLastDate()"
+                        <input min="0" type="number" class="form-control mt-2" name="invDay" oninput="calculateInvLastDate()"
                             id="invDay">
                     </fieldset>
                 </div>
@@ -229,20 +229,22 @@
                 }
             });
         });
-        $('#invYear').val(0);
-        $('#invMonth').val(0);
-        $('#invDay').val(0);
 
         function calculateInvLastDate() {
-            var year = parseInt(document.getElementById('invYear').value);
-            var month = parseInt(document.getElementById('invMonth').value);
-            var day = parseInt(document.getElementById('invDay').value);
-            var noOfmonths = (year * 12) + month;
-            dt = new Date(document.getElementById('investmentStartDate').value);
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() + day);
-            dt.setDate(dt.getDate() - 1)
-            $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+            var year = parseInt(document.getElementById('invYear').value) || 0;
+            var month = parseInt(document.getElementById('invMonth').value) || 0;
+            var day = parseInt(document.getElementById('invDay').value) || 0;
+            if (year || month || day) {
+                var noOfmonths = (year * 12) + month;
+                dt = new Date(document.getElementById('investmentStartDate').value);
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1)
+                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+            }else{
+                $('#investmentEndDate').val("");
+            }
+            
         }
     </script>
     <script>
