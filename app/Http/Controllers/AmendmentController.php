@@ -1015,25 +1015,18 @@ class AmendmentController extends Controller
         $proposalPeriod = ProposalInvPeriod::where('user_id', Auth::user()->id)
             ->get();
         $period = '';
+        $periodEN = '';
         $i = 0;
         $numItems = count($proposalPeriod);
         foreach ($proposalPeriod as $key => $val) {
-            if ($val->InvYear != 0) {
-                $period .= $this->en2mmNumber($val->InvYear).'နှစ် ';
-            }
-            if ($val->InvMonth != 0) {
-                $period .= $this->en2mmNumber($val->InvMonth).'လ ';
-            }
-            if ($val->InvDay != 0) {
-                $period .= $this->en2mmNumber($val->InvDay).'ရက် ';
-            }
-
+            $period .= formatPeriodMM($val->InvYear, $val->InvMonth, $val->InvDay);
+            $periodEN .= formatPeriodEN($val->InvYear, $val->InvMonth, $val->InvDay);
             if (++$i != $numItems) { // check last record
-                $period .= '+';
+                $period .= ' + ';
+                $periodEN .= ' + ';
             }
         }
-
-        return view('permitAmend.increaseInvestmentPeriod', compact('profile', 'invPeriodStart', 'invPeriodEnd', 'period'));
+        return view('permitAmend.increaseInvestmentPeriod', compact('profile', 'invPeriodStart', 'invPeriodEnd', 'period','periodEN'));
     }
 
     public function submitIncreaseInvPeriod(Request $request)

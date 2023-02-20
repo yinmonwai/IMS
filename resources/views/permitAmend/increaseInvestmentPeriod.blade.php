@@ -37,11 +37,18 @@
         <form action="{{ route('submitIncreaseInvPeriod') }}" id="myForm" class="formborder mt-5" method="post"
             enctype="multipart/form-data">
             @csrf
-            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
-                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p>
+            <p class="text-danger"> *
+                <span class="mm">ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
+                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။</span> 
+                <span class="en">If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry</span> 
+            </p>
 
-            <p>ခွင့်ပြုမိန့်သက်တမ်းနှင့်အတူ မြေငှားသက်တမ်းပါ တိုးမြှင့်ရန်ရှိပါက ဤ <a
-                    href="{{ route('changeLocationofInv') }}">[Link]</a> တွင်လျှောက်ထားပါရန် </p>
+            <p>
+                <span class="mm">ခွင့်ပြုမိန့်သက်တမ်းနှင့်အတူ မြေငှားသက်တမ်းပါ တိုးမြှင့်ရန်ရှိပါက ဤ <a
+                    href="{{ route('changeLocationofInv') }}">[Link]</a> တွင်လျှောက်ထားပါရန်</span>
+                <span class="en">If you want to extend the lease term along with the permit term, please apply at this <a
+                    href="{{ route('changeLocationofInv') }}">[Link]</a>.</span> 
+            </p>
 
             <div class="row mt-4">
                 <div class="col-md-6">
@@ -59,7 +66,7 @@
                 <div class="col-12 mt-4">
                     <label><span class="en">Current Validity of Permit</span><span
                             class="mm">လက်ရှိရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span> </label>
-                    <input type="text" class="form-control mt-1" value="{{ $period }}" readonly name="period">
+                    <input type="text" class="form-control mt-1" data-lang_mm="{{$period}}" data-lang_en="{{$periodEN}}" value="{{ $periodEN }}" readonly name="period">
                 </div>
 
                 <div class="col-md-6 mt-4">
@@ -139,7 +146,7 @@
                         <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Reason
                             </span></label>
                         <br />
-                        <textarea class="form-control mt-1" name="reason"></textarea>
+                        <textarea required class="form-control mt-1" name="reason"></textarea>
                     </fieldset>
                 </div>
             </div>
@@ -172,13 +179,16 @@
                     <fieldset class="form-group">
                         <label><span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား(မြေဂရန်) </span><span
                                 class="en">Evidence of Owner of Land</span></label>
-                        <input type="file" accept="application/pdf" class="form-control mt-2"
+                        <input required type="file" accept="application/pdf" class="form-control mt-2"
                             name="landOwnerEvidence">
                     </fieldset>
                 </div>
             </div>
             <div class="row mt-3">
-                <small class="text-danger my-2">ယခင်တိုးမြှင့်စာရှိပါက ဖိုင်တွဲရန်</small>
+                <small class="text-danger my-2">
+                    <span class="mm">ယခင်တိုးမြှင့်စာရှိပါက ဖိုင်တွဲရန်</span>
+                    <span class="en">Attach a previous extension letter, if any</span> 
+                </small>
                 <div class="col-md-6 p-3">
                     <div id="dynamic-attach-area2">
                         <label><span class="en">MIC Approve Letter</span><span
