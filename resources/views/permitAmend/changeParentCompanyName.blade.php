@@ -45,8 +45,9 @@
         <form action="{{ route('parentCom.amendment.store') }}" class="formborder" method="POST"
             enctype="multipart/form-data">
             @csrf
-            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
-                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p>
+            <span class="mm"><p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
+                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p></span>
+            <span class="en"><p class="text-danger">*If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.</p></span> 
             <br>
             <label style="font-size: 20px;"><b> <span class="en">Old Information</span> <span
                         class="mm">ယခင်အချက်အလက်</span></b> </label>
@@ -309,8 +310,13 @@
             </div>
 
             <div class="mt-3">
-                <label for=""><b>ပင်မအဖွဲ့အစည်းအမည် ၊ လိပ်စာနှင့်
-                        ဖွဲ့စည်းရာအရပ်ပြောင်းလဲခြင်းကြောင့်ရှယ်ယာပြောင်းလဲမှုရှိပါသလား?</b> </label>
+                <label for="">
+                    <b>
+                        <span class="mm">ပင်မအဖွဲ့အစည်းအမည် ၊ လိပ်စာနှင့်
+                        ဖွဲ့စည်းရာအရပ်ပြောင်းလဲခြင်းကြောင့်ရှယ်ယာပြောင်းလဲမှုရှိပါသလား?</span>
+                        <span class="en">Because of the changes of Main organization name, Address and place of incorporation, is there any changes of share?</span>
+                    </b> 
+                </label>
                 <input type="radio" id="shareYes" name="share" value="1" style="width: 15px; height:15px;">
                 <label for="bodyes" style="margin-right: 20px;"><span class="en">Yes </span><span
                         class="mm">Yes</span></label>
