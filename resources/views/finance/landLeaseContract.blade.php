@@ -267,7 +267,7 @@
                         <div class="row mt-3">
                             <div class="col-12">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">လိပ်စာအသေးစိပ်</span><span class="en"> Address in
+                                    <label><span class="mm">လိပ်စာအသေးစိတ်</span><span class="en"> Address in
                                             Detail </span></label> <b class="text-danger">*</b>
                                     <br />
                                     <textarea class="form-control" name="landAddress" id="landAddress"></textarea>
@@ -416,14 +416,14 @@
                         <label for=""><span class="en"> New land contract by MIC & Ministry of Law
                             </span><span class="mm">ပြည်ထောင်စုရှေ့နေချုပ်ရုံးနှင့် MIC တို့၏ သဘောထားမှတ်ချက်နှင့်အညီ
                                 ပြင်ဆင်ထားသည့် ပြင်ဆင်မည့်စာချုပ် (အပြီးသတ်မူကြမ်း) </span></label>
-                        <input type="file" class="form-control mt-1" name="micLandContract">
+                        <input required type="file" class="form-control mt-1" name="micLandContract">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="en">Application of amending contract by
                                 government</span><span class="mm">အစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့်
                                 စာချုပ်ပြင်ဆင်ခြင်းကို သက်ဆိုင်ရာအစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းက ကော်မရှင်ထံတင်ပြသည့်
                                 လျှောက်ထားလွှာ </span></label>
-                        <input type="file" class="form-control mt-1" name="govLandContract">
+                        <input type="file" required class="form-control mt-1" name="govLandContract">
                     </div>
                 </div>
                 <hr>
@@ -497,9 +497,11 @@
         $('input[name="otherCheck"]').click(function(event) {
             if ($("#otherYes").is(":checked")) {
                 $('#otherRental').removeClass('d-none');
+                $('#others').prop('required',true);
             } else {
                 $('#others').val("");
                 $('#otherRental').addClass('d-none');
+                $('#others').prop('required',false);
             }
         });
         $('input[name="rentTypeCheck"]').click(function() {
@@ -512,9 +514,11 @@
 
         $('input[name="landContract"]').click(function() {
             if ($("#landYes").is(":checked")) {
+                $("#land_id").prop('required',true);
                 $('#landDiv').removeClass('d-none');
             } else {
                 $('#landDiv').addClass('d-none');
+                $("#land_id").prop('required',false);
             }
         });
         $.ajaxSetup({
@@ -526,6 +530,21 @@
         $('#land_id').change(function(event) {
             if ($(this).val() == '') {
                 $('#landInfo').addClass('d-none');
+                $('#landRentFrom').prop('required',false);
+                $('#landRentTo').prop('required',false);
+                $('#landGovName').prop('required',false);
+                $('#landContactName').prop('required',false);
+                $('#landContactPosition').prop('required',false);
+                $('#landContactPhone').prop('required',false);
+                $('#landContactEmail').prop('required',false);
+                $('#landArea').prop('required',false);
+                $('#landType').prop('required',false);
+                $('#landLeasePriceYear').prop('required',false);
+                $('#landLeasePriceMonth').prop('required',false);
+                $('#landAddress').prop('required',false);
+                $('#landIndName').prop('required',false);
+                $('#landComName').prop('required',false);
+                $('#landComReg').prop('required',false);
             } else {
                 $.ajax({
                     type: "get",
@@ -544,16 +563,30 @@
                         if (res.data['otherRental'] != null) {
                             $("#otherYes").prop('checked', true);
                             $('#otherRental').removeClass('d-none');
+                            $('#others').prop('required',true);
                         } else {
+                            $('#others').prop('required',false);
                             $("#otherNo").prop('checked', true);
                             $('#otherRental').addClass('d-none');
                         }
                         $('#landInfo').removeClass('d-none');
+                        $('#landRentFrom').prop('required',true);
+                        $('#landRentTo').prop('required',true);
+                        $('#landContactName').prop('required',true);
+                        $('#landContactPosition').prop('required',true);
+                        $('#landContactPhone').prop('required',true);
+                        $('#landContactEmail').prop('required',true);
+                        $('#landArea').prop('required',true);
+                        $('#landType').prop('required',true);
+                        $('#landLeasePriceYear').prop('required',true);
+                        $('#landLeasePriceMonth').prop('required',true);
+                        $('#landAddress').prop('required',true);
                         $('#landRentFrom').val(res.data.leaseStartDate);
                         $('#landRentTo').val(res.data.leaseEndDate);
                         $('#leasePeriod').val(res.data.leasePeriod);
                         $(".landOwnerType option[value='" + res.data['OwnerType'] + "']").attr(
                             "selected", "selected");
+                        $(".landOwnerType").val(res.data['OwnerType']);
                         $('#landIndName').val(res.data.Name);
                         $('#landComName').val(res.data.CompanyName);
                         $('#landComReg').val(res.data.CompanyRegistrationNo);
@@ -574,15 +607,27 @@
                         if (res.data['OwnerType'] == '1') {
                             $('.landCompany').hide();
                             $('.landGov').hide();
+                            $('#landGovName').prop('required',false);
+                            $('#landIndName').prop('required',true);
+                            $('#landComName').prop('required',false);
+                            $('#landComReg').prop('required',false);
                             $('.landContact').hide();
                             $('.landIndividaul').show();
                         } else if (res.data['OwnerType'] == '2') {
                             $('.landCompany').show();
-                            $('.landGov').hide();;
+                            $('.landGov').hide();
+                            $('#landGovName').prop('required',false);
+                            $('#landIndName').prop('required',false);
+                            $('#landComName').prop('required',true);
+                            $('#landComReg').prop('required',true);
                             $('.landContact').show();
                             $('.landIndividaul').hide();
-                        } else {
+                        } else if (res.data['OwnerType'] == '3') {
                             $('.landCompany').hide();
+                            $('#landGovName').prop('required',true);
+                            $('#landIndName').prop('required',false);
+                            $('#landComName').prop('required',false);
+                            $('#landComReg').prop('required',false);
                             $('.landGov').show();
                             $('.landContact').show();
                             $('.landIndividaul').hide();
@@ -717,20 +762,32 @@
         $('.landOwnerType').change(function(e) {
             e.preventDefault();
             var select = $(this).val();
-            if (select == 'Individual') {
+            if (select == '1') {
                 $('.landCompany').hide();
+                $('#landGovName').prop('required',false);
+                $('#landIndName').prop('required',true);
+                $('#landComName').prop('required',false);
+                $('#landComReg').prop('required',false);
                 $('.landGov').hide();
                 $('.landContact').hide();
                 $('.landIndividaul').show();
-            } else if (select == 'Company') {
+            } else if (select == '2') {
                 $('.landCompany').show();
                 $('.landGov').hide();
                 $('.landGov').find("input").val("");
+                $('#landGovName').prop('required',false);
+                $('#landIndName').prop('required',false);
+                $('#landComName').prop('required',true);
+                $('#landComReg').prop('required',true);
                 $('.landContact').show();
                 $('.landIndividaul').hide();
             } else {
                 $('.landCompany').hide();
                 $('.landGov').show();
+                $('#landGovName').prop('required',true);
+                $('#landIndName').prop('required',false);
+                $('#landComName').prop('required',false);
+                $('#landComReg').prop('required',false);
                 $('.landContact').show();
                 $('.landIndividaul').hide();
             }
@@ -758,6 +815,8 @@
 
         function getDateDifference(startDate, endDate) {
             if (startDate > endDate) {
+                alert('Start date must be before end date');
+                $('#landRentTo').val('');
                 console.log('Start date must be before end date');
                 return null;
             }
