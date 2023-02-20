@@ -57,7 +57,12 @@
             <form action="{{ route('foreignCapitalStore') }}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div>
-                    <label for="" class="" style="font-size: 18px;"><b>မူလ</b></label>
+                    <label for="" class="" style="font-size: 18px;">
+                        <b>
+                            <span class="mm">မူလ</span>
+                            <span class="en">Original</span>
+                        </b> 
+                    </label>
                 </div>
                 <div class="row mt-2">
                     <div class="col-sm-12">
@@ -76,10 +81,8 @@
                                         </span><span class="en">Foreign capital to be brought(To)</span>
                                     </th>
                                     <th>
-                                        <span class="mm"><span
-                                                class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း
-                                            </span>
-                                            <span class="en">Foreign capital to be brought period</span></span>
+                                        <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း</span>
+                                        <span class="en">Foreign capital to be brought period</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -89,22 +92,24 @@
 
                                         <td>
                                             @if ($result->type == 0)
-                                                မူလ
+                                                <span class="mm">မူလ</span>
+                                                <span class="en">As Per Proposal</span>
                                             @else
-                                                ထပ်တိုး
+                                                <span class="mm">ထပ်တိုး</span>
+                                                <span class="en">Another Extension</span> 
                                             @endif
                                         </td>
-                                        <td>{{ $result->CapitalBroughtDateFrom }}</td>
-                                        <td>{{ $result->CapitalBroughtDateTo }}</td>
                                         <td>
-                                            @if ($result->capital_brought_year != 0 && $result->capital_brought_month != 0)
-                                                {{ $result->capital_brought_year }}နှစ်
-                                                {{ $result->capital_brought_month }}လ
-                                            @elseif($result->capital_brought_year == 0 && $result->capital_brought_month != 0)
-                                                {{ $result->capital_brought_month }}လ
-                                            @else
-                                                {{ $result->capital_brought_year }}နှစ်
-                                            @endif
+                                            <span class="mm">{{ formatDateMM($result->CapitalBroughtDateFrom) }}</span>
+                                            <span class="en">{{ formatDateEN($result->CapitalBroughtDateFrom) }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="mm">{{ formatDateMM($result->CapitalBroughtDateTo) }}</span>
+                                            <span class="en">{{ formatDateEN($result->CapitalBroughtDateTo) }}</span>
+                                        </td>
+                                        <td>
+                                            <span class="mm">{{ formatPeriodMM($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
+                                            <span class="en">{{ formatPeriodEN($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span> 
                                         </td>
                                     </tr>
                                 @endforeach
@@ -123,7 +128,12 @@
                     </div>
                 </div>
                 <div class="mt-4">
-                    <label for="" class="" style="font-size: 18px;"><b>ပြင်ဆင်ချက်</b></label>
+                    <label for="" class="" style="font-size: 18px;">
+                    <b>
+                        <span class="mm">ပြင်ဆင်ချက်</span>
+                        <span class="en">Amendment</span> 
+                    </b>
+                </label>
                 </div>
                 @php
                     $captialBrought = \Carbon\Carbon::parse($capitalInfoStartDate->CapitalBroughtDateTo)
