@@ -127,7 +127,12 @@
 
                 <div class="row mt-3">
 
-                    @include('amendments.investorAmendmentChangeTable')
+                    @include('amendments.investorAmendmentTable',[
+                        'header'=>"မူလ"
+                    ])
+                    @include('amendments.investorAmendmentTable',[
+                        'header'=>"ယခု ပြင်ဆင်ချက်"
+                    ])
 
                     @if ($increaseInvPeriod)
                         <table class="table table-bordered table-responsive text-center mt-5">
