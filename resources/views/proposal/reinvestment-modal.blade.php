@@ -37,7 +37,7 @@
                     <div class="col-6">
                         <label><span class="en">Reinvestment Profit</span><span
                                 class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></label>
-                        <input type="number" name="profit" class="form-control profit mt-1" step="any">
+                        <input step="0.001" type="number" name="profit" class="form-control profit mt-1" step="any">
                     </div>
                     <div class="col-2">
                         <label></label>
@@ -100,7 +100,7 @@
                     <div class="col-6 mt-2">
                         <label><span class="en">Reinvestment Profit</span><span
                                 class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့်အမြတ်ငွေ</span></label>
-                        <input type="number" name="taxIncentiveProfit" class="form-control taxIncentiveProfit mt-1"
+                        <input step="0.001" type="number" name="taxIncentiveProfit" class="form-control taxIncentiveProfit mt-1"
                             step="any">
                     </div>
                     <div class="col-2 mt-2">

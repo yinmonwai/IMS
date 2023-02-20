@@ -16,7 +16,7 @@
                     <div class="col-4">
                         <label><span class="en">Amount transferred</span><span class="mm">လွှဲပြောင်းခဲ့သည့်
                                 ပမာဏ</span></label>
-                        <input name="transferAmount" id="transferAmount" class="form-control mt-1">
+                        <input step="0.001" type="number" name="transferAmount" id="transferAmount" class="form-control mt-1">
                     </div>
                     <div class="col-4">
                         <label><span class="en">Currency</span><span class="mm">ငွေကြေး</span></label>

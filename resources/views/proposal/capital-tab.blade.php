@@ -17,7 +17,7 @@
                             <span class="en">Total Investment Amount (In Million)</span>
                         </label>
 
-                        <input type="number" min="0" class="form-control mt-2" id="TotalInvestmentAmount"
+                        <input step="0.001" type="number" min="0" class="form-control mt-2" id="TotalInvestmentAmount"
                             name="TotalInvestmentAmount" value="{{ $profile->capital->TotalInvestmentAmount }}"
                             {{ $profile->status == 2 ? 'disabled' : '' }}>
                     </fieldset>
@@ -54,7 +54,7 @@
                             <span class="en">Foreign Capital Amount (In Million)</span>
                         </label>
 
-                        <input type="number" min="0" class="form-control mt-2" id="ForeignCapitalAmount"
+                        <input step="0.001" type="number" min="0" class="form-control mt-2" id="ForeignCapitalAmount"
                             name="ForeignCapitalAmount" value="{{ $profile->capital->ForeignCapitalAmount }}"
                             {{ $profile->status == 2 ? 'disabled' : '' }}>
                     </fieldset>
@@ -80,7 +80,7 @@
                             <span class="en">Local Capital Amount (In Million)</span>
                         </label>
 
-                        <input type="number" min="0" class="form-control mt-2" min="0"
+                        <input step="0.001" type="number" min="0" class="form-control mt-2" min="0"
                             id="LocalCapitalAmount" name="LocalCapitalAmount"
                             value="{{ $profile->capital->LocalCapitalAmount }}"
                             {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -135,7 +135,7 @@
                             <td><span class="mm">ငွေသား</span><span class="en">Cash</span></td>
                             <td>
                                 <div class="d-flex gap-2">
-                                    <input type="number" min="0" name="cashLocal" class="form-control mmK2"
+                                    <input step="0.001" type="number" min="0" name="cashLocal" class="form-control mmK2"
                                         value="{{ $profile->capital->cashLocal }}"
                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <select class="form-control" style="width: 30%"
@@ -151,7 +151,7 @@
                             </td>
                             <td>
                                 <div class="d-flex gap-2">
-                                    <input type="number" min="0" name="cashForeign"
+                                    <input step="0.001" type="number" min="0" name="cashForeign"
                                         class="form-control usdT2" id="cashForeign"
                                         value="{{ $profile->capital->cashForeign }}"
                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -171,7 +171,7 @@
                             <td><span class="mm">ချေးငွေ</span><span class="en">Loan</span></td>
                             <td>
                                 <div class="d-flex gap-2">
-                                    <input type="number" min="0" name="loanLocal" class="form-control mmK2"
+                                    <input step="0.001" type="number" min="0" name="loanLocal" class="form-control mmK2"
                                         value="{{ $profile->capital->loanLocal }}"
                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <select class="form-control" style="width: 30%"
@@ -187,7 +187,7 @@
                             </td>
                             <td>
                                 <div class="d-flex gap-2">
-                                    <input type="number" min="0" name="loanForeign"
+                                    <input step="0.001" type="number" min="0" name="loanForeign"
                                         class="form-control usdT2" value="{{ $profile->capital->loanForeign }}"
                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                                     <select class="form-control" style="width: 30%"
@@ -208,11 +208,11 @@
                                 <span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total Value</span>
                             </td>
                             <td>
-                                <input type="number" min="0" class="form-control" value=""
+                                <input step="0.001" type="number" min="0" class="form-control" value=""
                                     id="totalMMK2" disabled>
                             </td>
                             <td>
-                                <input type="number" min="0" class="form-control" id="totalUSDT2" disabled>
+                                <input step="0.001" type="number" min="0" class="form-control" id="totalUSDT2" disabled>
                             </td>
                         </tr>
 
@@ -245,49 +245,49 @@
                         <tr>
                             <td> <span class="mm">ငွေသား </span> <span class="en">Cash and
                                     Equivalents</span> </td>
-                            <td><input type="number" min="0" class="form-control mmk" name="cashMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="cashMMK"
                                     value="{{ $profile->capital->cashMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="cashUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="cashUSD"
                                     value="{{ $profile->capital->cashUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
                         <tr>
                             <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span class="en">
                                     Machinery and Equipment</span></td>
-                            <td><input type="number" min="0" class="form-control mmk" name="machineMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="machineMMK"
                                     value="{{ $profile->capital->machineMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="machineUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="machineUSD"
                                     value="{{ $profile->capital->machineUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
                         <tr>
                             <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="en"> Raw
                                     Materials</span></td>
-                            <td><input type="number" min="0" class="form-control mmk" name="rawMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="rawMMK"
                                     value="{{ $profile->capital->rawMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="rawUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="rawUSD"
                                     value="{{ $profile->capital->rawUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
                         <tr>
                             <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
                                     class="en">Construction Materials</span> </td>
-                            <td><input type="number" min="0" class="form-control mmk" name="constructionMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="constructionMMK"
                                     value="{{ $profile->capital->constructionMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="constructionUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="constructionUSD"
                                     value="{{ $profile->capital->constructionUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
                         <tr>
                             <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="en">Vehicles</span> </td>
-                            <td><input type="number" min="0" class="form-control mmk" name="vehicleMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="vehicleMMK"
                                     value="{{ $profile->capital->vehicleMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="vehicleUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="vehicleUSD"
                                     value="{{ $profile->capital->vehicleUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
@@ -295,10 +295,10 @@
                             <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span>
                                 <span class="en">Land and Building</span>
                             </td>
-                            <td><input type="number" min="0" class="form-control mmk" name="buildingMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="buildingMMK"
                                     value="{{ $profile->capital->buildingMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="buildingUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="buildingUSD"
                                     value="{{ $profile->capital->buildingUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
@@ -306,10 +306,10 @@
                             <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span>
                                 <span class="en">Furniture and Fixtures</span>
                             </td>
-                            <td><input type="number" min="0" class="form-control mmk" name="furnitureMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="furnitureMMK"
                                     value="{{ $profile->capital->furnitureMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="furnitureUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="furnitureUSD"
                                     value="{{ $profile->capital->furnitureUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
@@ -322,10 +322,10 @@
                                     industrial design, trade make, patent, technical know-how and
                                     etc.</span>
                             </td>
-                            <td><input type="number" min="0" class="form-control mmk" name="intellectualUSD"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="intellectualUSD"
                                     value="{{ $profile->capital->intellectualUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input type="number" min="0" class="form-control usd" name="intellectualMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="intellectualMMK"
                                     value="{{ $profile->capital->intellectualMMK }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
@@ -336,13 +336,13 @@
                                     <input name="otherCapital[description][]" class="form-control"
                                         value="{{ $result->description }}">
                                 </td>
-                                <td><input type="number" min="0" class="form-control mmk"
+                                <td><input step="0.001" type="number" min="0" class="form-control mmk"
                                         value="{{ $result->otherMMK }}" name="otherCapital[otherMMK][]"
                                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                                 </td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        <input type="number" min="0" class="form-control usd"
+                                        <input step="0.001" type="number" min="0" class="form-control usd"
                                             value="{{ $result->otherUSD }}" name="otherCapital[otherUSD][]"
                                             {{ $profile->status == 2 ? 'disabled' : '' }}>
                                         <button type="button"
@@ -370,9 +370,9 @@
                             <td> <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
                                 <span class="en">Total Value</span>
                             </td>
-                            <td><input type="number" min="0" value="{{ 0 }}"
+                            <td><input step="0.001" type="number" min="0" value="{{ 0 }}"
                                     class="form-control totalMMK" name="totalMMK" disabled></td>
-                            <td><input type="number" min="0" value="{{ 0 }}"
+                            <td><input step="0.001" type="number" min="0" value="{{ 0 }}"
                                     class="form-control totalUSD" name="totalUSD" disabled></td>
                         </tr>
                     </tbody>
@@ -674,10 +674,10 @@
                 <td>
                     <input name="otherCapital[description][]" class="form-control" data-focus>
                 </td>
-                <td><input type="number" min="0" class="form-control mmk" name="otherCapital[otherMMK][]"></td>
+                <td><input step="0.001" type="number" min="0" class="form-control mmk" name="otherCapital[otherMMK][]"></td>
                 <td>
                     <div class="d-flex gap-2">
-                        <input type="number" min="0" class="form-control usd" name="otherCapital[otherUSD][]">
+                        <input step="0.001" type="number" min="0" class="form-control usd" name="otherCapital[otherUSD][]">
                         <button type="button" onclick="deleteOtherCapital(this)" class="ms-2 btn btn-sm btn-danger">
                             <i class="mt-1 far fa-trash-alt"></i>
                         </button>

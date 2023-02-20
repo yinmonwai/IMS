@@ -36,7 +36,7 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">ပမာဏ(အမေရိကန်ဒေါ်လာ)</span> <span class="en">Amount
                                         (In USD)</span></label>
-                                <input class="form-control" name="amount">
+                                <input step="0.001" type="number" class="form-control" name="amount">
                             </fieldset>
                         </div>
                     </div>

@@ -52,14 +52,14 @@
                             <fieldset class="form-group">
                                 <label><span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate
                                         per annum</span></label>
-                                <input type="number" class="form-control" name="loanInterest">
+                                <input step="0.001" type="number" class="form-control" name="loanInterest">
                             </fieldset>
                         </div>
                         <div class="col-5 form-group">
                             <fieldset class="form-group">
                                 <label><span class="mm">ချေးငွေပမာဏ</span> <span class="en">Loan
                                         Amount</span></label>
-                                <input type="number" class="form-control" name="loanAmount">
+                                <input step="0.001" type="number" class="form-control" name="loanAmount">
                             </fieldset>
                         </div>
                         <div class="col-3 form-group">
