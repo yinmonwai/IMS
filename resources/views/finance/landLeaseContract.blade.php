@@ -73,7 +73,9 @@
         <form action="{{ route('submitlandLeaseContract') }}" enctype="multipart/form-data" method="POST">
             @csrf
             <div class="my-5 tabcontent">
-                <p class="text-danger">စာချုပ်တွင် ပြင်ဆင်မည့် အချက်အလက်များသည် အဆိုပြုချက်ပါအချက်အလက်များတွင် ပါဝင်ပါသလား
+                <p class="text-danger">
+                    <span class="mm">စာချုပ်တွင် ပြင်ဆင်မည့် အချက်အလက်များသည် အဆိုပြုချက်ပါအချက်အလက်များတွင် ပါဝင်ပါသလား</span>
+                    <span class="en">Is the information to be prepared in the contract included in the information in the proposal?</span>
                 </p>
                 <div class="form-check form-check-inline ms-2">
                     <input class="form-check-input" type="radio" name="landContract" id="landYes" value="1">
@@ -104,7 +106,10 @@
                     </div>
 
                     <div id="landInfo" class="d-none bg-light p-4 pb-4">
-                        <p class="text-primary">ပြင်ဆင်လိုသည့် အချက်အလက်အား ရွေးချယ်ပြင်ဆင်ပါ။</p>
+                        <p class="text-primary">
+                            <span class="mm">ပြင်ဆင်လိုသည့် အချက်အလက်အား ရွေးချယ်ပြင်ဆင်ပါ။</span>
+                            <span class="en">Choose and edit the information you want to.</span> 
+                        </p>
                         <div class="row">
                             <div class="col-4">
                                 <fieldset class="form-group">
@@ -226,7 +231,7 @@
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">မြေအမျိုးအစား</span><span class="en"> Area of Land
+                                    <label><span class="mm">မြေအမျိုးအစား</span><span class="en"> Type of Land
                                         </span></label> <b class="text-danger">*</b>
                                     <select name="landType" class="form-control mt-2" id="landType">
                                         <option value="">Select</option>
@@ -306,7 +311,10 @@
                             <label class="form-check-label" for="otherNo">No</label>
                         </div><br>
                         <div class="row d-none" id="otherRental">
-                            <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
+                            <label class="mb-2">
+                                <span class="mm">အခြားငှားရမ်းပစ္စည်း</span>
+                                <span class="en">Other Rental Item</span> 
+                            </label>
                             <input type="text" class="form-control mb-2" name="otherRental" id="others">
                         </div>
                         <div class="row d-none" id="buildingTable">
