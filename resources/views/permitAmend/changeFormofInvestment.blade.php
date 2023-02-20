@@ -51,9 +51,8 @@
                 <div class="col-md-6">
                     <label for=""><span class="en">Proposal Per Form Of Investment </span><span
                             class="mm">အဆိုပြုချက်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span></label>
-                    <input type="text" class="form-control mt-1"
-                        value="{{ $profile->investment_type->descriptionNameMM }}" disabled>
-
+                    <input type="text" class="form-control mt-1 mm" value="{{ $profile->investment_type?->descriptionNameMM }}" disabled>
+                    <input type="text" class="form-control mt-1 en" value="{{ $profile->investment_type?->descriptionNameENG }}" disabled>
                 </div>
                 <div class="col-md-6">
                     <label for=""><span class="en">Form Of Investment </span><span class="mm">ပြောင်းလဲမည့်
