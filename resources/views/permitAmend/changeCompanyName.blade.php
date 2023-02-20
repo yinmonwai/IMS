@@ -43,8 +43,12 @@
         <form action="{{ route('company.amendment.store') }}" id="myForm" class="formborder" method="post"
             enctype="multipart/form-data">
             @csrf
-            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
-                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p>
+                <p class="text-danger">
+                    <span class="mm">*ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
+                    မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။</span>
+                    <span class="en">If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.
+                    </span> 
+                </p>
             <br>
 
             <div class="row">
@@ -62,7 +66,7 @@
             </div>
             <div class="mt-2">
                 <label style="font-size: 16px;" class="mt-3"> <b><span
-                            class="en">ရင်းနှီးမြှုပ်နှံသူပြောင်းလဲခြင်းကြောင့်အစုရှယ်ယာပြောင်းလဲမှုရှိပါသလား
+                            class="en">Is there a change in shares due to changing investors
                             ?</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံသူပြောင်းလဲခြင်းကြောင့်အစုရှယ်ယာပြောင်းလဲမှုရှိပါသလား
                             ?</span></b></label>
