@@ -108,7 +108,7 @@
                     <div id="landInfo" class="d-none bg-light p-4 pb-4">
                         <p class="text-primary">
                             <span class="mm">ပြင်ဆင်လိုသည့် အချက်အလက်အား ရွေးချယ်ပြင်ဆင်ပါ။</span>
-                            <span class="en">Choose and edit the information you want to.</span> 
+                            <span class="en">Choose and edit the information you want to.</span>
                         </p>
                         <div class="row">
                             <div class="col-4">
@@ -311,11 +311,12 @@
                             <label class="form-check-label" for="otherNo">No</label>
                         </div><br>
                         <div class="row d-none" id="otherRental">
-                            <label class="mb-2">
-                                <span class="mm">အခြားငှားရမ်းပစ္စည်း</span>
-                                <span class="en">Other Rental Item</span> 
-                            </label>
-                            <input type="text" class="form-control mb-2" name="otherRental" id="others">
+                            <div class="col-12">
+                                <fieldset class="form-group">
+                                    <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
+                                    <textarea type="text" class="form-control mb-2" name="otherRental" id="others"></textarea>
+                                </fieldset>
+                            </div>
                         </div>
                         <div class="row d-none" id="buildingTable">
                             <div class="col-md-12 mt-3">
