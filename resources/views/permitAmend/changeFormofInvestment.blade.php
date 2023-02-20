@@ -39,8 +39,13 @@
         <form action="{{ route('formOfInvest.amendment.store') }}" class="formborder" method="post"
             enctype="multipart/form-data">
             @csrf
-            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
-                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p>
+            <p class="text-danger">
+                <span class="en">*If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.</span>
+                <span class="mm">
+                    *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
+                    မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။
+                </span>
+            </p>
             <br>
             <div class="row">
                 <div class="col-md-6">
@@ -56,7 +61,7 @@
                     <select name="comFormOfInvest" id="comFormOfInvest" class="form-control comFormOfInvest" required>
                         <option value="">Select</option>
                         @foreach ($formOfInvestment as $result)
-                            <option value="{{ $result->id }}">{{ $result->descriptionNameMM }}</option>
+                            <option data-lang_mm="{{ $result->descriptionNameMM }}" data-lang_en="{{ $result->descriptionNameENG }}" value="{{ $result->id }}">{{ $result->descriptionNameMM }}</option>
                         @endforeach
                     </select>
                 </div>
