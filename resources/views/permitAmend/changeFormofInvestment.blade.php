@@ -53,12 +53,56 @@
                 <div class="col-md-6">
                     <label for=""><span class="en">Form Of Investment </span><span class="mm">ပြောင်းလဲမည့်
                             ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span></label>
-                    <select name="comFormOfInvest" class="form-control comFormOfInvest" required>
+                    <select name="comFormOfInvest" id="comFormOfInvest" class="form-control comFormOfInvest" required>
                         <option value="">Select</option>
                         @foreach ($formOfInvestment as $result)
                             <option value="{{ $result->id }}">{{ $result->descriptionNameMM }}</option>
                         @endforeach
                     </select>
+                </div>
+                <div class="col-md-6">
+                    <div class="row @if (!$profile->romc)
+                        d-none
+                        @endif">
+                        <div id="RomcDiv0" class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
+                                    <span class="en">Ratio Of Myanmar Citizen</span></label>
+                                <input type="number" name="romc0" class="form-control romcInput0" disabled
+                                    value="{{ $profile->romc }}" min="1" max="99">
+                            </fieldset>
+                        </div>
+                        <div id="RofiDiv0" class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
+                                        class="en">Ratio Of Foreign Investment</span></label>
+                                <input type="number" name="rofi0" class="form-control rofiInput0" disabled
+                                    value="{{ $profile->rofi }}" min="1" max="99">
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div id="RomcDiv" class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
+                                    <span class="en">Ratio Of Myanmar Citizen</span></label>
+                                <input type="number" name="romc" class="form-control romcInput"
+                                    value="{{ $profile->romc }}" min="1" max="99"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div id="RofiDiv" class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
+                                        class="en">Ratio Of Foreign Investment</span></label>
+                                <input type="number" name="rofi" class="form-control rofiInput"
+                                    value="{{ $profile->rofi }}" min="1" max="99"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="row mt-2">
@@ -149,6 +193,57 @@
                 } else {
                     $(".parentCom").hide(1000);
                     $(".parentCom").find("select").val("");
+                }
+            });
+
+
+            let investmentFormValueO = $('#comFormOfInvest').val()
+            // console.log(investmentFormValueO);
+            if (investmentFormValueO == 3 || investmentFormValueO == 4) {
+                $("#RomcDiv").show(500);
+                $("#RofiDiv").show(500);
+            } else {
+                $("#RomcDiv").hide(500);
+                $("#RofiDiv").hide(500);
+            }
+            $(".romcInput").on("input", function() {
+                var total = 100;
+                var local = parseInt($(this).val());
+                $(".rofiInput").val(total - local);
+
+            });
+
+            $(".rofiInput").on("input", function() {
+                var total = 100;
+                var foreign = parseInt($(this).val());
+                $(".romcInput").val(total - foreign);
+            });
+
+            $('#comFormOfInvest').on('change', function() {
+                $('.romcInput').val('');
+                $('.rofiInput').val('');
+                let investmentFormValue = $('#comFormOfInvest').val()
+                console.log(investmentFormValue);
+
+                if (investmentFormValue == 1) {
+                    $("#RomcDiv").hide(500);
+                    $("#RofiDiv").hide(500);
+                }
+                if (investmentFormValue == 2) {
+                    $("#RomcDiv").hide(500);
+                    $("#RofiDiv").hide(500);
+                }
+                if (investmentFormValue == 0) {
+                    $("#RomcDiv").hide(500);
+                    $("#RofiDiv").hide(500);
+                }
+                if (investmentFormValue == 3) {
+                    $("#RomcDiv").show(500);
+                    $("#RofiDiv").show(500);
+                }
+                if (investmentFormValue == 4) {
+                    $("#RomcDiv").show(500);
+                    $("#RofiDiv").show(500);
                 }
             });
         });
