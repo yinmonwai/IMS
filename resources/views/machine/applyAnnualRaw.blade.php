@@ -251,14 +251,20 @@
                                 <label><span class="en">Import Declaration</span><span
                                         class="mm">သွင်းကုန်ကြေညာလွှာ</span></label>
                                 <input type="file" class="form-control mt-1" name="importDeclaration" accept=".pdf">
-                                <small class="text-danger">ယခင်နှစ်တင်သွင်းခဲ့သည့် အထောက်အထားများ တင်ပြရန်</small>
+                                <small class="text-danger">
+                                    <span class="mm">ယခင်နှစ်တင်သွင်းခဲ့သည့် အထောက်အထားများ တင်ပြရန်</span>
+                                    <span class="en">To present the information presented last year</span> 
+                                </small>
                             </div>
                             <div class="col-md-6 p-2">
                                 <label><span class="en">Export Declaration</span><span
                                         class="mm">ပို့ကုန်ကြေညာလွှာ</span></label>
                                 <input type="file" class="form-control mt-1" name="exportDeclaration" accept=".pdf"
                                     required>
-                                <small class="text-danger">ယခင်နှစ်တင်သွင်းခဲ့သည့် အထောက်အထားများ တင်ပြရန်</small>
+                                <small class="text-danger">
+                                    <span class="mm">ယခင်နှစ်တင်သွင်းခဲ့သည့် အထောက်အထားများ တင်ပြရန်</span>
+                                    <span class="en">To present the information presented last year</span>
+                                </small>
                             </div>
                             <div class="col-md-6 p-2">
                                 <label><span class="en">Form 6</span><span class="mm">ပုံစံ(၆)</span></label>
