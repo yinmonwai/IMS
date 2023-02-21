@@ -94,8 +94,14 @@
         <form action="{{ route($search) }}" method="GET">
             <div class="row my-5 bg-light" style="margin-left: 34px; margin-right: 40px;">
                 <div class="col-4 p-4 pb-2">
-                    <p class="text-danger">လျှောက်ထားမည့် နှစ်အား ရွေးချယ်တင်ပြပါ။</p>
-                    <label>Year</label>
+                    <p class="text-danger">
+                        <span class="mm">လျှောက်ထားမည့် နှစ်အား ရွေးချယ်တင်ပြပါ။</span>
+                        <span class="en">Please select the year to apply.</span>
+                    </p>
+                    <label>
+                        <span class="mm">နှစ်</span>
+                        <span class="en">Year</span>
+                    </label>
                     <select class="form-control" name="year">
                         <option value="">Select</option>
                         @foreach ($years as $y)
@@ -396,23 +402,37 @@
                                 $i = 0;
                             @endphp
                             <div id="dynamic-attach-area3" class="mt-3 px-2" value="{{ $i }}">
-                                <p class="text-danger my-3">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏
-                                    တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</p>
+                                <p class="text-danger my-3">
+                                    <span class="mm">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏
+                                    တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</span>
+                                    <span class="en">** Reference letter approved by the Myanmar Investment Commission *</span>
+                                </p>
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
-                                        <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
+                                        <label for="permitno">
+                                            <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
+                                            <span class="en">Letter number (Enter in Burmese)</span>
+                                        </label>
                                         <input required id="permitno" type="text" class="form-control mt-1"
                                             name="permitNo[]">
-                                        <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                                        <small class="text-danger">
+                                            <span class="mm">ဥပမာ။</span>
+                                            <span class="en">Example:</span>
+                                            မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
+                                        <label for="permitdate">
+                                            <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ</span>
+                                            <span class="en">Date of issuance of letter number</span>
+                                        </label>
                                         <input required id="permitdate" type="date" class="form-control mt-1"
                                             name="permitDate[]">
                                     </div>
                                     <div class="col-md-4 p-6">
-                                        <label for="permit">MIC Approve Letter <span
-                                                class="text-danger">(*.pdf)</span></label>
+                                        <label for="permit">
+                                            <span class="mm">MIC အတည်ပြုပေးစာ <span class="text-danger">(*.pdf)</span></span>
+                                            <span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span>
+                                        </label>
                                         <input required id="permit" type="file" class="form-control mt-1" name="permit[]"
                                             accept=".pdf">
                                     </div>
@@ -435,9 +455,13 @@
                                 $i = 0;
                             @endphp
                             <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
-                                <p class="text-danger my-3">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
-                                    တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
-                                    ဝန်ခံဂတိပြုပါသည်။</p>
+                                <p class="text-danger my-3">
+                                    <span class="mm">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
+                                        တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
+                                        ဝန်ခံဂတိပြုပါသည်။
+                                    </span>
+                                    <span class="en">** The type of item submitted for import. quantity I agree that the values ​​and the information in the attached invoice are consistent.</span>
+                                </p>
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
                                         <label for="invoiceNo"><span class="en">Invoice No</span><span
@@ -503,12 +527,16 @@
                         </div>
                         <div class="row mt-2">
                             <div class="col-6">
-                                <p class="text-danger my-2 ms-3">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက
-                                    ဖိုင်တွဲရန် *</p>
+                                <p class="text-danger my-2 ms-3">
+                                    <span class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက ဖိုင်တွဲရန် *</span>
+                                    <span class="en">If there is an endorsement from the relevant association committee, please attach the file *</span>
+                                </p>
                             </div>
                             <div class="col-6">
-                                <p class="text-danger my-2 ms-3">ကော်မရှင်ရည်ညွှန်းစာများအပြင် အခြားခွင့်ပြုစာများရှိပါက
-                                    ဖိုင်တွဲရန် *</p>
+                                <p class="text-danger my-2 ms-3">
+                                    <span class="mm">ကော်မရှင်ရည်ညွှန်းစာများအပြင် အခြားခွင့်ပြုစာများရှိပါက ဖိုင်တွဲရန် *</span>
+                                    <span class="en">In addition to commission reference letters, please attach any other approval letters *</span>
+                                </p>
                             </div>
                             <div class="col-md-6 p-3">
                                 <div id="dynamic-attach-area2" class="px-2">
@@ -522,7 +550,7 @@
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
                                     <button type="button" onclick="addDynamicAttach2()"
-                                        id="dynamic-attach-add-more-btn2" class="btn-sm btn-outline-green">+ Add
+                                        id="dynamic-attach-add-more-btn2" class="btn btn-outline-green">+ Add
                                         More</button>
                                 </div>
                             </div>
@@ -539,7 +567,7 @@
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
                                     <button type="button" onclick="addDynamicAttach4()"
-                                        id="dynamic-attach-add-more-btn4" class="btn-sm btn-outline-green">+ Add
+                                        id="dynamic-attach-add-more-btn4" class="btn btn-outline-green">+ Add
                                         More</button>
                                 </div>
                             </div>
@@ -586,30 +614,30 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="invoiceNo">Invoice No</label>
+                    <label for="invoiceNo"><span class="mm">ကုန်ပို့လွှာအမှတ်</span><span class="en">Invoice No</span></label>
                     <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="invoiceDate">Invoice Date</label>
+                    <label for="invoiceDate"><span class="mm">ကုန်ပို့လွှာရက်စွဲ</span><span class="en">Invoice Date</span></label>
                     <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="amount">Amount</label>
+                    <label for="amount"><span class="mm">တင်သွင်းမည့်တန်ဖိုး</span><span class="en">Amount</span></label>
                     <input required id="amount" type="number" step="any" min="0" class="form-control mt-1 invoiceAmt" name="amount[]" onchange="checkInvoiceAmt()">
                   </div>
               </div>
 
               <div class="row my-3">
                   <div class="col-md-4 px-4">
-                    <label for="termOfPayment">Terms of Payment</label>
+                    <label for="termOfPayment"><span class="mm">ငွေပေးချေမည့်စနစ်</span><span class="en">Terms of Payment</span></label>
                     <input id="termOfPayment" type="text" class="form-control mt-1" name="termOfPayment[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="invoice">Sale Contract</label>
+                    <label for="invoice"><span class="mm">အရောင်းစာချုပ်</span><span class="en">Sale Contract</span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="saleContract[]" required accept=".pdf">
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="invoice">Invoice</label>
+                    <label for="invoice"><span class="mm">ကုန်ပို့လွှာ</span><span class="en">Invoice</span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
 
@@ -648,16 +676,16 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
+                    <label for="permitno"><span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span><span class="en">Letter number (Enter in Burmese)</span></label>
                     <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
-                    <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                    <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
+                    <label for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ</span><span class="en">Date of issuance of letter number</span></label>
                     <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                   </div>
                   <div class="col-md-4 p-6">
-                    <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
+                    <label for="permit"><span class="mm">MIC အတည်ပြုပေးစာ<span class="text-danger">(*.pdf)</span></span><span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span></label>
                     <input required id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
               </div>
