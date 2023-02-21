@@ -403,8 +403,7 @@
                             @endphp
                             <div id="dynamic-attach-area3" class="mt-3 px-2" value="{{ $i }}">
                                 <p class="text-danger my-3">
-                                    <span class="mm">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏
-                                    တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</span>
+                                    <span class="mm">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</span>
                                     <span class="en">** Reference letter approved by the Myanmar Investment Commission *</span>
                                 </p>
                                 <div class="row mt-3">
@@ -416,9 +415,10 @@
                                         <input required id="permitno" type="text" class="form-control mt-1"
                                             name="permitNo[]">
                                         <small class="text-danger">
-                                            <span class="mm">ဥပမာ။</span>
+                                            <span class="mm"> ဥပမာ။ </span>
                                             <span class="en">Example:</span>
-                                            မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                                            မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)
+                                        </small>
                                     </div>
                                     <div class="col-md-4 px-4">
                                         <label for="permitdate">
