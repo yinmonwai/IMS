@@ -123,7 +123,7 @@
                         <label for=""><span
                                 class="mm">ခွင့်ပြုထားသည့်နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုပမာဏ</span><span
                                 class="en">Foreign capital Approved By MIC</span></label>
-                        <input type="text" class="form-control mt-2" name="approveAmt"
+                        <input type="text" class="form-control mt-2" name="approveAmt" style="background: #E9ECEF"
                             value="{{ $profile->capital->ForeignCapitalAmount }}" readonly>
                     </div>
                 </div>
@@ -144,13 +144,13 @@
                     <div class="col-md-6">
                         <label for=""><span class="mm">သက်တမ်းတိုးမည့်ကာလ(မှ)</span><span class="en">Extend
                                 Foreign capital Period to be brought(From)</span></label>
-                        <input type="date" class="form-control mt-2" id="capitalExtendDateFrom"
+                        <input type="date" class="form-control mt-2" id="capitalExtendDateFrom" style="background: #E9ECEF"
                             name="capitalExtendDateFrom" value="{{ $captialBrought }}" readonly>
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">သက်တမ်းတိုးမည့်ကာလ(ထိ)</span><span class="en">Extend
                                 Foreign capital Period to be brought(To)</span></label>
-                        <input type="date" class="form-control mt-2" id="capitalExtendDateTo" name="capitalExtendDateTo"
+                        <input type="date" class="form-control mt-2" id="capitalExtendDateTo" name="capitalExtendDateTo" style="background:#E9ECEF"
                             readonly>
                     </div>
                 </div>
@@ -158,13 +158,13 @@
                     <div class="col-md-6">
                         <label for=""><span class="mm">သက်တမ်းတိုးမည့်ကာလ(နှစ်)</span><span
                                 class="en">Extend Foreign capital to be brought(In Year)</span></label>
-                        <input required min="0" step="0" type="number" class="form-control mt-2" onchange="calculate()" id="year"
+                        <input required min="0" step="0" type="number" class="form-control mt-2" oninput="calculate()" id="year"
                             name="capitalExtendYear">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">သက်တမ်းတိုးမည့်ကာလ(လ)</span><span class="en">Extend
                                 Foreign capital to be brought(In Month)</span></label>
-                        <input required min="0" step="0" type="number" class="form-control mt-2" onchange="calculate()" id="month"
+                        <input required min="0" step="0" type="number" class="form-control mt-2" oninput="calculate()" id="month"
                             name="capitalExtendMonth">
                     </div>
                 </div>
@@ -259,14 +259,18 @@
 @section('scripts')
     <script>
         function calculate() {
-            var year = parseInt(document.getElementById('year').value);
-            var month = parseInt(document.getElementById('month').value);
-            var noOfmonths = (year * 12) + month;
-            dt = new Date(document.getElementById('capitalExtendDateFrom').value);
-            dt.setMonth(dt.getMonth() + noOfmonths);
-            dt.setDate(dt.getDate() - 1)
-            console.log(dt);
-            $('#capitalExtendDateTo').val(dt.toISOString().split('T')[0]);
+            var year = parseInt(document.getElementById('year').value) || 0;
+            var month = parseInt(document.getElementById('month').value) ||0;
+            if(year || month){
+                var noOfmonths = (year * 12) + month;
+                dt = new Date(document.getElementById('capitalExtendDateFrom').value);
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() - 1)
+                console.log(dt);
+                $('#capitalExtendDateTo').val(dt.toISOString().split('T')[0]);
+            }else{
+                $('#capitalExtendDateTo').val("");
+            }
         }
     </script>
     <script>
