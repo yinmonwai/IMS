@@ -29,6 +29,9 @@ use App\Models\ProposalAmount;
 use App\Models\ProposalEmployee;
 use App\Models\ReplyLetterReceiver;
 use App\Models\Section;
+use App\Models\ForeignCapitalBroughtExtend;
+use App\Models\ForeignCapitalBroughtExtendHistory;
+use App\Models\AmendAttachment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1794,5 +1797,17 @@ class HomeController extends Controller
     {
         $application_head = ApplicationHead::find($id);
         $appType_id = $application_head->applicationType_id;
+    }
+    //foreignCapitalExtendShow
+    public function foreignCapitalExtendShow($id){
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $application_head = ApplicationHead::find($id);
+        $foreignCapital = ForeignCapitalBroughtExtend::where('applicationHead_id',$id)->first();
+        $foreignCapitalHistory = ForeignCapitalBroughtExtendHistory::where('applicationHead_id',$id)->first();
+
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+        $addAttaches = Attachment::where('applicationHead_id', $id)->get();
+
+        return view('amendments.capital.foreignCapitalExtendShow',compact('application_head','foreignCapital','foreignCapitalHistory','profile','attaches','addAttaches'));
     }
 }
