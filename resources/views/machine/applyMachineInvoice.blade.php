@@ -53,12 +53,20 @@
         @php
             if (Request::route()->getName() === 'applyMachineWithInvoice') {
                 $thead1 = 'ပြည်ပမှအခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းမည့် စက်ပစ္စည်း/လုပ်ငန်းသုံးပစ္စည်းစာရင်း';
+                $thead1_en ='List of equipment/business equipment to be imported with tax exemption from overseas';
+
                 $thead2 = 'ပြည်ပမှအခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းမည့် ဆောက်လုပ်ရေးသုံး ပစ္စည်းစာရင်း';
+                $thead2_en ='List of construction materials to be imported with tax exemption from overseas';
+
                 $tmp1 = 'tax exemption';
                 $tmp = 'အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့်';
             } else {
                 $thead1 = 'ပြည်ပမှအခွန်ပေးဆောင်၍ တင်သွင်းမည့် စက်ပစ္စည်း/လုပ်ငန်းသုံးပစ္စည်းစာရင်း';
+                $thead1_en = 'List of equipment/business equipment to be imported with tax paid from abroad';
+
                 $thead2 = 'ပြည်ပမှအခွန်ပေးဆောင်၍ တင်သွင်းမည့် ဆောက်လုပ်ရေးသုံး ပစ္စည်းစာရင်း';
+                $thead2_en = 'List of construction materials to be imported by paying taxes from abroad';
+
                 $tmp1 = 'tax';
                 $tmp = 'အခွန်ပေးဆောင်၍';
             }
@@ -94,7 +102,10 @@
             {{-- <input type="hidden" name="RejectHead_id" value="{{$isRejectHead_id}}"> --}}
 
             <div class="tabcontent">
-                <h5 class="my-4 text-center"><u>{{ $thead1 }}</u></h5>
+                <h5 class="my-4 text-center"><u>
+                    <span class="mm">{{ $thead1 }}</span>
+                    <span class="en">{{ $thead1_en }}</span>
+                </u></h5>
                 <table class="hover cell-border text-center compact" id="myTable">
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr>
@@ -346,7 +357,10 @@
                     </tbody>
                     <tr>
                     <tr>
-                        <td colspan="2" class="text-center">စုစုပေါင်း</td>
+                        <td colspan="2" class="text-center">
+                            <span class="mm">စုစုပေါင်း</span>
+                            <span class="en">Total</span>
+                        </td>
                         <td></td>
                         <td></td>
                         <td>{{ $total }} $</td>
@@ -365,7 +379,10 @@
                     </tr>
                     </tr>
                 </table>
-                <h5 class="my-4 text-center"><u>{{ $thead2 }}</u></h5>
+                <h5 class="my-4 text-center"><u>
+                    <span class="mm"> {{ $thead2 }}</span>
+                    <span class="en">{{ $thead2_en }}</span>
+                    </u></h5>
                 <table class="hover cell-border text-center compact" id="myTable1">
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr>
@@ -611,7 +628,10 @@
                     </tbody>
                     <tr>
                     <tr>
-                        <td colspan="2" class="text-center">စုစုပေါင်း</td>
+                        <td colspan="2" class="text-center">
+                            <span class="mm"> စုစုပေါင်း</span>
+                            <span class="en">Total</span>
+                        </td>
                         <td></td>
                         <td></td>
                         <td>{{ $total }} $</td>
@@ -638,23 +658,39 @@
                                 $i = 0;
                             @endphp
                             <div id="dynamic-attach-area3" class="mt-3 px-2" value="{{ $i }}">
-                                <p class="text-danger my-3">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏
-                                    တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</p>
+                                <p class="text-danger my-3">
+                                    <span class="mm">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</span>
+                                    <span class="en">** Reference letter approved by the Myanmar Investment Commission *</span>
+                                    </p>
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
-                                        <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
+                                        <label for="permitno">
+                                            <span class="mm"> စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
+                                            <span class="en">Letter number (Enter in Burmese)</span>
+                                        </label>
                                         <input required id="permitno" type="text" class="form-control mt-1"
                                             name="permitNo[]">
-                                        <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                                        <small class="text-danger">
+                                            <span class="mm">ဥပမာ။</span>
+                                            <span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
+                                        <label for="permitdate">
+                                            <span class="mm"> စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span>
+                                            <span class="en">Date of issuance of letter number</span>
+                                        </label>
                                         <input required id="permitdate" type="date" class="form-control mt-1"
                                             name="permitDate[]">
                                     </div>
                                     <div class="col-md-4 p-6">
-                                        <label for="permit">MIC Approve Letter <span
-                                                class="text-danger">(*.pdf)</span></label>
+                                        <label for="permit">
+                                            <span class="mm">MIC အတည်ပြုပေးစာ <span
+                                                    class="text-danger">(*.pdf)</span></span>
+                                            <span class="en">
+                                                MIC Approve Letter <span
+                                                    class="text-danger">(*.pdf)</span>
+                                            </span>
+                                                </label>
                                         <input required id="permit" type="file" class="form-control mt-1" name="permit[]"
                                             accept=".pdf">
                                     </div>
@@ -677,9 +713,12 @@
                                 $i = 0;
                             @endphp
                             <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
-                                <p class="text-danger my-3">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
+                                <p class="text-danger my-3">
+                                    <span class="mm">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
                                     တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
-                                    ဝန်ခံဂတိပြုပါသည်။</p>
+                                    ဝန်ခံဂတိပြုပါသည်။</span>
+                                    <span class="en">** The type of item submitted for import. quantity I agree that the values ​​and the information in the attached invoice are consistent.</span>
+                                </p>
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
                                         <label for="invoiceNo"><span class="en">Invoice No</span><span
@@ -756,7 +795,7 @@
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
                                     <button type="button" onclick="addDynamicAttach2()"
-                                        id="dynamic-attach-add-more-btn2" class="btn-sm btn-outline-green">+ Add
+                                        id="dynamic-attach-add-more-btn" class="btn btn-outline-green">+ Add
                                         More</button>
                                 </div>
                             </div>
@@ -773,7 +812,7 @@
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
                                     <button type="button" onclick="addDynamicAttach4()"
-                                        id="dynamic-attach-add-more-btn4" class="btn-sm btn-outline-green">+ Add
+                                        id="dynamic-attach-add-more-btn4" class="btn btn-outline-green">+ Add
                                         More</button>
                                 </div>
                             </div>
