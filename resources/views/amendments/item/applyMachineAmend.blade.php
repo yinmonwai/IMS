@@ -50,10 +50,17 @@
     </style>
 
     <div class="container ">
-        <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp; &nbsp;
-                &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br /> &nbsp; &nbsp;
-                &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
-                    class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+        <div class="row">
+            <div class="col-6">
+                <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
+                        &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
+                        &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
+                            class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+            </div>
+            <div class="col-6">
+                <p class="mt-5 fw-bold text-end">BO3</p>
+            </div>
+        </div>
         <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
             <span class="en"><b>Apply Machinery List Amend</b></span>
             <span class="mm"><b>ခွင့်ပြုပြီး စက်ပစ္စည်းများအား ပြင်ဆင်၊ဖြည့်စွက် တင်သွင်းခွင့်တင်ပြလာခြင်း</b></span>
