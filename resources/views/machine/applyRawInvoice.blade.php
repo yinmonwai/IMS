@@ -478,7 +478,7 @@
                                     <div class="col-md-4 px-4">
                                         <label for="amount"><span class="en">Amount</span><span
                                                 class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
-                                        <input id="amount" type="number" step="any" min="0"
+                                        <input id="amount" type="number" step="any" min="0" required
                                             class="form-control mt-1 invoiceAmt" name="amount[]"
                                             onchange="checkInvoiceAmt()">
                                     </div>
