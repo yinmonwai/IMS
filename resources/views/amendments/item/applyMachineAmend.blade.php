@@ -52,13 +52,14 @@
     <div class="container ">
         <div class="row">
             <div class="col-6">
-                <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
-                        &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman </span> <br />
-                        &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment Commission</span><span
-                            class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span> </strong></p>
+                <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
+                        &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
+                        </span> <br /> &nbsp; &nbsp; &nbsp; &nbsp;<span class="en"> Myanmar Investment
+                            Commission</span><span class="mm ">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင်</span>
+                    </strong></p>
             </div>
             <div class="col-6">
-                <p class="mt-5 fw-bold text-end">BO3</p>
+                <p class="mt-5 fw-bold text-end">BO8</p>
             </div>
         </div>
         <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
@@ -131,38 +132,39 @@
                             checked>
                         <label class="form-check-label" for="changeNo">No</label>
                     </div>
-                    <p id="alerttext" class="ms-3 mt-2 text-primary">** <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုပုံစံ ပြောင်းလဲခြင်းရှိပါက
-                        မတည်းတိုးချဲ့၊ပြောင်းလဲသည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။</span> <span class="en">If there is a change in the form of capital contribution, the application for expansion and change must be applied again.
-                        </span>  <a
-                            href="{{ route('investmentCapital') }}">[Link]</a></p>
+                    <p id="alerttext" class="ms-3 mt-2 text-primary">**
+                        <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုပုံစံ ပြောင်းလဲခြင်းရှိပါက
+                        မတည်းတိုးချဲ့၊ပြောင်းလဲသည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။</span>
+                        <span class="en">If there is a change in the form of capital contribution, the application for expansion and change must be applied again.
+                        </span>
+                        <a href="{{ route('investmentCapital') }}">[Link]</a></p>
                 </div>
                 <div class="border ms-2 mr-4">
                     @php
                         $i = 0;
                     @endphp
                     <div id="dynamic-attach-area3" class="mt-3 px-2" value="{{ $i }}">
-                        <p class="text-danger my-3">** 
-                            <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့်
-                                ရည်ညွှန်းစာ</span>
-                            <span class="en">Reference letter approved by the Myanmar Investment Commission</span>  
-                        *</p>
+                        <p class="text-danger my-3">**
+                        <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့်
+                            ရည်ညွှန်းစာ</span>
+                        <span class="en">Reference letter approved by the Myanmar Investment Commission</span> *</p>
                         <div class="row mt-3">
                             <div class="col-md-4 px-4">
                                 <label for="permitno">
-                                    <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span> 
-                                    <span class="en">Letter number (enter in Burmese)</span> 
-                                <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
-                                <small class="text-danger">
-                                    <span class="mm">ဥပမာ။</span> 
-                                    <span class="en">For Example:</span>  မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                                    <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
+                                    <span class="en">Letter number (enter in Burmese)</span>
+                                </label>
+                                <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
+                                <small class="text-danger"><span class="mm">ဥပမာ။</span>
+                                    <span class="en">For Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                             </div>
                             <div class="col-md-4 px-4">
                                 <label for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span><span class="en">Date of issuance of letter number</span></label>
-                                <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
+                                <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                             </div>
                             <div class="col-md-4 p-6">
                                 <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
-                                <input id="permit" type="file" class="form-control mt-1" name="permit[]"
+                                <input required id="permit" type="file" class="form-control mt-1" name="permit[]"
                                     accept=".pdf">
                             </div>
                         </div>
@@ -177,7 +179,7 @@
                         <div class="col-md-6">
                             <label class="mb-2"><span class="en">Cover Letter</span><span
                                     class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
-                            <input type="file" class="form-control mt-1" name="coverLetter" accept=".pdf">
+                            <input required type="file" class="form-control mt-1" name="coverLetter" accept=".pdf">
                         </div>
                     </div>
                 </div>
@@ -383,17 +385,26 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
-                    <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
-                    <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                    <label for="permitno">
+                        <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
+                        <span class="en">Letter number (enter in Burmese)</span>
+                    </label>
+                    <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
+                    <small class="text-danger">
+                        <span class="mm">ဥပမာ။</span>
+                        <span class="en">For Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)
+                    </small>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
-                    <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
+                    <label for="permitdate">
+                        <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span>
+                        <span class="en">Date of issuance of letter number</span>
+                    </label>
+                    <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                   </div>
                   <div class="col-md-4 p-6">
                     <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
-                    <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
+                    <input required id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
               </div>
 
