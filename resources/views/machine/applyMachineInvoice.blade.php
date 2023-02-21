@@ -643,19 +643,19 @@
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
                                         <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
-                                        <input id="permitno" type="text" class="form-control mt-1"
+                                        <input required id="permitno" type="text" class="form-control mt-1"
                                             name="permitNo[]">
                                         <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                                     </div>
                                     <div class="col-md-4 px-4">
                                         <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
-                                        <input id="permitdate" type="date" class="form-control mt-1"
+                                        <input required id="permitdate" type="date" class="form-control mt-1"
                                             name="permitDate[]">
                                     </div>
                                     <div class="col-md-4 p-6">
                                         <label for="permit">MIC Approve Letter <span
                                                 class="text-danger">(*.pdf)</span></label>
-                                        <input id="permit" type="file" class="form-control mt-1" name="permit[]"
+                                        <input required id="permit" type="file" class="form-control mt-1" name="permit[]"
                                             accept=".pdf">
                                     </div>
                                 </div>
@@ -696,7 +696,7 @@
                                     <div class="col-md-4 px-4">
                                         <label for="amount"><span class="en">Amount</span><span
                                                 class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
-                                        <input id="amount" type="number" step="any" min="0"
+                                        <input required id="amount" type="number" step="any" min="0"
                                             class="form-control mt-1 invoiceAmt" name="amount[]"
                                             onchange="checkInvoiceAmt()">
                                     </div>
@@ -739,7 +739,7 @@
                                     <span class="text-danger">(*.pdf)</span></label>
                                 <div class="d-flex">
                                     <input type="file" class="form-control mt-1" accept="application/pdf"
-                                        name="coverLetter" />
+                                        name="coverLetter" required />
                                 </div>
                             </div>
                         </div>
@@ -750,7 +750,7 @@
                                             class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထောက်ခံစာ</span> <span
                                             class="text-danger">(*.pdf)</span></label>
                                     <div class="d-flex">
-                                        <input type="file" class="form-control mt-1" accept="application/pdf"
+                                        <input required type="file" class="form-control mt-1" accept="application/pdf"
                                             name="addatt[]" />
                                     </div>
                                 </div>
@@ -837,7 +837,7 @@
                   </div>
                   <div class="col-md-4 px-4">
                     <label for="amount">Amount</label>
-                    <input id="amount" type="number" step="any" min="0" class="form-control mt-1 invoiceAmt" name="amount[]" onchange="checkInvoiceAmt()">
+                    <input id="amount" required type="number" step="any" min="0" class="form-control mt-1 invoiceAmt" name="amount[]" onchange="checkInvoiceAmt()">
                   </div>
               </div>
 
@@ -891,16 +891,16 @@
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
                     <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
-                    <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
+                    <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
                     <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                   </div>
                   <div class="col-md-4 px-4">
                     <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
-                    <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
+                    <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                   </div>
                   <div class="col-md-4 p-6">
                     <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
-                    <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
+                    <input required id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
               </div>
 
@@ -955,7 +955,7 @@
             dynamicAttachArea2.insertAdjacentHTML("beforeend",
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
-        <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+        <input required type="file" class="form-control" accept="application/pdf" name="addatt[]" />
 
         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
