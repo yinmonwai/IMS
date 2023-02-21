@@ -24,6 +24,7 @@ $(document).ready(function ($) {
         $(".country_id option").removeAttr("selected");
         $(".isTaxExempt").val();
         $(".isTaxExempt option").removeAttr("selected");
+        $('.btnSaveRaw').addClass('d-none')
 
         $(".first_hsCode_id").removeAttr("disabled");
         $(".sec_hsCode_id").removeAttr("disabled");

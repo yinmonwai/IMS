@@ -240,7 +240,8 @@
     </form>
     <br>
     <!-- Machine/ Raw Modal -->
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
+    @include('proposal.raw-modal')
+    {{-- <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="RawModal" tabindex="-1" role="dialog" aria-labelledby="RawModalLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
@@ -359,7 +360,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
     <!-- Product Modal -->
     <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
@@ -422,6 +423,19 @@
         </div>
     </div>
     </div>
+    <script type="text/javascript" src="{{ asset('js/multiselect-dropdown.js') }}"></script>
+    <script>
+        $('#rawImportQty, #rawQty').change(checkRawImportQty);
+            function checkRawImportQty() {
+                if (parseFloat($('#rawImportQty').val()) > parseFloat($('#rawQty').val())) {
+                    $('.btnSave').attr('disabled', 'disabled');
+                    $('.qtyAlert').removeClass('d-none');
+                } else {
+                    $('.btnSave').removeAttr('disabled');
+                    $('.qtyAlert').addClass('d-none');
+                }
+            }
+    </script>
     <script type="text/javascript">
         var get_firstHsCode = "{{ route('get_firstHscode') }}";
         var get_secHsCode = "{{ route('get_secHscode') }}";

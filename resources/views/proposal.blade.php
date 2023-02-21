@@ -598,7 +598,7 @@
                 $('.qtyAlert').addClass('d-none');
             }
         }
-
+        $('#rawImportQty, #rawQty').change(checkRawImportQty);
         function checkRawImportQty() {
             if (parseFloat($('#rawImportQty').val()) > parseFloat($('#rawQty').val())) {
                 $('.btnSave').attr('disabled', 'disabled');
