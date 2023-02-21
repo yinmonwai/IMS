@@ -99,8 +99,11 @@
         <form action="{{ route($search) }}" method="GET">
             <div class="row my-5 bg-light" style="margin-left: 34px; margin-right: 40px;">
                 <div class="col-4 p-4 pb-2">
-                    <p class="text-danger">လျှောက်ထားမည့် နှစ်အား ရွေးချယ်တင်ပြပါ။</p>
-                    <label>Year</label>
+                    <p class="text-danger">
+                        <span class="mm">လျှောက်ထားမည့် နှစ်အား ရွေးချယ်တင်ပြပါ။</span>
+                        <span class="en">Please select the year to apply.</span>
+                    </p>
+                    <label><span class="mm">နှစ်</span><span class="en"> Year</span></label>
                     <select class="form-control" name="year">
                         <option value="">Select</option>
                         @foreach ($years as $y)
@@ -503,29 +506,48 @@
                     </table>
                 @endif
                 <div class="row m-1 mt-4">
-                    <h5 class="p-4"><u>အချက်အလက်များ ပြည့်စုံစွာဖြည့်ပါ။</u></h5>
+                    <h5 class="p-4">
+                        <u>
+                            <span class="mm">အချက်အလက်များ ပြည့်စုံစွာဖြည့်ပါ။</span>
+                            <span class="en">Fill in the information completely.</span>
+                        </u>
+                    </h5>
                     <div class="row mt-4">
-                        <small class="text-danger ms-3 mb-3">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုစာ
-                            *</small>
+                        <small class="text-danger ms-3 mb-3">
+                            <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုစာ *</span>
+                            <span class="en">Myanmar Investment Commission's Import Permit *</span>
+                        </small>
                         <div class="col-md-4 px-4">
-                            <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
+                            <label for="permitno">
+                                <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
+                                <span class="en">Letter number (Enter in Burmese)</span>
+                                </label>
                             <input id="permitno" type="text" class="form-control mt-1" name="permitNo">
-                            <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                            <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                         </div>
                         <div class="col-md-4 px-4">
-                            <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
+                            <label for="permitdate">
+                                <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span>
+                                <span class="en">Date of issuance of letter number</span>
+                            </label>
                             <input id="permitdate" type="date" class="form-control mt-1" name="permitDate">
                         </div>
                         <div class="col-md-4 p-6">
-                            <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
+                            <label for="permit">
+                                <span class="mm">MIC အတည်ပြုပေးစာ<span class="text-danger">(*.pdf)</span></span>
+                                <span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span>
+                            </label>
                             <input id="permit" type="file" class="form-control mt-1" name="permit"
                                 accept=".pdf">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 p-4">
-                            <label for="product">အဆိုပြုချက်ပါ ထုတ်ကုန်စာရင်း<span
-                                    class="text-danger">(*.pdf)</span></label>
+                            <label for="product">
+                                <span class="mm">အဆိုပြုချက်ပါ ထုတ်ကုန်စာရင်း<span
+                                    class="text-danger">(*.pdf)</span></span>
+                                <span class="en">List of proposed products<span class="text-danger">(*.pdf)</span></span>
+                            </label>
                             <input id="product" type="file" class="form-control mt-1" name="product"
                                 accept=".pdf">
                         </div>
@@ -542,74 +564,112 @@
                                 $i = 0;
                             @endphp
                             <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
-                                <p class="text-danger mt-3">** Invoice ပါ အချက်အလက်များ ဖြည့်ပါ။</p>
+                                <p class="text-danger mt-3">
+                                    <span class="mm">** Invoice ပါ အချက်အလက်များ ဖြည့်ပါ။</span>
+                                    <span class="en">** Fill in the information on the invoice.</span>
+                                </p>
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
-                                        <label for="invoiceNo">Invoice No</label>
+                                        <label for="invoiceNo">
+                                            <span class="mm">ကုန်ပို့လွှာအမှတ်</span>
+                                            <span class="en">Invoice No</span>
+                                        </label>
                                         <input id="invoiceNo" type="text" class="form-control mt-1"
                                             name="invoiceNo[]" required>
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="invoiceDate">Invoice Date</label>
+                                        <label for="invoiceDate">
+                                            <span class="mm">ကုန်ပို့လွှာရက်စွဲ</span>
+                                            <span class="en">Invoice Date</span>
+                                        </label>
                                         <input id="invoiceDate" type="date" class="form-control mt-1"
                                             name="invoiceDate[]" required>
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="amount">Amount</label>
+                                        <label for="amount">
+                                            <span class="mm">တင်သွင်းမည့်တန်ဖိုး</span>
+                                            <span class="en">Amount</span>
+                                        </label>
                                         <input id="amount" type="number" step="any" min="0"
                                             class="form-control mt-1" name="amount[]">
                                     </div>
                                 </div>
                                 <div class="row mt-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="port">Port of Loading</label>
+                                        <label for="port">
+                                            <span class="mm">Loading ဆိပ်ကမ်း</span>
+                                            <span class="en">Port of Loading</span>
+                                        </label>
                                         <input id="port" type="text" class="form-control mt-1" name="port[]"
                                             required>
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="country">Country of Origin</label>
+                                        <label for="country">
+                                            <span class="mm">မူရင်းထုတ်လုပ်သည့်နိုင်ငံ</span>
+                                            <span class="en">Country of Origin</span>
+                                        </label>
                                         <input id="country" type="text" class="form-control mt-1" name="country[]"
                                             required>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="destination">Port of Destination</label>
+                                        <label for="destination">
+                                            <span class="mm">ဆိပ်ကမ်း</span>
+                                            <span class="en">Port of Destination</span>
+                                        </label>
                                         <input id="destination" type="text" class="form-control mt-1"
                                             name="destination[]" required>
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="transport">Mode of Transport</label>
+                                        <label for="transport">
+                                            <span class="mm">သယ်ယူပို့ဆောင်ရေးပုံစံ</span>
+                                            <span class="en">Mode of Transport</span>
+                                        </label>
                                         <input id="transport" type="text" class="form-control mt-1"
                                             name="transport[]" required>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="buyer">Buyer</label>
+                                        <label for="buyer">
+                                            <span class="mm">ဝယ်သူ</span>
+                                            <span class="en">Buyer</span>
+                                        </label>
                                         <input id="buyer" type="text" class="form-control mt-1" name="buyer"
                                             required>
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="seller">Seller</label>
+                                        <label for="seller">
+                                            <span class="mm">ရောင်းသူ</span>
+                                            <span class="en">Seller</span>
+                                        </label>
                                         <input id="seller" type="text" class="form-control mt-1" name="seller"
                                             required>
                                     </div>
                                 </div>
                                 <div class="row my-3">
                                     <div class="col-md-4 px-4">
-                                        <label for="termOfPayment">Terms of Payment</label>
+                                        <label for="termOfPayment">
+                                            <span class="mm">ငွေပေးချေမည့်စနစ်</span>
+                                            <span class="en">Terms of Payment</span>
+                                        </label>
                                         <input id="termOfPayment" type="text" class="form-control mt-1"
                                             name="termOfPayment[]" required>
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="shipment">Shipment</label>
+                                        <label for="shipment">
+                                            <span class="mm">တင်ပို့ခြင်း</span>
+                                            <span class="en">Shipment</span>
+                                        </label>
                                         <input id="shipment" type="text" class="form-control mt-1"
                                             name="shipment[]">
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="invoice"><span class="text-danger">Invoice အား .pdf format
-                                                ဖြင့်ဖိုင်တွဲပါ။ </span></label>
+                                        <label for="invoice">
+                                            <span class="mm text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။</span>
+                                            <span class="en text-danger">Attach the invoice in .pdf format</span>
+                                        </label>
                                         <input id="invoice" type="file" class="form-control mt-1" name="invoice[]"
                                             required accept=".pdf">
                                     </div>
@@ -629,11 +689,16 @@
                 <div>
                     <div class="border ms-2 mr-4">
                         <div class="row">
-                            <small class="text-danger my-2 ms-3">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက
-                                ဖိုင်တွဲရန် *</small>
+                            <small class="text-danger my-2 ms-3">
+                                <span class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက ဖိုင်တွဲရန် *</span>
+                                <span class="en">If there is an endorsement from the relevant association committee, please attach the file *</span>
+                            </small>
                             <div class="col-md-6 p-3">
                                 <div id="dynamic-attach-area2" class="px-2">
-                                    <label>Recommendation Letter <span class="text-danger">(*.pdf)</span></label>
+                                    <label>
+                                        <span class="mm">ထောက်ခံစာ<span class="text-danger">(*.pdf)</span></span>
+                                        <span class="en">Recommendation Letter <span class="text-danger">(*.pdf)</span></span>
+                                    </label>
                                     <div class="d-flex">
                                         <input type="file" class="form-control mt-1" accept="application/pdf"
                                             name="addatt[]" />
@@ -641,7 +706,7 @@
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
                                     <button type="button" onclick="addDynamicAttach2()"
-                                        id="dynamic-attach-add-more-btn2" class="btn-sm btn-outline-green">+ Add
+                                        id="dynamic-attach-add-more-btn2" class="btn btn-outline-green">+ Add
                                         More</button>
                                 </div>
                             </div>
@@ -704,63 +769,63 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="invoiceNo">Invoice No</label>
+                    <label for="invoiceNo"><span class="mm">ကုန်ပို့လွှာအမှတ်</span><span class="en">Invoice No</span></label>
                     <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="invoiceDate">Invoice Date</label>
+                    <label for="invoiceDate"><span class="mm">ကုန်ပို့လွှာရက်စွဲ</span><span class="en">Invoice Date</span></label>
                     <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="amount">Amount</label>
+                    <label for="amount"><span class="mm"">တင်သွင်းမည့်တန်ဖိုး</span><span class="en">Amount</span></label>
                     <input id="amount" type="number" step="any" min="0" class="form-control mt-1" name="amount[]" >
                   </div>
               </div>
 
               <div class="row mt-3">
                   <div class="col-md-6 px-4">
-                      <label for="port">Port of Loading</label>
+                      <label for="port"><span class="mm">Loading ဆိပ်ကမ်း</span><span class="en">Port of Loading</span></label>
                       <input id="port" type="text" class="form-control mt-1" name="port[]" required>
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="country">Country of Origin</label>
+                    <label for="country"><span class="mm">မူရင်းထုတ်လုပ်သည့်နိုင်ငံ</span><span class="en">Country of Origin</span></label>
                     <input id="country" type="text" class="form-control mt-1" name="country[]" required>
                   </div>
               </div>
 
               <div class="row mt-3">
                   <div class="col-md-6 px-4">
-                    <label for="destination">Port of Destination</label>
+                    <label for="destination"><span class="mm">ဆိပ်ကမ်း</span><span class="en">Port of Destination</span></label>
                     <input id="destination" type="text" class="form-control mt-1" name="destination[]" required>
                   </div>
                   <div class="col-md-6 px-4">
-                      <label for="transport">Mode of Transport</label>
+                      <label for="transport"><span class="mm">သယ်ယူပို့ဆောင်ရေးပုံစံ</span><span class="en">Mode of Transport</span></label>
                       <input id="transport" type="text" class="form-control mt-1" name="transport[]" required>
                   </div>
               </div>
 
               <div class="row mt-3">
                   <div class="col-md-6 px-4">
-                    <label for="buyer">Buyer</label>
+                    <label for="buyer"><span class="mm">ဝယ်သူ</span><span class="en">Buyer</span></label>
                     <input id="buyer" type="text" class="form-control mt-1" name="buyer" required>
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="receiver">Receiver</label>
+                    <label for="receiver"><span class="mm">လက်ခံသူ</span><span class="en">Receiver</span></label>
                     <input id="receiver" type="text" class="form-control mt-1" name="receiver" required>
                   </div>
               </div>
 
               <div class="row my-3">
                   <div class="col-md-4 px-4">
-                    <label for="termOfPayment">Terms of Payment</label>
+                    <label for="termOfPayment"><span class="mm">ငွေပေးချေမည့်စနစ်</span><span class="en">Terms of Payment</span></label>
                     <input id="termOfPayment" type="text" class="form-control mt-1" name="termOfPayment[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="shipment">Shipment</label>
+                    <label for="shipment"><span class="mm">တင်ပို့ခြင်း</span><span class="en">Shipment</span></label>
                     <input id="shipment" type="text" class="form-control mt-1" name="shipment[]" >
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="invoice"><span class="text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span></label>
+                    <label for="invoice"><span class="text-danger"><span class="mm text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။</span><span class="en text-danger">Attach the invoice in .pdf format</span></span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
 
