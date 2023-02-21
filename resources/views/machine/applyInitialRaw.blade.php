@@ -521,7 +521,7 @@
                     <input id="termOfPayment" type="text" class="form-control mt-1" name="termOfPayment[]" required>
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="invoice"><span class="text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span></label>
+                    <label for="invoice"><span class="text-danger mm">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span><span class="text-danger en">Please attach Invoice with .pdf format. </span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
 
