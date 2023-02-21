@@ -124,8 +124,9 @@
                             checked>
                         <label class="form-check-label" for="changeNo">No</label>
                     </div>
-                    <p id="alerttext" class="ms-3 mt-2 text-primary">** မတည်ငွေရင်းထည့်ဝင်မှုပုံစံ ပြောင်းလဲခြင်းရှိပါက
-                        မတည်းတိုးချဲ့၊ပြောင်းလဲသည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။ <a
+                    <p id="alerttext" class="ms-3 mt-2 text-primary">** <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုပုံစံ ပြောင်းလဲခြင်းရှိပါက
+                        မတည်းတိုးချဲ့၊ပြောင်းလဲသည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။</span> <span class="en">If there is a change in the form of capital contribution, the application for expansion and change must be applied again.
+                        </span>  <a
                             href="{{ route('investmentCapital') }}">[Link]</a></p>
                 </div>
                 <div class="border ms-2 mr-4">
