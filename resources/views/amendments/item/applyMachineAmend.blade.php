@@ -111,7 +111,10 @@
                 </table>
                 <br>
                 <div class="my-4">
-                    <p class="text-danger ms-3 mb-3">မတည်ငွေရင်းထည့်ဝင်မှုပုံစံ ပြောင်းလဲမှုရှိပါသလား။</p>
+                    <p class="text-danger ms-3 mb-3">
+                        <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုပုံစံ ပြောင်းလဲမှုရှိပါသလား။</span>
+                        <span class="en">Is there a change in the capital contribution?</span>
+                    </p>
                     <div class="form-check form-check-inline ms-3">
                         <input class="form-check-input" type="radio" name="IsChanged" id="changeYes" value="option1">
                         <label class="form-check-label" for="changeYes">Yes</label>
@@ -130,16 +133,23 @@
                         $i = 0;
                     @endphp
                     <div id="dynamic-attach-area3" class="mt-3 px-2" value="{{ $i }}">
-                        <p class="text-danger my-3">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့်
-                            ရည်ညွှန်းစာ *</p>
+                        <p class="text-danger my-3">** 
+                            <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့်
+                                ရည်ညွှန်းစာ</span>
+                            <span class="en">Reference letter approved by the Myanmar Investment Commission</span>  
+                        *</p>
                         <div class="row mt-3">
                             <div class="col-md-4 px-4">
-                                <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
+                                <label for="permitno">
+                                    <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span> 
+                                    <span class="en">Letter number (enter in Burmese)</span> 
                                 <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
-                                <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                                <small class="text-danger">
+                                    <span class="mm">ဥပမာ။</span> 
+                                    <span class="en">For Example:</span>  မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                             </div>
                             <div class="col-md-4 px-4">
-                                <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
+                                <label for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span><span class="en">Date of issuance of letter number</span></label>
                                 <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                             </div>
                             <div class="col-md-4 p-6">
