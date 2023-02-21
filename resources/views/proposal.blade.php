@@ -588,6 +588,7 @@
         var country = @json($countries);
     </script>
     <script>
+        $('#mImportQty, #mQty').change(checkImportQty);
         function checkImportQty() {
             if (parseFloat($('#mImportQty').val()) > parseFloat($('#mQty').val())) {
                 $('.btnSave').attr('disabled', 'disabled');

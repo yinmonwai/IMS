@@ -181,7 +181,8 @@
             </div>
         </form>
         <br>
-        <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
+        @include('proposal.machine-modal')
+        {{-- <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="MachineModal" tabindex="-1" role="dialog" aria-labelledby="MachineModalLabel"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
                 <div class="modal-content">
@@ -323,9 +324,9 @@
                     </div>
                 </div>
             </div>
-        </div>
-
+        </div> --}}
     </div>
+    <script type="text/javascript" src="{{ asset('js/multiselect-dropdown.js') }}"></script>
     <script type="text/javascript">
         var addMachineAmendList = "{{ URL::route('addMachineAmendList') }}";
         var editMachineAmendList = "{{ URL::route('editMachineAmendList') }}";
@@ -347,6 +348,18 @@
                 }
             });
         });
+    </script>
+    <script>
+        $('#mImportQty, #mQty').change(checkImportQty);
+        function checkImportQty() {
+            if (parseFloat($('#mImportQty').val()) > parseFloat($('#mQty').val())) {
+                $('.btnSave').attr('disabled', 'disabled');
+                $('.qtyAlert').removeClass('d-none');
+            } else {
+                $('.btnSave').removeAttr('disabled');
+                $('.qtyAlert').addClass('d-none');
+            }
+        }
     </script>
     <script>
         // Dynamic Attachment Form 1

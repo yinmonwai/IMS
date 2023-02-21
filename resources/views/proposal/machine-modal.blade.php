@@ -91,7 +91,7 @@
                         <label class="modallabel col-md-6" style="padding:0px;"><span
                                 class="mm">အရေအတွက်</span><span class="en">Quantity</span></label>
                         <input id="mQty" class="form-control qty" name="qty" required min="0"
-                            step="any" onchange="checkImportQty()">
+                            step="any" >
                     </div>
                     <div class="col-md-6">
                         <label class="modallabel col-md-6" style="padding:0px;"><span
@@ -140,7 +140,7 @@
                                 class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="en">Imported
                                 Quantity</span></label>
                         <input id="mImportQty" class="form-control importQty" name="importQty" required
-                            min="0" step="any" onchange="checkImportQty()">
+                            min="0" step="any" >
                         <small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက်
                             ကျော်လွန်၍မရပါ။</small>
                     </div>
