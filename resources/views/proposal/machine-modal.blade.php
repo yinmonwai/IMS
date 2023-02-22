@@ -67,7 +67,7 @@
                     <div class="col-md-6">
                         <label class="modallabel col-md-6" style="padding:0px;"><span
                                 class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
-                        <input class="form-control unitPrice" name="unitPrice" required min="0" step="any">
+                        <input type="number" class="form-control unitPrice" name="unitPrice" required min="0" step="any">
                     </div>
                 </div>
                 <div class="row mt-2">
@@ -96,7 +96,7 @@
                     <div class="col-md-6">
                         <label class="modallabel col-md-6" style="padding:0px;"><span
                                 class="mm">စုစုပေါင်း</span><span class="en">Total Price</span></label>
-                        <input class="form-control totalPrice" name="totalPrice" disabled>
+                        <input type="number" class="form-control totalPrice" name="totalPrice" disabled>
                     </div>
                 </div>
                 <div class="row mt-2">
@@ -148,14 +148,14 @@
                         <label class="modallabel" style="padding:0px;"><span
                                 class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="en">Imported
                                 Price</span></label>
-                        <input class="form-control importPrice" name="importPrice" required min="0"
+                        <input type="number" class="form-control importPrice" name="importPrice" required min="0"
                             step="any">
                     </div>
                     <div class="col-md-4">
                         <label class="modallabel" style="padding:0px;"><span
                                 class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Imported
                                 Amount</span></label>
-                        <input class="form-control importAmt" name="importAmt" required min="0"
+                        <input type="number" class="form-control importAmt" name="importAmt" required min="0"
                             step="any" readonly>
                     </div>
                 </div>
