@@ -3,15 +3,6 @@
         <h3 class="mt-4 text-center"><span class="mm">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</span><span
                 class="en">Business Data</span></h3>
         <div class="row">
-            <div class="col-9">
-            </div>
-            <div class="col-3 mt-2 text-center" style=" width:260px ;">
-                <a target="_blank" href="{{ asset(env('ISIC_PATH')) }}" class="fw-bold fs-5 mt-2">
-                    Download ISIC code pdf
-                </a>
-            </div>
-        </div>
-        <div class="row">
 
             <div class="col-12 mt-3">
                 <fieldset class="form-group">

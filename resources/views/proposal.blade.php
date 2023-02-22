@@ -589,6 +589,7 @@
     </script>
     <script>
         $('#mImportQty, #mQty').change(checkImportQty);
+
         function checkImportQty() {
             if (parseFloat($('#mImportQty').val()) > parseFloat($('#mQty').val())) {
                 $('.btnSave').attr('disabled', 'disabled');
@@ -599,6 +600,7 @@
             }
         }
         $('#rawImportQty, #rawQty').change(checkRawImportQty);
+
         function checkRawImportQty() {
             if (parseFloat($('#rawImportQty').val()) > parseFloat($('#rawQty').val())) {
                 $('.btnSave').attr('disabled', 'disabled');

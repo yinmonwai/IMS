@@ -305,9 +305,22 @@
                     <span class="mm">ဖိုင်တွဲများ</span>
                 </button>
             </div>
-            <hr>
+            <hr class="m-0" />
         </div>
         <!-- Tabs End --------------------------------------------------------------------------------------------------- -->
+
+        <div class="row">
+            <div class="ms-auto col-auto py-2 d-flex gap-4">
+                <a class="fw-bold fs-5" target="_blank" href="{{ asset(env('ISIC_PATH')) }}">
+                    ISIC Code
+                </a>
+                <a class="fw-bold fs-5" target="_blank" href="{{ asset(env('HSCODE_PATH')) }}">
+                    HS Code
+                </a>
+            </div>
+            <hr/>
+        </div>
+
         <!-- Profile Tab Info Start ---------------------------------------------------------------------------------- -->
         {{-- {{ $profile }} --}}
         @include('proposal.profile-tab')
