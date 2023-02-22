@@ -11,14 +11,14 @@ function en2mm($content)
     return str_replace($en, $my, (string) $content);
 }
 
-function formatPeriodMM($year, $month, $day)
+function formatPeriodMM($year = 0, $month = 0, $day = 0)
 {
     $units = ['နှစ်', 'လ', 'ရက်'];
 
     return collect([$year, $month, $day])->map(fn ($c, $i) => ($c ? en2mm($c).' '.$units[$i] : ''))->join(' ');
 }
 
-function formatPeriodEN($year, $month, $day)
+function formatPeriodEN($year = 0, $month = 0, $day = 0)
 {
     $units = ['year', 'month', 'day'];
 
