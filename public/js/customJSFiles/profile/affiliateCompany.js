@@ -9,6 +9,7 @@ $(document).ready(function () {
 
         var data = {
             affiliateName: $(".affiliateName").val(),
+            id: $('#com_id').val(),
             affiliateCountry: $(".affiliateCountry").val(),
         };
 
@@ -73,9 +74,9 @@ $(document).ready(function () {
                             "</td>";
                         if (profileStatus != 2) {
                             companyData +=
-                                '<td><button class="btn btn-danger delete_affiliate btn-sm" type="button" value="' +
-                                item.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td></tr>';
+                                '<td><button class="btn btn-warning btn-sm edit_affiliate" type="button" data-bs-toggle="modal" data-bs-target="#fellowInvestCom" value="' + item.id + '" ><i class="fas fa-edit"></i></button>\
+                                <button class="btn btn-danger delete_affiliate btn-sm" type="button" value="' +
+                                item.id + '" ><i class="far fa-trash-alt"></i></button></td></tr>';
                         } else {
                             companyData += "</tr>";
                         }
@@ -91,7 +92,33 @@ $(document).ready(function () {
         $("#errorAffiliate").html("");
         $(".affiliateCountry").val("").trigger("change");
         $("#fellowInvestCom").find("input").val("");
-
+        $(".add_affiliate").html("Save Changes");
+        $('#com_id').val("");
+    });
+    $(document).on("click", ".edit_affiliate", function (e) {
+        e.preventDefault();
+        var affiliateCom_id = $(this).val();
+        $('#com_id').val(affiliateCom_id);
+        $(".add_affiliate").html("Update");
+        $.ajax({
+            type: "GET",
+            url:  route('getindividualAffiliateCompany', {company: affiliateCom_id}),
+            dataType: "json",
+            success: function (response) {
+                    $(".affiliateName").val(response.name);
+                    $(".affiliateCountry")
+                        .select({
+                            theme: "bootstrap-5",
+                            width: $(this).data("width")
+                                ? $(this).data("width")
+                                : $(this).hasClass("w-100")
+                                ? "100%"
+                                : "style",
+                            dropdownParent: "#shareholder_info",
+                        })
+                        .val(response.country_id).trigger("change");
+            },
+        });
     });
     $(document).on("click", ".delete_affiliate", function (e) {
         e.preventDefault();

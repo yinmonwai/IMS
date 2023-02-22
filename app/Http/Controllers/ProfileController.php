@@ -968,18 +968,25 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $affiliateCom = new AffiliateInvestCompany;
-            $affiliateCom->name = $request->input('affiliateName');
-            $affiliateCom->country_id = $request->input('affiliateCountry');
-            $affiliateCom->user_id = Auth::user()->id;
-            $affiliateCom->profile_id = Auth::user()->profile->id;
-            $affiliateCom->save();
+            AffiliateInvestCompany::updateOrCreate([
+                'id' => $request->id,
+            ], [
+                'name' => $request->input('affiliateName'),
+                'country_id' => $request->input('affiliateCountry'),
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+            ]);
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Affiliate Company Added Already',
+                'message' => 'Affiliate Company '. ($request->id? 'Updated': 'Added').' Already',
             ]);
         }
+    }
+
+    public function getindividualAffiliateCompany(AffiliateInvestCompany $company)
+    {
+        return $company;
     }
 
     public function fetchAffiliateCompany()
@@ -1086,7 +1093,7 @@ class ProfileController extends Controller
         } else {
             $country = $request->country2;
         }
-        Shareholder::create([
+        Shareholder::updateOrCreate(['id' => $request->id,],[
             'type' => request('type'),
             'country_id' => $country,
             'name' => request('shareHolderName'),
@@ -1114,11 +1121,14 @@ class ProfileController extends Controller
 
         return response()->json([
             'status' => 200,
-            'message' => 'Shareholder Added Already',
+            'message' => 'Shareholder '.($request->id?'Updated':'Added'). 'Already',
             'date' => $request->shareCompanyRegDate,
         ]);
     }
-
+    public function getindishareholder(Shareholder $shareholder)
+    {
+        return $shareholder;
+    }
     public function fetchShareholder()
     {
         $shareholder = Shareholder::leftJoin('currencies', 'currencies.id', '=', 'shareholders.currency_id')

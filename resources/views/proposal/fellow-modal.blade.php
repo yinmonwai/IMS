@@ -14,6 +14,7 @@
 
                 </div>
                 <div class="row">
+                    <input type="text" hidden id="com_id" name="com_id" />
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
                             <label><span class="mm">အမည်</span><span class="en">Name </span></label>

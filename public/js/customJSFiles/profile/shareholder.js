@@ -7,6 +7,7 @@ $(document).ready(function () {
         e.preventDefault();
 
         var data = {
+            id: $('#share_id').val(),
             country1: $("#country1").val(),
             country2: $("#country2").val(),
             type: $(".shareHolderType").val(),
@@ -90,8 +91,63 @@ $(document).ready(function () {
         $("#currency1").val("");
         $("#currency2_id").val("");
         $("#country2").val("");
+        $(".add_shareHolder").html("Save Changes");
+        $('#share_id').val("");
     });
-
+    $(document).on("click", ".edit_shareholder", function (e) {
+        e.preventDefault();
+        var shareholder_id= $(this).val();
+        $('#share_id').val(shareholder_id);
+        $(".add_shareHolder").html("Update");
+        $.ajax({
+            type: "GET",
+            url:  route('getindishareholder', {shareholder: shareholder_id}),
+            dataType: "json",
+            success: function (response) {
+                    $(".shareHolderType").select().val(response.type).trigger('change'),
+                    $(".shareHolderName").val(response.name),
+                    $(".sharePassport").val(response.passport),
+                    $(".shareCompanyName").val(response.CompanyName),
+                    $(".shareCompanyRegNo").val(response.CompanyRegistrationNo),
+                    $(".shareCompanyRegDate").val(response.CompanyRegistrationDate),
+                    $(".shareGovernmentName").val(response.GovernmentName),
+                    $(".shareGovAddress").val(response.GovernmentAddress),
+                    $(".shareQty").val(response.qty),
+                    $(".shareRate").val(response.rate),
+                    $(".shareRatio").val(response.ratio),
+                    $(".shareTotal").val(response.total),
+                    $(".currency").val(response.currency_id),
+                    $("#incash").val(response.incash),
+                    $("#inkind").val(response.inkind),
+                    $("#loan").val(response.loan),
+                    $("#ckltotal").val(response.ckltotal),
+                    $("#currency2_id").val(response.currency2_id),
+                    $("#totalpercent").val(response.totalpercent),
+                    $(".shareNationality")
+                    .select({
+                        theme: "bootstrap-5",
+                        width: $(this).data("width")
+                            ? $(this).data("width")
+                            : $(this).hasClass("w-100")
+                            ? "100%"
+                            : "style",
+                        dropdownParent: "#shareholder_info",
+                    })
+                    .val(response.nationality_id).trigger("change")
+                    $("#country2")
+                    .select({
+                        theme: "bootstrap-5",
+                        width: $(this).data("width")
+                            ? $(this).data("width")
+                            : $(this).hasClass("w-100")
+                            ? "100%"
+                            : "style",
+                        dropdownParent: "#shareholder_info",
+                    })
+                    .val(response.country_id).trigger("change");
+            },
+        });
+    });
     function fetchShareholder() {
         $.ajax({
             type: "get",
@@ -137,9 +193,9 @@ $(document).ready(function () {
 
                         if (profileStatus != 2) {
                             sharedata +=
-                                '<td><button type="button" class="btn btn-success show_shareHolder ms-1 btn-sm me-1" value="' +
+                                '<td><button type="button" class="btn btn-warning edit_shareholder ms-1 btn-sm me-1" data-bs-toggle="modal" data-bs-target="#shareholder_info" value="' +
                                 item.id +
-                                '"><i class="fas fa-clipboard"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="' +
+                                '"><i class="fas fa-edit"></i></button><button class="btn btn-danger delete_shareHolder btn-sm" type="button" value="' +
                                 item.id +
                                 '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
                         } else {

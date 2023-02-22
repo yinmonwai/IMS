@@ -11,6 +11,7 @@
                 <div id="errorShareholder"></div>
 
                 <div class="row">
+                    <input type="text" hidden name="share_id" id="share_id">
                     <div class="col form-group">
                         <fieldset class="form-group">
                             <label><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span><span class="en">

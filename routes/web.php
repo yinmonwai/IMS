@@ -92,6 +92,7 @@ Route::controller(ProfileController::class)->group(function () {
 
     //shareholder
     Route::post('shareholder', 'addShareholder')->name('addShareholder');
+    Route::get('/get-getindishareholder/{shareholder}','getindishareholder')->name('getindishareholder');
     Route::get('/get-shareholder', 'fetchShareholder')->name('getShareholder');
     Route::delete('/delete-shareholder', 'deleteShareholder')->name('deleteShareholder');
     Route::get('/detail-shareholder', 'detailShareholder')->name('detailShareholder');
@@ -126,6 +127,7 @@ Route::controller(ProfileController::class)->group(function () {
     //affiliateCompany
     Route::post('/affiliate', 'addAffiliateCompany')->name('addAffiliateCompany');
     Route::get('/get-affiliateCompany', 'fetchAffiliateCompany')->name('getAffiliateCompany');
+    Route::get('/get-getindividualAffiliateCompany/{company}','getindividualAffiliateCompany')->name('getindividualAffiliateCompany');
     Route::delete('/delete-affiliateCom', 'deleteAffiliateCom')->name('deleteAffiliateCom');
 
     //appointed employee
