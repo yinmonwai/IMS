@@ -56,7 +56,7 @@ class ProposalController extends Controller
                 },
             ],
             'Qty.*' => 'required|integer',
-            'Amount.*' => 'required|integer',
+            'Amount.*' => 'required|numeric',
             'Currency.*' => 'required|exists:currencies,id',
             'PermitList.*' => 'required|integer',
             'IncreaseList.*' => 'required|integer',
@@ -856,7 +856,7 @@ class ProposalController extends Controller
             'unit' => 'required|string',
             'brand' => 'required|string',
             'qty' => 'required|integer|min:1',
-            'total' => 'required|integer|min:1',
+            'total' => 'required|numeric|min:1',
             'export_type' => 'required|in:local,foreign',
             'hs_code_id' => 'required|exists:hs_codes,id',
             'currency_id' => 'required|exists:currencies,id',
@@ -890,7 +890,7 @@ class ProposalController extends Controller
             'unit' => 'required|string',
             'brand' => 'required|string',
             'qty' => 'required|integer|min:1',
-            'total' => 'required|integer|min:1',
+            'total' => 'required|numeric|min:1',
             'hs_code_id' => 'required|exists:hs_codes,id',
         ]));
 

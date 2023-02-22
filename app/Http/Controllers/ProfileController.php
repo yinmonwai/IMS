@@ -1042,10 +1042,10 @@ class ProfileController extends Controller
 
         $validator = validator($request->all(), [
             'type' => 'required',
-            'shareQty' => ['required', 'integer'],
-            'shareRate' => ['required', 'integer'],
-            'shareRatio' => ['required', 'integer'],
-            'shareTotal' => ['required', 'integer'],
+            'shareQty' => ['required', 'numeric'],
+            'shareRate' => ['required', 'numeric'],
+            'shareRatio' => ['required', 'numeric'],
+            'shareTotal' => ['required', 'numeric'],
             'currency_id' => ['required', 'exists:currencies,id'],
 
             'shareHolderName' => 'required_if:type,Individual',
@@ -1063,10 +1063,10 @@ class ProfileController extends Controller
             ['currency2_id', 'totalpercent', 'incash', 'inkind', 'loan'],
             [
                 'currency2_id' => ['required', 'exists:currencies,id'],
-                'totalpercent' => ['required', 'integer'],
-                'incash' => ['required', 'integer'],
-                'inkind' => ['required', 'integer'],
-                'loan' => ['required', 'integer'],
+                'totalpercent' => ['required', 'numeric'],
+                'incash' => ['required', 'numeric'],
+                'inkind' => ['required', 'numeric'],
+                'loan' => ['required', 'numeric'],
             ],
             fn ($input) => request('incash') || request('inkind') || request('loan') || request('currency2_id') || request('totalpercent')
         )->after(fn (Validator $v) => $v->errors()
@@ -1773,7 +1773,7 @@ class ProfileController extends Controller
     {
         $validator = validator($request->all(), [
             'transferYear' => 'required|string',
-            'transferAmount' => 'required|integer',
+            'transferAmount' => 'required|numeric',
             'transferCurrency' => 'required|exists:currencies,id',
             'transfereeName' => 'required',
             'transferCountry' => 'required|exists:countries,id',
@@ -1831,8 +1831,8 @@ class ProfileController extends Controller
             'loanType' => 'required',
             'loanInfo' => 'required',
             'loanOrg' => 'required',
-            'loanAmount' => 'required|integer',
-            'loanInterest' => 'required|integer',
+            'loanAmount' => 'required|numeric',
+            'loanInterest' => 'required|numeric',
             'loneCurrency' => 'required',
 
         ];
