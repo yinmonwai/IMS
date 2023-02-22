@@ -514,12 +514,12 @@ class ProposalController extends Controller
             'firstHsCode_id' => 'required',
             // 'hsCode_id' => 'required',
             'unit' => 'required',
-            'unitPrice' => 'required',
-            'qty' => 'required',
+            'unitPrice' => 'required|numeric',
+            'qty' => 'required|integer',
             'country_id' => 2 == $request->tableNo ? '' : 'required',
         ];
         if ($request->currency_id == '2') {
-            $rules['exchangeRate'] = 'required';
+            $rules['exchangeRate'] = 'required|numeric';
         }
         $validator = Validator::make($request->all(), [...$rules]);
 

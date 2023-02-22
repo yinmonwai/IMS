@@ -67,7 +67,7 @@
                     <div class="col-md-6">
                         <label class="modallabel col-md-6" style="padding:0px;"><span
                                 class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
-                        <input class="form-control unitPrice1" name="unitPrice1" required min="0" step="any">
+                        <input type="number" class="form-control unitPrice1" name="unitPrice1" required min="0" step="any">
                     </div>
                 </div>
                 <div class="row mt-2">
@@ -90,13 +90,13 @@
                     <div class="col-md-6">
                         <label class="modallabel col-md-6" style="padding:0px;"><span
                                 class="mm">အရေအတွက်</span><span class="en">Quantity</span></label>
-                        <input id="rawQty" class="form-control qty1" name="qty1" required min="0"
+                        <input type="number" id="rawQty" class="form-control qty1" name="qty1" required min="0"
                             step="any" >
                     </div>
                     <div class="col-md-6">
                         <label class="modallabel col-md-6" style="padding:0px;"><span
                                 class="mm">စုစုပေါင်း</span><span class="en">Total Price</span></label>
-                        <input class="form-control totalPrice1" name="totalPrice1" disabled>
+                        <input type="number" class="form-control totalPrice1" name="totalPrice1" disabled>
                     </div>
                 </div>
                 <div class="row mt-2">
@@ -142,7 +142,7 @@
                         <label class="modallabel" style="padding:0px;"><span
                                 class="mm">တင်သွင်းပြီးအရေအတွက်</span><span class="en">Imported
                                 Quantity</span></label>
-                        <input id="rawImportQty" class="form-control importQty1" name="importQty" required
+                        <input type="number" id="rawImportQty" class="form-control importQty1" name="importQty" required
                             min="0" step="any" >
                         <small class="text-danger d-none qtyAlert">တင်သွင်းပြီးအရေအတွက်သည် ခွင့်ပြုထားသည့် အရေအတွက်ထက်
                             ကျော်လွန်၍မရပါ။</small>
@@ -151,14 +151,14 @@
                         <label class="modallabel" style="padding:0px;"><span
                                 class="mm">တစ်ခုချင်းတန်ဖိုး</span><span class="en">Imported
                                 Price</span></label>
-                        <input class="form-control importPrice1" name="importPrice" required min="0"
+                        <input type="number" class="form-control importPrice1" name="importPrice" required min="0"
                             step="any">
                     </div>
                     <div class="col-md-4">
                         <label class="modallabel" style="padding:0px;"><span
                                 class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Imported
                                 Amount</span></label>
-                        <input type="number" class="form-control importAmt1" name="importAmt" required
+                        <input type="number" type="number" class="form-control importAmt1" name="importAmt" required
                             min="0" step="any" readonly>
                     </div>
                 </div>

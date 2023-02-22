@@ -588,25 +588,25 @@
         var country = @json($countries);
     </script>
     <script>
-        $('#mImportQty, #mQty').change(checkImportQty);
+        $('#mImportQty, #mQty').on('input', checkImportQty);
 
         function checkImportQty() {
             if (parseFloat($('#mImportQty').val()) > parseFloat($('#mQty').val())) {
-                $('.btnSave').attr('disabled', 'disabled');
+                $('.btnSave, .btnUpdate').attr('disabled', 'disabled');
                 $('.qtyAlert').removeClass('d-none');
             } else {
-                $('.btnSave').removeAttr('disabled');
+                $('.btnSave, .btnUpdate').removeAttr('disabled');
                 $('.qtyAlert').addClass('d-none');
             }
         }
-        $('#rawImportQty, #rawQty').change(checkRawImportQty);
+        $('#rawImportQty, #rawQty').on('input', checkRawImportQty);
 
         function checkRawImportQty() {
             if (parseFloat($('#rawImportQty').val()) > parseFloat($('#rawQty').val())) {
-                $('.btnSave').attr('disabled', 'disabled');
+                $('.btnSaveRaw, .btnUpdateRaw').attr('disabled', 'disabled');
                 $('.qtyAlert').removeClass('d-none');
             } else {
-                $('.btnSave').removeAttr('disabled');
+                $('.btnSaveRaw, .btnUpdateRaw').removeAttr('disabled');
                 $('.qtyAlert').addClass('d-none');
             }
         }
