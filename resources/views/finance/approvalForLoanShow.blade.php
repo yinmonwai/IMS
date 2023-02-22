@@ -88,13 +88,13 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($loanApprovalHistory as $result)
+                                {{-- @foreach ($loanApprovalHistory as $result)
                                     <tr>
                                         <td>{{ $result->LoanOrganization }}</td>
                                         <td>{{ $result->LoanAmount }}</td>
                                         <td>{{ $result->interest }}</td>
                                     </tr>
-                                @endforeach
+                                @endforeach --}}
                             </tbody>
                         </table>
                     </div>
@@ -225,7 +225,7 @@
                 </div>
                 <div class="mx-2 mt-4">
                     <h4 class="mb-4">Attachments</h4>
-                    @foreach ($attaches as $attach)
+                    {{-- @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
                                 <p>{{ $attach->attach_description->name }}</p>
@@ -235,8 +235,8 @@
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
-                    @endforeach
-                    @foreach ($addAttaches as $attach)
+                    @endforeach --}}
+                    {{-- @foreach ($addAttaches as $attach)
                         <div class="row">
                             <div class="col">
                                 <p>{{ $attach->description }}</p>
@@ -246,7 +246,7 @@
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
-                    @endforeach
+                    @endforeach --}}
                 </div>
                 <div class="col-md-6" style="align">
                     @if ($application_head->status_id == 11)

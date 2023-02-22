@@ -68,126 +68,9 @@
                 </div>
                 <div class="">
                     <div class="row ps-3 py-3 bg-light">
-                        @php
-                            $disable="";
-                            $loanOrg="";
-                            $loanAmount="";
-                            $interest="";
-                            $inCashMMK="";
-                            $inCashUSD="";
-                            $inKindMMK="";
-                            $inKindUSD="";
-                            $reason="";
-                            $origialCapital="";
-                            $changeCapital="";
-                            $originalLoan="";
-                            $changeLoan="";
-                            $originalAmount="";
-                            $changeAmount="";
-                            $currencyId="";
-                            $currency_type="";
-                            $checkLoanRemove="";
-                            $checkInvestAmtChange="";
-                            $checked ="";
-                            $loanAmendType="";
-                            $checked1 ="";
-                            $checked0 ="";
-                            $loan_type ="";
-                            $investChangeCheck1="";
-                            $investChangeCheck0="";
-                            $loanChange="";
-                            $loanRemove="";
-                            $loan_organization="";
-
-                        @endphp
-                        @if ($status == 0)
-                            @php
-                                $disable = "disabled";
-                                $loanOrg = $loan_approval->LoanOrganization;
-                                $loanAmount = $loan_approval->LoanAmount;
-                                $interest = $loan_approval->interest;
-                                $inCashMMK = $loan_approval->inCashMMK;
-                                $inCashUSD = $loan_approval->inCashUSD;
-                                $inKindMMK = $loan_approval->inKindMMK;
-                                $inKindUSD = $loan_approval->inKindUSD;
-                                $reason = $application_head->reason;
-                                $origialCapital = $loan_approval->originalCapital;
-                                $changeCapital = $loan_approval->changeCapital;
-                                $originalLoan = $loan_approval->originalLoan;
-                                $changeLoan = $loan_approval->changeLoan;
-                                $originalAmount = $loan_approval->originalAmount;
-                                $changeAmount = $loan_approval->changeAmount;
-                                $currencyId = $loan_approval->currency_id;
-                                $checkLoanRemove = $loan_approval->check_loan_remove;
-                                $checkInvestAmtChange = $loan_approval->check_invest_amt_change;
-                                $loanAmendType = $loan_approval->loanAmendType;
-
-
-                            @endphp
-                            {{-- loanRadio: loanApproval/loanChanges check --}}
-                            @if ($loanAmendType == "1")
-                                @php
-                                    $checked1 = "checked";
-                                @endphp
-                                @foreach ($loanType as $result)
-                                    @if ($result->id == $loan_approval->loanType_id)
-                                        @php
-                                            $loan_type = $result->name;
-                                        @endphp
-                                    @endif
-                                @endforeach
-                            @elseif ($loanAmendType == "0")
-                                @php
-                                    $checked0 = "checked";
-                                @endphp
-                            @endif
-
-                            {{--investChange Yes /No check --}}
-                            @if ($checkInvestAmtChange == 1)
-                                @php
-                                    $investChangeCheck1 = "checked";
-                                @endphp
-                            @elseif ($checkInvestAmtChange == 0)
-                                @php
-                                    $investChangeCheck0 = "checked";
-                                @endphp
-                            @endif
-
-                            @if ($currencyId !=null)
-                                @foreach ($currency as $result)
-                                    @if ($result->id == $currencyId)
-                                        @php
-                                            $currency_type = $result->type;
-                                        @endphp
-                                    @endif
-                                @endforeach
-                            @endif
-
-                            {{-- loan changes? / remove? --}}
-                            @if ($checkLoanRemove == 0)
-                                @php
-                                    $loanChange="checked";
-                                @endphp
-                            @elseif ($checkLoanRemove == 1)
-                                @php
-                                    $loanRemove = "checked";
-                                @endphp
-                            @endif
-
-                            @foreach ($loan as $result)
-                                @if ($loan_approval->loan_info_id == $result->id)
-                                @php
-                                    $loan_organization =$result->LoanOrganization;
-                                @endphp
-                                @endif
-                            @endforeach
-
-                        @endif
-                        <input type="hidden" value="{{ $status }}" id="status" disabled>
-                        <input type="hidden" value="{{ $loanAmendType }}" id="loanAmendType" disabled>
 
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="loanRadio" id="loanApproval" {{ $disable }} {{ $checked1 }}
+                            <input class="form-check-input" type="radio" name="loanRadio" id="loanApproval"
                                 value="1">
                             <label class="form-check-label" for="loanApproval">
                                 <span class="mm">ချေးငွေလျှောက်ထားမည်လား</span>
@@ -195,30 +78,26 @@
                             </label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="loanRadio" id="loanChanges" value="0" {{ $disable }} {{ $checked0 }}>
+                            <input class="form-check-input" type="radio" name="loanRadio" id="loanChanges" value="0">
                             <label class="form-check-label" for="loanChanges">
                                 <span class="mm">ချေးငွေပြင်ဆင်မည်လား</span>
                                 <span class="en">Fix a loan?</span>
                             </label>
                         </div>
                     </div>
-                    {{-- <div>{{ $loan_approval }}</div> --}}
                     <div class="container">
                         <div class="loanApproval d-none">
                             <div class="row mt-2">
                                 <div class="col-md-6">
                                     <label> <span class="en">Name of lender</span> <span
                                             class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span></label>
-                                    <input type="text" class="form-control orgname" name="orgName" {{ $disable }} value="{{ $loanOrg }}" />
+                                    <input type="text" class="form-control orgname" name="orgName" />
                                 </div>
                                 <div class="col-md-6 ">
                                     <label> <span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
                                             Type</span></label>
-                                    <select name="loanType" class="form-control lonetype" {{ $disable }}>
+                                    <select name="loanType" class="form-control lonetype">
                                         <option value="">Select</option>
-                                        @if ($status=="0")
-                                            <option value="" selected>{{ $loan_type }}</option>
-                                        @endif
                                         @foreach ($loanType as $result)
                                             <option value="{{ $result->id }}">{{ $result->name }}</option>
                                         @endforeach
@@ -230,72 +109,62 @@
                                 <div class="col-md-6">
                                     <label> <span class="mm">ချေးငွေပမာဏ(In USD)</span> <span class="en">Foreign
                                             loan principal(amount in USD)</span></label>
-                                    <input type="number" class="form-control foreignloan" min="0" step="0.01" name="amount" {{ $disable }} value="{{ $loanAmount }}" />
+                                    <input type="number" class="form-control foreignloan" min="0" step="0.01" name="amount"/>
                                 </div>
                                 <div class="col-md-6">
                                     <label><span class="en">Interest rate per annum </span> <span
                                             class="mm">အတိုးနှုန်း</span></label>
-                                    <input type="number" class="form-control interestrate" min="0" step="0.01" name="rate" {{ $disable }} value="{{ $interest }}" />
+                                    <input type="number" class="form-control interestrate" min="0" step="0.01" name="rate"/>
                                 </div>
                             </div>
                         </div>
-                        <div class="loanChanges @if ($checked0 != "checked")
-                            d-none
-                        @endif">
+                        <div class="loanChanges d-none">
                             <div class="row mt-2">
                                 <div class="col-md-12">
                                     <label><span class="mm"> ချေးငွေပြင်ဆင်မည့်အဖွဲ့အစည်းကိုရွေးချယ်ပါ </span><span
                                             class="en">Select Organization for loan changes</span></label>
-                                    <select class="form-control changeLoanOrg " name="changeLoanOrg" {{ $disable }}>
+                                    <select class="form-control changeLoanOrg " name="changeLoanOrg">
                                         <option value="">Select</option>
-                                        @if ($status == 0)
-                                            <option id="loan_changes" value="loanChanges" selected>{{ $loan_organization }}</option>
-                                        @else
                                             @foreach ($loan as $result)
                                                 <option value="{{ $result->id }}">{{ $result->LoanOrganization }}</option>
                                             @endforeach
-                                        @endif
                                     </select>
                                 </div>
                             </div>
-                            {{-- <div>{{ $loan }}</div> --}}
-
                             <div class="changeLoanInfo d-none">
                                 <div class="mt-3">
                                     <label for="">
                                         <span class="mm">ရွေးချယ်ထားသောအဖွဲ့အစည်းထံမှချေးငွေယူခြင်းကို</span>
                                         <span class="en">Obtaining a loan from a selected institution</span>
                                     </label>
-                                    <input type="radio" id="changeLoan" name="loanChanges" value="0" class="ms-3" {{ $loanChange }} {{ $disable }}
+                                    <input type="radio" id="changeLoan" name="loanChanges" value="0" class="ms-3"
                                         style="width: 15px; height:15px;">
                                     <label for="changeLoan" style="margin-right: 20px;"><span class="en"> Changes
                                             ?</span><span class="mm">ပြင်ဆင်မည်လား?</span></label>
-                                    <input type="radio" id="removeLoan" name="loanChanges" value="1" {{ $loanRemove }} {{ $disable }}
+                                    <input type="radio" id="removeLoan" name="loanChanges" value="1"
                                         style="width: 15px; height:15px;">
                                     <label for="removeLoan" style="margin-right: 20px;"><span class="en"> Remove
                                             ?</span><span class="mm">ပယ်ဖျက်မည်လား?</span></label>
                                 </div>
-                                <div class="changeLoan @if ($checkLoanRemove !=0)
-                                    d-none
-                                @endif">
+                                <div class="changeLoan d-none">
                                     <div class="row mt-3">
 
                                         <div class="col-md-12">
                                             <label> <span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span><span class="en">Name of Lender</span></label>
-                                            <input type="text" class="form-control changeOrg" name="changeOrg" value="{{ $loanOrg }}" {{ $disable }} />
+                                            <input type="text" class="form-control changeOrg" name="changeOrg"/>
                                         </div>
                                     </div>
                                     <div class="row mt-3">
                                         <div class="col-md-6">
                                             <label> <span class="mm">ချေးငွေပမာဏ(In USD)</span> <span
                                                     class="en">Foreign loan principal(amount in USD)</span></label>
-                                            <input type="number" class="form-control" step="any" id="changeAmount" value="{{ $loanAmount }}" {{ $disable }}
+                                            <input type="number" class="form-control" step="any" id="changeAmount"
                                                 name="changeAmount" />
                                         </div>
                                         <div class="col-md-6">
                                             <label><span class="en">Interest rate per annum </span> <span
                                                     class="mm">အတိုးနှုန်း</span></label>
-                                            <input type="number" class="form-control" step="any"id="changeRate" value="{{ $interest }}" {{ $disable }}
+                                            <input type="number" class="form-control" step="any"id="changeRate"
                                                 name="changeRate" />
                                         </div>
                                     </div>
@@ -319,12 +188,12 @@
                                         class="mm">ယခုရင်းနှီးမြှုပ်နှံထားသည့်ပမာဏ</span></b></label>
                             <div class="col-md-6 mt-2">
                                 <label><span class="en"> In Cash (MMK)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(MMK)</span> </label>
-                                <input class="form-control mt-2" type="number" min="0" name="inCashMMK" step="0.01" {{ $disable }} value="{{ $inCashMMK }}"
+                                <input class="form-control mt-2" type="number" min="0" name="inCashMMK" step="0.01"
                                     required />
                             </div>
                             <div class="col-md-6 mt-2">
                                 <label><span class="en"> In Cash (USD)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(USD)</span> </label>
-                                <input class="form-control mt-2" type="number" min="0" name="inCashUSD" step="0.01" {{ $disable }} value="{{ $inCashUSD }}"
+                                <input class="form-control mt-2" type="number" min="0" name="inCashUSD" step="0.01"
                                     required />
                             </div>
                         </div>
@@ -332,13 +201,13 @@
                             <div class="col-md-6 mt-2">
                                 <label> <span class="en"> In Kind(MMK)</span><span
                                         class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှုပမာဏ(MMK)</span></label>
-                                <input class="form-control mt-2" type="number" min="0" name="inKindMMK" step="0.01" {{ $disable }} value="{{ $inKindMMK }}"
+                                <input class="form-control mt-2" type="number" min="0" name="inKindMMK" step="0.01"
                                     required />
                             </div>
                             <div class="col-md-6 mt-2">
                                 <label> <span class="en"> In Kind(USD)</span><span
                                         class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှုပမာဏ(USD)</span></label>
-                                <input class="form-control mt-2" type="number" min="0" name="inKindUSD" step="0.01" {{ $disable }} value="{{ $inKindUSD }}"
+                                <input class="form-control mt-2" type="number" min="0" name="inKindUSD" step="0.01"
                                     required />
                             </div>
                         </div>
@@ -346,7 +215,7 @@
                             <div class="col-md-12">
                                 <label> <span class="en">Reason</span><span
                                         class="mm">အကြောင်းအရာ</span></label>
-                                <textarea name="amendReason" cols="30" rows="3" class="form-control" {{ $disable }}>{{ $reason }}</textarea>
+                                <textarea name="amendReason" cols="30" rows="3" class="form-control"></textarea>
                             </div>
                         </div>
                         <div class="row mt-4">
@@ -359,24 +228,20 @@
                                                 မတည်ငွေရင်းပမာဏပြောင်းလဲပါသလား? </b></span></p>
                                     <div class="form-check ms-2">
                                         <input class="form-check-input" type="radio" name="investChanges"
-                                            id="investChange" value="1" {{ $investChangeCheck1 }} {{ $disable }}>
+                                            id="investChange" value="1">
                                         <label class="form-check-label" for="flexRadioDefault1">
                                             Yes
                                         </label>
                                     </div>
                                     <div class="form-check ms-2">
                                         <input class="form-check-input" type="radio" name="investChanges"
-                                            id="investChangeNo" value="0" {{ $investChangeCheck0 }} {{ $disable }}>
+                                            id="investChangeNo" value="0">
                                         <label class="form-check-label" for="flexRadioDefault2">
                                             No
                                         </label>
                                     </div>
                                 </div>
-                                <input type="hidden" value="{{ $checkInvestAmtChange }}" id="check_inv_imt_change" disabled>
-
-                                <div class="investTable @if ($checkInvestAmtChange !=1)
-                                d-none
-                                @endif">
+                                <div class="investTable d-none">
                                     <label for=""><b>
                                             {{-- <span class="en"> Current Invested Amount</span> --}}
                                             <span class="">ချေးငွေပြောင်းလဲခြင်းကြောင့်
@@ -394,16 +259,13 @@
                                         <tbody>
                                             <tr>
                                                 <td>မူလမတည်ငွေ</td>
-                                                <td><input type="number" name="originalCapital" id="" min="0" {{ $disable }} value="{{ $origialCapital }}"
+                                                <td><input type="number" name="originalCapital" id="" min="0"
                                                         class="form-control originalInvestAmt" step="0.01"></td>
-                                                <td><input type="number" name="changeCapital" id="" min="0" {{ $disable }} value="{{ $changeCapital }}"
+                                                <td><input type="number" name="changeCapital" id="" min="0"
                                                         class="form-control changeInvestAmt" step="0.01"></td>
                                                 <td>
-                                                    <select name="currency" id="" class="form-control currency" {{ $disable }}>
+                                                    <select name="currency" id="" class="form-control currency">
                                                         <option value="">Select</option>
-                                                        @if ($status == 0)
-                                                            <option selected>{{ $currency_type }}</option>
-                                                        @endif
                                                         @foreach ($currency as $result)
                                                             <option value="{{ $result->id }}">{{ $result->type }}
                                                             </option>
@@ -413,17 +275,14 @@
                                             </tr>
                                             <tr>
                                                 <td>ချေးငွေ</td>
-                                                <td><input type="number" name="originalLoan" id="" min="0" {{ $disable }} value="{{ $originalLoan }}"
+                                                <td><input type="number" name="originalLoan" id="" min="0"
                                                         class="form-control originalInvestAmt" step="0.01"></td>
-                                                <td><input type="number" name="changeLoan" id="" min="0" {{ $disable }} value="{{ $changeLoan }}"
+                                                <td><input type="number" name="changeLoan" id="" min="0"
                                                         class="form-control changeInvestAmt" step="0.01"></td>
                                                 <td>
                                                     <select name="" id="" class="form-control currency1"
                                                         disabled>
                                                         <option value="">Select</option>
-                                                        @if ($status == 0)
-                                                            <option selected>{{ $currency_type }}</option>
-                                                        @endif
                                                         @foreach ($currency as $result)
                                                             <option value="{{ $result->id }}">{{ $result->type }}
                                                             </option>
@@ -433,18 +292,15 @@
                                             </tr>
                                             <tr>
                                                 <td>စုစုပေါင်း</td>
-                                                <td><input type="number" name="originalAmount" id="originalAmt" {{ $disable }} value="{{ $originalAmount }}"
+                                                <td><input type="number" name="originalAmount" id="originalAmt"
                                                         class="form-control" step="any" readonly></td>
-                                                <td><input type="number" name="changeTotalInvestAmt" {{ $disable }} value="{{ $changeAmount }}"
+                                                <td><input type="number" name="changeTotalInvestAmt"
                                                         id="changeTotalInvestAmt" class="form-control" step="any"
                                                         readonly></td>
                                                 <td>
                                                     <select name="" id="" class="form-control currency1"
                                                         disabled>
                                                         <option value="">Select</option>
-                                                        @if ($status == 0)
-                                                            <option selected>{{ $currency_type }}</option>
-                                                        @endif
                                                         @foreach ($currency as $result)
                                                             <option value="{{ $result->id }}">{{ $result->type }}
                                                             </option>
@@ -455,7 +311,6 @@
                                             </tr>
                                         </tbody>
                                     </table>
-                                    @if ($status !=0)
                                     <p><span style="color:red;" class="en"> Note:&nbsp;&nbsp;&nbsp;&nbsp;If yes,
                                             pleasenotify or request approval from MIC to change particulars related to the
                                             investment. You can do this in the Investment Amendment section of the Investor
@@ -467,7 +322,6 @@
                                                 href="{{ route('investmentCapital') }}" target="_blank">Link</a>
                                             ကိုနှိပ်၍မတည်ငွေရင်းပမာဏပြောင်းလဲခြင်းကိုလုပ်ဆောင်နိုင်သည်။ </span>
                                     </p>
-                                    @endif
                                 </div>
 
                             </div>
@@ -478,7 +332,7 @@
                                 <label for=""><span class="en">Cover Letter (describe the specific
                                         reasons)</span> <span class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့်
                                         အကြောင်းအရင်းဖော်ပြချက်)</span> </label>
-                                <input type="file" class="form-control mt-2" name="coverLetter" {{ $disable }}
+                                <input type="file" class="form-control mt-2" name="coverLetter"
                                     accept="application/pdf" required />
                             </div>
 
@@ -486,14 +340,14 @@
                                 <label for=""> <span class="en">Board of Directors' resolution
                                         (Original)</span> <span class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span>
                                 </label>
-                                <input type="file" class="form-control mt-2" name="bod"required {{ $disable }}
+                                <input type="file" class="form-control mt-2" name="bod"required
                                     accept="application/pdf" />
                             </div>
 
                             <div class="col-md-6 mt-2">
                                 <label for=""> <span class="en">Loan agreement </span> <span
                                         class="mm">ချေးငွေသဘောတူညီချက်စာချုပ်မူကြမ်း</span></label>
-                                <input type="file" class="form-control mt-2" name="loanAgreement" {{ $disable }}
+                                <input type="file" class="form-control mt-2" name="loanAgreement"
                                     accept="application/pdf" required />
                                 <small style="color:red;"><span class="en">(attached with the repayment
                                         schedule)</span><span
@@ -502,7 +356,7 @@
                             <div class="col-md-6 mt-2">
                                 <label for=""> <span class="en">Central Bank Of Myanmar Acceptance </span>
                                     <span class="mm">ဗဟိုဘဏ်ခွင့်ပြုချက်</span></label>
-                                <input type="file" class="form-control mt-2" name="centralBankAtt" {{ $disable }}
+                                <input type="file" class="form-control mt-2" name="centralBankAtt"
                                     accept="application/pdf" />
                                 <small style="color:red;"><span class="en">(Acceptance Attach of Central Bank of
                                         Myanmar)</span><span
@@ -511,18 +365,18 @@
                             <div class="col-md-6 mt-2">
                                 <label for=""><span class="en">Investment plan to be attached (Revised)</span>
                                     <span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ(ပြင်ဆင်ချက်)</span> </label>
-                                <input type="file" class="form-control mt-2" name="investPlan" {{ $disable }}
+                                <input type="file" class="form-control mt-2" name="investPlan"
                                     accept="application/pdf" />
                             </div>
                         </div>
                         <div class="mt-3 d-flex justify-content-center">
                             <label> <b> Any Additional Attachments ? </b></label>
                             <div class="ms-3">
-                                <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio" {{ $disable }}>
+                                <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio">
                                 <label for="">Yes</label>
                             </div>
                             <div class="ms-3">
-                                <input name="add-more-attach" onclick="return showHideMoreAttach(false)" {{ $disable }}
+                                <input name="add-more-attach" onclick="return showHideMoreAttach(false)"
                                     id="more-attach-no" type="radio" checked>
                                 <label for="">No</label>
                             </div>
@@ -531,26 +385,22 @@
                             <p class="fs-5">Additional Attachments</p>
                             <div id="more-attach-append-area">
                                 <div class="d-flex px-1 mt-2">
-                                    <input class="form-control" type="file" name="addAttach[]" {{ $disable }}>
-                                    <input placeholder="description" class="form-control ms-2" type="text" {{ $disable }}
+                                    <input class="form-control" type="file" name="addAttach[]">
+                                    <input placeholder="description" class="form-control ms-2" type="text"
                                         name="descAttach[]">
                                 </div>
                             </div>
 
-                            @if ($status!=0)
                             <div class="d-flex justify-content-center mt-3" id="add-more-attachs-btn">
                                 <button type="button" onclick="addMoreAttachment()"
                                     class="btn btn-outline-green btn-sm">+ Add More</button>
                             </div>
-                            @endif
                         </div>
                     </div>
-                    @if ($status !=0)
                     <div class=" d-flex justify-content-end mt-3">
                         <button class="btn btn-green me-2">Submit</button>
                         <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
                     </div>
-                    @endif
                 </div>
             </div>
         </form>
@@ -595,10 +445,7 @@
                 $('.loanChanges').removeClass('d-none');
             }
         });
-
-        if($('#loanAmendType').val()=="1" || $('#status').val() == "1"){
-            $("#loanApproval").click();
-        }
+        $("#loanApproval").click();
 
         if($('#loan_changes').val()=="loanChanges"){
             $(".changeLoanInfo").removeClass('d-none');
@@ -617,11 +464,7 @@
                 $('.investTable').addClass('d-none');
             }
         });
-        if($('#check_inv_imt_change').val()=="0" || $('#status').val() == "1"){
-            $("#investChangeNo").click();
-        }
-
-
+        $("#investChangeNo").click();
 
         $("input[name='loanChanges']").click(function() {
             if ($("#changeLoan").is(":checked")) {
