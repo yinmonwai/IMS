@@ -49,7 +49,6 @@ use App\Models\Region;
 use App\Models\Sector;
 use App\Models\Shareholder;
 use App\Models\ShareTransfer;
-use App\Models\SpecificProduct;
 use App\Models\Subtownship;
 use App\Models\Township;
 use App\Models\User;
@@ -129,9 +128,7 @@ class ProfileController extends Controller
         $foreignCurrency = Currency::find(1);
         $localCurrency = Currency::find(2);
 
-        $additional_license_attaches = $profile->profile_additional_attaches()->where('group', 'license')->get();
-        $additional_contract_attaches = $profile->profile_additional_attaches()->where('group', 'contract')->get();
-        $additional_other_attaches = $profile->profile_additional_attaches()->where('group', 'other')->get();
+        $more_attaches = $profile->profile_additional_attaches()->get()->groupBy('group');
 
         $work_permit_durations = WorkPermitDuration::all();
         $machine_types = MachineType::all();
@@ -161,9 +158,7 @@ class ProfileController extends Controller
             'currencies',
             'loanType',
             'ownerTypes',
-            'additional_license_attaches',
-            'additional_contract_attaches',
-            'additional_other_attaches',
+            'more_attaches',
             'work_permit_durations',
             'foreignCurrency',
             'localCurrency',
@@ -652,14 +647,23 @@ class ProfileController extends Controller
             }
         }
 
-        $other = [
-            'addLicenseAtt' => 'license',
-            'addContractAtt' => 'contract',
-            'addOtherAtt' => 'other',
-        ];
-
-        foreach ($other as $tag => $name) {
-            $this->saveOtherAttachments($tag, $att, $fileSize, $name, $request, $profile);
+        $groups = ProfileAdditionalAttachment::distinct()->pluck('group');
+        $profile->profile_additional_attaches()
+            ->whereNotIn(
+                'id',
+                $groups->flatMap(fn ($d) => request($d.'_id'))->filter()->toArray()
+            )->delete();
+        foreach ($groups as $group) {
+            $ids = request($group.'_id', []);
+            $descs = request($group.'_desc', []);
+            $files = $request->file($group, []);
+            foreach ($ids as $index => $id) {
+                $file = optional($files)[$index] ? $this->storeAttachments($files[$index]) : null;
+                $profile->profile_additional_attaches()->updateOrCreate(['id' => $id], [
+                    'description' => $descs[$index],
+                    ...($file ? (array) $file : []),
+                ]);
+            }
         }
 
         $request->btnApprove && $this->validateProfile();
@@ -748,10 +752,10 @@ class ProfileController extends Controller
         $path = public_path().'/profile_attach/';
         $name = Str::random(40).'profile_attach'.time().'.'.$attach->getClientOriginalExtension();
         $attach->move($path, $name);
-        $this->attachPath = '/profile_attach/'.$name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
-        // dd($this);
-        return $this;
+        $attachPath = '/profile_attach/'.$name;
+        $fileSize = number_format(File::size(public_path($attachPath)) / 1048576, 3).' MB';
+
+        return (object) compact('attachPath', 'fileSize');
     }
 
     public function createAttach($path, $filesize, $desc_id, $profile_id)

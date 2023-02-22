@@ -67,208 +67,41 @@
             </fieldset>
         </div>
     </div> --}}
-    <div class="{{ $profile->status == 2 ? 'd-none' : '' }} container my-5">
-        {{-- 23 att Start --}}
+    <div class="container my-5">
         <div class="row gap-3 profile-attach">
             @foreach ($files->where('group', 0) as $item)
                 <x-file :item="$item" />
             @endforeach
         </div>
-        {{-- 23 att end --}}
 
-        {{-- License Attachments --}}
-        <div class="attach-section">
-            <h6 class="fw-bold mb-3">
-                <span class="mm">သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊
-                    လိုင်စင်များ</span>
-                <span class="en">Licenses/permit issued by relevant ministries</span>
-            </h6>
-            <div>
-                <button id="dynamic-attach-add-more-btn" type="button" class="btn btn-outline-green"
-                    onclick="addDynamicAttach('license-dynamic-attach-area', 'license')">
-                    + Add More
-                </button>
-            </div>
-            <div id="license-dynamic-attach-area" class="profile-attach">
-            </div>
-        </div>
+        <x-additional-attachments class="mt-5" name="license" :items="$more_attaches->pull('license')">
+            <span class="mm">သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ</span>
+            <span class="en">Licenses/permit issued by relevant ministries</span>
+        </x-additional-attachments>
 
-        {{-- Contract Attachments --}}
-        <div class="attach-section">
+
+        <div class="mt-5">
             <h6 class="fw-bold mb-3">
                 <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ စာချုပ်များ</span>
                 <span class="en">Agreements concerning with Investment Project</span>
             </h6>
-            {{-- att 5 start --}}
             <div class="row gap-3 profile-attach">
                 @foreach ($files->where('group', 1) as $item)
                     <x-file :item="$item" />
                 @endforeach
             </div>
-            {{-- att 5 end --}}
 
-            <div class="attach-section">
-                <h6 class="fw-bold mb-3">
-                    <span class="mm">အခြားစာချုပ်များ</span>
-                    <span class="en">Other Contracts</span>
-                </h6>
-                <div>
-                    <button id="dynamic-attach-add-more-btn" type="button"
-                        onclick="addDynamicAttach('contract-dynamic-attach-area', 'contract')"
-                        class="btn btn-outline-green">+ Add More</button>
-                </div>
-                <div id="contract-dynamic-attach-area" class="profile-attach">
-                </div>
-            </div>
+            <x-additional-attachments class="mt-5" name="contract" :items="$more_attaches->pull('contract')">
+                <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
+                <span class="en">Other Agreements concerning with Investment Project</span>
+            </x-additional-attachments>
+
         </div>
 
-        {{-- Other Attachments --}}
-        <div class="attach-section">
-            <h6 class="fw-bold mb-3">
-                <span class="mm">အခြားဖိုင်တွဲများ</span>
-                <span class="en">Other Attachments</span>
-            </h6>
-            <div>
-                <button id="dynamic-attach-add-more-btn" type="button"
-                    onclick="addDynamicAttach('other-dynamic-attach-area', 'other')" class="btn btn-outline-green">
-                    + Add More
-                </button>
-            </div>
-            <div id="other-dynamic-attach-area" class="profile-attach"></div>
-        </div>
+
+        <x-additional-attachments class="mt-5" name="other" :items="$more_attaches->pull('other')">
+            <span class="mm">အခြားဖိုင်တွဲများ</span>
+            <span class="en">Other Attachments</span>
+        </x-additional-attachments>
     </div>
-    <hr>
-
-    {{-- Show Uploaded Attachments --}}
-    @if (count($profile->profile_additional_attaches))
-        <div class="additional_attaches">
-            @if (count($additional_license_attaches))
-                <div class="row license mt-4 mb-3">
-                    <p class="fw-bold m-0">
-                        <span class="mm">
-                            သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
-                        </span>
-                        <span class="en">
-                            Licenses/permit issued by relevant ministries
-                        </span>
-                    </p>
-                    @foreach ($additional_license_attaches as $val)
-                        <div class="col-6 mb-2">
-                            <div class="row mt-3">
-                                <div class="col-md-9">
-                                    <label for="">
-                                        <span>
-                                            {{ $val->description }}
-                                        </span>
-                                    </label>
-                                </div>
-                                <div class="col-md-3">
-                                    <a href="{{ asset('public/' . $val->file_path) }}" target="__blank"
-                                        class="btn btn-primary">View</a>
-                                    <a class="btn btn-danger @if ($profile->status == 2) d-none @endif"
-                                        href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
-            @if (count($additional_contract_attaches))
-                <div class="row contract mt-4 mb-3">
-                    <p class="fw-bold m-0">
-                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
-                        <span class="en">Other Agreements concerning with Investment
-                            Project</span>
-                    </p>
-                    @foreach ($additional_contract_attaches as $val)
-                        @if ($val->group == 'contract')
-                            <div class="col-6 my-2">
-                                <div class="row mt-3">
-                                    <div class="col-md-9">
-                                        <label for="">
-                                            <span>
-                                                {{ $val->description }}
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <a href="{{ asset('public/' . $val->file_path) }}" target="__blank"
-                                            class="btn btn-primary">View</a>
-                                        <a class="btn btn-danger @if ($profile->status == 2) d-none @endif"
-                                            href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                    @endforeach
-                </div>
-            @endif
-            @if (count($additional_other_attaches))
-                <div class="row other mt-4 mb-3">
-                    <p class="fw-bold m-0">
-                        <span class="mm">အခြားဖိုင်တွဲများ</span>
-                        <span class="en">Other Attachments</span>
-                    </p>
-                    @foreach ($additional_other_attaches as $val)
-                        @if ($val->group == 'other')
-                            <div class="col-6 my-2">
-                                <div class="row mt-3">
-                                    <div class="col-md-9">
-                                        <label for="">
-                                            <span>
-                                                {{ $val->description }}
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <a href="{{ asset('public/' . $val->file_path) }}" target="__blank"
-                                            class="btn btn-primary">View</a>
-                                        <a class="btn btn-danger @if ($profile->status == 2) d-none @endif"
-                                            href="{{ route('deleteProfileAtt', $val->id) }}">Delete</a>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
-                    @endforeach
-                </div>
-            @endif
-        </div>
-    @endif
-    <br>
 </div>
-<script>
-    /**
-     * Dynamic Add More Attachments Feature (button)
-     */
-    var i = 0;
-    const dynamicAttachAddMoreBtn = document.getElementById("dynamic-attach-add-more-btn");
-
-    function addDynamicAttach(area, prefix) {
-        const dynamicAttachArea = document.getElementById(area);
-        const upperPrefix = prefix.charAt(0).toUpperCase() + prefix.slice(1);
-        console.log(upperPrefix)
-
-        dynamicAttachArea.insertAdjacentHTML("beforeend",
-            `
-            <div class="row my-3" id='${prefix}-dynamic-attach-input-${i}'>
-                <div class="col-md-5">
-                    <input class="form-control" placeholder="Description" name="add${upperPrefix}Att[][desc]">
-                </div>
-                <div class="col-md-5">
-                    <input type="file" class="form-control" accept="application/pdf" name="add${upperPrefix}Att[][attach]" />
-                </div>
-                <div class="col-md-2">
-                    <button type='button' onclick="deleteDyanmicAttach('${area}', '${prefix}-dynamic-attach-input-${i}')" class="btn btn-danger">Delete</button>
-                </div>
-            </div>
-            `);
-
-        i++;
-        // dynamicAttachAddMoreBtn.scrollIntoView();
-    }
-
-    function deleteDyanmicAttach(area, id) {
-        const dynamicAttachArea = document.getElementById(area);
-        dynamicAttachArea.removeChild(document.getElementById(id));
-    }
-</script>

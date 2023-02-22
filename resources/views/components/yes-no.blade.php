@@ -26,7 +26,7 @@
 </div>
 @isset($script)
     {{ $script }}
-@else
+@elseif(!$profile->freezed)
     <script type="module">
         const target_yes = @json($attributes['data-yes-target'] ?? $attributes['data-target'] ?? $name);
         const target_no = @json($attributes['data-no-target']);

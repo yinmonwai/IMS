@@ -175,6 +175,6 @@ class Profile extends Model
 
     public function getFreezedAttribute()
     {
-        return $this->status === 2;
+        return auth('admin')->check() || $this->status === 2;
     }
 }

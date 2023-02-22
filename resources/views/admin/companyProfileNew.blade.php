@@ -229,55 +229,56 @@
                 </div>
 
                 <div class="row mt-3">
-                    <div class="col-6">
-                        <fieldset class="form-group">
-                            <label class="text-danger"><span class="mm">*စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိ့ပါသလား? </span><span class="en">Commercial Date </span></label>
-                            <label><input type="radio" disabled class="form-check-input ml-3" name="commercialChecked" value="1" {{ $profile->commercialChecked == '1'? 'checked':'' }}><span class="text-dark"> Yes</span></label>
-                            <label><input type="radio" disabled class="form-check-input" name="commercialChecked" value="2" {{ $profile->commercialChecked == '2' ? 'checked' : '' }}><span class="text-dark"> No</span></label>
-                            @if ($profile->commercialChecked == '1')
-                            <div class="row mt-2" id="commercialDT">
-                                <div class="col-4">
-                                    <label>စီးပွားဖြစ်စတင်သည့်ရက်စွဲ :</label>
-                                </div>
-                                <div class="col-8">
-                                    <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
-                                        name="comCommercialdate" disabled>
-                                </div>
-                            </div>
-                            @endif
-                            @if ($profile->commercialChecked == '2')
-                            <div class="row mt-2" id="commercialDT2">
-                                <div class="col-5">
-                                    <label>စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ :</label>
-                                </div>
-                                <div class="col-7">
-                                    <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
-                                        name="CommercialDatePre" disabled>
-                                </div>
-                            </div>
-                            @endif
-                        </fieldset>
+                    <x-yes-no class="col-12" name="commenced" :yes="$profile->commercialChecked === 1" data-yes-target="commencement_date_yes"
+                        :no="$profile->commercialChecked === 0" data-no-target="commencement_date_no">
+                        <x-slot name="title">
+                            <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား? *</span>
+                            <span class="en">Commercial Date </span>
+                        </x-slot>
+                    </x-yes-no>
+                </div>
+                <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)]) id="commencement_date_yes">
+                    <div class="col">
+                        <label class="form-label">
+                            <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span>
+                            <span class="en">Commercial Date</span>
+                        </label>
+                        <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
+                            name="comCommercialdate" @disabled($profile->freezed)>
                     </div>
+                    <x-file class="col" :item="$files->pull('commencement_date_attach')" />
+                </div>
+                <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)]) id="commencement_date_no">
                     <div class="col-6">
-                        <fieldset class="form-group">
-                            <label>ကုမ္ပဏီအမျိုးအစား</label>
-                            <select name="comType" class="form-control" disabled>
-                                <option value="">Select</option>
-                                @foreach ($companyType as $result)
-                                    <option value="{{ $result->id }}"
-                                        {{ $result->id == $profile->companyType_id ? 'selected' : '' }}>{{ $result->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </fieldset>
+                        <label class="form-label">
+                            <span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ</span>
+                            <span class="en">Expected Commercial Date</span>
+                        </label>
+                        <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
+                            name="CommercialDatePre" @disabled($profile->freezed)>
                     </div>
                 </div>
 
                 <div class="row mt-3">
-                    <div class="col-4">
+                    <div class="col-6">
                         <fieldset class="form-group">
-                            <label>ကုမ္ပဏီအခြေအနေ</label>
-                            <select name="comStatus" class="form-control" disabled>
+                            <label><span class="mm">ကုမ္ပဏီအမျိုးအစား</span><span class="en">Company
+                                    Type</span></label>
+                            <select name="comType" class="form-control" @disabled($profile->freezed)>
+                                <option value="">Select</option>
+                                @foreach ($companyType as $result)
+                                    <option value="{{ $result->id }}"
+                                        {{ $result->id == $profile->companyType_id ? 'selected' : '' }}>
+                                        {{ $result->name }}</option>
+                                @endforeach
+                            </select>
+                        </fieldset>
+                    </div>
+                    <div class="col-2">
+                        <fieldset class="form-group">
+                            <label><span class="mm">ကုမ္ပဏီအခြေအနေ</span><span class="en">Company
+                                    Status</span></label>
+                            <select name="comStatus" class="form-control" @disabled($profile->freezed)>
                                 <option value="">Select</option>
                                 @foreach ($companyStatus as $result)
                                     <option value="{{ $result->id }}"
@@ -287,23 +288,30 @@
                             </select>
                         </fieldset>
                     </div>
-
-                    <div class="col-4">
+                    <div class="col-2">
                         <fieldset class="form-group">
-                            <label>နိုင်ငံခြားကုမ္ပဏီ</label>
-                            <select name="comForeign" class="form-control" disabled>
-                                <option value="No" {{ 'No' == $profile->ForeginCompany ? 'selected' : '' }}>No</option>
+                            <label><span class="mm">နိုင်ငံခြားကုမ္ပဏီ</span><span class="en">Foregin
+                                    Company</span></label>
+                            <select name="comForeign" class="form-control" @disabled($profile->freezed)>
+                                <option value="No" {{ 'No' == $profile->ForeginCompany ? 'selected' : '' }}>No
+                                </option>
                                 <option value="Yes" {{ 'Yes' == $profile->ForeginCompany ? 'selected' : '' }}>Yes
                                 </option>
+
                             </select>
                         </fieldset>
                     </div>
-                    <div class="col-4">
+                    <div class="col-2">
                         <fieldset class="form-group">
-                            <label>Small Company</label>
-                            <select name="comSmall" class="form-control" disabled>
-                                <option value="No" {{ 'No' == $profile->SmallCompany ? 'selected' : '' }}>No</option>
-                                <option value="Yes" {{ 'Yes' == $profile->SmallCompany ? 'selected' : '' }}>Yes</option>
+                            <label>
+                                <span class="mm">အသေးစား ကုမ္ပဏီ</span>
+                                <span class="en">Small Company</span>
+                            </label>
+                            <select name="comSmall" class="form-control" @disabled($profile->freezed)>
+                                <option value="No" {{ 'No' == $profile->SmallCompany ? 'selected' : '' }}>No
+                                </option>
+                                <option value="Yes" {{ 'Yes' == $profile->SmallCompany ? 'selected' : '' }}>Yes
+                                </option>
                             </select>
                         </fieldset>
                     </div>
@@ -817,13 +825,13 @@
                                 <div class="form-check form-check-inline">
                                     <input id="ultimateYes" class="form-check-input" type="radio" name="ultimateRadio" value="1" disabled
                                         {{ $profile->ultimate_organization_type != 0 || $profile->ultimate_organization_type == null ? 'checked' : '' }}
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        @disabled($profile->freezed)>
                                     <label class="form-check-label" for="ultimateYes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline">
                                     <input id="ultimateNo" class="form-check-input" type="radio" name="ultimateRadio" value="0" disabled
                                         {{ $profile->ultimate_organization_type == 0 ? 'checked' : '' }}
-                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        @disabled($profile->freezed)>
                                     <label class="form-check-label" for="ultimateNo">No</label>
                                 </div>
                                 <div class="ultimateInfo {{ $profile->ultimate_organization_type == 0 ? 'd-none' : '' }} my-3">
@@ -835,7 +843,7 @@
                                                     <span class="en">Organization Type</span>
                                                 </label>
                                                 <select disabled class="form-control ultimateType" name="ultimateType"
-                                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                    @disabled($profile->freezed)>
                                                     <option value="Company"
                                                         {{ $profile->ultimate_organization_type == 'Company' ? 'selected' : '' }}>
                                                         Company
@@ -858,7 +866,7 @@
                                                     </label>
                                                     <input disabled id="ultimateCompanyName" class="form-control" name="ultimateCompanyName"
                                                         value="{{ $profile->ultimate_company_name }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -869,7 +877,7 @@
                                                     </label>
                                                     <input disabled id="ultimateRegistrationNo" class="form-control" name="ultimateRegistrationNo"
                                                         value="{{ $profile->ultimate_company_registration_no }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -881,7 +889,7 @@
                                                     <input disabled id="ultimateCompanyRegistrationDate" type="date" class="form-control"
                                                         name="ultimate_company_registration_date"
                                                         value="{{ $profile->ultimate_company_registration_date }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -892,7 +900,7 @@
                                                     </label>
                                                     <select disabled name="ultimateCountry"
                                                         class="form-control ultimate_company_country ultimateCountry search"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                         <option value="">Select</option>
                                                         @foreach ($countries as $result)
                                                             <option value="{{ $result->id }}"
@@ -911,7 +919,7 @@
                                                     </label>
                                                     <input disabled id="ultimateCompanyPhone" class="form-control" name="ultimate_company_phone"
                                                         value="{{ $profile->ultimate_company_phone }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -922,7 +930,7 @@
                                                     </label>
                                                     <input disabled id="ultimateCompanyFax" class="form-control" name="ultimate_company_fax"
                                                         value="{{ $profile->ultimate_company_fax }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -933,7 +941,7 @@
                                                     </label>
                                                     <input disabled id="ultimateCompanyEmail" class="form-control" name="ultimate_company_email"
                                                         value="{{ $profile->ultimate_company_email }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                         </div>
@@ -948,7 +956,7 @@
                                                     </label>
                                                     <input disabled id="ultimateGovName" class="form-control" name="ultimateGovName"
                                                         value="{{ $profile->ultimate_gov_name }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-6 mt-3">
@@ -959,7 +967,7 @@
                                                     </label>
                                                     <input disabled id="ultimateMinistryName" class="form-control" name="ultimate_gov_ministry_name"
                                                         value="{{ $profile->ultimate_gov_ministry_name }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -970,7 +978,7 @@
                                                     </label>
                                                     <input disabled id="ultimateGovPhone" class="form-control" name="ultimate_gov_phone"
                                                         value="{{ $profile->ultimate_gov_phone }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -981,7 +989,7 @@
                                                     </label>
                                                     <input disabled id="ultimateGovFax" class="form-control" name="ultimate_gov_fax"
                                                         value="{{ $profile->ultimate_gov_fax }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                             <div class="col-4 mt-3">
@@ -992,7 +1000,7 @@
                                                     </label>
                                                     <input disabled id="ultimateGovEmail" class="form-control" name="ultimate_gov_email"
                                                         value="{{ $profile->ultimate_gov_email }}"
-                                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                                        @disabled($profile->freezed)>
                                                 </fieldset>
                                             </div>
                                         </div>
@@ -1006,7 +1014,7 @@
                                                 </label>
                                                 <b class="text-danger">*</b>
                                                 <br />
-                                                <textarea disabled class="form-control" name="ultimateAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ultimate_address }}</textarea>
+                                                <textarea disabled class="form-control" name="ultimateAddress" @disabled($profile->freezed)>{{ $profile->ultimate_address }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
@@ -1337,6 +1345,10 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <x-yes-no-file multiple name="investment_extension">
+                                        <span class="en">Have you ever increased Investment Period?</span>
+                                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်းတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
+                                    </x-yes-no-file>
                                 </div>
 
                                 <div class="col-md-12 mt-3">
@@ -1386,6 +1398,10 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <x-yes-no-file multiple name="construction_extension">
+                                        <span class="en">Have you ever increased Construction Period?</span>
+                                        <span class="mm">တည်ဆောက်ရေးကာလတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
+                                    </x-yes-no-file>
                                 </div>
 
                                 <div class="col-md-12 mt-3">
@@ -2069,6 +2085,10 @@
                                     </tbody>
                                 </table>
                             </div>
+                            <div class="row mt-2">
+                                <x-file class="col" :item="$files->pull('investment_plan_attach')" />
+                                <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
+                            </div>
                         </div>
                     </div>
 
@@ -2445,6 +2465,13 @@
                                 </tbody>
                             </table>
                         </div>
+                    </div>
+                    <div class="row mt-2">
+                        <x-file class="col" :item="$files->pull('employment_list_attach')" />
+                    </div>
+                    <div class="row mt-2">
+                        <x-files class="col" :item="$files->pull('appointed_employment_list_attach')" />
+                        <x-files class="col" :item="$files->pull('increased_employment_list_attach')" />
                     </div>
                 </div>
 
@@ -3542,120 +3569,23 @@
                             </div>
                         </div>
                     </div>
+                    <div class="container">
+                        <x-yes-no-file class="mt-3" name="amend_production_list">
+                            <span class="en">Have you ever amended Production List?</span>
+                            <span class="mm">ထုတ်ကုန်စာရင်းအားပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+                        </x-yes-no-file>
+
+                        <div class="row mt-2">
+                            <x-file class="col" :item="$files->pull('production_list_attach')" />
+                        </div>
+
+                        <div class="row mt-2">
+                            <x-file class="col" :item="$files->pull('service_list_attach')" />
+                        </div>
+                    </div>
                 </div>
 
-                <div id="attachment" class="tabcontent">
-                    <div class="container ">
-                        <h3 class="text-center ">ပူးတွဲတင်ပြရမည့်စာရွက်စာတမ်းများ</h3>
-                    </div>
-                    @if (count($profile->profile_attaches))
-                        @foreach ($profile->profile_attaches as $val)
-                            <div class="col-6 my-2">
-                                <div class="row mt-3">
-                                    <div class="col-md-9">
-                                        <label for="">
-                                            <span class="en">{{ $val->profile_attach_description?->name }}</span>
-                                            <span class="mm">{{ $val->profile_attach_description?->nameMM }}</span>
-                                        </label>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <a href="{{ asset($val->FilePath) }}"
-                                            target="_blank" class="btn btn-primary ">View</a>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    @endif
-                    {{-- Show Uploaded Attachments --}}
-                    @if (count($profile->profile_additional_attaches))
-                        <div class="additional_attaches">
-                            @if (count($additional_license_attaches))
-                                <div class="row mt-4 mb-3 license">
-                                    <p class="fw-bold m-0">
-                                        <span class="mm">
-                                            သက်ဆိုင်ရာဝန်ကြီးဌာနများမှ ထုတ်ပေးသည့် ခွင့်ပြုမိန့်များ၊ လိုင်စင်များ
-                                        </span>
-                                        <span class="en">
-                                            Licenses/permit issued by relevant ministries
-                                        </span>
-                                    </p>
-                                    @foreach ($additional_license_attaches as $val)
-                                        <div class="col-6 mb-2">
-                                            <div class="row mt-3">
-                                                <div class="col-md-9">
-                                                    <label for="">
-                                                        <span>
-                                                            {{ $val->description }}
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                                <div class="col-md-3">
-                                                    <a href="{{ asset($val->file_path) }}"
-                                                        target="__blank" class="btn btn-primary">View</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            @endif
-                            @if (count($additional_contract_attaches))
-                                <div class="row mt-4 mb-3 contract">
-                                    <p class="fw-bold m-0">
-                                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာ အခြားစာချုပ်များ</span>
-                                        <span class="en">Other Agreements concerning with Investment Project</span>
-                                    </p>
-                                    @foreach ($additional_contract_attaches as $val)
-                                        @if ($val->group == 'contract')
-                                            <div class="col-6 my-2">
-                                                <div class="row mt-3">
-                                                    <div class="col-md-9">
-                                                        <label for="">
-                                                            <span>
-                                                                {{ $val->description }}
-                                                            </span>
-                                                        </label>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <a href="{{ asset($val->file_path) }}"
-                                                            target="__blank" class="btn btn-primary">View</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                    @endforeach
-                                </div>
-                            @endif
-                            @if (count($additional_other_attaches))
-                                <div class="row mt-4 mb-3 other">
-                                    <p class="fw-bold m-0">
-                                        <span class="mm">အခြားဖိုင်တွဲများ</span>
-                                        <span class="en">Other Attachments</span>
-                                    </p>
-                                    @foreach ($additional_other_attaches as $val)
-                                        @if ($val->group == 'other')
-                                            <div class="col-6 my-2">
-                                                <div class="row mt-3">
-                                                    <div class="col-md-9">
-                                                        <label for="">
-                                                            <span>
-                                                                {{ $val->description }}
-                                                            </span>
-                                                        </label>
-                                                    </div>
-                                                    <div class="col-md-3">
-                                                        <a href="{{ asset($val->file_path) }}"
-                                                            target="__blank" class="btn btn-primary">View</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                    @endforeach
-                                </div>
-                            @endif
-                        </div>
-                    @endif
-                    <br>
-                </div>
+                @include('proposal.attachment-tab')
         </div>
     </div>
 
@@ -3785,6 +3715,43 @@
         </table>
         <br>
         <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Total Value - {{ $machineTotal }} $</span>
+
+        <x-yes-no-file class="mt-3" name="amend_machinery_list">
+            <span class="en">Have you ever amended Machinery List?</span>
+            <span class="mm">စက်ပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+        </x-yes-no-file>
+
+        <x-yes-no-file class="mt-3" name="updated_machinery_list">
+            <span class="en">Have you ever updated Machinery List?</span>
+            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် စက်ပစ္စည်းစာရင်းရှိပါသလား</span>
+        </x-yes-no-file>
+
+        <div class="row mt-2">
+            <x-file class="col" :item="$files->pull('machinery_list_attach')" />
+        </div>
+
+        <div class="row mt-2">
+            <x-file class="col" :item="$files->pull('balance_machinery_list_attach')" />
+        </div>
+
+        <br>
+
+        <x-yes-no-file class="mt-3" name="amend_constrction_list">
+            <span class="en">Have you ever amended Construction Material List?</span>
+            <span class="mm">ဆောက်လုပ်ရေးပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+        </x-yes-no-file>
+
+        <x-yes-no-file class="mt-3" name="updated_construction_list">
+            <span class="en">Have you ever updated Construction Material List?</span>
+            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ဆောက်လုပ်ရေးပစ္စည်းစာရင်းရှိပါသလား</span>
+        </x-yes-no-file>
+
+        <div class="row mt-2">
+            <x-file class="col" :item="$files->pull('construction_list_attach')" />
+        </div>
+        <div class="row mt-2">
+            <x-file class="col" :item="$files->pull('balance_construction_list_attach')" />
+        </div>
     </div>
     {{-- Raw Proposal --}}
     @php $rawTotal = 0; @endphp
@@ -3870,6 +3837,26 @@
 
         <br>
         <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Total Value - {{ $rawTotal }} $</span>
+
+        <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
+            <span class="en">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
+                id="rawTotal"></span> $
+        </span>
+        <!-- Raw Modal -->
+        <x-yes-no-file class="mt-3" name="amend_raw_list">
+            <span class="en">Have you ever amended Raw Material List?</span>
+            <span class="mm">ကုန်ကြမ်းပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+        </x-yes-no-file>
+
+        <x-yes-no-file class="mt-3" name="updated_raw_list">
+            <span class="en">Have you ever updated Raw Material List?</span>
+            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ကုန်ကြမ်းပစ္စည်းစာရင်းရှိပါသလား</span>
+        </x-yes-no-file>
+
+        <div class="row mt-2">
+            <x-file class="col" :item="$files->pull('raw_list_attach')" />
+            <x-file class="col" :item="$files->pull('balance_raw_list_attach')" />
+        </div>
     </div>
 
     <div class="mt-3 d-flex justify-content-left ms-4 mb-4">

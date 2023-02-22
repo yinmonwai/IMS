@@ -111,6 +111,7 @@ use App\Models\ProductAmendHistory;
 use App\Models\ProductSaleRatioHistory;
 use App\Models\Profile;
 use App\Models\ProfileAdditionalAttachment;
+use App\Models\ProfileAttachDescription;
 use App\Models\ProfileRemark;
 use App\Models\ProfileRemarkHistory;
 use App\Models\ProfitTransfer;
@@ -147,6 +148,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -544,6 +546,14 @@ class AdminController extends Controller
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();
         $profile = Profile::find($id);
+
+        View::share([
+            'profile' => $profile,
+            'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
+            'attach' => [$profile, 'attach'],
+            'attaches' => [$profile, 'attaches'],
+        ]);
+
         $transfers = ProfitTransfer::where('user_id', $profile->user_id)->get();
         $transfer = $transfers->count();
         $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
@@ -596,12 +606,8 @@ class AdminController extends Controller
         $yearlyProducts = YearlyProduct::all();
         $appointedEmployee = AppointedLabourOpening::where('profile_id', $profile->id)->where('finish', 'no')->get();
 
-        $additional_license_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-            ->where('group', 'license')->get();
-        $additional_contract_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-            ->where('group', 'contract')->get();
-        $additional_other_attaches = ProfileAdditionalAttachment::where('profile_id', $profile->id)
-            ->where('group', 'other')->get();
+        $more_attaches = $profile->profile_additional_attaches()->get()->groupBy('group');
+
         $product_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_foreign')->orderBy('type')->get();
         $product_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_local')->orderBy('type')->get();
         $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->orderBy('type')->get();
@@ -623,7 +629,7 @@ class AdminController extends Controller
         return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
             'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
             'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
-            'additional_license_attaches', 'additional_contract_attaches', 'additional_other_attaches',
+            'more_attaches',
             'yearlyProducts', 'product_foreign', 'product_local', 'actual_products', 'service_foreign', 'service_local', 'actual_services', 'product_countries', 'service_countries',
             'lands', 'landRents', 'landAreas', 'landTypes', 'zones'));
     }

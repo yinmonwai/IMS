@@ -522,5 +522,9 @@
                 </div>
             @endforeach
         </div>
+        <div class="row gap-2 mt-2">
+            <x-file class="col" :item="$files->pull('land_lease_agreement_attach')" />
+            <x-file class="col" :item="$files->pull('land_evidence_attach')" />
+        </div>
     </div>
 </div>
