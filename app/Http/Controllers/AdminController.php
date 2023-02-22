@@ -92,6 +92,7 @@ use App\Models\LoanApproval;
 use App\Models\LoanApprovalHistory;
 use App\Models\LoanInformation;
 use App\Models\MachineAmendHistory;
+use App\Models\MachineType;
 use App\Models\MicApproveLetter;
 use App\Models\MICInformation;
 use App\Models\Nationality;
@@ -618,6 +619,8 @@ class AdminController extends Controller
         $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
         $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
 
+        $machine_types = MachineType::all();
+
         View::share([
             'profile' => $profile,
             'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
@@ -629,7 +632,7 @@ class AdminController extends Controller
         return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
             'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
             'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
-            'more_attaches',
+            'more_attaches', 'machine_types',
             'yearlyProducts', 'product_foreign', 'product_local', 'actual_products', 'service_foreign', 'service_local', 'actual_services', 'product_countries', 'service_countries',
             'lands', 'landRents', 'landAreas', 'landTypes', 'zones'));
     }

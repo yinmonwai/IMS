@@ -3598,48 +3598,51 @@
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
         <label class="text-secondary">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
             စက်ကိရိယာများစာရင်း</label><br>
-        <table class="table table-bordered hover cell-border data-table text-center" id="myTable1" width="100%">
-            <thead style="vertical-align:middle; text-align:center;">
-                <tr>
-                    <th>#</th>
-                    <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
-                    <th> ရေတွက်ပုံ</th>
-                    <th> အရေအတွက်</th>
-                    <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
-                    <th> စုစုပေါင်းတန်ဖိုး</th>
-                    <th> တင်သွင်းသည့်နိုင်ငံ</th>
-                    <th> စက်ပစ္စည်းအမျိုးအစား</th>
-                    <th>တင်သွင်းပြီးအရေအတွက်</th>
-                    <th> တင်သွင်းပြီးတန်ဖိုး</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php $i = 1; @endphp
-                @foreach ($machineTaxExempts as $val)
-                    {{-- {{ dd($val->machine_type?->name)}} --}}
+        @foreach ($machineTaxExempts->groupBy('machineType_id') as $type => $machines)
+            <h6 class="fs-5 text-center">{{ $machine_types->find($type)->name_mm }}</h6>
+            <table class="machine table table-bordered hover cell-border data-table text-center" width="100%">
+                <thead style="vertical-align:middle; text-align:center;">
                     <tr>
-                        <td>{{ $i++ }}</td>
-                        <td>{{ $val->Description}}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
-                        <td>{{ $val->Unit }}</td>
-                        <td>{{ $val->Qty }}</td>
-                        <td>{{ $val->UnitPrice }} $</td>
-                        <td>{{ $val->TotalPrice }} $</td>
-                        <td><x-countries :val="$val" /></td>
-                        <td>{{$val->machine_type?->name_mm}}</td>
-                        <td>{{ $val->ImportQty }}</td>
-                        <td>{{ $val->ImportAmount }} $</td>
+                        <th>#</th>
+                        <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
+                        <th> ရေတွက်ပုံ</th>
+                        <th> အရေအတွက်</th>
+                        <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
+                        <th> စုစုပေါင်းတန်ဖိုး</th>
+                        <th> တင်သွင်းသည့်နိုင်ငံ</th>
+                        <th> စက်ပစ္စည်းအမျိုးအစား</th>
+                        <th>တင်သွင်းပြီးအရေအတွက်</th>
+                        <th> တင်သွင်းပြီးတန်ဖိုး</th>
                     </tr>
-                    @php	$machineTotal += $val->TotalPrice; @endphp
-                @endforeach
-            </tbody>
+                </thead>
+                <tbody>
+                    @php $i = 1; @endphp
+                    @foreach ($machines as $val)
+                        {{-- {{ dd($val->machine_type?->name)}} --}}
+                        <tr>
+                            <td>{{ $i++ }}</td>
+                            <td>{{ $val->Description}}</td>
+                            {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
+                            <td>{{ $val->Unit }}</td>
+                            <td>{{ $val->Qty }}</td>
+                            <td>{{ $val->UnitPrice }} $</td>
+                            <td>{{ $val->TotalPrice }} $</td>
+                            <td><x-countries :val="$val" /></td>
+                            <td>{{$val->machine_type?->name_mm}}</td>
+                            <td>{{ $val->ImportQty }}</td>
+                            <td>{{ $val->ImportAmount }} $</td>
+                        </tr>
+                        @php	$machineTotal += $val->TotalPrice; @endphp
+                    @endforeach
+                </tbody>
 
-        </table>
+            </table>
+        @endforeach
         <br>
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
         <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </label><br>
 
-        <table class="table table-bordered hover cell-border data-table text-center" id="myTable2" width="100%">
+        <table class="machine table table-bordered hover cell-border data-table text-center" id="myTable2" width="100%">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
                     <th>#</th>
@@ -3677,7 +3680,7 @@
         </table>
         <br>
         <label class="text-secondary"><span class="en">Local Purchase</span>ပြည်တွင်းဝယ်ယူမှု</span></label><br>
-        <table class="table table-bordered hover cell-border data-table text-center" id="myTable3" width="100%">
+        <table class="machine table table-bordered hover cell-border data-table text-center" id="myTable3" width="100%">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
                     <th>#</th>
@@ -3761,7 +3764,7 @@
             အသေးစိတ်စာရင်း</span></label><br>
         <label class="text-secondary"><span class="en">Foreign Purchase</span>ပြည်ပဝယ်ယူမှု</span></label><br>
 
-        <table class="table table-bordered display hover cell-border data-table text-center" id="myRawTable1"
+        <table class="raw table table-bordered display hover cell-border data-table text-center" id="myRawTable1"
             width="100%">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
@@ -3800,7 +3803,7 @@
 
         <br>
         <label class="text-secondary">ပြည်တွင်းဝယ်ယူမှု</label><br>
-        <table class="table table-bordered display hover cell-border data-table text-center" id="myRawTable2"
+        <table class="raw table table-bordered display hover cell-border data-table text-center" id="myRawTable2"
             width="100%">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
@@ -5401,5 +5404,7 @@
             }
         });
     </script>
-    <script></script>
+    <script>
+        $('.raw.table, .machine.table').DataTable()
+    </script>
 @endsection
