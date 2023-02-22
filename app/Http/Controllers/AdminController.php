@@ -546,14 +546,6 @@ class AdminController extends Controller
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();
         $profile = Profile::find($id);
-
-        View::share([
-            'profile' => $profile,
-            'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
-            'attach' => [$profile, 'attach'],
-            'attaches' => [$profile, 'attaches'],
-        ]);
-
         $transfers = ProfitTransfer::where('user_id', $profile->user_id)->get();
         $transfer = $transfers->count();
         $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
@@ -625,6 +617,14 @@ class AdminController extends Controller
         $zones = BusinessZone::all();
         $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
         $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
+
+        View::share([
+            'profile' => $profile,
+            'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
+            'attach' => [$profile, 'attach'],
+            'attaches' => [$profile, 'attaches'],
+            'countries' => $countries,
+        ]);
 
         return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
             'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',

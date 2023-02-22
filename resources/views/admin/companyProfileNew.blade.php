@@ -3625,7 +3625,7 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        <td>{{$val->country?->CountryName}}</td>
+                        <td><x-countries :val="$val" /></td>
                         <td>{{$val->machine_type?->name_mm}}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
@@ -3665,7 +3665,7 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        <td>{{$val->country?->CountryName}}</td>
+                        <td><x-countries :val="$val"/></td>
                         <td>{{$val->machine_type?->name_mm}}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
@@ -3703,7 +3703,7 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        <td>{{$val->country?->CountryName}}</td>
+                        <td><x-countries :val="$val"/></td>
                         <td>{{$val->machine_type?->name_mm}}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
@@ -3788,7 +3788,7 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        <td>CountryName</td>
+                        <td><x-countries :val="$val"/></td>
                         <td>{{ $val->IsTaxExempted == 1 ? 'အခွန်ကင်းလွတ်' : 'အခွန်ပေးဆောင်' }}</td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
@@ -3826,7 +3826,7 @@
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        <td>{{$val->country?->CountryName}}</td>
+                        <td><x-countries :val="$val"/></td>
                         <td>{{ $val->ImportQty }}</td>
                         <td>{{ $val->ImportAmount }} $</td>
                     </tr>
