@@ -647,7 +647,7 @@ class ProfileController extends Controller
             }
         }
 
-        $groups = ProfileAdditionalAttachment::distinct()->pluck('group');
+        $groups = collect(['license', 'other', 'contract']);
         $profile->profile_additional_attaches()
             ->whereNotIn(
                 'id',
@@ -656,13 +656,19 @@ class ProfileController extends Controller
         foreach ($groups as $group) {
             $ids = request($group.'_id', []);
             $descs = request($group.'_desc', []);
-            $files = $request->file($group, []);
-            foreach ($ids as $index => $id) {
-                $file = optional($files)[$index] ? $this->storeAttachments($files[$index]) : null;
-                $profile->profile_additional_attaches()->updateOrCreate(['id' => $id], [
-                    'description' => $descs[$index],
-                    ...($file ? (array) $file : []),
+            foreach ($request->file($group, []) as $index => $file) {
+                $file = $this->storeAttachments($file);
+                $profile->profile_additional_attaches()->updateOrCreate(['id' => $ids[$index]], [
+                    'description' => $descs[$index] ?? '',
+                    'user_id' => $profile->user_id,
+                    'file_path' => $file->attachPath,
+                    'file_size' => $file->fileSize,
+                    'group' => $group,
                 ]);
+            }
+
+            foreach ($descs as $index => $desc) {
+                ProfileAdditionalAttachment::find($ids[$index])?->update(['description' => $desc ?? '']);
             }
         }
 
@@ -979,7 +985,7 @@ class ProfileController extends Controller
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Affiliate Company '. ($request->id? 'Updated': 'Added').' Already',
+                'message' => 'Affiliate Company '.($request->id ? 'Updated' : 'Added').' Already',
             ]);
         }
     }
@@ -1093,7 +1099,7 @@ class ProfileController extends Controller
         } else {
             $country = $request->country2;
         }
-        Shareholder::updateOrCreate(['id' => $request->id,],[
+        Shareholder::updateOrCreate(['id' => $request->id], [
             'type' => request('type'),
             'country_id' => $country,
             'name' => request('shareHolderName'),
@@ -1121,14 +1127,16 @@ class ProfileController extends Controller
 
         return response()->json([
             'status' => 200,
-            'message' => 'Shareholder '.($request->id?'Updated':'Added'). 'Already',
+            'message' => 'Shareholder '.($request->id ? 'Updated' : 'Added').'Already',
             'date' => $request->shareCompanyRegDate,
         ]);
     }
+
     public function getindishareholder(Shareholder $shareholder)
     {
         return $shareholder;
     }
+
     public function fetchShareholder()
     {
         $shareholder = Shareholder::leftJoin('currencies', 'currencies.id', '=', 'shareholders.currency_id')

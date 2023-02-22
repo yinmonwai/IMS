@@ -53,8 +53,6 @@
                     <button class="delete btn btn-danger" type="button" onclick="this.closest('.file').remove()"><i class="fa fa-trash"></i></button>
                 </div>`
             ))
-        }) @if (!count($items))
-            .click()
-        @endif
+        })
     </script>
 @endunless
