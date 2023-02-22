@@ -85,19 +85,52 @@
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr>
                             <th colspan="2"></th>
-                            <th colspan="3">မူလအဆိုပြချက်ပါ</th>
-                            <th>ခွင့်ပြုပြီး</th>
-                            <th colspan="3">ပြန်လည်တင်ပို့မည့်</th>
+                            <th colspan="3">
+                                <span class="mm">မူလအဆိုပြချက်ပါ</span>
+                                <span class="en">The original proposal</span>
+                            </th>
+                            <th>
+                                <span class="mm">ခွင့်ပြုပြီး</span>
+                                <span class="en">Allowed</span>
+                            </th>
+                            <th colspan="3">
+                                <span class="mm">ပြန်လည်တင်ပို့မည့်</span>
+                                <span class="en">Will be re-shipped</span>
+                            </th>
                         </tr>
                         <tr>
-                            <th>No</th>
-                            <th>Applied Date</th>
-                            <th>Description</th>
-                            <th>HS Code</th>
-                            <th width="10%">Qty</th>
-                            <th width="10%">Qty</th>
-                            <th width="10%">Qty</th>
-                            <th width="10%">Price</th>
+                            <th>
+                                <span class="mm">နံပါတ်</span>
+                                <span class="en">No</span>
+                            </th>
+                            <th>
+                                <span class="mm">လျှောက်ထားသည့်ရက်စွဲ</span>
+                                <span class="en">Applied Date</span>
+                            </th>
+                            <th>
+                                <span class="mm">ဖော်ပြချက်</span>
+                                <span class="en">Description</span>
+                            </th>
+                            <th>
+                                <span class="mm">HS ကုဒ်</span>
+                                <span class="en">HS Code</span>
+                            </th>
+                            <th width="10%">
+                                <span class="mm">အရေအတွက်</span>
+                                <span class="en">Qty</span>
+                            </th>
+                            <th width="10%">
+                                <span class="mm">အရေအတွက်</span>
+                                <span class="en">Qty</span>
+                            </th>
+                            <th width="10%">
+                                <span class="mm">အရေအတွက်</span>
+                                <span class="en">Qty</span>
+                            </th>
+                            <th width="10%">
+                                <span class="mm">စျေးနှုန်း</span>
+                                <span class="en">Price</span>
+                            </th>
                             <th></th>
                         </tr>
                     </thead>
@@ -177,21 +210,31 @@
                                 $i = 0;
                             @endphp
                             <div id="dynamic-attach-area3" class="mt-3 px-2" value="{{ $i }}">
-                                <p class="text-danger my-3">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏
-                                    တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</p>
+                                <p class="text-danger my-3">
+                                    <span class="mm">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</span>
+                                    <span class="en">** Reference letter approved by the Myanmar Investment Commission *</span>
+                                </p>
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
-                                        <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
+                                        <label for="permitno">
+                                            <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
+                                            <span class="en">Letter number (Enter in Burmese)</span>
+                                        </label>
                                         <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
-                                        <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                                        <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
+                                        <label for="permitdate">
+                                            <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ</span>
+                                            <span class="en">Date of issuance of letter number</span>
+                                        </label>
                                         <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                                     </div>
                                     <div class="col-md-4 p-6">
-                                        <label for="permit">MIC Approve Letter <span
-                                                class="text-danger">(*.pdf)</span></label>
+                                        <label for="permit">
+                                            <span class="mm">MIC အတည်ပြုပေးစာ <span class="text-danger">(*.pdf)</span></span>
+                                            <span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span>
+                                        </label>
                                         <input id="permit" type="file" class="form-control mt-1" name="permit[]"
                                             accept=".pdf">
                                     </div>
@@ -213,9 +256,13 @@
                                 $i = 0;
                             @endphp
                             <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
-                                <p class="text-danger my-3">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
-                                    တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
-                                    ဝန်ခံဂတိပြုပါသည်။</p>
+                                <p class="text-danger my-3">
+                                    <span class="mm">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
+                                        တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
+                                        ဝန်ခံဂတိပြုပါသည်။
+                                    </span>
+                                    <span class="en">** The type of item submitted for import. quantity I agree that the values ​​and the information in the attached invoice are consistent.</span>
+                                </p>
                                 <div class="row mt-3">
                                     <div class="col-md-6 px-4">
                                         <label for="invoiceNo"><span class="en">Invoice No</span><span
@@ -280,7 +327,7 @@
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
                                     <button type="button" onclick="addDynamicAttach2()"
-                                        id="dynamic-attach-add-more-btn2" class="btn-sm btn-outline-green">+ Add
+                                        id="dynamic-attach-add-more-btn2" class="btn btn-outline-green">+ Add
                                         More</button>
                                 </div>
                             </div>
@@ -297,7 +344,7 @@
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
                                     <button type="button" onclick="addDynamicAttach4()"
-                                        id="dynamic-attach-add-more-btn4" class="btn-sm btn-outline-green">+ Add
+                                        id="dynamic-attach-add-more-btn4" class="btn btn-outline-green">+ Add
                                         More</button>
                                 </div>
                             </div>
@@ -341,22 +388,22 @@
 
               <div class="row mt-3">
                   <div class="col-md-6 px-4">
-                    <label for="invoiceNo">Invoice No</label>
+                    <label for="invoiceNo"><span class="en">Invoice No</span><span class="mm">ကုန်ပို့လွှာအမှတ်</span></label>
                     <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]" required>
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="invoiceDate">Invoice Date</label>
+                    <label for="invoiceDate"><span class="en">Invoice Date</span><span class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
                     <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]" required>
                   </div>
               </div>
 
               <div class="row my-3">
                   <div class="col-md-6 px-4">
-                    <label for="amount">Amount</label>
+                    <label for="amount"><span class="en">Amount</span><span class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
                     <input id="amount" type="number" step="any" min="0" class="form-control mt-1 invoiceAmt" name="amount[]" onchange="checkInvoiceAmt()">
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="invoice">Invoice</label>
+                    <label for="invoice"><span class="en">Invoice</span><span class="mm">ကုန်ပို့လွှာ</span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
 
@@ -395,16 +442,16 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
+                    <label for="permitno"><span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span><span class="en">Letter number (Enter in Burmese)</span></label>
                     <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
-                    <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                    <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
+                    <label for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ</span><span class="en">Date of issuance of letter number</span></label>
                     <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                   </div>
                   <div class="col-md-4 p-6">
-                    <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
+                    <label for="permit"><span class="mm">MIC အတည်ပြုပေးစာ <span class="text-danger">(*.pdf)</span></span><span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span></label>
                     <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
               </div>
