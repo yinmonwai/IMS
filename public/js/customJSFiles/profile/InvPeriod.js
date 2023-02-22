@@ -15,6 +15,7 @@ $(document).ready(function () {
         var data = {
             investmentStartDate: $("#investmentStartDate").val(),
             investmentEndDate: $("#investmentEndDate").val(),
+            id: $("#invest_id").val(),
             invYear: $("#invYear").val(),
             invMonth: $("#invMonth").val(),
             invDay: $("#invDay").val(),
@@ -62,8 +63,28 @@ $(document).ready(function () {
         $("#invPeriod_info").find("input").val("");
         $("#investmentStartDate").val("");
         $("#investmentEndDate").val("");
+        $('#invest_id').val("");
+        $("#btnSaveInvPeriod").html("Save Changes");
 
     })
+    $(document).on("click", ".edit_InvPeriod", function (e) {
+        e.preventDefault();
+        var InvPeriod_id = $(this).val();
+        $('#invest_id').val(InvPeriod_id);
+        $("#btnSaveInvPeriod").html("Update");
+        $.ajax({
+            type: "GET",
+            url:  route('getindiinvestperiod', {investperiod: InvPeriod_id}),
+            dataType: "json",
+            success: function (response) {
+                    $("#investmentStartDate").val(response.InvestmentStartDate),
+                    $("#investmentEndDate").val(response.InvestmentEndDate),
+                    $("#invYear").val(response.InvYear);
+                    $("#invMonth").val(response.InvMonth);
+                    $("#invDay").val(response.InvDay);
+            },
+        });
+    });
 
     $(document).on("click", ".deleteInvPeriod", function (event) {
         event.preventDefault();
@@ -106,9 +127,8 @@ $(document).ready(function () {
                             "</td>";
                         if (profileStatus != 2) {
                             perData +=
-                                '<td><button class="btn btn-danger deleteInvPeriod btn-sm" type="button" value="' +
-                                val.id +
-                                '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
+                                '<td><button class="btn btn-warning edit_InvPeriod btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#invPeriod_info" value="' + val.id + '"><i class="fas fa-edit"></i></button>\
+                                <button class="btn btn-danger deleteInvPeriod btn-sm" type="button" value="' + val.id + '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
                         } else {
                             perData += "</tr>";
                         }

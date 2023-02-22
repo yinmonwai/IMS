@@ -14,21 +14,18 @@
 
                     </div>
                     <div class="row">
+                        <input type="text" hidden id="con_id" name="id">
                         <div class="col-12 mt-3">
                             <fieldset class="form-group">
                                 <label><span class="mm">တည်ဆောက်ရေးကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                     </span><span class="en">Information of Construction Period </span>
                                 </label>
-                                <select class="form-control" name="constructionType">
+                                <select id="constructionType" class="form-control" name="constructionType">
                                     <option value="">Select</option>
-                                    <option class="en" value="0">As Per Proposal</option>
-                                    <option class="mm" value="0">မူလ</option>
-                                    <option class="en" value="1">First Time Extenstion</option>
-                                    <option class="mm" value="1">ပထမအကြိမ်</option>
-                                    <option class="en" value="2">Second Times Extenstion</option>
-                                    <option class="mm" value="2">ဒုတိယအကြိမ်</option>
-                                    <option class="en" value="3">Another Extension</option>
-                                    <option class="mm" value="3">ထပ်တိုး</option>
+                                    <option data-lang_en="As Per Proposal" data-lang_mm="မူလ" value="0">As Per Proposal</option>
+                                    <option data-lang_en="First Time Extenstion" data-lang_mm="ပထမအကြိမ်" value="1">First Time Extenstion</option>
+                                    <option data-lang_en="Second Times Extenstion" data-lang_mm="ဒုတိယအကြိမ်" value="2">Second Times Extenstion</option>
+                                    <option data-lang_en="Another Extension" data-lang_mm="ထပ်တိုး" value="3">Another Extension</option>
                                 </select>
                             </fieldset>
                         </div>

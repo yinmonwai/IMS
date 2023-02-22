@@ -863,22 +863,29 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $director = new DirectorProfile;
-            $director->name = $request->input('name');
-            $director->phone = $request->input('phone');
-            $director->email = $request->input('email');
-            $director->address = $request->input('address');
-            $director->nationality = $request->input('nationality');
-            $director->nrcandpassport = $request->input('nrcandpassport');
-            $director->user_id = Auth::user()->id;
-            $director->profile_id = Auth::user()->profile->id;
-            $director->save();
+
+            DirectorProfile::updateOrCreate([
+                'id' => $request->id,
+            ],[
+                'name' => $request->input('name'),
+                'phone' => $request->input('phone'),
+                'email' => $request->input('email'),
+                'address' => $request->input('address'),
+                'nationality' => $request->input('nationality'),
+                'nrcandpassport' => $request->input('nrcandpassport'),
+                'user_id' => Auth::user()->id,
+                'profile_id' => Auth::user()->profile->id,
+            ]);
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Director Added Already',
+                'message' => 'Director'.($request->id ? 'Updated' : 'Added').'Already',
             ]);
         }
+    }
+    
+    public function getindidirector(DirectorProfile $director) {
+        return $director;
     }
 
     public function fetchDirector()
@@ -2046,11 +2053,11 @@ class ProfileController extends Controller
             'constructionType' => [
                 'required',
                 Rule::when(
-                    fn ($input) => in_array($input->constructionType, [
+                    fn ($input) => collect([
                         0, // မူလ
                         1, // ပထမအကြိမ်
                         2, // ဒုတိယအကြိမ်
-                    ]),
+                    ])->except(ConstructionPeriodInformation::find($input->id)?->ApplyTimes)->contains($input->constructionType),
                     Rule::unique(ConstructionPeriodInformation::class, 'ApplyTimes')->where('user_id', Auth::user()->id),
                 ),
             ],
@@ -2063,7 +2070,7 @@ class ProfileController extends Controller
             ]);
         }
 
-        ConstructionPeriodInformation::create([
+        ConstructionPeriodInformation::updateOrCreate(['id'=>$request->id],[
             'user_id' => Auth::user()->id,
             'profile_id' => Auth::user()->profile->id,
             'ApplyTimes' => $request->constructionType,
@@ -2078,6 +2085,10 @@ class ProfileController extends Controller
             'status' => 200,
             'message' => 'Success',
         ]);
+    }
+    public function getindiconstruction(ConstructionPeriodInformation $construction)
+    {
+        return $construction;
     }
 
     public function fetchConstructionInfo()

@@ -973,7 +973,7 @@ class ProposalController extends Controller
                 'errors' => $validator->errors()->all(),
             ]);
         }
-        ProposalInvPeriod::create([
+        ProposalInvPeriod::updateOrCreate(['id' => $request->id,],[
             'user_id' => Auth::user()->id,
             'InvestmentStartDate' => $request->investmentStartDate,
             'InvestmentEndDate' => $request->investmentEndDate,
@@ -984,9 +984,14 @@ class ProposalController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Data added successfully.',
+            'message' => 'Data '.($request->id?'Updated':'Added').' successfully.',
         ]);
     }
+
+    public function getindiinvestperiod(ProposalInvPeriod $investperiod)
+    {
+        return $investperiod;
+    } 
 
     public function fetchInvPeriod($value = '')
     {
