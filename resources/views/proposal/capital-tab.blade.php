@@ -40,7 +40,7 @@
                         <span class="en">Exchange Rate</span>
                     </label>
 
-                    <input type="number" min="0" id="exchange_rate" class="form-control" name="exchange_rate"
+                    <input type="number" min="0" step="any" id="exchange_rate" class="form-control" name="exchange_rate"
                         value="{{ $profile->capital->exchange_rate }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
             </div>

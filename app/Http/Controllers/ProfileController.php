@@ -195,6 +195,7 @@ class ProfileController extends Controller
                 // 'service_list_attach',
 
             ])->mapWithKeys(fn ($v) => [$v => $required_attach($v)])->merge([
+                'exchange_rate' => 'required|numeric|gt:0',
                 'comPermitno' => 'required',
                 'comPermitdate' => 'date|required',
                 'comBusinessType' => ['required', 'exists:business_activities,id'],
