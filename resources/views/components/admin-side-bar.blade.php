@@ -23,7 +23,7 @@
 
     <div class="d-flex">
         <div class="dropdown">
-            <button style="border:none; background:transparent; margin-right:50px; width:100px;" class="dropdown-toggle"
+            <button style="border:none; background:transparent; margin-right:100px; width:100px;" class="dropdown-toggle"
                 type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
                 Welcome : {{ Auth::user()->UserName }}
             </button>
