@@ -12,6 +12,7 @@
                 <div class="modal-body">
                     <div id="errorInvPeriod"></div>
                     <div class="row">
+                        <input type="text" hidden id="invest_id" name="invest_id">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)

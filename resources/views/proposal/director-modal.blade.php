@@ -3,6 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
+                <input type="text" hidden id="director_id" name="id">
                 <h5 id="exampleModalLabel" class="modal-title"><span class="mm">ရင်းနှီးမြှုပ်နှံသူ ဒါရိုက်တာ၏
                         အချက်အလက်</span><span class="en">Director's Information </span></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

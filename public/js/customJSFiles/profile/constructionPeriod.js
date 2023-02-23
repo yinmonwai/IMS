@@ -30,7 +30,8 @@ $(document).ready(function () {
 													<td>${item.construction_date_to}</td>`;
                         constructionTable += `<td>${formatPeriod(item.ConstructionYear,item.ConstructionMonth,item.ConstructionDay)}</td>`;
                         if (profileStatus != 2) {
-                            constructionTable += `<td><button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
+                            constructionTable += `<td><button class="btn btn-warning edit_construction btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#construction_info" value="${item.id}"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>`;
                         }
                         $("#constructionTable").html(constructionTable);
@@ -121,6 +122,26 @@ $(document).ready(function () {
         $("#construction_info").find("input").val("");
         $("#construction_info").find("select").val("");
         $("#errorConstruction").html("");
-
+        $("#constructionPeriodButton").html("Save Changes");
+        $("#con_id").val("");
+    });
+    $(document).on("click", ".edit_construction", function (e) {
+        e.preventDefault();
+        var construction_id = $(this).val();
+        $('#con_id').val(construction_id);
+        $("#constructionPeriodButton").html("Update");
+        $.ajax({
+            type: "GET",
+            url:  route('getindiconstruction', {construction: construction_id}),
+            dataType: "json",
+            success: function (response) {
+                $("#constructionType").select().val(response.ApplyTimes).trigger("change");
+                $("#conStartDate").val(response.construction_date_from);
+                $("#conEndDate").val(response.construction_date_to);
+                $("#conYear").val(response.ConstructionYear);
+                $("#conMonth").val(response.ConstructionMonth);
+                $("#conDay").val(response. ConstructionDay);
+            },
+        });
     });
 });

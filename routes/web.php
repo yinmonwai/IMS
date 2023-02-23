@@ -78,6 +78,7 @@ Route::controller(ProfileController::class)->group(function () {
     //director
     Route::post('director', 'addDirector')->name('addDirector');
     Route::get('/get-director', 'fetchDirector')->name('getDirector');
+    Route::get('/get-getindidirector/{director}', 'getindidirector')->name('getindidirector');
     Route::delete('/delete-director', 'deleteDirector')->name('deleteDirector');
 
     //land rent
@@ -148,6 +149,7 @@ Route::controller(ProfileController::class)->group(function () {
 
     //constuction period info
     Route::post('constructionInfo', 'addConstructionInfo')->name('addConstructionInfo');
+    Route::get('/get-getindiconstruction/{construction}','getindiconstruction')->name('getindiconstruction');
     Route::get('/get-constructionInfo', 'fetchConstructionInfo')->name('fetchConstructionInfo');
     Route::delete('/delete-constructionInfo', 'deleteConstructionInfo')->name('deleteConstructionInfo');
 
@@ -739,6 +741,7 @@ Route::get('/changeLocationOfInvSendbackShow/{id}', [App\Http\Controllers\HomeCo
 Route::post('/changeLocOfInvReapply', [App\Http\Controllers\HomeController::class, 'changeLocOfInvReapply'])->name('changeLocOfInvReapply');
 Route::get('/changeLocationOfInvRpLetter/{id}', [App\Http\Controllers\HomeController::class, 'changeLocationOfInvRpLetter'])->name('changeLocationOfInvRpLetter');
 
+Route::get('/get-getindiinvestperiod/{investperiod}', [App\Http\Controllers\ProposalController::class, 'getindiinvestperiod'])->name('getindiinvestperiod');
 Route::post('addInvPeriod', [App\Http\Controllers\ProposalController::class, 'addInvPeriod'])->name('addInvPeriod');
 Route::delete('/deleteInvPeriod', [App\Http\Controllers\ProposalController::class, 'deleteInvPeriod'])->name('deleteInvPeriod');
 Route::get('/fetchInvPeriod', [App\Http\Controllers\ProposalController::class, 'fetchInvPeriod'])->name('fetchInvPeriod');

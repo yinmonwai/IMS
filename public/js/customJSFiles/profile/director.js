@@ -40,7 +40,8 @@ $(document).ready(function () {
 
                         if (profileStatus != 2) {
                             directorData +=
-                                '<td><button class="btn btn-danger delete_director btn-sm" type="button" value="' +
+                                '<td><button class="btn btn-warning update_director btn-sm" data-bs-toggle="modal" data-bs-target="#director_list" type="button" value="'+ item.id +'"><i class="fas fa-edit"></i></button>\
+                                <button class="btn btn-danger delete_director btn-sm" type="button" value="' +
                                 item.id +
                                 '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
                         } else {
@@ -94,6 +95,7 @@ $(document).ready(function () {
             address: $(".directorAddress").val(),
             nationality: $(".directorNationality").val(),
             nrcandpassport: $(".directorNrcandPass").val(),
+            id: $("#director_id").val(),
         };
         console.log(data);
         $.ajaxSetup({
@@ -138,12 +140,43 @@ $(document).ready(function () {
             },
         });
     });
+
+    $(document).on("click", ".update_director", function (e) {
+        e.preventDefault();
+        var director_id = $(this).val();
+        $('#director_id').val(director_id);
+        $(".addDirector").html("Update");
+        $.ajax({
+            type: "GET",
+            url:  route('getindidirector', {director: director_id}),
+            dataType: "json",
+            success: function (response) {
+                $("#dirnationality").select({
+                    theme: "bootstrap-5",
+                    width: $(this).data("width")
+                        ? $(this).data("width")
+                        : $(this).hasClass("w-100")
+                        ? "100%"
+                        : "style",
+                    dropdownParent: "#director_list",
+                })
+                .val(response.nationality).trigger("change");
+                $(".directorName").val(response.name);
+                $(".directorPhone").val(response.phone);
+                $(".directorEmail").val(response.email);
+                $(".directorNrcandPass").val(response.nrcandpassport);
+                $(".directorAddress").val(response.address);
+            },
+        });
+    });
+
     $("#director_list").on("hidden.bs.modal", function(){
         $("#errorDirector").html("");
         $("#director_list").find("input").val("");
         $("#director_list").find("textarea").val("");
         $("#dirnationality").val("");
-
+        $(".addDirector").html("Save Changes");
+        $("#director_id").val("");
     });
 
     $(document).on("click", ".show_showDirectorList", function (e) {
