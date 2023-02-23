@@ -6,7 +6,11 @@
     }
     
 @endphp
-
+<style>
+    a.active {
+        color:white;
+    }
+</style>
 <header class="header body-pd" id="header">
     <div class="header_toggle">
         <i class="bx bx-menu" id="header-toggle"></i>
@@ -31,6 +35,7 @@
         </div>
 
     </div>
+
 </header>
 <div class="l-navbar show" id="nav-bar">
     <nav class="nav">

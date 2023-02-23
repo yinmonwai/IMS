@@ -2,7 +2,13 @@
 
 
 @section('content')
-
+<link href="{{ asset('backend/css/lib/themify-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('backend/css/lib/owl.carousel.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('backend/css/lib/owl.theme.default.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('backend/css/lib/weather-icons.css') }}" rel="stylesheet" />
+    <link href="{{ asset('backend/css/lib/helper.css') }}" rel="stylesheet">
+    <link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
+    
     <h1 class="mb-4"> {{ $id == 0 ? 'NewCase' : '' }}</h1>
     <h1 class="mb-4"> {{ $id == 1 ? 'Inbox' : '' }}</h1>
     <h1 class="mb-4"> {{ $id == 2 ? 'Assign' : '' }}</h1>
@@ -641,6 +647,8 @@
             </tbody>
         </table>
     </div>
+
+
 
 @endsection
 

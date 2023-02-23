@@ -3662,7 +3662,7 @@ body {
   font-family: 'Roboto', sans-serif;
   background: rgba(88, 115, 254, 0.04);
   color: #868e96;
-  font-size: 14px;
+  font-size: 15px;
 }
 a,
 button {
@@ -3677,7 +3677,7 @@ a:focus,
 button:focus,
 a:hover,
 button:hover {
-  color: #252525;
+  color: white;
   outline: none!important;
   text-decoration: none!important;
 }

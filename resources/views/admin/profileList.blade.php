@@ -2,7 +2,7 @@
 
 
 @section('content')
-
+<link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
     <h1 class="mb-4"> Company Profile</h1>
     <div>
 
