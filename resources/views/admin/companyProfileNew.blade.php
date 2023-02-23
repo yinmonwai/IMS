@@ -3927,7 +3927,7 @@
                         </div>
                         <div class="row mt-2">
                             <div class="col-md-3">
-                                <label>Remark Comment:</label>
+                                <label>Remark:</label>
                             </div>
                             <div class="col-md-6">
                                 {{ $result->remark }}
@@ -3958,10 +3958,10 @@
                             <div class="col-md-6">
 
                                 <span
-                                    class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary
-											@elseif($result->submitted_section_id == 4) bg-info text-dark
-											@else bg-secondary text-dark @endif  ">
+                                    class=" @if ($result->submitted_section_id == 2) font-weight-bold text-dark
+											@elseif($result->submitted_section_id == 3) font-weight-bold
+											@elseif($result->submitted_section_id == 4) font-weight-bold text-dark
+											@else font-weight-bold text-dark @endif  ">
                                     {{ $result->section?->SectionName }}
                                 </span>
 
@@ -3981,7 +3981,7 @@
                         </div>
                         <div class="row mt-2">
                             <div class="col-md-3">
-                                <label>Remark Comment:</label>
+                                <label>Remark:</label>
                             </div>
                             <div class="col-md-6">
                                 {{ $result->remark }}
