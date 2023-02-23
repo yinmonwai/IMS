@@ -322,11 +322,11 @@
                                     industrial design, trade make, patent, technical know-how and
                                     etc.</span>
                             </td>
-                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="intellectualUSD"
-                                    value="{{ $profile->capital->intellectualUSD }}"
-                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
-                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="intellectualMMK"
+                            <td><input step="0.001" type="number" min="0" class="form-control mmk" name="intellectualMMK"
                                     value="{{ $profile->capital->intellectualMMK }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}></td>
+                            <td><input step="0.001" type="number" min="0" class="form-control usd" name="intellectualUSD"
+                                    value="{{ $profile->capital->intellectualUSD }}"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}></td>
                         </tr>
                         @foreach ($profile->other_capital as $result)
