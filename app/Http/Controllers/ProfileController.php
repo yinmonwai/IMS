@@ -180,7 +180,7 @@ class ProfileController extends Controller
         $total_capital_in_mmk = request('LocalCapitalAmount') + request('ForeignCapitalAmount') * request('exchange_rate');
         $total_investment_in_mmk = request('TotalInvestmentAmount') * (request('total_currency_id', 1) == 1 ? request('exchange_rate') : 1);
 
-        $required_attach = fn ($tag, $field = true) => Rule::requiredIf(request($field) && $profile->profile_attaches()->tag($tag)->doesntExist());
+        $required_attach = fn ($tag, $field = true) => Rule::requiredIf(($field === true || request($field)) && $profile->profile_attaches()->tag($tag)->doesntExist());
         validator(
             request()->all(),
             collect([
@@ -203,18 +203,18 @@ class ProfileController extends Controller
                 'CommercialDatePre' => [request('commenced') ? 'nullable' : 'required', 'date'],
                 'commencement_date_attach' => $required_attach('commencement_date_attach', 'commenced'),
             ])->merge(collect([
-                'investment_extension',
-                'construction_extension',
-                'appointed_employment_list',
-                'increased_employment_list',
-                'amend_machinery_list',
-                'updated_machinery_list',
-                'amend_constrction_list',
-                'updated_construction_list',
-                'amend_raw_list',
-                'updated_raw_list',
-                'amend_production_list',
-            ])->mapWithKeys(fn ($v) => ["{$v}_attach" => $required_attach($v, $v)]))->toArray()
+                'investment_extension_attach',
+                'construction_extension_attach',
+                'appointed_employment_list_attach',
+                'increased_employment_list_attach',
+                'amend_machinery_list_attach',
+                'updated_machinery_list_attach',
+                'amend_constrction_list_attach',
+                'updated_construction_list_attach',
+                'amend_raw_list_attach',
+                'updated_raw_list_attach',
+                'amend_production_list_attach',
+            ])->mapWithKeys(fn ($v) => [$v => $required_attach($v, Str::remove('_attach', $v))]))->toArray()
         )->after(
             fn (Validator $v) => $v->errors()->addIf(
                 $proposalEmp != $appointedLabour,
