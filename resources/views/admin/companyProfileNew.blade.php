@@ -2304,13 +2304,13 @@
                                     style="width: 100%">
                                     <thead>
                                         <tr>
-                                            <th rowspan="2">
+                                            <th>
                                                 နှစ်
                                             </th>
-                                            <th style="text-align:center;">
+                                            <th>
                                                 မြန်မာနိုင်ငံသား
                                             </th>
-                                            <th style="text-align:center;">
+                                            <th>
                                                 နိုင်ငံခြားသား
                                             </th>
                                         </tr>
@@ -2455,9 +2455,9 @@
                                                     target="_blank" class="btn btn-primary ">View</a></td>
                                             <td>
                                                 @forelse ($result->media as $m)
-                                                    <a href="{{ $m->getFullUrl() }}" target="_blank" class="btn btn-primary">{{$m->name}}</a>
+                                                    <a href="{{ $m->getFullUrl() }}" target="_blank" class="btn btn-primary m-1"> {{$m->name}} </a>
                                                 @empty
-                                                    —
+                                                    -
                                                 @endforelse
                                             </td>
                                         </tr>
