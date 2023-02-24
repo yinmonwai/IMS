@@ -1738,10 +1738,10 @@
 
     function ShowHideForm() {
         const status = this
-        if (status.value == "0") {
-            document.querySelector("#localForm").classList.add("d-none");
-            document.querySelector("#foreignForm").classList.add("d-none");
-        } else if (status.value == "1") {
+        document.querySelector("#localForm").classList.add("d-none");
+        document.querySelector("#foreignForm").classList.add("d-none");
+
+        if (status.value == "1") {
             document.querySelector("#localForm").classList.add("d-none");
             document.querySelector("#foreignForm").classList.remove("d-none");
         } else if (status.value == "2") {
@@ -1749,9 +1749,6 @@
             document.querySelector("#foreignForm").classList.add("d-none");
             setLocal(productCountries)
         } else if (status.value == "3") {
-            document.querySelector("#localForm").classList.add("d-none");
-            document.querySelector("#foreignForm").classList.remove("d-none");
-        } else if (status.value == "4") {
             document.querySelector("#localForm").classList.remove("d-none");
             document.querySelector("#foreignForm").classList.remove("d-none");
         }
@@ -1760,10 +1757,10 @@
 
     function ShowHideServiceForm() {
         const status = this
-        if (status.value == "0") {
-            document.querySelector("#localServiceForm").classList.add("d-none");
-            document.querySelector("#foreignServiceForm").classList.add("d-none");
-        } else if (status.value == "1") {
+        document.querySelector("#localServiceForm").classList.add("d-none");
+        document.querySelector("#foreignServiceForm").classList.add("d-none");
+
+        if (status.value == "1") {
             document.querySelector("#localServiceForm").classList.add("d-none");
             document.querySelector("#foreignServiceForm").classList.remove("d-none");
         } else if (status.value == "2") {
@@ -1771,9 +1768,6 @@
             document.querySelector("#foreignServiceForm").classList.add("d-none");
             setLocal(serviceCountries)
         } else if (status.value == "3") {
-            document.querySelector("#localServiceForm").classList.add("d-none");
-            document.querySelector("#foreignServiceForm").classList.remove("d-none");
-        } else if (status.value == "4") {
             document.querySelector("#localServiceForm").classList.remove("d-none");
             document.querySelector("#foreignServiceForm").classList.remove("d-none");
         }
