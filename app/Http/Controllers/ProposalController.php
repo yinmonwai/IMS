@@ -511,7 +511,7 @@ class ProposalController extends Controller
         $rules = [
             'description' => 'required',
             'proposalHsCode_id' => 'required',
-            'firstHsCode_id' => 'required',
+            // 'firstHsCode_id' => 'required',
             // 'hsCode_id' => 'required',
             'unit' => 'required',
             'unitPrice' => 'required|numeric',
@@ -616,9 +616,9 @@ class ProposalController extends Controller
             // ->join('countries', 'approved_proposal_raws.country_id', '=', 'countries.id')
             // ->leftjoin('sec_hs_code_gps', 'approved_proposal_raws.hsCode_id', '=', 'sec_hs_code_gps.id')
             // ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
-            ->join('hs_codes', 'hs_codes.id', '=', 'proposalHsCode_id')
-            ->join('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'firstHsCode_id')
-            ->join('item_types', 'item_types.id', '=', 'approved_proposal_raws.itemType_id')
+            ->leftjoin('hs_codes', 'hs_codes.id', '=', 'proposalHsCode_id')
+            ->leftjoin('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'firstHsCode_id')
+            ->leftjoin('item_types', 'item_types.id', '=', 'approved_proposal_raws.itemType_id')
             ->select('approved_proposal_raws.*', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'hs_codes.code')
             ->where('user_id', Auth::user()->id)
             ->get();
