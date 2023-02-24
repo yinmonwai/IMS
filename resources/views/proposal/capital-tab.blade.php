@@ -104,7 +104,7 @@
             <div class="col-md-12">
                 <h6>
                     <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယားများ </span>
-                    <span class="en">Detail list of Capital to be contributed (Cash) </span>
+                    <span class="en">Detail list of Capital to be contributed</span>
                 </h6>
                 <table class="table-bordered mt-3 table text-center">
                     <thead>
@@ -132,7 +132,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><span class="mm">ငွေသား</span><span class="en">Cash</span></td>
+                            <td><span class="mm">ရင်းနှီးမြှုပ်နံမှု</span><span class="en">Equity</span></td>
                             <td>
                                 <div class="d-flex gap-2">
                                     <input step="0.001" type="number" min="0" name="cashLocal" class="form-control mmK2"
