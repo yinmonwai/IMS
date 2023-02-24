@@ -20,7 +20,7 @@
                 <div class="row mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                            <label class="required"><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                 </span><span class="en">Information of Land rights
                                     period</span>
                             </label>
@@ -48,19 +48,18 @@
                 <div class="row mt-3">
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span class="en">
+                            <label class="required"><span class="mm">ဧရိယာအကျယ်အဝန်း(ဧကနှင့်သာဖော်ပြရန်)</span><span class="en">
                                     Land Area(In Acres)
-                                </span></label> <b class="text-danger">*</b>
+                                </span></label>
                             <input id="landArea" class="form-control mt-2" name="landArea">
                         </fieldset>
                     </div>
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြေအမျိုးအစား</span><span class="en"> Type
+                            <label class="required"><span class="mm">မြေအမျိုးအစား</span><span class="en"> Type
                                     of
                                     Land
                                 </span></label>
-                            <b class="text-danger">*</b>
                             <input id="landType" type="text" class="form-control mt-2" name="landType">
                         </fieldset>
                     </div>
@@ -68,15 +67,15 @@
                 <div class="row mt-3">
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြေငှားရမ်းခနှုန်းထား</span><span class="en">
+                            <label class="required"><span class="mm">မြေငှားရမ်းခနှုန်းထား</span><span class="en">
                                     Land/Building Lease Rate (Per
-                                    Year)</span></label> <b class="text-danger">*</b>
+                                    Year)</span></label>
                             <input id="landLeasePrice" type="number" min="0" class="form-control mt-2"
                                 name="landLeasePrice">
                         </fieldset>
                     </div>
                     <div class="col-3">
-                        <label><span class="mm">မြေငှားရမ်းခပေးချေမှု</span><span class="en">
+                        <label class="required"><span class="mm">မြေငှားရမ်းခပေးချေမှု</span><span class="en">
                                 Payment
                                 Type</span></label>
                         <select id="paymentType" class="form-select mt-2" name="paymentType">
@@ -85,7 +84,7 @@
                         </select>
                     </div>
                     <div class="col-3">
-                        <label><span class="mm">ငွေကြေး</span><span class="en">
+                        <label class="required"><span class="mm">ငွေကြေး</span><span class="en">
                                 Currency</span></label>
                         <select id="currency_id" class="form-control form-select mt-2">
                             @foreach ($currencies as $val)

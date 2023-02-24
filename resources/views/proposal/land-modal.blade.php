@@ -14,7 +14,7 @@
                             Land</span></h5>
                     <div class="col-12">
                         <fieldset class="form-group">
-                            <label><span class="mm">ပိုင်ရှင်အမျိုးအစား
+                            <label class="required"><span class="mm">ပိုင်ရှင်အမျိုးအစား
                                 </span><span class="en">Owner of Land</span></label>
                             <select id="landOwnerType" class="form-control landOwnerType mt-2" name="landOwnerType"
                                 @if ($profile->status == 2) disabled @endif>
@@ -29,7 +29,7 @@
                 <div id="LandInd" class="row landIndividaul mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြေပိုင်ရှင်အမည်
+                            <label class="required"><span class="mm">မြေပိုင်ရှင်အမည်
                                 </span><span class="en">Name of current administrator of
                                     land/building</span></label>
                             <input id="landIndName" class="form-control mt-2" name="landIndName">
@@ -38,14 +38,14 @@
                 <div class="row landCompany mt-3">
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">ကုမ္ပဏီအမည်
+                            <label class="required"><span class="mm">ကုမ္ပဏီအမည်
                                 </span><span class="en">Company Name</span></label>
                             <input id="landComName" class="form-control mt-2" name="landComName">
                         </fieldset>
                     </div>
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
+                            <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
                                 </span><span class="en">Company Registration No</span></label>
                             <input id="landComReg" class="form-control mt-2" name="landComReg">
                         </fieldset>
@@ -54,7 +54,7 @@
                 <div class="row landGov mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
-                            <label><span class="mm">အစိုးရဌာနအမည်
+                            <label class="required"><span class="mm">အစိုးရဌာနအမည်
                                 </span><span class="en">Government Name</span></label>
                             <input id="landGovName" class="form-control mt-2" name="landGovName">
                         </fieldset>
@@ -65,28 +65,28 @@
                             ပုဂ္ဂိုလ်</span><span class="en">Contact Information</span></h6>
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">အမည်
+                            <label class="required"><span class="mm">အမည်
                                 </span><span class="en">Name</span></label>
                             <input id="landContactName" class="form-control mt-2" name="landContactName">
                         </fieldset>
                     </div>
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">အလုပ်အကိုင်
+                            <label class="required"><span class="mm">အလုပ်အကိုင်
                                 </span><span class="en">Job</span></label>
                             <input id="landContactPosition" class="form-control mt-2" name="landContactPosition">
                         </fieldset>
                     </div>
                     <div class="col-6 mt-2">
                         <fieldset class="form-group">
-                            <label><span class="mm">ဖုန်းနံပါတ်
+                            <label class="required"><span class="mm">ဖုန်းနံပါတ်
                                 </span><span class="en">Phone Number</span></label>
                             <input id="landContactPhone" class="form-control mt-2" name="landContactPhone">
                         </fieldset>
                     </div>
                     <div class="col-6 mt-2">
                         <fieldset class="form-group">
-                            <label><span class="mm">အီးမေးလ်လိပ်စာ
+                            <label class="required"><span class="mm">အီးမေးလ်လိပ်စာ
                                 </span><span class="en">Email</span></label>
                             <input id="landContactEmail" class="form-control mt-2" name="landContactEmail">
                         </fieldset>
@@ -208,7 +208,7 @@
                             Location</span></h5>
                     <div class="col-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">ပြည်နယ်/
+                            <label class="required"><span class="mm">ပြည်နယ်/
                                     တိုင်းဒေသကြီး</span><span class="en">Region/State</span></label>
                             <select id="regionLandSelect" name="landRegion" class="form-control abc" data-val="1">
                                 <option value>Select Region/State</option>
@@ -222,7 +222,7 @@
                     </div>
                     <div class="col-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">ခရိုင် </span><span class="en">District
+                            <label class="required"><span class="mm">ခရိုင် </span><span class="en">District
                                 </span></label>
                             <select id="districtLandSelect" disabled name="landDistrict" class="form-control">
                                 <option value>Select District</option>
@@ -231,7 +231,7 @@
                     </div>
                     <div class="col-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြို့နယ်</span><span class="en">Township</span></label>
+                            <label class="required"><span class="mm">မြို့နယ်</span><span class="en">Township</span></label>
                             <select id="townshipLandSelect" disabled name="landTownship" class="form-control">
                                 <option value>Select Township</option>
                             </select>
@@ -239,7 +239,7 @@
                     </div>
                     <div class="col-3" id="subtownshipWrapper" style="display: none">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြို့နယ်ခွဲ</span><span
+                            <label class="required"><span class="mm">မြို့နယ်ခွဲ</span><span
                                     class="en">Subtownship</span></label>
                             <select id="subtownshipSelect" disabled name="landSubtownship" class="form-control">
                                 <option value>Select Subtownship</option>
@@ -248,16 +248,15 @@
                     </div>
                     <div class="col-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">ရပ်ကွက်
+                            <label class="required"><span class="mm">ရပ်ကွက်
                                 </span><span class="en">Ward</span></label>
                             <input id="landWard" class="form-control" name="landWard">
                         </fieldset>
                     </div>
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">လိပ်စာအသေးစိတ်</span><span class="en">
+                            <label class="required"><span class="mm">လိပ်စာအသေးစိတ်</span><span class="en">
                                     Address in Detail </span></label>
-                            <b class="text-danger">*</b>
                             <br />
                             <textarea id="landAddress" class="form-control" name="landAddress"></textarea>
                         </fieldset>
@@ -282,7 +281,7 @@
                 <div id="zoneDiv" class="row d-none mt-1">
                     <div class="col-6 mt-2">
                         <fieldset class="form-group">
-                            <label><span class="mm">ပြည်နယ်/
+                            <label class="required"><span class="mm">ပြည်နယ်/
                                     တိုင်းဒေသကြီး</span><span class="en">Region/State</span></label>
                             <select name="businessRegion" class="form-control businessRegion mt-2">
                                 <option value="">Select</option>
@@ -296,7 +295,7 @@
                     </div>
                     <div class="col-6 BZone mt-2">
                         <fieldset class="form-group">
-                            <label><span class="mm">စီးပွားရေး
+                            <label class="required"><span class="mm">စီးပွားရေး
                                     ဇုန်</span><span class="en">Zoning
                                     Area</span></label>
                             <select id="businessZone" name="businessZone" class="form-control businessZone mt-2"
@@ -427,7 +426,7 @@
                     <label class="form-check-label" for="otherNo">No</label>
                 </div><br>
                 <div id="otherRental" class="d-none">
-                    <label class="mb-2"><span class="mm">အခြားငှားရမ်းပစ္စည်း</span><span class="en">Other
+                    <label class="mb-2 required"><span class="mm">အခြားငှားရမ်းပစ္စည်း</span><span class="en">Other
                             Rental Item</span></label>
                     <textarea id="others" name="otherRental" class="form-control"></textarea>
                     <input id="land_land_id" type="hidden" name="land_land_id" class="land_id" value="">

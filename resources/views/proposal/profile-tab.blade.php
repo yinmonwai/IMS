@@ -7,7 +7,7 @@
             </h3>
             <div class="row">
                 <div class="col-md-6">
-                    <label for="" class="my-2">
+                    <label for="" class="my-2 required">
                         <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span>
                         <span class="en">Investor Type</span>
                     </label>
@@ -45,7 +45,7 @@
                 <div class="row mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ရင်းနှီးမြှုပ်နံသူ/ ကမကထပြုသူ အမည်</span>
                                 <span class="en">Investor/ Promoter Name</span>
                             </label>
@@ -57,7 +57,7 @@
                 <div class="row">
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်</span>
                                 <span class="en">NRC No</span>
                             </label>
@@ -67,7 +67,7 @@
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ဖက်စ်</span>
                                 <span class="en">Fax</span>
                             </label>
@@ -78,7 +78,7 @@
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">အီးမေးလ်လိပ်စာ</span>
                                 <span class="en">Email Address</span>
                             </label>
@@ -88,7 +88,7 @@
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ဖုန်းနံပါတ်</span>
                                 <span class="en">Phone No</span>
                             </label>
@@ -101,7 +101,7 @@
                     <div class="row">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ပါ့စပိုစ်နံပတ်</span>
                                     <span class="en">Passport No</span>
                                 </label>
@@ -112,7 +112,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">နိုင်ငံသား</span>
                                     <span class="en">Nationality</span>
                                 </label>
@@ -131,7 +131,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -143,7 +143,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
                                     <span class="en">Emial Address</span>
                                 </label>
@@ -154,7 +154,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖုန်းနံပါတ်</span>
                                     <span class="en">Phone No</span>
                                 </label>
@@ -165,11 +165,10 @@
                     </div>
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ပြည်ပလိပ်စာ</span>
                                 <span class="en"> Address in Foreign</span>
                             </label>
-                            <b class="text-danger">*</b>
                             <br />
                             <textarea id="individual_field" class="form-control" name="comIncorporateAddress"
                                 {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
@@ -178,11 +177,10 @@
                 </div>
                 <div class="col-12 mt-3">
                     <fieldset class="form-group">
-                        <label>
+                        <label class="required">
                             <span class="mm">ပြည်တွင်းလိပ်စာ</span>
                             <span class="en"> Address in Local</span>
                         </label>
-                        <b class="text-danger">*</b>
                         <br />
                         <textarea id="individual_field" class="form-control" name="comLocalAddress"
                             {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
@@ -193,7 +191,7 @@
                 <div class="row mt-3">
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ကုမ္ပဏီအမည်</span>
                                 <span class="en">Company Name</span>
                             </label>
@@ -204,7 +202,7 @@
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                                 <span class="en">Company Registration No</span>
                             </label>
@@ -215,7 +213,7 @@
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
                                 <span class="en">Company Registration Date</span>
                             </label>
@@ -227,7 +225,7 @@
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">နိုင်ငံ</span>
                                 <span class="en">Country</span>
                             </label>
@@ -245,7 +243,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ဖုန်း</span>
                                 <span class="en">Phone</span>
                             </label>
@@ -256,7 +254,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ဖက်စ်</span>
                                 <span class="en">Fax</span>
                             </label>
@@ -267,7 +265,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">အီးမေးလ်</span>
                                 <span class="en">Email</span>
                             </label>
@@ -278,11 +276,10 @@
                     </div>
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
                                 <span class="en">Company Address</span>
                             </label>
-                            <b class="text-danger">*</b>
                             <br />
                             <textarea id="company_field" class="form-control" name="investor_company_address"
                                 {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
@@ -294,7 +291,7 @@
                 <div class="row mt-3">
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">အစိုးရဌာနအမည်</span>
                                 <span class="en">Government Department Name</span>
                             </label>
@@ -305,7 +302,7 @@
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ဝန်ကြီးဌာနအမည်</span>
                                 <span class="en">Ministry Name</span>
                             </label>
@@ -316,7 +313,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ဖုန်း</span>
                                 <span class="en">Phone</span>
                             </label>
@@ -327,7 +324,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ဖက်စ်</span>
                                 <span class="en">Fax</span>
                             </label>
@@ -338,7 +335,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">အီးမေးလ်</span>
                                 <span class="en">Email</span>
                             </label>
@@ -349,11 +346,10 @@
                     </div>
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">လိပ်စာ</span>
                                 <span class="en">Address</span>
                             </label>
-                            <b class="text-danger">*</b>
                             <br />
                             <textarea id="government_field" class="form-control" name="investor_gov_address"
                                 {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
@@ -384,7 +380,7 @@
                 <div class="row">
                     <div class="col-6 ultimateTypeSelect">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
                                 <span class="en">Organization Type</span>
                             </label>
@@ -406,7 +402,7 @@
                     <div class="row mt-3">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ကုမ္ပဏီအမည်</span>
                                     <span class="en">Company Name</span>
                                 </label>
@@ -417,7 +413,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                                     <span class="en">Company Registration No</span>
                                 </label>
@@ -428,7 +424,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
                                     <span class="en">Company Registration Date</span>
                                 </label>
@@ -440,7 +436,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">နိုင်ငံ</span>
                                     <span class="en">Country</span>
                                 </label>
@@ -459,7 +455,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖုန်း</span>
                                     <span class="en">Phone</span>
                                 </label>
@@ -470,7 +466,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -481,7 +477,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
@@ -496,7 +492,7 @@
                     <div class="row mt-3">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">အစိုးရဌာနအမည်</span>
                                     <span class="en">Government Department Name</span>
                                 </label>
@@ -507,7 +503,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဝန်ကြီးဌာနအမည်</span>
                                     <span class="en">Ministry Name</span>
                                 </label>
@@ -518,7 +514,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖုန်း</span>
                                     <span class="en">Phone</span>
                                 </label>
@@ -529,7 +525,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -540,7 +536,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
@@ -554,11 +550,10 @@
                 <div class="row">
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
                                 <span class="en">Company Address</span>
                             </label>
-                            <b class="text-danger">*</b>
                             <br />
                             <textarea class="form-control" name="ultimateAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ultimate_address }}</textarea>
                         </fieldset>
@@ -588,7 +583,7 @@
                 <div class="row">
                     <div class="col-6 parentTypeSelect">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
                                 <span class="en">Organization Type</span>
                             </label>
@@ -610,7 +605,7 @@
                     <div class="row mt-3">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ကုမ္ပဏီအမည်</span>
                                     <span class="en">Company Name</span>
                                 </label>
@@ -621,7 +616,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                                     <span class="en">Company Registration No</span>
                                 </label>
@@ -632,7 +627,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
                                     <span class="en">Company Registration Date</span>
                                 </label>
@@ -644,7 +639,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">နိုင်ငံ</span>
                                     <span class="en">Country</span>
                                 </label>
@@ -663,7 +658,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖုန်း</span>
                                     <span class="en">Phone</span>
                                 </label>
@@ -674,7 +669,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -685,7 +680,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
@@ -700,7 +695,7 @@
                     <div class="row mt-3">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">အစိုးရဌာနအမည်</span>
                                     <span class="en">Government Department Name</span>
                                 </label>
@@ -711,7 +706,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဝန်ကြီးဌာနအမည်</span>
                                     <span class="en">Ministry Name</span>
                                 </label>
@@ -722,7 +717,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖုန်း</span>
                                     <span class="en">Phone</span>
                                 </label>
@@ -733,7 +728,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -744,7 +739,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
+                                <label class="required">
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
@@ -758,11 +753,10 @@
                 <div class="row">
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
+                            <label class="required">
                                 <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
                                 <span class="en">Company Address</span>
                             </label>
-                            <b class="text-danger">*</b>
                             <br />
                             <textarea class="form-control" name="parentAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
                         </fieldset>

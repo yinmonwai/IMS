@@ -19,7 +19,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-12">
-                        <label class="modallabel">
+                        <label class="modallabel required">
                             <span class="en">Item Name</span> <span class="mm"> ပစ္စည်းအမည်</span>
                         </label>
                         <input class="form-control description" name="description" required>
@@ -29,7 +29,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span class="mm">HS
                                 ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                         <select id="hscodeid" class="form-control hsCode_id machine_search" name="hsCode_id" required
                             autocomplete="off">
@@ -59,20 +59,20 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel">
+                        <label class="modallabel required">
                             <span class="en">Unit</span> <span class="mm">ယူနစ် </span>
                         </label>
                         <input class="form-control unit" name="unit" required>
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-6" style="padding:0px;"><span
+                        <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                 class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
                         <input type="number" class="form-control unitPrice" name="unitPrice" required min="0" step="any">
                     </div>
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency </span></label>
                         <select class="form-control currency_id" name="currency_id_two" required>
                             <option class="currency1" value="1">USD</option>
@@ -80,7 +80,7 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">ငွေလဲလှယ်နှုန်း</span><span class="en">Exchange Rate
                             </span></label>
                         <input type="number" name="exchangeRate" disabled class="form-control exchangeRate">
@@ -88,7 +88,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-6" style="padding:0px;"><span
+                        <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                 class="mm">အရေအတွက်</span><span class="en">Quantity</span></label>
                         <input id="mQty" class="form-control qty" name="qty" required min="0"
                             step="any" >
@@ -101,7 +101,7 @@
                 </div>
                 <div class="row mt-2">
                     <div id="m_type_container" class="col">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">ပစ္စည်းအမျိုးအစား</span><span class="en">Type of Machine
                             </span></label>
                         <select class="form-control machineType_id" name="machineType_id" required>
@@ -112,7 +112,7 @@
                         </select>
                     </div>
                     <div id="importCtryContainer" class="col">
-                        <label id="country_label" class="modallabel col-md-12" style="padding:0px;"><span
+                        <label id="country_label" class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="en">Country of
                                 Origin</span></label>
 

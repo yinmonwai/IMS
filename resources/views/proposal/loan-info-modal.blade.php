@@ -15,7 +15,7 @@
                     <div class="row">
                         <div class="col-6 form-group">
                             <fieldset class="form-group">
-                                <label><span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
+                                <label class="required"><span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
                                         Type</span></label>
                                 <select class="form-control" name="loanType">
                                     <option value="">Select</option>
@@ -27,7 +27,7 @@
                         </div>
                         <div class="col-6 form-group">
                             <fieldset class="form-group">
-                                <label><span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span
+                                <label class="required"><span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span
                                         class="en">Foreign/Local Loan</span></label>
                                 <select class="form-control" name="loanInfo">
                                     <option value="">Select</option>
@@ -41,7 +41,7 @@
                     <div class="row mt-3">
                         <div class="col-12 form-group">
                             <fieldset class="form-group">
-                                <label><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="en">Name of
+                                <label class="required"><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="en">Name of
                                         Lender</span></label>
                                 <input class="form-control" name="loanOrg">
                             </fieldset>
@@ -50,20 +50,20 @@
                     <div class="row mt-3">
                         <div class="col-4 form-group">
                             <fieldset class="form-group">
-                                <label><span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate
+                                <label class="required"><span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate
                                         per annum</span></label>
                                 <input step="0.001" type="number" class="form-control" name="loanInterest">
                             </fieldset>
                         </div>
                         <div class="col-5 form-group">
                             <fieldset class="form-group">
-                                <label><span class="mm">ချေးငွေပမာဏ</span> <span class="en">Loan
+                                <label class="required"><span class="mm">ချေးငွေပမာဏ</span> <span class="en">Loan
                                         Amount</span></label>
                                 <input step="0.001" type="number" class="form-control" name="loanAmount">
                             </fieldset>
                         </div>
                         <div class="col-3 form-group">
-                            <label><span class="mm">ငွေကြေး</span><span class="en">Currency</span></label>
+                            <label class="required"><span class="mm">ငွေကြေး</span><span class="en">Currency</span></label>
                             <select id="reinvestCurrency" class="form-control form-select" name="loneCurrency">
                                 <option value="">Select</option>
                                 @foreach ($currencies as $val)
@@ -89,7 +89,7 @@
                         <div class="row loanAttach">
                             <div class="col-12 form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့်
+                                    <label class="required"><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့်
                                             ချေးငွေစာချုပ်</span> <span class="en">Loan Agreement including
                                             Repayment schedule</span></label>
                                     <input id="file" type="file" class="form-control" name="loanAtt">

@@ -6,8 +6,8 @@
 
             <div class="col-12 mt-3">
                 <fieldset class="form-group">
-                    <label><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား <span style="color:red">*</span> </span><span class="en">Type of
-                            Business<span style="color:red">*</span></span></label> <br>
+                    <label class="required"><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား <span style="color:red">*</span> </span><span class="en">Type of
+                            Business</span></label> <br>
                     <select name="comBusinessType" class="form-select search"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
@@ -18,7 +18,7 @@
                     </select>
                     <div class="row">
                         <div class="col">
-                            <label for="" class="modallabel col-md-12 mt-3"><span class="en">Business
+                            <label for="" class="modallabel col-md-12 mt-3 required"><span class="en">Business
                                     System</span><span class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></label>
                             <select name="businessSystem" class="form-select mt-1 businessSystem"
                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -37,21 +37,21 @@
                             </select>
                         </div>
                         <div class="col" id="otherBS">
-                            <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
+                            <label class="modallabel col-md-12 mt-3 required" style="padding:0px;"><span
                                     class="mm">အခြားလုပ်ငန်းဆောင်ရွက်မှုစနစ်</span><span class="en">
                                     Other Business System </span></label>
                             <input name="otherBusinessSystem" value="{{ $profile->other_business_system?->name }}"
                                 class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }} />
                         </div>
                     </div>
-                    <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
-                            class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်) <span style="color:red">*</span></span><span class="en">
-                            Bushiness Type (Detail) <span style="color:red">*</span> </span></label>
+                    <label class="modallabel col-md-12 mt-3 required" style="padding:0px;"><span
+                            class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်) </span><span class="en">
+                            Bushiness Type (Detail) </span></label>
                     <textarea name="businessTypeDes" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->BusinessTypeDes }}</textarea>
                 </fieldset>
             </div>
             <div class="col-6 mt-3">
-                <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">ပြည်တွင်းရောင်းချမှု/
+                <label class="modallabel col-md-12 required" style="padding:0px;"><span class="mm">ပြည်တွင်းရောင်းချမှု/
                         ဝန်ဆောင်မှူအချိုး</span><span class="en">
                         Domestic
                         market sales / Total sales (%) </span></label>
@@ -59,7 +59,7 @@
                     value="{{ $profile->local_sale_ratio }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
             </div>
             <div class="col-6 mt-3">
-                <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">ပြည်ပရောင်းချမှု/
+                <label class="modallabel col-md-12 required" style="padding:0px;"><span class="mm">ပြည်ပရောင်းချမှု/
                         ဝန်ဆောင်မှုအချိုး</span><span class="en">
                         Export
                         market sales / Total sales (%) </span></label>

@@ -173,7 +173,7 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <h6 class="mt-2">
+            <h6 class="mt-2 required">
                 <b>
                     <span class="mm">၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</span>
                     <span class="en">10 years Employment Plan</span>

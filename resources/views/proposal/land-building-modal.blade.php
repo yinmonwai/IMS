@@ -12,21 +12,21 @@
                 </div>
                 <div class="col-6 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="en">Building
+                        <label class="required"><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="en">Building
                                 Quantity</span></label>
                         <input type="number" min="1" step="any" class="form-control buildingInfoQty">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="en">Dimensions
+                        <label class="required"><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="en">Dimensions
                                 (layers)</span></label>
                         <input type="number" min="0" class="form-control buildingInfoFloor">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">တိုင်းတာပုံယူနစ်</span><span class="en">Unit</span></label>
+                        <label class="required"><span class="mm">တိုင်းတာပုံယူနစ်</span><span class="en">Unit</span></label>
                         <select class="form-control form-select buildingUnit">
                             <option data-lang_en="Square Feet" data-lang_mm="စတုရန်းပေ" value="feet">Square Feet</option>
                                 <option data-lang_en="Square Meter" data-lang_mm="စတုရန်းမီတာ" value="meter">Square Meter</option>
@@ -35,7 +35,7 @@
                 </div>
                 <div class="col-6 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">ဧရိယာ</span><span class="en">Area</span></label>
+                        <label class="required"><span class="mm">ဧရိယာ</span><span class="en">Area</span></label>
                         <input step="any" class="form-control buildingArea">
                     </fieldset>
                 </div>

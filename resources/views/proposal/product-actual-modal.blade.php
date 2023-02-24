@@ -16,14 +16,14 @@
                     <div id="errorProduct"></div>
                     <div class="row mt-2">
                         <div class="col-md-4">
-                            <label class="modallabel">
+                            <label class="modallabel required">
                                 <span class="en p_label"></span>
                                 <span class="mm p_label"></span>
                             </label>
                             <input class="form-control" name="desc" required>
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
+                            <label class="modallabel col-md-12 required" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                             <select class="form-control" name="hs_code_id" autocomplete="off" required>
                                 <option value="">Select</option>
@@ -34,7 +34,7 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">ထုတ်ကုန်တံဆိပ်</span><span class="en">Brands</span></label>
                             <input class="form-control" name="brand" required>
                         </div>
@@ -42,14 +42,14 @@
 
                     <div class="row mt-5">
                         <div class="col">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
                             <input type="number" class="form-control" name="qty" min="0" step="any"
                                 required>
                         </div>
 
                         <div class="col">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
                             <input class="form-control" name="unit" required>
                         </div>
@@ -66,7 +66,7 @@
                             <input name="currency_id" type="hidden">
                         </div>
                         <div class="col">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">စုစုပေါင်း</span><span class="en">Total
                                     Price</span></label>
                             <input type="number" class="form-control" name="total" step="0.01" required>

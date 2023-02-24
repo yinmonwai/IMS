@@ -15,7 +15,7 @@
                         <input type="text" hidden id="invest_id" name="invest_id">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)
+                                <label class="required"><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)
                                     </span><span class="en">Investment Start Date</span>
                                 </label>
                                 <input id="investmentStartDate" type="date" class="form-control mt-2" min="0"
@@ -24,7 +24,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)
+                                <label class="required"><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)
                                     </span><span class="en">Investment End Date</span>
                                 </label>
                                 <input disabled id="investmentEndDate" type="date" class="form-control mt-2" min="0"

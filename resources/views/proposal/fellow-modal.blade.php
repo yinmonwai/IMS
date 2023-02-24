@@ -17,13 +17,13 @@
                     <input type="text" hidden id="com_id" name="com_id" />
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
-                            <label><span class="mm">အမည်</span><span class="en">Name </span></label>
+                            <label class="required"><span class="mm">အမည်</span><span class="en">Name </span></label>
                             <input class="form-control affiliateName mt-2" name="affiliateName">
                         </fieldset>
                     </div>
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
-                            <label class="mb-2"><span class="mm"> ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ </span><span
+                            <label class="mb-2 required"><span class="mm"> ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ </span><span
                                     class="en"> Incorporated Country </span></label>
                             <select class="form-control affiliateCountry fellow_search" name="affiliateCountry">
                                 <option value="">Select</option>

@@ -21,7 +21,7 @@
                     <input type="hidden" class="profile_id" value='{{ $profile->id }}'>
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="modallabel">
+                            <label class="modallabel required">
                                 <span id="p_label_eng" class="en"></span>
                                 <span id="p_label_mm" class="mm"></span>
                             </label>
@@ -30,7 +30,7 @@
                     </div>
                     <div class="row mt-2">
                         <div class="col-md-4">
-                            <label><span class="mm">ထုတ်ကုန်နှင့်ပတ်သက်သည့်အချက်အလက်
+                            <label class="required"><span class="mm">ထုတ်ကုန်နှင့်ပတ်သက်သည့်အချက်အလက်
                                 </span>
                                 <span class="en">Information of Product </span>
                             </label>
@@ -43,7 +43,7 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-12">
+                            <label class="modallabel col-md-12 required">
                                 <span class="mm">HS
                                     ကုတ်နံပါတ်</span>
                                 <span class="en">HS Code </span>
@@ -58,7 +58,7 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-6">
+                            <label class="modallabel col-md-6 required">
                                 <span class="mm">ထုတ်ကုန်တံဆိပ်</span>
                                 <span class="en">Brands</span>
                             </label>

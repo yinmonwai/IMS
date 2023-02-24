@@ -12,25 +12,25 @@
                 <div id="errorDirector"></div>
                 <div class="col-4 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">အမည်</span><span class="en">Name </span></label>
+                        <label class="required"><span class="mm">အမည်</span><span class="en">Name </span></label>
                         <input class="form-control directorName" name="directorName">
                     </fieldset>
                 </div>
                 <div class="col-4 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">ဖုန်း</span><span class="en">Phone Number </span></label>
+                        <label class="required"><span class="mm">ဖုန်း</span><span class="en">Phone Number </span></label>
                         <input class="form-control directorPhone" name="directorPhone">
                     </fieldset>
                 </div>
                 <div class="col-4 form-group">
                     <fieldset class="form-group">
-                        <label><span class="mm">အီးမေး</span><span class="en">Email </span></label>
+                        <label class="required"><span class="mm">အီးမေး</span><span class="en">Email </span></label>
                         <input type="email" class="form-control directorEmail" name="directorEmail">
                     </fieldset>
                 </div>
                 <div class="col-6 form-group mt-2">
                     <fieldset class="form-group">
-                        <label><span class="mm">နိုင်ငံသား</span><span class="en">Nationality</span></label>
+                        <label class="required"><span class="mm">နိုင်ငံသား</span><span class="en">Nationality</span></label>
                         <select id="dirnationality" class="form-control directorNationality" name="directorNationality">
                             <option value="">Select</option>
                             @foreach ($nationality as $result)
@@ -42,14 +42,14 @@
                 </div>
                 <div class="col-6 form-group mt-2">
                     <fieldset class="form-group">
-                        <label><span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/ပတ်စ်ပို့</span><span
-                                class="en">NRC/Passport</span></label>
+                        <label class="required"><span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/ပတ်စ်ပို့ </span><span
+                                class="en">NRC/Passport </span></label>
                         <input type="email" class="form-control directorNrcandPass" name="directorNrcandPass">
                     </fieldset>
                 </div>
                 <div class="col-12 form-group mt-3">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာအပြည့်အစုံ</span><span class="en">
+                        <label class="required"><span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာအပြည့်အစုံ </span><span class="en">
                                 Address In Details </span></label>
                         <textarea class="form-control directorAddress" name="‌address"></textarea>
                     </fieldset>

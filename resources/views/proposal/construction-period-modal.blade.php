@@ -17,7 +17,7 @@
                         <input type="text" hidden id="con_id" name="id">
                         <div class="col-12 mt-3">
                             <fieldset class="form-group">
-                                <label><span class="mm">တည်ဆောက်ရေးကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                                <label class="required"><span class="mm">တည်ဆောက်ရေးကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                     </span><span class="en">Information of Construction Period </span>
                                 </label>
                                 <select id="constructionType" class="form-control" name="constructionType">
@@ -33,7 +33,7 @@
                     <div class="row">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label><span class="mm">တည်ဆောက်ရေးကာလ (စတင်)
+                                <label class="required"><span class="mm">တည်ဆောက်ရေးကာလ (စတင်)
                                     </span><span class="en">Construction Period (Start Date)</span>
                                 </label>
                                 <input id="conStartDate" type="date" class="form-control mt-2" name="conStartDate"
@@ -42,7 +42,7 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label><span class="mm">တည်ဆောက်ရေးကာလ (ပြီဆုံး)
+                                <label class="required"><span class="mm">တည်ဆောက်ရေးကာလ (ပြီဆုံး)
                                     </span><span class="en">Construction Period (End Date)</span>
                                 </label>
                                 <input id="conEndDate" type="date" class="form-control mt-2" disabled

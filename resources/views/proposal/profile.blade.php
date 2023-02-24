@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-4">
                 <fieldset class="form-group">
-                    <label>
+                    <label class="required">
                         <span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span>
                         <span class="en">Company Name</span>
                     </label>
@@ -19,7 +19,7 @@
             </div>
             <div class="col-4">
                 <fieldset class="form-group">
-                    <label>
+                    <label class="required">
                         <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                         <span class="en">Registeration No</span>
                     </label>
@@ -29,7 +29,7 @@
             </div>
             <div class="col-4">
                 <fieldset class="form-group">
-                    <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span class="en">
+                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span class="en">
                             Registered Date</span></label>
                     <input type="date" class="form-control" value="{{ $profile->CompanyRegistrationDate }}"
                         name="comRegisterDate" {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -40,15 +40,15 @@
         <div class="row mt-3">
             <x-yes-no class="col-12" name="commenced" :yes="$profile->commercialChecked === 1" data-yes-target="commencement_date_yes"
                 :no="$profile->commercialChecked === 0" data-no-target="commencement_date_no">
-                <x-slot name="title">
-                    <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား? *</span>
+                <x-slot name="title" class="required">
+                    <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ ရှိပါသလား?</span>
                     <span class="en">Commercial Date </span>
                 </x-slot>
             </x-yes-no>
         </div>
         <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)]) id="commencement_date_yes">
             <div class="col">
-                <label class="form-label">
+                <label class="form-label required">
                     <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span>
                     <span class="en">Commercial Date</span>
                 </label>
@@ -59,7 +59,7 @@
         </div>
         <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)]) id="commencement_date_no">
             <div class="col-6">
-                <label class="form-label">
+                <label class="form-label required">
                     <span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ</span>
                     <span class="en">Expected Commercial Date</span>
                 </label>
@@ -70,7 +70,7 @@
         <div class="row mt-3">
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label><span class="mm">ကုမ္ပဏီအမျိုးအစား</span><span class="en">Company
+                    <label class="required"><span class="mm">ကုမ္ပဏီအမျိုးအစား</span><span class="en">Company
                             Type</span></label>
                     <select name="comType" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
@@ -84,7 +84,7 @@
             </div>
             <div class="col-2">
                 <fieldset class="form-group">
-                    <label><span class="mm">ကုမ္ပဏီအခြေအနေ</span><span class="en">Company
+                    <label class="required"><span class="mm">ကုမ္ပဏီအခြေအနေ</span><span class="en">Company
                             Status</span></label>
                     <select name="comStatus" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
@@ -98,7 +98,7 @@
             </div>
             <div class="col-2">
                 <fieldset class="form-group">
-                    <label><span class="mm">နိုင်ငံခြားကုမ္ပဏီ</span><span class="en">Foregin
+                    <label class="required"><span class="mm">နိုင်ငံခြားကုမ္ပဏီ</span><span class="en">Foregin
                             Company</span></label>
                     <select name="comForeign" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="No" {{ 'No' == $profile->ForeginCompany ? 'selected' : '' }}>No
@@ -111,7 +111,7 @@
             </div>
             <div class="col-2">
                 <fieldset class="form-group">
-                    <label>
+                    <label class="required">
                         <span class="mm">အသေးစား ကုမ္ပဏီ</span>
                         <span class="en">Small Company</span>
                     </label>
@@ -163,8 +163,8 @@
             </div> --}}
             <div class="col-12 mt-3">
                 <fieldset class="form-group">
-                    <label><span class="mm">ရုံးခန်းလိပ်စာ</span><span class="en">Office
-                            Address</span></label> <b class="text-danger">*</b>
+                    <label class="required"><span class="mm">ရုံးခန်းလိပ်စာ</span><span class="en">Office
+                            Address</span></label>
                     <br />
                     <textarea class="form-control" name="comOffAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->OfficeAddress }}</textarea>
                 </fieldset>
@@ -177,9 +177,9 @@
         <div class="row mt-3">
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label>
-                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ် <span style="color:red">*</span></span>
-                        <span class="en">Permit / Endorsement No. <span style="color:red">*</span> </span>
+                    <label class="required">
+                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</span>
+                        <span class="en">Permit / Endorsement No. </span>
                     </label>
                     <input class="form-control" value="{{ $profile->PermitNo ?? $user->permit_no }}"
                         name="comPermitno" {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -187,8 +187,8 @@
             </div>
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ <span style="color:red">*</span></span><span
-                            class="en">Permit / Endorsement Date <span style="color:red">*</span></span></label>
+                    <label class="required"><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ </span><span
+                            class="en">Permit / Endorsement Date</span></label>
                     <input type="date" class="form-control" value="{{ $profile->PermitDate }}"
                         name="comPermitdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
@@ -197,7 +197,7 @@
         <div class="row mt-3">
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label>
+                    <label class="required">
                         <span class="mm">ခွင့်ပြုမိန့် /အတည်ပြုမိန့် </span>
                         <span class="en"> Permit/Endorsement Type</span>
                     </label>
@@ -216,7 +216,7 @@
             </div>
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label>
+                    <label class="required">
                         <span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ</span>
                         <span class="en">Form of Investment</span>
                     </label>

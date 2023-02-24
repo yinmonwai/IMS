@@ -24,7 +24,7 @@
                 <div class="row mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                            <label class="required"><span class="mm">မြေငှားသက်တမ်းကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                 </span><span class="en">Information of Land rights
                                     period</span>
                             </label>
@@ -52,7 +52,7 @@
                 <div class="row mt-3">
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြေငှားသက်တမ်း(စတင်)
+                            <label class="required"><span class="mm">မြေငှားသက်တမ်း(စတင်)
                                 </span><span class="en">Land rent period Start
                                     Date </span></label>
                             <input id="landRentFrom" type="date" oninput="calculateLandLeasePeriod()" class="form-control mt-2" name="landRentFrom">
@@ -60,7 +60,7 @@
                     </div>
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
+                            <label class="required"><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
                                 </span><span class="en">Land rent period End
                                     Date</span></label>
                             <input disabled id="landRentTo" type="date" class="form-control mt-2" name="landRentTo" readonly>

@@ -16,7 +16,7 @@
                     <div id="errorService"></div>
                     <div class="row mt-2">
                         <div class="col">
-                            <label class="modallabel">
+                            <label class="modallabel required">
                                 <span class="en p_label"></span>
                                 <span class="mm p_label"></span>
                             </label>
@@ -24,13 +24,13 @@
                         </div>
 
                         <div class="col">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
                             <input type="number" class="form-control" name="qty" min="0" required>
                         </div>
 
                         <div class="col">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>
                             <input class="form-control" name="unit" required>
                         </div>
@@ -50,7 +50,7 @@
                             <input name="currency_id" type="hidden">
                         </div>
                         <div class="col">
-                            <label class="modallabel col-md-6" style="padding:0px;"><span
+                            <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">စုစုပေါင်း</span><span class="en">Total
                                     Price</span></label>
                             <input type="number" step="0.01" class="form-control" name="total" step="0.01"

@@ -15,7 +15,7 @@
                 <div class="row">
                 <div class="form-group col-md-12">
                     <div class="col-md-12">
-                        <label class="modallabel">
+                        <label class="modallabel required">
                             <span class="en">Positions</span> <span class="mm">ရာထူး </span>
                         </label>
                         <select id="employeeposition" class="form-control position" name="position">

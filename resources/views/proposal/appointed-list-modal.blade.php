@@ -13,37 +13,37 @@
                     <div id="errorAppointedLabour"></div>
                     <div class="row mx-auto">
                         <div class="col-md-6">
-                            <label for="empName" class="en">Name</label> <label for="empName"
-                                class="mm">အမည်</label>
+                            <label for="empName" class="en required">Name</label> <label for="empName"
+                                class="mm required">အမည်</label>
                             <input required id="empName" type="text " class="form-control" name="name">
                         </div>
                         <div class="col-md-6">
-                            <label for="phoneNo" class="en"> Phone No. </label> <label for="phoneNo"
-                                class="mm"> ဖုန်းနံပါတ် </label>
+                            <label for="phoneNo" class="en required"> Phone No. </label> <label for="phoneNo"
+                                class="mm required"> ဖုန်းနံပါတ် </label>
                             <input required id="phoneNo" class="form-control" name="phone">
                         </div>
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empEmail" class="en">Email</label> <label for="empEmail" class="mm">
+                            <label for="empEmail" class="en required">Email</label> <label for="empEmail" class="mm required">
                                 အီးမေးလ် </label>
                             <input required id="empEmail" type="email " class="form-control" name="email">
                         </div>
                         <div class="col-md-6">
-                            <label for="empPassport" class="en"> Passport No </label> <label for="empPassport"
-                                class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ် </label>
+                            <label for="empPassport" class="en required"> Passport No </label> <label for="empPassport"
+                                class="mm required"> နိုင်ငံကူးလက်မှတ်အမှတ် </label>
                             <input required id="empPassport" class="form-control" name="passportNo">
                         </div>
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empDob" class="en"> Date of Birth </label> <label for="empDob"
-                                class="mm"> မွေးသက္ကရာဇ် (လရက်နှစ်) </label>
+                            <label for="empDob" class="en required"> Date of Birth </label> <label for="empDob"
+                                class="mm required"> မွေးသက္ကရာဇ် (လရက်နှစ်) </label>
                             <input required id="empDob" type="date" class="form-control" name="dateOfBirth">
                         </div>
                         <div class="col-md-6">
-                            <label for="empGender" class="en"> Gender </label> <label for="empGender"
-                                class="mm"> ကျား/မ </label>
+                            <label for="empGender" class="en required"> Gender </label> <label for="empGender"
+                                class="mm required"> ကျား/မ </label>
                             <select required id="empGender" class="form-control" name="gender">
                                 <option value="">Choose</option>
                                 <option data-lang_mm="ကျား" data-lang_en="Male" value="1">Male</option>
@@ -53,8 +53,8 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empNationality" class="en mb-2"> Nationality </label> <label
-                                for="empNationality" class="mm mb-2"> နိုင်ငံသား </label>
+                            <label for="empNationality" class="en mb-2 required"> Nationality </label> <label
+                                for="empNationality" class="mm mb-2 required"> နိုင်ငံသား </label>
                             <select required id="empNationality" class="form-control" name="nationality_id">
                                 <option value="">Choose</option>
                                 @foreach ($nationality as $n)
@@ -63,8 +63,8 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label for="empWorkPermit" class="en"> Work Permit </label> <label for="empWorkPermit"
-                                class="mm"> အလုပ်လုပ်ခွင့်ကာလ </label>
+                            <label for="empWorkPermit" class="en required"> Work Permit </label> <label for="empWorkPermit"
+                                class="mm required"> အလုပ်လုပ်ခွင့်ကာလ </label>
                             <select required id="empWorkPermit" onchange="workDurationApproveDate()"
                                 class="form-control mt-2" name="workPermit">
                                 <option value="">Choose</option>
@@ -76,14 +76,14 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empMicFrom" class="en"> MIC Aprrove Duration (From) </label> <label
-                                for="empMicFrom" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </label>
+                            <label for="empMicFrom" class="en required"> MIC Aprrove Duration (From) </label> <label
+                                for="empMicFrom" class="mm required"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(မှ) </label>
                             <input required id="empMicFrom" type="date" onchange="workDurationApproveDate()"
                                 class="form-control" name="startWorkingDate">
                         </div>
                         <div class="col-md-6">
-                            <label for="empMicTo" class="en"> MIC Aprrove Duration (To) </label> <label
-                                for="empMicTo" class="mm"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ) </label>
+                            <label for="empMicTo" class="en required"> MIC Aprrove Duration (To) </label> <label
+                                for="empMicTo" class="mm required"> ကော်မရှင့်ခွင့်ပြုသည့်ကာလ(အထိ) </label>
                             <input required id="empMicTo" type="date" class="form-control" name="endWorkingDate"
                                 readonly>
                         </div>
@@ -91,8 +91,8 @@
 
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empMarital" class="en"> Marital Status </label> <label for="empMarital"
-                                class="mm"> အိမ်ထောင် ရှိ/မရှိ </label>
+                            <label for="empMarital" class="en required"> Marital Status </label> <label for="empMarital"
+                                class="mm required"> အိမ်ထောင် ရှိ/မရှိ </label>
                             <select required id="empMarital" class="form-control mt-2" name="maritalStatus">
                                 <option value="">Choose</option>
                                 <option data-lang_mm="အိမ်ထောင်ရှိ" data-lang_en="Married" value="1">Married</option>
@@ -100,8 +100,8 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label for="empCountry" class="en mb-2"> Country of Passport Issue </label> <label
-                                for="empCountry" class="mm mb-2"> နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </label>
+                            <label for="empCountry" class="en mb-2 required"> Country of Passport Issue </label> <label
+                                for="empCountry" class="mm mb-2 required"> နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </label>
                             <select required id="empCountry" class="form-control empCountry"
                                 name="passport_country_id">
                                 <option value="">Choose</option>
@@ -113,8 +113,8 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empPosition" class="en mb-2"> Labour Position </label> <label
-                                for="empPosition" class="mm mb-2"> ဝန်ထမ်းရာထူး </label>
+                            <label for="empPosition" class="en mb-2 required"> Labour Position </label> <label
+                                for="empPosition" class="mm mb-2 required"> ဝန်ထမ်းရာထူး </label>
                             <select required id="empPosition" class="form-control" name="position_id">
                                 <option value="">Choose</option>
                                 @foreach ($position as $p)
@@ -123,15 +123,15 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label for="empSalary" class="en"> Current Salary </label> <label for="empSalary"
-                                class="mm"> လက်ရှိလစာ </label>
+                            <label for="empSalary" class="en required"> Current Salary </label> <label for="empSalary"
+                                class="mm required"> လက်ရှိလစာ </label>
                             <div class="row mt-2">
                                 <div class="col-9">
                                     <input required type="number" id="empSalary" class="form-control"
                                         name="currentSalary" min="0">
                                 </div>
                                 <div class="col-3">
-                                    <select required id="empCurrency" class="form-control" name="currency_id">
+                                    <select required id="empCurrency" class="form-control required" name="currency_id">
                                         <option value="1">USD</option>
                                         <option value="2">MMK</option>
                                     </select>
@@ -141,13 +141,13 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label class="mb-2"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span
+                            <label class="mb-2 required"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span
                                     class="en"> Address in Local</span></label>
                             <br />
                             <textarea id="empLocalAddress" class="form-control" name="localAddress"></textarea>
                         </div>
                         <div class="col-md-6">
-                            <label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span
+                            <label class="mb-2 required"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span
                                     class="en"> Address in Foreign</span></label>
                             <br />
                             <textarea id="empForeignAddress" class="form-control" name="foreignAddress"></textarea>
@@ -155,12 +155,12 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empApprovalLetter"><span class="en"> MIC Approval Letter No.
+                            <label for="empApprovalLetter" class="required"><span class="en"> MIC Approval Letter No.
                                 </span><span class="mm"> ကော်မရှင်ခွင့်ပြုစာ အမှတ် </span></label>
                             <input required id="empApprovalLetter" class="form-control mt-2" name="approveLetterNo">
                         </div>
                         <div class="col-md-6">
-                            <label for="comission-approval-date"><span class="en">MIC Approval
+                            <label for="comission-approval-date" class="required"><span class="en">MIC Approval
                                     Date</span><span class="mm">ကော်မရှင်ခွင့်ပြု ရက်</span></label>
                             <input required id="comission-approval-date" type="date"
                                 onchange="workDurationApproveDate()" class="form-control mt-2" name="approveDate">
@@ -168,7 +168,7 @@
                     </div>
                     <div class="row mx-auto mt-2">
                         <div class="col-md-6">
-                            <label for="empStayExtension"><span class="en"> Stay Extension Times </span><span
+                            <label for="empStayExtension" class="required"><span class="en"> Stay Extension Times </span><span
                                     class="mm"> နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ </span></label>
                             <input required id="empStayExtension" type="number" class="form-control mt-2"
                                 min="0" name="stayExtentionTime">

@@ -12,7 +12,7 @@
             <div class="col-6 row">
                 <div class="col-10">
                     <fieldset class="form-group">
-                        <label for="TotalInvestmentAmount">
+                        <label class="required" for="TotalInvestmentAmount">
                             <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း) </span>
                             <span class="en">Total Investment Amount (In Million)</span>
                         </label>
@@ -102,7 +102,7 @@
         </div>
         <div class="row mt-3">
             <div class="col-md-12">
-                <h6>
+                <h6 class="required">
                     <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယားများ </span>
                     <span class="en">Detail list of Capital to be contributed</span>
                 </h6>
@@ -222,7 +222,7 @@
         </div>
         <div class="row mt-3">
             <div class="col-md-12">
-                <h6><span class="mm">ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span>
+                <h6 class="required"><span class="mm">ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span>
                     <span class="en">Investment Amount as approved by MIC </span>
                 </h6>
                 <table class="table-bordered mt-3 table">

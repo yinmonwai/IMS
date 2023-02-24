@@ -19,7 +19,7 @@
                     <div id="errorService"></div>
                     <div class="row mt-2">
                         <div class="col-md-6">
-                            <label><span class="mm">ဝန်ဆောင်မှုနှင့်ပတ်သက်သည့်အချက်အလက်
+                            <label class="required"><span class="mm">ဝန်ဆောင်မှုနှင့်ပတ်သက်သည့်အချက်အလက်
                                 </span><span class="en">Information of Service </span>
                             </label>
                             <select class="form-control mt-2" id="serviceinfoselect" name="serviceinfotype">
@@ -29,7 +29,7 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="modallabel">
+                            <label class="modallabel required">
                                 <span id="s_label_eng" class="en"></span>
                                 <span id="s_label_mm" class="mm"></span>
                             </label>

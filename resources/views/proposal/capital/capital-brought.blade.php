@@ -14,7 +14,7 @@
                     <div class="errors"></div>
                     <div class="row">
                         <div class="col-md-12">
-                            <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်
+                            <label class="required"><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                 </span><span class="en">Information of foreign capital to be brought </span>
                             </label>
                             <select class="form-control mt-2" id="foreigncapitalselect" name="foreignCapitalType">
@@ -29,7 +29,7 @@
                     <div class="row mt-2">
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)
+                                <label class="required"><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)
                                     </span><span class="en">Foreign capital to be brought(From)</span>
                                 </label>
                                 <input id="capitalFrom" type="date" class="form-control mt-2" oninput="calculate()"
@@ -38,7 +38,7 @@
                         </div>
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)
+                                <label class="required"><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)
                                     </span><span class="en">Foreign capital to be brought(To)</span>
                                 </label>
                                 <input id="capitalTo" type="date" class="form-control mt-2" name="capitalTo"

@@ -20,7 +20,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-12">
-                        <label class="modallabel">
+                        <label class="modallabel required">
                             <span class="en">Raw Name</span> <span class="mm">ကုန်ကြမ်းအမည် </span>
                         </label>
                         <input class="form-control description1" name="description1" required>
@@ -29,7 +29,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span class="mm">HS
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span class="mm">HS
                                 ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
                         <select id="hscode1" class="form-control hsCode_id1 raw_search" name="hsCode_id1" required
                             autocomplete="off">
@@ -59,20 +59,20 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel">
+                        <label class="modallabel required">
                             <span class="en">Unit</span> <span class="mm">ယူနစ် </span>
                         </label>
                         <input class="form-control unit1" name="unit1">
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-6" style="padding:0px;"><span
+                        <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                 class="mm">ဈေးနှုန်း</span><span class="en">Unit Price</span></label>
                         <input type="number" class="form-control unitPrice1" name="unitPrice1" required min="0" step="any">
                     </div>
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency </span></label>
                         <select class="form-control currency_id1" name="currency_id1" required>
                             <option class="currency1" value="1">USD</option>
@@ -80,7 +80,7 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">ငွေလဲလှယ်နှုန်း</span><span class="en">Exchange Rate
                             </span></label>
                         <input type="number" name="exchangeRate1" disabled class="form-control exchangeRate1">
@@ -88,7 +88,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-6" style="padding:0px;"><span
+                        <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                 class="mm">အရေအတွက်</span><span class="en">Quantity</span></label>
                         <input type="number" id="rawQty" class="form-control qty1" name="qty1" required min="0"
                             step="any" >
@@ -101,7 +101,7 @@
                 </div>
                 <div class="row mt-2">
                     <div id="r_type_container" class="col">
-                        <label class="modallabel col-md-12" style="padding:0px;"><span
+                        <label class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span><span class="en">Tax
                                 incentive or Tax</span></label>
                         <select class="form-control isTaxExempt" name="isTaxExempt">
@@ -112,7 +112,7 @@
                         </select>
                     </div>
                     <div id="exportCtryContainer" class="col">
-                        <label id="country_label1" class="modallabel col-md-12" style="padding:0px;"><span
+                        <label id="country_label1" class="modallabel col-md-12 required" style="padding:0px;"><span
                                 class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="en">Country of
                                 Origin</span></label>
                         <select id="exportCountries" class="form-control country_id1" multiple name="country_id1[]"
