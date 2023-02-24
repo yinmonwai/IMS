@@ -6,6 +6,7 @@ $(document).ready(function () {
         $(".addlandRent").attr("disabled", true);
         e.preventDefault();
         var data = {
+            landRentId:$("#landRentId").val(),
             leaseStartDate: $("#landRentFrom").val(),
             leaseEndDate: $("#landRentTo").val(),
             leasePeriod: [
@@ -73,6 +74,7 @@ $(document).ready(function () {
         $("#errorLandRent").html("");
         $("#LandRentModal").find("input").val("");
         $("#landRentInformation").val("");
+        $(".addlandRent").html('Save');
     });
 
     async function fetchLandRent() {
@@ -106,5 +108,39 @@ $(document).ready(function () {
                 },
             });
         }
+    });
+
+    $(document).on("click","#viewLandRentBtn",function(e){
+
+        e.preventDefault();
+
+        $('#landRentId').val($(this).val());
+        $(".addlandRent").html('Update');
+
+        var data = {
+            id: $(this).val()
+        };
+        $.ajax({
+            type: "get",
+            url: route("viewLandRentInfo"),
+            data: data,
+            dataType: "json",
+            success: function (res) {
+                console.log(res.landRents);
+
+                var leasePeriod = res.landRents.leasePeriod.split(",");
+                var year = leasePeriod[0];
+                var month = leasePeriod[1];
+                var day = leasePeriod[2];
+
+                $('#leasePeriod_year').val(year);
+                $('#leasePeriod_month').val(month);
+                $('#leasePeriod_date').val(day);
+
+                $('#landRentInformation').val(res.landRents.information);
+                $('#landRentFrom').val(res.landRents.leaseStartDate);
+                $('#landRentTo').val(res.landRents.leaseEndDate);
+            }
+        });
     });
 });

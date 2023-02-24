@@ -5,12 +5,14 @@ $(document).ready(function () {
     fetchBuildingInfo();
     $(".addBuildingInfo").click(function (e) {
         e.preventDefault();
+
         var data = {
             qty: $(".buildingInfoQty").val(),
             unit: $(".buildingUnit").val(),
             area: $(".buildingArea").val(),
             floor: $(".buildingInfoFloor").val(),
             land_id: $("#land_land_id").val(),
+            building_id:$("#buildingId").val()
         };
         console.log(data);
         $.ajaxSetup({
@@ -81,7 +83,9 @@ $(document).ready(function () {
                                 <td>" +
                                 item.floor +
                                 '</td>\
-                                <td><button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="' +
+                                <td><button id="edit_buldingInfo" data-show-modal="building_info" class="btn btn-warning edit_buldingInfo btn-sm" type="button" value="' +
+                                item.id +
+                                '" ><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="' +
                                 item.id +
                                 '" ><i class="far fa-trash-alt"></i></button></td>\
                             </tr>';
@@ -116,5 +120,27 @@ $(document).ready(function () {
                 },
             });
         }
+    });
+    $(document).on('click','#edit_buldingInfo',function(e){
+        e.preventDefault();
+
+        $('#buildingId').val($(this).val());
+
+        var data = {
+            id: $(this).val()
+        };
+        $.ajax({
+            type: "get",
+            url: route("viewBuildingInfo"),
+            data: data,
+            dataType: "json",
+            success: function (res) {
+                console.log(res);
+                $('.buildingInfoQty').val(res.buildingInfo.qty);
+                $('.buildingInfoFloor').val(res.buildingInfo.floor);
+                $('.buildingUnit').val(res.buildingInfo.unit);
+                $('.buildingArea').val(res.buildingInfo.area);
+            }
+        });
     });
 });

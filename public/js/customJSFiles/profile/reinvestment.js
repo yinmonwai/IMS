@@ -5,6 +5,7 @@ $(document).ready(function () {
     fetchReinvestAmount();
     $("#ReinvestModal").on("hidden.bs.modal",function(){
         $("#errorReinvest").html("");
+        $('#reinvestSave').html("Save");
         this.reset();
         $(this).find('input').trigger('change');
     });
@@ -28,6 +29,7 @@ $(document).ready(function () {
     $("#reinvestSave").click(function (e) {
         e.preventDefault();
         var data = {
+            reinvestId: $('#reinvestId').val(),
             budgetYear: $(".budgetYear").val(),
             reinvestYear: $(".reinvestYear").val(),
             fromDate: $(".fromDate").val(),
@@ -92,7 +94,7 @@ $(document).ready(function () {
                     $.each(response.data, function (key, item) {
                         const action =
                             profileStatus != 2
-                                ? `<button class="btn btn-danger delete_reinvest btn-sm" type="button" value="${item.id}"><i class="far fa-trash-alt"></i></button>`
+                                ? `<button id="edit_reinvest" data-show-modal="ReinvestModal" class="btn btn-warning edit_reinvest btn-sm" type="button" value="${item.id}"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_reinvest btn-sm" type="button" value="${item.id}"><i class="far fa-trash-alt"></i></button>`
                                 : "";
 
                         reinvestData = `<tr>
@@ -152,6 +154,48 @@ $(document).ready(function () {
                 },
             });
         }
+    });
+
+    $(document).on('click','.edit_reinvest',function(e){
+        e.preventDefault();
+        $('#reinvestId').val($(this).val());
+        $('#reinvestSave').html("Update");
+        var data = {
+            id: $(this).val()
+        };
+        $.ajax({
+            type: "get",
+            url: route("viewReInvestInfo"),
+            data: data,
+            dataType: "json",
+            success: function (res) {
+                console.log(res.reInvestInfo);
+                $('.budgetYear').val(res.reInvestInfo.BudgetYear);
+                $('.reinvestYear').val(res.reInvestInfo.ReinvestBudgetYear);
+                $('.fromDate').val(res.reInvestInfo.FromDate);
+                $('.toDate').val(res.reInvestInfo.ToDate);
+                $('.profit').val(res.reInvestInfo.Profit);
+                $('.reinvest_currency').val(res.reInvestInfo.ReinvestCurrency);
+
+                if(res.reInvestInfo.reinvest_tax_exempt == "1"){
+                    $('#taxYes').click();
+                    $('.taxExemptDiv').removeClass('d-none');
+                    $('.approvedYear').val(res.reInvestInfo.ApprovedYear);
+                    $('.approvedYearFrom').val(res.reInvestInfo.ApprovedYearFrom);
+                    $('.approvedYearTo').val(res.reInvestInfo.ApprovedYearTo);
+                    $('.taxIncentiveYear').val(res.reInvestInfo.TaxIncentiveYear);
+                    $('.taxYearFrom').val(res.reInvestInfo.TaxYearFrom);
+                    $('.taxYearTo').val(res.reInvestInfo.TaxYearTo);
+                    $('.taxIncentiveProfit').val(res.reInvestInfo.TaxIncentiveProfit);
+                    $('.taxCurrency').val(res.reInvestInfo.TaxCurrency);
+
+                }else{
+                    $('#taxExemptDiv').addClass('d-none');
+                }
+
+            }
+        });
+
     });
 });
 

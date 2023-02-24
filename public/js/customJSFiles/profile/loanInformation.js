@@ -33,7 +33,7 @@ $(document).ready(function () {
                             loanInfoTable += `<td><a href="${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
                         }
                         if (profileStatus != 2) {
-                            loanInfoTable += `<td><button class="btn btn-danger delete_loan btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
+                            loanInfoTable += `<td><button id="edit_loan" data-show-modal="loan_info" class="btn btn-warning edit_loan btn-sm" type="button" value="${item.id}"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_loan btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 									</tr>`;
                         }
 
@@ -77,6 +77,8 @@ $(document).ready(function () {
         addTransferInfo.reset();
         $("#addTransferInfo").find("select, input").trigger('change');
         $(".loanAttach").hide(1000);
+        $('#loanInformationButton').html('Save');
+        $("#attachView").html("");
 
     });
     // loan add
@@ -123,6 +125,37 @@ $(document).ready(function () {
                 $("#loanInformationButton").attr("disabled", null);
                 console.log(response);
             },
+        });
+    });
+    $(document).on('click','#edit_loan',function(e){
+        e.preventDefault();
+        $('#loanId').val($(this).val());
+        $('#loanInformationButton').html('Update');
+        var data = {
+            id: $(this).val()
+        };
+        $.ajax({
+            type: "get",
+            url: route("viewLoanInfo"),
+            data: data,
+            dataType: "json",
+            success: function (res) {
+                console.log(res.loanInfo);
+                $('#loanType').val(res.loanInfo.LoanType);
+                $('#loanInfo').val(res.loanInfo.LoanInfo);
+                $('#loanOrg').val(res.loanInfo.LoanOrganization);
+                $('#loanInterest').val(res.loanInfo.interest);
+                $('#loanAmount').val(res.loanInfo.LoanAmount);
+                $('#reinvestCurrency').val(res.loanInfo.currency);
+                if(res.loanInfo.LoanAttah !=null){
+                    $('#loanYes').click();
+
+                    $("#attachView").html("");
+                    let attachView = '<div><a href="'+res.loanInfo.LoanAttah+'" class="btn btn-info btn-info">View</a></div>';
+                    $('#attachView').html(attachView);
+
+                }
+            }
         });
     });
 });

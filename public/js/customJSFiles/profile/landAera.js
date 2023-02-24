@@ -7,6 +7,7 @@ $(document).ready(function () {
         $(".addLandArea").attr("disabled", true);
         e.preventDefault();
         var data = {
+            landAreaId: $('#landAreaId').val(),
             information: $("#landAeraInformation").val(),
             landAreaAcres: $("#landArea").val(),
             landType: $("#landType").val(),
@@ -55,6 +56,7 @@ $(document).ready(function () {
 
     $("#LandAreaModal").on('hidden.bs.modal', function () {
         $("#errorLandArea").html("");
+        $('.addLandArea').html('Save');
         this.reset()
     })
 
@@ -127,7 +129,9 @@ $(document).ready(function () {
 
                             if (profileStatus != 2) {
                                 landAreaData +=
-                                    '<td><button class="btn btn-danger delete_landArea btn-sm" type="button" value="' +
+                                    '<td><button id="edit_landArea" data-show-modal="LandAreaModal" class="btn btn-warning edit_landArea btn-sm" type="button" value="' +
+                                    item.id +
+                                    '" ><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_landArea btn-sm" type="button" value="' +
                                     item.id +
                                     '" >\
                                 <i class="far fa-trash-alt"></i></button></td></tr>';
@@ -165,5 +169,32 @@ $(document).ready(function () {
                 },
             });
         }
+    });
+    $(document).on('click','#edit_landArea',function(e){
+        e.preventDefault();
+        $('.addLandArea').html('Update');
+        $('#landAreaId').val($(this).val());
+        var data = {
+            id: $(this).val()
+        };
+        $.ajax({
+            type: "get",
+            url: route("viewLandAreaInfo"),
+            data: data,
+            dataType: "json",
+            success: function (res) {
+                console.log(res.landAreaInfo);
+                $('#landAeraInformation').val(res.landAreaInfo.information);
+                $('#landArea').val(res.landAreaInfo.landAreaAcres);
+                $('#landType').val(res.landAreaInfo.landType);
+                // var leasePrice = res.landAreaInfo.leasePriceOneMonth?
+                $('#landLeasePrice').val(res.landLeasePrice);
+                $('#paymentType').val(res.landAreaInfo.paymentType);
+                $('#currency_id').val(res.landAreaInfo.currency_id);
+
+
+            }
+        });
+
     });
 });

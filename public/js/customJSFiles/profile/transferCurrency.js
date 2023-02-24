@@ -9,6 +9,7 @@ $(document).ready(function () {
         $("#transferModal").find("input").val("");
         $("#transferCountry").val("");
         $("#transferCurrency").val("1");
+        $('#saveProfitTransfer').html('Save');
     });
 
     $.ajaxSetup({
@@ -21,6 +22,7 @@ $(document).ready(function () {
         console.log('click');
         $("#saveProfitTransfer").attr("disabled", true);
         var data = {
+            tannsferId: $('#transferId').val(),
             transferYear: $("#transferYear").val(),
             transferAmount: $("#transferAmount").val(),
             transferCurrency: $("#transferCurrency").val(),
@@ -96,7 +98,9 @@ $(document).ready(function () {
 
                         if (canEdit) {
                             directorData +=
-                                '<td><button class="btn btn-danger delete_transfer btn-sm" type="button" value="' +
+                                '<td><button id="edit_transfer" data-show-modal="transferModal" class="btn btn-warning edit_transfer btn-sm" type="button" value="' +
+                                item.id +
+                                '"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_transfer btn-sm" type="button" value="' +
                                 item.id +
                                 '" ><i class="far fa-trash-alt"></i></button></td> </tr>';
                         } else {
@@ -142,5 +146,28 @@ $(document).ready(function () {
                 },
             });
         }
+    });
+    $(document).on('click','.edit_transfer',function(e){
+        e.preventDefault();
+        $('#transferId').val($(this).val());
+        $('#saveProfitTransfer').html('Update');
+        var data = {
+            id: $(this).val()
+        };
+        $.ajax({
+            type: "get",
+            url: route("viewTransferInfo"),
+            data: data,
+            dataType: "json",
+            success: function (res) {
+                console.log(res.transferInfo);
+                $('#transferYear').val(res.transferInfo.transfer_year);
+                $('#transferAmount').val(res.transferInfo.transfer_amount);
+                $('#transferCurrency').val(res.transferInfo.currency_id);
+                $('#transfereeName').val(res.transferInfo.transfree_name);
+                $('#transferCountry').val(res.transferInfo.country_id);
+
+            }
+        });
     });
 });

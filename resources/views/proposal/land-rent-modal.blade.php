@@ -21,6 +21,7 @@
                         </h5>
                     </div>
                 </div>
+                <input type="hidden" id="landRentId" name="landRentId">
                 <div class="row mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
@@ -30,21 +31,10 @@
                             </label>
                             <select id="landRentInformation" class="form-control" name="landRentInformation">
                                 <option value="">Select</option>
-                                <option class="en" value="0">As Per
-                                    Proposal</option>
-                                <option class="mm" value="0">မူလ</option>
-                                <option class="en" value="1">First Time
-                                    Extenstion</option>
-                                <option class="mm" value="1">ပထမအကြိမ်
-                                </option>
-                                <option class="en" value="2">Second Times
-                                    Extenstion</option>
-                                <option class="mm" value="2">ဒုတိယအကြိမ်
-                                </option>
-                                <option class="en" value="3">Another
-                                    Extension</option>
-                                <option class="mm" value="3">ထပ်တိုး
-                                </option>
+                                <option data-lang_mm="မူလ" data-lang_en="" value="0">As Per Proposal</option>                                
+                                <option data-lang_mm="ပထမအကြိမ်" data-lang_en="" value="1">First Time Extenstion</option>                                
+                                <option data-lang_mm="ဒုတိယအကြိမ်" data-lang_en="" value="2">Second Times Extenstion</option>                                
+                                <option data-lang_mm="ထပ်တိုး" data-lang_en="Another Extension" value="3">Another Extension</option>
                             </select>
                         </fieldset>
                     </div>

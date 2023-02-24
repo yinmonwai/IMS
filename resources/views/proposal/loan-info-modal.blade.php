@@ -12,12 +12,13 @@
                     <div id="errorLoan">
 
                     </div>
+                    <input type="hidden" id="loanId" name="loanId">
                     <div class="row">
                         <div class="col-6 form-group">
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
                                         Type</span></label>
-                                <select class="form-control" name="loanType">
+                                <select class="form-control" name="loanType" id="loanType">
                                     <option value="">Select</option>
                                     @foreach ($loanType as $result)
                                         <option value="{{ $result->id }}">{{ $result->name }}</option>
@@ -29,7 +30,7 @@
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">ပြည်တွင်း/ပြည်ပချေးငွေ</span> <span
                                         class="en">Foreign/Local Loan</span></label>
-                                <select class="form-control" name="loanInfo">
+                                <select class="form-control" name="loanInfo" id="loanInfo">
                                     <option value="">Select</option>
                                     <option value="Local">Local</option>
                                     <option value="Foreign">Foreign</option>
@@ -43,7 +44,7 @@
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="en">Name of
                                         Lender</span></label>
-                                <input class="form-control" name="loanOrg">
+                                <input class="form-control" name="loanOrg" id="loanOrg">
                             </fieldset>
                         </div>
                     </div>
@@ -52,14 +53,14 @@
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">အတိုးနှုန်း</span> <span class="en">Interest Rate
                                         per annum</span></label>
-                                <input step="0.001" type="number" class="form-control" name="loanInterest">
+                                <input step="0.001" type="number" class="form-control" name="loanInterest" id="loanInterest">
                             </fieldset>
                         </div>
                         <div class="col-5 form-group">
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">ချေးငွေပမာဏ</span> <span class="en">Loan
                                         Amount</span></label>
-                                <input step="0.001" type="number" class="form-control" name="loanAmount">
+                                <input step="0.001" type="number" class="form-control" name="loanAmount" id="loanAmount">
                             </fieldset>
                         </div>
                         <div class="col-3 form-group">
@@ -87,13 +88,15 @@
                             <label class="form-check-label" for="loanNo">No</label>
                         </div>
                         <div class="row loanAttach">
-                            <div class="col-12 form-group">
+                            <div class="col-10 form-group">
                                 <fieldset class="form-group">
                                     <label class="required"><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့်
                                             ချေးငွေစာချုပ်</span> <span class="en">Loan Agreement including
                                             Repayment schedule</span></label>
                                     <input id="file" type="file" class="form-control" name="loanAtt">
                                 </fieldset>
+                            </div>
+                            <div id="attachView" class="col-1 mt-4">
                             </div>
                         </div>
                     </div>

@@ -7,6 +7,7 @@
                         အချက်အလက်များ</span><span class="en">Building Information </span></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
+            <input type="hidden" name="buildingId" id="buildingId">
             <div class="modal-body row">
                 <div id="errorBuilding">
                 </div>

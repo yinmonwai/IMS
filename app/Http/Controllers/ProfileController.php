@@ -1298,19 +1298,25 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $buildingInfo = new BuildingInformation;
-            $buildingInfo->qty = $request->input('qty');
-            $buildingInfo->unit = $request->input('unit');
-            $buildingInfo->area = $request->input('area');
-            $buildingInfo->floor = $request->input('floor');
-            $buildingInfo->land_id = $request->input('land_id');
-            $buildingInfo->user_id = Auth::user()->id;
-            $buildingInfo->profile_id = Auth::user()->profile->id;
-            $buildingInfo->save();
+            $buildingId = $request->input('building_id');
+
+            $building = BuildingInformation::updateOrCreate([
+                'id'=>$buildingId
+            ],[
+                'qty'=>$request->input('qty'),
+                'unit'=>$request->input('unit'),
+                'area'=>$request->input('area'),
+                'floor'=>$request->input('floor'),
+                'user_id'=>Auth::user()->id,
+                'profile_id'=>Auth::user()->profile->id,
+                'land_id'=>$request->input('land_id')
+            ]);
+
+            $message = $buildingId ? "Successfully Updated Building Information.":"Successfully Added Building Information.";
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Successfully added building information.',
+                'message' => $message,
             ]);
         }
     }
@@ -1347,9 +1353,12 @@ class ProfileController extends Controller
                 'information' => [
                     'required',
                     Rule::when(
-                        fn ($input) => $input->information != 3,
-                        Rule::unique(ProposalLandLease::class, 'information')
-                            ->where('proposal_land_id', request('proposal_land_id'))
+                        fn ($input) => collect([
+                            0, // မူလ
+                            1, // ပထမအကြိမ်
+                            2, // ဒုတိယအကြိမ်
+                        ])->except(ProposalLandLease::find($input['landRentId'])?->information)->contains($input->information),
+                        Rule::unique(ProposalLandLease::class, 'information')->where('proposal_land_id', request('proposal_land_id')),
                     ),
                 ],
             ],
@@ -1368,22 +1377,29 @@ class ProfileController extends Controller
                 'status' => 400,
                 'errors' => $validator->getMessageBag(),
             ]);
+        }else{
+
+            $land_rent_id = $request['landRentId'];
+
+            $landRent = ProposalLandLease::updateOrCreate([
+                    'id'=>$land_rent_id
+                ],[
+                    'leaseStartDate' => $request['leaseStartDate'],
+                    'leaseEndDate'=>$request['leaseEndDate'],
+                    'leasePeriod'=> implode(',', $request['leasePeriod']),
+                    'information'=>$request['information'],
+                    'proposal_land_id'=>$request['proposal_land_id'],
+                    'user_id'=>Auth::user()->id,
+                    'profile_id'=>Auth::user()->profile->id
+                ]
+            );
+            $message = $land_rent_id ? "Land Rent Updated Already" :"Land Rent Added Already";
+
+            return response()->json([
+                'status' => 200,
+                'message' => $message,
+            ]);
         }
-
-        $LandRent = ProposalLandLease::create([
-            'leaseStartDate' => $request['leaseStartDate'],
-            'leaseEndDate' => $request['leaseEndDate'],
-            'leasePeriod' => implode(',', $request['leasePeriod']),
-            'information' => $request['information'],
-            'proposal_land_id' => $request['proposal_land_id'],
-            'user_id' => Auth::user()->id,
-            'profile_id' => Auth::user()->profile->id,
-        ]);
-
-        return response()->json([
-            'status' => 200,
-            'message' => 'Land Rent Added Already',
-        ]);
     }
 
     public function fetchLandRent(ProposalLand $id)
@@ -1411,16 +1427,35 @@ class ProfileController extends Controller
             'landAreaAcres' => 'required',
             'landType' => 'required',
             'landLeasePrice' => 'required',
-            'information' => ['required', function ($attr, $value, $fail) {
-                if ($value == 3) {
-                    return;
-                }
-                $count = ProposalLandArea::where('information', $value)
-                    ->where('proposal_land_id', request('proposal_land_id'))->count();
-                if ($count) {
-                    $fail('Duplicating ApplyTimes.');
-                }
-            }],
+            // 'information' => [
+            //     'required',
+            //     Rule::when(
+            //         fn ($input) => $input['landAreaId'] == null && $input->information!=3,
+            //         Rule::unique(ProposalLandArea::class, 'information')
+            //             ->where('proposal_land_id', request('proposal_land_id'))
+            //     ),
+            // ],
+            'information' => [
+                'required',
+                Rule::when(
+                    fn ($input) => collect([
+                        0, // မူလ
+                        1, // ပထမအကြိမ်
+                        2, // ဒုတိယအကြိမ်
+                    ])->except(ProposalLandArea::find($input['landAreaId'])?->information)->contains($input->information),
+                    Rule::unique(ProposalLandArea::class, 'information')->where('proposal_land_id', request('proposal_land_id')),
+                ),
+            ],
+            // 'information' => ['required', function ($attr, $value, $fail) {
+            //     if ($value == 3) {
+            //         return;
+            //     }
+            //     $count = ProposalLandArea::where('information', $value)
+            //         ->where('proposal_land_id', request('proposal_land_id'))->count();
+            //     if ($count) {
+            //         $fail('Duplicating ApplyTimes.');
+            //     }
+            // }],
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -1436,7 +1471,11 @@ class ProfileController extends Controller
                 $perMonth = $req['landLeasePrice'];
             }
 
-            $newLandArea = ProposalLandArea::create([
+            $landAreaId = $req['landAreaId'];
+
+            $newLandArea = ProposalLandArea::updateOrCreate([
+                'id'=> $landAreaId
+            ],[
                 'landAreaAcres' => $req['landAreaAcres'],
                 'landType' => $req['landType'],
                 'leasePriceOneYear' => $perYear,
@@ -1449,9 +1488,11 @@ class ProfileController extends Controller
                 'profile_id' => Auth::user()->profile->id,
             ]);
 
+            $message = $landAreaId ? "Land Area Updated Already":"Land Area Added Already";
+
             return response()->json([
                 'status' => 200,
-                'message' => 'Land Area Added Already',
+                'message' => $message,
             ]);
         }
     }
@@ -1489,6 +1530,17 @@ class ProfileController extends Controller
         return response()->json([
             'status' => 200,
             'newLand' => $newLand,
+        ]);
+    }
+    public function initialLandRendModal(){
+        $newLandRent = ProposalLand::create([
+            'user_id' => Auth::user()->id,
+            'profile_id' => Auth::user()->profile->id,
+        ]);
+
+        return response()->json([
+            'status' => 200,
+            'newLandRent' => $newLandRent,
         ]);
     }
 
@@ -1663,6 +1715,63 @@ class ProfileController extends Controller
         ]);
     }
 
+    public function viewLandRentInfo(Request $request){
+        $landRents = ProposalLandLease::where('id',$request->id)->first();
+        return response()->json([
+            'landRents' => $landRents
+        ]);
+    }
+
+    public function viewBuildingInfo(Request $request){
+        $buildingInfo = BuildingInformation::where('id',$request->id)->first();
+        return response()->json([
+            'buildingInfo'=>$buildingInfo
+        ]);
+    }
+
+    public function viewLandAreaInfo(Request $request){
+        $landAreaInfo = ProposalLandArea::where('id',$request->id)->first();
+
+        $landLeasePrice = $landAreaInfo->leasePriceOneMonth? $landAreaInfo->leasePriceOneMonth:$landAreaInfo->leasePriceOneYear;
+
+        return response()->json([
+            'landAreaInfo'=>$landAreaInfo,
+            'landLeasePrice'=>$landLeasePrice
+        ]);
+    }
+
+    public function viewLoanInfo(Request $request){
+        $loanInfo = LoanInformation::where('id',$request->id)->first();
+        return response()->json([
+            'loanInfo'=>$loanInfo
+        ]);
+    }
+
+    public function viewForeignCapitalInfo(Request $request){
+
+        $foreignCapitalInfo = ForeignCapitalBroughtInfo::where('id',$request->id)->first();
+
+        return response()->json([
+            'foreignCapitalInfo'=>$foreignCapitalInfo
+        ]);
+    }
+
+    public function viewReInvestInfo(Request $request){
+        $reInvestInfo = AppDetailReinvestmentAmount::where('id',$request->id)->first();
+
+        return response()->json([
+            'reInvestInfo'=>$reInvestInfo
+        ]);
+    }
+
+    public function viewTransferInfo(Request $request){
+        $transferInfo = ProfitTransfer::where('id',$request->id)->first();
+
+        return response()->json([
+            'transferInfo'=>$transferInfo
+        ]);
+    }
+
     public function deleteLandInfo(Request $request)
     {
         $land = ProposalLand::find($request->id);
@@ -1712,7 +1821,9 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            AppDetailReinvestmentAmount::create([
+            AppDetailReinvestmentAmount::updateOrCreate([
+                'id'=>$request->reinvestId
+            ],[
                 'user_id' => Auth::user()->id,
                 'BudgetYear' => $request->budgetYear,
                 'ReinvestBudgetYear' => $request->reinvestYear,
@@ -1731,9 +1842,11 @@ class ProfileController extends Controller
                 'reinvest_tax_exempt' => $request->reinvestTaxExempt,
             ]);
 
+            $message = $request->reinvestId ? "Successfully Updated Data.":"Successfully Added Data.";
+
             return response()->json([
                 'status' => 200,
-                'message' => 'Successfully added data.',
+                'message' => $message,
             ]);
         }
     }
@@ -1781,7 +1894,9 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            ProfitTransfer::create([
+            ProfitTransfer::updateOrCreate([
+                'id'=>$request->tannsferId
+            ],[
                 'user_id' => Auth::user()->id,
                 'profile_id' => Auth::user()->profile->id,
                 'transfer_year' => $request->transferYear,
@@ -1790,12 +1905,14 @@ class ProfileController extends Controller
                 'transfree_name' => $request->transfereeName,
                 'country_id' => $request->transferCountry,
             ]);
-        }
 
-        return response()->json([
-            'status' => 200,
-            'message' => 'Successfully added data.',
-        ]);
+            $message = $request->tannsferId ? "Successfully Updated Data.":"Successfully Added Data.";
+
+            return response()->json([
+                'status' => 200,
+                'message' => $message
+            ]);
+        }
     }
 
     public function getProfitTransfers()
@@ -1832,8 +1949,13 @@ class ProfileController extends Controller
             'loneCurrency' => 'required',
 
         ];
-
-        if ($request->loanRadio == 'option1') {
+        if($request->input('loanId')){
+            if($request->loanRadio == 'option1'){
+                if(LoanInformation::find($request->input('loanId'))->LoanAttah == null){
+                    $rules['loanAtt'] = 'required';
+                }
+            }
+        }elseif ($request->loanRadio == 'option1') {
             $rules['loanAtt'] = 'required';
         }
 
@@ -1845,33 +1967,41 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            $att1 = null;
-            $loanFileSize = null;
+            $data = [
+                'LoanType'=>$request->input('loanType'),
+                'LoanInfo'=>$request->input('loanInfo'),
+                'LoanOrganization'=>$request->input('loanOrg'),
+                'LoanAmount'=>$request->input('loanAmount'),
+                'currency'=>$request->input('loneCurrency'),
+                'interest'=>$request->input('loanInterest'),
+                'user_id'=>Auth::user()->id,
+                'profile_id'=>Auth::user()->profile->id
+            ];
 
-            if ($request->file('loanAtt')) {
+            if($request->loanRadio == 'option2'){
+
+                $data['LoanAttah'] = null;
+                $data['LoanAttahFilSize'] = null;
+            }elseif ($request->file('loanAtt')) {
                 $loanAttach = $request->file('loanAtt');
                 $upload_path1 = public_path().'/profile_attach/';
                 $name1 = Str::random(40).'profile_attach'.time().'.'.$loanAttach->getClientOriginalExtension();
                 $loanAttach->move($upload_path1, $name1);
                 $att1 = '/profile_attach/'.$name1;
                 $loanFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
+                $data['LoanAttah'] = $att1;
+                $data['LoanAttahFilSize'] = $loanFileSize;
             }
-            $loanInfo = new LoanInformation;
-            $loanInfo->LoanType = $request->input('loanType');
-            $loanInfo->LoanInfo = $request->input('loanInfo');
-            $loanInfo->LoanOrganization = $request->input('loanOrg');
-            $loanInfo->LoanAmount = $request->input('loanAmount');
-            $loanInfo->currency = $request->input('loneCurrency');
-            $loanInfo->interest = $request->input('loanInterest');
-            $loanInfo->LoanAttah = $att1;
-            $loanInfo->LoanAttahFilSize = $loanFileSize;
-            $loanInfo->user_id = Auth::user()->id;
-            $loanInfo->profile_id = Auth::user()->profile->id;
-            $loanInfo->save();
+
+            $loanInfo = LoanInformation::updateOrCreate([
+                'id'=>$request->input('loanId')
+            ],$data);
+
+            $message = $request->input('loanId') ? "Loan Infomation Updated Already":"Loan Infomation Added Already";
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Loan Infomation Added Already',
+                'message' => $message,
             ]);
         }
     }
@@ -1907,6 +2037,14 @@ class ProfileController extends Controller
     public function addForeignCapitalBrought(Request $request)
     {
         $validator = validator($request->all(), [
+            // 'foreignCapitalType' => [
+            //     'required',
+            //     Rule::when(
+            //         fn ($input) => $input['foreignCapitalId'] == null && $input->foreignCapitalType!=1,
+            //         Rule::unique(ForeignCapitalBroughtInfo::class, 'foreignCapitalType')
+            //             ->where('user_id', Auth::user()->id)
+            //     ),
+            // ],
             'foreignCapitalType' => ['required', function ($attr, $value, $fail) {
                 $unique = [
                     0, // မူလ
@@ -1934,7 +2072,9 @@ class ProfileController extends Controller
                 'errors' => $validator->getMessageBag(),
             ]);
         } else {
-            ForeignCapitalBroughtInfo::create([
+            ForeignCapitalBroughtInfo::updateOrCreate([
+                'id'=> $request->foreignCapitalId
+            ],[
                 'user_id' => Auth::user()->id,
                 'profile_id' => Auth::user()->profile->id,
                 'type' => $request->foreignCapitalType,
@@ -1944,9 +2084,11 @@ class ProfileController extends Controller
                 'capital_brought_month' => $request->capitalMonth,
             ]);
 
+            $message = $request->foreignCapitalId ? "Successfully Updated":"Successfully Added";
+
             return response()->json([
                 'status' => 200,
-                'message' => 'Success',
+                'message' => $message,
             ]);
         }
     }

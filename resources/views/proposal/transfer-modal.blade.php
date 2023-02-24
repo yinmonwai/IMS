@@ -7,6 +7,7 @@
             </div>
             <div class="modal-body">
                 <div id="profitTransfererror"></div>
+                <input type="hidden" name="transferId" id="transferId">
                 <div class="row">
                     <div class="col-4">
                         <label class="required"><span class="en">Fiscal year transferred</span><span

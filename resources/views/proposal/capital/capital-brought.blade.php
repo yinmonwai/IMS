@@ -17,12 +17,11 @@
                             <label class="required"><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                 </span><span class="en">Information of foreign capital to be brought </span>
                             </label>
+                            <input type="hidden" id="foreignCapitalId" name="foreignCapitalId">
                             <select class="form-control mt-2" id="foreigncapitalselect" name="foreignCapitalType">
                                 <option value="">Select</option>
-                                <option class="en" value="0">As Per Proposal</option>
-                                <option class="mm" value="0">မူလ</option>
-                                <option class="en" value="1">Another Extension</option>
-                                <option class="mm" value="1">ထပ်တိုး</option>
+                                <option data-lang_mm="မူလ" data-lang_en="As Per Proposal" value="0">As Per Proposal</option>
+                                <option data-lang_mm="ထပ်တိုး" data-lang_en="Another Extension" value="1">Another Extension</option>
                             </select>
                         </div>
                     </div>

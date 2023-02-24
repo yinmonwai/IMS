@@ -9,6 +9,7 @@
                 <div id="errorReinvest">
 
                 </div>
+                <input type="hidden" name="reinvestId" id="reinvestId">
                 <div class="row">
                     <div class="col-6">
                         <label class="required"><span class="en">Budget Year</span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့်
@@ -66,7 +67,7 @@
                     </div>
 
                 </div>
-                <div class="row mt-3 d-none" id="taxExemptDiv">
+                <div class="row mt-3 d-none taxExemptDiv" id="taxExemptDiv">
                     <div class="col-4">
                         <label class="required"><span class="en">Approved budget year</span><span class="mm">ခွင့်ပြုခဲ့သည့်
                                 ဘဏ္ဍာနှစ်</span></label>

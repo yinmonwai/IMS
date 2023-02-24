@@ -17,6 +17,7 @@
                 <div class="row">
                     <h5><span class="mm">မြေဧရိယာ</span><span class="en">Land Area</span></h5>
                 </div>
+                <input type="hidden" name="landAreaId" id="landAreaId">
                 <div class="row mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
@@ -26,21 +27,17 @@
                             </label>
                             <select id="landAeraInformation" class="form-control" name="landAreaInformation">
                                 <option value="">Select</option>
-                                <option class="en" value="0">As Per
+                                <option data-lang_en="As Per Proposal" data-lang_mm="မူလ" value="0">As Per
                                     Proposal</option>
-                                <option class="mm" value="0">မူလ</option>
-                                <option class="en" value="1">First Time
+                                <option data-lang_en="First Time
+                                Extenstion" data-lang_mm="ပထမအကြိမ်" value="1">First Time
                                     Extenstion</option>
-                                <option class="mm" value="1">ပထမအကြိမ်
-                                </option>
-                                <option class="en" value="2">Second Times
+                                <option data-lang_mm="ဒုတိယအကြိမ်" data-lang_en="Second Times
+                                Extenstion" value="2">Second Times
                                     Extenstion</option>
-                                <option class="mm" value="2">ဒုတိယအကြိမ်
-                                </option>
-                                <option class="en" value="3">Another
+                                <option data-lang_mm="ထပ်တိုး" data-lang_en="Another
+                                Extension" value="3">Another
                                     Extension</option>
-                                <option class="mm" value="3">ထပ်တိုး
-                                </option>
                             </select>
                         </fieldset>
                     </div>

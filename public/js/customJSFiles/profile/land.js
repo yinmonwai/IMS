@@ -339,8 +339,8 @@ $(document).ready(function () {
                 <td>${item.unit}</td>
                 <td>${item.area}</td>
                 <td>${item.floor}</td>
-                <td>
-                    <button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="${item.id}">
+                <td><button id="edit_buldingInfo" data-show-modal="building_info" class="btn btn-warning edit_buldingInfo btn-sm" type="button" value="${item.id}"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;
+                <button class="btn btn-danger delete_buldingInfo btn-sm" type="button" value="${item.id}">
                         <i class="far fa-trash-alt"></i>
                     </button>
                 </td>
@@ -403,7 +403,9 @@ $(document).ready(function () {
 
             if (profileStatus != 2) {
                 landAreaData +=
-                    '<td><button class="btn btn-danger delete_landArea btn-sm" type="button" value="' +
+                    '<td><button id="edit_landArea" data-show-modal="LandAreaModal" class="btn btn-warning edit_landArea btn-sm" type="button" value="' +
+                    item.id +
+                    '" ><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_landArea btn-sm" type="button" value="' +
                     item.id +
                     '" >\
                 <i class="far fa-trash-alt"></i></button></td></tr>';
@@ -536,7 +538,10 @@ function landrenttable(landRents, profileStatus) {
             "</td>";
         if (profileStatus != 2) {
             landRentData +=
-                '<td><button class="btn btn-danger delete_landRent btn-sm" type="button" value="' +
+                '<td><button data-show-modal="LandRentModal" id="viewLandRentBtn" class="btn btn-warning btn-sm btn-sm" type="button" value="' +
+                item.id +
+                '" >\
+            <i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_landRent btn-sm" type="button" value="' +
                 item.id +
                 '" >\
             <i class="far fa-trash-alt"></i></button></td></tr>';

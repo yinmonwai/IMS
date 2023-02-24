@@ -15,7 +15,7 @@ $(document).ready(function () {
                 let profileStatus = response.profile[0].status;
                 const getActions = (id) =>
                     profileStatus != 2
-                        ? `<td><button class="btn btn-danger delete_foreignCapital btn-sm" type="button" value="${id}"><i class="far fa-trash-alt"></i></button></td>`
+                        ? `<td><button id="edit_foreignCapital" data-show-modal="foreignCapital_info" class="btn btn-warning edit_foreignCapital btn-sm" type="button" value="${id}"><i class="fas fa-edit"></i></button>&nbsp;&nbsp;<button class="btn btn-danger delete_foreignCapital btn-sm" type="button" value="${id}"><i class="far fa-trash-alt"></i></button></td>`
                         : "";
                 const getCol = (type) =>
                     type == "0"
@@ -71,6 +71,7 @@ $(document).ready(function () {
     modal.on("hidden.bs.modal", () => {
         errors.empty();
         modal.find("form").get(0).reset();
+        $('#foreignCapitalButton').html('Save');
     });
     // foreign capital brought period add
     $(document).on("submit", "#addForeignCapitalBrought", function (e) {
@@ -115,6 +116,29 @@ $(document).ready(function () {
                 $("#foreignCapitalButton").attr("disabled", null);
                 console.log(response);
             },
+        });
+    });
+    $(document).on('click','#edit_foreignCapital',function(e){
+        e.preventDefault();
+        $('#foreignCapitalId').val($(this).val());
+        $('#foreignCapitalButton').html('Update');
+        var data = {
+            id: $(this).val()
+        };
+        $.ajax({
+            type: "get",
+            url: route("viewForeignCapitalInfo"),
+            data: data,
+            dataType: "json",
+            success: function (res) {
+                console.log(res.foreignCapitalInfo);
+                $('#foreigncapitalselect').val(res.foreignCapitalInfo.type);
+                $('#capitalFrom').val(res.foreignCapitalInfo.CapitalBroughtDateFrom);
+                $('#capitalTo').val(res.foreignCapitalInfo.CapitalBroughtDateTo);
+                $('#year').val(res.foreignCapitalInfo.capital_brought_year);
+                $('#month').val(res.foreignCapitalInfo.capital_brought_month);
+
+            }
         });
     });
 });
