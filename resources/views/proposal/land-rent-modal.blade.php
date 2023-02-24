@@ -31,9 +31,9 @@
                             </label>
                             <select id="landRentInformation" class="form-control" name="landRentInformation">
                                 <option value="">Select</option>
-                                <option data-lang_mm="မူလ" data-lang_en="" value="0">As Per Proposal</option>                                
-                                <option data-lang_mm="ပထမအကြိမ်" data-lang_en="" value="1">First Time Extenstion</option>                                
-                                <option data-lang_mm="ဒုတိယအကြိမ်" data-lang_en="" value="2">Second Times Extenstion</option>                                
+                                <option data-lang_mm="မူလ" data-lang_en="As Per Proposal" value="0">As Per Proposal</option>
+                                <option data-lang_mm="ပထမအကြိမ်" data-lang_en="First Time Extenstion" value="1">First Time Extenstion</option>
+                                <option data-lang_mm="ဒုတိယအကြိမ်" data-lang_en="Second Times Extenstion" value="2">Second Times Extenstion</option>
                                 <option data-lang_mm="ထပ်တိုး" data-lang_en="Another Extension" value="3">Another Extension</option>
                             </select>
                         </fieldset>
