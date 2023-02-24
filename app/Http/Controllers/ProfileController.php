@@ -1389,7 +1389,7 @@ class ProfileController extends Controller
     public function fetchLandRent(ProposalLand $id)
     {
         return [
-            'landRents' => $id->proposal_land_leases,
+            'landRents' => $id->proposal_land_leases()->orderby('information', 'asc')->orderby('leaseEndDate', 'asc')->get(),
             'profile' => auth()->user()->profile,
         ];
     }
@@ -1458,7 +1458,7 @@ class ProfileController extends Controller
 
     public function fetchLandArea()
     {
-        $landAreas = ProposalLandArea::where('user_id', Auth::user()->id)->get();
+        $landAreas = ProposalLandArea::where('user_id', Auth::user()->id)->orderby('information', 'asc')->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
         $landTypes = LandType::all();
 
@@ -1608,11 +1608,7 @@ class ProfileController extends Controller
     public function fetchLandInfo()
     {
         $lands = ProposalLand::where('user_id', Auth::user()->id)->get();
-        $leaseStartDate = null;
-        $leaseEndDate = [];
-        $firstLand = null;
-        $lastLand = null;
-
+        // dd($lands->toJSON());
         foreach ($lands as $key => $land) {
             if ($land->DetailAddress == null) {
                 $buildings = BuildingInformation::where('land_id', '=', $land->id)->get();
@@ -1632,32 +1628,16 @@ class ProfileController extends Controller
         }
 
         $lands = ProposalLand::where('user_id', Auth::user()->id)->get();
-        // foreach ($lands as $key => $land) {
-        $firstLandLeases = ProposalLandLease::with(['currency'])->select('leaseStartDate', 'leaseEndDate', 'proposal_land_id')->where('information', '=', 0)
-            ->where('user_id', Auth::user()->id)
-            ->get();
-        $lastLandLeases = ProposalLandLease::with(['currency'])->select('leaseEndDate', 'proposal_land_id')->where('information', '=', 3)
-            ->where('user_id', Auth::user()->id)
-            ->get();
-        $firstLandAreas = ProposalLandArea::with(['currency'])->where('information', '=', 0)->where('user_id', Auth::user()->id)
-            ->get();
-        $lastLandAreas = ProposalLandArea::with(['currency'])->where('information', '=', 3)->where('user_id', Auth::user()->id)
-            ->get();
-
         return response()->json([
             'lands' => $lands,
-            'firstLandLeases' => $firstLandLeases,
-            'lastLandLeases' => $lastLandLeases,
-            'lastLandAreas' => $lastLandAreas,
-            'firstLandAreas' => $firstLandAreas,
         ]);
     }
 
     public function viewLandInfo(Request $request)
     {
         $land = ProposalLand::where('id', $request->id)->first();
-        $landAreas = ProposalLandArea::where('proposal_land_id', '=', $land->id)->get();
-        $landRents = ProposalLandLease::where('proposal_land_id', '=', $land->id)->get();
+        $landAreas = ProposalLandArea::where('proposal_land_id', '=', $land->id)->orderBy('information')->get();
+        $landRents = ProposalLandLease::where('proposal_land_id', '=', $land->id)->orderBy('information')->orderBy('leaseEndDate')->get();
         $buildings = BuildingInformation::where('land_id', '=', $land->id)->get();
         $landTypes = LandType::all();
         // $buildings = $land->buildings;

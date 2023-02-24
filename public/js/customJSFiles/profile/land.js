@@ -110,77 +110,18 @@ $(document).ready(function () {
                 // console.log("res res res ", response);
                 $.each(response.lands, function (key, item) {
                     // console.log("item.id ", item.id);
-                    let finalLeaseDate = null;
                     let actions = freezed
                         ? ""
                         : `<td><button class="btn btn-danger btn-sm" type="button" value="${item.id}" id="deleteLandBtn"><i class="far fa-trash-alt"></i></button>
                         <button data-show-modal="landDiv" class="btn btn-warning btn-sm" type="button" data-id="${item.id}"><i class="fas fa-edit"></i></button></td>`;
                     let cells = "";
-
-                    let leaseStartDate;
-                    $.each(
-                        response.firstLandLeases,
-                        function (key, firstLandLease) {
-                            if (firstLandLease.proposal_land_id == item.id) {
-                                leaseStartDate = firstLandLease.leaseStartDate;
-                            }
-                        }
-                    );
-                    cells += `<td>${leaseStartDate ?? "-"}</td>`;
-
-                    $.each(
-                        response.lastLandLeases,
-                        function (key, lastLandLease) {
-                            if (lastLandLease.proposal_land_id == item.id) {
-                                if (
-                                    finalLeaseDate == null ||
-                                    new Date(lastLandLease.leaseEndDate) >
-                                        new Date(finalLeaseDate)
-                                ) {
-                                    finalLeaseDate = lastLandLease.leaseEndDate;
-                                }
-                            }
-                        }
-                    );
-
-                    if (finalLeaseDate == null) {
-                        $.each(
-                            response.firstLandLeases,
-                            function (key, firstLandLease) {
-                                if (
-                                    firstLandLease.proposal_land_id == item.id
-                                ) {
-                                    finalLeaseDate =
-                                        firstLandLease.leaseEndDate;
-                                }
-                            }
-                        );
-                    }
-
-                    // console.log("finalLeaseDate", finalLeaseDate);
-
-                    cells += `<td>${finalLeaseDate ?? "-"}</td>
+                    cells += `<td>${item.startDate ?? "-"}</td>`;
+                    cells += `<td>${item.endDate ?? "-"}</td>
                     <td>${item.DetailAddress ?? "-"}</td>`;
-
-                    let finalLandArea =
-                        response.lastLandAreas
-                            .filter((v) => v.proposal_land_id == item.id)
-                            .sort(
-                                (a, b) =>
-                                    new Date(a.created_at) -
-                                    new Date(b.created_at)
-                            )
-                            .pop() ??
-                        response.firstLandAreas.find(
-                            (v) => v.proposal_land_id == item.id
-                        );
-
-                    // console.log("finalLandArea ", finalLandArea);
-
-                    cells += `<td>${finalLandArea?.landAreaAcres ?? "-"}</td>
-                    <td>${finalLandArea?.leasePriceOneYear ?? "-"}</td>
-                    <td>${finalLandArea?.leasePriceOneMonth ?? "-"}</td>
-                    <td>${finalLandArea?.currency?.type ?? "-"}</td>`;
+                    cells += `<td>${item.LandArea.landAreaAcres ?? "-"}</td>
+                    <td>${item.LandArea.leasePriceOneYear ?? "-"}</td>
+                    <td>${item.LandArea.leasePriceOneMonth ?? "-"}</td>
+                    <td>${item.LandArea.currency?.type ?? "-"}</td>`;
 
                     $("#landInfo").append(`<tr>${actions}${cells}</tr>`);
                 });

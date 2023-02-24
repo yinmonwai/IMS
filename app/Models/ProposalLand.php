@@ -42,7 +42,11 @@ class ProposalLand extends Model
         'user_id',
         'profile_id',
     ];
-
+    protected $appends = [
+        'startDate',
+        'endDate',
+        'LandArea',
+    ];
     public function business_zone()
     {
         return $this->belongsTo(BusinessZone::class, 'businessZone_id', 'id');
@@ -81,5 +85,17 @@ class ProposalLand extends Model
     public function subtownship()
     {
         return $this->belongsTo(Subtownship::class);
+    }
+    public function getStartDateAttribute()
+    {
+        return $this->proposal_land_leases()->select('leaseStartDate')->where('information', 0)->first()?->leaseStartDate;
+    }
+    public function getEndDateAttribute()
+    {
+        return $this->proposal_land_leases()->select('leaseEndDate')->orderByDesc('information')->orderByDesc('leaseEndDate')->first()?->leaseEndDate;
+    }
+    public function getLandAreaAttribute()
+    {
+        return $this->proposal_land_areas()->orderByDesc('information')->latest()->with('currency')->first();
     }
 }
