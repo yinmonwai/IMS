@@ -353,7 +353,7 @@ $(document).ready(function () {
                             <td>${no}</td>
                             ${
                                 canEdit
-                                    ? `<td class="d-flex gap-1">
+                                    ? `<td>
                             <button class="btn btn-warning btn-sm editProductBtn" type="button" value="${val.id}" ><i class="fas fa-edit"></i></button>
                             <button class="btn btn-danger btn-sm deleteProductBtn" type="button" value="${val.id}" ><i class="far fa-trash-alt"></i></button>
                         </td>`
