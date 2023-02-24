@@ -94,7 +94,7 @@
                         <fieldset class="form-group">
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့် ကာလ
                                 </span><span class="en">Land rights authorization period</span></label>
-                            <input type="text" class="form-control mt-2" name="period" id="period" readonly>
+                            <input style="background-color:#e9ecef; opacity: 1;" type="text" class="form-control mt-2" name="period" id="period" readonly>
                         </fieldset>
                     </div>
                 </div>
@@ -139,10 +139,13 @@
                 var result = getDateDifference(new Date(fromDate), new Date(toDate));
                 var period = '';
                 if (result.years != 0) {
-                    period = period.concat(uniConvert(result.years) + 'နှစ် ');
+                    period = period.concat(uniConvert(result.years || 0) + 'နှစ် ');
                 }
                 if (result.months != 0) {
-                    period = period.concat(uniConvert(result.months) + 'လ ');
+                    period = period.concat(uniConvert(result.months || 0) + 'လ ');
+                }
+                if (result.days != 0) {
+                    period = period.concat(uniConvert(result.days || 0) + 'ရက်');
                 }
                 $("#period").val(period);
 
@@ -153,7 +156,8 @@
 
         function getDateDifference(startDate, endDate) {
             if (startDate > endDate) {
-                console.log('Start date must be before end date');
+                alert('Start date must be before end date');
+                $('#stopTo').val("");
                 return null;
             }
             var startYear = startDate.getFullYear();
