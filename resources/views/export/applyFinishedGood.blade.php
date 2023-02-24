@@ -79,7 +79,7 @@
                         </strong></p>
                 </div>
                 <div class="col-6">
-                    <p class="mt-5 fw-bold text-end me-5">B013</p>
+                    <p class="mt-5 fw-bold text-end me-5">BO13</p>
                 </div>
             </div>
             <p class="mt-5 "><span class="en mr-5">Subject:</span><span class="mm mr-5">အကြောင်းအရာ။</span>
