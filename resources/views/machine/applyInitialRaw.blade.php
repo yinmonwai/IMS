@@ -233,7 +233,7 @@
                 </div>
                 <div class="d-flex justify-content-end mt-4">
                     <button class="btn btn-green me-2">Submit</button>
-                    <button class="btn btn-outline-danger">Cancel</button>
+                    <button class="btn btn-outline-danger" onclick="history.back();">Cancel</button>
                 </div>
             </div>
     </div>

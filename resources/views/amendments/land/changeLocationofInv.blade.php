@@ -621,7 +621,7 @@
                     <hr>
                     <div class="d-flex justify-content-end mt-4" id="applyBtn">
                         <button class="btn btn-green me-2">Submit</button>
-                        <button class="btn btn-outline-danger">Cancel</button>
+                        <button onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
                     </div>
                 </div>
             </div>

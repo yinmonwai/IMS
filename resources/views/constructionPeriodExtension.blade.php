@@ -182,7 +182,7 @@
                 <hr>
                 <div class="d-flex justify-content-end mt-4">
                     <button type="submit" class="btn btn-green me-2">Submit</button>
-                    <a href="" class="btn btn-outline-danger">Cancel</a>
+                    <button onclick="history.back()" class="btn btn-outline-danger">Cancel</button>
                 </div>
             </div>
         </form>

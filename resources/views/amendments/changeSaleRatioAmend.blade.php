@@ -123,7 +123,7 @@
                 <hr>
                 <div class="mt-3 d-flex justify-content-end">
                     <button type="sumbit" class="btn btn-green me-2">Submit</button>
-                    <button class="btn btn-outline-danger">Cancel</button>
+                    <button onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
                 </div>
             </form>
         </div>
