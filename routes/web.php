@@ -120,6 +120,29 @@ Route::controller(ProfileController::class)->group(function () {
     Route::get('viewLandInfo', 'viewLandInfo')->name('viewLandInfo');
     Route::delete('/deleteLandInfo', 'deleteLandInfo')->name('deleteLandInfo');
 
+    //landRentInfo for edit
+    Route::get('initialLandRendModal', 'initialLandRendModal')->name('initialLandRendModal');
+    Route::get('viewLandRentInfo', 'viewLandRentInfo')->name('viewLandRentInfo');
+
+    //buildingInfo for edit
+    Route::get('viewBuildingInfo', 'viewBuildingInfo')->name('viewBuildingInfo');
+
+    //land area info for edit
+    Route::get('viewLandAreaInfo', 'viewLandAreaInfo')->name('viewLandAreaInfo');
+
+    //loan info for edit
+    Route::get('viewLoanInfo', 'viewLoanInfo')->name('viewLoanInfo');
+
+    //foreign capital brought info for edit
+    Route::get('viewForeignCapitalInfo', 'viewForeignCapitalInfo')->name('viewForeignCapitalInfo');
+
+    //re_investment info for edit
+    Route::get('viewReInvestInfo', 'viewReInvestInfo')->name('viewReInvestInfo');
+
+    //transfer info for edit
+    Route::get('viewTransferInfo', 'viewTransferInfo')->name('viewTransferInfo');
+
+
     //jointcompany
     Route::post('jointCompany', 'addjointComapany')->name('addJointCompany');
     Route::get('/get-jointCompany', 'fetchJointCompany')->name('getJointCompany');
