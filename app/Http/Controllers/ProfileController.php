@@ -1427,14 +1427,6 @@ class ProfileController extends Controller
             'landAreaAcres' => 'required',
             'landType' => 'required',
             'landLeasePrice' => 'required',
-            // 'information' => [
-            //     'required',
-            //     Rule::when(
-            //         fn ($input) => $input['landAreaId'] == null && $input->information!=3,
-            //         Rule::unique(ProposalLandArea::class, 'information')
-            //             ->where('proposal_land_id', request('proposal_land_id'))
-            //     ),
-            // ],
             'information' => [
                 'required',
                 Rule::when(
