@@ -104,7 +104,7 @@
                         <span class="en">Please select the year to apply.</span>
                     </p>
                     <label><span class="mm">နှစ်</span><span class="en"> Year</span></label>
-                    <select class="form-control" name="year">
+                    <select class="form-control" name="year" required>
                         <option value="">Select</option>
                         @foreach ($years as $y)
                             <option value="{{ $y->Year }}">Year {{ $y->Year }}</option>
@@ -522,7 +522,7 @@
                                 <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
                                 <span class="en">Letter number (Enter in Burmese)</span>
                                 </label>
-                            <input id="permitno" type="text" class="form-control mt-1" name="permitNo">
+                            <input id="permitno" type="text" class="form-control mt-1" name="permitNo" required>
                             <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                         </div>
                         <div class="col-md-4 px-4">
@@ -530,7 +530,7 @@
                                 <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span>
                                 <span class="en">Date of issuance of letter number</span>
                             </label>
-                            <input id="permitdate" type="date" class="form-control mt-1" name="permitDate">
+                            <input id="permitdate" type="date" class="form-control mt-1" name="permitDate" required>
                         </div>
                         <div class="col-md-4 p-6">
                             <label for="permit">
@@ -538,7 +538,7 @@
                                 <span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span>
                             </label>
                             <input id="permit" type="file" class="form-control mt-1" name="permit"
-                                accept=".pdf">
+                                accept=".pdf" required>
                         </div>
                     </div>
                     <div class="row">
@@ -549,7 +549,7 @@
                                 <span class="en">List of proposed products<span class="text-danger">(*.pdf)</span></span>
                             </label>
                             <input id="product" type="file" class="form-control mt-1" name="product"
-                                accept=".pdf">
+                                accept=".pdf" required>
                         </div>
                     </div>
 
@@ -591,7 +591,7 @@
                                             <span class="en">Amount</span>
                                         </label>
                                         <input id="amount" type="number" step="any" min="0"
-                                            class="form-control mt-1" name="amount[]">
+                                            class="form-control mt-1" name="amount[]" required>
                                     </div>
                                 </div>
                                 <div class="row mt-3">
@@ -663,7 +663,7 @@
                                             <span class="en">Shipment</span>
                                         </label>
                                         <input id="shipment" type="text" class="form-control mt-1"
-                                            name="shipment[]">
+                                            name="shipment[]" required>
                                     </div>
                                     <div class="col-md-4 px-4">
                                         <label for="invoice">
@@ -671,7 +671,7 @@
                                             <span class="en text-danger">Attach the invoice in .pdf format</span>
                                         </label>
                                         <input id="invoice" type="file" class="form-control mt-1" name="invoice[]"
-                                            required accept=".pdf">
+                                            required accept=".pdf" required>
                                     </div>
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
@@ -701,7 +701,7 @@
                                     </label>
                                     <div class="d-flex">
                                         <input type="file" class="form-control mt-1" accept="application/pdf"
-                                            name="addatt[]" />
+                                            name="addatt[]" required/>
                                     </div>
                                 </div>
                                 <div class="mt-3 d-flex justify-content-center">
@@ -778,7 +778,7 @@
                   </div>
                   <div class="col-md-4 px-4">
                     <label for="amount"><span class="mm"">တင်သွင်းမည့်တန်ဖိုး</span><span class="en">Amount</span></label>
-                    <input id="amount" type="number" step="any" min="0" class="form-control mt-1" name="amount[]" >
+                    <input id="amount" type="number" step="any" min="0" class="form-control mt-1" name="amount[]" required>
                   </div>
               </div>
 
@@ -822,11 +822,11 @@
                   </div>
                   <div class="col-md-4 px-4">
                     <label for="shipment"><span class="mm">တင်ပို့ခြင်း</span><span class="en">Shipment</span></label>
-                    <input id="shipment" type="text" class="form-control mt-1" name="shipment[]" >
+                    <input id="shipment" type="text" class="form-control mt-1" name="shipment[]" required>
                   </div>
                   <div class="col-md-4 px-4">
                     <label for="invoice"><span class="text-danger"><span class="mm text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။</span><span class="en text-danger">Attach the invoice in .pdf format</span></span></label>
-                    <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
+                    <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" accept=".pdf" required>
                   </div>
 
                </div>
@@ -861,7 +861,7 @@
             dynamicAttachArea2.insertAdjacentHTML("beforeend",
                 `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
-        <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+        <input type="file" class="form-control" accept="application/pdf" name="addatt[]" required />
 
         <button type='button' onclick="deleteDyanmicAttach2('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
