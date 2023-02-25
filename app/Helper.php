@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Profile;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 
@@ -56,5 +58,26 @@ if (! function_exists('num_to_word')) {
     function num_to_word($i)
     {
         return app('number.formatter')->format($i);
+    }
+}
+
+if (! function_exists('num_to_word_mm')) {
+    function num_to_word_mm($i)
+    {
+        return app('number.formatter_mm')->format($i);
+    }
+}
+
+if (! function_exists('user')) {
+    function user(): User
+    {
+        return auth()->user();
+    }
+}
+
+if (! function_exists('profile')) {
+    function profile(): Profile
+    {
+        return user()->profile;
     }
 }
