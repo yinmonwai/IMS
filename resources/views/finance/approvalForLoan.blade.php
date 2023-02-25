@@ -74,7 +74,7 @@
                                 value="1">
                             <label class="form-check-label" for="loanApproval">
                                 <span class="mm">ချေးငွေလျှောက်ထားမည်လား</span>
-                                <span class="en">Apply for a loan?</span>
+                                <span class="en">Will you apply for a loan?</span>
                             </label>
                         </div>
                         <div class="form-check">
@@ -244,21 +244,34 @@
                                 <div class="investTable d-none">
                                     <label for=""><b>
                                             {{-- <span class="en"> Current Invested Amount</span> --}}
-                                            <span class="">ချေးငွေပြောင်းလဲခြင်းကြောင့်
+                                            <span class="en">Modification of investment contribution model due to loan change</span>
+                                            <span class="mm">ချေးငွေပြောင်းလဲခြင်းကြောင့်
                                                 ရင်းနှီးမြှုပ်နှံထည့်ဝင်မှုပုံစံပြင်ဆင်ခြင်း</span>
                                         </b></label>
                                     <table class="table table-bordered text-center mt-2">
                                         <thead>
                                             <tr>
                                                 <th></th>
-                                                <th>မူလ</th>
-                                                <th>ပြင်ဆင်ချက်</th>
-                                                <th>ငွေကြေးပုံစံ</th>
+                                                <th>
+                                                    <span class="mm">မူလ</span>
+                                                    <span class="en">Origin</span>
+                                                </th>
+                                                <th>
+                                                    <span class="mm">ပြင်ဆင်ချက်</span>
+                                                    <span class="en">Amendment</span>
+                                                </th>
+                                                <th>
+                                                    <span class="mm">ငွေကြေးပုံစံ</span>
+                                                    <span class="en">Currency</span>
+                                                </th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td>မူလမတည်ငွေ</td>
+                                                <td>
+                                                    <span class="mm">မူလမတည်ငွေ</span>
+                                                    <span class="en">Initial capital</span>
+                                                </td>
                                                 <td><input type="number" name="originalCapital" id="" min="0"
                                                         class="form-control originalInvestAmt" step="0.01"></td>
                                                 <td><input type="number" name="changeCapital" id="" min="0"
@@ -274,7 +287,10 @@
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td>ချေးငွေ</td>
+                                                <td>
+                                                    <span class="mm">ချေးငွေ</span>
+                                                    <span class="en">Loan</span>
+                                                </td>
                                                 <td><input type="number" name="originalLoan" id="" min="0"
                                                         class="form-control originalInvestAmt" step="0.01"></td>
                                                 <td><input type="number" name="changeLoan" id="" min="0"
@@ -291,7 +307,10 @@
                                                 </td>
                                             </tr>
                                             <tr>
-                                                <td>စုစုပေါင်း</td>
+                                                <td>
+                                                    <span class="mm">စုစုပေါင်း</span>
+                                                    <span class="en">Total</span>
+                                                </td>
                                                 <td><input type="number" name="originalAmount" id="originalAmt"
                                                         class="form-control" step="any" readonly></td>
                                                 <td><input type="number" name="changeTotalInvestAmt"

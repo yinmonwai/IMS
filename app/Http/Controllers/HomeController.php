@@ -34,6 +34,7 @@ use App\Models\LoanType;
 use App\Models\Currency;
 use App\Models\LoanApproval;
 use App\Models\LoanApprovalHistory;
+use App\Models\AmendAttachment;
 use App\Models\ForeignCapitalBroughtExtend;
 use App\Models\ForeignCapitalBroughtExtendHistory;
 use App\Models\AmendAttachment;
@@ -144,14 +145,16 @@ class HomeController extends Controller
     public function loanApprovalShow($id){
         $application_head = ApplicationHead::find($id);
         $currency = Currency::all();
+        $loanType = LoanType::all();
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->get();
+        $addAttaches = Attachment::where('applicationHead_id',$id)->get();
 
         $loanApproval = LoanApproval::where('applicationHead_id',$id)->first();
-        $loanApprovalHistory = LoanApprovalHistory::where('applicationHead_id',$id)->first();
+        $loanInfo = LoanInformation::where('id',$loanApproval->loan_info_id)->first();
+        $loanApprovalHistory = LoanApprovalHistory::where('applicationHead_id',$id)->get();
 
         // $loan = LoanInformation::where('user_id', Auth::user()->id)->where('LoanInfo', 'Foreign')->get();
-        // $loanType = LoanType::all();
-
-        return view('finance.approvalForLoanShow',compact('application_head','currency','loanApproval','loanApprovalHistory'));
+        return view('finance.approvalForLoanShow',compact('application_head','currency','loanApproval','loanApprovalHistory','loanType','attaches','addAttaches','loanInfo'));
     }
 
     // detail labour approve reply letter

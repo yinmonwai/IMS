@@ -25,9 +25,10 @@
                 </div>
 
                 <div class="col-md-2">
-                    <p>
+                    <p class="mm">
                         ရက်စွဲ : <span id="date1"></span>
                     </p>
+                    <p class="en">Date : <span id="date2"></span></p>
                 </div>
 
                 <input type="text" hidden id="date_sourceID" value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
@@ -35,13 +36,14 @@
                     $(document).ready(function() {
                         var dd = document.getElementById("date_sourceID").value;
                         document.getElementById("date1").innerHTML = uniConvert(dd);
+                        document.getElementById("date2").innerHTML = dd;
                     });
                 </script>
             </div>
 
             <div class="row mt-3">
                 <div class="col-md-2">
-                    <p>အကြောင်းအရာ ။</p>
+                    <p><span class="mm">အကြောင်းအရာ ။</span> <span class="en">Subject :</span></p>
                 </div>
                 <div class="col-md-10">
                     <span style="line-height:200%;">
@@ -52,23 +54,36 @@
             <div class="row">
                 @if ($loanApproval->check_invest_amt_change == 1)
                     <div class="col-md-12">
-                        <span style="line-height:200%;" class="text-danger">
+                        <span style="line-height:200%;" class="text-danger mm">
                             *ချေးငွေပြောင်းလဲခြင်းကြောင့်မတည်ငွေရင်းပမာဏပြောင်းလဲလိုပါသည်။
                         </span>
+                        <span class="en">*I would like to change the capital amount due to loan change.</span>
                     </div>
                 @endif
             </div>
             <br>
 
-            @if ($loanApprovalHistory->count() != 0)
+            {{-- @if ($loanApprovalHistory->count() != 0)
                 <div class="row">
                     <div class="col-md-12">
                         <label>ယခင်ယူခဲ့သည့်ချေးငွေအချက်အလက်</label>
                     </div>
                 </div>
+            @endif --}}
+            @if ($loanInfo)
+                <div class="row">
+                    <div class="col-md-12">
+                        <label>
+                            <span class="mm">ယခင်ယူခဲ့သည့်ချေးငွေအချက်အလက်</span>
+                            <span class="en">Previous loan information</span>
+                        </label>
+                    </div>
+                </div>
             @endif
+
             <div class="row mt-3 ">
-                @if ($loanApprovalHistory->count() != 0)
+                {{-- @if ($loanApprovalHistory->count() != 0) --}}
+                @if ($loanInfo)
                     <div class="col-md-12 mx-2">
                         <table class="table table-bordered table-responsive text-center">
                             <thead>
@@ -76,6 +91,9 @@
                                     <th>
                                         <span class="mm">အဖွဲ့အစည်းအမည်</span> <span class="en">Name of
                                             Lender</span>
+                                    </th>
+                                    <th>
+                                        <span class="mm">ချေးငွေအမျိုးအစား</span><span class="en">Loan Type</span>
                                     </th>
                                     <th>
                                         <span class="mm">ချေးငွေပမာဏ(USD)</span> <span class="en">Loan
@@ -91,17 +109,35 @@
                                 {{-- @foreach ($loanApprovalHistory as $result)
                                     <tr>
                                         <td>{{ $result->LoanOrganization }}</td>
+                                        @foreach ($loanType as $type)
+                                            @if ($result->loanType_id == $type->id)
+                                                <td>{{ $type->name }}</td>
+                                            @endif
+                                        @endforeach
                                         <td>{{ $result->LoanAmount }}</td>
                                         <td>{{ $result->interest }}</td>
                                     </tr>
                                 @endforeach --}}
+                                <tr>
+                                    <td>{{ $loanInfo->LoanOrganization }}</td>
+                                        @foreach ($loanType as $type)
+                                            @if($loanInfo->LoanType == $type->id)
+                                                <td>{{ $type->name }}</td>
+                                            @endif
+                                        @endforeach
+                                    <td>{{ $loanInfo->LoanAmount }}</td>
+                                    <td>{{ $loanInfo->interest }}</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
                 @endif
                 @if ($loanApproval->check_loan_remove != 1)
                     <div class="col-md-12">
-                        <label>ယခုတင်ပြချက်</label>
+                        <label>
+                            <span class="mm">ယခုတင်ပြချက်</span>
+                            <span class="en">Now presentation</span>
+                        </label>
                     </div>
                 @endif
 
@@ -113,6 +149,9 @@
                                     <th>
                                         <span class="mm">အဖွဲ့အစည်းအမည်</span> <span class="en">Name of
                                             Lender</span>
+                                    </th>
+                                    <th>
+                                        <span class="mm">ချေးငွေအမျိုးအစား</span><span class="en">Loan Type</span>
                                     </th>
                                     <th>
                                         <span class="mm">ချေးငွေပမာဏ(USD)</span> <span class="en">Loan
@@ -127,20 +166,28 @@
                             <tbody>
                                 <tr>
                                     <td>{{ $loanApproval->LoanOrganization }}</td>
+                                    @foreach ($loanType as $type)
+                                        @if ($loanApproval->loanType_id == $type->id)
+                                            <td>{{ $type->name }}</td>
+                                        @endif
+                                    @endforeach
                                     <td>{{ $loanApproval->LoanAmount }}</td>
                                     <td>{{ $loanApproval->interest }}</td>
                                 </tr>
                             </tbody>
                         </table>
                     @else
-                        <label class="text-danger"><strong>ယခုပြင်ဆင်ချက်တွင်
-                                {{ $loanApproval->LoanOrganization }}ထံမှချေးငွေယူချင်းကိုပယ်ဖျက်လိုပါသည်။</strong></label>
+                        <label class="text-danger">
+                            <strong class="mm">ယခုပြင်ဆင်ချက်တွင် {{ $loanApproval->LoanOrganization }}ထံမှချေးငွေယူချင်းကိုပယ်ဖျက်လိုပါသည်။</strong>
+                            <strong class="en">In this amendment, we want to cancel the loan from {{ $loanApproval->LoanOrganization }}.</strong>
+                            </label>
                     @endif
                 </div>
                 @if ($loanApproval->check_invest_amt_change == 1)
                     <label for=""><b>
                             {{-- <span class="en"> Current Invested Amount</span> --}}
-                            <span class="">ချေးငွေပြောင်းလဲခြင်းကြောင့်
+                            <span class="en">Modification of investment contribution model due to loan change</span>
+                            <span class="mm">ချေးငွေပြောင်းလဲခြင်းကြောင့်
                                 ရင်းနှီးမြှုပ်နှံထည့်ဝင်မှုပုံစံပြင်ဆင်ခြင်း</span>
                         </b></label>
                     <div class="col-md-12 mt-3">
@@ -148,15 +195,19 @@
                             <thead>
                                 <tr>
                                     <th></th>
-                                    <th>မူလ</th>
-                                    <th>ပြင်ဆင်ချက်</th>
-                                    <th>ငွေကြေးပုံစံ</th>
+                                    <th><span class="mm">မူလ</span><span class="en">Origin</span>
+                                        </th>
+                                    <th><span class="mm">ပြင်ဆင်ချက်</span><span class="en">Amendment</span></th>
+                                    <th><span class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency</span></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
 
-                                    <td>မူလမတည်ငွေ</td>
+                                    <td>
+                                        <span class="mm">မူလမတည်ငွေ</span>
+                                        <span class="en">Initial capital</span>
+                                    </td>
                                     <td>{{ $loanApproval->originalCapital }}</td>
                                     <td>{{ $loanApproval->changeCapital }}</td>
                                     <td>
@@ -171,7 +222,10 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td>ချေးငွေ</td>
+                                    <td>
+                                        <span class="mm">ချေးငွေ</span>
+                                        <span class="en">Loan</span>
+                                    </td>
                                     <td>{{ $loanApproval->originalLoan }}</td>
                                     <td>{{ $loanApproval->changeLoan }}</td>
                                     <td>
@@ -186,7 +240,11 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><b> စုစုပေါင်း</b></td>
+                                    <td><b>
+                                            <span class="mm">စုစုပေါင်း</span>
+                                            <span class="en">Total</span>
+                                        </b>
+                                    </td>
                                     <td><b> {{ $loanApproval->originalAmount }}</b></td>
                                     <td> <b>{{ $loanApproval->changeAmount }}</b></td>
                                     <td>
@@ -224,19 +282,23 @@
                         {{ $loanApproval->inKindUSD }}</span>
                 </div>
                 <div class="mx-2 mt-4">
-                    <h4 class="mb-4">Attachments</h4>
-                    {{-- @foreach ($attaches as $attach)
+                    <h4 class="mb-4">
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                        <span class="en">Attachments</span>
+                    </h4>
+                    @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
-                                <p>{{ $attach->attach_description->name }}</p>
+                                <p class="en">{{ $attach->attach_description->name }}</p>
+                                <p class="mm">{{ $attach->attach_description->nameMM }}</p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
-                    @endforeach --}}
-                    {{-- @foreach ($addAttaches as $attach)
+                    @endforeach
+                    @foreach ($addAttaches as $attach)
                         <div class="row">
                             <div class="col">
                                 <p>{{ $attach->description }}</p>
@@ -246,7 +308,7 @@
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
-                    @endforeach --}}
+                    @endforeach
                 </div>
                 <div class="col-md-6" style="align">
                     @if ($application_head->status_id == 11)
