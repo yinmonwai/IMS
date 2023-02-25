@@ -416,7 +416,7 @@
                     </div>
                 </div>
                 <label class="text-danger mt-2"> <span class="en">Others</span><span
-                        class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား</span></label><br>
+                        class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား?</span></label><br>
                 <div class="form-check form-check-inline my-2">
                     <input id="otherYes" class="form-check-input" type="radio" name="otherCheck">
                     <label class="form-check-label" for="otherYes">Yes</label>

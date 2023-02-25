@@ -194,42 +194,44 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody id="LandRent">
-                                                        @foreach ($landRents as $landRent)
-                                                            @if ($landRent->proposal_land_id == $land->id)
-                                                                <tr>
-                                                                    @switch($landRent->information)
-                                                                        @case(0)
-                                                                            <td> မူလ </td>
-                                                                        @break
+                                                        @forelse ($land->proposal_land_leases as $landRent)
+                                                            <tr>
+                                                                @switch($landRent->information)
+                                                                    @case(0)
+                                                                        <td> မူလ </td>
+                                                                    @break
 
-                                                                        @case(1)
-                                                                            <td> ပထမအကြိမ် </td>
-                                                                        @break
+                                                                    @case(1)
+                                                                        <td> ပထမအကြိမ် </td>
+                                                                    @break
 
-                                                                        @case(2)
-                                                                            <td> ဒုတိယအကြိမ် </td>
-                                                                        @break
+                                                                    @case(2)
+                                                                        <td> ဒုတိယအကြိမ် </td>
+                                                                    @break
 
-                                                                        @case(3)
-                                                                            <td> ထပ်တိုး </td>
-                                                                        @break
+                                                                    @case(3)
+                                                                        <td> ထပ်တိုး </td>
+                                                                    @break
 
-                                                                        @default
-                                                                            <td> - </td>
-                                                                        @break
-                                                                    @endswitch
-                                                                    <td>{{ formatDateMM($landRent->leaseStartDate) }}
-                                                                    </td>
-                                                                    <td>{{ formatDateMM($landRent->leaseEndDate) }}
-                                                                    </td>
-                                                                    @php
-                                                                        $periodArr = explode(',', $landRent->leasePeriod);
-                                                                    @endphp
-                                                                    <td>{{ formatPeriodMM($periodArr[0], $periodArr[1], $periodArr[2]) }}
-                                                                    </td>
-                                                                </tr>
-                                                            @endif
-                                                        @endforeach
+                                                                    @default
+                                                                        <td> - </td>
+                                                                    @break
+                                                                @endswitch
+                                                                <td>{{ formatDateMM($landRent->leaseStartDate) }}
+                                                                </td>
+                                                                <td>{{ formatDateMM($landRent->leaseEndDate) }}
+                                                                </td>
+                                                                @php
+                                                                    $periodArr = explode(',', $landRent->leasePeriod);
+                                                                @endphp
+                                                                <td>{{ formatPeriodMM($periodArr[0], $periodArr[1], $periodArr[2]) }}
+                                                                </td>
+                                                            </tr>
+                                                        @empty
+                                                            <tr>
+                                                                <td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>
+                                                            </tr>
+                                                        @endforelse
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -415,43 +417,45 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody id="landArea">
-                                                            @foreach ($landAreas as $landArea)
-                                                                @if ($landArea->proposal_land_id == $land->id)
-                                                                    <tr>
-                                                                        @switch($landArea->information)
-                                                                            @case(0)
-                                                                                <td> မူလ </td>
-                                                                            @break
+                                                            @forelse ($land->proposal_land_areas as $landArea)
+                                                                <tr>
+                                                                    @switch($landArea->information)
+                                                                        @case(0)
+                                                                            <td> မူလ </td>
+                                                                        @break
 
-                                                                            @case(1)
-                                                                                <td> ပထမအကြိမ် </td>
-                                                                            @break
+                                                                        @case(1)
+                                                                            <td> ပထမအကြိမ် </td>
+                                                                        @break
 
-                                                                            @case(2)
-                                                                                <td> ဒုတိယအကြိမ် </td>
-                                                                            @break
+                                                                        @case(2)
+                                                                            <td> ဒုတိယအကြိမ် </td>
+                                                                        @break
 
-                                                                            @case(3)
-                                                                                <td> ထပ်တိုး </td>
-                                                                            @break
+                                                                        @case(3)
+                                                                            <td> ထပ်တိုး </td>
+                                                                        @break
 
-                                                                            @default
-                                                                                <td> - </td>
-                                                                            @break
-                                                                        @endswitch
-                                                                        <td>{{ $landArea->landAreaAcres }}
-                                                                        </td>
-                                                                        <td>{{ $landArea->landType }}
-                                                                        </td>
-                                                                        <td>{{ $landArea->leasePriceOneYear ? $landArea->leasePriceOneYear : $landArea->leasePriceOneMonth }}
-                                                                        </td>
-                                                                        <td>{{ $landArea->paymentType == 1 ? 'Per Year' : 'Per Month' }}
-                                                                        </td>
-                                                                        <td>{{ $landArea->currency_id == 1 ? 'USD' : 'MMK' }}
-                                                                        </td>
-                                                                    </tr>
-                                                                @endif
-                                                            @endforeach
+                                                                        @default
+                                                                            <td> - </td>
+                                                                        @break
+                                                                    @endswitch
+                                                                    <td>{{ $landArea->landAreaAcres }}
+                                                                    </td>
+                                                                    <td>{{ $landArea->landType }}
+                                                                    </td>
+                                                                    <td>{{ $landArea->leasePriceOneYear ? $landArea->leasePriceOneYear : $landArea->leasePriceOneMonth }}
+                                                                    </td>
+                                                                    <td>{{ $landArea->paymentType == 1 ? 'Per Year' : 'Per Month' }}
+                                                                    </td>
+                                                                    <td>{{ $landArea->currency_id == 1 ? 'USD' : 'MMK' }}
+                                                                    </td>
+                                                                </tr>
+                                                            @empty
+                                                            <tr>
+                                                                <td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>
+                                                            </tr>
+                                                            @endforelse
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -460,8 +464,20 @@
                                     </div>
                                 </div>
                             </div>
+                            <label class="text-danger mt-2"> <span class="en">Others</span><span
+                                class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား?</span></label><br>
+                            <div class="form-check form-check-inline my-2">
+                                <input disabled class="form-check-input" @if ($land->otherRental) checked
+                                @endif type="radio">
+                                <label class="form-check-label" for="otherYes">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline my-2">
+                                <input disabled class="form-check-input" type="radio" @if (!$land->otherRental) checked
+                                @endif>
+                                <label class="form-check-label" for="otherNo">No</label>
+                            </div><br>
 
-                            <div class="row mt-3">
+                            <div class="row mt-3 @if (!$land->otherRental) d-none @endif" id="otherRental">
                                 <div class="col-12">
                                     <fieldset class="form-group">
                                         <label>ငှားရမ်းမည့် ပစ္စည်း </label> <b class="text-danger">*</b>
@@ -501,14 +517,16 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody id="buildingInfo">
-                                                        @foreach ($land->buildings as $building)
+                                                        @forelse ($land->buildings as $building)
                                                             <tr>
                                                                 <td>{{ $building->qty }}</td>
                                                                 <td>{{ $building->unit }}</td>
                                                                 <td>{{ $building->area }}</td>
                                                                 <td>{{ $building->floor }}</td>
                                                             </tr>
-                                                        @endforeach
+                                                        @empty
+                                                            <td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>
+                                                        @endforelse
                                                     </tbody>
                                                 </table>
                                             </div>
