@@ -1,5 +1,5 @@
 .required:after {
-    content: '*';
+    content: "*";
     color: red;
     font: 18px bold;
 }

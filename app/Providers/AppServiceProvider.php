@@ -30,10 +30,14 @@ class AppServiceProvider extends ServiceProvider
             $this->attr($attr);
         }
 
-        $formatter = new NumberFormatter('en-US', NumberFormatter::SPELLOUT);
-        $formatter->setTextAttribute(NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal');
+        $this->app->instance('number.formatter', $this->getFormatter());
+        $this->app->instance('number.formatter_mm', $this->getFormatter('my-MM'));
+    }
 
-        $this->app->instance('number.formatter', $formatter);
+    public function getFormatter($lang = 'en-US') {
+        $formatter = new NumberFormatter($lang, NumberFormatter::SPELLOUT);
+        $formatter->setTextAttribute(NumberFormatter::DEFAULT_RULESET, '%spellout-ordinal');
+        return $formatter;
     }
 
     public function attr($attr)

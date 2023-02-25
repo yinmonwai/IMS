@@ -16,6 +16,7 @@ use App\Models\Position;
 use App\Models\Profile;
 use App\Models\ProposalEmployee;
 use App\Models\ProposalInvPeriod;
+use App\Models\QtyAmend;
 use App\Models\SpecificProduct;
 use App\Models\YearlyProduct;
 use Illuminate\Http\Request;
@@ -141,7 +142,7 @@ class ProposalController extends Controller
     // }
 
     // Machine Proposal
-    public function addProposalMachine(Request $request)
+    public function _addProposalMachine(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'description' => 'required',
@@ -339,156 +340,9 @@ class ProposalController extends Controller
         // return response()->json($application_head);
     }
 
-    public function editProposalMachine(Request $request)
+    public function getQtyQmends($id)
     {
-        $machines = ApprovedProposalMachine::find($request->id);
-
-        return response()->json([
-            'data' => $machines,
-        ]);
-    }
-
-    // machine with taxexempted
-    public function fetchMachineProposal(Request $request)
-    {
-        $machines = DB::table('approved_proposal_machines as am')
-            // ->join('countries', 'am.country_id', '=', 'countries.id')
-            // ->leftjoin('sec_hs_code_gps', 'am.hsCode_id', '=', 'sec_hs_code_gps.id')
-            // ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
-            ->leftjoin('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-            ->leftjoin('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'am.firstHsCode_id')
-            ->leftjoin('item_types', 'item_types.id', '=', 'am.itemType_id')
-            ->leftjoin('machine_types', 'machine_types.id', '=', 'am.machineType_id')
-            ->select('am.*', 'hs_codes.code', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'machine_types.name as machinetype', 'machine_types.name_mm as machinetypemm')
-            ->where('user_id', Auth::user()->id)
-            ->get();
-
-        return response()->json([
-            'data' => $machines,
-            'countries' => Country::all(),
-            'profile' => Profile::where('user_id', Auth::user()->id)->first(),
-        ]);
-    }
-
-    // update proposal machine
-    public function updateProposalMachine(Request $request)
-    {
-        $machine = ApprovedProposalMachine::find($request->id);
-        $rules = [
-            'description' => 'required',
-            'proposalHsCode_id' => 'required',
-            // 'firstHsCode_id' => 'required',
-            // 'hsCode_id' => 'required',
-            'unit' => 'required',
-            'unitPrice' => 'required',
-            'qty' => 'required',
-            'country_id' => $machine->itemType_id === 2 ? '' : 'required',
-        ];
-        if ($request->currency_id == '2') {
-            $rules['exchangeRate'] = 'required';
-        }
-        $validator = Validator::make($request->all(), [...$rules]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->errors()->all(),
-            ]);
-        }
-        $qty = $request->importQty;
-        $price = $request->importPrice;
-        $amount = $request->importAmt;
-        if (null == $qty || null == $price) {
-            $qty = 0;
-            $price = 0;
-            $amount = 0;
-        }
-
-        if (1 == $machine->IsTaxExempted) { // pre-added machine with invoice tax exempt app id
-            $appType_id = 4;
-        } else { // pre-added machine with invoice tax app id
-            $appType_id = 49;
-        }
-        $MEcountry = $request->input('country_id');
-        $MEcountry = implode(',', $MEcountry);
-
-        if (null != $qty && null != $price) {
-            // check if exist old approved items by invoice (in reregister state)
-            $application_head = ApplicationHead::where('user_id', Auth::user()->id)
-                ->where('applicationType_id', $appType_id)
-                ->where('status_id', null)
-                ->where('reRegisterStatus', 1)
-                ->first();
-            // ပထမအကြိမ် add လုပ်တုန်းက သွင်းပြီးတန်ဖိုးကို မထည့်ခဲ့ဘဲနဲ့ ပြန်ပြီး edit တဲ့ state
-            if (0 == $machine->ImportQty && 0 == $machine->ImportPrice) {
-                if (null == $application_head) {
-                    $appType = ApplicationType::find($appType_id);
-                    $section_id = $appType->section_id;
-                    $application_head = ApplicationHead::create([
-                        'applicationType_id' => $appType_id,
-                        'reRegisterStatus' => 1,
-                        'section_id' => $section_id,
-                        'InvestorApplyTimes' => 1,
-                        'user_id' => Auth::user()->id,
-                        'profile_id' => Auth::user()->profile->id,
-                        'FinalApplyDate' => now(),
-                    ]);
-                }
-                ApplicationDetailMachine::create([
-                    'applicationHead_id' => $application_head->id,
-                    'user_id' => Auth::user()->id,
-                    'proposal_machine_id' => $machine->id,
-                    'status_id' => 1,
-                    'ImportQty' => $qty,
-                    'ImportPrice' => $price,
-                    'ImportAmount' => $amount,
-                ]);
-            } else {
-                ApplicationDetailMachine::where('applicationHead_id', $application_head->id)->where('proposal_machine_id', $machine->id)
-                    ->update([
-                        'ImportQty' => $qty,
-                        'ImportPrice' => $price,
-                        'ImportAmount' => $amount,
-                    ]);
-            }
-        }
-        $machine->update([
-            'Description' => $request->description,
-            'proposalHsCode_id' => $request->proposalHsCode_id,
-            'firstHsCode_id' => $request->firstHsCode_id,
-            'hsCode_id' => $request->hsCode_id,
-            'Unit' => $request->unit,
-            'UnitPrice' => $request->unitPrice,
-            'currency_id' => $request->currency_id,
-            'ExchangeRate' => $request->exchangeRate,
-            'Qty' => $request->qty,
-            'TotalPrice' => $request->totalPrice,
-            'countries_id' => $MEcountry,
-            'machineType_id' => $request->machineType_id,
-            'ImportQty' => $qty,
-            'ImportPrice' => $price,
-            'ImportAmount' => $amount,
-        ]);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Data updated successfully',
-        ]);
-    }
-
-    // delete proposal machine
-    public function deleteProposalMachine(Request $request)
-    {
-        // return response()->json($request->all());
-        $approved_pm = ApprovedProposalMachine::find($request->id);
-        ApplicationDetailMachine::where('proposal_machine_id', $approved_pm->id)->delete();
-        $approved_pm->delete();
-        // return response()->json($item);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Data deleted successfully',
-        ]);
+        return QtyAmend::where('item_id', $id)->orderBy('time')->get();
     }
 
     public function get_firstHscode(Request $request)
@@ -503,218 +357,6 @@ class ProposalController extends Controller
         $secGps = DB::table('sec_hs_code_gps')->where('firstCode_id', $request->code_id)->get();
 
         return response()->json($secGps);
-    }
-
-    // Raw Proposal
-    public function addProposalRaw(Request $request)
-    {
-        $rules = [
-            'description' => 'required',
-            'proposalHsCode_id' => 'required',
-            // 'firstHsCode_id' => 'required',
-            // 'hsCode_id' => 'required',
-            'unit' => 'required',
-            'unitPrice' => 'required|numeric',
-            'qty' => 'required|integer',
-            'country_id' => 2 == $request->tableNo ? '' : 'required',
-        ];
-        if ($request->currency_id == '2') {
-            $rules['exchangeRate'] = 'required|numeric';
-        }
-        $validator = Validator::make($request->all(), [...$rules]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->errors()->all(),
-            ]);
-        }
-        $qty = $request->importQty;
-        $price = $request->importPrice;
-        $amount = $request->importAmt;
-        if (null == $qty) {
-            $qty = 0;
-        }
-        if (null == $price) {
-            $price = 0;
-        }
-        if (null == $amount) {
-            $amount = 0;
-        }
-
-        if (1 == $request->tableNo) {
-            $Rcountry = $request->input('country_id');
-            $Rcountry = implode(',', $Rcountry);
-        }
-
-        $wTaxRaw = 1 == $request->isTaxExempt ? $request->wTaxFRaw : null;
-
-        // foreign raw
-        if (1 == $request->tableNo) {
-            ApprovedProposalRaw::create([
-                'user_id' => Auth::user()->id,
-                'profile_id' => Auth::user()->profile->id,
-                'Description' => $request->description,
-                'proposalHsCode_id' => $request->proposalHsCode_id,
-                'firstHsCode_id' => $request->firstHsCode_id,
-                // 'hsCode_id' => $request->hsCode_id,
-                'Unit' => $request->unit,
-                'UnitPrice' => $request->unitPrice,
-                'currency_id' => $request->currency_id,
-                'ExchangeRate' => $request->exchangeRate,
-                'Qty' => $request->qty,
-                'TotalPrice' => $request->totalPrice,
-                'countries_id' => $Rcountry,
-                'itemType_id' => 1,
-                'IsTaxExempted' => $request->isTaxExempt,
-                'IsTaxExemptedCO' => $request->isTaxExempt,
-                'ImportQty' => $qty,
-                'ImportPrice' => $price,
-                'ImportAmount' => $amount,
-                'IsProposal' => 1,
-                'IsActive' => 1,
-                'total_foreign_wtax_raws' => $wTaxRaw,
-            ]);
-        }
-        // local raw
-        elseif (2 == $request->tableNo) {
-            ApprovedProposalRaw::create([
-                'user_id' => Auth::user()->id,
-                'profile_id' => Auth::user()->profile->id,
-                'Description' => $request->description,
-                'proposalHsCode_id' => $request->proposalHsCode_id,
-                'firstHsCode_id' => $request->firstHsCode_id,
-                // 'hsCode_id' => $request->hsCode_id,
-                'Unit' => $request->unit,
-                'UnitPrice' => $request->unitPrice,
-                'currency_id' => $request->currency_id,
-                'ExchangeRate' => $request->exchangeRate,
-                'Qty' => $request->qty,
-                'TotalPrice' => $request->totalPrice,
-                'countries_id' => 151, // country-Myanmar
-                'itemType_id' => 2, // local
-                'IsTaxExempted' => $request->isTaxExempt,
-                'IsTaxExemptedCO' => $request->isTaxExempt,
-                'ImportQty' => $qty,
-                'ImportPrice' => $price,
-                'ImportAmount' => $amount,
-                'IsProposal' => 1,
-                'IsActive' => 1,
-            ]);
-        }
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Data inserted successfully',
-        ]);
-    }
-
-    // raws with taxexempted
-    public function fetchRaw(Request $request)
-    {
-        $raws = DB::table('approved_proposal_raws')
-            // ->join('countries', 'approved_proposal_raws.country_id', '=', 'countries.id')
-            // ->leftjoin('sec_hs_code_gps', 'approved_proposal_raws.hsCode_id', '=', 'sec_hs_code_gps.id')
-            // ->leftjoin('first_hs_code_gps', 'sec_hs_code_gps.firstCode_id', '=', 'first_hs_code_gps.id')
-            ->leftjoin('hs_codes', 'hs_codes.id', '=', 'proposalHsCode_id')
-            ->leftjoin('first_hs_code_gps', 'first_hs_code_gps.id', '=', 'firstHsCode_id')
-            ->leftjoin('item_types', 'item_types.id', '=', 'approved_proposal_raws.itemType_id')
-            ->select('approved_proposal_raws.*', 'item_types.name as ItemName', 'hs_codes.id as hscodeId', 'first_hs_code_gps.id as fHsCodeId', 'hs_codes.code')
-            ->where('user_id', Auth::user()->id)
-            ->get();
-        $profile = Profile::where('user_id', Auth::user()->id)->get();
-        $countries = Country::all();
-
-        return response()->json([
-            'data' => $raws,
-            'countries' => $countries,
-            'profile' => $profile,
-        ]);
-    }
-
-    public function editProposalRaw(Request $request)
-    {
-        $raws = ApprovedProposalRaw::find($request->id);
-
-        return response()->json([
-            'data' => $raws,
-        ]);
-    }
-
-    // update proposal raw
-    public function updateProposalRaw(Request $request)
-    {
-        $rules = [
-            'description' => 'required',
-            'proposalHsCode_id' => 'required',
-            'firstHsCode_id' => 'required',
-            'unit' => 'required',
-            'unitPrice' => 'required',
-            'qty' => 'required',
-            'country_id' => 'required',
-        ];
-        if ($request->currency_id == '2') {
-            $rules['exchangeRate'] = 'required';
-        }
-        $validator = Validator::make($request->all(), [...$rules]);
-
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => 400,
-                'errors' => $validator->errors()->all(),
-            ]);
-        }
-        $qty = $request->importQty;
-        $price = $request->importPrice;
-        $amount = $request->importAmt;
-        if (null == $qty) {
-            $qty = 0;
-        }
-        if (null == $price) {
-            $price = 0;
-        }
-        if (null == $amount) {
-            $amount = 0;
-        }
-
-        $Rcountry = $request->input('country_id');
-        $Rcountry = implode(',', $Rcountry);
-
-        $raw = ApprovedProposalRaw::find($request->id);
-        $raw->update([
-            'Description' => $request->description,
-            'proposalHsCode_id' => $request->proposalHsCode_id,
-            'firstHsCode_id' => $request->firstHsCode_id,
-            'hsCode_id' => $request->hsCode_id,
-            'Unit' => $request->unit,
-            'UnitPrice' => $request->unitPrice,
-            'currency_id' => $request->currency_id,
-            'ExchangeRate' => $request->exchangeRate,
-            'Qty' => $request->qty,
-            'TotalPrice' => $request->totalPrice,
-            'countries_id' => $Rcountry,
-            'IsTaxExempted' => $request->isTaxExempt,
-            'IsTaxExemptedCO' => $request->isTaxExempt,
-            'ImportQty' => $qty,
-            'ImportPrice' => $price,
-            'ImportAmount' => $amount,
-        ]);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Data updated successfully',
-        ]);
-    }
-
-    // delete proposal raw
-    public function deleteProposalRaw(Request $request)
-    {
-        ApprovedProposalRaw::where('id', $request->id)->delete();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Data deleted successfully',
-        ]);
     }
 
     // Add Proposal Product and Service
@@ -973,7 +615,7 @@ class ProposalController extends Controller
                 'errors' => $validator->errors()->all(),
             ]);
         }
-        ProposalInvPeriod::updateOrCreate(['id' => $request->id,],[
+        ProposalInvPeriod::updateOrCreate(['id' => $request->id], [
             'user_id' => Auth::user()->id,
             'InvestmentStartDate' => $request->investmentStartDate,
             'InvestmentEndDate' => $request->investmentEndDate,
@@ -984,14 +626,14 @@ class ProposalController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Data '.($request->id?'Updated':'Added').' successfully.',
+            'message' => 'Data '.($request->id ? 'Updated' : 'Added').' successfully.',
         ]);
     }
 
     public function getindiinvestperiod(ProposalInvPeriod $investperiod)
     {
         return $investperiod;
-    } 
+    }
 
     public function fetchInvPeriod($value = '')
     {

@@ -134,7 +134,7 @@ $(document).ready(function () {
         };
 
         $.post({
-            url: route('proposal.addProduct'),
+            url: route("proposal.addProduct"),
             data: data,
             dataType: "json",
             success(response) {
@@ -171,7 +171,7 @@ $(document).ready(function () {
         modal.modal("show");
 
         $.ajax({
-            url: route('editProposalProduct'),
+            url: route("editProposalProduct"),
             data: { id: $(this).val() },
             success: function (res) {
                 var currency = res.yearly_products[0].currency_id;
@@ -286,7 +286,7 @@ $(document).ready(function () {
 
         $.ajax({
             type: "POST",
-            url: route('updateProposalProduct'),
+            url: route("updateProposalProduct"),
             data: data,
             dataType: "json",
             success(response) {
@@ -315,7 +315,7 @@ $(document).ready(function () {
         if (confirm("Are you sure you want to delete") == true) {
             $.ajax({
                 type: "delete",
-                url: route('proposal.deleteProduct'),
+                url: route("proposal.deleteProduct"),
                 data: { id: $(this).val() },
                 success: function (response) {
                     getProduct();
@@ -332,7 +332,7 @@ $(document).ready(function () {
     // Get Products List
     function getProduct() {
         $.ajax({
-            url: route('proposal.fetchProduct'),
+            url: route("proposal.fetchProduct"),
             type: "GET",
             success: function (res) {
                 $("#foreign_exportProduct").empty();
@@ -666,16 +666,25 @@ async function renderProducts(export_type, tbody) {
     return data;
 }
 
+function cached(input) {
+    input.hasOwnProperty("_value") && (input.value = input._value);
+    delete input._value;
+}
+
 function refill(form, data) {
-    Object.entries(data).forEach(([k, v]) => {
-        const input = form[k];
-        if (!input) return;
-        if (input.forEach) {
-            input.forEach((i) => (i.value = v));
-        } else {
-            input.value = v;
+    for (const [k, v] of Object.entries(data)) {
+        for (const input of $(form[Array.isArray(v) ? k + "[]" : k])) {
+            input._value = v;
+            switch (input.type) {
+                case "radio":
+                case "checkbox":
+                    input.checked = input.value == v;
+                    break;
+                default:
+                    $(input).val(v);
+            }
         }
-    });
+    }
 }
 
 function text(root, kv) {

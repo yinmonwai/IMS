@@ -60,9 +60,9 @@ class Profile extends Model
         return $this->belongsTo(Country::class, 'parentEstablishCountry', 'id');
     }
 
-    public function land()
+    public function lands()
     {
-        return $this->hasOne(ProposalLand::class, 'profile_id', 'id');
+        return $this->hasMany(ProposalLand::class, 'profile_id', 'id');
     }
 
     public function capital()
@@ -171,6 +171,14 @@ class Profile extends Model
 
     public function service_export_type() {
         return $this->belongsTo(ExportType::class);
+    }
+
+    public function machines() {
+        return $this->hasMany(ApprovedProposalMachine::class);
+    }
+
+    public function raw() {
+        return $this->hasMany(ApprovedProposalRaw::class);
     }
 
     public function getFreezedAttribute()

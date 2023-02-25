@@ -3600,122 +3600,30 @@
             စက်ကိရိယာများစာရင်း</label><br>
         @foreach ($machineTaxExempts->groupBy('machineType_id') as $type => $machines)
             <h6 class="fs-5 text-center">{{ $machine_types->find($type)->name_mm }}</h6>
-            <table class="machine table table-bordered hover cell-border data-table text-center" width="100%">
-                <thead style="vertical-align:middle; text-align:center;">
-                    <tr>
-                        <th>#</th>
-                        <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
-                        <th> ရေတွက်ပုံ</th>
-                        <th> အရေအတွက်</th>
-                        <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
-                        <th> စုစုပေါင်းတန်ဖိုး</th>
-                        <th> တင်သွင်းသည့်နိုင်ငံ</th>
-                        <th> စက်ပစ္စည်းအမျိုးအစား</th>
-                        <th>တင်သွင်းပြီးအရေအတွက်</th>
-                        <th> တင်သွင်းပြီးတန်ဖိုး</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @php $i = 1; @endphp
-                    @foreach ($machines as $val)
-                        {{-- {{ dd($val->machine_type?->name)}} --}}
-                        <tr>
-                            <td>{{ $i++ }}</td>
-                            <td>{{ $val->Description}}</td>
-                            {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
-                            <td>{{ $val->Unit }}</td>
-                            <td>{{ $val->Qty }}</td>
-                            <td>{{ $val->UnitPrice }} $</td>
-                            <td>{{ $val->TotalPrice }} $</td>
-                            <td><x-countries :val="$val" /></td>
-                            <td>{{$val->machine_type?->name_mm}}</td>
-                            <td>{{ $val->ImportQty }}</td>
-                            <td>{{ $val->ImportAmount }} $</td>
-                        </tr>
-                        @php	$machineTotal += $val->TotalPrice; @endphp
-                    @endforeach
-                </tbody>
-
-            </table>
+            @component('proposal.machine-table')
+                @foreach ($machines as $val)
+                    @include('admin.machine-row', ['val' => $val])
+                    @php $machineTotal += $val->TotalPrice; @endphp
+                @endforeach
+            @endcomponent
         @endforeach
         <br>
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
         <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </label><br>
-
-        <table class="machine table table-bordered hover cell-border data-table text-center" id="myTable2" width="100%">
-            <thead style="vertical-align:middle; text-align:center;">
-                <tr>
-                    <th>#</th>
-                    <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
-                    <th> ရေတွက်ပုံ</th>
-                    <th> အရေအတွက်</th>
-                    <th>တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
-                    <th>စုစုပေါင်းတန်ဖိုး</th>
-                    <th> တင်သွင်းသည့်နိုင်ငံ</th>
-                    <th> စက်ပစ္စည်းအမျိုးအစား</th>
-                    <th> တင်သွင်းပြီးအရေအတွက်</th>
-                    <th> တင်သွင်းပြီးတန်ဖိုး</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php $i = 1; @endphp
-                @foreach ($machineTax as $val)
-                    <tr>
-                        <td>{{ $i++ }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
-                        <td>{{ $val->Description }}</td>
-                        <td>{{ $val->Unit }}</td>
-                        <td>{{ $val->Qty }}</td>
-                        <td>{{ $val->UnitPrice }} $</td>
-                        <td>{{ $val->TotalPrice }} $</td>
-                        <td><x-countries :val="$val"/></td>
-                        <td>{{$val->machine_type?->name_mm}}</td>
-                        <td>{{ $val->ImportQty }}</td>
-                        <td>{{ $val->ImportAmount }} $</td>
-                    </tr>
+            @component('proposal.machine-table')
+                @foreach($machineTax as $val)
+                    @include('admin.machine-row', ['val' => $val])
                     @php $machineTotal += $val->TotalPrice; @endphp
                 @endforeach
-            </tbody>
-
-        </table>
+            @endcomponent
         <br>
         <label class="text-secondary"><span class="en">Local Purchase</span>ပြည်တွင်းဝယ်ယူမှု</span></label><br>
-        <table class="machine table table-bordered hover cell-border data-table text-center" id="myTable3" width="100%">
-            <thead style="vertical-align:middle; text-align:center;">
-                <tr>
-                    <th>#</th>
-                    <th>ပစ္စည်းအမည်<br>HSကုဒ်နံပါတ်</th>
-                    <th> ရေတွက်ပုံ</th>
-                    <th> အရေအတွက်</th>
-                    <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
-                    <th> စုစုပေါင်းတန်ဖိုး</th>
-                    <th>တင်သွင်းသည့်နိုင်ငံ</th>
-                    <th> စက်ပစ္စည်းအမျိုးအစား</th>
-                    <th> တင်သွင်းပြီးအရေအတွက်</th>
-                    <th> တင်သွင်းပြီးတန်ဖိုး</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php $i = 1; @endphp
+            @component('proposal.machine-table')
                 @foreach ($localMachines as $val)
-                    <tr>
-                        <td>{{ $i++ }}</td>
-                        <td>{{ $val->Description }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
-                        <td>{{ $val->Unit }}</td>
-                        <td>{{ $val->Qty }}</td>
-                        <td>{{ $val->UnitPrice }} $</td>
-                        <td>{{ $val->TotalPrice }} $</td>
-                        <td><x-countries :val="$val"/></td>
-                        <td>{{$val->machine_type?->name_mm}}</td>
-                        <td>{{ $val->ImportQty }}</td>
-                        <td>{{ $val->ImportAmount }} $</td>
-                    </tr>
+                    @include('admin.machine-row', ['val' => $val])
                     @php $machineTotal += $val->TotalPrice; @endphp
                 @endforeach
-            </tbody>
-
-        </table>
+            @endcomponent
         <br>
         <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Total Value - {{ $machineTotal }} $</span>
 
@@ -3764,80 +3672,21 @@
             အသေးစိတ်စာရင်း</span></label><br>
         <label class="text-secondary"><span class="en">Foreign Purchase</span>ပြည်ပဝယ်ယူမှု</span></label><br>
 
-        <table class="raw table table-bordered display hover cell-border data-table text-center" id="myRawTable1"
-            width="100%">
-            <thead style="vertical-align:middle; text-align:center;">
-                <tr>
-                    <th>#</th>
-                    <th>ကုန်ကြမ်းအမည်/HSကုဒ်</th>
-                    <th> ရေတွက်ပုံ</th>
-                    <th> အရေအတွက်</th>
-                    <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
-                    <th> စုစုပေါင်းတန်ဖိုး</th>
-                    <th> တင်သွင်းသည့်နိုင်ငံ</th>
-                    <th> အခွန်ကင်းလွတ် (သို့) အခွန်ပေးဆောင်</th>
-                    <th>တင်သွင်းပြီးအရေအတွက်</th>
-                    <th> တင်သွင်းပြီးတန်ဖိုး</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php $i = 1; @endphp
-                @foreach ($foreignRaws as $val)
-                    <tr>
-                        <td>{{ $i++ }}</td>
-                        {{-- <td>{{$val->Description}}</td> --}}
-                        <td>{{ $val->Description }} <br> {{ $val->hs_code?->code }}</td>
-                        <td>{{ $val->Unit }}</td>
-                        <td>{{ $val->Qty }}</td>
-                        <td>{{ $val->UnitPrice }} $</td>
-                        <td>{{ $val->TotalPrice }} $</td>
-                        <td><x-countries :val="$val"/></td>
-                        <td>{{ $val->IsTaxExempted == 1 ? 'အခွန်ကင်းလွတ်' : 'အခွန်ပေးဆောင်' }}</td>
-                        <td>{{ $val->ImportQty }}</td>
-                        <td>{{ $val->ImportAmount }} $</td>
-                    </tr>
-                    @php $rawTotal += $val->TotalPrice; @endphp
-                @endforeach
-            </tbody>
-        </table>
+        @component('proposal.raw-table')
+            @foreach ($foreignRaws as $val)
+                @include('admin.raw-row', ['val' => $val])
+                @php $rawTotal += $val->TotalPrice; @endphp
+            @endforeach
+        @endcomponent
 
         <br>
         <label class="text-secondary">ပြည်တွင်းဝယ်ယူမှု</label><br>
-        <table class="raw table table-bordered display hover cell-border data-table text-center" id="myRawTable2"
-            width="100%">
-            <thead style="vertical-align:middle; text-align:center;">
-                <tr>
-                    <th>#</th>
-                    <th>ကုန်ကြမ်းအမည်/HSကုဒ်</th>
-                    <th> ရေတွက်ပုံ</th>
-                    <th> အရေအတွက်</th>
-                    <th> တစ်ခုချင်းတန်ဖိုး (ဒေါ်လာ)</th>
-                    <th> စုစုပေါင်းတန်ဖိုး</th>
-                    <th> တင်သွင်းသည့်နိုင်ငံ</th>
-                    <th> တင်သွင်းပြီးအရေအတွက်</th>
-                    <th> တင်သွင်းပြီးတန်ဖိုး</th>
-                </tr>
-            </thead>
-            <tbody>
-                @php $i = 1; @endphp
-                @foreach ($localRaws as $val)
-                    <tr>
-                        <td>{{ $i++ }}</td>
-                        {{-- <td>{{$val->Description}} <br> {{$val->sec_hs_code?->code}}</td> --}}
-                        <td>{{ $val->Description }}  <br> {{ $val->hs_code?->code }}</td>
-                        <td>{{ $val->Unit }}</td>
-                        <td>{{ $val->Qty }}</td>
-                        <td>{{ $val->UnitPrice }} $</td>
-                        <td>{{ $val->TotalPrice }} $</td>
-                        <td><x-countries :val="$val"/></td>
-                        <td>{{ $val->ImportQty }}</td>
-                        <td>{{ $val->ImportAmount }} $</td>
-                    </tr>
-                    @php $rawTotal += $val->TotalPrice; @endphp
-                @endforeach
-            </tbody>
-        </table>
-
+        @component('proposal.raw-table')
+            @foreach ($localRaws as $val)
+                @include('admin.raw-row', ['val' => $val])
+                @php $rawTotal += $val->TotalPrice; @endphp
+            @endforeach
+        @endcomponent
         <br>
         <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Total Value - {{ $rawTotal }} $</span>
 
@@ -5404,7 +5253,11 @@
             }
         });
     </script>
+    <script src="{{ asset('js/main.js') }} "></script>
     <script>
-        $('.raw.table, .machine.table').DataTable()
+        $(() => {
+            const tables = $('.raw.table, .machine.table');
+            Array.from(tables).forEach(makeMachineDataTable)
+        })
     </script>
 @endsection

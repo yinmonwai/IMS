@@ -93,7 +93,7 @@ Route::controller(ProfileController::class)->group(function () {
 
     //shareholder
     Route::post('shareholder', 'addShareholder')->name('addShareholder');
-    Route::get('/get-getindishareholder/{shareholder}','getindishareholder')->name('getindishareholder');
+    Route::get('/get-getindishareholder/{shareholder}', 'getindishareholder')->name('getindishareholder');
     Route::get('/get-shareholder', 'fetchShareholder')->name('getShareholder');
     Route::delete('/delete-shareholder', 'deleteShareholder')->name('deleteShareholder');
     Route::get('/detail-shareholder', 'detailShareholder')->name('detailShareholder');
@@ -151,7 +151,7 @@ Route::controller(ProfileController::class)->group(function () {
     //affiliateCompany
     Route::post('/affiliate', 'addAffiliateCompany')->name('addAffiliateCompany');
     Route::get('/get-affiliateCompany', 'fetchAffiliateCompany')->name('getAffiliateCompany');
-    Route::get('/get-getindividualAffiliateCompany/{company}','getindividualAffiliateCompany')->name('getindividualAffiliateCompany');
+    Route::get('/get-getindividualAffiliateCompany/{company}', 'getindividualAffiliateCompany')->name('getindividualAffiliateCompany');
     Route::delete('/delete-affiliateCom', 'deleteAffiliateCom')->name('deleteAffiliateCom');
 
     //appointed employee
@@ -172,7 +172,7 @@ Route::controller(ProfileController::class)->group(function () {
 
     //constuction period info
     Route::post('constructionInfo', 'addConstructionInfo')->name('addConstructionInfo');
-    Route::get('/get-getindiconstruction/{construction}','getindiconstruction')->name('getindiconstruction');
+    Route::get('/get-getindiconstruction/{construction}', 'getindiconstruction')->name('getindiconstruction');
     Route::get('/get-constructionInfo', 'fetchConstructionInfo')->name('fetchConstructionInfo');
     Route::delete('/delete-constructionInfo', 'deleteConstructionInfo')->name('deleteConstructionInfo');
 
@@ -716,20 +716,11 @@ Route::get('/temporaryStopRpLetter/{id}', [App\Http\Controllers\HomeController::
 
 // proposal machine
 //Route::get('/proposalMachine', [App\Http\Controllers\ProposalController::class, 'proposalMachine'])->name('proposalMachine');
-Route::post('addProposalMachine', [App\Http\Controllers\ProposalController::class, 'addProposalMachine'])->name('proposal.addMachine');
-Route::get('editProposalMachine', [App\Http\Controllers\ProposalController::class, 'editProposalMachine'])->name('proposal.editMachine');
-Route::post('/updateProposalMachine', [App\Http\Controllers\ProposalController::class, 'updateProposalMachine'])->name('proposal.updateMachine');
-Route::delete('/deleteProposalMachine', [App\Http\Controllers\ProposalController::class, 'deleteProposalMachine'])->name('proposal.deleteProposalMachine');
 
-Route::get('/fetchMachineProposal', [App\Http\Controllers\ProposalController::class, 'fetchMachineProposal'])->name('proposal.fetchMachine');
+Route::apiResource('machine', App\Http\Controllers\ProposalMachineController::class)->except('update');
+Route::apiResource('raw', App\Http\Controllers\ProposalRawController::class)->except('update');
 
-// Raw proposal
-Route::post('addProposalRaw', [App\Http\Controllers\ProposalController::class, 'addProposalRaw'])->name('proposal.addRaw');
-Route::get('editProposalRaw', [App\Http\Controllers\ProposalController::class, 'editProposalRaw'])->name('proposal.editRaw');
-Route::post('/updateProposalRaw', [App\Http\Controllers\ProposalController::class, 'updateProposalRaw'])->name('proposal.updateRaw');
-Route::delete('/deleteProposalRaw', [App\Http\Controllers\ProposalController::class, 'deleteProposalRaw'])->name('proposal.deleteProposalRaw');
-
-Route::get('/fetchRaw', [App\Http\Controllers\ProposalController::class, 'fetchRaw'])->name('proposal.fetchRaw');
+Route::get('/getQtyAmends', [App\Http\Controllers\ProposalController::class, 'getQtyAmends'])->name('proposal.getQtyAmends');
 
 // Prodcut proposal
 Route::post('addProposalProduct', [App\Http\Controllers\ProposalController::class, 'addProposalProduct'])->name('proposal.addProduct');

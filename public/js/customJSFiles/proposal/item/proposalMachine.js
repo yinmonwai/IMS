@@ -1,45 +1,58 @@
 $(document).ready(function () {
+    const form = MachineModal;
     const modal = $("#MachineModal");
-    const btnSave = $(".btnSave").hide();
-    const btnUpdate = $(".btnUpdate").hide();
-    const countrySelect = $(importCtryContainer).hide();
+    const btnSave = modal.find(".btnSave");
+    const countries = form["countries_id[]"];
+    const countrySelect = modal.find("#importCtryContainer").hide();
 
     modal.on("hidden.bs.modal", () => {
-        modal.find("form").get(0).reset();
-        modal.find("form select").trigger("change");
+        form.reset();
+        modal.find("select").trigger("change");
         modal.find("#errorMachine").empty();
         $(".first_hsCode_id").prop("disabled", true);
+        $(".qtyAlert").addClass("d-none");
 
-        btnSave.hide();
-        btnUpdate.hide();
+        btnSave.text("Save");
+        $(qty_amends_header).hide();
+        $(".qty_amend").remove();
         countrySelect.hide();
     });
 
-    $(".currency_id").change(function () {
-        if ($(".currency_id").val() == 2) {
-            $(".exchangeRate").prop("disabled", false);
-        } else {
-            $(".exchangeRate").prop("disabled", true).val("");
-        }
+    modal.on("show.bs.modal", function () {
+        $(qty_amends_header).hide();
     });
 
-    // auto calculate total price
-    $(".qty, .unitPrice, .exchangeRate, .currency_id").on("input", function () {
-        var qty = parseFloat($(".qty").val());
-        var price = parseFloat($(".unitPrice").val());
-        if ($(".currency_id").val() == 2) {
-            price = price / parseFloat($(".exchangeRate").val());
-        }
-        $(".totalPrice").val((qty * price ? qty * price : 0).toFixed(4));
-        //console.log(price);
+    $(form.currency_id).change(function (e) {
+        const input = form.ExchangeRate;
+        input.disabled = this.value == 1;
+        cached(input);
     });
 
-    $(".importQty, .importPrice").on("input", function () {
-        var qty = parseFloat($(".importQty").val());
-        var price = parseFloat($(".importPrice").val());
-        $(".importAmt").val((qty * price ? qty * price : 0).toFixed(4));
-        //console.log(price);
-    });
+    $(form).on("input", ".qty_amend", calcTotal);
+    $([form.currency_id, form.UnitPrice, form.Qty, form.ExchangeRate]).on(
+        "input",
+        calcTotal
+    );
+
+    function calcTotal() {
+        const currency_id = form.currency_id.value;
+
+        const UnitPrice = form.UnitPrice.valueAsNumber;
+        const Qty = form.Qty.valueAsNumber;
+        const ExchangeRate = form.ExchangeRate.valueAsNumber;
+
+        const total =
+            [...modal.find(".qty_amend")].reduce(
+                (p, c) =>
+                    p +
+                    $(c).find(".amend_qty").first().val() *
+                        $(c).find(".step").first().val(),
+                Qty
+            ) *
+            (UnitPrice / (currency_id == 2 ? ExchangeRate : 1));
+
+        form.TotalPrice.value = isNaN(total) ? "" : total.toFixed(4);
+    }
 
     $.ajaxSetup({
         headers: {
@@ -52,188 +65,69 @@ $(document).ready(function () {
         // foreign purchase (tax exempt)
         modal.find(".modal-title-machine").text("Add New Machine Information");
         countrySelect.show(); // foreign purchase show country
-        $("#table_id").val(1);
-        btnSave.show();
+        form.table_id.value = 1;
     });
 
     $("#table2").click(function () {
         // foreign purchase (tax)
         modal.find(".modal-title-machine").text("Add New Machine Information");
         countrySelect.show(); // foreign purchase show country
-        $("#table_id").val(2);
-        btnSave.show();
+        form.table_id.value = 2;
     });
 
     $("#table3").click(function () {
         // local purchase
         modal.find(".modal-title-machine").text("Add New Machine Information");
-        $("#table_id").val(3);
-        btnSave.show();
+        form.table_id.value = 3;
     });
 
     // insert machine to db
-    $(".btnSave").click(function (e) {
-        $(".btnSave").prop("disabled", true);
+    btnSave.click(async function (e) {
         e.preventDefault();
-        let countries = $(".country_id  :selected");
-        let countries_id = [];
-        countries.each(function (i, sel) {
-            countries_id.push($(sel).val());
-        });
-        var data = {
-            description: $(".description").val(),
-            proposalHsCode_id: $(".hsCode_id").val(),
-            firstHsCode_id: $(".first_hsCode_id").val(),
-            // "hsCode_id": $(".sec_hsCode_id").val(),
-            unit: $(".unit").val(),
-            unitPrice: $(".unitPrice").val(),
-            currency_id: $(".currency_id").val(),
-            exchangeRate: $(".exchangeRate").val(),
-            qty: $(".qty").val(),
-            totalPrice: $(".totalPrice").val(),
-            machineType_id: $(".machineType_id").val(),
-            // country ids
-            country_id: countries_id,
-            importQty: $(".importQty").val(),
-            importPrice: $(".importPrice").val(),
-            importAmt: $(".importAmt").val(),
-            tableNo: $("#table_id").val(),
-        };
-        // console.log("data 2", data);
-        //console.log(data);
+        btnSave.prop("disabled", true);
 
-        $.ajax({
-            type: "post",
-            url: route("proposal.addMachine"),
-            data: data,
-            dataType: "json",
-            success: function (response) {
-                $(".btnSave").prop("disabled", false);
-                if (response.status == 400) {
-                    let value =
-                        '<ul class="alert alert-danger alert-dismissible">';
-                    $.each(
-                        response.errors,
-                        (key, error) => (value += "<li>" + error + "</li>")
-                    );
-                    value +=
-                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
-                    $("#errorMachine").html(value);
-                } else if (response.success) {
-                    $("#errorMachine").html("");
-                    alert(response.message);
-                    getMachine();
-                    modal.modal("hide");
-                } else {
-                    alert(response);
-                }
-            },
-            error: function (error) {
-                $(".btnSave").prop("disabled", false);
-                console.log(error);
-            },
-        });
+        const res = await $.post(
+            route("machine.store"),
+            modal.serializeArray().concat(
+                ["TotalPrice", "ExchangeRate"].map((name) => ({
+                    name,
+                    value: form[name].value,
+                }))
+            )
+        );
+        btnSave.prop("disabled", false);
+
+        if (res.status == 400) {
+            let value = '<ul class="alert alert-danger alert-dismissible">';
+            $.each(
+                res.errors,
+                (key, error) => (value += "<li>" + error + "</li>")
+            );
+            value +=
+                '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
+            $("#errorMachine").html(value);
+        } else if (res.success) {
+            $("#errorMachine").html("");
+            alert(res.message);
+            getMachine();
+            modal.modal("hide");
+        } else {
+            alert(res);
+        }
     });
 
-    $(document).on("click", ".machine .edit", function () {
+    $(document).on("click", ".machine .edit", async function () {
         modal.find(".modal-title-machine").text("Update Machine Information");
-        btnUpdate.show();
+        btnSave.text("Update");
         countrySelect.toggle("foreign" in this.dataset);
 
-        $.ajax({
-            url: route("proposal.editMachine"),
-            dataType: "json",
-            data: { id: $(this).val() },
-            success: function (res) {
-                const item = res.data;
-                if (item.currency_id == 2) {
-                    $(".exchangeRate").removeAttr("disabled");
-                }
-
-                console.log("this is res data ", res);
-
-                secondhscodeid._value = item.firstHsCode_id;
-                modal.find("#hscodeid").val(item.proposalHsCode_id);
-                $("#importCountries").val(item.countries_id.split(","));
-                importCountries.loadOptions();
-
-                // $('.filter-option-inner-inner').empty();
-                modal.find(".modal-body #id").val(item.id);
-                modal.find(".modal-body .description").val(item.Description);
-                modal.find(".modal-body .unitPrice").val(item.UnitPrice);
-                modal
-                    .find(".modal-body .currency" + item.currency_id)
-                    .prop("selected", true);
-                modal.find(".modal-body .exchangeRate").val(item.ExchangeRate);
-                modal.find(".modal-body .unit").val(item.Unit);
-                modal.find(".modal-body .qty").val(item.Qty);
-                modal.find(".modal-body .totalPrice").val(item.TotalPrice);
-                modal
-                    .find(`.modal-body .machineType_id`)
-                    .val(item.machineType_id);
-                modal.find(".modal-body .importQty").val(item.ImportQty);
-                modal.find(".modal-body .importPrice").val(item.ImportPrice);
-                modal.find(".modal-body .importAmt").val(item.ImportAmount);
-                modal.find("form select, input").trigger("change");
-                modal.modal("show");
-            },
-            error: function (res) {
-                console.log(res);
-            },
-        });
-    });
-
-    btnUpdate.click(function () {
-        let countries = $(".country_id  :selected");
-        let countries_id = [];
-        countries.each(function (i, sel) {
-            countries_id.push($(sel).val());
-        });
-        var data = {
-            id: $("#id").val(),
-            description: $(".description").val(),
-            proposalHsCode_id: $(".hsCode_id").val(),
-            firstHsCode_id: $(".first_hsCode_id").val(),
-            hsCode_id: $(".sec_hsCode_id").val(),
-            unit: $(".unit").val(),
-            unitPrice: $(".unitPrice").val(),
-            currency_id: $(".currency_id").val(),
-            exchangeRate: $(".exchangeRate").val(),
-            qty: $(".qty").val(),
-            totalPrice: $(".totalPrice").val(),
-            machineType_id: $(".machineType_id").val(),
-            country_id: countries_id,
-            importQty: $(".importQty").val(),
-            importPrice: $(".importPrice").val(),
-            importAmt: $(".importAmt").val(),
-        };
-
-        //console.log(data["tableNo"]);
-        $.ajax({
-            type: "POST",
-            url: route("proposal.updateMachine"),
-            data: data,
-            success: function (response) {
-                if (response.status == 400) {
-                    let value =
-                        '<ul class="alert alert-danger alert-dismissible">';
-                    $.each(
-                        response.errors,
-                        (key, error) => (value += "<li>" + error + "</li>")
-                    );
-                    value +=
-                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
-                    $("#errorMachine").html(value);
-                } else if (response.success) {
-                    alert(response.message);
-                    getMachine();
-                    modal.modal("hide");
-                }
-            },
-            error: function (response) {
-                console.log(response);
-            },
-        });
+        const machine = await $.get(route("machine.show", { id: this.value }));
+        refill(form, machine);
+        $(qty_amends).append(machine.qty_amends.map(getQtyAmendTemplate));
+        $(qty_amends_header).toggle(!!machine.qty_amends.length);
+        modal.find("select, input").trigger("change");
+        countries.loadOptions();
+        modal.modal("show");
     });
 
     $(document).on("click", ".machine .delete", function (e) {
@@ -250,47 +144,16 @@ $(document).ready(function () {
 
             $.ajax({
                 type: "delete",
-                url: route("proposal.deleteProposalMachine"),
-                data: { id: $(this).val() },
-
-                success: function (response) {
+                url: route("machine.destroy", { id: $(this).val() }),
+            })
+                .done(function (response) {
                     console.log("Deleted");
                     getMachine();
                     modal.modal("hide");
-                },
-                error: function (response) {
+                })
+                .fail(function (response) {
                     console.log(response);
-                },
-            });
-        }
-    });
-
-    $(".hsCode_id").change(function () {
-        var hsCode_id = $(this).val();
-        $(".first_hsCode_id").html('<option value="">Select</option>');
-        if (hsCode_id) {
-            $(".first_hsCode_id").prop("disabled", false);
-            $.ajax({
-                type: "GET",
-                url: route("get_firstHscode"),
-                data: { code_id: hsCode_id },
-                success: function (res) {
-                    $.each(res, function (key, value) {
-                        $(".first_hsCode_id").append(
-                            '<option value="' +
-                                value.id +
-                                '">' +
-                                value.code +
-                                "|" +
-                                value.name +
-                                "</option>"
-                        );
-                        //console.log(res);
-                    });
-                    secondhscodeid.value = secondhscodeid._value || "";
-                    delete secondhscodeid._value;
-                },
-            });
+                });
         }
     });
     const exemptMachine = "#exempt-machine-";
@@ -299,99 +162,125 @@ $(document).ready(function () {
         "#myTable3",
         ...[1, 2, 3].map((v) => exemptMachine + v),
     ];
-    const tables = new Map(ids.map((id) => [id, makeDataTable(id)]));
-
-    function makeDataTable(id) {
-        return $(id).DataTable({ footerCallback });
-        function footerCallback(row, data) {
-            if (!data.length) {
-                $(row).hide();
-                return;
-            }
-            $(row).show();
-            $(this.DataTable().column(5).footer()).html(
-                data.reduce((p, c) => p + (parseInt(c[5]) ?? 0), 0) + " $"
-            );
-        }
-    }
+    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id)]));
     getMachine();
 
-    function getMachine() {
-        $.ajax({
-            url: route("proposal.fetchMachine"),
-            type: "GET",
-            dataType: "json",
-            success: function (res) {
-                // console.log("hello machine", res);
-                tables.forEach((v) => v.clear().draw());
-                let exemptedTotal = 0;
-                const idx = {};
-                const getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
+    async function getMachine() {
+        const machines = await $.get(route("machine.index"));
+        tables.forEach((v) => v.clear().draw());
+        let exemptedTotal = 0;
+        const idx = {};
+        const getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
 
-                $.each(res.data, function (key, val) {
-                    let country = "";
-                    if (val.countries_id != null) {
-                        // console.log("This is hello", val.countries_id);
-                        var countriesArr = val.countries_id.split(",");
-                        $.each(countriesArr, function (index, val1) {
-                            if (index != countriesArr.length - 1) {
-                                country =
-                                    country +
-                                    $("#importCountry" + val1 + "").text() +
-                                    ", ";
-                            } else {
-                                country =
-                                    country +
-                                    $("#importCountry" + val1 + "").text();
-                            }
-                        });
-                    } else {
-                        country = "-";
-                    }
+        $.each(machines, function (key, val) {
+            if (val.apply_times) {
+                val.qty_amends_keyed[val.apply_times] = { qty: val.Qty };
+                val.Qty = "-";
+            }
+            let exempted;
+            const id =
+                val.itemType_id == 1
+                    ? val.IsTaxExempted == 1
+                        ? (exempted = "#exempt-machine-" + val.machineType_id)
+                        : "#myTable2"
+                    : "#myTable3";
+            var datatable = tables.get(id);
 
-                    const item_types = { 1: "foreign", 2: "local" };
-                    const action = freezed
-                        ? `<td class="d-none"></td>`
-                        : `<td>
-                            <button class="btn btn-warning btn-sm me-1 edit" type="button" value="${val.id}" data-${item_types[val.itemType_id]}><i class="fas fa-edit"></i></button>
-                            <button class="btn btn-danger btn-sm delete" type="button" value="${val.id}"><i class="far fa-trash-alt"></i></button>
-                        </td>`;
-                    let exempted;
-                    const id =
-                        val.itemType_id == 1
-                            ? val.IsTaxExempted == 1
-                                ? (exempted =
-                                      "#exempt-machine-" + val.machineType_id)
-                                : "#myTable2"
-                            : "#myTable3";
-                    var datatable = tables.get(id);
-                    const type = `<span class="en">${val.machinetype}</span><span class="mm">${val.machinetypemm}</span>`;
+            const type = `<span class="en">${val.machine_type.name}</span><span class="mm">${val.machine_type.name_mm}</span>`;
+            const countries =
+                val.countries
+                    .map(
+                        (v) =>
+                            `<span class="badge bg-primary badge-sm">${v.CountryName}</span>`
+                    )
+                    .join("") || "-";
 
-                    datatable.row.add(
-                        $(`\
+            datatable.row.add(
+                $(`\
 <tr>
-    <td>${getIndex(id)}</td>
-    <td>${val.Description}<br>${val.code}</td>
-    <td>${val.Unit}</td>
-    <td>${val.Qty}</td>
-    <td>${val.UnitPrice} $</td>
-    <td>${val.TotalPrice} $</td>
-    <td>${country}</td>
-    <td>${type}</td>
-    <td>${val.ImportQty}</td>
-    <td>${val.ImportAmount} $</td>
-    ${action}
+<td>${getIndex(id)}</td>
+<td>${val.Description}<br>${val.hs_code?.code}</td>
+<td>${getApplyTimes(val)}</td>
+<td>${val.Unit}</td>
+<td>${val.Qty}</td>
+${Array.from(
+    { length: 10 },
+    (_, i) => `<td>${val.qty_amends_keyed[i + 1]?.qty ?? ""}</td>`
+)}
+<td>${val.UnitPrice} $</td>
+<td>${val.TotalPrice} $</td>
+<td>${countries}</td>
+<td>${type}</td>
+<td>${val.ImportQty}</td>
+<td>${val.ImportAmount} $</td>
+${getActions(val)}
 </tr>`)
-                    );
-                    if (exempted) exemptedTotal += val.TotalPrice;
-                });
-
-                tables.forEach((v) => v.draw());
-                exemptMachineTotal.innerText = exemptedTotal;
-            },
-            error: function (res) {
-                console.log(res);
-            },
+            );
+            if (exempted) exemptedTotal += val.TotalPrice;
         });
+
+        tables.forEach((v) => v.draw());
+        exemptMachineTotal.innerText = exemptedTotal;
     }
+});
+
+function getApplyTimes(val) {
+    return apply_times[val.apply_times];
+    // return `<span class="mm">${v.mm}</span><span class="en">${v.en}</span>`;
+}
+
+function getActions(val) {
+    return freezed
+        ? `<td class="d-none"></td>`
+        : `<td class="bg-light px-0">
+                <button class="btn btn-warning btn-sm me-1 edit" type="button" value="${
+                    val.id
+                }" data-${
+              item_types[val.itemType_id]
+          }><i class="fas fa-edit"></i></button>
+                <button class="btn btn-danger btn-sm delete" type="button" value="${
+                    val.id
+                }"><i class="far fa-trash-alt"></i></button>
+            </td>`;
+}
+
+$(() => {
+    const getCount = (v) =>
+        $(v).closest(".modal #qty_amends .qty_amend").length;
+    $(document).on("click", "#add_qty_amend", function () {
+        $(qty_amends_header).show();
+        $(qty_amends).append($(getQtyAmendTemplate({ id: getCount(this) })));
+        $(".qty_amend").trigger("input");
+    });
+
+    $(document).on("click", ".delete_qty_amend", function () {
+        if (!confirm("Are you sure you want to delete this?")) return;
+        this.closest(".qty_amend").remove();
+        getCount(this) || $(qty_amends_header).hide();
+        $(".qty_amend").trigger("input");
+    });
+});
+
+const item_types = { 1: "foreign", 2: "local" };
+
+$(() => {
+    $("[name=proposalHsCode_id]").change(async function (e) {
+        var hsCode_id = this.value;
+        const next = this.closest("form").firstHsCode_id;
+        next.innerHTML = "<option value>Select</option>";
+        if (!hsCode_id) return;
+
+        next.disabled = false;
+        const items = await $.get(route("get_firstHscode"), {
+            code_id: hsCode_id,
+        });
+        next.innerHTML += items
+            .map((v) => {
+                const text = v.code.slice(0, 8) + "|" + v.name;
+                return `<option value="${v.id}">${text}</option>`;
+            })
+            .join("");
+        cached(next);
+        next.selectedIndex == -1 && (next.selectedIndex = 0);
+    });
 });

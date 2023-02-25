@@ -1,52 +1,70 @@
 $(document).ready(function () {
-    var token = "";
-    var form = $(".rawForm");
-    var modal = $("#RawModal");
-    const btnSaveRaw = $(".btnSaveRaw").hide();
-    const btnUpdateRaw = $(".btnUpdateRaw").hide();
-    const countrySelect = $(exportCtryContainer).hide();
+    const form = RawModal;
+    const modal = $("#RawModal");
+    const btnSave = modal.find(".btnSave");
+    const countries = form["countries_id[]"];
+    const countrySelect = modal.find("#importCtryContainer").hide();
 
-    getRaw();
+    $("#rawTable1").click(function () {
+        modal.find(".modal-title-raw").text("Add New Raw Information");
+        form.table_id.value = 1;
+        countrySelect.show();
+        btnSave.text("Save");
+    });
+    $("#rawTable2").click(function () {
+        modal.find(".modal-title-raw").text("Add New Raw Information");
+        form.table_id.value = 2;
+        btnSave.text("Save");
+    });
 
-    modal.on("hidden.bs.modal", function () {
-        this.reset();
-        $("#errorRaw").html("");
-        modal.find("input, select").trigger("change");
-        modal.find(".first_hsCode_id1").prop("disabled", true);
+    modal.on("hidden.bs.modal", () => {
+        form.reset();
+        modal.find("select").trigger("change");
+        modal.find("#errorRaw").empty();
+        $(".first_hsCode_id").prop("disabled", true);
+        $(".qtyAlert").addClass("d-none");
+
+        btnSave.text("Save");
+        $(qty_amends_header).hide();
+        $(".qty_amend").remove();
         countrySelect.hide();
-        btnSaveRaw.hide();
-        btnUpdateRaw.hide();
     });
 
-    // auto calculate total price
-    $(".currency_id1").change(function () {
-        if ($(".currency_id1").val() == 2) {
-            $(".exchangeRate1").prop("disabled", false);
-        } else {
-            $(".exchangeRate1").prop("disabled", true).val("");
-        }
+    modal.on("show.bs.modal", function () {
+        $(qty_amends_header).hide();
     });
 
-    // auto calculate total price
-    $(".qty1, .unitPrice1, .exchangeRate1, .currency_id1").on(
+    $(form.currency_id).change(function (e) {
+        const input = form.ExchangeRate;
+        input.disabled = this.value == 1;
+        cached(input);
+    });
+
+    $(form).on("input", ".qty_amend", calcTotal);
+    $([form.currency_id, form.UnitPrice, form.Qty, form.ExchangeRate]).on(
         "input",
-        function () {
-            var qty = parseFloat($(".qty1").val());
-            var price = parseFloat($(".unitPrice1").val());
-            if ($(".currency_id1").val() == 2) {
-                price = price / parseFloat($(".exchangeRate1").val());
-            }
-            $(".totalPrice1").val((qty * price ? qty * price : 0).toFixed(4));
-            //console.log(price);
-        }
+        calcTotal
     );
 
-    $(".importQty1, .importPrice1").on("input", function () {
-        var qty = parseFloat($(".importQty1").val());
-        var price = parseFloat($(".importPrice1").val());
-        $(".importAmt1").val((qty * price ? qty * price : 0).toFixed(4));
-        //console.log(price);
-    });
+    function calcTotal() {
+        const currency_id = form.currency_id.value;
+
+        const UnitPrice = form.UnitPrice.valueAsNumber;
+        const Qty = form.Qty.valueAsNumber;
+        const ExchangeRate = form.ExchangeRate.valueAsNumber;
+
+        const total =
+            [...modal.find(".qty_amend")].reduce(
+                (p, c) =>
+                    p +
+                    $(c).find(".amend_qty").first().val() *
+                        $(c).find(".step").first().val(),
+                Qty
+            ) *
+            (UnitPrice / (currency_id == 2 ? ExchangeRate : 1));
+
+        form.TotalPrice.value = isNaN(total) ? "" : total.toFixed(4);
+    }
 
     $.ajaxSetup({
         headers: {
@@ -54,217 +72,58 @@ $(document).ready(function () {
         },
     });
 
-    // pass data to controller by click btn add (1- machine with taxexempted/ 2- machine with tax, etc)
-    $("#rawTable1").click(function () {
-        modal.find(".modal-title-raw").text("Add New Raw Information");
-        countrySelect.show()
-        $("#rawTable_id").val(1);
-
-        btnSaveRaw.show();
-    });
-    $("#rawTable2").click(function () {
-        modal.find(".modal-title-raw").text("Add New Raw Information");
-        $("#rawTable_id").val(2);
-        btnSaveRaw.show();
-    });
-    //console.log($(".totalPrice").val());
-
-    // insert raw to db
-    $(".btnSaveRaw").click(function (e) {
-        $(".btnSaveRaw").prop("disabled", true);
+    btnSave.click(async function (e) {
         e.preventDefault();
-        let countries = $(".country_id1 :selected");
-        let countries_id = [];
-        countries.each(function (i, sel) {
-            countries_id.push($(sel).val());
-        });
-        var data = {
-            description: $(".description1").val(),
-            proposalHsCode_id: $(".hsCode_id1").val(),
-            firstHsCode_id: $(".first_hsCode_id1").val(),
-            hsCode_id: $(".sec_hsCode_id1").val(),
-            unit: $(".unit1").val(),
-            unitPrice: $(".unitPrice1").val(),
-            currency_id: $(".currency_id1").val(),
-            exchangeRate: $(".exchangeRate1").val(),
-            qty: $(".qty1").val(),
-            totalPrice: $(".totalPrice1").val(),
-            isTaxExempt: $(".isTaxExempt").val(),
-            country_id: countries_id,
-            importQty: $(".importQty1").val(),
-            importPrice: $(".importPrice1").val(),
-            importAmt: $(".importAmt1").val(),
-            tableNo: $("#rawTable_id").val(),
-        };
-        //console.log(data["tableNo"]);
-        console.log(data);
+        btnSave.prop("disabled", true);
 
-        $.ajax({
-            type: "post",
-            url: route("proposal.addRaw"),
-            data: data,
-            dataType: "json",
-            success: function (response) {
-                $(".btnSaveRaw").prop("disabled", false);
-                if (response.status == 400) {
-                    let value =
-                        '<ul class="alert alert-danger alert-dismissible">';
-                    $.each(
-                        response.errors,
-                        (key, error) => (value += "<li>" + error + "</li>")
-                    );
-                    value +=
-                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
-                    $("#errorRaw").html(value);
-                } else if (response.success) {
-                    alert(response.message);
-                    $("#myRawTable1").DataTable().clear();
-                    $("#myRawTable2").DataTable().clear();
-                    $("#hscode1").val("").trigger("change");
-                    $("#hscode2").val("").trigger("change");
-                    $("#exportCountries").val("");
-                    getRaw();
-                    modal.modal("hide");
-                } else {
-                    alert(response);
-                }
-            },
-            error: function (error) {
-                $(".btnSaveRaw").prop("disabled", false);
-                console.log(error);
-            },
-        });
+        const res = await $.post(
+            route("raw.store"),
+            modal.serializeArray().concat(
+                ["TotalPrice", "ExchangeRate"].map((name) => ({
+                    name,
+                    value: form[name].value,
+                }))
+            )
+        );
+        btnSave.prop("disabled", false);
+
+        if (res.status == 400) {
+            let value = '<ul class="alert alert-danger alert-dismissible">';
+            $.each(
+                res.errors,
+                (key, error) => (value += "<li>" + error + "</li>")
+            );
+            value +=
+                '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" ></button></ul>';
+            $("#errorRaw").html(value);
+        } else if (res.success) {
+            $("#errorRaw").html("");
+            alert(res.message);
+            getRaw();
+            modal.modal("hide");
+        } else {
+            alert(res);
+        }
     });
 
-    $(document).on("click", ".raw .edit", function () {
-        $("#errorRaw").empty();
-        $("#errorRaw").removeClass("alert alert-danger");
-        btnUpdateRaw.show();
-        countrySelect.toggle("foreign" in this.dataset);
+    $(document).on("click", ".raw .edit", async function () {
         modal.find(".modal-title-raw").text("Update Raw Information");
+        btnSave.text("Update");
+        countrySelect.toggle("foreign" in this.dataset);
 
-        var table_id = $(this).data("table_id");
-
-        $.ajax({
-            url: route("proposal.editRaw"),
-            dataType: "json",
-            data: { id: $(this).val() },
-            success: function (res) {
-                console.log(res);
-                if (res.data.currency_id == 2) {
-                    $(".exchangeRate").prop("disabled", false);
-                }
-
-                hscode2._value = res.data.firstHsCode_id;
-                modal.find(".hsCode_id1").val(res.data.proposalHsCode_id);
-
-                if (res.data.itemType_id == 0) {
-                    $("#countryCol").addClass("d-none"); // local purchase hide country
-                } else {
-                    $("#countryCol").removeClass("d-none"); // show purchase hide country
-                }
-
-                modal
-                    .find("#exportCountries")
-                    .val(res.data.countries_id.split(","));
-                exportCountries.loadOptions();
-
-                modal.find(".modal-body #raw_id").val(res.data.id);
-                modal
-                    .find(".modal-body .description1")
-                    .val(res.data.Description);
-
-                modal.find(".modal-body .unitPrice1").val(res.data.UnitPrice);
-                modal
-                    .find(".modal-body .currency_id1")
-                    .val(res.data.currency_id);
-                modal
-                    .find(".modal-body .exchangeRate1")
-                    .val(res.data.ExchangeRate);
-                modal.find(".modal-body .unit1").val(res.data.Unit);
-                modal.find(".modal-body .qty1").val(res.data.Qty);
-                modal.find(".modal-body .totalPrice1").val(res.data.TotalPrice);
-                modal
-                    .find(".modal-body .isTaxExempt" + res.data.IsTaxExempted)
-                    .attr("selected", true);
-                // $.each(countriesArr3, function(index, val2) {
-                //     modal.find('#exportCountries #rawCountry'+val2).attr('selected', true);
-                // });
-                modal.find(".modal-body .importQty1").val(res.data.ImportQty);
-                modal
-                    .find(".modal-body .importPrice1")
-                    .val(res.data.ImportPrice);
-                modal
-                    .find(".modal-body .importAmt1")
-                    .val(res.data.ImportAmount);
-                modal.find("select, input").trigger("change");
-                modal.modal("show");
-            },
-            error: function (res) {
-                console.log(res);
-            },
-        });
-    });
-
-    btnUpdateRaw.click(function () {
-        let countries = $(".country_id1 :selected");
-        let countries_id = [];
-        countries.each(function (i, sel) {
-            countries_id.push($(sel).val());
-        });
-        var data = {
-            id: $("#raw_id").val(),
-            description: $(".description1").val(),
-            proposalHsCode_id: $(".hsCode_id1").val(),
-            firstHsCode_id: $(".first_hsCode_id1").val(),
-            hsCode_id: $(".sec_hsCode_id1").val(),
-            unit: $(".unit1").val(),
-            unitPrice: $(".unitPrice1").val(),
-            currency_id: $(".currency_id1").val(),
-            exchangeRate: $(".exchangeRate1").val(),
-            qty: $(".qty1").val(),
-            totalPrice: $(".totalPrice1").val(),
-            isTaxExempt: $(".isTaxExempt").val(),
-            country_id: countries_id,
-            importQty: $(".importQty1").val(),
-            importPrice: $(".importPrice1").val(),
-            importAmt: $(".importAmt1").val(),
-            tableNo: $("#rawTable_id").val(),
-        };
-
-        //console.log(data["tableNo"]);
-        $.ajax({
-            type: "POST",
-            url: route("proposal.updateRaw"),
-            data: data,
-            success: function (response) {
-                if (response.status == 400) {
-                    let value =
-                        '<ul class="alert alert-danger alert-dismissible">';
-                    $.each(
-                        response.errors,
-                        (key, error) => (value += "<li>" + error + "</li>")
-                    );
-                    value +=
-                        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></ul>';
-                    $("#errorRaw").html(value);
-                } else if (response.success) {
-                    $("#myRawTable1").DataTable().clear();
-                    $("#myRawTable2").DataTable().clear();
-                    getRaw();
-
-                    modal.modal("hide");
-                }
-            },
-            error: function (response) {
-                console.log(response);
-            },
-        });
+        const item = await $.get(route("raw.show", { id: this.value }));
+        refill(form, item);
+        $(qty_amends).append(item.qty_amends.map(getQtyAmendTemplate));
+        $(qty_amends_header).toggle(!!item.qty_amends.length);
+        modal.find("select, input").trigger("change");
+        countries.loadOptions();
+        modal.modal("show");
     });
 
     $(document).on("click", ".raw .delete", function (e) {
         e.preventDefault();
-        if (confirm("Are you sure you want to delete this raw") == true) {
+
+        if (confirm("Are you sure you want to delete") == true) {
             $.ajaxSetup({
                 headers: {
                     "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr(
@@ -275,143 +134,81 @@ $(document).ready(function () {
 
             $.ajax({
                 type: "delete",
-                url: route("proposal.deleteProposalRaw"),
-                data: { id: $(this).val() },
-
-                success: function (response) {
-                    alert(response.message);
-                    $("#myRawTable1").DataTable().clear();
-                    $("#myRawTable2").DataTable().clear();
+                url: route("raw.destroy", { id: $(this).val() }),
+            })
+                .done(function (response) {
+                    console.log("Deleted");
                     getRaw();
-                },
-                error: function (response) {
+                    modal.modal("hide");
+                })
+                .fail(function (response) {
                     console.log(response);
-                },
-            });
-        }
-    });
-
-    $(".hsCode_id1").change(function () {
-        var hsCode_id = $(this).val();
-        $(".first_hsCode_id1").empty();
-        $(".first_hsCode_id1").append('<option value="">Select</option>');
-        if (hsCode_id) {
-            $(".first_hsCode_id1").removeAttr("disabled");
-            $.ajax({
-                type: "GET",
-                url: route("get_firstHscode"),
-                data: { code_id: hsCode_id },
-                success: function (res) {
-                    $.each(res, function (key, value) {
-                        $(".first_hsCode_id1").append(
-                            '<option value="' +
-                                value.id +
-                                '">' +
-                                value.code +
-                                "|" +
-                                value.name +
-                                "</option>"
-                        );
-                        //console.log(res);
-                    });
-                    hscode2.value = hscode2._value || "";
-                    delete hscode2._value;
-                },
-            });
-        }
-    });
-    // $(".first_hsCode_id1").on("change", function () {
-    //     var first_hscode_id = $(this).val();
-    //     if (first_hscode_id) {
-    //         $.ajax({
-    //             type: "GET",
-    //             url: route('get_secHscode'),
-    //             data: { code_id: first_hscode_id },
-    //             success: function (res) {
-    //                 if (res) {
-    //                     $(".sec_hsCode_id1").empty();
-    //                     $(".sec_hsCode_id1").removeAttr("disabled");
-    //                     $(".sec_hsCode_id1").append(
-    //                         '<option value="">Select</option>'
-    //                     );
-    //                     $.each(res, function (key, value) {
-    //                         $(".sec_hsCode_id1").append(
-    //                             '<option value="' +
-    //                                 value.id +
-    //                                 '">' +
-    //                                 value.code +
-    //                                 "|" +
-    //                                 value.name +
-    //                                 "</option>"
-    //                         );
-    //                     });
-    //                 }
-    //             },
-    //         });
-    //     }
-    // });
-
-    function getRaw() {
-        $.ajax({
-            url: route("proposal.fetchRaw"),
-            type: "GET",
-            dataType: "json",
-            success: function (res) {
-                $("#rawForeign").empty();
-                $("#rawLocal").empty();
-                var total = 0;
-                var indexes = {};
-                let profileStatus = res.profile[0].status;
-                $.each(res.data, function (key, val) {
-                    indexes[val.itemType_id] ??= 0;
-                    var table = $(`#myRawTable${val.itemType_id}`).DataTable();
-                    table.row
-                        .add($(getRow(val, ++indexes[val.itemType_id])))
-                        .draw();
-                    total += val.TotalPrice;
-                    $("#rawTotal").text(total);
                 });
-            },
-            error: function (res) {
-                console.log(res);
-            },
+        }
+    });
+
+    const ids = ["#myRawTable1", "#myRawTable2"];
+    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id)]));
+
+    getRaw();
+
+    async function getRaw() {
+        let total = 0;
+        const items = await $.get(route("raw.index"));
+        tables.forEach((v) => v.clear().draw());
+        const idx = {};
+        const getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
+
+        $.each(items, function (key, val) {
+            if (val.apply_times) {
+                val.qty_amends_keyed[val.apply_times] = { qty: val.Qty };
+                val.Qty = "-";
+            }
+            const id = val.itemType_id == 1 ? "#myRawTable1" : "#myRawTable2";
+            var datatable = tables.get(id);
+
+            const type =
+                val.IsTaxExempted == 1
+                    ? "<span class='mm'>အခွန်ကင်းလွတ်</span><span class='en'>Tax incentive</span>"
+                    : "<span class='mm'>အခွန်ပေးဆောင်</span><span class='en'>Tax</span>";
+            const countries =
+                val.countries
+                    .map(
+                        (v) =>
+                            `<span class="badge bg-primary badge-sm">${v.CountryName}</span>`
+                    )
+                    .join("") || "-";
+
+            datatable.row.add(
+                $(`\
+<tr>
+<td>${getIndex(id)}</td>
+<td>${val.Description}<br>${val.hs_code?.code}</td>
+<td>${getApplyTimes(val)}</td>
+<td>${val.Unit}</td>
+<td>${val.Qty}</td>
+${Array.from(
+    { length: 10 },
+    (_, i) => `<td>${val.qty_amends_keyed[i + 1]?.qty ?? ""}</td>`
+)}
+<td>${val.UnitPrice} $</td>
+<td>${val.TotalPrice} $</td>
+<td>${countries}</td>
+<td>${type}</td>
+<td>${val.ImportQty}</td>
+<td>${val.ImportAmount} $</td>
+${getActions(val)}
+</tr>`)
+            );
+            total += val.TotalPrice;
         });
+
+        tables.forEach((v) => v.draw());
+        rawTotal.innerText = total;
     }
 });
-
-function getRow(val, index) {
-    let country =
-        val.countries_id
-            ?.split(",")
-            .map((v) => $("#importCountry" + v).text())
-            .join(", ") ?? "-";
-    var isTax =
-        val.IsTaxExempted == 1
-            ? "<span class='mm'>အခွန်ကင်းလွတ်</span><span class='en'>Tax incentive</span>"
-            : "<span class='mm'>အခွန်ပေးဆောင်</span><span class='en'>Tax</span>";
-
-    return `<tr>
-    <td>${index}</td>
-    <td>${val.Description}<br>${val.code}</td>
-    <td>${val.Unit}</td>
-    <td>${val.Qty}</td>
-    <td>${val.UnitPrice}</td>
-    <td>${val.TotalPrice} $</td>
-    <td>${country}</td>
-    <td>${isTax}</td>
-    <td>${val.ImportQty}</td>
-    <td>${val.ImportAmount} $</td>
-    <td class="${freezed ? "d-none" : ""}">${getAction(val)}</td>
-</tr>`;
-}
-
-const item_types = { 1: "foreign", 2: "local" };
-function getAction(val) {
-    const type = item_types[val.itemType_id];
-    return `<button class="btn btn-warning btn-sm edit" type="button" data-${type} value="${val.id}">
-    <i class="fas fa-edit"></i>
-</button>
-<button class="btn btn-danger btn-sm delete" type="button" value="${val.id}">
-    <i class="far fa-trash-alt"></i>
-</button>`;
-}
+$(() => {
+    $(document).on("reset", function () {
+        $(this).find("[type=hidden]").val("");
+    });
+});

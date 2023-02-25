@@ -107,3 +107,6 @@
         <x-file class="col" :item="$files->pull('balance_construction_list_attach')" />
     </div>
 </div>
+<script>
+    const apply_times = @json(collect(['As Per Proposal'])->merge(collect(range(1, 10))->map(fn ($v) => ucfirst(num_to_word($v)) . ' Amend')));
+</script>
