@@ -120,5 +120,8 @@
                 @endforeach
             </tbody>
         </table>
+        <div class="mt-2">
+            <button onclick="history.back()" class="btn btn-outline-danger">Cancel</button>
+        </div>
     </div>
 @endsection
