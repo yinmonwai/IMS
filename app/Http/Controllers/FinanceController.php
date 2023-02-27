@@ -949,7 +949,7 @@ class FinanceController extends Controller
          if ($request->file('bankAtt')) {
              $bank = $request->file('bankAtt');
              $bank = $this->storeAttachments($bank);
-             $AuditFileSize = $bank->fileSize;
+             $BankFileSize = $bank->fileSize;
              $att4 = $bank->attachPath;
          }
          $this->createAttach($att4, $BankFileSize, 74, $application_head->id);

@@ -52,8 +52,11 @@
                     </div>
 
                     <div class="col-md-2">
-                        <p>
+                        <p class="mm">
                             ရက်စွဲ : <span id="date1"></span>
+                        </p>
+                        <p class="en">
+                            Date : <span id="date2"></span>
                         </p>
                     </div>
 
@@ -64,13 +67,15 @@
                             var dd = document.getElementById("date_sourceID").value;
 
                             document.getElementById("date1").innerHTML = uniConvert(dd);
+                            document.getElementById("date2").innerHTML = dd;
                         });
                     </script>
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-md-2">
-                        <p>အကြောင်းအရာ ။</p>
+                        <p class="mm">အကြောင်းအရာ ။</p>
+                        <p class="en">Subject :</p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
@@ -94,7 +99,10 @@
                 <br>
                 <div class="row mt-3">
                     <div class="col-md-12">
-                        <h6> <b> <span>ကုမ္ပဏီတင်ပြချက်</span> </b> </h6>
+                        <h6> <b>
+                            <span class="mm">ကုမ္ပဏီတင်ပြချက်</span>
+                            <span class="en">Company Presentation</span>
+                        </b> </h6>
                         <table class="table table-bordered text-center mt-3">
                             <thead>
                                 <tr>
@@ -167,14 +175,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($budgetInfo as $result)
+                                @forelse ($budgetInfo as $result)
                                     <tr>
                                         <td>{{ $result->budgetYear }}</td>
                                         <td>{{ $result->gross }}</td>
                                         <td>{{ $result->remainProfit }}</td>
                                         <td>{{ $result->currency->type }}</td>
                                     </tr>
-                                @endforeach
+                                @empty
+                                    <td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
@@ -204,7 +214,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($fundInfo as $result)
+                                @forelse ($fundInfo as $result)
                                     <tr>
                                         <td>{{ $result->name }}</td>
                                         <td>{{ $result->ratio }}</td>
@@ -215,16 +225,22 @@
                                         <td>{{ $result->transfer_bank }}</td>
                                         <td>{{ $result->bank_account_no }}</td>
                                     </tr>
-                                @endforeach
+                                @empty
+                                    <td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <h4 class="my-4">Attachments</h4>
+                <h4 class="my-4">
+                    <span class="mm">ဖိုင်တွဲများ</span>
+                    <span class="en">Attachments</span>
+                </h4>
                 @foreach ($attaches as $attach)
                     <div class="row border-bottom p-2">
                         <div class="col">
-                            <p>{{ $attach->attach_description->name }}</p>
+                            <p class="en">{{ $attach->attach_description->name }}</p>
+                            <p class="mm">{{ $attach->attach_description->nameMM }}</p>
                         </div>
                         <div class="col">
                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -239,6 +255,9 @@
                         @endif
                     </div>
                 </div>
+            </div>
+            <div class=" d-flex justify-content-start mt-3">
+                <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
             </div>
 
         </div>

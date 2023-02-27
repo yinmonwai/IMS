@@ -37,6 +37,9 @@ use App\Models\LoanApprovalHistory;
 use App\Models\AmendAttachment;
 use App\Models\ForeignCapitalBroughtExtend;
 use App\Models\ForeignCapitalBroughtExtendHistory;
+use App\Models\ForeignCurrencyTransfer;
+use App\Models\BudgetInformation;
+use App\Models\FundRepatriationInformation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1830,6 +1833,18 @@ class HomeController extends Controller
         $addAttaches = Attachment::where('applicationHead_id', $id)->get();
 
         return view('amendments.capital.foreignCapitalExtendShow',compact('application_head','foreignCapital','foreignCapitalHistory','profile','attaches','addAttaches'));
+    }
+
+    //foreignCurrencyTransferShow
+    public function foreignCurrencyTransferShow($id){
+
+        $application_head = ApplicationHead::find($id);
+        $foreignCurrency = ForeignCurrencyTransfer::where('applicationHead_id',$id)->first();
+        $budgetInfo =BudgetInformation::where('applicationHead_id',$id)->get();
+        $fundInfo =FundRepatriationInformation::where('applicationHead_id',$id)->get();
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+
+        return view('finance.foreignCurrencyTransferShow',compact('application_head','attaches','fundInfo','budgetInfo','foreignCurrency'));
     }
     //temporaryStopEnterpriseShow
     public function temporaryStopEnterpriseShow($id){
