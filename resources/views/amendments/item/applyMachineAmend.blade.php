@@ -152,7 +152,7 @@
                             <div class="col-md-4 px-4">
                                 <label for="permitno">
                                     <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
-                                    <span class="en">Letter number (enter in Burmese)</span>
+                                    <span class="en">Letter number (Enter in Burmese)</span>
                                 </label>
                                 <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
                                 <small class="text-danger"><span class="mm">ဥပမာ။</span>
@@ -163,7 +163,10 @@
                                 <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                             </div>
                             <div class="col-md-4 p-6">
-                                <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
+                                <label for="permit">
+                                    <span class="mm">MIC အတည်ပြုပေးစာ</span>
+                                    <span class="en">MIC Approve Letter </span>
+                                    <span class="text-danger">(*.pdf)</span></label>
                                 <input required id="permit" type="file" class="form-control mt-1" name="permit[]"
                                     accept=".pdf">
                             </div>
@@ -403,7 +406,7 @@
                     <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                   </div>
                   <div class="col-md-4 p-6">
-                    <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
+                    <label for="permit"><span class="mm">MIC အတည်ပြုပေးစာ</span><span class="en">MIC Approve Letter</span> <span class="text-danger">(*.pdf)</span></label>
                     <input required id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
               </div>
