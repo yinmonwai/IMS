@@ -62,102 +62,102 @@
                 <table class="table table-bordered table-responsive text-center" id="TableHeader">
                     <thead>
                         <tr>
-                            <th></th>
                             <th>
-                                <span class="mm">အဆိုပြုချက်ပါ</span>
-                                <span class="en">Proposal</span>
+                                <span class="mm">ခေါင်းစဥ်</span>
+                                <span class="en">Title</span> 
                             </th>
                             <th>
-                                <span class="mm">ယခု </span>
-                                <span class="en">Now</span>
+                                <span class="mm">အကြောင်းအရာ</span>
+                                <span class="en">Information</span> 
+                            </th>
+                            <th>
+                                <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်ကာလ</span>
+                                <span class="en">The period of bringing in foreign capital</span>
+                            </th>
+                            <th>
+                                <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်သက်တမ်း</span>
+                                <span class="en">The duration of foreign investment</span>
+                            </th>
+                            <th>
+                                <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ</span>
+                                <span class="en">Amount of foreign capital</span>
                             </th>
                         </tr>
                     </thead>
                     <tbody>
+                        @foreach ($profile->capital_brought as $result)
+                            <tr>
+                                @if ($loop->index==0)
+                                    <td rowspan="{{$loop->count}}"> 
+                                        <span class="mm">အဆိုပြုချက်ပါ</span>
+                                        <span class="en">Proposal</span>
+                                    </td>
+                                @endif
+                                
+                                <td>
+                                    @if ($result->type == 0)
+                                        <span class="mm">မူလ</span>
+                                        <span class="en">As Per Proposal</span>
+                                    @else
+                                        <span class="mm">ထပ်တိုး</span>
+                                        <span class="en">Another Extension</span> 
+                                    @endif
+                                </td>
+                                <td>
+                                    <span class="mm">( {{ formatDateMM($result->CapitalBroughtDateFrom) }} ) မှ
+                                        ( {{ formatDateMM($result->CapitalBroughtDateTo) }} )
+                                        အထိ 
+                                    </span>
+                                    <span class="en"> From ( {{ formatDateEN($result->CapitalBroughtDateFrom)}} ) To ( {{ formatDateEN($result->CapitalBroughtDateTo) }} ) 
+                                    </span>
+                                </td>
+                               
+                                <td>
+                                    <span class="mm">{{ formatPeriodMM($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
+                                    <span class="en">{{ formatPeriodEN($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span> 
+                                </td>
+                                @if ($loop->index==0)
+                                <td rowspan="{{$loop->count}}"> 
+                                    <span class="mm">
+                                    {{ en2mmNumber($foreignCapital->ApproveInvestAmountUSD) }} ‌‌ဒေါ်လာ</span>
+                                    <span class="en">
+                                        {{ $foreignCapital->ApproveInvestAmountUSD }} $
+                                    </span>
+                                </td>
+                                @endif
+                            </tr>
+                        @endforeach
                         <tr>
                             <td>
-                                <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်ကာလ</span>
-                                <span class="en">The period of bringing in foreign capital</span>
+                                <span class="mm">ယခု</span>
+                                <span class="en">Now</span>
                             </td>
-                            {{-- <td>{{ $date }}</td> --}}
-                            @foreach ($profile->capital_brought as $result)
-                                <td>
-                                    <span class="mm">{{ en2mmNumber(\Carbon\Carbon::parse($result->CapitalBroughtDateFrom)->format('d-m-Y')) }} မှ
-                                        {{ en2mmNumber(\Carbon\Carbon::parse($result->CapitalBroughtDateTo)->format('d-m-Y')) }}
-                                        အထိ
-                                    </span>
-                                    <span class="en">From {{ $result->CapitalBroughtDateFrom}} To {{ $result->CapitalBroughtDateTo }}
-                                    </span>
-
-                                </td>
-                            @endforeach
+                            <td>
+                                @if ($result->type == 0)
+                                    <span class="mm">မူလ</span>
+                                    <span class="en">As Per Proposal</span>
+                                @else
+                                    <span class="mm">ထပ်တိုး</span>
+                                    <span class="en">Another Extension</span> 
+                                @endif
+                            </td>
                             <td>
                                 <span class="mm">
-                                    {{ en2mmNumber(\Carbon\Carbon::parse($foreignCapital->CapitalBroughtDateFrom)->format('d-m-Y')) }}
+                                    ( {{formatDateMM($foreignCapital->CapitalBroughtDateFrom)}} )
                                     မှ
-                                    {{ en2mmNumber(\Carbon\Carbon::parse($foreignCapital->CapitalBroughtDateTo)->format('d-m-Y')) }}
+                                    ( {{formatDateMM($foreignCapital->CapitalBroughtDateTo) }} )
                                     အထိ
                                 </span>
                                 <span class="en">
-                                    From {{ $foreignCapital->CapitalBroughtDateFrom }} To {{ $foreignCapital->CapitalBroughtDateTo }}
+                                    From ( {{ formatDateEN($foreignCapital->CapitalBroughtDateFrom) }} ) To ( {{ formatDateEN($foreignCapital->CapitalBroughtDateTo) }} )
                                 </span>
-                                </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်သက်တမ်း</span>
-                                <span class="en">The duration of foreign investment</span>
-                            </td>
-                            {{-- <td>{{ $year }}</td> --}}
-                            @foreach ($profile->capital_brought as $result)
-                                <td>
-                                    @if ($result->capital_brought_year)
-                                        <span class="mm">{{ en2mmNumber($result->capital_brought_year) }}နှစ်</span>
-                                        <span class="en">{{ $result->capital_brought_year }} year</span>
-                                    @endif
-                                    @if ($result->capital_brought_month)
-                                        <span class="mm">{{ en2mmNumber($result->capital_brought_month) }}လ</span>
-                                        <span class="en">{{ $result->capital_brought_month }} month</span>
-                                    @endif
-                                </td>
-                            @endforeach
-
-                            @if ($foreignCapital->capital_brought_year != null && $foreignCapital->capital_brought_month != null)
-                                <td>
-                                    <span class="mm">
-                                        {{ en2mmNumber($foreignCapital->capital_brought_year) }}နှစ်
-                                        {{ en2mmNumber($foreignCapital->capital_brought_month) }}လ
-                                    </span>
-                                    <span class="en">
-                                        {{ $foreignCapital->capital_brought_year }} year
-                                        {{ $foreignCapital->capital_brought_month }} month
-                                    </span>
-                                    </td>
-                            @elseif($foreignCapital->capital_brought_year != null && $foreignCapital->capital_brought_month == null)
-                                <td>
-                                    <span class="mm">
-                                        {{ en2mmNumber($foreignCapital->capital_brought_year) }}နှစ်
-                                    </span>
-                                    <span class="en">
-                                        {{ $foreignCapital->capital_brought_year }} year
-                                    </span>
-                                </td>
-                            @elseif($foreignCapital->capital_brought_year == null && $foreignCapital->capital_brought_month != null)
-                                <td><span class="mm">{{ en2mmNumber($foreignCapital->capital_brought_month) }}လ</span>
-                                    <span class="en">{{ $foreignCapital->capital_brought_month }} month</span>
-                                </td>
-                            @endif
-                        </tr>
-                        <tr>
-                            <td>
-                                <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ</span>
-                                <span class="en">Amount of foreign capital</span>
                             </td>
                             <td>
                                 <span class="mm">
-                                {{ en2mmNumber($foreignCapital->ApproveInvestAmountUSD) }} ‌‌ဒေါ်လာ</span>
+                                    {{formatPeriodMM($foreignCapital->capital_brought_year,$foreignCapital->capital_brought_month)}}
+                                </span>
                                 <span class="en">
-                                    {{ $foreignCapital->ApproveInvestAmountUSD }} $
+                                    {{formatPeriodEN($foreignCapital->capital_brought_year,$foreignCapital->capital_brought_month)}}
                                 </span>
                             </td>
                             <td>
@@ -171,54 +171,54 @@
                                         {{ $foreignCapital->ApproveInvestAmountUSD -  $foreignCapital->investAmountUSD}} $ Remaining to be added)
                                     </span>
                                 </span>
-                                </td>
-                        </tr>
+                            </td>
+                        </tr>    
                     </tbody>
-                    <table>
-                        <div class="mt-3">
-                            <label>
-                                <span class="mm">ထည့်ဝင်မှုပြီးစီးမှုရာခိုင်နှုန်း - <span class="text-danger">
-                                    {{ en2mmNumber($foreignCapital->investmentRatio) }} %</span></span>
-                                <span class="en">Input completion percentage - <span class="text-danger">{{ $foreignCapital->investmentRatio }} %</span> </span>
-                            </label>
+                </table>
+                <div class="mt-3">
+                    <label>
+                        <span class="mm">ထည့်ဝင်မှုပြီးစီးမှုရာခိုင်နှုန်း - <span class="text-danger">
+                            {{ en2mmNumber($foreignCapital->investmentRatio) }} %</span></span>
+                        <span class="en">Input completion percentage - <span class="text-danger">{{ $foreignCapital->investmentRatio }} %</span> </span>
+                    </label>
+                </div>
+                <div class="mx-2 mt-3">
+                    <h4 class="mb-4">
+                        <span class="en">Attachments</span>
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                    </h4>
+                    @foreach ($attaches as $attach)
+                        <div class="row">
+                            <div class="col">
+                                <p>
+                                    <span class="en">{{ $attach->attach_description->name }}</span>
+                                    <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                </p>
+                            </div>
+                            <div class="col">
+                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                            </div>
                         </div>
-                        <div class="mx-2 mt-3">
-                            <h4 class="mb-4">
-                                <span class="en">Attachments</span>
-                                <span class="mm">ဖိုင်တွဲများ</span>
-                            </h4>
-                            @foreach ($attaches as $attach)
-                                <div class="row">
-                                    <div class="col">
-                                        <p>
-                                            <span class="en">{{ $attach->attach_description->name }}</span>
-                                            <span class="mm">{{ $attach->attach_description->nameMM }}</span>
-                                        </p>
-                                    </div>
-                                    <div class="col">
-                                        <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
-                                    </div>
-                                </div>
-                                <hr class="text-center" style="max-width: 95%;">
-                            @endforeach
-                            @foreach ($addAttaches as $attach)
-                                <div class="row">
-                                    <div class="col">
-                                        <p>{{ $attach->description }}</p>
-                                    </div>
-                                    <div class="col">
-                                        <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
-                                    </div>
-                                </div>
-                                <hr class="text-center" style="max-width: 95%;">
-                            @endforeach
+                        <hr class="text-center" style="max-width: 95%;">
+                    @endforeach
+                    @foreach ($addAttaches as $attach)
+                        <div class="row">
+                            <div class="col">
+                                <p>{{ $attach->description }}</p>
+                            </div>
+                            <div class="col">
+                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                            </div>
                         </div>
-                        <div class="col-md-6" style="align">
-                            @if ($application_head->status_id == 11)
-                                <a href="{{ route('amendment.payment', $application_head->id) }}"class="btn btn-success">Make
-                                    A Payment</a>
-                            @endif
-                        </div>
+                        <hr class="text-center" style="max-width: 95%;">
+                    @endforeach
+                </div>
+                <div class="col-md-6" style="align">
+                    @if ($application_head->status_id == 11)
+                        <a href="{{ route('amendment.payment', $application_head->id) }}"class="btn btn-success">Make
+                            A Payment</a>
+                    @endif
+                </div>
             </div>
         </div>
     </div>

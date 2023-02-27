@@ -52,7 +52,10 @@
         </div>
         <div class="tabcontent mb-5" style="margin-bottom:100px;">
             <br>
-            <h4>Foreign Capital Brought Period Extend</h4>
+            <h4>
+                <span class="en">Foreign Capital Brought Period Extend</span>
+                <span class="mm">နိုင်ငံခြားရင်းနှီးငွေ ယူဆောင်လာရမည့်ကာလတိုးချဲ့ခြင်း</span>
+            </h4>
             <hr>
             <form action="{{ route('foreignCapitalStore') }}" method="post" enctype="multipart/form-data">
                 @csrf
