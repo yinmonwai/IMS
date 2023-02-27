@@ -25,6 +25,44 @@
 
     <div class="container">
         <div class="tabcontent mt-5">
+            <div class="row">
+                <div class="col-md-10">
+                </div>
+
+                <div class="col-md-2">
+                    <p>
+                    <p class="mm">
+                        ရက်စွဲ : <span id="date1"></span>
+                    </p>
+                    <p class="en">
+                        Date : <span id="date2"></span>
+                    </p>
+                </div>
+
+                <input type="text" hidden id="date_sourceID"
+                    value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
+                <script>
+                    $(document).ready(function() {
+                        var dd = document.getElementById("date_sourceID").value;
+                        document.getElementById("date1").innerHTML = uniConvert(dd);
+                        document.getElementById("date2").innerHTML = dd;
+                    });
+                </script>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-2">
+                    <p class="mm">အကြောင်းအရာ ။</p>
+                    <p class="en">Subject :</p>
+
+                </div>
+                <div class="col-md-10">
+                    <span style="line-height:200%;">
+                        <strong>{{ $application_head->profile->CompanyName }} မှ
+                            {{ $application_head->subject }}</strong>
+                    </span>
+                </div>
+            </div>
+            <br>
 
             <table class="table table-bordered m-2 text-center">
                 <thead>
@@ -46,7 +84,8 @@
                 @foreach ($attaches as $attach)
                     <div class="row">
                         <div class="col">
-                            <p>{{ $attach->attach_description->name }}</p>
+                            <p class="en">{{ $attach->attach_description->name }}</p>
+                            <p class="mm">{{ $attach->attach_description->nameMM }}</p>
                         </div>
                         <div class="col">
                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -54,6 +93,9 @@
                     </div>
                     <hr class="text-center" style="max-width: 95%;">
                 @endforeach
+            </div>
+            <div class=" d-flex justify-content-start mt-3">
+                <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
             </div>
         </div>
         <br><br>

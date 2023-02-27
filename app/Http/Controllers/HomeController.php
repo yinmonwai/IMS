@@ -43,6 +43,7 @@ use App\Models\FundRepatriationInformation;
 use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
 use App\Models\AppDetailReinvestmentAmount;
+use App\Models\AppDetailAmendContract;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1836,6 +1837,16 @@ class HomeController extends Controller
         $addAttaches = Attachment::where('applicationHead_id', $id)->get();
 
         return view('amendments.capital.foreignCapitalExtendShow',compact('application_head','foreignCapital','foreignCapitalHistory','profile','attaches','addAttaches'));
+    }
+
+    //amendContractShow
+    public function amendContractShow($id){
+        $application_head = ApplicationHead::find($id);
+
+        $amend = AppDetailAmendContract::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+
+        return view('finance.amendContractShow',compact('application_head','amend','attaches'));
     }
     //reinvestShow
     public function reinvestShow($id){
