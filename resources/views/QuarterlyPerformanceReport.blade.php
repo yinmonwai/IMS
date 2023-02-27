@@ -1012,9 +1012,9 @@
                 </div>
                 <form method="POST" id="addQuarterShare" enctype="multipart/form-data">
                     <div class="modal-body ">
-                        <ul id="errorQuareterlyShare">
+                        <div id="errorQuareterlyShare">
 
-                        </ul>
+                        </div>
                         <div class="row">
                             <div class="col form-group" id="individualName">
                                 <fieldset class="form-group">
@@ -1064,9 +1064,9 @@
                 </div>
                 <form method="POST" id=editQuarterShare" enctype="multipart/form-data">
                     <div class="modal-body ">
-                        <ul id="errorQuareterlyShareEdit">
+                        <div id="errorQuareterlyShareEdit">
 
-                        </ul>
+                        </div>
                         <div class="row">
                             <input type="text" id="share_id" name="share_id" hidden>
                             <div class="col form-group">
@@ -1119,9 +1119,9 @@
                 </div>
                 <form method="POST" id="addQuarterInsurance" enctype="multipart/form-data">
                     <div class="modal-body ">
-                        <ul id="errorQuareterlyInsurance">
+                        <div id="errorQuareterlyInsurance">
 
-                        </ul>
+                        </div>
                         <div class="row">
                             <div class="col form-group">
                                 <fieldset class="form-group">
@@ -1162,9 +1162,9 @@
                 </div>
                 <form method="POST" id="addQuarterLocalEmp" enctype="multipart/form-data">
                     <div class="modal-body ">
-                        <ul id="errorQuareterlyLocalEmp">
+                        <div id="errorQuareterlyLocalEmp">
 
-                        </ul>
+                        </div>
                         <div class="row">
                             <div class="col form-group">
                                 <fieldset class="form-group">

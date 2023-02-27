@@ -187,13 +187,10 @@ $(document).ready(function () {
             processData: false,
             success: function (response) {
                 if (response.status == 400) {
-                    $("#errorQuareterlyShare").html("");
-                    $("#errorQuareterlyShare").addClass("alert alert-danger");
-                    $.each(response.errors, function (key, err_values) {
-                        $("#errorQuareterlyShare").append(
-                            "<li>" + err_values + "</li>"
-                        );
-                    });
+                    let value = '<ul class="alert alert-danger alert-dismissible">'
+                    $.each(response.errors, (key, err_values) => value += '<li>'+err_values+'</li>')
+                    value += '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></ul>'
+                    $('#errorQuareterlyShare').html(value);
                 } else {
                     $("#errorQuareterlyShare").html("");
                     $("#errorQuareterlyShare").removeClass(
@@ -232,15 +229,10 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 if (response.status == 400) {
-                    $("#errorQuareterlyShareEdit").html("");
-                    $("#errorQuareterlyShareEdit").addClass(
-                        "alert alert-danger"
-                    );
-                    $.each(response.errors, function (key, err_values) {
-                        $("#errorQuareterlyShareEdit").append(
-                            "<li>" + err_values + "</li>"
-                        );
-                    });
+                    let value = '<ul class="alert alert-danger alert-dismissible">'
+                    $.each(response.errors, (key, err_values)=> value+= '<li>' + err_values + '</li>');
+                    value+='<button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="alert"></button></ul>'
+                    $("#errorQuareterlyShareEdit").html(value);
                 } else {
                     $("#errorQuareterlyShareEdit").html("");
                     $("#errorQuareterlyShareEdit").removeClass(
@@ -274,15 +266,10 @@ $(document).ready(function () {
             processData: false,
             success: function (response) {
                 if (response.status == 400) {
-                    $("#errorQuareterlyInsurance").html("");
-                    $("#errorQuareterlyInsurance").addClass(
-                        "alert alert-danger"
-                    );
-                    $.each(response.errors, function (key, err_values) {
-                        $("#errorQuareterlyInsurance").append(
-                            "<li>" + err_values + "</li>"
-                        );
-                    });
+                    let value = '<ul class="alert alert-danger alert-dismissible">'
+                    $.each(response.errors, (key, err_values)=> value+= "<li>" + err_values + "</li>");
+                    value+='<button type="button" data-bs-dismiss="alert" aria-label="Close" class="btn-close"></button></ul>';
+                    $("#errorQuareterlyInsurance").html(value);
                 } else {
                     $("#errorQuareterlyInsurance").html("");
                     $("#errorQuareterlyInsurance").removeClass(
@@ -375,15 +362,10 @@ $(document).ready(function () {
             processData: false,
             success: function (response) {
                 if (response.status == 400) {
-                    $("#errorQuareterlyLocalEmp").html("");
-                    $("#errorQuareterlyLocalEmp").addClass(
-                        "alert alert-danger"
-                    );
-                    $.each(response.errors, function (key, err_values) {
-                        $("#errorQuareterlyLocalEmp").append(
-                            "<li>" + err_values + "</li>"
-                        );
-                    });
+                    let value ="<ul class= 'alert alert-danger alert-dismissible'>"
+                    $.each(response.errors, (key, err_values)=> value+="<li>" + err_values + "</li>");
+                    value += '<button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="alert"></button></ul>'
+                    $("#errorQuareterlyLocalEmp").html(value);
                 } else {
                     $("#errorQuareterlyLocalEmp").html("");
                     $("#errorQuareterlyLocalEmp").removeClass(
