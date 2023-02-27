@@ -78,8 +78,8 @@
                         <input type="text" name="budgetYear" class="form-control budgetYear mt-1"
                             placeholder="2018-2019" required="">
                         <small class="text-danger">
-                            <span class="mm">ဥပမာ။ ၂၀၁၈-၂၀၁၉</span>
-                            <span class="en">Example: 2018-2019</span>
+                            <span class="mm">ဥပမာ။ </span>
+                            <span class="en">Example:</span> 2018-2019
                         </small>
                     </div>
                     <div class="col-6">
@@ -88,8 +88,8 @@
                         <input type="text" name="reinvestYear" class="form-control reinvestYear mt-1"
                             placeholder="2018-2020" required="">
                         <small class="text-danger">
-                            <span class="mm">ဥပမာ။ ၂၀၁၉-၂၀၂၀</span>
-                            <span class="en" >Example: 2019-2020</span> 
+                            <span class="mm">ဥပမာ။ </span>
+                            <span class="en" >Example: </span>2019-2020
                         </small>
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                 <div class="mt-3">
                     <label class="text-danger mb-2">
                         <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ ၇၈ အရ ဝင်ငွေခွန်ကင်းလွတ်ခွင့်လျှောက်ထားလိုပါသလား။</span>
-                        <span class="en">Do you want to apply for income tax exemption under Section 78 of the Myanmar Investment Law?</span> 
+                        <span class="en">Do you want to apply for income tax exemption under Section 78 of the Myanmar Investment Law?</span>
                     </label><br>
                     <div class="form-check form-check-inline ms-2">
                         <input class="form-check-input" type="radio" name="reinvestTaxExempt" id="taxYes"

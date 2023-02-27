@@ -26,12 +26,24 @@
     <div class="container">
         <div class="tabcontent mt-5">
             <div class="row bg-light p-2 m-2">
-                <p><span class="en">Reinvestment budget year</span><span
-                        class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့်ဘဏ္ဍာနှစ်</span> -
-                    {{ $reinvest->ReinvestBudgetYear }}({{ $reinvest->FromDate }} မှ {{ $reinvest->ToDate }} အထိ)</p>
-                <p><span class="en">Reinvestment Profit</span><span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့်
-                        အမြတ်ငွေ</span> - {{ $reinvest->Profit }}</p>
+                <p class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့်ဘဏ္ဍာနှစ် -
+                    {{ en2mmNumber($reinvest->ReinvestBudgetYear) }}({{ en2mmNumber($reinvest->FromDate) }} မှ {{ en2mmNumber($reinvest->ToDate) }} အထိ)
+                </p>
+                <p class="en"> Reinvestment Budget Year -
+                    {{ $reinvest->ReinvestBudgetYear }} (From{{ $reinvest->FromDate }} To {{ $reinvest->ToDate }})
+                </p>
+                <p class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံမည့် အမြတ်ငွေ - {{ en2mmNumber($reinvest->Profit) }}</p>
+                <p class="en">Reinvestment Profit - {{ $reinvest->Profit }}</p>
             </div>
+            <?php
+                function en2mmNumber($content)
+                {
+                    $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+                    $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+
+                    return str_replace($en, $my, (string) $content);
+                }
+            ?>
 
             <br>
             <div class="mx-2">
@@ -39,7 +51,8 @@
                 @foreach ($attaches as $attach)
                     <div class="row">
                         <div class="col">
-                            <p>{{ $attach->attach_description->name }}</p>
+                            <p class="mm">{{ $attach->attach_description->nameMM }}</p>
+                            <p class="en">{{ $attach->attach_description->name }}</p>
                         </div>
                         <div class="col">
                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -47,6 +60,9 @@
                     </div>
                     <hr class="text-center" style="max-width: 95%;">
                 @endforeach
+            </div>
+            <div class=" d-flex justify-content-start mt-3">
+                <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
             </div>
         </div>
         <br><br>
