@@ -63,29 +63,37 @@
 
                     <div class="col-md-2">
                         <p>
-                            ရက်စွဲ : <span id="date1"></span>
+                            <span class="mm">ရက်စွဲ : {{ formatDateMM(now()) }}</span> 
+                            <span class="en">Date : {{ formatDateEN(now()) }}</span> 
                         </p>
                     </div>
 
                     <input type="text" hidden id="date_sourceID"
                         value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
-                    <script>
+                    {{-- <script>
                         $(document).ready(function() {
                             var dd = document.getElementById("date_sourceID").value;
 
                             document.getElementById("date1").innerHTML = uniConvert(dd);
                         });
-                    </script>
+                    </script> --}}
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-md-2">
-                        <p>အကြောင်းအရာ ။</p>
+                        <p>
+                            <span class="mm">အကြောင်းအရာ ။</span>
+                            <span class="en">Information -</span> 
+                        </p>
                     </div>
                     <div class="col-md-10">
-                        <span style="line-height:200%;">
+                        <span style="line-height:200%;" class="mm">
                             <strong>{{ $application_head->profile->CompanyName }} က
                                 {{ $application_head->subject }}</strong>
+                        </span>
+                        <span style="line-height:200%;" class="en">
+                            <strong>From {{ $application_head->profile->CompanyName }}'s
+                                application for permission to change company name</strong>
                         </span>
                     </div>
                 </div>
@@ -104,7 +112,10 @@
                 <br>
                 <div class="row">
                     <div class="col-md-12">
-                        <label>ပြင်ဆင်သည့်အကြောင်းအရာ</label>
+                        <label>
+                            <span class="mm">ပြင်ဆင်သည့်အကြောင်းအရာ</span>
+                            <span class="en">Amended Information</span>
+                        </label>
                     </div>
                 </div>
                 <div class="row mt-3 ">
@@ -516,12 +527,18 @@
                         @endif
                     </div>
                 </div>
-                <h4 class="my-4">Attachments</h4>
+                <h4 class="my-4">
+                    <span class="en">Attachments</span>
+                    <span class="mm">ဖိုင်တွဲများ</span>
+                </h4>
                 @foreach ($attaches as $attach)
                     <div class="row border-bottom p-2">
 
                         <div class="col">
-                            <p>{{ $attach->attach_description->nameMM }}</p>
+                            <p>
+                                <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                <span class="en">{{ $attach->attach_description->name }}</span>
+                            </p>
                         </div>
                         <div class="col">
                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
