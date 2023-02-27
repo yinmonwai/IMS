@@ -91,7 +91,7 @@
 
 
             <h4 style="font-size: 15px;" class="mt-3"><span class="en">Attachments</span><span
-                    class="mm">Attachments</span></h4>
+                    class="mm">ဖိုင်တွဲများ</span></h4>
             <div class="row mt-3">
                 <div class="col-md-6">
                     <label for=""><span class="en">Cover Letter (Reason Details)</span><span
