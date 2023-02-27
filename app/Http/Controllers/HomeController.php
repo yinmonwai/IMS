@@ -1824,6 +1824,12 @@ class HomeController extends Controller
 
         return view('import.returnItemShow', compact('machines', 'item_attaches', 'item_data', 'id', 'invoices'));
     }
+    
+    public function temporaryStopSendbackShow($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+        return view('inspection.temporaryStopSendbackShow',compact('id', 'application_head', 'attaches'));
+    }
 
     public function returnMachineSendbackShow($id)
     {
