@@ -546,6 +546,9 @@
                     </div>
                 @endforeach
             </div>
+            <div class=" d-flex justify-content-start mt-3">
+                <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
+            </div>
 
         </div>
     </div>

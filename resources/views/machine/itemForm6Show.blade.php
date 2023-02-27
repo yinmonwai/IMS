@@ -58,16 +58,16 @@
                 if (Request::route()->getName() === 'machineForm6Show') {
                     $item1 = $machineItems;
                     $item2 = $buildingItems;
-                
+
                     $thead1 = 'ပြည်ပမှတင်သွင်းမည့် စက်ပစ္စည်း/ လုပ်ငန်းသုံးပစ္စည်းစာရင်း';
                     $thead2 = 'ပြည်ပမှတင်သွင်းမည့် ဆောက်လုပ်ရေးသုံးပစ္စည်းစာရင်း';
                 } elseif (Request::route()->getName() === 'rawForm6Show') {
                     $item1 = $raws;
-                
+
                     $thead1 = 'ပြည်ပမှ အခွန်အကောက်ကင်းလွတ်ခွင့်ဖြင့် တင်သွင်းမည့် တစ်နှစ်စာ ကုန်ကြမ်းပစ္စည်းစာရင်း';
                 } elseif (Request::route()->getName() === 'annualRawTaxShow') {
                     $item1 = $raws;
-                
+
                     $thead1 = 'ပြည်ပမှ အခွန်ပေးဆောင်၍ တင်သွင်းမည့် တစ်နှစ်စာ ကုန်ကြမ်းပစ္စည်းစာရင်း';
                 }
             @endphp
@@ -241,6 +241,9 @@
                     </div>
                 @endforeach
 
+            </div>
+            <div class=" d-flex justify-content-start mt-3">
+                <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
             </div>
         </div>
     </div>

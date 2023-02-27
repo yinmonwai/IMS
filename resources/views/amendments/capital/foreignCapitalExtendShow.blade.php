@@ -64,11 +64,11 @@
                         <tr>
                             <th>
                                 <span class="mm">ခေါင်းစဥ်</span>
-                                <span class="en">Title</span> 
+                                <span class="en">Title</span>
                             </th>
                             <th>
                                 <span class="mm">အကြောင်းအရာ</span>
-                                <span class="en">Information</span> 
+                                <span class="en">Information</span>
                             </th>
                             <th>
                                 <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်ကာလ</span>
@@ -88,36 +88,36 @@
                         @foreach ($profile->capital_brought as $result)
                             <tr>
                                 @if ($loop->index==0)
-                                    <td rowspan="{{$loop->count}}"> 
+                                    <td rowspan="{{$loop->count}}">
                                         <span class="mm">အဆိုပြုချက်ပါ</span>
                                         <span class="en">Proposal</span>
                                     </td>
                                 @endif
-                                
+
                                 <td>
                                     @if ($result->type == 0)
                                         <span class="mm">မူလ</span>
                                         <span class="en">As Per Proposal</span>
                                     @else
                                         <span class="mm">ထပ်တိုး</span>
-                                        <span class="en">Another Extension</span> 
+                                        <span class="en">Another Extension</span>
                                     @endif
                                 </td>
                                 <td>
                                     <span class="mm">( {{ formatDateMM($result->CapitalBroughtDateFrom) }} ) မှ
                                         ( {{ formatDateMM($result->CapitalBroughtDateTo) }} )
-                                        အထိ 
+                                        အထိ
                                     </span>
-                                    <span class="en"> From ( {{ formatDateEN($result->CapitalBroughtDateFrom)}} ) To ( {{ formatDateEN($result->CapitalBroughtDateTo) }} ) 
+                                    <span class="en"> From ( {{ formatDateEN($result->CapitalBroughtDateFrom)}} ) To ( {{ formatDateEN($result->CapitalBroughtDateTo) }} )
                                     </span>
                                 </td>
-                               
+
                                 <td>
                                     <span class="mm">{{ formatPeriodMM($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
-                                    <span class="en">{{ formatPeriodEN($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span> 
+                                    <span class="en">{{ formatPeriodEN($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
                                 </td>
                                 @if ($loop->index==0)
-                                <td rowspan="{{$loop->count}}"> 
+                                <td rowspan="{{$loop->count}}">
                                     <span class="mm">
                                     {{ en2mmNumber($foreignCapital->ApproveInvestAmountUSD) }} ‌‌ဒေါ်လာ</span>
                                     <span class="en">
@@ -138,7 +138,7 @@
                                     <span class="en">As Per Proposal</span>
                                 @else
                                     <span class="mm">ထပ်တိုး</span>
-                                    <span class="en">Another Extension</span> 
+                                    <span class="en">Another Extension</span>
                                 @endif
                             </td>
                             <td>
@@ -172,7 +172,7 @@
                                     </span>
                                 </span>
                             </td>
-                        </tr>    
+                        </tr>
                     </tbody>
                 </table>
                 <div class="mt-3">
@@ -219,6 +219,9 @@
                             A Payment</a>
                     @endif
                 </div>
+                        <div class=" d-flex justify-content-start mt-3">
+                            <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
+                        </div>
             </div>
         </div>
     </div>
