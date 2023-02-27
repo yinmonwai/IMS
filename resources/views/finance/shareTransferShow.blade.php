@@ -70,7 +70,10 @@
 
                 <div class="row mt-3">
                     <div class="col-md-2">
-                        <p>အကြောင်းအရာ ။</p>
+                        <p>
+                            <span class="mm">အကြောင်းအရာ ။</span>
+                            <span class="en">Subject :</span>
+                        </p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
@@ -93,7 +96,10 @@
                 @endif
                 <br>
                 <div class="row mt-3 ">
-                    <h6>ယခင်</h6>
+                    <h6>
+                        <span class="mm">ယခင်</span>
+                        <span class="en">Proposal</span>
+                    </h6>
                     <table class="table table-bordered table-responsive text-center">
                         <thead>
                             <tr>
@@ -117,7 +123,8 @@
                                     @elseif($result->GovernmentName != null)
                                         <td>{{ $result->GovernmentName }}</td>
                                     @endif
-                                    <td>{{ $result->country->CountryName }}</td>
+                                    {{-- <td>{{ $result->country->CountryName }}</td> --}}
+                                    <td></td>
                                     <td>{{ $result->ratio }}</td>
                                 </tr>
                             @endforeach
@@ -126,7 +133,10 @@
                     </table>
                 </div>
                 <div class="row mt-3 ">
-                    <h6>ယခုပြင်ဆင်ချက်</h6>
+                    <h6>
+                        <span class="mm">ယခုပြင်ဆင်ချက်</span>
+                        <span class="en">Now</span>
+                    </h6>
                     <table class="table table-bordered table-responsive text-center">
                         <thead>
                             <tr>
@@ -147,7 +157,7 @@
                                     @elseif($result->GovernmentName != null)
                                         <td>{{ $result->GovernmentName }}</td>
                                     @endif
-                                    <td>{{ $result->country->CountryName }}</td>
+                                    <td>{{ $result->nationality_id }}</td>
                                     <td>{{ $result->ratio }}</td>
                                 </tr>
                             @endforeach
@@ -163,11 +173,15 @@
                     @endif
                 </div>
             </div>
-            <h4 class="my-4">Attachments</h4>
+            <h4 class="my-4">
+                <span class="mm">ဖိုင်တွဲများ</span>
+                <span class="en">Attachments</span>
+            </h4>
             @foreach ($attaches as $attach)
                 <div class="row border-bottom p-2">
                     <div class="col">
-                        <p>{{ $attach->attach_description->nameMM }}</p>
+                        <p class="mm">{{ $attach->attach_description->nameMM }}</p>
+                        <p class="en">{{ $attach->attach_description->name }}</p>
                     </div>
                     <div class="col">
                         <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -184,6 +198,9 @@
                     </div>
                 </div>
             @endforeach
+            <div class=" d-flex justify-content-start mt-3">
+                <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
+            </div>
         </div>
 
     </div>

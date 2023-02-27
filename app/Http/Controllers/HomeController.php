@@ -40,6 +40,8 @@ use App\Models\ForeignCapitalBroughtExtendHistory;
 use App\Models\ForeignCurrencyTransfer;
 use App\Models\BudgetInformation;
 use App\Models\FundRepatriationInformation;
+use App\Models\ShareTransfer;
+use App\Models\ShareTransferHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1833,6 +1835,16 @@ class HomeController extends Controller
         $addAttaches = Attachment::where('applicationHead_id', $id)->get();
 
         return view('amendments.capital.foreignCapitalExtendShow',compact('application_head','foreignCapital','foreignCapitalHistory','profile','attaches','addAttaches'));
+    }
+    //shareTransferShow
+    public function shareTransferShow($id){
+        $shareTransfer = ShareTransfer::where('applicationHead_id',$id)->get();
+        $shareTransferHistory=ShareTransferHistory::where('applicationHead_id',$id)->get();
+        $application_head = ApplicationHead::find($id);
+        $attaches =AmendAttachment::where('applicationHead_id',$id)->get();
+        $addAttaches =Attachment::where('applicationHead_id',$id)->get();
+
+        return view('finance.shareTransferShow',compact('shareTransferHistory','application_head','shareTransfer','attaches','addAttaches'));
     }
 
     //foreignCurrencyTransferShow
