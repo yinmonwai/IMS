@@ -199,7 +199,7 @@
                     </div>
                     <div class="mt-3 d-flex justify-content-center">
                         <button type="button" onclick="addDynamicAttach2()" id="dynamic-attach-add-more-btn2"
-                            class="btn-sm btn-outline-green">+ Add More</button>
+                            class="btn btn-sm btn-outline-green">+ Add More</button>
                     </div>
                 </div>
                 <hr class="mt-3">
