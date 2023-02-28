@@ -124,8 +124,8 @@
                         @foreach ($previousReinvest as $key => $val)
                             <tr>
                                 <td>{{ $val->BudgetYear }}</td>
-                                <td>{{ $val->ReinvestBudgetYear }}({{ en2mmNumber(\Carbon\Carbon::parse($val->FromDate)->format('d-m-Y')) }}
-                                    မှ {{ en2mmNumber(\Carbon\Carbon::parse($val->ToDate)->format('d-m-Y')) }} အထိ)</td>
+                                <td>{{ $val->ReinvestBudgetYear }}({{$val->FromDate }}
+                                    မှ {{ $val->ToDate }} အထိ)</td>
                                 <td>{{ en2mmNumber($val->Profit) }} $</td>
 
                                 @php
@@ -133,10 +133,10 @@
                                     $taxYear = '-';
                                     $profit = '-';
                                     if ($val->ApprovedYear != null) {
-                                        $year = $val->ApprovedYear . '(' . en2mmNumber(\Carbon\Carbon::parse($val->ApprovedYearFrom)->format('d-m-Y')) . ' မှ' . en2mmNumber(\Carbon\Carbon::parse($val->ApprovedYearTo)->format('d-m-Y')) . ' အထိ)';
+                                        $year = $val->ApprovedYear . '(' . $val->ApprovedYearFrom . ' မှ' . $val->ApprovedYearTo . ' အထိ)';
                                     }
                                     if ($val->TaxIncentiveYear != null) {
-                                        $taxYear = $val->TaxIncentiveYear . '(' . en2mmNumber(\Carbon\Carbon::parse($val->TaxYearFrom)->format('d-m-Y')) . ' မှ' . en2mmNumber(\Carbon\Carbon::parse($val->TaxYearTo)->format('d-m-Y')) . ' အထိ)';
+                                        $taxYear = $val->TaxIncentiveYear . '(' . $val->TaxYearFrom . ' မှ' . $val->TaxYearTo . ' အထိ)';
                                     }
                                     if ($val->TaxIncentiveProfit != null) {
                                         $profit = en2mmNumber($val->TaxIncentiveProfit) . ' $';
