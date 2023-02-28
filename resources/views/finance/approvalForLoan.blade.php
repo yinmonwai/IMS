@@ -346,7 +346,12 @@
                             </div>
                         </div>
                         <div class="row mt-2">
-                            <p style="font-size:15px;"><b>Attachments</b></p>
+                            <p style="font-size:15px;">
+                                <b>
+                                    <span class="en">Attachments</span>
+                                    <span class="mm">ဖိုင်တွဲများ</span>
+                                </b>
+                            </p>
                             <div class="col-md-6">
                                 <label for=""><span class="en">Cover Letter (describe the specific
                                         reasons)</span> <span class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့်
