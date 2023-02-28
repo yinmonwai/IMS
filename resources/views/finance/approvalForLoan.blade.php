@@ -215,7 +215,7 @@
                             <div class="col-md-12">
                                 <label> <span class="en">Reason</span><span
                                         class="mm">အကြောင်းအရာ</span></label>
-                                <textarea name="amendReason" cols="30" rows="3" class="form-control"></textarea>
+                                <textarea required name="amendReason" cols="30" rows="3" class="form-control"></textarea>
                             </div>
                         </div>
                         <div class="row mt-4">
