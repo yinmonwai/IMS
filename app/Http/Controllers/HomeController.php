@@ -1873,6 +1873,13 @@ class HomeController extends Controller
 
         return view('finance.reinvestShow',compact('attaches','reinvest'));
     }
+    public function shareTransferSendback($id)
+    {
+        $application_head = ApplicationHead::find($id);
+        $attaches =AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        $addAttaches =Attachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        return view('finance.shareTransferSendback', compact('application_head', 'attaches','addAttaches'));
+    }
 
     public function reinvestSendbackShow($id){
         $application_head = ApplicationHead::find($id);
@@ -1907,7 +1914,7 @@ class HomeController extends Controller
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
         return view('inspection.temporaryStopEnterpriseShow',compact('application_head','attaches'));
     }
-    
+
     public function amendContractSendbackShow($id){
         $application_head = ApplicationHead::find($id);
         $id = $application_head->id;
