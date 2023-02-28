@@ -79,7 +79,7 @@
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့်ရက်စွဲ(မှ)
                                 </span><span class="en">Land rights authorization period Start Date </span></label>
                             <input required type="date" class="form-control mt-2" name="stopFrom" id="stopFrom"
-                                onchange="calculatePeriod()">
+                                oninput="calculatePeriod()">
                         </fieldset>
                     </div>
                     <div class="col-4">
@@ -87,7 +87,7 @@
                             <label><span class="mm">လုပ်ငန်းယာယီရပ်ဆိုင်းမည့်ရက်စွဲ(ထိ)
                                 </span><span class="en">Land rights authorization period End Date</span></label>
                             <input required type="date" class="form-control mt-2" name="stopTo" id="stopTo"
-                                onchange="calculatePeriod()">
+                                oninput="calculatePeriod()">
                         </fieldset>
                     </div>
                     <div class="col-4">

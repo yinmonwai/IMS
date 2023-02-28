@@ -1831,4 +1831,10 @@ class HomeController extends Controller
 
         return view('amendments.capital.foreignCapitalExtendShow',compact('application_head','foreignCapital','foreignCapitalHistory','profile','attaches','addAttaches'));
     }
+    //temporaryStopEnterpriseShow
+    public function temporaryStopEnterpriseShow($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+        return view('inspection.temporaryStopEnterpriseShow',compact('application_head','attaches'));
+    }
 }
