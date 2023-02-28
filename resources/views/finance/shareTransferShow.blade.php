@@ -53,32 +53,37 @@
 
                     <div class="col-md-2">
                         <p>
-                            ရက်စွဲ : <span id="date1"></span>
+                            <span class="mm">ရက်စွဲ : {{formatDateMM(now())}} </span>
+                            <span class="en">Date : {{formatDateEN(now())}}</span>
                         </p>
                     </div>
 
                     <input type="text" hidden id="date_sourceID"
                         value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
-                    <script>
+                    {{-- <script>
                         $(document).ready(function() {
                             var dd = document.getElementById("date_sourceID").value;
 
                             document.getElementById("date1").innerHTML = uniConvert(dd);
                         });
-                    </script>
+                    </script> --}}
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-md-2">
                         <p>
                             <span class="mm">အကြောင်းအရာ ။</span>
-                            <span class="en">Subject :</span>
+                            <span class="en">Content :</span>
                         </p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
-                            <strong>{{ $application_head->profile->CompanyName }} မှ
-                                {{ $application_head->subject }}</strong>
+                            <strong> 
+                                <span class="mm">{{ $application_head->profile->CompanyName }} မှ
+                                {{ $application_head->subject }}</span>
+                                <span class="en">{{ $application_head->profile->CompanyName }}'s
+                                    submission to allow transfer of shares</span>
+                            </strong>
                         </span>
                     </div>
                 </div>
@@ -123,8 +128,7 @@
                                     @elseif($result->GovernmentName != null)
                                         <td>{{ $result->GovernmentName }}</td>
                                     @endif
-                                    {{-- <td>{{ $result->country->CountryName }}</td> --}}
-                                    <td></td>
+                                    <td>{{ $result->country?->CountryName }}{{$result->nationality?->NationalityName}}</td>
                                     <td>{{ $result->ratio }}</td>
                                 </tr>
                             @endforeach
@@ -157,7 +161,7 @@
                                     @elseif($result->GovernmentName != null)
                                         <td>{{ $result->GovernmentName }}</td>
                                     @endif
-                                    <td>{{ $result->nationality_id }}</td>
+                                    <td>{{ $result->country?->CountryName }}{{$result->nationality?->NationalityName}}</td>
                                     <td>{{ $result->ratio }}</td>
                                 </tr>
                             @endforeach
