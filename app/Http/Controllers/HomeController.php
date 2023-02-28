@@ -1896,6 +1896,14 @@ class HomeController extends Controller
 
         return view('finance.shareTransferShow',compact('shareTransferHistory','application_head','shareTransfer','attaches','addAttaches'));
     }
+    public function shareTransferApprove($id){
+        $application_head = ApplicationHead::find($id);
+        $micInfo = MICInformation::first();
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        return view('finance.shareTransferReplyLetter' , compact('micInfo','letter_head','approveLetter','application_head','receiver'));
+    }
 
     //foreignCurrencyTransferShow
     public function foreignCurrencyTransferShow($id){

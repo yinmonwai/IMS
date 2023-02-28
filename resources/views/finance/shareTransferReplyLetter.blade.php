@@ -93,9 +93,12 @@
 
                 <br>
                 <p>သို့</p>
-                {!! $receiver->SendTo !!}
-
-
+                <p style="margin-left:70px;">မန်နေဂျင်းဒါရိုက်တာ</p>
+                @if ($application_head->status_id == 9)
+                    <p style="margin-left:70px;">{{ $application_head->CompanyName }}</p>
+                @else
+                    <p style="margin-left:70px;">{{ $application_head->profile->CompanyName }}</p>
+                @endif
                 <div class="row">
                     <!-- <div class="col" style="width: 100px;">
                       </div> -->
@@ -159,7 +162,7 @@
                 </div>
                 <br>
 
-                {!! $receiver->Description !!}
+                {!! $receiver?->Description !!}
                 <div class="my-5 text-center" style="line-height:40px;">
                     <div class="row mt-3">
                         <div class="col">
@@ -191,7 +194,7 @@
                     <div class="row mt-3 ms-2">
                         <div class="col">
                             <p>မိတ္တူကို</p>
-                            <p class="ms-5">{!! $receiver->CopyTo !!} </p>
+                            <p class="ms-5">{!! $receiver?->CopyTo !!} </p>
                         </div>
 
                     </div>
