@@ -408,11 +408,14 @@
                             </div>
                         </div>
                         <div id="more-attach" class="mt-3 d-none">
-                            <p class="fs-5">Additional Attachments</p>
+                            <p class="fs-5"> 
+                                <span class="en">Additional Attachments</span> 
+                                <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ</span> 
+                            </p>
                             <div id="more-attach-append-area">
                                 <div class="d-flex px-1 mt-2">
-                                    <input class="form-control" type="file" name="addAttach[]">
-                                    <input placeholder="description" class="form-control ms-2" type="text"
+                                    <input class="form-control additionattach" type="file" name="addAttach[]">
+                                    <input placeholder="description" class="form-control ms-2 additionattachdesc" type="text"
                                         name="descAttach[]">
                                 </div>
                             </div>
@@ -555,8 +558,10 @@
         function showHideMoreAttach(show) {
             if (show) {
                 moreAttach.classList.remove("d-none");
+                $('.additionattach, .additionattachdesc').prop('required', true);
                 moreAttach.scrollIntoView();
             } else {
+                $('.additionattach, .additionattachdesc').prop('required', false);
                 moreAttach.classList.add("d-none");
             }
         }
@@ -564,8 +569,8 @@
         function addMoreAttachment() {
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
         <div id='more-attach-div-${i}' class="d-flex px-1 mt-2">
-            <input class="form-control" type="file" name='addAttach[]'  required >
-            <input placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
+            <input required class="form-control" type="file" name='addAttach[]'  required >
+            <input required placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
             <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
         </div>`);
             i++;
