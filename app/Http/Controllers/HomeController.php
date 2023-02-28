@@ -163,6 +163,13 @@ class HomeController extends Controller
         return view('finance.approvalForLoanShow',compact('application_head','currency','loanApproval','loanApprovalHistory','loanType','attaches','addAttaches','loanInfo'));
     }
 
+    public function loanApprovalSendback($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        $addAttaches = Attachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        return view('finance.approvalForLoanSenback',compact('application_head','attaches','addAttaches'));
+    }
+
     // detail labour approve reply letter
     public function labourApprove($id)
     {
