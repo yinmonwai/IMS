@@ -37,7 +37,6 @@ use App\Models\LoanApprovalHistory;
 use App\Models\AmendAttachment;
 use App\Models\ForeignCapitalBroughtExtend;
 use App\Models\ForeignCapitalBroughtExtendHistory;
-use App\Models\AmendAttachment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
