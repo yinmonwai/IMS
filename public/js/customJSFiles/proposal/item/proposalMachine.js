@@ -168,7 +168,7 @@ $(document).ready(function () {
     async function getMachine() {
         const machines = await $.get(route("machine.index"));
         tables.forEach((v) => v.clear().draw());
-        let exemptedTotal = 0;
+        let exemptedTotal = 0, importedExemptTotal = 0;
         const idx = {};
         const getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
 
@@ -216,11 +216,18 @@ ${Array.from(
 ${getActions(val)}
 </tr>`)
             );
-            if (exempted) exemptedTotal += val.TotalPrice;
+            if (exempted) {
+                exemptedTotal += val.TotalPrice;
+                importedExemptTotal += val.ImportAmount;
+            }
         });
 
         tables.forEach((v) => v.draw());
         exemptMachineTotal.innerText = exemptedTotal;
+        importedExemptMachineTotal.innerText = importedExemptTotal
+        const exceed = importedExemptTotal > exemptedTotal
+        $('.imported-machine-total').toggleClass('bg-danger', exceed)
+        $('.imported-machine-alert').toggleClass('d-none', !exceed)
     }
 });
 

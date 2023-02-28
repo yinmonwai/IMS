@@ -36,10 +36,20 @@
             ])
         </section>
     @endforeach
-    <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
-        <span class="en">Exempted Machines Total</span><span class="mm">စုစုပေါင်းတန်ဖိုး(အခွန်ကင်းလွတ်)</span>
-        - <span id="exemptMachineTotal"></span> $
-    </span>
+    <div class="my-3 d-flex gap-2 flex-wrap" style="font-size: 1.45rem;">
+        <span class="text-white badge bg-info p-2">
+            <span class="en">Exempted Machines Total</span><span class="mm">စုစုပေါင်းတန်ဖိုး(အခွန်ကင်းလွတ်)</span>
+            - <span id="exemptMachineTotal"></span> $
+        </span>
+        <span class="imported-machine-total text-white badge bg-info p-2">
+            <span class="en">Imported Exempted Machines Total</span><span class="mm">တင်သွင်းပြီးစုစုပေါင်းတန်ဖိုး(အခွန်ကင်းလွတ်)</span>
+            - <span id="importedExemptMachineTotal"></span> $
+        </span>
+    </div>
+    <p class="imported-machine-alert alert alert-danger d-none">
+        <span class="en"><strong>Imported Exempted Machines Total</strong> must not exceed <strong>Exempted Machines Total</strong></span>
+        <span class="mm"><strong>တင်သွင်းပြီးစုစုပေါင်းတန်ဖိုး(အခွန်ကင်းလွတ်)</strong>သည် <strong>စုစုပေါင်းတန်ဖိုး(အခွန်ကင်းလွတ်)</strong> ထက်ကျော်လွန်၍မရပါ</span>
+    </p>
     <hr />
     <h4 class="text-secondary"><span class="en">Foreign Purchase</span><span class="mm">ပြည်ပဝယ်ယူမှု</span>
     </h4>
