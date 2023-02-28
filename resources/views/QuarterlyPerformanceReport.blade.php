@@ -503,6 +503,10 @@
                                     @endif
                                 </tr>
                             </thead>
+                            @php
+                                $total = 0;
+                            @endphp
+                            
                             @if ($quarterlyCreate)
                                 <tbody id="localEmpTable">
 
@@ -510,7 +514,7 @@
                             @elseif($quarterlyShow)
                                 <tbody>
                                     @php$i = 1;
-                                                                        $total = 0; @endphp ?>
+                                                                         @endphp ?>
                                     @foreach ($quarterlyReport->quarterly_localEmployee as $result)
                                         <tr>
                                             <td>{{ $i++ }}</td>
