@@ -1855,6 +1855,16 @@ class HomeController extends Controller
 
         return view('finance.amendContractShow',compact('application_head','amend','attaches'));
     }
+
+    public function reinvestRpLetter($id){
+        $application_head = ApplicationHead::find($id);
+        $reinvest = AppDetailReinvestmentAmount::where('applicationHead_id',$id)->first();
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $micInfo = MICInformation::first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        return view('finance.reinvestRpLetter', compact('micInfo','letter_head','application_head','reinvest'));
+    }
+
     //reinvestShow
     public function reinvestShow($id){
         $reinvest = AppDetailReinvestmentAmount::where('applicationHead_id',$id)->first();
