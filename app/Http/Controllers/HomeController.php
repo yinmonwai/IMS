@@ -1863,6 +1863,12 @@ class HomeController extends Controller
 
         return view('finance.reinvestShow',compact('attaches','reinvest'));
     }
+
+    public function reinvestSendbackShow($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        return view ('finance.reinvestSendbackShow',compact('application_head','attaches','id'));
+    }
     //shareTransferShow
     public function shareTransferShow($id){
         $shareTransfer = ShareTransfer::where('applicationHead_id',$id)->get();
