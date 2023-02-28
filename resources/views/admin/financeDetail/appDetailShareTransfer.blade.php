@@ -103,7 +103,7 @@
                                                 data-bs-target="#shareholderInfo" data-name="{{ $result->name }}"
                                                 data-type="{{ $result->type }}"
                                                 data-nationality="{{ $result->nationality_id != null ? $result->nationality->NationalityName : 'null' }}"
-                                                data-country="{{ $result->country->CountryName }}"
+                                                data-country="{{ $result->country?->CountryName }}"
                                                 data-passport="{{ $result->passport }}"
                                                 data-company="{{ $result->CompanyName }}"
                                                 data-register="{{ $result->CompanyRegistrationNo }}"
@@ -144,7 +144,7 @@
                                                 {{ $result->GovernmentName }}</a>
                                         </td>
                                     @endif
-                                    <td>{{ $result->country->CountryName }}</td>
+                                    <td>{{ $result->country?->CountryName }}{{ $result->nationality?->NationalityName }}</td>
                                     <td>{{ $result->qty }}</td>
                                     <td>{{ $result->rate }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}</td>
                                     <td>{{ $result->total }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}</td>
@@ -216,7 +216,7 @@
                                                 {{ $result->GovernmentName }}</a>
                                         </td>
                                     @endif
-                                    <td>{{ $result->country->CountryName }}</td>
+                                    <td>{{ $result->country?->CountryName }}{{ $result->nationality?->NationalityName }}</td>
                                     <td>{{ $result->qty }}</td>
                                     <td>{{ $result->rate }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}</td>
                                     <td>{{ $result->total }}{{ $result->currency_id == 1 ? '$' : 'MMK' }}</td>
@@ -236,7 +236,10 @@
                     </div>
                 </div>
                 <div class="mx-2">
-                    <h4>Attachments</h4>
+                    <h4>
+                        <span class="en">Attachments</span>
+                        <span class="mm">ဖိုင်တွဲများ</span> 
+                    </h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
