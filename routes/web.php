@@ -1086,14 +1086,17 @@ Route::controller(ReportingController::class)->group(function () {
     Route::get('/getIndividualShareHolder', 'getIndividualShareHolder')->name('getIndividualShareHolder');
     Route::post('/updateIndividualShareHolder', 'updateIndividualShareHolder')->name('updateIndividualShareHolder');
 
+    Route::get('/get-getindiproduct/{product}', 'getindiproduct')->name('getindiproduct');
     Route::post('quarterlyReportPrduct', 'quarterlyReportPrduct')->name('quarterlyReportPrduct');
     Route::get('/get-quarterlyReportPrduct', 'fetchQuarterlyReportProduct')->name('fetchQuarterlyReportProduct');
     Route::delete('/delete-quarterlyReportPrduct', 'deleteQuarterlyReportProduct')->name('deleteQuarterlyReportProduct');
 
+    Route::get('/get-getindiInsurance/{ins}', 'getindiInsurance')->name('getindiInsurance');
     Route::post('quarterlyReportInsurance', 'quarterlyReportInsurance')->name('quarterlyReportInsurance');
     Route::get('/get-quarterlyReportInsurance', 'fetchQuarterlyReportInsurance')->name('fetchQuarterlyReportInsurance');
     Route::delete('/delete-quarterlyReportInsurance', 'deleteQuarterlyReportInsurance')->name('deleteQuarterlyReportInsurance');
 
+    Route::get('/get-getindilocalemp/{localemplo}', 'getindilocalemp')->name('getindilocalemp');
     Route::post('quarterlyReportLocalEmp', 'quarterlyReportLocalEmp')->name('quarterlyReportLocalEmp');
     Route::get('/get-quarterlyReportLocalEmp', 'fetchQuarterlyReportLocalEmp')->name('fetchQuarterlyReportLocalEmp');
     Route::delete('/delete-quarterlyReportLocalEmp', 'deleteQuarterlyReportLocalEmp')->name('deleteQuarterlyReportLocalEmp');

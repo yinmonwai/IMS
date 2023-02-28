@@ -1122,19 +1122,20 @@
                         <div id="errorQuareterlyInsurance">
 
                         </div>
+                        <input type="text" hidden id="ins_id" name="id">
                         <div class="row">
                             <div class="col form-group">
                                 <fieldset class="form-group">
                                     <label><span class="mm">အာမခံအမျိုးအစားများ</span><span class="en">Type of
                                             insurance </span></label>
-                                    <input type="text" class="form-control  mt-1" name="insuranceType">
+                                    <input type="text" class="form-control insuranceType mt-1" name="insuranceType">
                                 </fieldset>
                             </div>
                             <div class="col">
                                 <fieldset class="form-group">
                                     <label><span class="mm">အာမခံကုမ္ပဏီ၏အမည်များ</span><span class="en">Insurance
                                             Company Name </span></label>
-                                    <input type="text" class="form-control   mt-1" name="insuranceCom" min="1"
+                                    <input type="text" class="form-control insuranceCom  mt-1" name="insuranceCom" min="1"
                                         max="100">
                                 </fieldset>
                             </div>
@@ -1166,10 +1167,11 @@
 
                         </div>
                         <div class="row">
+                            <input type="text" hidden id="quarterlocalemp_id" name="id">
                             <div class="col form-group">
                                 <fieldset class="form-group">
                                     <label><span class="mm">ရာထူး</span><span class="en">Position</span></label>
-                                    <select class="form-control mt-1" name="position">
+                                    <select class="form-control position mt-1" name="position">
                                         <option value="">Select</option>
                                         @foreach ($position as $result)
                                             <option value="{{ $result->id }}">{{ $result->PositionName }}</option>
@@ -1180,7 +1182,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">ယခုခန့်အပ်ထားသည့်အရေအတွက်</span><span
                                             class="en">Appointed Quantity</span></label>
-                                    <input type="number" class="form-control   mt-1" name="appointedEmp"
+                                    <input type="number" class="form-control appointedEmp mt-1" name="appointedEmp"
                                         min="1">
                                 </fieldset>
                             </div>
@@ -1212,17 +1214,18 @@
                         </ul>
                         <div class="row">
                             <div class="col-6 form-group" id="individualName">
+                                <input type="text" hidden id="q-product_id" name="id">
                                 <fieldset class="form-group">
                                     <label><span class="mm">ပစ္စည်းအမည်</span><span class="en">Product
                                             Description</span></label>
-                                    <input type="text" class="form-control  mt-1" name="productName" required>
+                                    <input type="text" class="form-control productName mt-1" name="productName" required>
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
                                     <label><span class="mm">အမှတ်တံဆိပ်</span><span
                                             class="en">Brand</span></label>
-                                    <input type="text" class="form-control   mt-1" name="brand" required>
+                                    <input type="text" class="form-control brand mt-1" name="brand" required>
                                 </fieldset>
                             </div>
                         </div>
@@ -1231,7 +1234,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">တင်ပို့သည့်နိုင်ငံ </span><span class="en">Export
                                             Country </span></label>
-                                    <select class="form-control mt-1" name="exportCountry" required>
+                                    <select class="form-control exportCountry mt-1" name="exportCountry" required>
                                         <option value="">Select</option>
                                         @foreach ($countries as $result)
                                             <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
@@ -1243,7 +1246,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">မားကတ်အမျိုးအစား</span><span class="en">Type of
                                             Market</span></label>
-                                    <select class="form-control mt-1" name="productMarket" required>
+                                    <select class="form-control productMarket mt-1" name="productMarket" required>
                                         <option value="">Select</option>
                                         <option value="Own Market">Own Market</option>
                                         <option value="Other Market">Other Market</option>
@@ -1279,7 +1282,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary ">Save changes</button>
+                        <button type="submit" class="btn btn-primary product_save">Save changes</button>
                     </div>
                 </form>
             </div>

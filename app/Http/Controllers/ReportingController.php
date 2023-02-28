@@ -272,15 +272,17 @@ class ReportingController extends Controller
             ]);
         } else {
             $profile = Profile::where('user_id', Auth::user()->id)->first();
-            $insurance = new QuarterlyReportInsurance;
-            $insurance->insuranceType = $request->input('insuranceType');
-            $insurance->insuranceName = $request->input('insuranceCom');
-            $insurance->profile_id = $profile->id;
-            $insurance->save();
+            $insurance = QuarterlyReportInsurance::updateOrCreate([
+                'id'=>$request->id,
+            ],[
+                'insuranceType' => $request->input('insuranceType'),
+                'insuranceName' => $request->input('insuranceCom'),
+                'profile_id' => $profile->id,
+            ]);
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Success',
+                'message' => 'Successfully '.($request->id ? 'Updated' : 'Added'),
             ]);
         }
     }
@@ -295,6 +297,11 @@ class ReportingController extends Controller
         return response()->json([
             'insurance' => $insurance,
         ]);
+    }
+
+    public function getindiInsurance(QuarterlyReportInsurance $ins)
+    {
+        return $ins;
     }
 
     //insurance delete
@@ -324,15 +331,17 @@ class ReportingController extends Controller
               ]);
           } else {
               $profile = Profile::where('user_id', Auth::user()->id)->first();
-              $localEmp = new QuarterlyReportLocalEmployee;
-              $localEmp->position_id = $request->input('position');
-              $localEmp->appointedQty = $request->input('appointedEmp');
-              $localEmp->profile_id = $profile->id;
-              $localEmp->save();
+              $localEmp = QuarterlyReportLocalEmployee::updateOrCreate([
+                'id' => $request->id,
+              ],[
+                'position_id' => $request->input('position'),
+                'appointedQty' => $request->input('appointedEmp'),
+                'profile_id' => $profile->id,
+              ]);
 
               return response()->json([
                   'status' => 200,
-                  'message' => 'Success',
+                  'message' => 'Successfully '.($request->id ? 'Updated' : 'Added'),
               ]);
           }
       }
@@ -350,18 +359,20 @@ class ReportingController extends Controller
             'localEmp' => $localEmp,
         ]);
     }
+    public function getindilocalemp(QuarterlyReportLocalEmployee $localemplo){
+        return $localemplo;
+    }
+    //local emp delete
+    public function deleteQuarterlyReportLocalEmp(Request $request)
+    {
+        $localEmp = QuarterlyReportLocalEmployee::find($request->localEmp_id);
+        $localEmp->delete();
 
-      //local emp delete
-      public function deleteQuarterlyReportLocalEmp(Request $request)
-      {
-          $localEmp = QuarterlyReportLocalEmployee::find($request->localEmp_id);
-          $localEmp->delete();
-
-          return response()->json([
-              'status' => 200,
-              'message' => 'Deleted Successfully',
-          ]);
-      }
+        return response()->json([
+            'status' => 200,
+            'message' => 'Deleted Successfully',
+        ]);
+    }
 
     //store quarterly product
     public function quarterlyReportPrduct(Request $request)
@@ -382,7 +393,9 @@ class ReportingController extends Controller
             ]);
         } else {
             $profile = Profile::where('user_id', Auth::user()->id)->first();
-            QuarterlyReportProduct::create([
+            QuarterlyReportProduct::updateOrCreate([
+                'id' => $request->id,
+            ],[
                 'profile_id' => $profile->id,
                 'country_id' => $request->exportCountry,
                 'product_description' => $request->productName,
@@ -394,7 +407,7 @@ class ReportingController extends Controller
 
             return response()->json([
                 'status' => 200,
-                'message' => 'Success',
+                'message' => 'Successfully '.($request->id ? 'Updated' : 'Added'),
             ]);
         }
     }
@@ -411,6 +424,10 @@ class ReportingController extends Controller
         return response()->json([
             'product' => $product,
         ]);
+    }
+    
+    public function getindiproduct(QuarterlyReportProduct $product){
+        return $product;
     }
 
       //product delete

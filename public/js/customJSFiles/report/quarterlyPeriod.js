@@ -302,7 +302,11 @@ $(document).ready(function () {
 											<td>${i++}</td>
                                             <td>${item.insuranceType}</td>
                                             <td>${item.insuranceName}</td>
-                                            <td><button class="btn btn-danger delete_Insurance btn-sm" type="button" value="${
+                                            <td>
+                                            <button class="btn btn-warning edit_Insurance btn-sm" data-bs-toggle="modal" data-bs-target="#quarterly_insurance" type="button" value="${
+                                                item.id
+                                            }"><i class="fas fa-edit"></i></button>
+                                            <button class="btn btn-danger delete_Insurance btn-sm" type="button" value="${
                                                 item.id
                                             }" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>`;
@@ -315,6 +319,28 @@ $(document).ready(function () {
             },
         });
     }
+    $("#quarterly_insurance").on("hidden.bs.modal",function(){
+        $('.add_shareHolder').html("Save Changes");
+        $('.insuranceType').val("");
+        $('.insuranceCom').val("");
+
+    });
+
+    $(document).on("click", ".edit_Insurance", function(e){
+        e.preventDefault();
+        var insurance_id = $(this).val();
+        $('#ins_id').val(insurance_id);
+        $('.add_shareHolder').html("Update");
+        $.ajax({
+            type: "GET",
+            url: route('getindiInsurance',{ins: insurance_id}),
+            dataType: "json",
+            success: function(response){
+                $('.insuranceType').val(response.insuranceType);
+                $('.insuranceCom').val(response.insuranceName);
+            }
+        })
+    });
 
     //delete insurance
     $(document).on("click", ".delete_Insurance", function (e) {
@@ -399,7 +425,11 @@ $(document).ready(function () {
 												<td>${i++}</td>
 												<td>${item.PositionName}</td>
 												<td>${item.appointedQty}</td>
-												<td><button class="btn btn-danger delete_localEmp btn-sm" type="button" value="${
+												<td>
+                                                <button class="btn btn-warning edit_localEmp btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#quarterly_localEmp" value="${
+                                                    item.id
+                                                }" ><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-danger delete_localEmp btn-sm" type="button" value="${
                                                     item.id
                                                 }" ><i class="far fa-trash-alt"></i></button></td>\
 									</tr>`;
@@ -414,6 +444,28 @@ $(document).ready(function () {
             },
         });
     }
+    $("#quarterly_localEmp").on("hidden.bs.modal",function(){
+        $('.add_shareHolder').html("Save Changes");
+        $('.position').select().val("").trigger("change");
+        $('.appointedEmp').val("");
+    });
+
+    $(document).on("click", ".edit_localEmp", function (e) {
+        e.preventDefault();
+        var localEmp_id = $(this).val();
+        $('#quarterlocalemp_id').val(localEmp_id);
+        $('.add_shareHolder').html("Update");
+        $.ajax({
+            type: "GET",
+            url: route('getindilocalemp',{localemplo: localEmp_id}),
+            dataType: "json",
+            success: function(response){
+                $('.position').select().val(response.position_id).trigger("change");
+                $('.appointedEmp').val(response.appointedQty);
+            }
+        })
+    });
+
     //delete local emp
     $(document).on("click", ".delete_localEmp", function (e) {
         e.preventDefault();
@@ -504,7 +556,11 @@ $(document).ready(function () {
 													<td>${item.qty * item.unitPrice}</td>
 													<td>${item.market_type}</td>
 													<td>${item.CountryName}</td>
-													<td><button class="btn btn-danger delete_product btn-sm" type="button" value="${
+													<td>
+                                                    <button class="btn btn-warning edit_product btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#quarterly_product" value="${
+                                                        item.id
+                                                    }" ><i class="fas fa-edit"></i></button>
+                                                    <button class="btn btn-danger delete_product btn-sm" type="button" value="${
                                                         item.id
                                                     }" ><i class="far fa-trash-alt"></i></button></td>\
 										</tr>`;
@@ -517,6 +573,36 @@ $(document).ready(function () {
             },
         });
     }
+    $("#quarterly_product").on("hidden.bs.modal",function(){
+        $('.product_save').html("Save Changes");
+        $('.productName').val("");
+        $('.exportCountry').select().val("").trigger('change');
+        $('.productMarket').select().val("").trigger('change');
+        $('.brand').val("");
+        $('.productQty').val("");
+        $('.productUnit').val("");
+    });
+
+    $(document).on("click", ".edit_product", function (e) {
+        e.preventDefault();
+        var product_id = $(this).val();
+        $('#q-product_id').val(product_id);
+        $('.product_save').html("Update");
+        $.ajax({
+            type: "GET",
+            url: route('getindiproduct',{product: product_id}),
+            dataType: "json",
+            success: function(response){
+                $('.productName').val(response.product_description);
+                $('.exportCountry').select().val(response.country_id).trigger('change');
+                $('.productMarket').select().val(response.market_type).trigger('change');
+                $('.brand').val(response.brand);
+                $('.productQty').val(response.qty);
+                $('.productUnit').val(response.unitPrice);
+                $('.productTotal').val(response.qty * response.unitPrice);
+            }
+        })
+    });
     //delete product
     $(document).on("click", ".delete_product", function (e) {
         e.preventDefault();
