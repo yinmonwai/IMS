@@ -311,9 +311,9 @@
                                                     <span class="mm">စုစုပေါင်း</span>
                                                     <span class="en">Total</span>
                                                 </td>
-                                                <td><input type="number" name="originalAmount" id="originalAmt"
+                                                <td><input style="background-color:var(--bs-form-control-disabled-bg); opacity: 1;" type="number" name="originalAmount" id="originalAmt"
                                                         class="form-control" step="any" readonly></td>
-                                                <td><input type="number" name="changeTotalInvestAmt"
+                                                <td><input style="background-color:var(--bs-form-control-disabled-bg); opacity: 1;" type="number" name="changeTotalInvestAmt"
                                                         id="changeTotalInvestAmt" class="form-control" step="any"
                                                         readonly></td>
                                                 <td>
@@ -562,6 +562,7 @@
                 moreAttach.scrollIntoView();
             } else {
                 $('.additionattach, .additionattachdesc').prop('required', false);
+                $('.additionattach, .additionattachdesc').val('');
                 moreAttach.classList.add("d-none");
             }
         }

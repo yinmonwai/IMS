@@ -47,7 +47,10 @@
                 </div>
                 <div class="col-md-10">
                     <span style="line-height:200%;">
-                        <strong>{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }} </strong>
+                        <strong>
+                            <span class="mm">{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }}</span>
+                            <span class="en">{{ $application_head->profile->CompanyName }}'s foreign loan modification submission</span> 
+                        </strong>
                     </span>
                 </div>
             </div>
