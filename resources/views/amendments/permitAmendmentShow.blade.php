@@ -63,8 +63,8 @@
 
                     <div class="col-md-2">
                         <p>
-                            <span class="mm">ရက်စွဲ : {{ formatDateMM(now()) }}</span> 
-                            <span class="en">Date : {{ formatDateEN(now()) }}</span> 
+                            <span class="mm">ရက်စွဲ : {{ formatDateMM(now()) }}</span>
+                            <span class="en">Date : {{ formatDateEN(now()) }}</span>
                         </p>
                     </div>
 
@@ -83,7 +83,7 @@
                     <div class="col-md-2">
                         <p>
                             <span class="mm">အကြောင်းအရာ ။</span>
-                            <span class="en">Information -</span> 
+                            <span class="en">Information -</span>
                         </p>
                     </div>
                     <div class="col-md-10">
@@ -150,7 +150,7 @@
                                 </td>
                                 <td>{{ $companyAmendHistory->CompanyName }}</td>
                                 <td>{{ $companyAmend->CompanyName }}</td>
-                            </tr>                            
+                            </tr>
                         </table>
                     @elseif($isParent)
                         <tr>
@@ -197,7 +197,7 @@
                                 {{ $parentComAmend->ParentRegistrationNo }}
                             </td>
                         </tr>
-                    @elseif($isFormofInvest)
+                    @elseif($isFormOfInvest)
                         <tr>
                             <td>
                                 ရင်းနှီးမြှုပ်နှံမှုပုံစံ
@@ -217,21 +217,21 @@
                             value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate_M)->format('m') }}" />
                         <input type="text" hidden id="oldStartDate_D"
                             value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate_D)->format('d') }}" />
-            
+
                         <input type="text" hidden id="oldEndDate_Y"
                             value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('Y') }}" />
                         <input type="text" hidden id="oldEndDate_M"
                             value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('m') }}" />
                         <input type="text" hidden id="oldEndDate_D"
                             value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('d') }}" />
-            
+
                         <input type="text" hidden id="newStartDate_Y"
                             value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('Y') }}" />
                         <input type="text" hidden id="newStartDate_M"
                             value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('m') }}" />
                         <input type="text" hidden id="newStartDate_D"
                             value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('d') }}" />
-            
+
                         <input type="text" hidden id="newEndDate_Y"
                             value="{{ \Carbon\Carbon::parse($amend->InvestmentEndDate)->format('Y') }}" />
                         <input type="text" hidden id="newEndDate_M"
@@ -254,7 +254,7 @@
                                     $year = $history->InvYear + $amend->InvYear;
                                     $month = $history->InvMonth + $amend->InvMonth;
                                     $day = $history->InvDay + $amend->InvDay;
-            
+
                                 @endphp
                                 @if ($year != 0 && $month != 0 && $day != 0)
                                     {{ en2mmNumber($year) }}နှစ် {{ en2mmNumber($month) }}လ
@@ -270,7 +270,7 @@
                                 @elseif($year == 0 && $month != 0 && $day == 0)
                                     {{ en2mmNumber($month) }}လ
                                 @endif
-            
+
                                 (<span id="newStart"></span> မှ <span id="newEnd"></span> အထိ)
                             </td>
                         </tr>
