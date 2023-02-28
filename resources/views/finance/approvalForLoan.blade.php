@@ -389,7 +389,9 @@
                             </div>
                         </div>
                         <div class="mt-3 d-flex justify-content-center">
-                            <label> <b> Any Additional Attachments ? </b></label>
+                            <label> <b> 
+                                <span class="en">Any Additional Attachments ?</span> 
+                                <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ ရှိပါသလား။</span>  </b></label>
                             <div class="ms-3">
                                 <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio">
                                 <label for="">Yes</label>
