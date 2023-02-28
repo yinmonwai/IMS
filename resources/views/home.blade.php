@@ -105,7 +105,7 @@
     {{-- Data Table --}}
     <div id="data-table-section" class="mx-auto"
         style="width: 97%; max-width:1800px; margin-top: 40px; margin-bottom:40px;">
-        <table class="row-border hover" id="home">
+        <table class="table row-border hover" id="home">
             <thead>
                 <tr>
                     <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
