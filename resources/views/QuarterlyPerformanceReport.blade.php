@@ -69,7 +69,10 @@
                         {{ session()->get('error') }}
                     </div>
                 @endif
-                <h3 style="text-align: center;">Quarterly Performance Report</h3>
+                <h3 style="text-align: center;">
+                    <span class="mm">သုံးလပတ်စွမ်းဆောင်ရည်အစီရင်ခံစာ</span>
+                    <span class="en">Quarterly Performance Report</span>
+                </h3>
                 <hr style="height: 10px;color:green;">
                 <div class="row">
                     <div>
@@ -87,7 +90,7 @@
                     <div class="col-md-12">
                         <label for=""><span class="mm">ရုံးခန်းလိပ်စာအတိအကျ</span><span class="en"> Office
                                 Address in Details</span></label>
-                        <textarea class="form-control" id="" style="height: 70px;" name="officeAddress"
+                        <textarea class="form-control" id="" style="height: 70px;" name="officeAddress" required
                             @if ($quarterlyShow) disabled @endif>
 @if ($quarterlyShow) {{ $quarterlyReport->OfficeAddress }}  @endif
 </textarea>
@@ -107,7 +110,7 @@
                     <div class="col-md-4">
                         <label for=""><span class="mm">MIC ခွင့်ပြုမိန့် သို့မဟုတ် အတည်ပြုမိန့်အမှတ်</span><span
                                 class="en"> MIC Permit or Endorsement Number</span></label>
-                        <input readonly type="text" class="form-control"
+                        <input readonly type="text" class="form-control" required
                             @if ($quarterlyCreate) value="{{ $profile->PermitNo }}" @elseif($quarterlyShow) value="{{ $quarterlyReport->PermitNo }}" @endif
                             name="permitNo">
                     </div>
@@ -125,18 +128,17 @@
 
                     <div class="col-md-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ</span><span class="en">Form of
-                                    Investment</span></label>
+                            <label><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ</span><span class="en">Form of Investment</span></label>
                             <select name="comFormOfInvest" class="form-control comFormOfInvest" required
                                 @if ($quarterlyShow) disabled @endif>
                                 <option value="">Select</option>
-                                <option value="မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နှံမှု"
+                                <option value="မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နှံမှု" data-lang_mm="မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နှံမှု" data-lang_en="Myanmar Citizen Investment"
                                     @if ($quarterlyShow) @if ($quarterlyReport->formOfInvestment == 'မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နှံမှု') selected @endif
                                     @endif>မြန်မာနိုင်ငံသား ရင်းနှီးမြှုပ်နှံမှု</option>
-                                <option value="နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှု"
+                                <option value="နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှု" data-lang_mm="နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှု" data-lang_en="Foreign Investment"
                                     @if ($quarterlyShow) @if ($quarterlyReport->formOfInvestment == 'နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှု') selected @endif
                                     @endif>နိုင်ငံခြား ရင်းနှီးမြှုပ်နှံမှု</option>
-                                <option value="ဖက်စပ်ရင်းနှီးမြှုပ်နှံမှု"
+                                <option value="ဖက်စပ်ရင်းနှီးမြှုပ်နှံမှု" data-lang_mm="ဖက်စပ်ရင်းနှီးမြှုပ်နှံမှု" data-lang_en="Joint Venture Investment"
                                     @if ($quarterlyShow) @if ($quarterlyReport->formOfInvestment == 'ဖက်စပ်ရင်းနှီးမြှုပ်နှံမှု') selected @endif
                                     @endif>ဖက်စပ် ရင်းနှီးမြှုပ်နှံမှု</option>
                             </select>
@@ -148,16 +150,19 @@
                         <select name="quarterlyPeriod" id="quarterlyPeriod" class="form-control " required
                             @if ($quarterlyShow) disabled @endif>
                             <option value="">Choose</option>
-                            <option value="1"
+                            <option value="1" data-lang_mm="ဇန်န၀ါရီလမှ မတ်လအထိ (ဧပြီလ 30 ရက်နေ့ နောက်ဆုံးထားပြီး သတင်းပို့ပါ)" data-lang_en="January - March (Report due 30 April)"
                                 @if ($quarterlyShow) @if ($quarterlyReport->quarterlyPeriod == '1') selected @endif
                                 @endif>January - March (Report due 30 April)</option>
-                            <option value="2"
+
+                            <option data-lang_mm="ဧပြီလမှ ဇွန်လအထိ (ဇူလိုင် ၃၁ ရက်နေ့ နောက်ဆုံးထားပြီး သတင်းပို့ပါ)" data-lang_en="April - June (Report due 31 July)" value="2"
                                 @if ($quarterlyShow) @if ($quarterlyReport->quarterlyPeriod == '2') selected @endif
                                 @endif>April - June (Report due 31 July)</option>
-                            <option value="3"
+
+                            <option data-lang_mm="ဇူလိုင်လမှ စက်တင်ဘာလအထိ(အောက်တိုဘာ ၃၁ ရက်နေ့ နောက်ဆုံးထားပြီး သတင်းပို့ပါ)" data-lang_en="July - September (Report due 31 October)" value="3"
                                 @if ($quarterlyShow) @if ($quarterlyReport->quarterlyPeriod == '3') selected @endif
                                 @endif>July - September (Report due 31 October)</option>
-                            <option value="4"
+                                
+                            <option data-lang_mm="အောက်တိုဘာလမှ ဒီဇင်ဘာလအထိ(ဇန်နဝါရီ ၃၁ ရက်နေ့ နောက်ဆုံးထားပြီး သတင်းပို့ပါ)" data-lang_en="October - December (Report due 31 January)" value="4"
                                 @if ($quarterlyShow) @if ($quarterlyReport->quarterlyPeriod == '4') selected @endif
                                 @endif>October - December (Report due 31 January)</option>
                         </select>
@@ -169,7 +174,7 @@
                         <label for=""><span class="mm">အဓိကစီးပွားရေးလုပ်ငန်း(ISIC Class Code
                                 ပါသည့်အတိုင်း)</span><span class="en">Main Economic Activity (as per ISIC
                                 Code)</span></label>
-                        <select class="form-control " readonly name="businessType">
+                        <select class="form-control " readonly name="businessType" required>
                             <option value="">Select</option>
                             @foreach ($businessType as $result)
                                 <option value="{{ $result->id }}"
@@ -184,10 +189,10 @@
                         <label for=""><span class="mm">လုပ်ငန်းအမျိုးအစား(MIC
                                 ခွင့်ပြုမိန့်ပါအတိုင်း)</span><span class="en">Type of Business(as per MIC
                                 Approval)</span></label>
-                        <select class="form-control " disabled>
+                        <select class="form-control " disabled required>
                             <option value="">Select</option>
                             @foreach ($businessType as $result)
-                                <option
+                                <option data-lang_mm="{{ $result->nameMM }}" data-lang_en="{{ $result->name }}"
                                     value="{{ $result->id }}"@if ($quarterlyCreate) @if ($result->id == $profile->businessActivity_id) selected @endif
                                 @elseif($quarterlyShow)
                                     @if ($result->id == $quarterlyReport->businessActivity_id) selected @endif @endif
@@ -217,8 +222,10 @@
                 </div>
                 <div class="row mt-3 tabcontent">
                     <div class="ml-3">
-                        <label for=""><span class="en">Commencement Date</span class="mm"> <span></span>
-                            စီးပွားဖြစ်စတင်လုပ်ကိုင်သောနေ့ကိုသတ်မှတ်ပြီးဖြစ်ပါသလား။ </label>
+                        <label for="">
+                            <span class="en">Commencement Date</span>
+                            <span class="mm">စီးပွားဖြစ်စတင်လုပ်ကိုင်သောနေ့ကိုသတ်မှတ်ပြီးဖြစ်ပါသလား။</span>
+                        </label>
                         <div class="form-check mt-2">
                             <input type="radio" class="form-check-input" name="commencementDate" id="yes"
                                 @if ($quarterlyShow) @isset($quarterlyReport->CommencementDate) checked  @endisset disabled @endif>
@@ -227,9 +234,9 @@
                         <div class="form-check mt-1">
                             <input type="radio" class="form-check-input" name="commencementDate" id="no"
                                 @if ($quarterlyShow) @isset($quarterlyReport->expected_commence_date) checked  @endisset  disabled @endif>
-                            <label for="" class="form-check-label">No.The investment company has not yet achieved
+                            <label for="" class="form-check-label">No.<span class="en"> The investment company has not yet achieved
                                 its
-                                Commencement Date</label>
+                                Commencement Date </span><span class="mm">ရင်းနှီးမြုပ်နှံမှုကုမ္ပဏီသည် စတင်သည့်နေ့စွဲကို မပြီးမြောက်သေးပါ</span></label>
                         </div>
                         @if ($quarterlyCreate)
                             <div class="mt-3" style="display: none;" id="ifno">
@@ -277,53 +284,65 @@
                             တိုးတက်ဖြစ်ပေါ်မှုနှင့်စပ်လျဉ်းသည့်အောက်ပါတို့ကိုရွေးချယ်ပါ။</span><span class="en">Please
                             complete the following question regarding the progress of the investment project:</span></p>
                     <div class="col-md-12">
-                        <label for="">LAND(Please Select One)</label>
+                        <label for="">
+                            <span class="mm">မြေ (ကျေးဇူးပြု၍ တစ်ခုရွေးပါ)</span>
+                            <span class="en">LAND(Please Select One)</span>
+                        </label>
                         <select name="land" id="" class="form-control" required
                             @if ($quarterlyShow) disabled @endif>
                             <option value="">Choose</option>
-                            <option value="1"
+                            <option value="1" data-lang_mm="ဤလုပ်ဆောင်ချက်သည် မြေယာမလိုအပ်ပါ။" data-lang_en="This activity does not require land."
                                 @if ($quarterlyShow) @if ($quarterlyReport->landProgress == '1') selected @endif
                                 @endif>This activity does not require land.</option>
-                            <option value="2"
+                            <option value="2" data-lang_mm="မြေကွက်အငှား/အဝယ် ပြီးစီးနေပါပြီ။" data-lang_en="Land rent/purchase already completed."
                                 @if ($quarterlyShow) @if ($quarterlyReport->landProgress == '2') selected @endif
                                 @endif>Land rent/purchase already completed.</option>
-                            <option value="3"
+                            <option value="3" data-lang_mm="မြေကွက်အငှား/အဝယ် မပြီးပြတ်သေးပါ။" data-lang_en="Land rent/purchase not yet completed."
                                 @if ($quarterlyShow) @if ($quarterlyReport->landProgress == '3') selected @endif
                                 @endif>Land rent/purchase not yet completed.</option>
                         </select>
                     </div>
                     <hr class="my-3">
                     <div class="col-md-12">
-                        <label for="">Factory/Building(Please Select One)</label>
+                        <label for="">
+                            <span class="mm">စက်ရုံ/အဆောက်အဦး (ကျေးဇူးပြု၍ တစ်ခုရွေးပါ)</span>
+                            <span class="en">Factory/Building(Please Select One)</span>
+                        </label>
                         <select name="factoryBuilding" id="FactoryBuilding" class="form-control"
                             onchange="ShowCommencedDateForm()" required
                             @if ($quarterlyShow) disabled @endif>
                             <option value="">Choose</option>
-                            <option value="1"
+                            <option value="1" data-lang_mm="ဤလုပ်ဆောင်ချက်သည် စက်ရုံ သို့မဟုတ် အဆောက်အဦး မလိုအပ်ပါ။" data-lang_en="This activity does not require a factory or building."
                                 @if ($quarterlyShow) @if ($quarterlyReport->buildingProgress == '1') selected @endif
                                 @endif>This activity does not require a factory or building.</option>
-                            <option value="2"
+                            <option value="2" data-lang_mm="တည်ဆောက်မှုစတင်ခဲ့ပြီး" data-lang_en="Construction commenced"
                                 @if ($quarterlyShow) @if ($quarterlyReport->buildingProgress == '2') selected @endif
                                 @endif>Constration commenced</option>
-                            <option value="3"
+                            <option value="3" data-lang_mm="ဆောက်လုပ်ရေလုပ်ငန်း မစရသေးပါ" data-lang_en="Construction has not commenced"
                                 @if ($quarterlyShow) @if ($quarterlyReport->buildingProgress == '3') selected @endif
-                                @endif>Constration has not commenced</option>
+                                @endif>Construction has not commenced</option>
                         </select>
                     </div>
                     @if ($quarterlyCreate)
                         <div class="row mt-3" style="display:none;" id="ConstructionCommencedDate">
                             <div class="col-md-3">
-                                <label for="">Construction commenced date</label>
+                                <label for="">
+                                    <span class="mm">စတင်တည်ဆောက်မည့်ရက်</span>
+                                    <span class="en">Construction commenced date</span>
+                                </label>
                             </div>
                             <div class="col-md-9">
-                                <input type="date" class="form-control" name="constructionCommence">
+                                <input type="date" class="form-control" name="constructionCommence" id="constructionCommence">
                             </div>
                         </div>
                     @elseif($quarterlyShow)
                         @if ($quarterlyReport->buildingProgress == '2')
                             <div class="row mt-3" id="ConstructionCommencedDate">
                                 <div class="col-md-3">
-                                    <label for="">Construction commenced date</label>
+                                    <label for="">
+                                        <span class="mm">စတင်တည်ဆောက်မည့်ရက်</span>
+                                        <span class="en">Construction commenced date</span>
+                                    </label>
                                 </div>
                                 <div class="col-md-9">
                                     <input type="date" class="form-control" name="constructionCommence"
@@ -334,17 +353,20 @@
                     @endif
                     <hr class="my-3">
                     <div class="col-md-12">
-                        <label for="">Machinery(Please Select One)</label>
+                        <label for="">
+                            <span class="mm">စက်ယန္တရား (ကျေးဇူးပြု၍ တစ်ခုကို ရွေးပါ)</span>
+                            <span class="en">Machinery(Please Select One)</span>
+                        </label>
                         <select name="machinery" id="Machinery" class="form-control" onchange="MachCommenceDate()"
                             required @if ($quarterlyShow) disabled @endif>
                             <option value="">Choose</option>
-                            <option value="1"
+                            <option value="1" data-lang_mm="ဤလုပ်ဆောင်ချက်သည် စက်ယန္တရားမလိုအပ်ပါ။" data-lang_en="This activity does not require machinery."
                                 @if ($quarterlyShow) @if ($quarterlyReport->machineProgress == '1') selected @endif
                                 @endif>This activity does not require machinery.</option>
-                            <option value="2"
+                            <option value="2" data-lang_mm="သော့၊ စက်ပစ္စည်းများ စတင်ဝယ်ယူနေပါပြီ။" data-lang_en="Purchase of key machinery commenced"
                                 @if ($quarterlyShow) @if ($quarterlyReport->machineProgress == '2') selected @endif
                                 @endif>Purchase of key machinery commenced</option>
-                            <option value="3"
+                            <option value="3" data-lang_mm="သော့၊ စက်များ ဝယ်ယူမှု မစတင်သေးပါ။" data-lang_en="Purchased of key machinery has not yet commenced"
                                 @if ($quarterlyShow) @if ($quarterlyReport->machineProgress == '3') selected @endif
                                 @endif>Purchased of key machinery has not yet commenced</option>
                         </select>
@@ -352,17 +374,23 @@
                     @if ($quarterlyCreate)
                         <div class="row mt-3" style="display:none;" id="MachCommenceDate">
                             <div class="col-md-3">
-                                <label for="">Commenced date</label>
+                                <label for="">
+                                    <span class="mm">စတင်သည့်ရက်စွဲ</span>
+                                    <span class="en">Commenced date</span>
+                                </label>
                             </div>
                             <div class="col-md-9">
-                                <input type="date" class="form-control" name="machCommenceDate">
+                                <input type="date" class="form-control" name="machCommenceDate" id="machCommenceDate">
                             </div>
                         </div>
                     @elseif($quarterlyShow)
                         @if ($quarterlyReport->machineProgress == '2')
                             <div class="row mt-3" id="MachCommenceDate">
                                 <div class="col-md-3">
-                                    <label for="">Commenced date</label>
+                                    <label for="">
+                                        <span class="mm">စတင်သည့်ရက်စွဲ</span>
+                                        <span class="en">Commenced date</span>
+                                    </label>
                                 </div>
                                 <div class="col-md-9">
                                     <input type="date" class="form-control" name="machCommenceDate"
@@ -379,7 +407,7 @@
                         <button type="button"
                             class="btn btn-sm btn-success @if ($quarterlyShow) d-none @endif "
                             data-bs-toggle="modal" data-bs-target="#quarterly_shareholder"><i
-                                class="fa fa-plus-circle"></i> New</button>
+                                class="fa fa-plus-circle"></i><span class="mm">အသစ်ထည့်ပါ</span><span class="en">New</span></button>
                         <table class="table table-bordered mt-1" style="text-align: center;border-color:black;">
                             <thead>
                                 <tr>
@@ -391,7 +419,7 @@
                                     <th><span class="mm">ပင်ရင်းနိုင်ငံ</span><span class="en">Country of Origin
                                         </span></th>
                                     @if ($quarterlyCreate)
-                                        <th>Action</th>
+                                        <th><span class="mm">လုပ်ဆောင်ချက်</span> <span class="en">Action</span></th>
                                     @endif
                                 </tr>
                             </thead>
@@ -440,17 +468,17 @@
                         <button type="button"
                             class="btn btn-sm btn-success @if ($quarterlyShow) d-none @endif"
                             data-bs-toggle="modal" data-bs-target="#quarterly_insurance"><i
-                                class="fa fa-plus-circle"></i> New</button>
+                                class="fa fa-plus-circle"></i> <span class="mm">အသစ်ထည့်ပါ</span><span class="en">New</span></button>
                         <table class="table table-bordered mt-1" style="border-color:black;text-align:center;">
                             <thead>
                                 <tr>
-                                    <th>No</th>
+                                    <th><span class="mm">စဥ်</span> <span class="en">No</span></th>
                                     <th><span class="mm">အာမခံအမျိုးအစားများ</span><span class="en">Type of
                                             insurance</span></th>
                                     <th><span class="mm">အာမခံကုမ္ပဏီ၏အမည်များ</span><span class="en">Name of
                                             Insurer</span></th>
                                     @if ($quarterlyCreate)
-                                        <th>Action</th>
+                                        <th><span class="mm">လုပ်ဆောင်ချက်</span> <span class="en">Action</span></th>
                                     @endif
                                 </tr>
                             </thead>
@@ -490,16 +518,18 @@
                         <button type="button"
                             class="btn btn-sm btn-success @if ($quarterlyShow) d-none @endif"
                             data-bs-toggle="modal" data-bs-target="#quarterly_localEmp"><i class="fa fa-plus-circle"></i>
-                            New</button>
+                            <span class="mm">အသစ်ထည့်ပါ</span>
+                            <span class="en">New</span>
+                        </button>
                         <table class="table table-bordered mt-1" style="border-color: black;text-align:center;">
                             <thead>
                                 <tr>
-                                    <th>No</th>
+                                    <th><span class="mm">စဥ်</span><span class="en">No</span></th>
                                     <th><span class="mm">ရာထူး</span><span class="en">Position</span></th>
                                     <th><span class="mm">ခန့်ထားသည့်အရေအတွက်</span><span class="en">Appointed
                                             Quantity</span></th>
                                     @if ($quarterlyCreate)
-                                        <th>Action</th>
+                                        <th><span class="mm">လုပ်ဆောင်ချက်</span><span class="en">Action</span></th>
                                     @endif
                                 </tr>
                             </thead>
@@ -541,23 +571,23 @@
                             <thead>
                                 <tr>
                                     <th></th>
-                                    <th>Local</th>
-                                    <th>Expatriate</th>
-                                    <th>Local</th>
-                                    <th>Expatriate</th>
+                                    <th><span class="mm">ပြည်တွင်း</span><span class="en">Local</span></th>
+                                    <th><span class="mm">ပြည်ပရောက်</span><span class="en">Expatriate</span></th>
+                                    <th><span class="mm">ပြည်တွင်း</span><span class="en">Local</span></th>
+                                    <th><span class="mm">ပြည်ပရောက်</span><span class="en">Expatriate</span></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @if ($quarterlyCreate)
                                     <tr>
-                                        <td>Employees</td>
+                                        <td><span class="mm">ဝန်ထမ်းများ</span><span class="en">Employees</span></td>
                                         <td>{{ $totalLocal }}</td>
                                         <td>{{ $totalForeign }}</td>
                                         <td id="localEmp"></td>
                                         <td>{{ $finishLabour }}</td>
                                     </tr>
                                 @elseif($quarterlyShow)
-                                    <td>Employees</td>
+                                    <td><span class="mm">ဝန်ထမ်းများ</span><span class="en">Employees</span></td>
                                     <td>{{ $quarterlyReport->mic_approve_local_emp }}</td>
                                     <td>{{ $quarterlyReport->mic_approve_foreign_emp }}</td>
                                     <td>{{ $total }}</td>
@@ -580,25 +610,54 @@
                 <div class="tabcontent row mt-3">
 
                     <div class=" mt-3 " style="overflow-x:auto;">
-                        <p style="font-size:18px;">The amount of capital and non-capital contribution</p>
+                        <p style="font-size:18px;" class="en">The amount of capital and non-capital contribution</p>
+                        <p style="font-size:18px;" class="mm">အရင်းအနှီးပမာဏနှင့် အရင်းအနှီးမဟုတ်သော အလှူငွေများ</p>
                         <table class="table w-100 table-bordered"
                             style="text-align: center;border-color:black;vertical-align:middle;">
                             <thead style="width:50%;">
                                 <tr>
-                                    <th class="">Direct investors Name </th>
-                                    <th class="">Country of residence of the investor </th>
-                                    <th class="">Currency of Reporting</th>
-                                    <th class="">Share Ratio</th>
-                                    <th class="">Capital Paid Untill Last Quarter</th>
-                                    <th class="">Non-Capital(In Kind) Paid Untill Last Quarter</th>
-                                    <th class="">Retained earnings/losses cumulated Untill Last Quarter</th>
-                                    <th style="width:50px;">Reserve Untill Last Quarter</th>
-                                    <th class="">Total equity Untill Last Quarter</th>
-                                    <th class="">Capital Paid in this Quarter</th>
-                                    <th class="">Non-Capital(In Kind) Paid in this Quarter</th>
-                                    <th class="">Retained earnings/losses cumulated in this Quarter</th>
-                                    <th class="">Reserve in this Quarter</th>
-                                    <th class="">Total equity in this Quarter</th>
+                                    <th class="en">Direct investors Name </th>
+                                    <th class="mm">တိုက်ရိုက်ရင်းနှီးမြုပ်နှံသူအမည်</th>
+
+                                    <th class="en">Country of residence of the investor </th>
+                                    <th class="mm">ရင်းနှီးမြှုပ်နှံသူ၏နေထိုင်ရာနိုင်ငံ</th>
+
+                                    <th class="en">Currency of Reporting</th>
+                                    <th class="mm">ငွေကြေးအစီရင်ခံခြင်း</th>
+
+                                    <th class="en">Share Ratio</th>
+                                    <th class="mm">ရှယ်ယာအချိုး</th>
+
+                                    <th class="en">Capital Paid Untill Last Quarter</th>
+                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ ငွေအရင်းအနှီးပေးချေခြင်း</th>
+
+                                    <th class="en">Non-Capital(In Kind) Paid Untill Last Quarter</th>
+                                    <th class="mm">အရင်းအနှီးမဟုတ်သော (အမျိုးအစားအားဖြင့်) နောက်ဆုံးသုံးလပတ်အထိ ပေးချေခြင်း</th>
+
+                                    <th class="en">Retained earnings/losses cumulated Untill Last Quarter</th>
+                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ သိမ်းဆည်းထားသော ၀င်ငွေ/ဆုံးရှုံးမှု</th>
+
+                                    <th class="en" style="width:50px;">Reserve Untill Last Quarter</th>
+                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ ကြိုတင်မှာယူခြင်း</th>
+
+                                    <th class="en">Total equity Untill Last Quarter</th>
+                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ စုစုပေါင်းရှယ်ယာ</th>
+
+                                    <th class="en">Capital Paid in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် ငွေအရင်းအနှီးပေးချေ</th>
+
+                                    <th class="en">Non-Capital(In Kind) Paid in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် အရင်းအနှီးမဟုတ်သော (အမျိုးအစား) ပေးချေခြင်း</th>
+
+                                    <th class="en">Retained earnings/losses cumulated in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် သိမ်းဆည်းထားသော ၀င်ငွေ/ဆုံးရှုံးမှုမျာ</th>
+
+                                    <th class="en">Reserve in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် ကြိုတင်စာရင်းသွင်းခြင်း</th>
+
+                                    <th class="en">Total equity in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် စုစုပေါင်းရှယ်ယာ</th>
+
                                 </tr>
                             </thead>
                             @if ($quarterlyCreate)
@@ -673,7 +732,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">ယခင်သုံးလပတ်‌အထိငွေ‌ကြေးထည့်ဝင်မှုအထောက်အထား </span><span
                                             class="en">Previous Quarter Capital Contribution Attachment</span></label>
-                                    <input type="file" class="form-control mt-2" name="lastQuarterCapital"
+                                    <input type="file" class="form-control mt-2" name="lastQuarterCapital" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
@@ -693,7 +752,7 @@
                                     <label><span class="mm">ယခင်သုံးလပတ်‌အထိငွေ‌ကြေးမဟုတ်သည့်ထည့်ဝင်မှုအထောက်အထား
                                         </span><span class="en">Previous Quarter Non-Capital Contribution
                                             Attachment</span></label>
-                                    <input type="file" class="form-control mt-2" name="lastQuarterNonCapital"
+                                    <input type="file" class="form-control mt-2" name="lastQuarterNonCapital" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
@@ -749,18 +808,42 @@
                             style="text-align: center;border-color:black;vertical-align:middle;">
                             <thead style="width:100%;">
                                 <tr>
-                                    <th class="">Direct investors Name </th>
-                                    <th class="">Country of residence of the investor </th>
-                                    <th>Loan Type</th>
-                                    <th class="">Currency of Reporting</th>
-                                    <th class="">Debt instruments Untill Last Quarter</th>
-                                    <th class="">New debt incurred in Last Quarter</th>
-                                    <th style="width:50px;">Debt extinguished in Last Quarter</th>
-                                    <th class="">Total Debt instruments Untill Last Quarter</th>
-                                    <th class="">Debt instruments in this Quarter</th>
-                                    <th class="">New debt incurred in this Quarter</th>
-                                    <th class="">Debt extinguished in this Quarter</th>
-                                    <th class="">Total Debt instruments in this Quarter</th>
+                                    <th class="en">Direct investors Name </th>
+                                    <th class="mm">တိုက်ရိုက်ရင်းနှီးမြုပ်နှံသူအမည်</th>
+
+                                    <th class="en">Country of residence of the investor </th>
+                                    <th class="mm">ရင်းနှီးမြှုပ်နှံသူ၏နေထိုင်ရာနိုင်ငံ</th>
+
+                                    <th class="en">Loan Type</th>
+                                    <th class="mm">ချေးငွေအမျိုးအစား</th>
+
+                                    <th class="en">Currency of Reporting</th>
+                                    <th class="mm">ငွေကြေးအစီရင်ခံခြင်း</th>
+
+                                    <th class="en">Debt instruments Untill Last Quarter</th>
+                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ အကြွေးများ</th>
+
+                                    <th class="en">New debt incurred in Last Quarter</th>
+                                    <th class="mm">နောက်ဆုံးသုံးလပတ်တွင် ပေါ်ပေါက်ခဲ့သော အကြွေးအသစ်</th>
+
+                                    <th class="en" style="width:50px;">Debt extinguished in Last Quarter</th>
+                                    <th class="mm"></th>
+
+                                    <th class="en">Total Debt instruments Untill Last Quarter</th>
+                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ စုစုပေါင်းအကြွေး</th>
+
+                                    <th class="en">Debt instruments in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် အကြွေး</th>
+
+                                    <th class="en">New debt incurred in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် ပေါ်ပေါက်ခဲ့သော အကြွေးအသစ်</th>
+
+                                    <th class="en">Debt extinguished in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်မှာ ငြိမ်းသွားသောအကြွေး</th>
+
+                                    <th class="en">Total Debt instruments in this Quarter</th>
+                                    <th class="mm">ယခုသုံးလပတ်တွင် စုစုပေါင်းအကြွေး</th>
+
                                 </tr>
                             </thead>
                             @if ($quarterlyCreate)
@@ -795,7 +878,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">ယခင်သုံးလပတ်‌အထိပြည်တွင်းချေးငွေအထောက်အထား </span><span
                                             class="en">Previous Local Loan Attachment</span></label>
-                                    <input type="file" class="form-control mt-2" name="lastQuarterLocalLoan"
+                                    <input type="file" class="form-control mt-2" name="lastQuarterLocalLoan" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
@@ -813,7 +896,7 @@
                                 <fieldset class="form-group">
                                     <label><span class="mm">ယခင်သုံးလပတ်‌အထိနိုင်ငံခြားချေးအထောက်အထား </span><span
                                             class="en">Previous Quarter Foreign Loan Attachment</span></label>
-                                    <input type="file" class="form-control mt-2" name="lastQuarterForeignLoan"
+                                    <input type="file" class="form-control mt-2" name="lastQuarterForeignLoan" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
@@ -859,7 +942,7 @@
                         <button type="button"
                             class="btn btn-sm btn-success @if ($quarterlyShow) d-none @endif"
                             data-bs-toggle="modal" data-bs-target="#quarterly_product"><i class="fa fa-plus-circle"></i>
-                            New</button>
+                            <span class="mm">အသစ်ထည့်ပါ</span><span class="en">New</span></button>
                         <table class="table table-bordered mt-1" style="text-align: center;border-color:black;">
                             <thead>
                                 <tr>
@@ -877,7 +960,7 @@
                                     <th><span class="mm">တင်ပို့သည့်နိုင်ငံ</span><span class="en">Export
                                             Country</span></th>
                                     @if ($quarterlyCreate)
-                                        <th>Action</th>
+                                        <th><span class="mm">လုပ်ဆောင်ချက်</span><span class="en">Action</span></th>
                                     @endif
                                 </tr>
                             </thead>
@@ -911,7 +994,7 @@
                         <label for=""><span class="mm">သုံးလပတ်အတွင်း ကုမ္ပဏီမ၏ စုစုပေါင်းရောင်းရငွေ</span>
                             <span class="en">Total Revenue for Quarter</span> </label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="totalRevenue" id=""
+                            <div class="col-8"> <input type="text" name="totalRevenue" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->total_revenue_quarter }}" disabled @endif>
                             </div>
@@ -929,7 +1012,7 @@
                         <label for=""><span class="mm">ဤသုံးလပတ်အတွင်း ပို့ကုန်စုစုပေါင်းတန်ဖိုး</span> <span
                                 class="en">Total Value of Exports for Quarter</span></label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="totalExportQuarter" id=""
+                            <div class="col-8"> <input type="text" name="totalExportQuarter" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->total_value_export_quarter }}" disabled @endif>
                             </div>
@@ -947,7 +1030,7 @@
                         <label for=""><span class="mm">ဤသုံးလပတ်အတွင်း သွင်းကုန်စုစုပေါင်းတန်ဖိုး</span> <span
                                 class="en"> Total Value of Imports for Quarter</span></label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="totalImportQuarter" id=""
+                            <div class="col-8"> <input type="text" name="totalImportQuarter" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->total_value_import_quarter }}" disabled @endif>
                             </div>
@@ -966,7 +1049,7 @@
                                 ကုန်ကြမ်းပစ္စည်းများတင်သွင်းမှုတန်ဖိုး</span> <span class="en"> Value of Raw Materials
                                 Imports for Quarter</span></label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="rawImportQuarter" id=""
+                            <div class="col-8"> <input type="text" name="rawImportQuarter" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->value_raw_import_quarter }}" disabled @endif>
                             </div>
@@ -1252,8 +1335,8 @@
                                             Market</span></label>
                                     <select class="form-control productMarket mt-1" name="productMarket" required>
                                         <option value="">Select</option>
-                                        <option value="Own Market">Own Market</option>
-                                        <option value="Other Market">Other Market</option>
+                                        <option data-lang_mm="ကိုယ်ပိုင်စျေးကွက်" data-lang_en="Own Market" value="Own Market">Own Market</option>
+                                        <option data-lang_mm="တခြားစျေးကွက်" data-lang_en="Other Market" value="Other Market">Other Market</option>
                                     </select>
                                 </fieldset>
                             </div>

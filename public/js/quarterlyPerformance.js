@@ -13,6 +13,7 @@ document.querySelector("#no").addEventListener("click", function(){
     document.querySelector("#ifyes").style.display = "none";
 });
 
+$('#no').click();
 
 // Factory/Building(Please Select One)
 function ShowCommencedDateForm(){
@@ -20,8 +21,11 @@ function ShowCommencedDateForm(){
     if(status.value == "2")
     {
         document.querySelector("#ConstructionCommencedDate").style.display = "block";
+        $('#constructionCommence').attr('required', 'true');
+
     }else{
         document.querySelector("#ConstructionCommencedDate").style.display = "none";
+        $('#constructionCommence').removeAttr('required');
     }
 }
 
@@ -30,7 +34,11 @@ function MachCommenceDate(){
     var status = document.querySelector("#Machinery");
     if(status.value == "2"){
         document.querySelector("#MachCommenceDate").style.display = "block";
+        $('#machCommenceDate').attr('required', 'true');
+
     }else{
         document.querySelector("#MachCommenceDate").style.display = "none";
+        $('#machCommenceDate').removeAttr('required');
+
     }
 }

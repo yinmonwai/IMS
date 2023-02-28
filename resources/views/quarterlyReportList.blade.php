@@ -34,7 +34,7 @@
                             class="mm">အစီရင်ခံစာတင်ပြသည့်သုံးလပတ်</span></th>
                     <th scope="col" style="width: 30%;"><span class="en">Year</span><span class="mm">နှစ်</span>
                     </th>
-                    <th scope="col">Action</th>
+                    <th scope="col"><span class="mm">လုပ်ဆောင်ချက်</span><span class="en">Action</span></th>
                 </tr>
             </thead>
             <tbody>
