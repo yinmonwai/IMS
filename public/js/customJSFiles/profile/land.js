@@ -118,10 +118,10 @@ $(document).ready(function () {
                     cells += `<td>${item.startDate ?? "-"}</td>`;
                     cells += `<td>${item.endDate ?? "-"}</td>
                     <td>${item.DetailAddress ?? "-"}</td>`;
-                    cells += `<td>${item.LandArea.landAreaAcres ?? "-"}</td>
-                    <td>${item.LandArea.leasePriceOneYear ?? "-"}</td>
-                    <td>${item.LandArea.leasePriceOneMonth ?? "-"}</td>
-                    <td>${item.LandArea.currency?.type ?? "-"}</td>`;
+                    cells += `<td>${item.LandArea?.landAreaAcres ?? "-"}</td>
+                    <td>${item.LandArea?.leasePriceOneYear ?? "-"}</td>
+                    <td>${item.LandArea?.leasePriceOneMonth ?? "-"}</td>
+                    <td>${item.LandArea?.currency?.type ?? "-"}</td>`;
 
                     $("#landInfo").append(`<tr>${actions}${cells}</tr>`);
                 });
