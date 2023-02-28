@@ -1,4 +1,4 @@
-<div id="profile" class="tabcontent" style="display: block;">
+<div id="profile" class="tabcontent">
     <div class="container">
         <div class="mt-3">
             <h3 class="my-4 text-center">

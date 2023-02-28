@@ -29,7 +29,8 @@
             </div>
             <div class="col-4">
                 <fieldset class="form-group">
-                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span class="en">
+                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span
+                            class="en">
                             Registered Date</span></label>
                     <input type="date" class="form-control" value="{{ $profile->CompanyRegistrationDate }}"
                         name="comRegisterDate" {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -46,7 +47,7 @@
                 </x-slot>
             </x-yes-no>
         </div>
-        <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)]) id="commencement_date_yes">
+        <div id="commencement_date_yes" @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)])>
             <div class="col">
                 <label class="form-label required">
                     <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span>
@@ -57,7 +58,7 @@
             </div>
             <x-file class="col" :item="$files->pull('commencement_date_attach')" />
         </div>
-        <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)]) id="commencement_date_no">
+        <div id="commencement_date_no" @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)])>
             <div class="col-6">
                 <label class="form-label required">
                     <span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ</span>
@@ -187,8 +188,8 @@
             </div>
             <div class="col-6">
                 <fieldset class="form-group">
-                    <label class="required"><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ </span><span
-                            class="en">Permit / Endorsement Date</span></label>
+                    <label class="required"><span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်ရက်စွဲ
+                        </span><span class="en">Permit / Endorsement Date</span></label>
                     <input type="date" class="form-control" value="{{ $profile->PermitDate }}"
                         name="comPermitdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
                 </fieldset>
@@ -256,58 +257,8 @@
         </div>
         <!-- ---------------------------Profile End----------------------------------------------------- -->
         <hr class="row mt-3">
-        <!-- Tabs Start------------------------------------------------------------------------------------- -->
-        <div class="tab row">
-            <div class="col-md-12 col-sm-6" style="padding-left: 0px;">
-                <button id="Mytab0" class="tablinks active profile tabButton" type="button"
-                    onclick="openCity(event, 'profile')">
-                    <span class="en">Investor Info</span>
-                    <span class="mm">ရင်းနှီးမြှုပ်နှံသူ အချက်အလက်</span>
-                </button>
-                <button id="Mytab3" class="tablinks businessData tabButton" type="button"
-                    onclick="openCity(event, 'businessData')">
-                    <span class="en">Business Data</span>
-                    <span class="mm">စီးပွားရေး အချက်အလက်</span>
-                </button>
-                <button id="Mytab3" class="tablinks land tabButton" type="button"
-                    onclick="openCity(event, 'land')">
-                    <span class="en">Investment Location</span>
-                    <span class="mm">ရင်းနှီးမြှုပ်နှံသည့် အရပ်ဒေသ</span>
-                </button>
-                <button id="Mytab3" class="tablinks capital tabButton" type="button"
-                    onclick="openCity(event, 'capital')">
-                    <span class="en">Capital</span>
-                    <span class="mm">ငွေကြေးအရင်းအနှီး</span>
-                </button>
-                <button id="Mytab1" class="tablinks Labour tabButton" type="button"
-                    onclick="openCity(event, 'Labour')">
-                    <span class="en">Labour</span>
-                    <span class="mm">အလုပ်သမား</span>
-                </button>
-                <button id="Mytab2" class="tablinks machine tabButton" type="button"
-                    onclick="openCity(event, 'machine')">
-                    <span class="en">Machine</span>
-                    <span class="mm">စက်ပစ္စည်း</span>
-                </button>
-                <button id="Mytab2" class="tablinks raw tabButton" type="button"
-                    onclick="openCity(event, 'raw')">
-                    <span class="en">Raw</span>
-                    <span class="mm">ကုန်ကြမ်း</span>
-                </button>
-                <button id="Mytab2" class="tablinks production tabButton" type="button"
-                    onclick="openCity(event, 'production')">
-                    <span class="en">Production/Service</span>
-                    <span class="mm">ထုတ်ကုန်/ဝန်ဆောင်မှု</span>
-                </button>
-                <button id="Mytab2" class="tablinks attachment tabButton" type="button"
-                    onclick="openCity(event, 'attachment')">
-                    <span class="en">Attachment</span>
-                    <span class="mm">ဖိုင်တွဲများ</span>
-                </button>
-            </div>
-            <hr class="m-0" />
-        </div>
-        <!-- Tabs End --------------------------------------------------------------------------------------------------- -->
+
+        <x-tablinks />
 
         <div class="row">
             <div class="ms-auto col-auto py-2 d-flex gap-4">
@@ -318,7 +269,7 @@
                     HS Code
                 </a>
             </div>
-            <hr/>
+            <hr />
         </div>
 
         <!-- Profile Tab Info Start ---------------------------------------------------------------------------------- -->

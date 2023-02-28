@@ -1,13 +1,13 @@
 @php
     $routeID = '';
-    
+
     if (Request::route()->getName() === 'showApplication') {
         $routeID = Request::route()->id;
     }
-    
+
 @endphp
 <style>
-    a.active {
+    .nav a.active {
         color:white;
     }
 </style>

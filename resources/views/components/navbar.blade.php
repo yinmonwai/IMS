@@ -88,7 +88,7 @@
         display: block;
     }
 
-    .active,
+    .nav-item.active,
     .btn:hover {
         background: #0B7135;
         color: white;

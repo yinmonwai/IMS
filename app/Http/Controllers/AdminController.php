@@ -629,7 +629,7 @@ class AdminController extends Controller
             'countries' => $countries,
         ]);
 
-        return view('admin.companyProfileNew', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
+        return view('admin.companyProfile', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
             'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
             'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
             'more_attaches', 'machine_types',

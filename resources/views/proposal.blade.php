@@ -31,43 +31,6 @@
             width: 300px !important;
         }
 
-        /* Style the tab */
-        .tab {
-            overflow: hidden;
-            /*border: 1px solid #ccc;*/
-            /*background-color: #f1f1f1;*/
-        }
-
-        /* Style the buttons inside the tab */
-        .tabButton {
-            background-color: #9894e5;
-            color: white;
-            float: left;
-            border: none;
-            outline: none;
-            cursor: pointer;
-            padding: 14px 16px;
-            transition: 0.3s;
-            font-size: 15px;
-        }
-
-        /* Change background color of buttons on hover */
-        .tab button:hover {
-            background-color: #7a7acf;
-        }
-
-        /* Create an active/current tablink class */
-        .tab button.active {
-            background-color: #524bef;
-        }
-
-        /* Style the tab content */
-        .tabcontent {
-            display: none;
-            -webkit-animation: fadeEffect 1s;
-            animation: fadeEffect 1s;
-        }
-
         .tabcontentHead {
             display: none;
             -webkit-animation: fadeEffect 1s;
@@ -118,37 +81,6 @@
             min-width: 70vw;
             /* New width for default modal */
         }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        /* Zebra striping */
-        .tr:nth-of-type(odd) {
-            background: #eee;
-        }
-
-        th {
-            color: black;
-            font-weight: bold;
-        }
-
-        .data-table.dataTable thead th {
-            padding: 10px 18px;
-            border-bottom: 1px solid #222528;
-            border-top: 1px solid #222528;
-        }
-
-        .data-table.dataTable thead tr {
-            border-top: 1px solid #222528;
-        }
-
-        .data-table.dataTable tfoot td {
-            padding: 10px 18px 6px 18px;
-            border-top: 1px solid #222528;
-        }
-
         .modal-header {
             display: flex;
             flex-shrink: 0;
@@ -553,20 +485,6 @@
         }
     </script>
     <script type="text/javascript">
-        function openCity(evt, cityName) {
-            var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tabcontent");
-            for (i = 0; i < tabcontent.length; i++) {
-                tabcontent[i].style.display = "none";
-            }
-            tablinks = document.getElementsByClassName("tablinks");
-            for (i = 0; i < tablinks.length; i++) {
-                tablinks[i].className = tablinks[i].className.replace(" active", "");
-            }
-            document.getElementById(cityName).style.display = "block";
-            evt.currentTarget.className += " active";
-        }
-
         function openCityTag(evt, cityNameHead) {
             var i, tabcontentHead, tablinksHead;
             tabcontentHead = document.getElementsByClassName("tabcontentHead");
