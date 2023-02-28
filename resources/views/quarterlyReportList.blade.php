@@ -69,5 +69,8 @@
             </tbody>
         </table>
     </div>
+    <div class="container" style="display: flex;">
+        <button onclick="history.back()" class="ms-3 btn btn-outline-danger">Cancel</button>
+    </div> 
     </div>
 @endsection
