@@ -21,7 +21,7 @@ class Profile extends Model
     protected static function booted()
     {
         self::updated(function (self $self) {
-            $self->commenced || $self->attach('commencement_date_attach')?->delete();
+            $self->commercialChecked || $self->attach('commencement_date_attach')?->delete();
         });
     }
 
