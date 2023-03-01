@@ -5186,7 +5186,6 @@
             }
         });
     </script>
-    <script src="{{ asset('js/main.js') }} "></script>
     <script>
         $(() => {
             const tables = $('.raw.table, .machine.table');

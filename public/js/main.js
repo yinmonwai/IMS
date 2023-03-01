@@ -18,10 +18,14 @@ function makeMachineDataTable(id) {
         columnDefs: [
             {
                 orderable: false,
-                targets: Array.from({ length: 10 }, (_, i) => 5 + i).concat(
-                    -1
-                ),
+                targets: Array.from({ length: 10 }, (_, i) => 5 + i).concat(-1),
             },
         ],
     });
 }
+
+$(() => {
+    $(document).on("reset", (e) => {
+        $(e.target).find("[type=hidden]").val("");
+    });
+});

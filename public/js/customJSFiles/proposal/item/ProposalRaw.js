@@ -207,8 +207,3 @@ ${getActions(val)}
         rawTotal.innerText = total;
     }
 });
-$(() => {
-    $(document).on("reset", function () {
-        $(this).find("[type=hidden]").val("");
-    });
-});
