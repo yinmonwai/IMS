@@ -3,7 +3,15 @@
 
 @section('content')
 <link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
+    {{-- Tab Menu Route --}}
+    <div class="btnGroup mb-3">
+        <a href="{{ route('profileApproved') }}" class="btn btn-success me-2">Approved Profile</a>
+        <a href="" class="btn btn-warning me-2">Resubmit Profile</a>
+        <a href="" class="btn btn-danger">Reject Profile</a>
+        
+    </div>
     <h1 class="mb-4"> Company Profile</h1>
+
     <div>
 
         <table class="table w-100 table-bordered text-center">

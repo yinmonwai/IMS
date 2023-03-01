@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use NumberFormatter;
@@ -32,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->instance('number.formatter', $this->getFormatter());
         $this->app->instance('number.formatter_mm', $this->getFormatter('my-MM'));
+        Paginator::useBootstrap();
     }
 
     public function getFormatter($lang = 'en-US') {

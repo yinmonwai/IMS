@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActualProduct;
+use App\Models\ActualService;
 use App\Models\AffiliateInvestCompany;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppointedLabourOpening;
+use App\Models\ApprovedProposalMachine;
+use App\Models\ApprovedProposalRaw;
 use App\Models\BuildingInformation;
 use App\Models\BusinessActivity;
 use App\Models\BusinessInformation;
@@ -25,6 +29,7 @@ use App\Models\ForeignCapitalBroughtInfo;
 use App\Models\FormOfInvestment;
 use App\Models\HsCode;
 use App\Models\JointCompany;
+use App\Models\LabourIncreaseOpening;
 use App\Models\LandType;
 use App\Models\LoanInformation;
 use App\Models\LoanType;
@@ -42,6 +47,7 @@ use App\Models\ProfileAttatchment;
 use App\Models\ProfitTransfer;
 use App\Models\ProposalEmployee;
 use App\Models\ProposalEmploymentPlan;
+use App\Models\ProposalInvPeriod;
 use App\Models\ProposalLand;
 use App\Models\ProposalLandArea;
 use App\Models\ProposalLandLease;
@@ -49,10 +55,12 @@ use App\Models\Region;
 use App\Models\Sector;
 use App\Models\Shareholder;
 use App\Models\ShareTransfer;
+use App\Models\SpecificProduct;
 use App\Models\Subtownship;
 use App\Models\Township;
 use App\Models\User;
 use App\Models\WorkPermitDuration;
+use App\Models\YearlyProduct;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -2637,5 +2645,108 @@ class ProfileController extends Controller
     public function getSubtownship()
     {
         return Subtownship::where('township_id', request('township_id'))->get();
+    }
+
+    
+    public function showApproved(){
+        $profileAps = Profile::where('status', 2)->orderBy('created_at', 'desc')->paginate(10);
+        return view('admin.profileApproved', compact('profileAps'));
+    }
+
+    public function onlyApprovedProfile($id){
+        $companyType = CompanyType::all();
+        $companyStatus = CompanyStatus::all();
+        $formOfInvest = FormOfInvestment::all();
+        $permitType = PermitEndorsementType::all();
+        $currencies = Currency::all();
+        $profile = Profile::find($id);
+        $transfers = ProfitTransfer::where('user_id', $profile->user_id)->get();
+        $transfer = $transfers->count();
+        $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
+        $constPeriod = ConstructionPeriodInformation::where('profile_id', $profile->id)->get();
+        $directors = DirectorProfile::where('profile_id', $profile->id)->get();
+        $nationality = Nationality::all();
+        $countries = Country::all();
+        $businessType = BusinessActivity::all();
+        $affiliate = AffiliateInvestCompany::where('profile_id', $profile->id)->get();
+        $capitalTransfer = CapitalTransferInformation::where('profile_id', $profile->id)->get();
+        $exportCountry = ExportCountry::where('profile_id', $profile->id)->get();
+        $shareHolders = ShareHolder::where('profile_id', $profile->id)->get();
+
+        $foreignEmp = ProposalEmployee::where('profile_id', $profile->id)
+            ->where('labourType_id', 1)->get();
+        $localEmp = ProposalEmployee::where('profile_id', $profile->id)
+            ->where('labourType_id', 2)->get();
+        $foreignIncrease = LabourIncreaseOpening::where('profile_id', $profile->id)
+            ->where('labourType_id', 1)->get();
+        $localIncrease = LabourIncreaseOpening::where('profile_id', $profile->id)
+            ->where('labourType_id', 2)->get();
+
+        $region = Region::all();
+        $district = District::all();
+        $township = Township::all();
+        $proposalLands = ProposalLand::where('profile_id', $profile->id)->get();
+        $ownerTypes = OwnerType::all();
+        $reinvests = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)
+        ->where('applicationHead_id', null)
+        ->get();
+        $reinvest = $reinvests->count();
+        $machineTaxExempts = ApprovedProposalMachine::where('user_id', $profile->user_id)
+            ->where('itemType_id', 1)
+            ->where('IsTaxExempted', 1)
+            ->get();
+        $machineTax = ApprovedProposalMachine::where('user_id', $profile->user_id)
+            ->where('itemType_id', 1)
+            ->where('IsTaxExempted', 0)
+            ->get();
+        $localMachines = ApprovedProposalMachine::where('user_id', $profile->user_id)
+            ->where('itemType_id', 2)
+            ->get();
+        $foreignRaws = ApprovedProposalRaw::where('user_id', $profile->user_id)
+            ->where('itemType_id', 1)
+            ->get();
+        $localRaws = ApprovedProposalRaw::where('user_id', $profile->user_id)
+            ->where('itemType_id', 2)
+            ->get();
+        $products = SpecificProduct::where('user_id', $profile->user_id)->get();
+        $yearlyProducts = YearlyProduct::all();
+        $appointedEmployee = AppointedLabourOpening::where('profile_id', $profile->id)->where('finish', 'no')->get();
+
+        $more_attaches = $profile->profile_additional_attaches()->get()->groupBy('group');
+
+        $product_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_foreign')->orderBy('type')->get();
+        $product_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'product_local')->orderBy('type')->get();
+        $service_foreign = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_foreign')->orderBy('type')->get();
+        $service_local = SpecificProduct::where('profile_id', $profile->id)->where('product_type', 'service_local')->orderBy('type')->get();
+
+        $product_countries = $profile->product_countries->unique();
+        $service_countries = $profile->service_countries->unique();
+
+        //lands
+        $lands = ProposalLand::where('profile_id', '=', $id)->get();
+        // dd($lands);
+        $landRents = ProposalLandLease::where('profile_id', '=', $id)->get();
+        $landAreas = ProposalLandArea::where('profile_id', '=', $id)->get();
+        $landTypes = LandType::all();
+        $zones = BusinessZone::all();
+        $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
+        $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
+
+        $machine_types = MachineType::all();
+
+        View::share([
+            'profile' => $profile,
+            'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
+            'attach' => [$profile, 'attach'],
+            'attaches' => [$profile, 'attaches'],
+            'countries' => $countries,
+        ]);
+
+        return view('admin.profileApprovedShow',compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
+        'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
+        'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
+        'more_attaches', 'machine_types',
+        'yearlyProducts', 'product_foreign', 'product_local', 'actual_products', 'service_foreign', 'service_local', 'actual_services', 'product_countries', 'service_countries',
+        'lands', 'landRents', 'landAreas', 'landTypes', 'zones'));
     }
 }

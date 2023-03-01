@@ -831,6 +831,9 @@ Route::get('/quarterlyReportAdmin/{id}', [App\Http\Controllers\AdminController::
 
 // show application (admin | inbox, outbox, ..)
 Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class, 'showApplication'])->name('showApplication');
+Route::get('/approved/profiles', [ProfileController::class, 'showApproved'])->name('profileApproved');
+Route::get('/approved/profiles/{id}', [ProfileController::class, 'onlyApprovedProfile'])->name('showonlyprofileApproved');
+
 
 // AdminProfile
 Route::get('/adminProfile', function () {
