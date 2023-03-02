@@ -256,7 +256,7 @@ $(document).ready(function () {
                     .append(
                         '<button type="button" class="btn-close" data-bs-dismiss="alert"/>',
                         ...$.map(
-                            res.responseJSON.errors,
+                            res.responseJSON.errors ?? [res.responseJSON.message],
                             (v) => `<li>${v}</li>`
                         )
                     );
