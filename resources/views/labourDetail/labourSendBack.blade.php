@@ -30,7 +30,8 @@
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
                     <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
-                    <th scope="col"></th>
+                    <th scope="col"><span class="en">Action</span><span
+                        class="mm">လုပ်ဆောင်ချက်</span></th>
                 </tr>
             </thead>
             <tbody>
