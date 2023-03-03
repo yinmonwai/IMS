@@ -22,7 +22,7 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဥ◌်</span>
+                    <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
                     </th>
                     <th scope="col" style="width: 30%;"><span class="en">Name</span><span class="mm">နာမည်</span>
                     </th>
