@@ -580,7 +580,7 @@ class LabourApplicationController extends Controller
         $count = number_convert($labourDetailDraft->count());
         //dd($count);
 
-        $subject = ' နိုင်ငံခြားသား ကျွမ်းကျင်သူ ('.$count.') ဦး အလုပ်လုပ်ခွင့်လျှောက်ထားခြင်း';
+        $subject = $count;
 
         //dd($subject);
         // $app_type = ApplicationType::find($id);

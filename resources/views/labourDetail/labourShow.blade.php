@@ -52,28 +52,35 @@
 
                     <div class="col-md-2">
                         <p>
-                            ရက်စွဲ : <span id="date1"></span>
+                            <span class="mm">ရက်စွဲ : {{formatDateMM(now())}}</span>
+                            <span class="en">Date : {{formatDateEN(now())}}</span>
                         </p>
                     </div>
 
                     <input type="text" hidden id="date_sourceID"
                         value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
-                    <script>
+                    {{-- <script>
                         $(document).ready(function() {
                             var dd = document.getElementById("date_sourceID").value;
 
                             document.getElementById("date1").innerHTML = uniConvert(dd);
                         });
-                    </script>
+                    </script> --}}
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-md-2">
-                        <p>အကြောင်းအရာ ။</p>
+                        <p>
+                           <span class="mm">အကြောင်းအရာ ။</span>
+                           <span class="en">Content :</span>
+                        </p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
-                            <strong>{{ $application_head->subject }}</strong>
+                            <strong>
+                                <span class="mm">နိုင်ငံခြားသား ကျွမ်းကျင်သူ ({{ $application_head->subject }}) ဦး အလုပ်လုပ်ခွင့်လျှောက်ထားခြင်း</span>
+                                <span class="en">Foreign expert ({{ $application_head->subject }}) application for work permit </span>
+                            </strong>
                         </span>
                     </div>
                 </div>
@@ -83,31 +90,78 @@
 
 
                 <div class="row mt-3">
-                    <table class="table table-bordered table-responsive" id="TableHeader">
+                    <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>
-                                <th></th>
-                                <th>မူလအဆိုပြု</th>
-                                <th>တိုးမြှင့်ခွင့်ပြုပြီး</th>
-                                <th>စုစုပေါင်း</th>
-                                <th>ခန့်ထား</th>
+                                <th><span class="mm">ဝန်ထမ်းအမျိုးအစား</span><span class="en">Type of employee</span></th>
+                                <th><span class="mm">မူလအဆိုပြု</span><span class="en">Original proposal</span></th>
+                                <th><span class="mm">တိုးမြှင့်ခွင့်ပြုပြီး</span><span class="en">Allowed to increase</span></th>
+                                <th><span class="mm">စုစုပေါင်း</span><span class="en">Total</span></th>
+                                <th><span class="mm">ခန့်ထား</span><span class="en">Appointed</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>ပြည်တွင်းဝန်ထမ်း</td>
-                                <td id="foreignProposal"></td>
-                                <td id="foreignPreviouseIncrease"></td>
-                                <td id="foreignTotal"></td>
-                                <td id="foreignAppointed"></td>
-
+                                <td><span class="mm">ပြည်တွင်းဝန်ထမ်း</span><span class="en">Local Employee</span></td>
+                                <td>
+                                    @if($proposalForeign == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($proposalForeign)}} ဦး</span><span class="en">{{$proposalForeign}} people </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($totalForeignInc == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($totalForeignInc)}} ဦး</span><span class="en">{{$totalForeignInc}} people </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($totalForeign == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($totalForeign)}} ဦး</span><span class="en">{{$totalForeign}} people </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($finishLabour == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($finishLabour)}} ဦး</span><span class="en">{{$finishLabour}} people </span>
+                                    @endif
+                                </td>
                             </tr>
                             <tr>
-                                <td>နိုင်ငံခြားသားဝန်ထမ်း</td>
-                                <td id="localProposal"></td>
-                                <td id="localPreviouseIncrease"></td>
-                                <td id="localTotal"></td>
-                                <td id="localAppointed"></td>
+                                <td><span class="mm">နိုင်ငံခြားသားဝန်ထမ်း</span><span class="en">Foreign Employee</span></td>
+                                <td>
+                                    @if($proposalLocal == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($proposalLocal)}} ဦး</span><span class="en">{{$proposalLocal}} people </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($totalLocalInc == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($totalLocalInc)}} ဦး</span><span class="en">{{$totalLocalInc}} people </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($totalLocal == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($totalLocal)}} ဦး</span><span class="en">{{$totalLocal}} people </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($permitList == 0)
+                                        -
+                                    @else
+                                        <span class="mm">{{ en2mm($permitList)}} ဦး</span><span class="en">{{$permitList}} people </span>
+                                    @endif
+                                </td>
                             </tr>
 
                         </tbody>
@@ -120,14 +174,14 @@
                     <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>
-                                <th>စဉ်</th>
-                                <th>ခန့်ထားမည့်<br>နိုင်ငံခြားသား<br>အမည်</th>
-                                <th>Passport<br>သက်တမ်း</th>
-                                <th>နေထိုင်ခွင့်<br>သက်တမ်း</th>
-                                <th>ပညာ<br>အရည်အချင်း</th>
-                                <th>မြန်မာနိုင်ငံသို့<br>ရောက်ရှိသည့်နေ့</th>
-                                <th>တင်ပြသည့်နေ့</th>
-                                <th></th>
+                                <th><span class="mm">စဉ်</span><span class="en">No.</span></th>
+                                <th><span class="mm">ခန့်ထားမည့်<br>နိုင်ငံခြားသား<br>အမည်</span><span class="en">Name of the foreigner <br> to be appointed</span></th>
+                                <th><span class="mm">နိုင်ငံကူးလက်မှတ်<br>သက်တမ်း</span><span class="en">Passport<br>lifespan</span></th>
+                                <th><span class="mm">နေထိုင်ခွင့်<br>သက်တမ်း</span><span class="en">Residence permit lifespan</span></th>
+                                <th><span class="mm">ပညာ<br>အရည်အချင်း</span><span class="en">Education</span></th>
+                                <th><span class="mm">မြန်မာနိုင်ငံသို့<br>ရောက်ရှိသည့်နေ့</span><span class="en">The day of arrival in Myanmar</span></th>
+                                <th><span class="mm">တင်ပြသည့်နေ့</span><span class="en">Date of submission</span></th>
+                                <th><span class="mm">လျှောက်လွှာ ဖိုင်တွဲများ</span><span class="en">Application Attachments</span></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -139,17 +193,16 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>{{ $ad->LabourName }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($ad->PassportExpireDate)->format('d-m-Y') }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($ad->StayExpireDate)->format('d-m-Y') }}</td>
+                                    <td><span class="mm">{{ formatDateMM($ad->PassportExpireDate) }}</span> <span class="en">{{ formatDateEN($ad->PassportExpireDate) }}</span></td>
+                                    <td><span class="mm">{{ formatDateMM($ad->StayExpireDate) }}</span><span class="en">{{ formatDateEN($ad->StayExpireDate) }}</span></td>
                                     <td>
                                         @foreach ($ad->education as $edu)
                                             {{ $edu->EducationBackground }}
                                         @endforeach
 
                                     </td>
-                                    <td>{{ \Carbon\Carbon::parse($ad->ArrivalDate)->format('d-m-Y') }}</td>
-                                    <td>{{ \Carbon\Carbon::parse($application_head->FirstApplyDate)->format('d-m-Y') }}
-                                    </td>
+                                    <td><span class="mm">{{ formatDateMM($ad->ArrivalDate) }}</span> <span class="en">{{ formatDateEN($ad->ArrivalDate) }}</span></td>
+                                    <td><span class="mm">{{ formatDateMM($ad->FirstApplyDate) }}</span> <span class="en">{{ formatDateEN($ad->FirstApplyDate) }}</span></td>
 
                                     {{-- htet --}}
                                     <td>
@@ -219,7 +272,7 @@
 @endsection
 
 @section('scripts')
-    <script>
+    {{-- <script>
         $(document).ready(function() {
             let totalLocalInc = {{ $totalLocalInc }};
             let totalForeignInc = {{ $totalForeignInc }};
@@ -246,5 +299,5 @@
             $('#localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }}) + ' ဦး');
             $('#localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
         });
-    </script>
+    </script> --}}
 @endsection
