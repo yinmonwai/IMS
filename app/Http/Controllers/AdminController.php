@@ -111,7 +111,6 @@ use App\Models\Position;
 use App\Models\ProductAmendHistory;
 use App\Models\ProductSaleRatioHistory;
 use App\Models\Profile;
-use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttachDescription;
 use App\Models\ProfileRemark;
 use App\Models\ProfileRemarkHistory;
@@ -499,19 +498,9 @@ class AdminController extends Controller
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         } elseif ($id == 9) {
-            if (Auth::user()->sections->isEmpty()) {
-                $profile = Profile::where('status', 1)->orderBy('created_at', 'desc')->get();
-            } else {
-                $remark = Profile::join('profile_remarks', 'profile_remarks.profile_id', '=', 'profiles.id')
-                    ->select('profiles.id')
-                    ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
-                $profile = Profile::whereNotIn('id', $remark)
-                    ->orderBy('created_at', 'desc')
-                    ->where('status', 1)->get();
-            }
-
-            return view('admin.profileList', compact('profile'));
-        // }
+            // should be report page
+            // was previously using for profiles
+            // now moved to separate method
         }
         // assign
         elseif ($id == 2) {
@@ -539,7 +528,18 @@ class AdminController extends Controller
         }
     }
 
-    public function companyProfile($id)
+    public function profiles()
+    {
+        $remark = Profile::join('profile_remarks', 'profile_remarks.profile_id', '=', 'profiles.id')
+            ->select('profiles.id')
+            ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
+        $profiles = Profile::whereNotIn('id', $remark)
+            ->orderBy('created_at', 'desc')
+            ->where('status', 1)->get();
+        return view('admin.profileList', compact('profiles'));
+    }
+
+    public function profile($id)
     {
         $companyType = CompanyType::all();
         $companyStatus = CompanyStatus::all();
@@ -575,8 +575,8 @@ class AdminController extends Controller
         $proposalLands = ProposalLand::where('profile_id', $profile->id)->get();
         $ownerTypes = OwnerType::all();
         $reinvests = AppDetailReinvestmentAmount::where('user_id', $profile->user_id)
-        ->where('applicationHead_id', null)
-        ->get();
+            ->where('applicationHead_id', null)
+            ->get();
         $reinvest = $reinvests->count();
         $machineTaxExempts = ApprovedProposalMachine::where('user_id', $profile->user_id)
             ->where('itemType_id', 1)
@@ -3697,7 +3697,8 @@ class AdminController extends Controller
 
         $country = Country::all();
         $nationality = Nationality::orderBy('NationalityName', 'asc')->get();
-        return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'investorAmend', 'profile', 'investorAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo','country','nationality'));
+
+        return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'investorAmend', 'profile', 'investorAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo', 'country', 'nationality'));
     }
 
     //amendment investor
@@ -6018,5 +6019,4 @@ class AdminController extends Controller
 
         return redirect()->route('checkLabourCase');
     }
-
 }

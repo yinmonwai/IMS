@@ -71,7 +71,7 @@ Route::get('/applyLabour', [App\Http\Controllers\LabourApplicationController::cl
 Route::post('/getKeyGenerate', [App\Http\Controllers\PaymentController::class, 'getKeyGenerate'])->name('getKeyGenerate');
 Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'apiFormShow'])->name('apiFormShow');
 
-Route::resource('profile', ProfileController::class);
+Route::resource('profile', ProfileController::class)->only(['index', 'store']);
 Route::controller(ProfileController::class)->group(function () {
     // ajax start
 
@@ -141,7 +141,6 @@ Route::controller(ProfileController::class)->group(function () {
 
     //transfer info for edit
     Route::get('viewTransferInfo', 'viewTransferInfo')->name('viewTransferInfo');
-
 
     //jointcompany
     Route::post('jointCompany', 'addjointComapany')->name('addJointCompany');
@@ -831,9 +830,11 @@ Route::get('/quarterlyReportAdmin/{id}', [App\Http\Controllers\AdminController::
 
 // show application (admin | inbox, outbox, ..)
 Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class, 'showApplication'])->name('showApplication');
-Route::get('/approved/profiles', [ProfileController::class, 'showApproved'])->name('profileApproved');
-Route::get('/approved/profiles/{id}', [ProfileController::class, 'onlyApprovedProfile'])->name('showonlyprofileApproved');
 
+Route::prefix('profiles')->name('profiles.')->group(function () {
+    Route::get('/', [AdminController::class, 'profiles'])->name('index');
+    Route::get('/{id}', [AdminController::class, 'profile'])->name('show');
+});
 
 // AdminProfile
 Route::get('/adminProfile', function () {
@@ -942,8 +943,6 @@ Route::controller(AdminController::class)->group(function () {
     // amend note sheet print
     Route::post('/printAmendNotesheet/{id}', 'printAmendNotesheet')->name('printAmendNotesheet');
 
-    //company profile show
-    Route::get('/companyProfile/{profileId}', 'companyProfile')->name('companyProfile');
     Route::post('/profileRemarkStore', 'profileRemarkStore')->name('profileRemarkStore');
     Route::get('/companyProfileApprove/{profileId}', 'companyProfileApprove')->name('companyProfileApprove');
     Route::post('/companyProfileSendback/{profileId}', 'companyProfileSendback')->name('companyProfileSendback');

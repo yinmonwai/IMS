@@ -2,15 +2,24 @@
 
 
 @section('content')
-<link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
     {{-- Tab Menu Route --}}
-    <div class="btnGroup mb-3">
-        <a href="{{ route('profileApproved') }}" class="btn btn-success me-2">Approved Profile</a>
-        <a href="" class="btn btn-warning me-2">Resubmit Profile</a>
-        <a href="" class="btn btn-danger">Reject Profile</a>
-        
-    </div>
-    <h1 class="mb-4"> Company Profile</h1>
+    <h1 class="mb-4">Company Profile</h1>
+
+    <ul class="nav nav-pills mb-2">
+        <li class="nav-item">
+            <a class="nav-link @if ( true {{-- condition --}} ) active @endif" aria-current="page" href="#">In Process</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">Approved</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">Rejected</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">Resubmitted</a>
+        </li>
+    </ul>
 
     <div>
 
@@ -24,33 +33,17 @@
                 </tr>
             </thead>
             <tbody>
-                @php $i=1; @endphp
-
-                @if (Auth::user()->sections->isEmpty())
-                    @foreach ($profile as $result)
-                        @if ($result->profile_remark->count() == 4)
-                            <tr>
-                                <th>{{ $i++ }}</th>
-                                <th>{{ $result->CompanyName }}</th>
-                                <th>{{ \Carbon\Carbon::parse($result->updated_at)->format('d-m-Y') }} </th>
-                                <th><a href="{{ route('companyProfile', $result->id) }}" class="btn btn-success">Show</a></th>
-                            </tr>
-                        @endif
-                    @endforeach
-                @else
-                    @foreach ($profile as $result)
-                        <tr>
-                            <th>{{ $i++ }}</th>
-                            <th>{{ $result->CompanyName }}</th>
-                            <th>{{ \Carbon\Carbon::parse($result->updated_at)->format('d-m-Y') }} </th>
-                            <th><a href="{{ route('companyProfile', $result->id) }}" class="btn btn-success">Show</a></th>
-                        </tr>
-                    @endforeach
-                @endif
-                {{-- inbox --}}
-
+                @foreach ($profiles as $profile)
+                    <tr>
+                        <th>{{ $loop->index + 1 }}</th>
+                        <th>{{ $profile->CompanyName }}</th>
+                        <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
+                        <th>
+                            <a href="{{ route('profiles.show', $profile->id) }}" class="btn btn-success">Show</a>
+                        </th>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>
-
 @endsection
