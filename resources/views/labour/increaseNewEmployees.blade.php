@@ -82,7 +82,8 @@
                             class="mm">ပြည်တွင်း/ပြည်ပ</span></th>
                     <th scope="col" style="width: 20%;"><span class="en">Total</span><span
                             class="mm">စုစုပေါင်း</span></th>
-                    <th scope="col"></th>
+                    <th scope="col"style="width: 20%;"><span class="en">Action</span><span
+                        class="mm">လုပ်ဆောင်ချက်</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -122,6 +123,9 @@
 
             </tbody>
         </table>
+        <div class="container">
+            <button type="button" onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
+        </div>
         <br>
         <br>
         <br>
@@ -248,12 +252,18 @@
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Add Attachment</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">
+                        <span class="en">Add Attachment</span>
+                        <span class="mm">ဖိုင်တွဲများထည့်ပါ</span>
+                    </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div>
-                        <label for="basic-url" class="form-label">Labour Increase Reason</label>
+                        <label for="basic-url" class="form-label">
+                            <span class="en">Labour Increase Reason</span>
+                            <span class="mm">အလုပ်သမားတိုးလာရခြင်းအကြောင်းအရင်း</span>
+                        </label>
                         {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
                         <div class="input-group mb-3">
                             <textarea class="form-control" placeholder="Reason " id="floatingTextarea2" style="height: 80px" name="reason"
@@ -262,23 +272,35 @@
                     </div>
 
                     <div class="mt-3">
-                        <label for="company-letter">Company Letter</label>
+                        <label for="company-letter">
+                            <span class="en">Company Letter</span>
+                            <span class="mm">ကုမ္ပဏီစာ</span>
+                        </label>
                         <input class="mt-2 form-control" id="company-letter" name="companyLetter" type="file"
                             required />
                     </div>
 
                     <div class="mt-3">
-                        <label for="bod-permit">Board of Director Resolution</label>
+                        <label for="bod-permit">
+                            <span class="en">Board of Director Resolution</span>
+                            <span class="mm">ဒါရိုက်တာဘုတ်အဖွဲ့၏ဆုံးဖြတ်ချက်</span>
+                        </label>
                         <input class="mt-2 form-control" id="bod-permit" type="file" name="BODPermit" required />
                     </div>
 
                     <div class="mt-3">
-                        <label for="bod-permit">Previous Increase Permit</label>
-                        <input class="mt-2 form-control" id="bod-permit" type="file" name="increasePermit" />
+                        <label for="bod-permit">
+                            <span class="en">Previous Increase Permit</span>
+                            <span class="mm">ယခင်ခွင့်ပြုမိန့်တိုးမြင့်မှု</span>
+                        </label>
+                        <input required class="mt-2 form-control" id="bod-permit" type="file" name="increasePermit" />
                     </div>
 
                     <div class="mt-3">
-                        <p>Any Additional Attachments ?</p>
+                        <p>
+                            <span class="en">Any Additional Attachments ?</span>
+                            <span class="mm">နောက်ထပ်ဖိုင်တွဲများရှိပါသလား။</span>
+                        </p>
                         <div>
                             <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio">
                             <label for="">Yes</label>
@@ -291,11 +313,14 @@
                     </div>
 
                     <div id="more-attach" class="mt-3 d-none">
-                        <p class="fs-5">Additional Attachments</p>
+                        <p class="fs-5">
+                            <span class="en">Additional Attachments</span>
+                            <span class="mm">နောက်ထပ် ဖိုင်တွဲများ</span>
+                        </p>
                         <div id="more-attach-append-area">
                             <div class="d-flex px-1 mt-2">
-                                <input class="form-control" type="file" name="addAttach[]">
-                                <input placeholder="description" class="form-control ms-2" type="text"
+                                <input class="form-control addattach" type="file" name="addAttach[]">
+                                <input placeholder="description" class="form-control ms-2 addattachdesc" type="text"
                                     name="descAttach[]">
                             </div>
                         </div>
@@ -321,9 +346,11 @@
 
         function showHideMoreAttach(show) {
             if (show) {
+                $('.addattachdesc,.addattach').prop('required',true);
                 moreAttach.classList.remove("d-none");
                 moreAttach.scrollIntoView();
             } else {
+                $('.addattachdesc,.addattach').prop('required',false);
                 moreAttach.classList.add("d-none");
             }
         }
@@ -331,7 +358,7 @@
         function addMoreAttachment() {
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
             <div id='more-attach-div-${i}' class="d-flex px-1 mt-2">
-                <input class="form-control" type="file" name='addAttach[]'  required >
+                <input class="form-control" type="file" name='addAttach[]' required >
                 <input placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
                 <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
             </div>`);
