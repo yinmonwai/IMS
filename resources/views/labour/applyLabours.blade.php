@@ -142,42 +142,55 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="staticBackdropLabel"><b> ကတိပြုဝန်ခံချက် </b></h5>
+                    <h5 class="modal-title" id="staticBackdropLabel">
+                        <b> 
+                            <span class="mm">ကတိပြုဝန်ခံချက်</span>
+                            <span class="en">Pledged confession</span>  
+                        </b>
+                    </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="{{ route('applyLabour.storeAllForm', $application_type) }}">
                     @csrf
                     <div class="modal-body">
-                        <h6>လျှောက်ထားသည့် နိုင်ငံခြားသားများနှင့် စပ်လျဉ်း၍ရင်းနှီးမြုပ်နှံသူမှ အောက်ပါအတိုင်း
-                            ဝန်ခံကတိပြုပါသည်။</h6>
+                        <h6><span class="mm">လျှောက်ထားသည့် နိုင်ငံခြားသားများနှင့် စပ်လျဉ်း၍ရင်းနှီးမြုပ်နှံသူမှ အောက်ပါအတိုင်း
+                            ဝန်ခံကတိပြုပါသည်။</span>
+                            <span class="en">In relation to foreign nationals applying, the investor undertakes the following.</span>
+                         </h6>
                         <div class="form-check mt-3">
                             <input class="form-check-input" type="checkbox" value="" id="name" required>
                             <label class="form-check-label" for="name">
-                                အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်းမရှိပါ။
+                                <span class="mm">အမည်မည်းစာရင်းတွင်ပါဝင်ခြင်းမရှိပါ။</span>
+                                <span class="en">Not included in the blacklist.</span> 
                             </label>
                         </div>
                         <div class="form-check  mt-3">
                             <input class="form-check-input" type="checkbox" value="" id="politics" required>
                             <label class="form-check-label" for="politics">
-                                ပါတီနိုင်ငံရေးကင်းရှင်းပါသည်။
+                                <span class="mm">ပါတီနိုင်ငံရေးကင်းရှင်းပါသည်။</span>
+                                <span class="en">Free from party politics.</span> 
+                                
                             </label>
                         </div>
                         <div class="form-check  mt-3">
                             <input class="form-check-input" type="checkbox" value="" id="myanmarLaw" required>
                             <label class="form-check-label" for="myanmarLaw">
-                                မြန်မာနိုင်ငံ၏တည်ဆဲဥပဒေများအား လေးစားလိုက်နာပါမည်။
+                                <span class="mm">မြန်မာနိုင်ငံ၏တည်ဆဲဥပဒေများအား လေးစားလိုက်နာပါမည်။</span>
+                                <span class="en">We will respect the existing laws of Myanmar.</span> 
                             </label>
                         </div>
                         <div class="form-check mt-3">
                             <input class="form-check-input" type="checkbox" value="" id="investLaaw" required>
                             <label class="form-check-label" for="investLaaw">
-                                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေပါပြဌာန်းချက်များကိုလေးစားလိုက်နာပါမည်။
+                                <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေပါပြဌာန်းချက်များကို လေးစားလိုက်နာပါမည်။</span>
+                                <span class="en">We will respect the provisions of the Myanmar Investment Law.</span> 
                             </label>
                         </div>
                         <div class="form-check mt-3">
                             <input class="form-check-input" type="checkbox" value="" id="contract" required>
                             <label class="form-check-label" for="contract">
-                                အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်ချုပ်ဆိုပြီးဖြစ်ပါသည်။
+                                <span class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်ချုပ်ဆိုပြီးဖြစ်ပါသည်။</span>
+                                <span class="en">An employment contract has been signed.</span> 
                             </label>
                         </div>
                     </div>
