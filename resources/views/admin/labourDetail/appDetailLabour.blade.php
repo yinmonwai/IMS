@@ -93,7 +93,7 @@
                         <div style="width: 95%">အောက်ပါအတိုင်း စိစစ်တင်ပြပါသည်။</div>
                     </div>
                     <div class="d-flex mt-4" style="width: 95%; margin-left: auto;">
-                        <p class="me-5">(က)</p>
+                        <p class="me-2">(က)</p>
                         <div>
                             <p>ခန့်ထားမည့် နိုင်ငံခြားသား၏ အချက်အလက်များမှာအောက်ပါအတိုင်းဖြစ်ပါသည် - </p>
                             <table class="table table-bordered table-responsive text-center w-100" id="TableHeader">
@@ -101,13 +101,13 @@
                                     <tr>
                                         <th>စဉ်</th>
                                         <th>ခန့်ထားမည့်<br>နိုင်ငံခြားသား<br>အမည်</th>
-                                        <th>Passport</th>
-                                        <th>Passport<br>သက်တမ်း ကုန်ဆုံးမည့်နေ့</th>
+                                        <th>နိုင်ငံကူးလက်မှတ်</th>
+                                        <th>နိုင်ငံကူးလက်မှတ်<br>သက်တမ်း ကုန်ဆုံးမည့်နေ့</th>
                                         <th>နေထိုင်ခွင့်<br>သက်တမ်း ကုန်ဆုံးမည့်နေ့</th>
                                         <th>ပညာအရည်အချင်း</th>
                                         <th>မြန်မာနိုင်ငံသို့<br>ရောက်ရှိသည့်နေ့</th>
                                         <th>တင်ပြသည့်နေ့</th>
-                                        <th>Attachments</th>
+                                        <th>ဖိုင်တွဲများ</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -157,7 +157,7 @@
                         </div>
                     </div>
                     <div class="d-flex mt-4" style="width: 95%; margin-left: auto;">
-                        <p class="me-5">(ခ)</p>
+                        <p class="me-2">(ခ)</p>
                         <div class="w-100">
                             <p>အဆိုပြုချက် နှင့် ခန့်ထားပြီး ပြည်တွင်း ပြည်ပ ဝန်ထမ်း စာရင်းမှာအောက်ပါအတိုင်းဖြစ်ပါသည် - </p>
                             <div>

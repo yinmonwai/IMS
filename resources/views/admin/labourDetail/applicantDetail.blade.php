@@ -88,7 +88,7 @@
             <!-- Marital Status -->
             <div class="col-md-3">
                 <label for="maritalStatus"><span class="en">Marital Status</span><span class="mm">အိမ်ထောင်
-                        ရှိ/မရှိ</span></label>
+                        <br>ရှိ/မရှိ</span></label>
                 <select name="maritalStatus" id="maritalStatus" class="form-control" disabled>
                     <option>Choose</option>
                     <option value="0" {{ $applicant->MaritalStatus == '0' ? 'selected' : '' }}>Married</option>
@@ -100,7 +100,7 @@
             <!-- Country of Passport Issue Date -->
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Country of Passport Issue</span><span
-                        class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
+                        class="mm">နိုင်ငံကူးလက်မှတ်<br>ထုတ်ပေးသည့်နိုင်ငံ</span></label>
                 <select class="form-control" name="country_id" disabled>
                     <option value="">Choose</option>
                     @foreach ($countries as $c)
@@ -111,13 +111,13 @@
             </div>
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Issue/Date</span><span
-                        class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်ရက်စွဲ</span></label>
+                        class="mm">နိုင်ငံကူးလက်မှတ်<br>ထုတ်ပေးသည့်ရက်စွဲ</span></label>
                 <input type="date" class="form-control" placeholder="Country of Passport Issue/Date" name="issueDate"
                     id="issueDate" value="{{ $applicant->PassportIssueDate }}" disabled>
             </div>
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Passport Expire Date</span><span
-                        class="mm">နိုင်ငံကူးလက်မှတ်သက်တမ်းကုန်ဆုံးမည့်နေ့ရက်</span></label>
+                        class="mm">နိုင်ငံကူးလက်မှတ်<br>သက်တမ်းကုန်ဆုံးမည့်နေ့ရက်</span></label>
                 <input type="date" class="form-control" placeholder="Password Expire Date" name="passportExpireDate"
                     id="issueDate" value="{{ $applicant->PassportExpireDate }}" disabled>
             </div>
