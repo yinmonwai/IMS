@@ -66,37 +66,38 @@ $(document).ready(function () {
         $("#dynamicForm").append(`
                  <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">
                     <div class="col-md-12 mt-3">
-                        <label for="eduBackground"><span class="en">Educational Background</span></label>
+                        <label for="eduBackground"><span class="en">Educational Background</span><span class="mm">ပညာအရည်အချင်း</span></label>
                         <input required type="text" name="eduBackground[]" class="mt-3 form-control" value="">
                     </div>
 
                      <div class="col-md-12 mt-3">
-                         <label for="institutionName">Institution Name</label>
+                         <label for="institutionName"><span class="en">Institution Name</span><span class="mm">အဖွဲ့အစည်းအမည်</span></label>
                          <input required type="text" name="institutionName[]" class="form-control">
                      </div>
 
                      <div class="row mt-4">
                         <div class="col-md-6">
-                            <label for="courseStartDate"><span class="en">Start Date</span></label>
+                            <label for="courseStartDate"><span class="en">Start Date</span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ)</span></label>
                             <input required type="date" class="mt-3 form-control" name="courseStartDate[]" id="startdate${i}">
                         </div>
 
                         <div class="col-md-6">
-                            <label for="courseEndDate"><span class="en">End Date</span></label>
-                            <input required type="date" class="mt-3 form-control" name="courseEndDate[]" id="enddate${i}">
+                            <label for="courseEndDate"><span class="en">End Date</span><span class="mm">
+                            တက်ရောက်ခဲ့သည့်ကာလ(အထိ)</span></label>
+                            <input style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" required type="date" class="mt-3 form-control" name="courseEndDate[]" id="enddate${i}">
                         </div>
 
                         <div class="col-md-4 mt-3">
-                            <label><span class="mm"></span><span class="en">Year</span></label>
+                            <label><span class="mm"></span><span class="en">Year</span><span class="mm">နှစ်</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduYear" id="year${i}">
                         </div>
 
                         <div class="col-md-4 mt-3">
-                            <label><span class="mm"></span><span class="en">Month</span></label>
+                            <label><span class="mm"></span><span class="en">Month</span><span class="mm">လ</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduMonth" id="month${i}">
                         </div>
                         <div class="col-md-4 mt-3">
-                            <label><span class="mm"></span><span class="en">Day</span></label>
+                            <label><span class="mm"></span><span class="en">Day</span><span>ရက်</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduDay" id="day${i}">
                         </div>
 
@@ -109,22 +110,23 @@ $(document).ready(function () {
 
                  </div>
              `);
-        $(`#year${i}`).val(0);
-        $(`#month${i}`).val(0);
-        $(`#day${i}`).val(0);
-        $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).change(
+        
+        $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).on('input',
             function () {
-                var year = parseInt(document.getElementById(`year${i}`).value);
-                var month = parseInt(
-                    document.getElementById(`month${i}`).value
-                );
-                var day = parseInt(document.getElementById(`day${i}`).value);
-                var noOfmonths = year * 12 + month;
-                dt = new Date(document.getElementById(`startdate${i}`).value);
-                dt.setMonth(dt.getMonth() + noOfmonths);
-                dt.setDate(dt.getDate() + day);
-                dt.setDate(dt.getDate() - 1);
-                $(`#enddate${i}`).val(dt.toISOString().split("T")[0]);
+                var year = parseInt(document.getElementById(`year${i}`).value) || 0;
+                var month = parseInt(document.getElementById(`month${i}`).value) || 0;
+                var day = parseInt(document.getElementById(`day${i}`).value) || 0;
+                if(year || month || day){
+                    var noOfmonths = year * 12 + month;
+                    dt = new Date(document.getElementById(`startdate${i}`).value);
+                    dt.setMonth(dt.getMonth() + noOfmonths);
+                    dt.setDate(dt.getDate() + day);
+                    dt.setDate(dt.getDate() - 1);
+                    $(`#enddate${i}`).val(dt.toISOString().split("T")[0]);
+                }
+                else{
+                    $(`#enddate${i}`).val("");
+                }   
             }
         );
     });
@@ -164,7 +166,7 @@ employeeForm.addEventListener("submit", (e) => {
         e.preventDefault();
         arrivalDateInputField.insertAdjacentHTML(
             "afterend",
-            "<span class='text-danger'>No more than 1 month.</span>"
+            "<span class='text-danger'>Need to be more than 1 month.</span>"
         );
         arrivalDateInputField.scrollIntoView();
         arrivalDateInputField.focus();

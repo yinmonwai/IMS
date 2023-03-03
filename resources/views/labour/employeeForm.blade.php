@@ -141,8 +141,8 @@
                         <label for="gender"><span class="en">Gender</span><span class="mm">ကျား/မ</span></label>
                         <select id="gender" class="mt-2 form-control" name="gender" id="gender">
                             <option value="">Choose</option>
-                            <option value="0" @if ($gender === '0') selected @endif>Male</option>
-                            <option value="1" @if ($gender === '1') selected @endif>Female</option>
+                            <option data-lang_en="Male" data-lang_mm="ကျား" value="0" @if ($gender === '0') selected @endif>Male</option>
+                            <option data-lang_en="Female" data-lang_mm="မ" value="1" @if ($gender === '1') selected @endif>Female</option>
                         </select>
                     </div>
                 </x-employee.employee-form-input-fields-layout>
@@ -153,7 +153,7 @@
                 <div class="col-md-6">
                     <label for="nationality"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></label>
-                    <select class="mt-2 form-control" name="nationality_id" id="nationality">
+                    <select required class="mt-2 form-control" name="nationality_id" id="nationality">
                         <option value="">Choose</option>
                         @foreach ($nationalities as $n)
                             <option value="{{ $n->id }}" @if ($n->NationalityName === $nationality) selected @endif>
@@ -197,7 +197,7 @@
 
                     <div class="col-md-6">
                         <label for="gender"><span class="en">Gender</span><span class="mm">ကျား/မ</span></label>
-                        <select id="gender" class="mt-2 form-control" name="gender" id="gender">
+                        <select required id="gender" class="mt-2 form-control" name="gender" id="gender">
                             <option value="">Choose</option>
                             <option value="0" @if ($gender === '0') selected @endif>Male</option>
                             <option value="1" @if ($gender === '1') selected @endif>Female</option>
@@ -224,22 +224,22 @@
                                 အလုပ်လုပ်ကိုင်မည့်ကာလ (မှ)
                             @endif
                         </span></label>
-                    <input type="date" @if ($isOpening) onchange="workDurationApproveDate()" @endif
+                    <input required type="date" @if ($isOpening) oninput="workDurationApproveDate()" @endif
                         class="form-control mt-2" id="workDurationFrom" name="startWorkingDate"
                         value="{{ $startWorkingDate }}">
                 </div>
                 @if ($isOpening)
                     <x-employee.employee-form-input-field labelEng="MIC Aprrove Duration (To)"
-                        labelMM="ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)" type="date" id="workDurationTo"
+                        labelMM="ကော်မရှင့်ခွင့်ပြုသည့်ကာလ (အထိ)" type="date" required id="workDurationTo"
                         name="endWorkingDate" :value="$endWorkingDate" />
                 @else
-                    <x-employee.employee-form-input-field labelEng="Work Permit Duration (To)"
-                        labelMM="အလုပ်လုပ်ကိုင်မည့်ကာလ (အထိ)" type="date" id="workDurationTo" name="endWorkingDate"
+                    <x-employee.employee-form-input-field labelEng="Work Permit Duration (To)" required
+                        labelMM="အလုပ်လုပ်ကိုင်မည့်ကာလ (အထိ)" style="background-color: var(--bs-form-control-disabled-bg); opacity:1;" readonly type="date" id="workDurationTo" name="endWorkingDate"
                         :value="$endWorkingDate" />
                 @endif
                 <div class="col-4 mt-3">
                     <label for=""><span class="mm">နှစ်</span><span class="en">Year</span></label>
-                    <input type="number" name="impyear" class="form-control" id="impYear" ">
+                    <input type="number" name="impyear" class="form-control" id="impYear" >
                 </div>
                 <div class="col-4 mt-3">
                     <label for=""><span class="mm">လ</span><span class="en">Month</span></label>
@@ -255,16 +255,16 @@
                 
                 <div class="col-md-6">
                     <label for="maritalStatus"><span class="en">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
-                    <select name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
+                    <select required name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
                         <option value="">Choose</option>
-                        <option value="0" @if ($maritalStatus === '0') selected @endif >Married</option>
-                        <option value="1" @if ($maritalStatus === '1') selected @endif >Unmarried</option>
+                        <option value="0" data-lang_mm="မရှိ" data-lang_en="Unmarried" @if ($maritalStatus === '0') selected @endif >Married</option>
+                        <option value="1" data-lang_mm="ရှိ" data-lang_en="Married" @if ($maritalStatus === '1') selected @endif >Unmarried</option>
                     </select>
                 </div>
 
                 <div class="col-md-6">
                     <label for="issueDate"><span class="en">Country of Passport Issue</span><span class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
-                    <select class="mt-2 form-control" name="country_id">
+                    <select required class="mt-2 form-control" name="country_id">
                         <option value="">Choose</option>
                           @foreach ($countries as $c)
                     <option value="{{ $c->id }}" @if ($countryID === $c->id) selected @endif>
@@ -293,9 +293,9 @@
                     <div class="col-md-6">
                         <label for="Work Duration"><span class="en">Work Duration</span><span
                                 class="mm">ခန့်ထားမည့်ကာလ</span></label>
-                        <select class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
+                        <select required class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
                             <option value="">Choose</option>
-                            <option value="၆လ" @if ('၆လ' === $stayExtensionTime) selected @endif>၆လ</option>
+                            <option value="၆လ" data-lang_en="6-months" data-lang_mm="၆လ" @if ('၆လ' === $stayExtensionTime) selected @endif>6-months</option>
                         </select>
                     </div>
                 </x-employee.employee-form-input-fields-layout>
@@ -468,7 +468,7 @@
                         <span class="mm">အလုပ်သမား၏ ပညာအရည်အချင်း</span>
                     </p>
                     <div class="mt-3">
-                        <input id="graduate" name="graduated" value="1" type="radio"
+                        <input required id="graduate" name="graduated" value="1" type="radio"
                             @if ($graduated === '1') checked @endif>
                         <label for="graduate">
                             <span class="en">Graduated</span>
@@ -744,24 +744,24 @@
 
     <script>
         $(document).ready(function() {
-            $('#impYear').val(0);
-            $('#impMonth').val(0);
-            $('#impDay').val(0);
-            $("#workDurationFrom, #impYear, #impMonth, #impDay").change(function() {
-                var year = parseInt(document.getElementById('impYear').value);
-                var month = parseInt(document.getElementById('impMonth').value);
-                var day = parseInt(document.getElementById('impDay').value);
-                // console.log(year, month, day);
-                var noOfmonths = (year * 12) + month;
-                // console.log(noOfmonths);
-                dt = new Date(document.getElementById('workDurationFrom').value);
-                console.log(dt);
-                dt.setMonth(dt.getMonth() + noOfmonths);
-                dt.setDate(dt.getDate() + day);
-                dt.setDate(dt.getDate() - 1)
-                console.log(dt);
-                $('#workDurationTo').val(dt.toISOString().split('T')[0]);
-
+            $("#workDurationFrom, #impYear, #impMonth, #impDay").on('input',function() {
+                var year = parseInt(document.getElementById('impYear').value)|| 0;
+                var month = parseInt(document.getElementById('impMonth').value) || 0;
+                var day = parseInt(document.getElementById('impDay').value) || 0;
+                if (year || month || day) {
+                     // console.log(year, month, day);
+                    var noOfmonths = (year * 12) + month;
+                    // console.log(noOfmonths);
+                    dt = new Date(document.getElementById('workDurationFrom').value);
+                    console.log(dt);
+                    dt.setMonth(dt.getMonth() + noOfmonths);
+                    dt.setDate(dt.getDate() + day);
+                    dt.setDate(dt.getDate() - 1)
+                    console.log(dt);
+                    $('#workDurationTo').val(dt.toISOString().split('T')[0]);
+                }else{
+                    $('#workDurationTo').val("");
+                }
             });
 
         });
