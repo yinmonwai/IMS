@@ -1973,4 +1973,38 @@ class HomeController extends Controller
         $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
         return view('finance.amendContractSendbackShow',compact('application_head', 'id', 'attaches'));
     }
+    public function inspectionUpdate(Request $request,$id){
+        $application_head = ApplicationHead::find($id);
+        $inspectionAttaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+
+        foreach($inspectionAttaches as $att){
+            // delete existing file
+            $file = public_path().$att->path;
+            File::delete($file);
+
+            $attach = $request->file('attach'.$att->id.'');
+            $upload_path = public_path().'/item_attach/';
+            $name = Str::random(40).'ItemAttach'.time().'.'.$attach->getClientOriginalExtension();
+            $attach->move($upload_path, $name);
+            $fileAttach = '/item_attach/'.$name;
+            $fileattachSize = number_format(File::size(public_path($fileAttach)) / 1048576, 3).' MB';
+
+            $att->update([
+                'path' => $fileAttach,
+                'FileSize' => $fileattachSize,
+                'status_id' => 1,
+            ]);
+        }
+        $times = $application_head->InvestorApplyTimes;
+         $apply_times = $times + 1;
+         // dd($gg);
+         $application_head->update([
+             'status_id' => 10,
+             'InvestorApplyTimes' => $apply_times,
+             'FinalApplyDate' => now(),
+         ]);
+         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
+         return redirect()->route('home');
+    }
 }
