@@ -153,6 +153,8 @@ use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 use Status;
 
+use function PHPUnit\Framework\isNull;
+
 class AdminController extends Controller
 {
     public function __construct()
@@ -529,7 +531,8 @@ class AdminController extends Controller
         }
     }
 
-    public function profiles($status = null) {
+    public function profiles() {
+        
         $remark = Profile::join('profile_remarks', 'profile_remarks.profile_id', '=', 'profiles.id')
         ->select('profiles.id')
         ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
@@ -537,11 +540,19 @@ class AdminController extends Controller
         ->orderBy('created_at', 'desc');
         // ->where('status', '=', 2)->get();
         // $profiles = Profile::orderBy('created_at', 'desc')->get();
-        
+     
+        $status = request('status', 'applied');
+
+
         if($status == 'approved'){
             $profiles = $profiles->where('status', 2)->paginate(20);
             // dd($profiles);
             return view('admin.profileList', compact('profiles', 'status'));
+        }elseif($status == 'inprocess'){
+            $profiles = $profiles->paginate(20);
+            // dd($profiles);
+            return view('admin.profileList', compact('profiles', 'status'));
+
         }elseif($status == 'rejected'){
             $profiles = $profiles->where('status', 1)->paginate(20);
             return view('admin.profileList', compact('profiles', 'status'));
@@ -556,7 +567,7 @@ class AdminController extends Controller
         return view('admin.profileList', compact('profiles', 'status'));
     }
 
-    public function profile($id, $status = 'inprocess', Request $request)
+    public function profile($id, Request $request)
     {
         // dd($request->status);
         $companyType = CompanyType::all();

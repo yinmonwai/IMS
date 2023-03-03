@@ -8,16 +8,19 @@
 
     <ul class="nav nav-pills mb-2">
         <li class="nav-item">
-            <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">In Process</a>
+            <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">Applied</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'approved' ) active @endif" href="{{ route('profiles.index', 'approved') }}">Approved</a>
+            <a class="nav-link  @if ( request('status') === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'rejected' ) active @endif" href="{{ route('profiles.index', 'rejected') }}">Rejected</a>
+            <a class="nav-link  @if ( request('status') === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'resubmitted' ) active @endif" href="{{ route('profiles.index', 'resubmitted') }}">Resubmitted</a>
+            <a class="nav-link  @if ( request('status') === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link  @if ( request('status') === 'resubmitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'resubmitted']) }}">Resubmitted</a>
         </li>
     </ul>
 
@@ -40,16 +43,19 @@
                         <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
                         <th>
                             @if ( request('status') === null ) 
-                                <a href="{{ route('profiles.show', ['status'=>'inprocess','id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'inprocess' ) 
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'approved' ) 
-                                <a href="{{ route('profiles.show', ['status'=> 'approved' , 'id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'rejected' ) 
-                                <a href="{{ route('profiles.show', ['status'=> 'rejected' , 'id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'resubmitted' ) 
-                                <a href="{{ route('profiles.show', ['status'=> 'resubmitted' , 'id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                         </th>
                     </tr>
