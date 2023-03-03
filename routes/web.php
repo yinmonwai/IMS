@@ -832,8 +832,8 @@ Route::get('/quarterlyReportAdmin/{id}', [App\Http\Controllers\AdminController::
 Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class, 'showApplication'])->name('showApplication');
 
 Route::prefix('profiles')->name('profiles.')->group(function () {
-    Route::get('/', [AdminController::class, 'profiles'])->name('index');
-    Route::get('/{id}', [AdminController::class, 'profile'])->name('show');
+    Route::get('/{status?}', [AdminController::class, 'profiles'])->name('index');
+    Route::get('/{status?}/{id}', [AdminController::class, 'profile'])->name('show');
 });
 
 // AdminProfile

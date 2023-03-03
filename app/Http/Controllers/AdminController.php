@@ -151,6 +151,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
+use Status;
 
 class AdminController extends Controller
 {
@@ -528,25 +529,43 @@ class AdminController extends Controller
         }
     }
 
-    public function profiles()
-    {
+    public function profiles($status = null) {
         $remark = Profile::join('profile_remarks', 'profile_remarks.profile_id', '=', 'profiles.id')
-            ->select('profiles.id')
-            ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
+        ->select('profiles.id')
+        ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
         $profiles = Profile::whereNotIn('id', $remark)
-            ->orderBy('created_at', 'desc')
-            ->where('status', 1)->get();
-        return view('admin.profileList', compact('profiles'));
+        ->orderBy('created_at', 'desc');
+        // ->where('status', '=', 2)->get();
+        // $profiles = Profile::orderBy('created_at', 'desc')->get();
+        
+        if($status == 'approved'){
+            $profiles = $profiles->where('status', 2)->paginate(20);
+            // dd($profiles);
+            return view('admin.profileList', compact('profiles', 'status'));
+        }elseif($status == 'rejected'){
+            $profiles = $profiles->where('status', 1)->paginate(20);
+            return view('admin.profileList', compact('profiles', 'status'));
+            // dd($profiles);
+        }elseif ($status == 'resubmitted') {
+            $profiles = $profiles->where('status', 0)->paginate(20);
+            return view('admin.profileList', compact('profiles', 'status'));
+            // dd($profiles);
+        }
+        $profiles = $profiles->paginate(20);
+        // dd($profiles);
+        return view('admin.profileList', compact('profiles', 'status'));
     }
 
-    public function profile($id)
+    public function profile($id, $status = 'inprocess', Request $request)
     {
+        // dd($request->status);
         $companyType = CompanyType::all();
         $companyStatus = CompanyStatus::all();
         $formOfInvest = FormOfInvestment::all();
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();
-        $profile = Profile::find($id);
+        $profile = Profile::find($request->id);
+        // dd($profile);
         $transfers = ProfitTransfer::where('user_id', $profile->user_id)->get();
         $transfer = $transfers->count();
         $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
@@ -610,15 +629,14 @@ class AdminController extends Controller
         $service_countries = $profile->service_countries->unique();
 
         //lands
-        $lands = ProposalLand::where('profile_id', '=', $id)->get();
+        $lands = ProposalLand::where('profile_id', '=', $request->id)->get();
         // dd($lands);
-        $landRents = ProposalLandLease::where('profile_id', '=', $id)->get();
-        $landAreas = ProposalLandArea::where('profile_id', '=', $id)->get();
+        $landRents = ProposalLandLease::where('profile_id', '=', $request->id)->get();
+        $landAreas = ProposalLandArea::where('profile_id', '=', $request->id)->get();
         $landTypes = LandType::all();
         $zones = BusinessZone::all();
-        $actual_products = ActualProduct::where('profile_id', $id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
-        $actual_services = ActualService::where('profile_id', $id)->with(['currency'])->get()->groupBy('export_type');
-
+        $actual_products = ActualProduct::where('profile_id', $request->id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
+        $actual_services = ActualService::where('profile_id', $request->id)->with(['currency'])->get()->groupBy('export_type');
         $machine_types = MachineType::all();
 
         View::share([

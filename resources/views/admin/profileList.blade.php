@@ -8,16 +8,16 @@
 
     <ul class="nav nav-pills mb-2">
         <li class="nav-item">
-            <a class="nav-link @if ( true {{-- condition --}} ) active @endif" aria-current="page" href="#">In Process</a>
+            <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">In Process</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">Approved</a>
+            <a class="nav-link  @if ( request('status') === 'approved' ) active @endif" href="{{ route('profiles.index', 'approved') }}">Approved</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">Rejected</a>
+            <a class="nav-link  @if ( request('status') === 'rejected' ) active @endif" href="{{ route('profiles.index', 'rejected') }}">Rejected</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#">Resubmitted</a>
+            <a class="nav-link  @if ( request('status') === 'resubmitted' ) active @endif" href="{{ route('profiles.index', 'resubmitted') }}">Resubmitted</a>
         </li>
     </ul>
 
@@ -39,11 +39,25 @@
                         <th>{{ $profile->CompanyName }}</th>
                         <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
                         <th>
-                            <a href="{{ route('profiles.show', $profile->id) }}" class="btn btn-success">Show</a>
+                            @if ( request('status') === null ) 
+                                <a href="{{ route('profiles.show', ['status'=>'inprocess','id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'approved' ) 
+                                <a href="{{ route('profiles.show', ['status'=> 'approved' , 'id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'rejected' ) 
+                                <a href="{{ route('profiles.show', ['status'=> 'rejected' , 'id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'resubmitted' ) 
+                                <a href="{{ route('profiles.show', ['status'=> 'resubmitted' , 'id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
                         </th>
                     </tr>
                 @endforeach
             </tbody>
         </table>
+        <div class="d-flex justify-content-center mt-2">
+            <p>{{ $profiles->links() }}</p>
+        </div>
     </div>
 @endsection
