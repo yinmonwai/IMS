@@ -31,14 +31,9 @@
             id="rawTotal"></span> $
     </span>
     <!-- Raw Modal -->
-    <x-yes-no-file class="mt-3" name="amend_raw_list">
+    <x-yes-no-file class="mt-3" name="updated_raw_list">
         <span class="en">Have you ever amended Raw Material List?</span>
         <span class="mm">ကုန်ကြမ်းပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
-    </x-yes-no-file>
-
-    <x-yes-no-file class="mt-3" name="updated_raw_list">
-        <span class="en">Have you ever updated Raw Material List?</span>
-        <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ကုန်ကြမ်းပစ္စည်းစာရင်းရှိပါသလား</span>
     </x-yes-no-file>
 
     <div class="row mt-2">
