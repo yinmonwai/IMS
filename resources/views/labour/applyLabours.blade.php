@@ -89,7 +89,7 @@
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></th>
                     <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
-                    <th scope="col"></th>
+                    <th scope="col" style="width: 20%;"><span class="mm">လုပ်ဆောင်ချက်</span> <span class="en">Action</span></th>
                 </tr>
             </thead>
             <tbody>
@@ -128,6 +128,9 @@
 
             </tbody>
         </table>
+        <div class="container">
+            <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
+        </div>
         <br>
         <br>
         <br>
