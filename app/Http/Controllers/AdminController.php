@@ -3854,8 +3854,10 @@ class AdminController extends Controller
                     ->orwhereNull('s.section_id');
             })->get();
 
+        $investorAmendHistory = InvestorAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
+        
         return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'profile', 'investForm', 'investFormHistory', 'attaches', 'micInfo', 'notesheet', 'adminPerson'));
+            'selectedLists', 'letter_head', 'profile', 'investForm', 'investFormHistory', 'attaches', 'micInfo', 'notesheet', 'adminPerson','investorAmendHistory'));
     }
 
      //Parent Company Amend

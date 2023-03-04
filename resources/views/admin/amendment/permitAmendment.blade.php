@@ -127,13 +127,41 @@
 
                 <div class="row mt-3">
 
-                    @include('amendments.investorAmendmentTable',[
-                        'header'=>"မူလ"
-                    ])
-                    @include('amendments.investorAmendmentTable',[
-                        'header'=>"ယခု ပြင်ဆင်ချက်"
-                    ])
+                    @if($isInvestor)
 
+                        @include('amendments.investorAmendmentTable',[
+                            'header'=>"မူလ"
+                        ])
+                        @include('amendments.investorAmendmentTable',[
+                            'header'=>"ယခု ပြင်ဆင်ချက်"
+                        ])
+                    @elseif ($isCompany)
+                        <table class="container table table-bordered text-center">
+                            <tr>
+                                <th>
+                                    <span class="mm">ခေါင်းစဥ်</span>
+                                    <span class="en">Title</span>
+                                </th>
+                                <th>
+                                    <span class="mm">မူလ</span>
+                                    <span class="en">Original</span>
+                                </th>
+                                <th>
+                                    <span class="mm">ယခု ပြင်ဆင်ချက်</span>
+                                    <span class="en">Amendment</span>
+                                </th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="mm">ကုမ္ပဏီအမည်</span>
+                                    <span class="en">Company Name</span>
+                                </td>
+                                <td>{{ $companyAmendHistory->CompanyName }}</td>
+                                <td>{{ $companyAmend->CompanyName }}</td>
+                            </tr>
+                        </table>
+                    @endif
+                    
                     @if ($increaseInvPeriod)
                         <table class="table table-bordered table-responsive text-center mt-5">
                             <thead>
@@ -979,7 +1007,7 @@
                     </div>
                 </div>
                 <div class="mx-2 my-3">
-                    <h4>Attachments</h4>
+                    <h4>ဖိုင်တွဲများ</h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
