@@ -54,12 +54,12 @@
                     <div class="col-md-6">
                         <label for=""><span class="mm">ပြည်တွင်းရောင်းချမှုအချိုး</span><span class="en">
                                 Domestic market sales / Total sales (%) </span></label>
-                        <input type="text" class="form-control mt-2" value="{{ $profile->local_sale_ratio }}%" readonly>
+                        <input type="text" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="form-control mt-2" value="{{ $profile->local_sale_ratio }}%" readonly>
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">ပြည်ပရောင်းချမှုအချိုး</span><span class="en"> Export
                                 market sales / Total sales (%) </span></label>
-                        <input type="text" class="form-control mt-2" value="{{ $profile->foreign_sale_ratio }}%"
+                        <input type="text"  style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="form-control mt-2" value="{{ $profile->foreign_sale_ratio }}%"
                             readonly>
                     </div>
                 </div>
