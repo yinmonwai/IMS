@@ -148,6 +148,14 @@ class HomeController extends Controller
 
         return view('home', compact('application_heads', 'section', 'applicationType'));
     }
+    public function commercialDateRpLetter($id){
+        $application_head = ApplicationHead::find($id);
+        $micInfo = MICInformation::first();
+        $commercialDate = AppDetailCommercialDate::where('applicationHead_id', $id)->first();
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        return view('inspection.commercialDateRpLetter',compact('micInfo','letter_head','application_head','commercialDate'));
+    }
 
     public function commercialDateSendbackShow($id){
         $application_head = ApplicationHead::find($id);
