@@ -56,7 +56,10 @@
             <input type="hidden" name="head_id" value="{{ $id }}">
 
             <div class="my-5 tabcontent">
-                <label class="my-2 text-danger">Files to be modified</label>
+                <label class="my-2 text-danger">
+                    <span class="mm">ပြင်ဆင်ရမည့်ဖိုင်များ</span>
+                    <span class="en">Files to be modified</span>
+                </label>
                 @foreach ($attaches as $attach)
                     <div class="row mb-2 border-bottom p-2">
                         <div class="col">

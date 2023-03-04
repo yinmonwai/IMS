@@ -206,7 +206,9 @@
 
 
                 <div class="mx-2">
-                    <h4>Attachments</h4>
+                    <h4>
+                        ဖိုင်တွဲများ
+                    </h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
