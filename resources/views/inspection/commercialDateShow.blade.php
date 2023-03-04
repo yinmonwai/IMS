@@ -26,17 +26,29 @@
     <div class="container">
         <div class="tabcontent mt-5">
             <div class="row bg-light p-2 m-2">
-                <p>Commercial Date - {{ $commercialDate->CommercialDate }}</p>
-                <p>Reason - {{ $commercialDate->Reason }}</p>
+                <p>
+                    <span class="mm">ကုန်သွယ်လုပ်ငန်းခွန်နေ့စွဲ - {{ $commercialDate->CommercialDate }}</span>
+                    <span class="en">Commercial Date - {{ $commercialDate->CommercialDate }}</span>
+                </p>
+                <p>
+                    <span class="en">Reason - {{ $commercialDate->Reason }}</span>
+                    <span class="mm">အကြောင်းပြချက် - {{ $commercialDate->Reason }} </span>
+                </p>
             </div>
 
             <br>
             <div class="mx-2">
-                <h4 class="mb-4">Attachments</h4>
+                <h4 class="mb-4">
+                    <span class="mm">ဖိုင်တွဲများ</span>
+                    <span class="en">Attachments</span>
+                </h4>
                 @foreach ($attaches as $attach)
                     <div class="row">
                         <div class="col">
-                            <p>{{ $attach->attach_description->name }}</p>
+                            <p>
+                                <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                <span class="en">{{ $attach->attach_description->name }}</span>
+                            </p>
                         </div>
                         <div class="col">
                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
