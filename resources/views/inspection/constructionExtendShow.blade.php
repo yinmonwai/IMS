@@ -361,34 +361,43 @@
 
                 <div class="col-md-2">
                     <p>
-                        ရက်စွဲ : <span id="date1"></span>
+                       <span class="mm">ရက်စွဲ : {{formatDateMM(now())}}</span>
+                       <span class="en">Date : {{formatDateEN(now())}}</span>
                     </p>
                 </div>
 
                 <input type="text" hidden id="date_sourceID"
                     value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
-                <script>
+                {{-- <script>
                     $(document).ready(function() {
                         var dd = document.getElementById("date_sourceID").value;
                         document.getElementById("date1").innerHTML = uniConvert(dd);
                     });
-                </script>
+                </script> --}}
             </div>
 
             <div class="row mt-3">
                 <div class="col-md-2">
-                    <p>အကြောင်းအရာ ။</p>
+                    <p>
+                        <span class="mm">အကြောင်းအရာ ။</span>
+                        <span class="en">Content -</span>
+                    </p>
                 </div>
                 <div class="col-md-10">
                     <span style="line-height:200%;">
-                        <strong>{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }} </strong>
+                        <strong>
+                            <span class="mm">{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }} </strong></span>
+                            <span class="en">{{ $application_head->profile->CompanyName }}'s Application for Extension of Construction Period </strong></span>
                     </span>
                 </div>
             </div>
             <br>
             <div class="row">
                 <div class="col-md-12">
-                    <label>ပြင်ဆင်သည့်အကြောင်းအရာ</label>
+                    <label>
+                        <span class="mm">ပြင်ဆင်သည့်အကြောင်းအရာ</span>
+                        <span class="en">Modified Content</span>
+                    </label>
                 </div>
 
             </div>
@@ -396,116 +405,115 @@
                 <table class="table table-bordered table-responsive text-center" id="TableHeader">
                     <thead>
                         <tr>
-                            <th></th>
-                            <th>တည်ဆောက်ရေးကာလ</th>
-                            <th>တည်ဆောက်ရေးကာလသက်တမ်း</th>
+                            <th>
+                                <span class="mm">အကြောင်းအရာ</span>
+                                <span class="en">Information</span>
+                            </th>
+                            <th>
+                                <span class="mm">တည်ဆောက်ရေးကာလ</span>
+                                <span class="en">Construction Date</span>
+                            </th>
+                            <th>
+                                <span class="mm">တည်ဆောက်ရေးကာလသက်တမ်း</span>
+                                <span class="en">Construction Period</span>
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($application_head->construction_extend_history as $result)
                             @if ($result->ApplyTimes == 0)
                                 <tr>
-                                    <td>မူလ</td>
-                                    <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}</td>
-                                    @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
-                                            {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ </td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td> {{ $result->ConstructionMonth }}လ {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် </td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionMonth }}လ </td>
-                                    @endif
+                                    <td>
+                                        <span class="mm">မူလ</span>
+                                        <span class="en">As Per Proposal</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">( {{ formatDateMM($result->construction_date_from) }} ) မှ ( {{ formatDateMM($result->construction_date_to) }} ) ထိ</span>
+                                        <span class="en">From ( {{ formatDateEN($result->construction_date_from) }} ) To ( {{ formatDateEN($result->construction_date_to) }} )</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                        <span class="en">{{formatPeriodEN($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                    </td>
                                 </tr>
                             @endif
                             @if ($result->ApplyTimes == 1)
                                 <tr>
-                                    <td>ပထမအကြိမ်</td>
-                                    <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}</td>
-                                    @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
-                                            {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ </td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td> {{ $result->ConstructionMonth }}လ {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် </td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionMonth }}လ </td>
-                                    @endif
+                                    <td>
+                                        <span class="mm">ပထမအကြိမ်</span>
+                                        <span class="en">First Time Extenstion</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">( {{ formatDateMM($result->construction_date_from) }} ) မှ ( {{ formatDateMM($result->construction_date_to) }} ) ထိ</span>
+                                        <span class="en">From ( {{ formatDateEN($result->construction_date_from) }} ) To ( {{ formatDateEN($result->construction_date_to) }} )</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                        <span class="en">{{formatPeriodEN($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                    </td>
                                 </tr>
                             @endif
                             @if ($result->ApplyTimes == 2)
                                 <tr>
-                                    <td>ဒုတိယအကြိမ်</td>
-                                    <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}</td>
-                                    @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
-                                            {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ </td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td> {{ $result->ConstructionMonth }}လ {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် </td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionMonth }}လ </td>
-                                    @endif
+                                    <td>
+                                        <span class="mm">ဒုတိယအကြိမ်</span>
+                                        <span class="en">Second Times Extenstion</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">( {{ formatDateMM($result->construction_date_from) }} ) မှ ( {{ formatDateMM($result->construction_date_to) }} ) ထိ</span>
+                                        <span class="en">From ( {{ formatDateEN($result->construction_date_from) }} ) To ( {{ formatDateEN($result->construction_date_to) }} )</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                        <span class="en">{{formatPeriodEN($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                    </td>
                                 </tr>
                             @endif
                             @if ($result->ApplyTimes == 3)
                                 <tr>
-                                    <td>ထပ်တိုး</td>
-                                    <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}</td>
-                                    @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
-                                            {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ </td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay != null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                        <td> {{ $result->ConstructionMonth }}လ {{ $result->ConstructionDay }}ရက်</td>
-                                    @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionYear }}နှစ် </td>
-                                    @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                        <td>{{ $result->ConstructionMonth }}လ </td>
-                                    @endif
+                                    <td>
+                                        <span class="mm">ထပ်တိုး</span>
+                                        <span class="en">Another Extension</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">( {{ formatDateMM($result->construction_date_from) }} ) မှ ( {{ formatDateMM($result->construction_date_to) }} ) ထိ</span>
+                                        <span class="en">From ( {{ formatDateEN($result->construction_date_from) }} ) To ( {{ formatDateEN($result->construction_date_to) }} )</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                        <span class="en">{{formatPeriodEN($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
+                                    </td>
                                 </tr>
                             @endif
                         @endforeach
                         <tr>
-                            <td>ယခု</td>
-                            <td>{{ $constructionPeriod->construction_date_from }} -
-                                {{ $constructionPeriod->construction_date_to }}</td>
-                            @if ($constructionPeriod->ConstructionYear != null && $constructionPeriod->ConstructionMonth != null)
-                                <td>{{ $constructionPeriod->ConstructionYear }}နှစ်
-                                    {{ $constructionPeriod->ConstructionMonth }}လ</td>
-                            @elseif($constructionPeriod->ConstructionYear == null)
-                                <td>{{ $constructionPeriod->ConstructionMonth }}လ</td>
-                            @elseif($constructionPeriod->ConstructionMonth == null)
-                                <td>{{ $constructionPeriod->ConstructionYear }}နှစ်</td>
-                            @endif
+                            <td>
+                                <span class="mm">ယခု</span>
+                                <span class="en">Now</span>
+                            </td>
+                            <td>
+                                <span class="mm">( {{ formatDateMM($constructionPeriod->construction_date_from) }} ) မှ ( {{ formatDateMM($constructionPeriod->construction_date_to) }} ) ထိ</span>
+                                <span class="en">From ( {{ formatDateEN($constructionPeriod->construction_date_from) }} ) To ( {{ formatDateEN($constructionPeriod->construction_date_to) }} )</span>
+                            </td>
+                            <td>
+                                <span class="mm">{{formatPeriodMM($constructionPeriod->ConstructionYear,$constructionPeriod->ConstructionMonth,$constructionPeriod->ConstructionDay)}}</span>
+                                <span class="en">{{formatPeriodEN($constructionPeriod->ConstructionYear,$constructionPeriod->ConstructionMonth,$constructionPeriod->ConstructionDay)}}</span>
+                            </td>
                         </tr>
-
                     </tbody>
                     <table>
                         <div class="mx-2">
-                            <h4 class="mb-4">Attachments</h4>
+                            <h4 class="mb-4">
+                                <span class="en">Attachments</span>
+                                <span class="mm">ဖိုင်တွဲများ</span>
+                            </h4>
                             @foreach ($attaches as $attach)
                                 <div class="row">
                                     <div class="col">
-                                        <p>{{ $attach->attach_description->name }}</p>
+                                        <p>
+                                            <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                            <span class="en">{{ $attach->attach_description->name }}</span>
+                                        </p>
                                     </div>
                                     <div class="col">
                                         <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -513,6 +521,9 @@
                                 </div>
                                 <hr class="text-center" style="max-width: 95%;">
                             @endforeach
+                        </div>
+                        <div class="container">
+                            <button type="button" class="btn btn-outline-danger" onclick="history.back();" >Cancel</button>
                         </div>
             </div>
         </div>
