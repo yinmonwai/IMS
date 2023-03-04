@@ -516,12 +516,12 @@
                                         <div class="row">
                                             <div class="col-md-6">
                                                 <label for="">Commercial Date</label>
-                                                <input type="date" class="form-control mt-1"
+                                                <input required type="date" class="form-control mt-1"
                                                     value="{{ $commercialDate->CommercialDate }}" name="commercialDate">
                                             </div>
                                             <div class="col-md-6">
                                                 <label>ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ကာလ</label>
-                                                <select name="taxExemptedTerm" class="form-control">
+                                                <select required name="taxExemptedTerm" class="form-control">
                                                     <option value="">Select</option>
                                                     <option value="၃ နှစ်">၃ နှစ်</option>
                                                     <option value="၅ နှစ်">၅ နှစ်</option>
@@ -534,11 +534,11 @@
                                             <div class="col-md-6">
                                                 <label for=""> ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိမည့်
                                                     နောက်ဆုံးရက်စွဲ</label>
-                                                <input type="date" class="form-control mt-1" name="taxExemptedDate">
+                                                <input required type="date" class="form-control mt-1" name="taxExemptedDate">
                                             </div>
                                             <div class="col-md-6 mt-2">
                                                 <label>ဥပဒေပုဒ်မ (စီးပွားဖြစ်စတင်သည့်နေ့အတွက်)</label>
-                                                <select name="law" class="form-control">
+                                                <select required name="law" class="form-control">
                                                     <option value="">Select</option>
                                                     <option value="၁၄၆(က)">၁၄၆(က)</option>
                                                     <option value="၁၄၆(ခ)">၁၄၆(ခ)</option>
@@ -550,7 +550,7 @@
                                         <div class="row my-2">
                                             <div class="col-md-6 mt-2">
                                                 <label>ဥပဒေပုဒ်မ (ဝင်ငွေခွန်ကင်းလွတ်ခွင့်အတွက်)</label>
-                                                <select name="taxExemptedlaw" class="form-control">
+                                                <select required name="taxExemptedlaw" class="form-control">
                                                     <option value="">Select</option>
                                                     <option value="၇၅(က)">၇၅(က)</option>
                                                     <option value="၂၂၄">၂၂၄</option>
