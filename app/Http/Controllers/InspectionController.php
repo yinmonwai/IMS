@@ -251,6 +251,7 @@ class InspectionController extends Controller
             'user_id' => Auth::user()->id,
             'CommercialDate' => $request->commercialDate,
             'Reason' => $request->reason,
+            'TaxExemptedTerm' => '',
         ]);
 
         $att1 = null;
