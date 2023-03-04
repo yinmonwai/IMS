@@ -75,7 +75,10 @@
         <form action="{{ route('submitCommercialDate') }}" enctype="multipart/form-data" method="POST">
             @csrf
             <div class="my-5 tabcontent">
-                <h4>Commercial Date Form</h4>
+                <h4>
+                    <span class="en">Commercial Date Form</span>
+                    <span class="mm">ကုန်သွယ်လုပ်ငန်းခွန်ရက်စွဲပုံစံ</span>
+                </h4>
                 <hr>
                 <div class="row">
                     <div class="col-md-6">
