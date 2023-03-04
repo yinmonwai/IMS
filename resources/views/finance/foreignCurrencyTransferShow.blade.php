@@ -79,8 +79,11 @@
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
-                            <strong>{{ $application_head->profile->CompanyName }} မှ
-                                {{ $application_head->subject }}</strong>
+                            <strong>
+                                <span class="mm">{{ $application_head->profile->CompanyName }} မှ
+                                    {{ $application_head->subject }}</span>
+                                <span class="en">In the case of {{ $application_head->profile->CompanyName }}'s motion to authorize the transfer of funds</span>
+                            </strong>
                         </span>
                     </div>
                 </div>
