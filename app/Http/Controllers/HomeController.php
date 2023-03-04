@@ -47,6 +47,7 @@ use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppDetailAmendContract;
 use App\Models\ConstructionPeriodRenewHistory;
 use App\Models\ConstructionPeriodRenew;
+use App\Models\AppDetailStopEnterprise;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1851,6 +1852,16 @@ class HomeController extends Controller
         $invoices = Invoice::where('applicationHead_id', $id)->get();
 
         return view('import.returnItemShow', compact('machines', 'item_attaches', 'item_data', 'id', 'invoices'));
+    }
+
+    public function temporaryStopRpLetter($id){
+        $micInfo = MICInformation::first();
+        $application_head = ApplicationHead::find($id);
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        $stopPeriod = AppDetailStopEnterprise::where('applicationHead_id', $id)->first();
+        $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
+        return view('inspection.temporaryStopRpLetter', compact('micInfo','letter_head','application_head','stopPeriod','receiver'));
     }
 
     public function temporaryStopSendbackShow($id){

@@ -231,6 +231,7 @@
             </div>
             <a href="{{ route('printTemporaryStopEnterprise', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
+            <button class="btn btn-outline-danger" onclick="history.back();" type="button">Cancel</button>
         </div>
         <br><br><br>
     </div>
