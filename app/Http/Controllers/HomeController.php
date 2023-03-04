@@ -149,6 +149,12 @@ class HomeController extends Controller
         return view('home', compact('application_heads', 'section', 'applicationType'));
     }
 
+    public function commercialDateSendbackShow($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        return view('inspection.commercialDateSendbackShow', compact('application_head','id','attaches'));
+    }
+
     //loanApprovalShow
     public function loanApprovalShow($id){
         $application_head = ApplicationHead::find($id);
