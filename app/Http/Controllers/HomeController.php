@@ -42,6 +42,7 @@ use App\Models\BudgetInformation;
 use App\Models\FundRepatriationInformation;
 use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
+use App\Models\AppDetailCommercialDate;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppDetailAmendContract;
 use App\Models\ConstructionPeriodRenewHistory;
@@ -162,7 +163,11 @@ class HomeController extends Controller
         $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
         return view('inspection.commercialDateSendbackShow', compact('application_head','id','attaches'));
     }
-
+    public function commercialDateShow($id){
+        $commercialDate = AppDetailCommercialDate::where('applicationHead_id', $id)->first();
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->get();
+        return view('inspection.commercialDateShow', compact('commercialDate','attaches'));
+    }
     //loanApprovalShow
     public function loanApprovalShow($id){
         $application_head = ApplicationHead::find($id);

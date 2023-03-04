@@ -45,6 +45,9 @@
                     <hr class="text-center" style="max-width: 95%;">
                 @endforeach
             </div>
+            <div class="container">
+                <button type="button" onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
+            </div>
         </div>
         <br><br>
     @endsection
