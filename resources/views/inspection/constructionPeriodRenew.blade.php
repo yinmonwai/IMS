@@ -76,13 +76,13 @@
                     <div class="col-md-4">
                         <label for=""><span class="en"> Construction Period (In Month) </span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်း (လ)</span></label>
-                        <input type="number" class="form-control mt-1" value="{{ $constructionPeriod->ConstructionDay }}"
+                        <input type="number" class="form-control mt-1" value="{{ $constructionPeriod->ConstructionMonth }}"
                             disabled>
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">Construction Period (In Day) </span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်း(ရက်)</span></label>
-                        <input type="number" class="form-control mt-1" value="{{ $constructionPeriod->ConstructionMonth }}"
+                        <input type="number" class="form-control mt-1" value="{{ $constructionPeriod->ConstructionDay }}"
                             disabled>
                     </div>
                 </div>
@@ -108,17 +108,17 @@
                     <div class="col-md-4">
                         <label for=""> <span class="en">New Construction Period (In Year)</span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (နှစ်)</span></label>
-                        <input disabled type="number" class="form-control mt-1" name="constructYear" id="year" readonly>
+                        <input style="background-color:var(--bs-form-control-disabled-bg); opacity: 1" readonly type="number" class="form-control mt-1" name="constructYear" id="year" readonly>
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">New Construction Period (In Month) </span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (လ)</span></label>
-                        <input disabled type="number" class="form-control mt-1" name="constructMonth" id="month" readonly>
+                        <input style="background-color:var(--bs-form-control-disabled-bg); opacity: 1" readonly type="number" class="form-control mt-1" name="constructMonth" id="month" readonly>
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">New Construction Period (In Day) </span><span
                                 class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (ရက်)</span></label>
-                        <input disabled type="number" class="form-control mt-1" name="constructDay" id="day" readonly>
+                        <input style="background-color:var(--bs-form-control-disabled-bg); opacity: 1" readonly type="number" class="form-control mt-1" name="constructDay" id="day" readonly>
                     </div>
                 </div>
 

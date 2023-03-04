@@ -379,8 +379,8 @@ class InspectionController extends Controller
             'construction_date_from' => $constructionPeriod->construction_date_from,
             'construction_date_to' => $constructionPeriod->construction_date_to,
             'ConstructionYear' => $constructionPeriod->ConstructionYear,
-            'ConstructionMonth' => $constructionPeriod->ConstructionDay,
-            'ConstructionDay' => $constructionPeriod->ConstructionMonth,
+            'ConstructionMonth' => $constructionPeriod->ConstructionMonth,
+            'ConstructionDay' => $constructionPeriod->ConstructionDay,
             'applicationHead_id' => $application_head->id,
             'profile_id' => $profile->id,
         ]);

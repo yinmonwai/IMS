@@ -59,27 +59,33 @@
 
                     <div class="col-md-2">
                         <p>
-                            ရက်စွဲ : <span id="date1"></span>
+                            <span class="en">Date : {{formatDateEN(now())}}</span>
+                            <span class="mm">ရက်စွဲ : {{formatDateMM(now())}}</span>
                         </p>
                     </div>
 
                     <input type="text" hidden id="date_sourceID"
                         value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
-                    <script>
+                    {{-- <script>
                         $(document).ready(function() {
                             var dd = document.getElementById("date_sourceID").value;
                             document.getElementById("date1").innerHTML = uniConvert(dd);
                         });
-                    </script>
+                    </script> --}}
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-md-2">
-                        <p>အကြောင်းအရာ ။</p>
+                        <p>
+                            <span class="mm">အကြောင်းအရာ ။</span>
+                            <span class="en">Content -</span>
+                        </p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
-                            <strong>{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }}
+                            <strong>
+                                <span class="mm">{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }}</span>
+                                <span class="en">{{ $application_head->profile->CompanyName }}'s issue of submitting a request to reset the construction period start date</span>
                             </strong>
                         </span>
                     </div>
@@ -87,7 +93,10 @@
                 <br>
                 <div class="row">
                     <div class="col-md-12">
-                        <label>ပြင်ဆင်သည့်အကြောင်းအရာ</label>
+                        <label>
+                            <span class="en">Modified content</span>
+                            <span class="mm">ပြင်ဆင်သည့်အကြောင်းအရာ</span>
+                        </label>
                     </div>
 
                 </div>
@@ -96,21 +105,44 @@
                         <thead>
                             <tr>
                                 <th></th>
-                                <th>ယခု</th>
-                                <th>ပြင်ဆင်ချက်</th>
+                                <th>
+                                    <span class="mm">ယခင်</span>
+                                    <span class="en">Before</span>
+                                </th>
+                                <th>
+                                    <span class="mm">ပြင်ဆင်ချက်</span>
+                                    <span class="en">Amendment</span>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>တည်ဆောက်ရေးကာလ</td>
-                                <td>{{ $constructionPeriodHistory->construction_date_from }} -
-                                    {{ $constructionPeriodHistory->construction_date_to }}</td>
-                                <td>{{ $constructionPeriod->construction_date_from }} -
-                                    {{ $constructionPeriod->construction_date_to }}</td>
+                                <td>
+                                    <span class="mm">တည်ဆောက်ရေးကာလ</span>
+                                    <span class="en">Construction Date</span>
+                                </td>
+                                <td>
+                                    <span class="mm">( {{ formatDateMM($constructionPeriodHistory->construction_date_from) }} )  မှ  ( {{ formatDateMM($constructionPeriodHistory->construction_date_to) }} ) အထိ</span>
+                                    <span class="en">From   ( {{ formatDateEN($constructionPeriodHistory->construction_date_from) }} )  To  ( {{ formatDateEN($constructionPeriodHistory->construction_date_to) }} )</span>
+                                </td>
+                                <td>
+                                    <span class="mm">( {{ formatDateMM($constructionPeriod->construction_date_from) }} )  မှ  ( {{ formatDateMM($constructionPeriod->construction_date_to) }} ) အထိ</span>
+                                    <span class="en">From   ( {{ formatDateEN($constructionPeriod->construction_date_from) }} )  To  ( {{ formatDateEN($constructionPeriod->construction_date_to) }} )</span>
+                                </td>
                             </tr>
                             <tr>
-                                <td>တည်ဆောက်ရေးကာလသက်တမ်း</td>
-                                @if ($constructionPeriodHistory->ConstructionYear != null &&
+                                <td>
+                                    <span class="mm">တည်ဆောက်ရေးကာလသက်တမ်း</span>
+                                    <span class="en">Construction Period</span>
+                                <td>
+                                    <span class="mm">{{formatPeriodMM($constructionPeriodHistory->ConstructionYear,$constructionPeriodHistory->ConstructionMonth, $constructionPeriodHistory->ConstructionDay)}}</span>
+                                    <span class="en">{{formatPeriodEN($constructionPeriodHistory->ConstructionYear,$constructionPeriodHistory->ConstructionMonth, $constructionPeriodHistory->ConstructionDay)}}</span>
+                                </td>
+                                <td>
+                                    <span class="mm">{{formatPeriodMM($constructionPeriod->ConstructionYear,$constructionPeriod->ConstructionMonth, $constructionPeriod->ConstructionDay)}}</span>
+                                    <span class="en">{{formatPeriodEN($constructionPeriod->ConstructionYear,$constructionPeriod->ConstructionMonth, $constructionPeriod->ConstructionDay)}}</span>
+                                </td>
+                                {{-- @if ($constructionPeriodHistory->ConstructionYear != null &&
                                     $constructionPeriodHistory->ConstructionMonth != null &&
                                     $constructionPeriodHistory->ConstructionDay != null)
                                     <td>{{ $constructionPeriodHistory->ConstructionYear }}နှစ်
@@ -169,17 +201,23 @@
                                     $constructionPeriod->ConstructionMonth != null &&
                                     $constructionPeriod->ConstructionDay == null)
                                     <td>{{ $constructionPeriod->ConstructionMonth }}လ </td>
-                                @endif
+                                @endif --}}
 
                             </tr>
                         </tbody>
                         <table>
                             <div class="mx-2">
-                                <h4 class="mb-4">Attachments</h4>
+                                <h4 class="mb-4">
+                                    <span class="mm">ဖိုင်တွဲများ</span>
+                                    <span class="en">Attachments</span>
+                                </h4>
                                 @foreach ($attaches as $attach)
                                     <div class="row">
                                         <div class="col">
-                                            <p>{{ $attach->attach_description->name }}</p>
+                                            <p>
+                                                <span class="en">{{ $attach->attach_description->name }}</span>
+                                                <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                            </p>
                                         </div>
                                         <div class="col">
                                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -194,6 +232,9 @@
                                         href="{{ route('amendment.payment', $application_head->id) }}"class="btn btn-success">Make
                                         A Payment</a>
                                 @endif
+                            </div>
+                            <div class="container">
+                                <button type="button" onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
                             </div>
                 </div>
             </div>

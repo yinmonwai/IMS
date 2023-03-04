@@ -44,6 +44,8 @@ use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppDetailAmendContract;
+use App\Models\ConstructionPeriodRenewHistory;
+use App\Models\ConstructionPeriodRenew;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -194,7 +196,14 @@ class HomeController extends Controller
 
         return view('labourDetail.labourReplyLetter', compact('application_details', 'application_head', 'letter_head', 'micInfo'));
     }
-
+    public function constructionPeriodRenewShow($id){
+        $application_head = ApplicationHead::find($id);
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $constructionPeriodHistory = ConstructionPeriodRenewHistory::where('applicationHead_id', $id)->first();
+        $constructionPeriod = ConstructionPeriodRenew::where('applicationHead_id', $id)->first();
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->get();
+        return view('inspection.constructionPeriodRenewShow', compact('application_head','constructionPeriodHistory','constructionPeriod','attaches'));
+    }
     // labour detail show (inprocess)
     public function labourShow($id)
     {
@@ -1824,7 +1833,7 @@ class HomeController extends Controller
 
         return view('import.returnItemShow', compact('machines', 'item_attaches', 'item_data', 'id', 'invoices'));
     }
-    
+
     public function temporaryStopSendbackShow($id){
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();

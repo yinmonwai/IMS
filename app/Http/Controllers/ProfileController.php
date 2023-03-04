@@ -2219,7 +2219,7 @@ class ProfileController extends Controller
 
     public function fetchConstructionInfo()
     {
-        $constructionPeriod = ConstructionPeriodInformation::where('user_id', Auth::user()->id)->orderBy('ApplyTimes', 'asc')->get();
+        $constructionPeriod = ConstructionPeriodInformation::where('user_id', Auth::user()->id)->orderBy('ApplyTimes')->orderBy('construction_date_to')->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 
         return response()->json([
