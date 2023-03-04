@@ -48,7 +48,9 @@
             enctype="multipart/form-data">
             @csrf
             <div class="mb-5 tabcontent">
-                <h4>Construction Period Extension</h4>
+                <h4>
+                    <span class="mm">တည်ဆောက်ရေးကာလတိုးမြှင့်ခြင်း</span>
+                    <span class="en">Construction Period Extension</span></h4>
                 <hr>
                 <h5></h5>
                 <label><b> <span class="mm">ယခင်တည်ဆောက်ရေးကာလအချက်အလက်</span> <span class="en">Previous
@@ -95,7 +97,7 @@
                                                 <span class="en">Another Extension</span>
                                             </td>
                                         @endif
-                                        <td><span class="en">from</span> {{ $result->construction_date_from }} <span class="mm">မှ</span> <span class="en">to</span>  {{ $result->construction_date_to }} <span class="mm">ထိ</span>  
+                                        <td><span class="en">from</span> {{ $result->construction_date_from }} <span class="mm">မှ</span> <span class="en">to</span>  {{ $result->construction_date_to }} <span class="mm">ထိ</span>
                                         </td>
                                         <td>
                                             <span class="mm">{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
@@ -127,17 +129,17 @@
                     <div class="col-md-4">
                         <label for=""> <span class="en">Extend Construction Period (In Year)</span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (နှစ်)</span></label>
-                        <input disabled type="number" id="year" class="form-control mt-1" name="constructYear">
+                        <input readonly style="background-color: var(--bs-form-control-disabled-bg); opacity:1;" type="number" id="year" class="form-control mt-1" name="constructYear">
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">Extend Construction Period (In Month) </span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (လ)</span></label>
-                        <input disabled type="number" id="month" class="form-control mt-1" name="constructMonth">
+                        <input readonly style="background-color: var(--bs-form-control-disabled-bg); opacity:1;" type="number" id="month" class="form-control mt-1" name="constructMonth">
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">Extend Construction Period (In Day) </span><span
                                 class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုး (ရက်)</span></label>
-                        <input disabled type="number" id="day" class="form-control mt-1" name="constructDay">
+                        <input readonly style="background-color: var(--bs-form-control-disabled-bg); opacity:1;" type="number" id="day" class="form-control mt-1" name="constructDay">
                     </div>
                 </div>
                 <div class="row mt-2">
