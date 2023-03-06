@@ -39,34 +39,34 @@
             @csrf
             <p class="text-danger"> *
                 <span class="mm">ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
-                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။</span> 
-                <span class="en">If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry</span> 
+                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။</span>
+                <span class="en">If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry</span>
             </p>
 
             <p>
                 <span class="mm">ခွင့်ပြုမိန့်သက်တမ်းနှင့်အတူ မြေငှားသက်တမ်းပါ တိုးမြှင့်ရန်ရှိပါက ဤ <a
                     href="{{ route('changeLocationofInv') }}">[Link]</a> တွင်လျှောက်ထားပါရန်</span>
                 <span class="en">If you want to extend the lease term along with the permit term, please apply at this <a
-                    href="{{ route('changeLocationofInv') }}">[Link]</a>.</span> 
+                    href="{{ route('changeLocationofInv') }}">[Link]</a>.</span>
             </p>
 
             <div class="row mt-4">
                 <div class="col-md-6">
                     <label for=""><span class="en">Old Investment Period Start Date</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
-                    <input type="date" class="form-control mt-1" value="{{ $invPeriodStart->InvestmentStartDate }}"
-                        disabled>
+                    <input type="date" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="form-control mt-1" value="{{ $invPeriodStart->InvestmentStartDate }}"
+                        readonly>
                 </div>
                 <div class="col-md-6">
                     <label></label>
                     <label for=""><span class="en">Old Investment Period End Date</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
-                    <input type="date" class="form-control mt-1" value="{{ $invPeriodEnd->InvestmentEndDate }}" disabled>
+                    <input type="date" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="form-control mt-1" value="{{ $invPeriodEnd->InvestmentEndDate }}" readonly>
                 </div>
                 <div class="col-12 mt-4">
                     <label><span class="en">Current Validity of Permit</span><span
                             class="mm">လက်ရှိရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span> </label>
-                    <input type="text" class="form-control mt-1" data-lang_mm="{{$period}}" data-lang_en="{{$periodEN}}" value="{{ $periodEN }}" readonly name="period">
+                    <input style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" type="text" class="form-control mt-1" data-lang_mm="{{$period}}" data-lang_en="{{$periodEN}}" value="{{ $periodEN }}" readonly name="period">
                 </div>
 
                 <div class="col-md-6 mt-4">
@@ -151,7 +151,7 @@
                 </div>
             </div>
             <h4 style="font-size: 15px;" class="mt-3"><span class="en">Attachments</span><span
-                    class="mm">Attachments</span></h4>
+                    class="mm">ဖိုင်တွဲများ</span></h4>
             <div class="row mt-3">
                 <div class="col-md-6">
                     <label for=""><span class="en">Cover Letter (Reason Details)</span><span
@@ -187,7 +187,7 @@
             <div class="row mt-3">
                 <small class="text-danger my-2">
                     <span class="mm">ယခင်တိုးမြှင့်စာရှိပါက ဖိုင်တွဲရန်</span>
-                    <span class="en">Attach a previous extension letter, if any</span> 
+                    <span class="en">Attach a previous extension letter, if any</span>
                 </small>
                 <div class="col-md-6 p-3">
                     <div id="dynamic-attach-area2">
@@ -254,7 +254,7 @@
             }else{
                 $('#investmentEndDate').val("");
             }
-            
+
         }
     </script>
     <script>
