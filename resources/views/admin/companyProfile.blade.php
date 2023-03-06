@@ -162,10 +162,14 @@
         <div class="tab">
             <button id="defaultOpen" class="tablinksHead companyProfile btn btn-primary active"
                 onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">Company Profile</button>
-            <button id="remark_btn"
-                class="tablinksHead remark btn btn-primary @if (!Auth::user()->sections->isEmpty()) @if ($profile->profile_remark_history->isEmpty()) d-none @endif @endif"
-                onclick="openCityTag(event, 'remark')"
-                style="opacity: 0.8; border-radius:0; margin-left:-6px;">Remark</button>
+            @if ($profile->profile_remark()->count() || $profile->profile_remark_history()->count())
+                <button id="remark_btn"
+                    class="tablinksHead remark btn btn-primary"
+                    onclick="openCityTag(event, 'remark')"
+                    style="opacity: 0.8; border-radius:0; margin-left:-6px;">
+                    Remark
+                </button>
+            @endif
         </div>
         <div id="companyProfile" class=" mb-5 bordercontent tabcontentHead">
             <h3 class="text-center mt-4 ">Company Profile</span></h3>
@@ -3758,127 +3762,28 @@
     </div>
     </form>
     </div>
-    <div id="remark" class=" mb-5 bordercontent tabcontentHead">
-        <h3 class="text-center mt-4 ">
-            @if (Auth::user()->sections->isEmpty()) Remarks
-            @else
-                Remark History @endif
-            </span>
-        </h3>
-        <div class="container">
-            <div class="container mb-5">
-                @if (Auth::user()->sections->isEmpty())
-                    <!-- dd($profile->profile_remark); -->
-                    @foreach ($profile->profile_remark as $result)
-                        <hr>
-                        <div class="row">
-                            <div class="col-md-3">
-                                <label>Case Officer Name:</label>
-                            </div>
-                            <div class="col-md-6">
-                                {{ $result->caseOfficer_name?->UserName }}
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-md-3">
-                                <label>Section :</label>
-                            </div>
-                            <div class="col-md-6">
-
-                                <span
-                                    class="badge @if ($result->submitted_section_id == 2) bg-light text-dark
-											@elseif($result->submitted_section_id == 3) bg-primary
-											@elseif($result->submitted_section_id == 4) bg-info text-dark
-											@else bg-secondary text-light @endif  ">
-                                    {{ $result->section?->SectionName }}
-                                </span>
-
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-md-3">
-                                <label>Status:</label>
-                            </div>
-                            <div class="col-md-6">
-                                @if ($result->status == 1)
-                                    <span class="badge bg-success">Approve</span>
-                                @else
-                                    <span class="badge bg-danger">Reject</span>
-                                @endif
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-md-3">
-                                <label>Remark:</label>
-                            </div>
-                            <div class="col-md-6">
-                                {{ $result->remark }}
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-10">
-                                <small style="color: blue;">Submitted Date :
-                                    {{ Carbon\Carbon::parse($result->created_at)->format('d M Y H:i:s') }}</small>
-                            </div>
-                        </div>
-                    @endforeach
-                @else
-                    @foreach ($profile->profile_remark_history as $result)
-                        <hr>
-                        <div class="row">
-                            <div class="col-md-3">
-                                <label>Case Officer Name:</label>
-                            </div>
-                            <div class="col-md-6">
-                                {{ $result->caseOfficer_name?->UserName }}
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-md-3">
-                                <label>Section :</label>
-                            </div>
-                            <div class="col-md-6">
-
-                                <span
-                                    class=" @if ($result->submitted_section_id == 2) font-weight-bold text-dark
-											@elseif($result->submitted_section_id == 3) font-weight-bold
-											@elseif($result->submitted_section_id == 4) font-weight-bold text-dark
-											@else font-weight-bold text-dark @endif  ">
-                                    {{ $result->section?->SectionName }}
-                                </span>
-
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-md-3">
-                                <label>Status:</label>
-                            </div>
-                            <div class="col-md-6">
-                                @if ($result->status == 1)
-                                    <span class="badge bg-success">Approve</span>
-                                @else
-                                    <span class="badge bg-primary ">Reject</span>
-                                @endif
-                            </div>
-                        </div>
-                        <div class="row mt-2">
-                            <div class="col-md-3">
-                                <label>Remark:</label>
-                            </div>
-                            <div class="col-md-6">
-                                {{ $result->remark }}
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-10">
-                                <small style="color: blue;">Submitted Date :
-                                    {{ Carbon\Carbon::parse($result->created_at)->format('d M Y H:i:s') }}</small>
-                            </div>
-                        </div>
-                    @endforeach
-                @endif
+    <div id="remark" class=" mb-5 tabcontentHead">
+        <div class="bordercontent">
+            <h3 class="text-center mt-4 ">
+                    Remarks
+            </h3>
+            <div class="container">
+                <div class="container mb-5">
+                    <x-remarks :remarks="$profile->profile_remark"/>
+                </div>
             </div>
         </div>
+
+        {{-- <div class="bordercontent mt-4">
+            <h3 class="text-center mt-4 ">
+                Remarks History
+            </h3>
+            <div class="container">
+                <div class="container mb-5">
+                    <x-remarks :remarks="$profile->profile_remark_history"/>
+                </div>
+            </div>
+        </div> --}}
     </div>
     {{-- form end --}}
     </div>

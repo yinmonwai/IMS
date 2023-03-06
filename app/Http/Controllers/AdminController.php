@@ -501,6 +501,7 @@ class AdminController extends Controller
             // should be report page
             // was previously using for profiles
             // now moved to separate method
+            return 'unimplemented';
         }
         // assign
         elseif ($id == 2) {
@@ -528,40 +529,43 @@ class AdminController extends Controller
         }
     }
 
-    public function profiles() {
-
-        $remark = Profile::join('profile_remarks', 'profile_remarks.profile_id', '=', 'profiles.id')
-        ->select('profiles.id')
-        ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
-        $profiles = Profile::whereNotIn('id', $remark)
-        ->orderBy('created_at', 'desc');
-        // ->where('status', '=', 2)->get();
-        // $profiles = Profile::orderBy('created_at', 'desc')->get();
-
+    public function profiles()
+    {
         $status = request('status', 'applied');
+        $director = admin()->rank_id >= 6;
 
+        $profiles = Profile::latest()
+            ->when($status == 'applied', function ($q) use ($director) {
+                $q->where('status', 1);
+                if ($director) {
+                    $q->has('profile_remark', 4)
+                        ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
+                } else {
+                    $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                }
+            })
+            ->when($status == 'inprocess', function ($q) use ($director) {
+                $q->where('status', 1);
+                if ($director) {
+                    $q->has('profile_remark')
+                        ->has('profile_remark', '<', 4)
+                        ->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
+                } else {
+                    $q->whereHas('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                }
+            })
+            ->when($status == 'rejected', function ($q) {
+                $q->where('status', 0)
+                    ->whereNotNull('remark');
+            })
+            ->when($status == 'approved', function ($q) {
+                $q->where('status', 2);
+            });
 
-        if($status == 'approved'){
-            $profiles = $profiles->where('status', 2)->paginate(20);
-            // dd($profiles);
-            return view('admin.profileList', compact('profiles', 'status'));
-        }elseif($status == 'inprocess'){
-            $profiles = $profiles->paginate(20);
-            // dd($profiles);
-            return view('admin.profileList', compact('profiles', 'status'));
-
-        }elseif($status == 'rejected'){
-            $profiles = $profiles->where('status', 1)->paginate(20);
-            return view('admin.profileList', compact('profiles', 'status'));
-            // dd($profiles);
-        }elseif ($status == 'resubmitted') {
-            $profiles = $profiles->where('status', 0)->paginate(20);
-            return view('admin.profileList', compact('profiles', 'status'));
-            // dd($profiles);
-        }
-        $profiles = $profiles->paginate(20);
-        // dd($profiles);
-        return view('admin.profileList', compact('profiles', 'status'));
+        return view('admin.profileList', [
+            'profiles' => $profiles->paginate(20),
+            'status' => $status,
+        ]);
     }
 
     public function profile($id, Request $request)
@@ -673,7 +677,7 @@ class AdminController extends Controller
             'submitted_section_id' => Auth::user()->sections[0]->id,
         ]);
 
-        return redirect()->route('showApplication', ['id' => 9]);
+        return redirect()->route('profiles.index');
     }
 
     public function companyProfileApprove($id)
@@ -685,7 +689,7 @@ class AdminController extends Controller
                 'remark' => null,
             ]);
 
-        return redirect()->route('showApplication', ['id' => 9]);
+        return redirect()->route('profiles.index');
     }
 
     public function companyProfileSendback(Request $request, $id)
@@ -709,7 +713,7 @@ class AdminController extends Controller
         }
         $profileRemark->delete();
 
-        return redirect()->route('showApplication', ['id' => 9]);
+        return redirect()->route('profiles.index');
     }
 
     // show appliction detail labour

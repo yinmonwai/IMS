@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Admin;
 use App\Models\Profile;
 use App\Models\User;
 use Carbon\Carbon;
@@ -72,6 +73,13 @@ if (! function_exists('user')) {
     function user(): User
     {
         return auth()->user();
+    }
+}
+
+if (! function_exists('admin')) {
+    function admin(): Admin
+    {
+        return auth('admin')->user();
     }
 }
 

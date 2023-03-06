@@ -2696,9 +2696,7 @@ thead tr th {
   color: #373757;
   font-weight: 500;
 }
-thead tr th:last-child {
-  text-align: right;
-}
+
 tbody tr th {
   color: #373757;
   font-family: 'Roboto', sans-serif;
