@@ -1960,6 +1960,12 @@ class HomeController extends Controller
         return view('finance.shareTransferReplyLetter' , compact('micInfo','letter_head','approveLetter','application_head','receiver'));
     }
 
+    public function foreignCurrencyTransferSendback($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
+        return view('finance.foreignCurrencyTransferSendback', compact('application_head','attaches'));
+    }
+
     //foreignCurrencyTransferShow
     public function foreignCurrencyTransferShow($id){
 
