@@ -1977,6 +1977,26 @@ class HomeController extends Controller
 
         return view('finance.foreignCurrencyTransferShow',compact('application_head','attaches','fundInfo','budgetInfo','foreignCurrency'));
     }
+
+    public function foreignCurrencyTransferApprove($id){
+        $application_head = ApplicationHead::find($id);
+        $budgetInfo =BudgetInformation::where('applicationHead_id',$id)->first();
+        $micInfo = MICInformation::first();
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        $budgetYearStart = BudgetInformation::where('applicationHead_id', $id)->first();
+        $budgetYearEnd = BudgetInformation::where('applicationHead_id', $id)
+            ->orderBy('id', 'desc')->first();
+        $budgetYearStart = $budgetYearStart->budgetYear;
+        $budgetYearEnd = $budgetYearEnd->budgetYear;
+        $foreignCurrency = ForeignCurrencyTransfer::where('applicationHead_id',$id)->first();
+        $fundData = FundRepatriationInformation::where('applicationHead_id', $id);
+        $fundTotal = $fundData->select(DB::raw('SUM(repatriateAmount) as fundTotal'))
+            ->groupBy('applicationHead_id')->first();
+        $fundInfo =FundRepatriationInformation::where('applicationHead_id',$id)->get();
+        return view('finance.foreignCurrencyTransferReplyLetter',compact('micInfo','letter_head','application_head','budgetInfo','budgetYearStart','foreignCurrency','fundTotal','fundInfo','budgetYearEnd'));
+    }
+
     //temporaryStopEnterpriseShow
     public function temporaryStopEnterpriseShow($id){
         $application_head = ApplicationHead::find($id);
