@@ -96,39 +96,116 @@
                     <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>
-                                <th></th>
-                                <th>အဆိုပြုချက်ပါ</th>
-                                <th>ယခု </th>
+                                <th>
+                                    <span class="mm">ခေါင်းစဥ်</span>
+                                    <span class="en">Title</span>
+                                </th>
+                                <th>
+                                    <span class="mm">အကြောင်းအရာ</span>
+                                    <span class="en">Information</span>
+                                </th>
+                                <th>
+                                    <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်ကာလ</span>
+                                    <span class="en">The period of bringing in foreign capital</span>
+                                </th>
+                                <th>
+                                    <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်သက်တမ်း</span>
+                                    <span class="en">The duration of foreign investment</span>
+                                </th>
+                                <th>
+                                    <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ</span>
+                                    <span class="en">Amount of foreign capital</span>
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်ကာလ</td>
-                                <td>{{ $date }}</td>
-                                <td>{{ en2mmNumber(\Carbon\Carbon::parse($foreignCapital->CapitalBroughtDateFrom)->format('d-m-Y')) }}
-                                    မှ
-                                    {{ en2mmNumber(\Carbon\Carbon::parse($foreignCapital->CapitalBroughtDateTo)->format('d-m-Y')) }}
-                                    အထိ</td>
-                            </tr>
-                            <tr>
-                                <td>နိုင်ငံခြားမတည်ငွေရင်းယူလာမည့်သက်တမ်း</td>
-                                <td>{{ $year }}</td>
+                            @foreach ($profile->capital_brought as $result)
+                                <tr>
+                                    @if ($loop->index==0)
+                                        <td rowspan="{{$loop->count}}">
+                                            <span class="mm">အဆိုပြုချက်ပါ</span>
+                                            <span class="en">Proposal</span>
+                                        </td>
+                                    @endif
 
-                                @if ($foreignCapital->capital_brought_year != null && $foreignCapital->capital_brought_month != null)
-                                    <td>{{ en2mmNumber($foreignCapital->capital_brought_year) }}နှစ်
-                                        {{ en2mmNumber($foreignCapital->capital_brought_month) }}လ </td>
-                                @elseif($foreignCapital->capital_brought_year != null && $foreignCapital->capital_brought_month == null)
-                                    <td>{{ en2mmNumber($foreignCapital->capital_brought_year) }}နှစ် </td>
-                                @elseif($foreignCapital->capital_brought_year == null && $foreignCapital->capital_brought_month != null)
-                                    <td>{{ en2mmNumber($foreignCapital->capital_brought_month) }}လ</td>
-                                @endif
-                            </tr>
+                                    <td>
+                                        @if ($result->type == 0)
+                                            <span class="mm">မူလ</span>
+                                            <span class="en">As Per Proposal</span>
+                                        @else
+                                            <span class="mm">ထပ်တိုး</span>
+                                            <span class="en">Another Extension</span>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        <span class="mm">( {{ formatDateMM($result->CapitalBroughtDateFrom) }} ) မှ
+                                            ( {{ formatDateMM($result->CapitalBroughtDateTo) }} )
+                                            အထိ
+                                        </span>
+                                        <span class="en"> From ( {{ formatDateEN($result->CapitalBroughtDateFrom)}} ) To ( {{ formatDateEN($result->CapitalBroughtDateTo) }} )
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="mm">{{ formatPeriodMM($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
+                                        <span class="en">{{ formatPeriodEN($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
+                                    </td>
+                                    @if ($loop->index==0)
+                                    <td rowspan="{{$loop->count}}">
+                                        <span class="mm">
+                                        {{ en2mmNumber($foreignCapital->ApproveInvestAmountUSD) }} ‌‌ဒေါ်လာ</span>
+                                        <span class="en">
+                                            {{ $foreignCapital->ApproveInvestAmountUSD }} $
+                                        </span>
+                                    </td>
+                                    @endif
+                                </tr>
+                            @endforeach
                             <tr>
-                                <td>နိုင်ငံခြားမတည်ငွေရင်းပမာဏ</td>
-                                <td>{{ en2mmNumber($foreignCapital->ApproveInvestAmountUSD) }} $</td>
-                                <td>{{ en2mmNumber($foreignCapital->investAmountUSD) }}$ <span
-                                        class="text-danger">({{ en2mmNumber($foreignCapital->ApproveInvestAmountUSD - $foreignCapital->investAmountUSD) }}$
-                                        ထည့်ရန်ကျန်) </span> </td>
+                                <td>
+                                    <span class="mm">ယခု</span>
+                                    <span class="en">Now</span>
+                                </td>
+                                <td>
+                                    @if ($result->type == 0)
+                                        <span class="mm">မူလ</span>
+                                        <span class="en">As Per Proposal</span>
+                                    @else
+                                        <span class="mm">ထပ်တိုး</span>
+                                        <span class="en">Another Extension</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <span class="mm">
+                                        ( {{formatDateMM($foreignCapital->CapitalBroughtDateFrom)}} )
+                                        မှ
+                                        ( {{formatDateMM($foreignCapital->CapitalBroughtDateTo) }} )
+                                        အထိ
+                                    </span>
+                                    <span class="en">
+                                        From ( {{ formatDateEN($foreignCapital->CapitalBroughtDateFrom) }} ) To ( {{ formatDateEN($foreignCapital->CapitalBroughtDateTo) }} )
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="mm">
+                                        {{formatPeriodMM($foreignCapital->capital_brought_year,$foreignCapital->capital_brought_month)}}
+                                    </span>
+                                    <span class="en">
+                                        {{formatPeriodEN($foreignCapital->capital_brought_year,$foreignCapital->capital_brought_month)}}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="mm">
+                                    {{ en2mmNumber($foreignCapital->investAmountUSD) }}‌‌ဒေါ်လာ<span
+                                        class="text-danger">({{ en2mmNumber($foreignCapital->ApproveInvestAmountUSD - $foreignCapital->investAmountUSD) }}‌‌ဒေါ်လာ
+                                        ထည့်ရန်ကျန်) </span>
+                                    </span>
+                                    <span class="en">
+                                        {{ $foreignCapital->investAmountUSD }} $ <span class="text-danger">(
+                                            {{ $foreignCapital->ApproveInvestAmountUSD -  $foreignCapital->investAmountUSD}} $ Remaining to be added)
+                                        </span>
+                                    </span>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -408,7 +485,9 @@
 
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
-                        <h5>Attachments</h5>
+                        <h5>
+                            ဖိုင်တွဲများ
+                        </h5>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
                                 <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
