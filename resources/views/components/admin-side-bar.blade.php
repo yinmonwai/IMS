@@ -8,12 +8,12 @@
 @endphp
 <style>
     .nav a.active {
-        color:white;
+        color: white;
     }
 </style>
-<header class="header body-pd" id="header">
+<header id="header" class="header body-pd">
     <div class="header_toggle">
-        <i class="bx bx-menu" id="header-toggle"></i>
+        <i id="header-toggle" class="bx bx-menu"></i>
     </div>
     {{-- <div class="d-flex">
         <span style="">{{Auth::user()->UserName}}</span>
@@ -23,8 +23,8 @@
 
     <div class="d-flex">
         <div class="dropdown">
-            <button style="border:none; background:transparent; margin-right:100px; width:100px;" class="dropdown-toggle"
-                type="button" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+            <button id="dropdownMenuButton1" style="border:none; background:transparent; margin-right:100px; width:100px;"
+                class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 Welcome : {{ Auth::user()->UserName }}
             </button>
             <ul style="width: 100px;" class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
@@ -37,7 +37,7 @@
     </div>
 
 </header>
-<div class="l-navbar show" id="nav-bar">
+<div id="nav-bar" class="l-navbar show">
     <nav class="nav">
         <div>
             <a href="#" class="nav_logo">

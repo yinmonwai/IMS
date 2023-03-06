@@ -160,17 +160,17 @@
     <div>
 
         <div class="tab">
-            <button class="tablinksHead companyProfile btn btn-primary active" onclick="openCityTag(event, 'companyProfile')"
-                id="defaultOpen" style="opacity: 0.8; border-radius:0;">Company Profile</button>
-            <button
+            <button id="defaultOpen" class="tablinksHead companyProfile btn btn-primary active"
+                onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">Company Profile</button>
+            <button id="remark_btn"
                 class="tablinksHead remark btn btn-primary @if (!Auth::user()->sections->isEmpty()) @if ($profile->profile_remark_history->isEmpty()) d-none @endif @endif"
-                onclick="openCityTag(event, 'remark')" id="remark_btn"
+                onclick="openCityTag(event, 'remark')"
                 style="opacity: 0.8; border-radius:0; margin-left:-6px;">Remark</button>
         </div>
-        <div class=" mb-5 bordercontent tabcontentHead" id="companyProfile">
+        <div id="companyProfile" class=" mb-5 bordercontent tabcontentHead">
             <h3 class="text-center mt-4 ">Company Profile</span></h3>
             <hr>
-            <form class="form-inline " method="POST" id="myForm" action="" enctype="multipart/form-data">
+            <form id="myForm" class="form-inline " method="POST" action="" enctype="multipart/form-data">
                 @csrf
                 <!-- --------------------------Profile Start------------------------------------------ -->
 
@@ -207,7 +207,7 @@
                         </x-slot>
                     </x-yes-no>
                 </div>
-                <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)]) id="commencement_date_yes">
+                <div id="commencement_date_yes" @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)])>
                     <div class="col">
                         <label class="form-label">
                             <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span>
@@ -218,7 +218,7 @@
                     </div>
                     <x-file class="col" :item="$files->pull('commencement_date_attach')" />
                 </div>
-                <div @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)]) id="commencement_date_no">
+                <div id="commencement_date_no" @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)])>
                     <div class="col-6">
                         <label class="form-label">
                             <span class="mm">စီးပွားဖြစ်စတင်သည့်ခန့်မှန်း ရက်စွဲ</span>
@@ -305,8 +305,8 @@
                     <div class="col-6">
                         <fieldset class="form-group">
                             <label>ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</label>
-                            <input type="text" class="form-control" value="{{ $profile->PermitNo }}" name="comPermitno"
-                                disabled>
+                            <input type="text" class="form-control" value="{{ $profile->PermitNo }}"
+                                name="comPermitno" disabled>
                         </fieldset>
                     </div>
 
@@ -337,7 +337,8 @@
                     <div class="col-6">
                         <fieldset class="form-group">
                             <label>ရင်းနှီးမြှုပ်နံမှုပုံစံ</label>
-                            <select name="comFormOfInvest" id="comFormOfInvest" class="form-control comFormOfInvest" disabled>
+                            <select id="comFormOfInvest" name="comFormOfInvest" class="form-control comFormOfInvest"
+                                disabled>
                                 <option value="">Select</option>
                                 @foreach ($formOfInvest as $result)
                                     <option value="{{ $result->id }}"
@@ -349,7 +350,7 @@
                     </div>
 
                     @if ($profile->romc)
-                        <div class="col-6 mt-3" id="RomcDiv">
+                        <div id="RomcDiv" class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label>မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</label>
                                 <input type="number" name="romc" class="form-control romcInput"
@@ -360,7 +361,7 @@
                     @endif
 
                     @if ($profile->rofi)
-                        <div class="col-6 mt-3" id="RofiDiv">
+                        <div id="RofiDiv" class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label>နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</label>
                                 <input type="number" name="rofi" class="form-control rofiInput"
@@ -375,214 +376,433 @@
 
                 <!-- ---------------------------Profile End----------------------------------------------------- -->
                 <hr>
-                <x-tablinks/>
+                <x-tablinks />
 
 
-                    <div id="profile" class="tabcontent">
-                        <div class="container">
+                <div id="profile" class="tabcontent">
+                    <div class="container">
 
-                            <div class="mt-3">
-                                <h3 class="text-center my-4">
-                                    <span class="mm">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</span>
-                                    <span class="en">Investor Information</span>
-                                </h3>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label for="" class="my-2">
-                                            <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span>
-                                            <span class="en">Investor Type</span>
-                                        </label>
-                                        <select class="form-select" id="investor_type" name="main_investor_type"
-                                            disabled>
-                                            <option selected value="">Choose Investor Type</option>
-                                            <option value="1" @if ($profile->main_investor_type == 1) selected @endif
-                                                disabled>Individual</option>
-                                            <option value="2" @if ($profile->main_investor_type == 2) selected @endif
-                                                disabled>Company</option>
-                                            <option value="3" @if ($profile->main_investor_type == 3) selected @endif
-                                                disabled>Government</option>
-                                        </select>
+                        <div class="mt-3">
+                            <h3 class="text-center my-4">
+                                <span class="mm">ရင်းနှီးမြှုပ်နှံသူ သတင်းအချက်အလက်</span>
+                                <span class="en">Investor Information</span>
+                            </h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="" class="my-2">
+                                        <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span>
+                                        <span class="en">Investor Type</span>
+                                    </label>
+                                    <select id="investor_type" class="form-select" name="main_investor_type" disabled>
+                                        <option selected value="">Choose Investor Type</option>
+                                        <option value="1" @if ($profile->main_investor_type == 1) selected @endif disabled>
+                                            Individual</option>
+                                        <option value="2" @if ($profile->main_investor_type == 2) selected @endif disabled>
+                                            Company</option>
+                                        <option value="3" @if ($profile->main_investor_type == 3) selected @endif disabled>
+                                            Government</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="inv_individual">
+                                <div class="form-check form-check-inline mt-3">
+                                    <input id="investorLocal" class="form-check-input" type="radio"
+                                        name="investorRadio" disabled value="1" checked
+                                        @if ($profile->investorType == 'local') checked @endif
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    <label class="form-check-label" for="investorLocal">
+                                        <span class="en">Myanmar Citizen</span>
+                                        <span class="mm">မြန်မာနိုင်ငံသား</span>
+                                    </label>
+                                </div>
+                                <div class="form-check form-check-inline mt-3">
+                                    <input id="investorForeign" class="form-check-input" type="radio"
+                                        name="investorRadio" disabled value="0"
+                                        @if ($profile->investorType == 'foreign') checked @endif
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    <label class="form-check-label" for="investorForeign">
+                                        <span class="en">Foreign</span>
+                                        <span class="mm">နိုင်ငံခြားသား</span>
+                                    </label>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span>
+                                                <span class="en">Investor Name</span>
+                                            </label>
+                                            <input id="individual_field" type="text" class="form-control" disabled
+                                                name="comInvestorName" value="{{ $profile->InvestorName }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
                                     </div>
                                 </div>
-                                <div id="inv_individual">
-                                    <div class="form-check form-check-inline mt-3">
-                                        <input class="form-check-input" type="radio" name="investorRadio" disabled
-                                            id="investorLocal" value="1" checked
-                                            @if ($profile->investorType == 'local') checked @endif
-                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                        <label class="form-check-label" for="investorLocal">
-                                            <span class="en">Myanmar Citizen</span>
-                                            <span class="mm">မြန်မာနိုင်ငံသား</span>
-                                        </label>
+                                <div class="row">
+                                    <div class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">မှတ်ပုံတင်နံပတ်</span>
+                                                <span class="en">NRC No</span>
+                                            </label>
+                                            <input id="individual_field" type="text" class="form-control"
+                                                name="localInvestorNRC" value="{{ $profile->NRC }}" disabled
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
                                     </div>
-                                    <div class="form-check form-check-inline mt-3">
-                                        <input class="form-check-input" type="radio" name="investorRadio" disabled
-                                            id="investorForeign" value="0"
-                                            @if ($profile->investorType == 'foreign') checked @endif
-                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                        <label class="form-check-label" for="investorForeign">
-                                            <span class="en">Foreign</span>
-                                            <span class="mm">နိုင်ငံခြားသား</span>
-                                        </label>
+                                    <div class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖက်စ်</span>
+                                                <span class="en">Fax</span>
+                                            </label>
+                                            <input id="individual_field" type="text" class="form-control"
+                                                name="investor_individual_local_fax" disabled
+                                                value="{{ $profile->investor_individual_local_fax }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
                                     </div>
-                                    <div class="row mt-3">
-                                        <div class="col-12">
+                                    <div class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">အီးမေးလ်လိပ်စာ</span>
+                                                <span class="en">Email Address</span>
+                                            </label>
+                                            <input id="individual_field" type="text" class="form-control" disabled
+                                                name="emailLocal" value="{{ $profile->emailAddress }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div
+                                        class="col-6 mt-3 localInvestor  @if ($profile->investorType == 'foreign') d-none @endif">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖုန်းနံပါတ်</span>
+                                                <span class="en">Phone No</span>
+                                            </label>
+                                            <input id="individual_field" type="text" class="form-control"
+                                                name="phoneNoLocal" value="{{ $profile->phoneNo }}" disabled
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div class="foreignInvestor  @if ($profile->investorType == 'local' || $profile->investorType == null) d-none @endif">
+                                    <div class="row ">
+                                        <div class="col-6 mt-3">
                                             <fieldset class="form-group">
                                                 <label>
-                                                    <span class="mm">ရင်းနှီးမြှုပ်နံသူအမည်</span>
-                                                    <span class="en">Investor Name</span>
+                                                    <span class="mm">ပါ့စပိုစ်နံပတ်</span>
+                                                    <span class="en">Passport No</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field" disabled
-                                                    name="comInvestorName" value="{{ $profile->InvestorName }}"
-                                                    {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                                <input id="individual_field" type="text" class="form-control"
+                                                    name="investorPassport" value="{{ $profile->InvestorPassport }}"
+                                                    disabled {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                    </div>
-                                    <div class="row">
-                                        <div
-                                            class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
-                                            <fieldset class="form-group">
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group ">
                                                 <label>
-                                                    <span class="mm">မှတ်ပုံတင်နံပတ်</span>
-                                                    <span class="en">NRC No</span>
+                                                    <span class="mm">နိုင်ငံသား</span>
+                                                    <span class="en">Nationality</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field"
-                                                    name="localInvestorNRC" value="{{ $profile->NRC }}" disabled
+                                                <select id="individual_field" name="investorNationality"
+                                                    class="form-control search individual_field" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                                    <option value="">Select</option>
+                                                    @foreach ($nationality as $result)
+                                                        <option value="{{ $result->id }}"
+                                                            {{ $result->id == $profile->InvestorNationality_id ? 'selected' : '' }}>
+                                                            {{ $result->NationalityName }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </fieldset>
                                         </div>
-                                        <div
-                                            class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
+                                        <div class="col-4 mt-3">
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="en">Fax</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field"
-                                                    name="investor_individual_local_fax" disabled
-                                                    value="{{ $profile->investor_individual_local_fax }}"
+                                                <input id="individual_field" type="text" class="form-control"
+                                                    name="investor_individual_foreign_fax" disabled
+                                                    value="{{ $profile->investor_individual_foreign_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                        <div
-                                            class="col-6 mt-3 localInvestor @if ($profile->investorType == 'foreign') d-none @endif">
+                                        <div class="col-4 mt-3">
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
-                                                    <span class="en">Email Address</span>
+                                                    <span class="en">Emial Address</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field" disabled
-                                                    name="emailLocal" value="{{ $profile->emailAddress }}"
+                                                <input id="individual_field" type="text" class="form-control"
+                                                    name="emailForeign" value="{{ $profile->emailAddress }}" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                        <div
-                                            class="col-6 mt-3 localInvestor  @if ($profile->investorType == 'foreign') d-none @endif">
+                                        <div class="col-4 mt-3">
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">ဖုန်းနံပါတ်</span>
                                                     <span class="en">Phone No</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="individual_field"
-                                                    name="phoneNoLocal" value="{{ $profile->phoneNo }}" disabled
+                                                <input id="individual_field" type="text" class="form-control"
+                                                    name="phoneNoForeign" value="{{ $profile->phoneNo }}" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                            </fieldset>
-                                        </div>
-                                    </div>
-                                    <div class="foreignInvestor  @if ($profile->investorType == 'local' || $profile->investorType == null) d-none @endif">
-                                        <div class="row ">
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ပါ့စပိုစ်နံပတ်</span>
-                                                        <span class="en">Passport No</span>
-                                                    </label>
-                                                    <input type="text" id="individual_field" class="form-control"
-                                                        name="investorPassport" value="{{ $profile->InvestorPassport }}" disabled
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group ">
-                                                    <label>
-                                                        <span class="mm">နိုင်ငံသား</span>
-                                                        <span class="en">Nationality</span>
-                                                    </label>
-                                                    <select name="investorNationality" id="individual_field"
-                                                        class="form-control search individual_field" disabled
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                        <option value="">Select</option>
-                                                        @foreach ($nationality as $result)
-                                                            <option value="{{ $result->id }}"
-                                                                {{ $result->id == $profile->InvestorNationality_id ? 'selected' : '' }}>
-                                                                {{ $result->NationalityName }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖက်စ်</span>
-                                                        <span class="en">Fax</span>
-                                                    </label>
-                                                    <input type="text" id="individual_field" class="form-control"
-                                                        name="investor_individual_foreign_fax" disabled
-                                                        value="{{ $profile->investor_individual_foreign_fax }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">အီးမေးလ်လိပ်စာ</span>
-                                                        <span class="en">Emial Address</span>
-                                                    </label>
-                                                    <input type="text" id="individual_field" class="form-control"
-                                                        name="emailForeign" value="{{ $profile->emailAddress }}" disabled
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖုန်းနံပါတ်</span>
-                                                        <span class="en">Phone No</span>
-                                                    </label>
-                                                    <input type="text" id="individual_field" class="form-control"
-                                                        name="phoneNoForeign" value="{{ $profile->phoneNo }}" disabled
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 mt-3">
-                                            <fieldset class="form-group">
-                                                <label>
-                                                    <span class="mm">ပြည်ပလိပ်စာ</span>
-                                                    <span class="en"> Address in Foreign</span>
-                                                </label>
-                                                <b class="text-danger">*</b>
-                                                <br />
-                                                <textarea class="form-control" id="individual_field" name="comIncorporateAddress" disabled
-                                                    {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
                                     <div class="col-12 mt-3">
                                         <fieldset class="form-group">
                                             <label>
-                                                <span class="mm">ပြည်တွင်းလိပ်စာ</span>
-                                                <span class="en"> Address in Local</span>
+                                                <span class="mm">ပြည်ပလိပ်စာ</span>
+                                                <span class="en"> Address in Foreign</span>
                                             </label>
                                             <b class="text-danger">*</b>
                                             <br />
-                                            <textarea class="form-control" id="individual_field" name="comLocalAddress" disabled
-                                                {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
+                                            <textarea id="individual_field" class="form-control" name="comIncorporateAddress" disabled
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->ForeignAddress }}</textarea>
                                         </fieldset>
                                     </div>
                                 </div>
-                                <div id="inv_company">
+                                <div class="col-12 mt-3">
+                                    <fieldset class="form-group">
+                                        <label>
+                                            <span class="mm">ပြည်တွင်းလိပ်စာ</span>
+                                            <span class="en"> Address in Local</span>
+                                        </label>
+                                        <b class="text-danger">*</b>
+                                        <br />
+                                        <textarea id="individual_field" class="form-control" name="comLocalAddress" disabled
+                                            {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->LocalAddress }}</textarea>
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div id="inv_company">
+                                <div class="row mt-3">
+                                    <div class="col-6 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ကုမ္ပဏီအမည်</span>
+                                                <span class="en">Company Name</span>
+                                            </label>
+                                            <input id="company_field" type="text" class="form-control" disabled
+                                                name="investor_company_name"
+                                                value="{{ $profile->investor_company_name }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                                <span class="en">Company Registration No</span>
+                                            </label>
+                                            <input id="company_field" type="text" class="form-control" disabled
+                                                name="investor_company_registration_no"
+                                                value="{{ $profile->investor_company_registration_no }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                <span class="en">Company Registration Date</span>
+                                            </label>
+                                            <input id="company_field" type="date" class="form-control" disabled
+                                                name="investor_company_registration_date"
+                                                value="{{ $profile->investor_company_registration_date }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <fieldset class="form-group ">
+                                            <label>
+                                                <span class="mm">နိုင်ငံ</span>
+                                                <span class="en">Country</span>
+                                            </label>
+                                            <select name="investor_company_country_id" disabled
+                                                class="form-control company_field search"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                                <option value="">Select</option>
+                                                @foreach ($countries as $result)
+                                                    <option value="{{ $result->id }}"
+                                                        {{ $result->id == $profile->investor_company_country_id ? 'selected' : '' }}>
+                                                        {{ $result->CountryName }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-4 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖုန်း</span>
+                                                <span class="en">Phone/span>
+                                            </label>
+                                            <input id="company_field" type="text" class="form-control" disabled
+                                                name="investor_company_phone"
+                                                value="{{ $profile->investor_company_phone }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-4 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖက်စ်</span>
+                                                <span class="en">Fax</span>
+                                            </label>
+                                            <input id="company_field" type="text" class="form-control" disabled
+                                                name="investor_company_fax" value="{{ $profile->investor_company_fax }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-4 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">အီးမေးလ်</span>
+                                                <span class="en">Email</span>
+                                            </label>
+                                            <input id="company_field" type="text" class="form-control" disabled
+                                                name="investor_company_email"
+                                                value="{{ $profile->investor_company_email }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-12 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                                <span class="en">Company Address</span>
+                                            </label>
+                                            <b class="text-danger">*</b>
+                                            <br />
+                                            <textarea id="company_field" class="form-control" name="investor_company_address" disabled
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="inv_government">
+                                <div class="row mt-3">
+                                    <div class="col-6 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">အစိုးရဌာနအမည်</span>
+                                                <span class="en">Government Department Name</span>
+                                            </label>
+                                            <input id="government_field" type="text" class="form-control"
+                                                name="investor_gov_department_name" disabled
+                                                value="{{ $profile->investor_gov_department_name }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-6 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                                <span class="en">Ministry Name</span>
+                                            </label>
+                                            <input id="government_field" type="text" class="form-control"
+                                                name="investor_gov_ministry_name" disabled
+                                                value="{{ $profile->investor_gov_ministry_name }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-4 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖုန်း</span>
+                                                <span class="en">Phone/span>
+                                            </label>
+                                            <input id="government_field" type="text" class="form-control" disabled
+                                                name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-4 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ဖက်စ်</span>
+                                                <span class="en">Fax</span>
+                                            </label>
+                                            <input id="government_field" type="text" class="form-control" disabled
+                                                name="investor_gov_fax" value="{{ $profile->investor_gov_fax }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-4 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">အီးမေးလ်</span>
+                                                <span class="en">Email</span>
+                                            </label>
+                                            <input id="government_field" type="text" class="form-control" disabled
+                                                name="investor_gov_email" value="{{ $profile->investor_gov_email }}"
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        </fieldset>
+                                    </div>
+                                    <div class="col-12 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">လိပ်စာ</span>
+                                                <span class="en">Address</span>
+                                            </label>
+                                            <b class="text-danger">*</b>
+                                            <br />
+                                            <textarea id="government_field" class="form-control" name="investor_gov_address" disabled
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <p class="mb-1">
+                                <span class="mm">အဆင့်အမြင့်ဆုံးအဖွဲ့အစည်း</span>
+                                <span class="en">Ultimate Organization</span>
+                            </p>
+
+                            <div class="form-check form-check-inline">
+                                <input id="ultimateYes" class="form-check-input" type="radio" name="ultimateRadio"
+                                    value="1" disabled
+                                    {{ $profile->ultimate_organization_type != 0 || $profile->ultimate_organization_type == null ? 'checked' : '' }}
+                                    @disabled($profile->freezed)>
+                                <label class="form-check-label" for="ultimateYes">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input id="ultimateNo" class="form-check-input" type="radio" name="ultimateRadio"
+                                    value="0" disabled
+                                    {{ $profile->ultimate_organization_type == 0 ? 'checked' : '' }}
+                                    @disabled($profile->freezed)>
+                                <label class="form-check-label" for="ultimateNo">No</label>
+                            </div>
+                            <div
+                                class="ultimateInfo {{ $profile->ultimate_organization_type == 0 ? 'd-none' : '' }} my-3">
+                                <div class="row">
+                                    <div class="col-6 ultimateTypeSelect">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                                <span class="en">Organization Type</span>
+                                            </label>
+                                            <select disabled class="form-control ultimateType" name="ultimateType"
+                                                @disabled($profile->freezed)>
+                                                <option value="Company"
+                                                    {{ $profile->ultimate_organization_type == 'Company' ? 'selected' : '' }}>
+                                                    Company
+                                                </option>
+                                                <option value="Government"
+                                                    {{ $profile->ultimate_organization_type == 'Government' ? 'selected' : '' }}>
+                                                    Government
+                                                </option>
+                                            </select>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div id="ultimate_company" class="ultimateCom">
                                     <div class="row mt-3">
                                         <div class="col-6 mt-3">
                                             <fieldset class="form-group">
@@ -590,9 +810,220 @@
                                                     <span class="mm">ကုမ္ပဏီအမည်</span>
                                                     <span class="en">Company Name</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control" disabled
-                                                    name="investor_company_name"
-                                                    value="{{ $profile->investor_company_name }}"
+                                                <input id="ultimateCompanyName" disabled class="form-control"
+                                                    name="ultimateCompanyName"
+                                                    value="{{ $profile->ultimate_company_name }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                                    <span class="en">Company Registration No</span>
+                                                </label>
+                                                <input id="ultimateRegistrationNo" disabled class="form-control"
+                                                    name="ultimateRegistrationNo"
+                                                    value="{{ $profile->ultimate_company_registration_no }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                    <span class="en">Company Registration Date</span>
+                                                </label>
+                                                <input id="ultimateCompanyRegistrationDate" disabled type="date"
+                                                    class="form-control" name="ultimate_company_registration_date"
+                                                    value="{{ $profile->ultimate_company_registration_date }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">နိုင်ငံ</span>
+                                                    <span class="en">Country</span>
+                                                </label>
+                                                <select disabled name="ultimateCountry"
+                                                    class="form-control ultimate_company_country ultimateCountry search"
+                                                    @disabled($profile->freezed)>
+                                                    <option value="">Select</option>
+                                                    @foreach ($countries as $result)
+                                                        <option value="{{ $result->id }}"
+                                                            {{ $result->id == $profile->ultimate_established_country ? 'selected' : '' }}>
+                                                            {{ $result->CountryName }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖုန်း</span>
+                                                    <span class="en">Phone</span>
+                                                </label>
+                                                <input id="ultimateCompanyPhone" disabled class="form-control"
+                                                    name="ultimate_company_phone"
+                                                    value="{{ $profile->ultimate_company_phone }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖက်စ်</span>
+                                                    <span class="en">Fax</span>
+                                                </label>
+                                                <input id="ultimateCompanyFax" disabled class="form-control"
+                                                    name="ultimate_company_fax"
+                                                    value="{{ $profile->ultimate_company_fax }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အီးမေးလ်</span>
+                                                    <span class="en">Email</span>
+                                                </label>
+                                                <input id="ultimateCompanyEmail" disabled class="form-control"
+                                                    name="ultimate_company_email"
+                                                    value="{{ $profile->ultimate_company_email }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="government_company" class="ultimateGov">
+                                    <div class="row mt-3">
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အစိုးရဌာနအမည်</span>
+                                                    <span class="en">Government Department Name</span>
+                                                </label>
+                                                <input id="ultimateGovName" disabled class="form-control"
+                                                    name="ultimateGovName" value="{{ $profile->ultimate_gov_name }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                                    <span class="en">Ministry Name</span>
+                                                </label>
+                                                <input id="ultimateMinistryName" disabled class="form-control"
+                                                    name="ultimate_gov_ministry_name"
+                                                    value="{{ $profile->ultimate_gov_ministry_name }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖုန်း</span>
+                                                    <span class="en">Phone/span>
+                                                </label>
+                                                <input id="ultimateGovPhone" disabled class="form-control"
+                                                    name="ultimate_gov_phone" value="{{ $profile->ultimate_gov_phone }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ဖက်စ်</span>
+                                                    <span class="en">Fax</span>
+                                                </label>
+                                                <input id="ultimateGovFax" disabled class="form-control"
+                                                    name="ultimate_gov_fax" value="{{ $profile->ultimate_gov_fax }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                        <div class="col-4 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">အီးမေးလ်</span>
+                                                    <span class="en">Email</span>
+                                                </label>
+                                                <input id="ultimateGovEmail" disabled class="form-control"
+                                                    name="ultimate_gov_email" value="{{ $profile->ultimate_gov_email }}"
+                                                    @disabled($profile->freezed)>
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                                <span class="en">Company Address</span>
+                                            </label>
+                                            <b class="text-danger">*</b>
+                                            <br />
+                                            <textarea disabled class="form-control" name="ultimateAddress" @disabled($profile->freezed)>{{ $profile->ultimate_address }}</textarea>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <p class="mb-1">
+                                <span class="mm">ပင်မအဖွဲ့အစည်း</span>
+                                <span class="en">Principal Organization</span>
+                            </p>
+
+                            <div class="form-check form-check-inline">
+                                <input id="parentYes" class="form-check-input" type="radio" name="parentRadio"
+                                    disabled value="1"
+                                    {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }}
+                                    {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                <label class="form-check-label" for="parentYes">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input id="parentNo" class="form-check-input" type="radio" name="parentRadio"
+                                    disabled value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }}
+                                    {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                <label class="form-check-label" for="parentNo">No</label>
+                            </div>
+                            <div class="parentInfo my-3 {{ $profile->ParentOrganizationType == 0 ? 'd-none' : '' }}">
+                                <div class="row">
+                                    <div class="col-6 parentTypeSelect">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                                <span class="en">Organization Type</span>
+                                            </label>
+                                            <select class="form-control parentType" name="parentType" disabled
+                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                                <option value="Company"
+                                                    {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
+                                                    Company
+                                                </option>
+                                                <option value="Government"
+                                                    {{ $profile->ParentOrganizationType == 'Government' ? 'selected' : '' }}>
+                                                    Government
+                                                </option>
+                                            </select>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                                <div id="parent_company" class="parentCom">
+                                    <div class="row mt-3">
+                                        <div class="col-6 mt-3">
+                                            <fieldset class="form-group">
+                                                <label>
+                                                    <span class="mm">ကုမ္ပဏီအမည်</span>
+                                                    <span class="en">Company Name</span>
+                                                </label>
+                                                <input id="parentCompanyName" type="text" class="form-control"
+                                                    disabled name="parentCompanyName"
+                                                    value="{{ $profile->ParentCompanyName }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -602,9 +1033,9 @@
                                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
                                                     <span class="en">Company Registration No</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control" disabled
-                                                    name="investor_company_registration_no"
-                                                    value="{{ $profile->investor_company_registration_no }}"
+                                                <input id="ParentRegistrationNo" type="text" class="form-control"
+                                                    name="ParentRegistrationNo" disabled
+                                                    value="{{ $profile->ParentRegistrationNo }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -614,9 +1045,9 @@
                                                     <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
                                                     <span class="en">Company Registration Date</span>
                                                 </label>
-                                                <input type="date" id="company_field" class="form-control" disabled
-                                                    name="investor_company_registration_date"
-                                                    value="{{ $profile->investor_company_registration_date }}"
+                                                <input id="company_field" type="date" class="form-control"
+                                                    name="parent_company_registration_date" disabled
+                                                    value="{{ $profile->parent_company_registration_date }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -626,13 +1057,13 @@
                                                     <span class="mm">နိုင်ငံ</span>
                                                     <span class="en">Country</span>
                                                 </label>
-                                                <select name="investor_company_country_id" disabled
-                                                    class="form-control company_field search"
+                                                <select name="parentCountry" disabled
+                                                    class="form-control parent_company_country parentCountry search"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                                     <option value="">Select</option>
                                                     @foreach ($countries as $result)
                                                         <option value="{{ $result->id }}"
-                                                            {{ $result->id == $profile->investor_company_country_id ? 'selected' : '' }}>
+                                                            {{ $result->id == $profile->parentEstablishCountry ? 'selected' : '' }}>
                                                             {{ $result->CountryName }}
                                                         </option>
                                                     @endforeach
@@ -645,9 +1076,9 @@
                                                     <span class="mm">ဖုန်း</span>
                                                     <span class="en">Phone/span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control" disabled
-                                                    name="investor_company_phone"
-                                                    value="{{ $profile->investor_company_phone }}"
+                                                <input id="company_field" type="text" class="form-control"
+                                                    name="parent_company_phone" disabled
+                                                    value="{{ $profile->parent_company_phone }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -657,9 +1088,9 @@
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="en">Fax</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control" disabled
-                                                    name="investor_company_fax"
-                                                    value="{{ $profile->investor_company_fax }}"
+                                                <input id="company_field" type="text" class="form-control"
+                                                    name="parent_company_fax" disabled
+                                                    value="{{ $profile->parent_company_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -669,27 +1100,15 @@
                                                     <span class="mm">အီးမေးလ်</span>
                                                     <span class="en">Email</span>
                                                 </label>
-                                                <input type="text" id="company_field" class="form-control" disabled
-                                                    name="investor_company_email"
-                                                    value="{{ $profile->investor_company_email }}"
+                                                <input id="company_field" type="text" class="form-control"
+                                                    name="parent_company_email" disabled
+                                                    value="{{ $profile->parent_company_email }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                            </fieldset>
-                                        </div>
-                                        <div class="col-12 mt-3">
-                                            <fieldset class="form-group">
-                                                <label>
-                                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
-                                                    <span class="en">Company Address</span>
-                                                </label>
-                                                <b class="text-danger">*</b>
-                                                <br />
-                                                <textarea class="form-control" id="company_field" name="investor_company_address" disabled
-                                                    {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_company_address }}</textarea>
                                             </fieldset>
                                         </div>
                                     </div>
                                 </div>
-                                <div id="inv_government">
+                                <div id="government_company" class="parentGov">
                                     <div class="row mt-3">
                                         <div class="col-6 mt-3">
                                             <fieldset class="form-group">
@@ -697,9 +1116,8 @@
                                                     <span class="mm">အစိုးရဌာနအမည်</span>
                                                     <span class="en">Government Department Name</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
-                                                    name="investor_gov_department_name" disabled
-                                                    value="{{ $profile->investor_gov_department_name }}"
+                                                <input id="parentGovName" type="text" class="form-control"
+                                                    name="parentGovName" value="{{ $profile->ParentGovName }}" disabled
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -709,9 +1127,9 @@
                                                     <span class="mm">ဝန်ကြီးဌာနအမည်</span>
                                                     <span class="en">Ministry Name</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field"
-                                                    name="investor_gov_ministry_name" disabled
-                                                    value="{{ $profile->investor_gov_ministry_name }}"
+                                                <input id="government_field" type="text" class="form-control"
+                                                    name="parent_gov_ministry_name" disabled
+                                                    value="{{ $profile->parent_gov_ministry_name }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -721,8 +1139,8 @@
                                                     <span class="mm">ဖုန်း</span>
                                                     <span class="en">Phone/span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field" disabled
-                                                    name="investor_gov_phone" value="{{ $profile->investor_gov_phone }}"
+                                                <input id="government_field" type="text" class="form-control" disabled
+                                                    name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -732,8 +1150,8 @@
                                                     <span class="mm">ဖက်စ်</span>
                                                     <span class="en">Fax</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field" disabled
-                                                    name="investor_gov_fax" value="{{ $profile->investor_gov_fax }}"
+                                                <input id="government_field" type="text" class="form-control" disabled
+                                                    name="parent_gov_fax" value="{{ $profile->parent_gov_fax }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
@@ -743,476 +1161,62 @@
                                                     <span class="mm">အီးမေးလ်</span>
                                                     <span class="en">Email</span>
                                                 </label>
-                                                <input type="text" class="form-control" id="government_field" disabled
-                                                    name="investor_gov_email" value="{{ $profile->investor_gov_email }}"
+                                                <input id="government_field" type="text" class="form-control" disabled
+                                                    name="parent_gov_email" value="{{ $profile->parent_gov_email }}"
                                                     {{ $profile->status == 1 ? 'disabled' : '' }}>
                                             </fieldset>
                                         </div>
-                                        <div class="col-12 mt-3">
-                                            <fieldset class="form-group">
-                                                <label>
-                                                    <span class="mm">လိပ်စာ</span>
-                                                    <span class="en">Address</span>
-                                                </label>
-                                                <b class="text-danger">*</b>
-                                                <br />
-                                                <textarea class="form-control" id="government_field" name="investor_gov_address" disabled
-                                                    {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->investor_gov_address }}</textarea>
-                                            </fieldset>
-                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 mt-3">
+                                        <fieldset class="form-group">
+                                            <label>
+                                                <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                                <span class="en">Company Address</span>
+                                            </label>
+                                            <b class="text-danger">*</b>
+                                            <br />
+                                            <textarea class="form-control" disabled name="parentAddress" {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
+                                        </fieldset>
                                     </div>
                                 </div>
                             </div>
-                            <div class="mt-4">
-                                <p class="mb-1">
-                                    <span class="mm">အဆင့်အမြင့်ဆုံးအဖွဲ့အစည်း</span>
-                                    <span class="en">Ultimate Organization</span>
-                                </p>
+                        </div>
 
-                                <div class="form-check form-check-inline">
-                                    <input id="ultimateYes" class="form-check-input" type="radio" name="ultimateRadio" value="1" disabled
-                                        {{ $profile->ultimate_organization_type != 0 || $profile->ultimate_organization_type == null ? 'checked' : '' }}
-                                        @disabled($profile->freezed)>
-                                    <label class="form-check-label" for="ultimateYes">Yes</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input id="ultimateNo" class="form-check-input" type="radio" name="ultimateRadio" value="0" disabled
-                                        {{ $profile->ultimate_organization_type == 0 ? 'checked' : '' }}
-                                        @disabled($profile->freezed)>
-                                    <label class="form-check-label" for="ultimateNo">No</label>
-                                </div>
-                                <div class="ultimateInfo {{ $profile->ultimate_organization_type == 0 ? 'd-none' : '' }} my-3">
-                                    <div class="row">
-                                        <div class="col-6 ultimateTypeSelect">
-                                            <fieldset class="form-group">
-                                                <label>
-                                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
-                                                    <span class="en">Organization Type</span>
-                                                </label>
-                                                <select disabled class="form-control ultimateType" name="ultimateType"
-                                                    @disabled($profile->freezed)>
-                                                    <option value="Company"
-                                                        {{ $profile->ultimate_organization_type == 'Company' ? 'selected' : '' }}>
-                                                        Company
-                                                    </option>
-                                                    <option value="Government"
-                                                        {{ $profile->ultimate_organization_type == 'Government' ? 'selected' : '' }}>
-                                                        Government
-                                                    </option>
-                                                </select>
-                                            </fieldset>
-                                        </div>
-                                    </div>
-                                    <div id="ultimate_company" class="ultimateCom">
-                                        <div class="row mt-3">
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ကုမ္ပဏီအမည်</span>
-                                                        <span class="en">Company Name</span>
-                                                    </label>
-                                                    <input disabled id="ultimateCompanyName" class="form-control" name="ultimateCompanyName"
-                                                        value="{{ $profile->ultimate_company_name }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                                        <span class="en">Company Registration No</span>
-                                                    </label>
-                                                    <input disabled id="ultimateRegistrationNo" class="form-control" name="ultimateRegistrationNo"
-                                                        value="{{ $profile->ultimate_company_registration_no }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
-                                                        <span class="en">Company Registration Date</span>
-                                                    </label>
-                                                    <input disabled id="ultimateCompanyRegistrationDate" type="date" class="form-control"
-                                                        name="ultimate_company_registration_date"
-                                                        value="{{ $profile->ultimate_company_registration_date }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">နိုင်ငံ</span>
-                                                        <span class="en">Country</span>
-                                                    </label>
-                                                    <select disabled name="ultimateCountry"
-                                                        class="form-control ultimate_company_country ultimateCountry search"
-                                                        @disabled($profile->freezed)>
-                                                        <option value="">Select</option>
-                                                        @foreach ($countries as $result)
-                                                            <option value="{{ $result->id }}"
-                                                                {{ $result->id == $profile->ultimate_established_country ? 'selected' : '' }}>
-                                                                {{ $result->CountryName }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖုန်း</span>
-                                                        <span class="en">Phone</span>
-                                                    </label>
-                                                    <input disabled id="ultimateCompanyPhone" class="form-control" name="ultimate_company_phone"
-                                                        value="{{ $profile->ultimate_company_phone }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖက်စ်</span>
-                                                        <span class="en">Fax</span>
-                                                    </label>
-                                                    <input disabled id="ultimateCompanyFax" class="form-control" name="ultimate_company_fax"
-                                                        value="{{ $profile->ultimate_company_fax }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">အီးမေးလ်</span>
-                                                        <span class="en">Email</span>
-                                                    </label>
-                                                    <input disabled id="ultimateCompanyEmail" class="form-control" name="ultimate_company_email"
-                                                        value="{{ $profile->ultimate_company_email }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="government_company" class="ultimateGov">
-                                        <div class="row mt-3">
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">အစိုးရဌာနအမည်</span>
-                                                        <span class="en">Government Department Name</span>
-                                                    </label>
-                                                    <input disabled id="ultimateGovName" class="form-control" name="ultimateGovName"
-                                                        value="{{ $profile->ultimate_gov_name }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဝန်ကြီးဌာနအမည်</span>
-                                                        <span class="en">Ministry Name</span>
-                                                    </label>
-                                                    <input disabled id="ultimateMinistryName" class="form-control" name="ultimate_gov_ministry_name"
-                                                        value="{{ $profile->ultimate_gov_ministry_name }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖုန်း</span>
-                                                        <span class="en">Phone/span>
-                                                    </label>
-                                                    <input disabled id="ultimateGovPhone" class="form-control" name="ultimate_gov_phone"
-                                                        value="{{ $profile->ultimate_gov_phone }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖက်စ်</span>
-                                                        <span class="en">Fax</span>
-                                                    </label>
-                                                    <input disabled id="ultimateGovFax" class="form-control" name="ultimate_gov_fax"
-                                                        value="{{ $profile->ultimate_gov_fax }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">အီးမေးလ်</span>
-                                                        <span class="en">Email</span>
-                                                    </label>
-                                                    <input disabled id="ultimateGovEmail" class="form-control" name="ultimate_gov_email"
-                                                        value="{{ $profile->ultimate_gov_email }}"
-                                                        @disabled($profile->freezed)>
-                                                </fieldset>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 mt-3">
-                                            <fieldset class="form-group">
-                                                <label>
-                                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
-                                                    <span class="en">Company Address</span>
-                                                </label>
-                                                <b class="text-danger">*</b>
-                                                <br />
-                                                <textarea disabled class="form-control" name="ultimateAddress" @disabled($profile->freezed)>{{ $profile->ultimate_address }}</textarea>
-                                            </fieldset>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mt-4">
-                                <p class="mb-1">
-                                    <span class="mm">ပင်မအဖွဲ့အစည်း</span>
-                                    <span class="en">Principal Organization</span>
-                                </p>
-
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentYes" disabled
-                                        value="1"
-                                        {{ $profile->ParentOrganizationType != 0 || $profile->ParentOrganizationType == null ? 'checked' : '' }}
-                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                    <label class="form-check-label" for="parentYes">Yes</label>
-                                </div>
-                                <div class="form-check form-check-inline">
-                                    <input class="form-check-input" type="radio" name="parentRadio" id="parentNo" disabled
-                                        value="0" {{ $profile->ParentOrganizationType == 0 ? 'checked' : '' }}
-                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                    <label class="form-check-label" for="parentNo">No</label>
-                                </div>
-                                <div class="parentInfo my-3 {{ $profile->ParentOrganizationType == 0 ? 'd-none' : '' }}">
-                                    <div class="row">
-                                        <div class="col-6 parentTypeSelect">
-                                            <fieldset class="form-group">
-                                                <label>
-                                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
-                                                    <span class="en">Organization Type</span>
-                                                </label>
-                                                <select class="form-control parentType" name="parentType" disabled
-                                                    {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                    <option value="Company"
-                                                        {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
-                                                        Company
-                                                    </option>
-                                                    <option value="Government"
-                                                        {{ $profile->ParentOrganizationType == 'Government' ? 'selected' : '' }}>
-                                                        Government
-                                                    </option>
-                                                </select>
-                                            </fieldset>
-                                        </div>
-                                    </div>
-                                    <div id="parent_company" class="parentCom">
-                                        <div class="row mt-3">
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ကုမ္ပဏီအမည်</span>
-                                                        <span class="en">Company Name</span>
-                                                    </label>
-                                                    <input type="text" id="parentCompanyName" class="form-control" disabled
-                                                        name="parentCompanyName"
-                                                        value="{{ $profile->ParentCompanyName }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                                        <span class="en">Company Registration No</span>
-                                                    </label>
-                                                    <input type="text" id="ParentRegistrationNo" class="form-control"
-                                                        name="ParentRegistrationNo" disabled
-                                                        value="{{ $profile->ParentRegistrationNo }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
-                                                        <span class="en">Company Registration Date</span>
-                                                    </label>
-                                                    <input type="date" id="company_field" class="form-control"
-                                                        name="parent_company_registration_date" disabled
-                                                        value="{{ $profile->parent_company_registration_date }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group ">
-                                                    <label>
-                                                        <span class="mm">နိုင်ငံ</span>
-                                                        <span class="en">Country</span>
-                                                    </label>
-                                                    <select name="parentCountry" disabled
-                                                        class="form-control parent_company_country parentCountry search"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                        <option value="">Select</option>
-                                                        @foreach ($countries as $result)
-                                                            <option value="{{ $result->id }}"
-                                                                {{ $result->id == $profile->parentEstablishCountry ? 'selected' : '' }}>
-                                                                {{ $result->CountryName }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖုန်း</span>
-                                                        <span class="en">Phone/span>
-                                                    </label>
-                                                    <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_phone" disabled
-                                                        value="{{ $profile->parent_company_phone }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖက်စ်</span>
-                                                        <span class="en">Fax</span>
-                                                    </label>
-                                                    <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_fax" disabled
-                                                        value="{{ $profile->parent_company_fax }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">အီးမေးလ်</span>
-                                                        <span class="en">Email</span>
-                                                    </label>
-                                                    <input type="text" id="company_field" class="form-control"
-                                                        name="parent_company_email" disabled
-                                                        value="{{ $profile->parent_company_email }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div id="government_company" class="parentGov">
-                                        <div class="row mt-3">
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">အစိုးရဌာနအမည်</span>
-                                                        <span class="en">Government Department Name</span>
-                                                    </label>
-                                                    <input type="text" class="form-control" id="parentGovName"
-                                                        name="parentGovName" value="{{ $profile->ParentGovName }}" disabled
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-6 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဝန်ကြီးဌာနအမည်</span>
-                                                        <span class="en">Ministry Name</span>
-                                                    </label>
-                                                    <input type="text" class="form-control" id="government_field"
-                                                        name="parent_gov_ministry_name" disabled
-                                                        value="{{ $profile->parent_gov_ministry_name }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖုန်း</span>
-                                                        <span class="en">Phone/span>
-                                                    </label>
-                                                    <input type="text" class="form-control" id="government_field" disabled
-                                                        name="parent_gov_phone" value="{{ $profile->parent_gov_phone }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">ဖက်စ်</span>
-                                                        <span class="en">Fax</span>
-                                                    </label>
-                                                    <input type="text" class="form-control" id="government_field" disabled
-                                                        name="parent_gov_fax" value="{{ $profile->parent_gov_fax }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                            <div class="col-4 mt-3">
-                                                <fieldset class="form-group">
-                                                    <label>
-                                                        <span class="mm">အီးမေးလ်</span>
-                                                        <span class="en">Email</span>
-                                                    </label>
-                                                    <input type="text" class="form-control" id="government_field" disabled
-                                                        name="parent_gov_email" value="{{ $profile->parent_gov_email }}"
-                                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                                </fieldset>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12 mt-3">
-                                            <fieldset class="form-group">
-                                                <label>
-                                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
-                                                    <span class="en">Company Address</span>
-                                                </label>
-                                                <b class="text-danger">*</b>
-                                                <br />
-                                                <textarea class="form-control" disabled name="parentAddress" {{ $profile->status == 1 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
-                                            </fieldset>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row mt-3">
-                                <div class="col-md-12 mt-3">
-                                    အဆိုပြု ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းဆောင်ရွက်ရာတွင် တိုက်ရိုက်ပါဝင်သည့်
-                                    လက်အောက်ခံကုမ္ပဏီများရှိလျှင် အဆိုပါ ကုမ္ပဏီများ၏ အမည်ကိုဖော်ပြရန် -
-                                    </span>
-                                    <br>
-                                    <div class="form-group mt-3">
-                                        <div class="col-md-12">
-                                            <div id="DirectorTbl_wrapper" class=" form-inline dt-bootstrap no-footer">
-                                                <div class="row">
-                                                    <div class="col-sm-12">
-                                                        <table class="table table-bordered text-center "
-                                                            style="width: 100%; overflow-x: scroll;">
-                                                            <thead>
+                        <div class="row mt-3">
+                            <div class="col-md-12 mt-3">
+                                အဆိုပြု ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းဆောင်ရွက်ရာတွင် တိုက်ရိုက်ပါဝင်သည့်
+                                လက်အောက်ခံကုမ္ပဏီများရှိလျှင် အဆိုပါ ကုမ္ပဏီများ၏ အမည်ကိုဖော်ပြရန် -
+                                </span>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="col-md-12">
+                                        <div id="DirectorTbl_wrapper" class=" form-inline dt-bootstrap no-footer">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <table class="table table-bordered text-center "
+                                                        style="width: 100%; overflow-x: scroll;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="sorting" style="width: 133px;">
+                                                                    ကုမ္ပဏီအမည်
+                                                                </th>
+                                                                <th class="sorting" style="width: 133px;">
+                                                                    ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ
+                                                                </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @foreach ($affiliate as $result)
                                                                 <tr>
-                                                                    <th class="sorting" style="width: 133px;">
-                                                                        ကုမ္ပဏီအမည်
-                                                                    </th>
-                                                                    <th class="sorting" style="width: 133px;">
-                                                                        ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ
-                                                                    </th>
+                                                                    <td>{{ $result->name }}</td>
+                                                                    <td>{{ $result->country?->CountryName }}</td>
                                                                 </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                                @foreach ($affiliate as $result)
-                                                                    <tr>
-                                                                        <td>{{ $result->name }}</td>
-                                                                        <td>{{ $result->country?->CountryName }}</td>
-                                                                    </tr>
-                                                                @endforeach
+                                                            @endforeach
 
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
+                                                        </tbody>
+                                                    </table>
                                                 </div>
                                             </div>
                                         </div>
@@ -1221,659 +1225,666 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <div id="businessData" class="tabcontent">
-                        <div class="container mb-5">
-                            <h3 class="text-center mt-4">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</h3>
-                            <div class="row">
+                <div id="businessData" class="tabcontent">
+                    <div class="container mb-5">
+                        <h3 class="text-center mt-4">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</h3>
+                        <div class="row">
 
-                                <div class="col-12 mt-3">
-                                    <fieldset class="form-group">
-                                        <label>လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား</label> <br>
-                                        <select name="comBusinessType" class="form-select investmentDiv" disabled>
-                                            <option value="">Select</option>
-                                            @foreach ($businessType as $result)
-                                                <option value="{{ $result->id }}"
-                                                    @if ($result->id == $profile->businessActivity_id) selected @endif>
-                                                    {{ $result->code }}-{{ $result->name }}</option>
-                                            @endforeach
-                                        </select>
-                                        <label for="" class="modallabel col-md-12 mt-3">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</label>
-                                        <input class="form-control" disabled value="{{ $profile->business_system?->name }}">
-                                        <label class="modallabel col-md-12 mt-3" style="padding:0px;">လုပ်ငန်းအမျိုးအစား
-                                            (အသေးစိတ်)</label>
-                                        <input type="text" name="businessTypeDes" class="form-control mt-2"
-                                            value="{{ $profile->BusinessTypeDes }}" disabled>
-                                    </fieldset>
-                                </div>
-                                <div class="col-6 mt-3">
-                                    <label class="modallabel col-md-12 " style="padding:0px;">ပြည်တွင်းရောင်းချမှုအချိုး
-                                        </span></label>
-                                    <input type="number" class="form-control mt-2 localBusinessRatio"
-                                        name="localBusinessRatio" value="{{ $profile->local_sale_ratio }}" disabled>
-                                </div>
-                                <div class="col-6 mt-3">
-                                    <label class="modallabel col-md-12 " style="padding:0px;">ပြည်ပရောင်းချမှုအချိုး
-                                        </span></label>
-                                    <input type="number" name="foreignBusinessRatio"
-                                        class="form-control mt-2 foreignBusinessRatio"
-                                        value="{{ $profile->foreign_sale_ratio }}" disabled>
-                                </div>
-                                <div class="col-md-12 mt-3">
-                                    ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
-                                    <br>
-                                    <div class="form-group mt-3">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <table class="table table-bordered text-center">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>
-                                                                ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)
-                                                            </th>
-                                                            <th>
-                                                                ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)
-                                                            </th>
-                                                            <th>
-                                                                ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
-                                                            </th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($investPeriod as $result)
-                                                            <tr>
-                                                                <td>{{ formatDateMM($result->InvestmentStartDate) }}</td>
-                                                                <td>{{ formatDateMM($result->InvestmentEndDate) }}</td>
-                                                                <td>{{ formatPeriodMM($result->InvYear, $result->InvMonth, $result->InvDay) }}</td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <x-yes-no-file multiple name="investment_extension">
-                                        <span class="en">Have you ever increased Investment Period?</span>
-                                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်းတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
-                                    </x-yes-no-file>
-                                </div>
-
-                                <div class="col-md-12 mt-3">
-                                    <b>တည်ဆောက်ရေးကာလ</b>
-                                    <br>
-                                    <div class="form-group mt-3">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <table class="table table-bordered text-center">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>
-                                                                အကြောင်းအရာ
-                                                            </th>
-                                                            <th>
-                                                                တည်ဆောက်ရေးကာလ(မှ)
-                                                            </th>
-                                                            <th>
-                                                                တည်ဆောက်ရေးကာလ(အထိ)
-                                                            </th>
-                                                            <th>
-                                                                တည်ဆောက်ရေးကာလသက်တမ်း
-                                                            </th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($constPeriod as $result)
-                                                            <tr>
-                                                                <td>
-                                                                    @if ($result->ApplyTimes == 0)
-                                                                        မူလ
-                                                                    @elseif($result->ApplyTimes == 1)
-                                                                        ပထမအကြိမ်
-                                                                    @elseif($result->ApplyTimes == 2)
-                                                                        ဒုတိယအကြိမ်
-                                                                    @else
-                                                                        ထပ်တိုး
-                                                                    @endif
-                                                                </td>
-                                                                <td>{{ formatDateMM($result->construction_date_from) }}</td>
-                                                                <td>{{ formatDateMM($result->construction_date_to) }}</td>
-                                                                <td>{{ formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay) }}</td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <x-yes-no-file multiple name="construction_extension">
-                                        <span class="en">Have you ever increased Construction Period?</span>
-                                        <span class="mm">တည်ဆောက်ရေးကာလတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
-                                    </x-yes-no-file>
-                                </div>
-
-                                <div class="col-md-12 mt-3">
-                                    <b>ဒါရိုက်တာစာရင်း</b>
-                                    <br>
-                                    <div class="form-group mt-3">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <table class="table table-bordered text-center">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>
-                                                                အမည်
-                                                            </th>
-                                                            <th>
-                                                                ဖုန်းနံပါတ်
-                                                            </th>
-                                                            <th>
-                                                                အီးမေးလ်လိပ်စာ
-                                                            </th>
-                                                            <th>
-                                                                နိုင်ငံသား
-                                                            </th>
-                                                            <th>
-                                                                နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/ပတ်စ်ပို့
-                                                            </th>
-                                                            <th>
-                                                                ပြည်တွင်း/ပြည်ပလိပ်စာ
-                                                            </th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($directors as $result)
-                                                            <tr>
-                                                                <td>{{ $result->name }}</td>
-                                                                <td>{{ $result->phone }}</td>
-                                                                <td>{{ $result->email }}</td>
-                                                                <td>{{ $result->nationality }}</td>
-                                                                <td>{{ $result->nrcandpassport }}</td>
-                                                                <td>{{ $result->address }}</td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-12 mt-3">
-                                    <b>အစုရှယ်ယာရှင်</b>
-                                    <br>
-                                    <div class="form-group mt-3">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <table class="table table-bordered  text-center">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>
-                                                                ရင်းနှီးမြှုပ်နံသူအမျိုးအစား:
-                                                            </th>
-                                                            <th>
-                                                                ရှယ်ယာရှင်အမည်
-                                                            </th>
-                                                            <th>
-                                                                တစ်စုနှုန်းထားတစ်စုနှုန်းထား
-                                                            </th>
-                                                            <th>
-                                                                ရှယ်ယာအချိုး
-                                                            <th>
-                                                                စုစုပေါင်းတန်ဖိုး
-                                                            </th>
-                                                            <th>
-                                                                ငွေကြေးပုံစံ
-                                                            </th>
-                                                            <th>လုပ်ဆောင်ချက်</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody class="shareHolderTable">
-                                                        @foreach ($shareHolders as $result)
-                                                            <tr>
-                                                                <td>{{ $result->type }}</td>
-                                                                <td>
-                                                                    @if ($result->type == 'Company')
-                                                                        {{ $result->CompanyName }}
-                                                                    @elseif($result->type == 'Individual')
-                                                                        {{ $result->name }}
-                                                                    @else
-                                                                        {{ $result->GovernmentName }}
-                                                                    @endif
-                                                                </td>
-                                                                <td>{{ $result->qty }}</td>
-                                                                <td>{{ $result->ratio }}</td>
-                                                                <td>{{ $result->rate }}</td>
-                                                                <td>{{ $result->currency->type }}</td>
-                                                                <td><button type="button"
-                                                                        class="btn btn-success show_shareHolder ms-1 btn-sm me-2"
-                                                                        value="{{ $result->id }}"
-                                                                        data-bs-toggle="modal"
-                                                                        data-bs-target="#shareholderDetail"><i
-                                                                            class="fas fa-clipboard"></i></button></td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
+                            <div class="col-12 mt-3">
+                                <fieldset class="form-group">
+                                    <label>လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား</label> <br>
+                                    <select name="comBusinessType" class="form-select investmentDiv" disabled>
+                                        <option value="">Select</option>
+                                        @foreach ($businessType as $result)
+                                            <option value="{{ $result->id }}"
+                                                @if ($result->id == $profile->businessActivity_id) selected @endif>
+                                                {{ $result->code }}-{{ $result->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <label for=""
+                                        class="modallabel col-md-12 mt-3">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</label>
+                                    <input class="form-control" disabled value="{{ $profile->business_system?->name }}">
+                                    <label class="modallabel col-md-12 mt-3" style="padding:0px;">လုပ်ငန်းအမျိုးအစား
+                                        (အသေးစိတ်)</label>
+                                    <input type="text" name="businessTypeDes" class="form-control mt-2"
+                                        value="{{ $profile->BusinessTypeDes }}" disabled>
+                                </fieldset>
                             </div>
+                            <div class="col-6 mt-3">
+                                <label class="modallabel col-md-12 " style="padding:0px;">ပြည်တွင်းရောင်းချမှုအချိုး
+                                    </span></label>
+                                <input type="number" class="form-control mt-2 localBusinessRatio"
+                                    name="localBusinessRatio" value="{{ $profile->local_sale_ratio }}" disabled>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <label class="modallabel col-md-12 " style="padding:0px;">ပြည်ပရောင်းချမှုအချိုး
+                                    </span></label>
+                                <input type="number" name="foreignBusinessRatio"
+                                    class="form-control mt-2 foreignBusinessRatio"
+                                    value="{{ $profile->foreign_sale_ratio }}" disabled>
+                            </div>
+                            <div class="col-md-12 mt-3">
+                                ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)
+                                                        </th>
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)
+                                                        </th>
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($investPeriod as $result)
+                                                        <tr>
+                                                            <td>{{ formatDateMM($result->InvestmentStartDate) }}</td>
+                                                            <td>{{ formatDateMM($result->InvestmentEndDate) }}</td>
+                                                            <td>{{ formatPeriodMM($result->InvYear, $result->InvMonth, $result->InvDay) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <x-yes-no-file multiple name="investment_extension">
+                                    <span class="en">Have you ever increased Investment Period?</span>
+                                    <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်းတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
+                                </x-yes-no-file>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <b>တည်ဆောက်ရေးကာလ</b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            အကြောင်းအရာ
+                                                        </th>
+                                                        <th>
+                                                            တည်ဆောက်ရေးကာလ(မှ)
+                                                        </th>
+                                                        <th>
+                                                            တည်ဆောက်ရေးကာလ(အထိ)
+                                                        </th>
+                                                        <th>
+                                                            တည်ဆောက်ရေးကာလသက်တမ်း
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($constPeriod as $result)
+                                                        <tr>
+                                                            <td>
+                                                                @if ($result->ApplyTimes == 0)
+                                                                    မူလ
+                                                                @elseif($result->ApplyTimes == 1)
+                                                                    ပထမအကြိမ်
+                                                                @elseif($result->ApplyTimes == 2)
+                                                                    ဒုတိယအကြိမ်
+                                                                @else
+                                                                    ထပ်တိုး
+                                                                @endif
+                                                            </td>
+                                                            <td>{{ formatDateMM($result->construction_date_from) }}</td>
+                                                            <td>{{ formatDateMM($result->construction_date_to) }}</td>
+                                                            <td>{{ formatPeriodMM($result->ConstructionYear, $result->ConstructionMonth, $result->ConstructionDay) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <x-yes-no-file multiple name="construction_extension">
+                                    <span class="en">Have you ever increased Construction Period?</span>
+                                    <span class="mm">တည်ဆောက်ရေးကာလတိုးမြှင့်ခဲ့ခြင်းရှိပါသလား</span>
+                                </x-yes-no-file>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <b>ဒါရိုက်တာစာရင်း</b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            အမည်
+                                                        </th>
+                                                        <th>
+                                                            ဖုန်းနံပါတ်
+                                                        </th>
+                                                        <th>
+                                                            အီးမေးလ်လိပ်စာ
+                                                        </th>
+                                                        <th>
+                                                            နိုင်ငံသား
+                                                        </th>
+                                                        <th>
+                                                            နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်/ပတ်စ်ပို့
+                                                        </th>
+                                                        <th>
+                                                            ပြည်တွင်း/ပြည်ပလိပ်စာ
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($directors as $result)
+                                                        <tr>
+                                                            <td>{{ $result->name }}</td>
+                                                            <td>{{ $result->phone }}</td>
+                                                            <td>{{ $result->email }}</td>
+                                                            <td>{{ $result->nationality }}</td>
+                                                            <td>{{ $result->nrcandpassport }}</td>
+                                                            <td>{{ $result->address }}</td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mt-3">
+                                <b>အစုရှယ်ယာရှင်</b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered  text-center">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            ရင်းနှီးမြှုပ်နံသူအမျိုးအစား:
+                                                        </th>
+                                                        <th>
+                                                            ရှယ်ယာရှင်အမည်
+                                                        </th>
+                                                        <th>
+                                                            တစ်စုနှုန်းထားတစ်စုနှုန်းထား
+                                                        </th>
+                                                        <th>
+                                                            ရှယ်ယာအချိုး
+                                                        <th>
+                                                            စုစုပေါင်းတန်ဖိုး
+                                                        </th>
+                                                        <th>
+                                                            ငွေကြေးပုံစံ
+                                                        </th>
+                                                        <th>လုပ်ဆောင်ချက်</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="shareHolderTable">
+                                                    @foreach ($shareHolders as $result)
+                                                        <tr>
+                                                            <td>{{ $result->type }}</td>
+                                                            <td>
+                                                                @if ($result->type == 'Company')
+                                                                    {{ $result->CompanyName }}
+                                                                @elseif($result->type == 'Individual')
+                                                                    {{ $result->name }}
+                                                                @else
+                                                                    {{ $result->GovernmentName }}
+                                                                @endif
+                                                            </td>
+                                                            <td>{{ $result->qty }}</td>
+                                                            <td>{{ $result->ratio }}</td>
+                                                            <td>{{ $result->rate }}</td>
+                                                            <td>{{ $result->currency->type }}</td>
+                                                            <td><button type="button"
+                                                                    class="btn btn-success show_shareHolder ms-1 btn-sm me-2"
+                                                                    value="{{ $result->id }}" data-bs-toggle="modal"
+                                                                    data-bs-target="#shareholderDetail"><i
+                                                                        class="fas fa-clipboard"></i></button></td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
+                </div>
 
-                    <div id="capital" class="tabcontent">
-                        <div class=" mb-5">
-                            <h3 class="text-center">
-                                <span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span>
-                                <span class="en">Capital</span>
-                            </h3>
-                            <h5 class="my-4">
-                                <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
-                                <span class="en">Capital Contribution</span>
-                            </h5>
-                            <div class="row mt-3">
-                                <div class="col-6 row">
-                                    <div class="col-10">
-                                        <fieldset class="form-group">
-                                            <label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း)
-                                                </span><span class="en">Total Investment Amount (In Million)</span>
-                                            </label>
-
-                                            <input type="text" class="form-control mt-2" min="0" disabled
-                                                name="TotalInvestmentAmount"
-                                                value="{{ $profile->capital?->TotalInvestmentAmount }}"
-                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="total_currency_id" disabled
-                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                            @foreach ($currencies as $currency)
-                                                <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital?->total_currency_id == $currency->id ? 'selected' : '' }}>
-                                                    {{ $currency->type }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-6 row">
-                                    <fieldset class="">
-                                        <label for="exchange_rate" class="form-label">
-                                            <span class="mm">ငွေလဲလှယ်မှုနှုန်း</span>
-                                            <span class="en">Exchange Rate</span>
+                <div id="capital" class="tabcontent">
+                    <div class=" mb-5">
+                        <h3 class="text-center">
+                            <span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span>
+                            <span class="en">Capital</span>
+                        </h3>
+                        <h5 class="my-4">
+                            <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ</span>
+                            <span class="en">Capital Contribution</span>
+                        </h5>
+                        <div class="row mt-3">
+                            <div class="col-6 row">
+                                <div class="col-10">
+                                    <fieldset class="form-group">
+                                        <label><span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း)
+                                            </span><span class="en">Total Investment Amount (In Million)</span>
                                         </label>
-                                        <input type="text" min="0" class="form-control" disabled value="{{ $profile->capital?->exchange_rate }}" {{ $profile->status == 1 ? 'disabled' : '' }}>
+
+                                        <input type="text" class="form-control mt-2" min="0" disabled
+                                            name="TotalInvestmentAmount"
+                                            value="{{ $profile->capital?->TotalInvestmentAmount }}"
+                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
                                     </fieldset>
                                 </div>
-                            </div>
-                            <div class="row mt-2">
-                                <div class="col-6 row">
-                                    <div class="col-10">
-                                        <fieldset class="form-group">
-                                            <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
-                                                </span><span class="en">Foreign Capital Amount (In Million)</span>
-                                            </label>
-
-                                            <input type="text" class="form-control mt-2" min="0" disabled
-                                                name="ForeignCapitalAmount"
-                                                value="{{ $profile->capital?->ForeignCapitalAmount }}"
-                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="foreign_currency_id" disabled
-                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                            @foreach ($currencies as $currency)
-                                                <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital?->foreign_currency_id == $currency->id ? 'selected' : '' }}>
-                                                    {{ $currency->type }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+                                <div class="col-2 align-self-end">
+                                    <select class="form-control mt-2" name="total_currency_id" disabled
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        @foreach ($currencies as $currency)
+                                            <option value="{{ $currency->id }}"
+                                                {{ $profile->capital?->total_currency_id == $currency->id ? 'selected' : '' }}>
+                                                {{ $currency->type }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
+                            </div>
+                            <div class="col-6 row">
+                                <fieldset class="">
+                                    <label for="exchange_rate" class="form-label">
+                                        <span class="mm">ငွေလဲလှယ်မှုနှုန်း</span>
+                                        <span class="en">Exchange Rate</span>
+                                    </label>
+                                    <input type="text" min="0" class="form-control" disabled
+                                        value="{{ $profile->capital?->exchange_rate }}"
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-6 row">
+                                <div class="col-10">
+                                    <fieldset class="form-group">
+                                        <label><span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)
+                                            </span><span class="en">Foreign Capital Amount (In Million)</span>
+                                        </label>
 
-                                <div class="col-6 row">
-                                    <div class="col-10">
-                                        <fieldset class="form-group">
-                                            <label><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
-                                                </span><span class="en">Local Capital Amount (In Million)</span>
-                                            </label>
-
-                                            <input type="text" class="form-control mt-2" min="0" disabled
-                                                name="LocalCapitalAmount"
-                                                value="{{ $profile->capital?->LocalCapitalAmount }}"
-                                                {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                        </fieldset>
-                                    </div>
-                                    <div class="col-2 align-self-end">
-                                        <select class="form-control mt-2" name="local_currency_id" disabled
+                                        <input type="text" class="form-control mt-2" min="0" disabled
+                                            name="ForeignCapitalAmount"
+                                            value="{{ $profile->capital?->ForeignCapitalAmount }}"
                                             {{ $profile->status == 1 ? 'disabled' : '' }}>
-                                            @foreach ($currencies as $currency)
-                                                <option value="{{ $currency->id }}"
-                                                    {{ $profile->capital?->local_currency_id == $currency->id ? 'selected' : '' }}>
-                                                    {{ $currency->type }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+                                    </fieldset>
+                                </div>
+                                <div class="col-2 align-self-end">
+                                    <select class="form-control mt-2" name="foreign_currency_id" disabled
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        @foreach ($currencies as $currency)
+                                            <option value="{{ $currency->id }}"
+                                                {{ $profile->capital?->foreign_currency_id == $currency->id ? 'selected' : '' }}>
+                                                {{ $currency->type }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </div>
 
-                            <div class="row mt-3">
-                                <div class="col-md-12">
-                                    <h6> <b> <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယား </span> <span
-                                                class="en">Detail list of Capital to be contributed (Cash) </span> </b>
-                                    </h6>
-                                    <table class="table table-bordered text-center mt-3">
-                                        <thead>
-                                            <tr>
-                                                <th rowspan="2" style="width: 20%">
+                            <div class="col-6 row">
+                                <div class="col-10">
+                                    <fieldset class="form-group">
+                                        <label><span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)
+                                            </span><span class="en">Local Capital Amount (In Million)</span>
+                                        </label>
 
-                                                </th>
-                                                <th rowspan="1" colspan="1" style="width: 40%">
-                                                    <span class="mm">ပြည်တွင်း ထည့်ဝင်မှု</span> <span
-                                                        class="en">Local Capital </span>
-                                                </th>
-                                                <th rowspan="1" colspan="1" style="width: 40%">
-                                                    <span class="mm">ပြည်ပ ထည့်ဝင်မှု</span> <span
-                                                        class="en">Foreign Capital</span>
-                                                </th>
+                                        <input type="text" class="form-control mt-2" min="0" disabled
+                                            name="LocalCapitalAmount"
+                                            value="{{ $profile->capital?->LocalCapitalAmount }}"
+                                            {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                    </fieldset>
+                                </div>
+                                <div class="col-2 align-self-end">
+                                    <select class="form-control mt-2" name="local_currency_id" disabled
+                                        {{ $profile->status == 1 ? 'disabled' : '' }}>
+                                        @foreach ($currencies as $currency)
+                                            <option value="{{ $currency->id }}"
+                                                {{ $profile->capital?->local_currency_id == $currency->id ? 'selected' : '' }}>
+                                                {{ $currency->type }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
 
-                                            </tr>
-                                            <tr>
-                                                <th colspan="1">
-                                                    <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span
-                                                        class="en">Amount (In Millions)</span>
-                                                </th>
-                                                <th colspan="1">
-                                                    <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span
-                                                        class="en">Amount (In Millions)</span>
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td> <span class="mm">ငွေသား </span> <span class="en">Cash</span>
-                                                </td>
-                                                <td class="d-flex">
-                                                    <input type="number" name="cashLocal" class="form-control me-2"
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <h6> <b> <span class="mm">မတည်ငွေရင်းထည့်ဝင်မှုအသေးစိတ်ဇယား </span> <span
+                                            class="en">Detail list of Capital to be contributed (Cash) </span> </b>
+                                </h6>
+                                <table class="table table-bordered text-center mt-3">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" style="width: 20%">
+
+                                            </th>
+                                            <th rowspan="1" colspan="1" style="width: 40%">
+                                                <span class="mm">ပြည်တွင်း ထည့်ဝင်မှု</span> <span
+                                                    class="en">Local Capital </span>
+                                            </th>
+                                            <th rowspan="1" colspan="1" style="width: 40%">
+                                                <span class="mm">ပြည်ပ ထည့်ဝင်မှု</span> <span class="en">Foreign
+                                                    Capital</span>
+                                            </th>
+
+                                        </tr>
+                                        <tr>
+                                            <th colspan="1">
+                                                <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="en">Amount
+                                                    (In Millions)</span>
+                                            </th>
+                                            <th colspan="1">
+                                                <span class="mm">ပမာဏ (သန်းပေါင်း)</span> <span class="en">Amount
+                                                    (In Millions)</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td> <span class="mm">ငွေသား </span> <span class="en">Cash</span>
+                                            </td>
+                                            <td class="d-flex">
+                                                <input type="number" name="cashLocal" class="form-control me-2"
+                                                    step="any" min="0"
+                                                    value="{{ $profile->capital?->cashLocal }}" disabled>
+                                                <select class="form-control currencyCapital" style="width: 30%"disabled>
+                                                    @foreach ($currencies as $currency)
+                                                        <option value="{{ $currency->id }}"
+                                                            {{ 2 == $currency->id ? 'selected' : '' }}>
+                                                            {{ $currency->type }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex">
+                                                    <input type="number" name="cashForeign" class="form-control me-2"
                                                         step="any" min="0"
-                                                        value="{{ $profile->capital?->cashLocal }}" disabled>
-                                                    <select class="form-control currencyCapital"
-                                                        style="width: 30%"disabled>
-                                                        @foreach ($currencies as $currency)
-                                                            <option value="{{ $currency->id }}"
-                                                                {{ 2 == $currency->id ? 'selected' : '' }}>
-                                                                {{ $currency->type }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex">
-                                                        <input type="number" name="cashForeign"
-                                                            class="form-control me-2" step="any" min="0"
-                                                            value="{{ $profile->capital?->cashForeign }}" disabled>
-                                                        <select class="form-control currencyCapital" style="width: 30%"
-                                                            disabled>
-                                                            @foreach ($currencies as $currency)
-                                                                <option value="{{ $currency->id }}"
-                                                                    {{ 1 == $currency->id ? 'selected' : '' }}>
-                                                                    {{ $currency->type }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td> <span class="mm">ချေးငွေ</span> <span class="en">Loan</span>
-                                                </td>
-                                                <td class="d-flex">
-                                                    <input type="number" name="loanLocal" class="form-control me-2"
-                                                        step="any" min="0"
-                                                        value="{{ $profile->capital?->loanLocal }}" disabled>
+                                                        value="{{ $profile->capital?->cashForeign }}" disabled>
                                                     <select class="form-control currencyCapital" style="width: 30%"
                                                         disabled>
                                                         @foreach ($currencies as $currency)
                                                             <option value="{{ $currency->id }}"
-                                                                {{ 2 == $currency->id ? 'selected' : '' }}>
+                                                                {{ 1 == $currency->id ? 'selected' : '' }}>
                                                                 {{ $currency->type }}</option>
                                                         @endforeach
                                                     </select>
-                                                </td>
-                                                <td>
-                                                    <div class="d-flex">
-                                                        <input type="number" name="loanForeign"
-                                                            class="form-control me-2" step="any" min="0"
-                                                            value="{{ $profile->capital?->loanForeign }}" disabled>
-                                                        <select class="form-control currencyCapital" style="width: 30%"
-                                                            disabled>
-                                                            @foreach ($currencies as $currency)
-                                                                <option value="{{ $currency->id }}"
-                                                                    {{ 1 == $currency->id ? 'selected' : '' }}>
-                                                                    {{ $currency->type }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
-                                                    <span class="en">Total Value</span>
-                                                </td>
-                                                <td class="d-flex">
-                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanLocal + $profile->capital?->cashLocal }}" disabled>
-                                                </td>
-                                                <td>
-                                                    <input type="text" class="form-control" value="{{ $profile->capital?->loanForeign + $profile->capital?->cashForeign }}" disabled>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">ချေးငွေ</span> <span class="en">Loan</span>
+                                            </td>
+                                            <td class="d-flex">
+                                                <input type="number" name="loanLocal" class="form-control me-2"
+                                                    step="any" min="0"
+                                                    value="{{ $profile->capital?->loanLocal }}" disabled>
+                                                <select class="form-control currencyCapital" style="width: 30%" disabled>
+                                                    @foreach ($currencies as $currency)
+                                                        <option value="{{ $currency->id }}"
+                                                            {{ 2 == $currency->id ? 'selected' : '' }}>
+                                                            {{ $currency->type }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex">
+                                                    <input type="number" name="loanForeign" class="form-control me-2"
+                                                        step="any" min="0"
+                                                        value="{{ $profile->capital?->loanForeign }}" disabled>
+                                                    <select class="form-control currencyCapital" style="width: 30%"
+                                                        disabled>
+                                                        @foreach ($currencies as $currency)
+                                                            <option value="{{ $currency->id }}"
+                                                                {{ 1 == $currency->id ? 'selected' : '' }}>
+                                                                {{ $currency->type }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
+                                                <span class="en">Total Value</span>
+                                            </td>
+                                            <td class="d-flex">
+                                                <input type="text" class="form-control"
+                                                    value="{{ $profile->capital?->loanLocal + $profile->capital?->cashLocal }}"
+                                                    disabled>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control"
+                                                    value="{{ $profile->capital?->loanForeign + $profile->capital?->cashForeign }}"
+                                                    disabled>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
                             </div>
+                        </div>
 
-                            <div class="row mt-3">
-                                <div class="col-md-12">
-                                    <h6> <b> ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</b> </h6>
-                                    <table class="table table-bordered text-center mt-3">
-                                        <thead>
-                                            <tr>
-                                                <th style="width: 50%">
-                                                    <span class="mm">အမျိုးအစား</span> <span
-                                                        class="en">Categories</span>
-                                                </th>
-                                                <th style="width: 25%">
-                                                    <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
-                                                        class="en">Total Amount in Myanmar Kyat</span>
-                                                </th>
-                                                <th style="width: 25%">
-                                                    <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
-                                                        class="en">Total USD Amount</span>
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td> ငွေသား </td>
-                                                <td>{{ $profile->capital?->cashMMK }}</td>
-                                                <td>{{ $profile->capital?->cashUSD }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
-                                                <td>{{ $profile->capital?->machineMMK }}</td>
-                                                <td>{{ $profile->capital?->machineUSD }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td> ကုန်ကြမ်းပစ္စည်းများ</td>
-                                                <td>{{ $profile->capital?->rawMMK }}</td>
-                                                <td>{{ $profile->capital?->rawUSD }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
-                                                <td>{{ $profile->capital?->constructionMMK }}</td>
-                                                <td>{{ $profile->capital?->constructionUSD }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td> စက်တပ်ယာဉ်များ </td>
-                                                <td>{{ $profile->capital?->vehicleMMK }}</td>
-                                                <td>{{ $profile->capital?->vehicleUSD }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
-                                                <td>{{ $profile->capital?->buildingMMK }}</td>
-                                                <td>{{ $profile->capital?->buildingUSD }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
-                                                <td>{{ $profile->capital?->furnitureMMK }}</td>
-                                                <td>{{ $profile->capital?->furnitureUSD }}</td>
-                                            </tr>
-                                            <tr>
-                                                <td> တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊
-                                                    မူပိုင်ခွင့်
-                                                    စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
-                                                    (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
-                                                <td>{{ $profile->capital?->intellectualUSD }}</td>
-                                                <td>{{ $profile->capital?->intellectualMMK }}</td>
-                                                </td>
-                                            </tr>
-                                            @if ($profile->other_capital != null)
-                                                @foreach ($profile->other_capital as $result)
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <h6> <b> ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</b> </h6>
+                                <table class="table table-bordered text-center mt-3">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 50%">
+                                                <span class="mm">အမျိုးအစား</span> <span
+                                                    class="en">Categories</span>
+                                            </th>
+                                            <th style="width: 25%">
+                                                <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span
+                                                    class="en">Total Amount in Myanmar Kyat</span>
+                                            </th>
+                                            <th style="width: 25%">
+                                                <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span
+                                                    class="en">Total USD Amount</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td> ငွေသား </td>
+                                            <td>{{ $profile->capital?->cashMMK }}</td>
+                                            <td>{{ $profile->capital?->cashUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</td>
+                                            <td>{{ $profile->capital?->machineMMK }}</td>
+                                            <td>{{ $profile->capital?->machineUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> ကုန်ကြမ်းပစ္စည်းများ</td>
+                                            <td>{{ $profile->capital?->rawMMK }}</td>
+                                            <td>{{ $profile->capital?->rawUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> ဆောက်လုပ်ရေးသုံးပစ္စည်းများ </td>
+                                            <td>{{ $profile->capital?->constructionMMK }}</td>
+                                            <td>{{ $profile->capital?->constructionUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> စက်တပ်ယာဉ်များ </td>
+                                            <td>{{ $profile->capital?->vehicleMMK }}</td>
+                                            <td>{{ $profile->capital?->vehicleUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</td>
+                                            <td>{{ $profile->capital?->buildingMMK }}</td>
+                                            <td>{{ $profile->capital?->buildingUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ </td>
+                                            <td>{{ $profile->capital?->furnitureMMK }}</td>
+                                            <td>{{ $profile->capital?->furnitureUSD }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td> တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊
+                                                မူပိုင်ခွင့်
+                                                စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
+                                                (intellectual property rights) ၏ တန်ဖိုးပမာဏ </td>
+                                            <td>{{ $profile->capital?->intellectualUSD }}</td>
+                                            <td>{{ $profile->capital?->intellectualMMK }}</td>
+                                            </td>
+                                        </tr>
+                                        @if ($profile->other_capital != null)
+                                            @foreach ($profile->other_capital as $result)
+                                                <tr>
+                                                    <td>{{ $result->description }} </td>
+                                                    <td>{{ $result->otherMMK }}</td>
+                                                    <td>{{ $result->otherUSD }}</td>
+                                                </tr>
+                                            @endforeach
+                                        @endif
+                                        <tr>
+                                            <td>စုစုပေါင်းတန်ဖိုး</td>
+                                            <td>{{ $profile->capital?->totalMMK }}</td>
+                                            <td>{{ $profile->capital?->totalUSD }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mt-3">
+                                <b> ချေးငွေဆိုင်ရာအချက်အလက် </b>
+                                <br>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center">
+                                                <thead>
                                                     <tr>
-                                                        <td>{{ $result->description }} </td>
-                                                        <td>{{ $result->otherMMK }}</td>
-                                                        <td>{{ $result->otherUSD }}</td>
+                                                        <th>
+                                                            ချေးငွေအမျိုးအစား
+                                                        </th>
+                                                        <th>
+                                                            ပြည်တွင်း/ပြည်ပချေးငွေ
+                                                        </th>
+                                                        <th>
+                                                            ချေးယူမည့်အဖွဲ့အစည်း
+                                                        </th>
+                                                        <th>
+                                                            ချေးငွေပမာဏ
+                                                        </th>
+                                                        <th>
+                                                            အတိုးနှုန်း
+                                                        </th>
+                                                        <th>
+                                                            ငွေကြေး
+                                                        </th>
+                                                        <th>
+                                                            ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ်
+                                                        </th>
                                                     </tr>
-                                                @endforeach
-                                            @endif
-                                            <tr>
-                                                <td>စုစုပေါင်းတန်ဖိုး</td>
-                                                <td>{{ $profile->capital?->totalMMK }}</td>
-                                                <td>{{ $profile->capital?->totalUSD }}</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-12 mt-3">
-                                    <b> ချေးငွေဆိုင်ရာအချက်အလက် </b>
-                                    <br>
-                                    <div class="form-group mt-3">
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <table class="table table-bordered text-center">
-                                                    <thead>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($profile->loan as $result)
                                                         <tr>
-                                                            <th>
-                                                                ချေးငွေအမျိုးအစား
-                                                            </th>
-                                                            <th>
-                                                                ပြည်တွင်း/ပြည်ပချေးငွေ
-                                                            </th>
-                                                            <th>
-                                                                ချေးယူမည့်အဖွဲ့အစည်း
-                                                            </th>
-                                                            <th>
-                                                                ချေးငွေပမာဏ
-                                                            </th>
-                                                            <th>
-                                                                အတိုးနှုန်း
-                                                            </th>
-                                                            <th>
-                                                                ငွေကြေး
-                                                            </th>
-                                                            <th>
-                                                                ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့် ချေးငွေစာချုပ်
-                                                            </th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($profile->loan as $result)
-                                                            <tr>
-                                                                <td>{{ $result->loan_type?->name }}</td>
-                                                                <td>{{ $result->LoanInfo }}</td>
-                                                                <td>{{ $result->LoanOrganization }}</td>
-                                                                <td>{{ $result->LoanAmount }}</td>
-                                                                <td>{{ $result->interest }}</td>
-                                                                <td>{{ $result->currency}} </td>
+                                                            <td>{{ $result->loan_type?->name }}</td>
+                                                            <td>{{ $result->LoanInfo }}</td>
+                                                            <td>{{ $result->LoanOrganization }}</td>
+                                                            <td>{{ $result->LoanAmount }}</td>
+                                                            <td>{{ $result->interest }}</td>
+                                                            <td>{{ $result->currency }} </td>
 
-                                                                <td>
-                                                                    @if ($result->LoanAttah != null)
-                                                                        <a href="{{ $result->LoanAttah }}"
-                                                                            target="_blank" class="btn btn-info btn-info">View</a>
-                                                                    @else
-                                                                        -
-                                                                    @endif
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                                            <td>
+                                                                @if ($result->LoanAttah != null)
+                                                                    <a href="{{ $result->LoanAttah }}" target="_blank"
+                                                                        class="btn btn-info btn-info">View</a>
+                                                                @else
+                                                                    -
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="row">
-                                <div class="col-md-12 mt-3">
-                                    <b><span class=""> နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ</span></b>
-                                    <br>
-                                    <div class="form-group">
-                                        <div class="row mt-2">
-                                            <div class="col-sm-12">
-                                                <table class="table table-bordered text-center">
-                                                    <thead>
+                        <div class="row">
+                            <div class="col-md-12 mt-3">
+                                <b><span class=""> နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ</span></b>
+                                <br>
+                                <div class="form-group">
+                                    <div class="row mt-2">
+                                        <div class="col-sm-12">
+                                            <table class="table table-bordered text-center">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            အကြောင်းအရာ
+                                                        </th>
+                                                        <th>
+                                                            နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)
+                                                        </th>
+                                                        <th>
+                                                            နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)
+
+                                                        </th>
+                                                        <th>
+                                                            နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach ($profile->capital_brought as $result)
                                                         <tr>
-                                                            <th>
-                                                                အကြောင်းအရာ
-                                                            </th>
-                                                            <th>
-                                                                နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (မှ)
-                                                            </th>
-                                                            <th>
-                                                                နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်ကာလ (ထိ)
-
-                                                            </th>
-                                                            <th>
-                                                                နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာရမည့်သက်တမ်း
-                                                            </th>
+                                                            <td>
+                                                                @if ($result->type == 0)
+                                                                    မူလ
+                                                                @else
+                                                                    ထပ်တိုး
+                                                                @endif
+                                                            </td>
+                                                            <td>
+                                                                {{ formatDateMM($result->CapitalBroughtDateFrom) }}
+                                                            </td>
+                                                            <td>
+                                                                {{ formatDateMM($result->CapitalBroughtDateTo) }}
+                                                            </td>
+                                                            <td>
+                                                                {{ formatPeriodMM($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}
+                                                            </td>
                                                         </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @foreach ($profile->capital_brought as $result)
-                                                            <tr>
-                                                                <td>
-                                                                    @if ($result->type == 0)
-                                                                        မူလ
-                                                                    @else
-                                                                        ထပ်တိုး
-                                                                    @endif
-                                                                </td>
-                                                                <td>
-                                                                    {{formatDateMM($result->CapitalBroughtDateFrom)}}
-                                                                </td>
-                                                                <td>
-                                                                    {{ formatDateMM($result->CapitalBroughtDateTo)}}
-                                                                </td>
-                                                                <td>
-                                                                    {{formatPeriodMM($result->capital_brought_year,$result->capital_brought_month,$result->capital_brought_day)}}
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            {{-- <div class="row">
+                        {{-- <div class="row">
                             <div class="col-md-12 mt-3">
                                 <b>ပေးပို့သူအချက်အလက်</b>
                                 <br>
@@ -1911,116 +1922,119 @@
                             </div>
                         </div> --}}
 
-                            <div>
-                                <p class="text-danger">
-                                    <span class="en">Have you ever invested before?</span>
-                                    <span class="mm">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</span>
-                                </p>
-                                <div class="form-check form-check-inline ms-2">
-                                    <input class="form-check-input" type="radio" name="reinvest" id="reinvestYes"
-                                        value="1" {{ $reinvest != 0 ? 'checked' : '' }} disabled>
-                                    <label class="form-check-label" for="reinvestYes">
-                                        Yes
-                                    </label>
-                                </div>
-                                <div class="form-check form-check-inline ms-2">
-                                    <input class="form-check-input" type="radio" name="reinvest" id="reinvestNo"
-                                        value="0" {{ $reinvest == 0 ? 'checked' : '' }} disabled>
-                                    <label class="form-check-label" for="reinvestNo">
-                                        No
-                                    </label>
-                                </div>
+                        <div>
+                            <p class="text-danger">
+                                <span class="en">Have you ever invested before?</span>
+                                <span class="mm">ယခင်ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ဖူးခြင်းရှိပါသလား။</span>
+                            </p>
+                            <div class="form-check form-check-inline ms-2">
+                                <input id="reinvestYes" class="form-check-input" type="radio" name="reinvest"
+                                    value="1" {{ $reinvest != 0 ? 'checked' : '' }} disabled>
+                                <label class="form-check-label" for="reinvestYes">
+                                    Yes
+                                </label>
                             </div>
+                            <div class="form-check form-check-inline ms-2">
+                                <input id="reinvestNo" class="form-check-input" type="radio" name="reinvest"
+                                    value="0" {{ $reinvest == 0 ? 'checked' : '' }} disabled>
+                                <label class="form-check-label" for="reinvestNo">
+                                    No
+                                </label>
+                            </div>
+                        </div>
 
-                            <div class="mt-2 {{ $reinvest != 0 ? '' : 'd-none' }}" id="reinvestDiv">
+                        <div id="reinvestDiv" class="mt-2 {{ $reinvest != 0 ? '' : 'd-none' }}">
 
-                                <table class="table table-bordered text-center">
-                                    <thead>
+                            <table class="table table-bordered text-center">
+                                <thead>
+                                    <tr>
+                                        <th><span class="en">Budget Year</span><span
+                                                class="mm">အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                        <th><span class="en">Reinvestment Budget Year</span><span
+                                                class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                        <th><span class="en">Reinvestment Profit</span><span
+                                                class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
+                                        <th><span class="en">Tax-incentive approved budget year</span><span
+                                                class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span>
+                                        </th>
+                                        <th><span class="en">Tax-incentive budget year</span><span
+                                                class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
+                                        <th><span class="en">Tax-incentive Profit</span><span
+                                                class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($reinvests as $val)
                                         <tr>
-                                            <th><span class="en">Budget Year</span><span
-                                                    class="mm">အမြတ်ငွေရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
-                                            <th><span class="en">Reinvestment Budget Year</span><span
-                                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
-                                            <th><span class="en">Reinvestment Profit</span><span
-                                                    class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့သည့် အမြတ်ငွေ</span></th>
-                                            <th><span class="en">Tax-incentive approved budget year</span><span
-                                                    class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ခွင့်ပြုခဲ့သည့် ဘဏ္ဍာနှစ်</span>
-                                            </th>
-                                            <th><span class="en">Tax-incentive budget year</span><span
-                                                    class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိခဲ့သည့် ဘဏ္ဍာနှစ်</span></th>
-                                            <th><span class="en">Tax-incentive Profit</span><span
-                                                    class="mm">ရရှိခဲ့သည့်အမြတ်ငွေ</span></th>
+                                            <td>{{ $val->BudgetYear }}</td>
+                                            <td>{{ $val->ReinvestBudgetYear }} ( {{ $val->FromDate }} မှ
+                                                {{ $val->ToDate }} အထိ )</td>
+                                            <td>{{ $val->Profit }} {{ $val->reinvestCur->type }}</td>
+                                            <td>
+                                                @if ($val->ApprovedYear)
+                                                    {{ $val->ApprovedYear }} ( {{ $val->ApprovedYearFrom }} မှ
+                                                    {{ $val->ApprovedYearTo }} အထိ
+                                                    )
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if ($val->TaxIncentiveYear)
+                                                    {{ $val->TaxIncentiveYear }} ( {{ $val->TaxYearFrom }} မှ
+                                                    {{ $val->TaxYearTo }} အထိ )
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if ($val->TaxIncentiveProfit)
+                                                    {{ $val->TaxIncentiveProfit }} {{ $val->taxCur->type }}
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                         </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($reinvests as $val)
-                                            <tr>
-                                                <td>{{ $val->BudgetYear }}</td>
-                                                <td>{{ $val->ReinvestBudgetYear }} ( {{ $val->FromDate }} မှ {{ $val->ToDate }} အထိ )</td>
-                                                <td>{{ $val->Profit }} {{ $val->reinvestCur->type }}</td>
-                                                <td>
-                                                    @if ($val->ApprovedYear)
-                                                        {{ $val->ApprovedYear }} ( {{ $val->ApprovedYearFrom }} မှ {{ $val->ApprovedYearTo }} အထိ
-                                                        )
-                                                    @else
-                                                        -
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    @if ($val->TaxIncentiveYear)
-                                                        {{ $val->TaxIncentiveYear }} ( {{ $val->TaxYearFrom }} မှ {{ $val->TaxYearTo }} အထိ )
-                                                    @else
-                                                        -
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    @if ($val->TaxIncentiveProfit)
-                                                        {{ $val->TaxIncentiveProfit }} {{ $val->taxCur->type }}
-                                                    @else
-                                                        -
-                                                    @endif
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                    @endforeach
+                                </tbody>
+                            </table>
 
-                            </div>
+                        </div>
 
-                            {{-- Tranfer Currency --}}
-                            <div>
-                                <p class="text-danger">
-                                    <span class="en">Have you transferred foreign currency?</span>
-                                    <span class="mm">နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
-                                </p>
-                                <div class="form-check form-check-inline ms-2">
-                                    <input id="tranferYes" class="form-check-input" type="radio" name="tranferCur"
-                                        value="1" disabled {{ $transfer != 0 ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="tranferYes">
-                                        Yes
-                                    </label>
-                                </div>
-                                <div class="form-check form-check-inline ms-2">
-                                    <input id="tranferNo" class="form-check-input" type="radio" name="tranferCur"
-                                        value="0" disabled {{ $transfer == 0 ? 'checked' : '' }}>
-                                    <label class="form-check-label" for="tranferNo">
-                                        No
-                                    </label>
-                                </div>
+                        {{-- Tranfer Currency --}}
+                        <div>
+                            <p class="text-danger">
+                                <span class="en">Have you transferred foreign currency?</span>
+                                <span class="mm">နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
+                            </p>
+                            <div class="form-check form-check-inline ms-2">
+                                <input id="tranferYes" class="form-check-input" type="radio" name="tranferCur"
+                                    value="1" disabled {{ $transfer != 0 ? 'checked' : '' }}>
+                                <label class="form-check-label" for="tranferYes">
+                                    Yes
+                                </label>
                             </div>
-                            <div id="transferDiv" class="mt-2 {{ $transfer != 0 ? '' : 'd-none' }}">
-                                <table class="table table-bordered text-center">
-                                    <thead>
-                                        <tr>
-                                            <th>လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</th>
-                                            <th>လွှဲပြောင်းခဲ့သည့် ပမာဏ</th>
-                                            <th>ငွေအမျိုးအစား</th>
-                                            <th>လွှဲပြောင်းလက်ခံ သူအမည်</th>
-                                            <th>လွှဲပြောင်း လက်ခံသည့် နိုင်ငံ</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tranferBody">
-                                        @foreach ($transfers as $transfer)
+                            <div class="form-check form-check-inline ms-2">
+                                <input id="tranferNo" class="form-check-input" type="radio" name="tranferCur"
+                                    value="0" disabled {{ $transfer == 0 ? 'checked' : '' }}>
+                                <label class="form-check-label" for="tranferNo">
+                                    No
+                                </label>
+                            </div>
+                        </div>
+                        <div id="transferDiv" class="mt-2 {{ $transfer != 0 ? '' : 'd-none' }}">
+                            <table class="table table-bordered text-center">
+                                <thead>
+                                    <tr>
+                                        <th>လွှဲပြောင်းခဲ့သည့် ဘဏ္ဍာနှစ်</th>
+                                        <th>လွှဲပြောင်းခဲ့သည့် ပမာဏ</th>
+                                        <th>ငွေအမျိုးအစား</th>
+                                        <th>လွှဲပြောင်းလက်ခံ သူအမည်</th>
+                                        <th>လွှဲပြောင်း လက်ခံသည့် နိုင်ငံ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tranferBody">
+                                    @foreach ($transfers as $transfer)
                                         <tr>
                                             <td>{{ $transfer->transfer_year }}</td>
                                             <td>{{ $transfer->transfer_amount }}</td>
@@ -2028,16 +2042,16 @@
                                             <td>{{ $transfer->transfree_name }}</td>
                                             <td>{{ $transfer->country->CountryName }}</td>
                                         </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="row mt-2">
-                                <x-file class="col" :item="$files->pull('investment_plan_attach')" />
-                                <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
-                            </div>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row mt-2">
+                            <x-file class="col" :item="$files->pull('investment_plan_attach')" />
+                            <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
                         </div>
                     </div>
+                </div>
 
                 @include('admin.investment-location')
 
@@ -2064,7 +2078,7 @@
                                     <div id="" class=" form-inline dt-bootstrap">
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <table class="table table-bordered nowrap  text-center " id=""
+                                                <table id="" class="table table-bordered nowrap  text-center "
                                                     style="width: 100%; overflow-x: scroll;">
                                                     <thead>
                                                         <tr>
@@ -2077,7 +2091,8 @@
                                                                 ဝန်ထမ်းအမျိုးအစား <br> (according to ISCO-08)
                                                             </th>
                                                             <th colspan="8" style="text-align:center;"
-                                                                rowspan="1"> ၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့် စုစုပေါင်းဝန်ထမ်း</th>
+                                                                rowspan="1"> ၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့်
+                                                                စုစုပေါင်းဝန်ထမ်း</th>
                                                         </tr>
                                                         <tr>
                                                             <th colspan="4" style="text-align:center;"
@@ -2134,9 +2149,10 @@
                                                             @foreach ($localEmp as $local)
                                                                 @foreach ($foreignIncrease as $foreignInc)
                                                                     @foreach ($localIncrease as $localInc)
-                                                                        @if ($local->position_id == $foreign->position_id &&
-                                                                            $local->position_id == $localInc->position_id &&
-                                                                            $local->position_id == $foreignInc->position_id)
+                                                                        @if (
+                                                                            $local->position_id == $foreign->position_id &&
+                                                                                $local->position_id == $localInc->position_id &&
+                                                                                $local->position_id == $foreignInc->position_id)
                                                                             <tr>
                                                                                 <td>{{ $i++ }}</td>
                                                                                 <td>{{ $foreign->position?->PositionName }}
@@ -2180,7 +2196,8 @@
                                                             <th colspan="2" rowspan="1" class="text-center">
                                                                 စုစုပေါင်း
                                                             </th>
-                                                            <th rowspan="1" colspan="1" style="border-color: white;" class=" ">
+                                                            <th rowspan="1" colspan="1"
+                                                                style="border-color: white;" class=" ">
                                                                 {{ $mmTotal }}</th>
                                                             <th rowspan="1" colspan="1"></th>
                                                             <th rowspan="1" colspan="1" class="">
@@ -2247,7 +2264,7 @@
                         <div class="form-group">
                             <div class="col-md-12">
                                 <h6 class="mt-2"><b> ၁၀နှစ်အတွင်းနှစ်အလိုက်ခန့်ထားမည့်လူဦးရေစာရင်း</b></h6>
-                                <table class="table table-bordered nowrap mt-3 text-center" id="EmpTbl"
+                                <table id="EmpTbl" class="table table-bordered nowrap mt-3 text-center"
                                     style="width: 100%">
                                     <thead>
                                         <tr>
@@ -2392,17 +2409,18 @@
                                             <td>{{ $result->ApproveLetterNo }}</td>
                                             <td>{{ formatDateMM($result->ApproveDate) }}</td>
                                             <td>{{ $result->StayExtensionTime }}</td>
-                                            <td><a href="{{ asset($result->MICPermitAttach) }}"
-                                                    target="_blank" class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset($result->LabourPhotoAttach) }}"
-                                                    target="_blank" class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset($result->PassportCopyAttach) }}"
-                                                    target="_blank" class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset($result->PledgeAllegianceAttach) }}"
-                                                    target="_blank" class="btn btn-primary ">View</a></td>
+                                            <td><a href="{{ asset($result->MICPermitAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a></td>
+                                            <td><a href="{{ asset($result->LabourPhotoAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a></td>
+                                            <td><a href="{{ asset($result->PassportCopyAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a></td>
+                                            <td><a href="{{ asset($result->PledgeAllegianceAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a></td>
                                             <td>
                                                 @forelse ($result->media as $m)
-                                                    <a href="{{ $m->getFullUrl() }}" target="_blank" class="btn btn-primary m-1"> {{$m->name}} </a>
+                                                    <a href="{{ $m->getFullUrl() }}" target="_blank"
+                                                        class="btn btn-primary m-1"> {{ $m->name }} </a>
                                                 @empty
                                                     -
                                                 @endforelse
@@ -2440,17 +2458,19 @@
                             </tr>
                         </table>
                         <!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
-                        <div class="row" id="foreignForm">
+                        <div id="foreignForm" class="row">
                             @foreach ($product_foreign->groupBy('type') as $type => $products)
                                 <div class="col-md-12 ">
-                                    <table class="table table-bordered display hover cell-border data-table text-center mt-3"
-                                        id="myTableProduct" width="100%"
-                                        style="display: block;overflow-x: auto; overflow-y: hidden;">
+                                    <table id="myTableProduct"
+                                        class="table table-bordered display hover cell-border data-table text-center mt-3"
+                                        width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                                         <thead style="vertical-align:middle; text-align:center;">
                                             <tr class="tr">
-                                                <th colspan="54" style="text-align:left"><span class="en">Foreign
+                                                <th colspan="54" style="text-align:left"><span
+                                                        class="en">Foreign
                                                         Products</span><span
-                                                        class="mm" >အဆိုပြုချက်ပါ{{$type == 1 ?'ထပ်တိုး' :'မူလ'}}ထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span></th>
+                                                        class="mm">အဆိုပြုချက်ပါ{{ $type == 1 ? 'ထပ်တိုး' : 'မူလ' }}ထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span>
+                                                </th>
                                             </tr>
                                             <tr>
 
@@ -2460,7 +2480,7 @@
                                                 <th></th>
                                                 <th></th>
                                                 <!-- <th><span class="en">Export Country</span><span
-                                                                            class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
                                                 <th colspan="5">First Year</th>
                                                 <th colspan="5">Second Year</th>
                                                 <th colspan="5">Third Year</th>
@@ -2481,10 +2501,11 @@
                                                 <th><span class="en">Brand</span><span
                                                         class="mm">ထုတ်ကုန်တံဆိပ်</span></th>
                                                 <!-- <th><span class="en">Export Country</span><span
-                                                                            class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
+    class="mm">တင်ပို့မည့်နိုင်ငံ</span></th> -->
 
                                                 <!-- First Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2497,7 +2518,8 @@
                                                 <!-- First End -->
 
                                                 <!-- Second Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2510,7 +2532,8 @@
                                                 <!-- Second End -->
 
                                                 <!-- Third Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2523,7 +2546,8 @@
                                                 <!-- Third End -->
 
                                                 <!-- Fourth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2536,7 +2560,8 @@
                                                 <!-- Fourth End -->
 
                                                 <!-- Fifth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2549,7 +2574,8 @@
                                                 <!-- Fifth End -->
 
                                                 <!-- Sixth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2562,7 +2588,8 @@
                                                 <!-- Sixth End -->
 
                                                 <!-- Seventh Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2575,7 +2602,8 @@
                                                 <!-- Seventh End -->
 
                                                 <!-- Eighth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2588,7 +2616,8 @@
                                                 <!-- Eighth End -->
 
                                                 <!-- Ninth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2601,7 +2630,8 @@
                                                 <!-- Ninth End -->
 
                                                 <!-- Tenth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2621,7 +2651,7 @@
                                             @foreach ($products as $product_foreigner)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{$product_foreigner->type == 1 ?'ထပ်တိုး' :'မူလ'}}</td>
+                                                    <td>{{ $product_foreigner->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $product_foreigner->Description }}/{{ $product_foreigner->hscode?->code }}
                                                     </td>
                                                     <td>{{ $product_foreigner->Brand }}</td>
@@ -2631,7 +2661,8 @@
                                                             <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->price ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->total ?? '-' }}</td>
-                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}
+                                                            </td>
                                                         @endif
                                                     @endforeach
                                                 </tr>
@@ -2675,7 +2706,7 @@
                                             @foreach ($actual_products['foreign'] ?? [] as $item)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{ $item->desc  }} / {{ $item->hs_code?->code }}</td>
+                                                    <td>{{ $item->desc }} / {{ $item->hs_code?->code }}</td>
                                                     <td>{{ $item->brand }}</td>
                                                     <td>{{ $item->unit }}</td>
                                                     <td>{{ $item->qty }}</td>
@@ -2692,20 +2723,20 @@
 
                         <!----Start---------------------------- ပြည်တွင်းထုတ်ကုန် ---------------------------->
 
-                        <div class="row mt-5" id="localForm">
-                            @foreach ($product_local->groupBy('type') as $type=>$products)
+                        <div id="localForm" class="row mt-5">
+                            @foreach ($product_local->groupBy('type') as $type => $products)
                                 <div class="col-md-12 ">
 
 
-                                    <table
+                                    <table id="myLocalTableProduct"
                                         class="table table-bordered display hover cell-border data-table text-center scrollableTable"
-                                        id="myLocalTableProduct" width="100%"
-                                        style="display: block;overflow-x: auto; overflow-y: hidden;">
+                                        width="100%" style="display: block;overflow-x: auto; overflow-y: hidden;">
                                         <thead style="vertical-align:middle; text-align:center;">
                                             <tr class="tr">
                                                 <th colspan="54" style="text-align:left;"><span class="en">Local
                                                         Products</span><span
-                                                        class="mm">အဆိုပြုချက်ပါ{{$type == 1 ? 'ထပ်တိုး' : 'မူလ'}}ထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span></th>
+                                                        class="mm">အဆိုပြုချက်ပါ{{ $type == 1 ? 'ထပ်တိုး' : 'မူလ' }}ထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span>
+                                                </th>
                                             </tr>
                                             <tr>
 
@@ -2735,7 +2766,8 @@
 
 
                                                 <!-- First Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2748,7 +2780,8 @@
                                                 <!-- First Year End -->
 
                                                 <!-- Second Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2761,7 +2794,8 @@
                                                 <!-- Second End -->
 
                                                 <!-- Third Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2774,7 +2808,8 @@
                                                 <!-- Third End -->
 
                                                 <!-- Fourth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2787,7 +2822,8 @@
                                                 <!-- Fourth End -->
 
                                                 <!-- Fifth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2800,7 +2836,8 @@
                                                 <!-- Fifth End -->
 
                                                 <!-- Sixth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2813,7 +2850,8 @@
                                                 <!-- Sixth End -->
 
                                                 <!-- Seventh Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2826,7 +2864,8 @@
                                                 <!-- Seventh End -->
 
                                                 <!-- Eighth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2839,7 +2878,8 @@
                                                 <!-- Eighth End -->
 
                                                 <!-- Ninth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2852,7 +2892,8 @@
                                                 <!-- Ninth End -->
 
                                                 <!-- Tenth Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
                                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span>
                                                 </th>
@@ -2870,7 +2911,7 @@
                                             @foreach ($products as $product_locate)
                                                 <tr>
                                                     <td>{{ $loop->index + 1 }}</td>
-                                                    <td>{{$product_locate->type == 1 ? 'ထပ်တိုး' : 'မူလ'}}</td>
+                                                    <td>{{ $product_locate->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $product_locate->Description }}/{{ $product_locate->hscode?->code }}
                                                     </td>
                                                     <td>{{ $product_locate->Brand }}</td>
@@ -2880,7 +2921,8 @@
                                                             <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->price ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->total ?? '-' }}</td>
-                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}
+                                                            </td>
                                                         @endif
                                                     @endforeach
                                                 </tr>
@@ -2954,14 +2996,15 @@
                                     <td>{{ $service_foreign->first()?->export?->ExportTypeMM }}</td>
                                 </tr>
                             </table>
-                            <div class="table-responsive" id="foreignServiceForm">
+                            <div id="foreignServiceForm" class="table-responsive">
                                 @foreach ($service_foreign->groupBy('type') as $type => $service)
                                     <table class="table table-bordered mt-5 text-center">
                                         <thead class="text-center">
                                             <tr class="text-start" style="background-color: #F1F1F1">
                                                 <th colspan="52">
                                                     <span class="en">Foreign Services</span>
-                                                    <span class="mm">အဆိုပြုချက်ပါ{{$type == 1 ? 'ထပ်တိုး' : 'မူလ'}}ဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
+                                                    <span
+                                                        class="mm">အဆိုပြုချက်ပါ{{ $type == 1 ? 'ထပ်တိုး' : 'မူလ' }}ဝန်ဆောင်မှုပမာဏ(ပြည်ပ)</span>
                                                 </th>
                                             </tr>
                                             <tr>
@@ -2987,10 +3030,12 @@
                                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
                                                 <!-- First Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3004,9 +3049,11 @@
                                                 <!-- First Year End -->
 
                                                 <!-- Second Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3020,10 +3067,12 @@
                                                 <!-- Second Year End -->
 
                                                 <!-- Third Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3038,10 +3087,12 @@
                                                 <!-- Third Year End -->
 
                                                 <!-- Fourth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3056,10 +3107,12 @@
                                                 <!-- Fourth Year End -->
 
                                                 <!-- Fifth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3074,10 +3127,12 @@
                                                 <!-- Fifth Year End -->
 
                                                 <!-- Sixth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3092,10 +3147,12 @@
                                                 <!-- Sixth Year End -->
 
                                                 <!-- Seventh Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3109,10 +3166,12 @@
                                                 <!-- Seventh Year End -->
 
                                                 <!-- Eighth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3126,10 +3185,12 @@
                                                 <!-- Eighth Year End -->
 
                                                 <!-- Ninth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3143,10 +3204,12 @@
                                                 <!-- Ninth Year End -->
 
                                                 <!-- Tenth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3164,8 +3227,8 @@
                                         <tbody>
                                             @foreach ($service as $service_foreigner)
                                                 <tr>
-                                                    <td>{{$loop->index + 1}}</td>
-                                                    <td>{{$service_foreigner->type == 1 ? 'ထပ်တိုး' : 'မူလ'}}</td>
+                                                    <td>{{ $loop->index + 1 }}</td>
+                                                    <td>{{ $service_foreigner->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $service_foreigner->Description }}</td>
 
                                                     @foreach ($yearlyProducts as $yearlyProduct)
@@ -3174,10 +3237,11 @@
                                                             <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->price ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->total ?? '-' }}</td>
-                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}
+                                                            </td>
                                                         @endif
                                                     @endforeach
-                                                    <td>{{ $service_foreigner->Remark ?? '-'}}</td>
+                                                    <td>{{ $service_foreigner->Remark ?? '-' }}</td>
                                                 </tr>
                                             @endforeach
                                         </tbody>
@@ -3234,14 +3298,15 @@
                                 </table>
                             </div>
 
-                            <div class="table-responsive" id="localServiceForm">
+                            <div id="localServiceForm" class="table-responsive">
                                 @foreach ($service_local->groupBy('type') as $type => $services)
                                     <table class="table table-bordered mt-5 text-center">
                                         <thead class="text-center">
                                             <tr class="text-start" style="background-color: #F1F1F1">
                                                 <th colspan="52">
                                                     <span class="en">Local Services</span>
-                                                    <span class="mm">အဆိုပြုချက်ပါ{{$type == 1 ? 'ထပ်တိုး' : 'မူလ'}}ဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
+                                                    <span
+                                                        class="mm">အဆိုပြုချက်ပါ{{ $type == 1 ? 'ထပ်တိုး' : 'မူလ' }}ဝန်ဆောင်မှုပမာဏ(ပြည်တွင်း)</span>
                                                 </th>
                                             </tr>
                                             <tr>
@@ -3267,10 +3332,12 @@
                                                         class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
 
                                                 <!-- First Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3284,9 +3351,11 @@
                                                 <!-- First Year End -->
 
                                                 <!-- Second Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3300,10 +3369,12 @@
                                                 <!-- Second Year End -->
 
                                                 <!-- Third Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3318,10 +3389,12 @@
                                                 <!-- Third Year End -->
 
                                                 <!-- Fourth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3336,10 +3409,12 @@
                                                 <!-- Fourth Year End -->
 
                                                 <!-- Fifth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3354,10 +3429,12 @@
                                                 <!-- Fifth Year End -->
 
                                                 <!-- Sixth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
 
@@ -3372,10 +3449,12 @@
                                                 <!-- Sixth Year End -->
 
                                                 <!-- Seventh Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3389,10 +3468,12 @@
                                                 <!-- Seventh Year End -->
 
                                                 <!-- Eighth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3406,10 +3487,12 @@
                                                 <!-- Eighth Year End -->
 
                                                 <!-- Ninth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3423,10 +3506,12 @@
                                                 <!-- Ninth Year End -->
 
                                                 <!-- Tenth Year Start -->
-                                                <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span>
+                                                <th><span class="en">Unit</span><span
+                                                        class="mm">ရေတွက်ပုံ</span>
                                                 </th>
 
-                                                <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
+                                                <th><span class="en">အရေအတွက်</span><span
+                                                        class="mm">အရေအတွက်</span>
                                                 </th>
 
                                                 <th><span class="en">Unit Price</span><span
@@ -3444,17 +3529,18 @@
                                         <tbody>
                                             @foreach ($services as $service_localer)
                                                 <tr>
-                                                    <td>{{$loop->index + 1}}</td>
-                                                    <td>{{$service_localer->type == 1 ? 'ထပ်တိုး' : 'မူလ'}}</td>
+                                                    <td>{{ $loop->index + 1 }}</td>
+                                                    <td>{{ $service_localer->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $service_localer->Description }}</td>
 
                                                     @foreach ($yearlyProducts as $yearlyProduct)
                                                         @if ($yearlyProduct->product_id == $service_localer->id)
-                                                            <td>{{ $yearlyProduct->unit ?? '-'}}</td>
+                                                            <td>{{ $yearlyProduct->unit ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->quantity ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->price ?? '-' }}</td>
                                                             <td>{{ $yearlyProduct->total ?? '-' }}</td>
-                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}</td>
+                                                            <td>{{ $yearlyProduct->currency_id == 1 ? 'USD' : 'MMK' }}
+                                                            </td>
                                                         @endif
                                                     @endforeach
                                                     <td>{{ $service_localer->Remark ?? '-' }}</td>
@@ -3557,20 +3643,20 @@
         <br>
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
         <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </label><br>
-            @component('proposal.machine-table')
-                @foreach($machineTax as $val)
-                    @include('admin.machine-row', ['val' => $val])
-                    @php $machineTotal += $val->TotalPrice; @endphp
-                @endforeach
-            @endcomponent
+        @component('proposal.machine-table')
+            @foreach ($machineTax as $val)
+                @include('admin.machine-row', ['val' => $val])
+                @php $machineTotal += $val->TotalPrice; @endphp
+            @endforeach
+        @endcomponent
         <br>
         <label class="text-secondary"><span class="en">Local Purchase</span>ပြည်တွင်းဝယ်ယူမှု</span></label><br>
-            @component('proposal.machine-table')
-                @foreach ($localMachines as $val)
-                    @include('admin.machine-row', ['val' => $val])
-                    @php $machineTotal += $val->TotalPrice; @endphp
-                @endforeach
-            @endcomponent
+        @component('proposal.machine-table')
+            @foreach ($localMachines as $val)
+                @include('admin.machine-row', ['val' => $val])
+                @php $machineTotal += $val->TotalPrice; @endphp
+            @endforeach
+        @endcomponent
         <br>
         <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Total Value - {{ $machineTotal }} $</span>
 
@@ -3672,7 +3758,7 @@
     </div>
     </form>
     </div>
-    <div class=" mb-5 bordercontent tabcontentHead" id="remark">
+    <div id="remark" class=" mb-5 bordercontent tabcontentHead">
         <h3 class="text-center mt-4 ">
             @if (Auth::user()->sections->isEmpty()) Remarks
             @else
@@ -3797,12 +3883,12 @@
     {{-- form end --}}
     </div>
 
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="submitModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
+    <div id="submitModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel"> အချက်အလက်များဖြည့်သွင်းပါ</h5>
+                    <h5 id="exampleModalLabel" class="modal-title"> အချက်အလက်များဖြည့်သွင်းပါ</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="{{ route('profileRemarkStore') }}" method="post" enctype="multipart/form-data">
@@ -3810,12 +3896,12 @@
                     <div class="modal-body ">
                         <input type="text" hidden value="{{ $profile->id }}" name="profileId">
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="confirm" id="inlineRadio1"
+                            <input id="inlineRadio1" class="form-check-input" type="radio" name="confirm"
                                 value="1" checked>
                             <label class="form-check-label" for="inlineRadio1">Approve</label>
                         </div>
                         <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" name="confirm" id="inlineRadio2"
+                            <input id="inlineRadio2" class="form-check-input" type="radio" name="confirm"
                                 value="0">
                             <label class="form-check-label" for="inlineRadio2">Reject</label>
                         </div>
@@ -3836,12 +3922,12 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="sendbackModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
+    <div id="sendbackModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog ">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel"> မှတ်ချက်ရေးသွင်းရန်</h5>
+                    <h5 id="exampleModalLabel" class="modal-title"> မှတ်ချက်ရေးသွင်းရန်</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="{{ route('companyProfileSendback', $profile->id) }}" method="post"
@@ -3867,8 +3953,8 @@
     </div>
 
     {{-- share holder information show --}}
-   <div id="shareholderDetail" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
+    <div id="shareholderDetail" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false"
+        tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -3927,10 +4013,10 @@
                             </fieldset>
                         </div>
                     </div>
-                <div class="ifshare">
+                    <div class="ifshare">
 
+                    </div>
                 </div>
-            </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
@@ -3938,12 +4024,12 @@
         </div>
     </div>
     <!-- Product Modal -->
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="ProductModal" tabindex="-1" role="dialog" aria-labelledby="ProductModalLabel"
-        aria-hidden="true">
+    <div id="ProductModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        role="dialog" aria-labelledby="ProductModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 70%;">
             <div class="modal-content">
                 <div class="modal-header text-white" style="background-color: #00ab46;">
-                    <h5 class="modal-title-product" id="exampleModalLabel">
+                    <h5 id="exampleModalLabel" class="modal-title-product">
                         <i class="fa fa-user-o" aria-hidden="true"></i>ထုတ်ကုန်ပစ္စည်းစာရင်းThe specific product(s) of
                         the investment </span>
 
@@ -3951,7 +4037,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body row container">
-                    <input type="hidden" name="id" id="product_id">
+                    <input id="product_id" type="hidden" name="id">
                     <ul id="errorProduct">
 
                     </ul>
@@ -4261,7 +4347,7 @@
         /**
          * Choose Ultimate Organization (radio)
          */
-         $("input[name='ultimateRadio']").click(function() {
+        $("input[name='ultimateRadio']").click(function() {
             if ($("#ultimateYes").is(":checked")) {
                 $(".ultimateInfo").removeClass('d-none');
                 $(".ultimateInfo").show(1000);
