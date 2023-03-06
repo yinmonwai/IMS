@@ -139,7 +139,7 @@
 
                     <!-- Admin Profile  -->
                     <a href="{{ route('profiles.index') }}"
-                        class="nav_link @if (Route::is('profiles.index')) active @endif">
+                        class="nav_link @if (Route::is('profiles.*')) active @endif">
                         <i class='bx bxs-inbox nav_icon'></i>
                         <span class="nav_name">Profile</span>
                     </a>
