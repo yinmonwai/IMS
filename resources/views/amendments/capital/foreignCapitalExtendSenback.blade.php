@@ -54,28 +54,36 @@
 
                     <div class="col-md-2">
                         <p>
-                            ရက်စွဲ : <span id="date1"></span>
+                            <span class="mm">ရက်စွဲ : {{formatDateMM(now())}}</span>
+                            <span class="en">Date : {{formatDateEN(now())}}</span>
                         </p>
                     </div>
 
                     <input type="text" hidden id="date_sourceID"
                         value="{{ \Carbon\Carbon::parse(now())->format('d-m-Y') }}" />
-                    <script>
+                    {{-- <script>
                         $(document).ready(function() {
                             var dd = document.getElementById("date_sourceID").value;
                             document.getElementById("date1").innerHTML = uniConvert(dd);
                         });
-                    </script>
+                    </script> --}}
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-md-2">
-                        <p>အကြောင်းအရာ ။</p>
+                        <p>
+                            <span class="mm">အကြောင်းအရာ ။</span>
+                            <span class="en">Content -</span>
+                        </p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
-                            <strong>{{ $application_head->profile->CompanyName }} က
-                                {{ $application_head->subject }}</strong>
+                            <strong>
+                                <span class="mm">{{ $application_head->profile->CompanyName }} က
+                                    {{ $application_head->subject }}</span>
+                                <span class="en">{{ $application_head->profile->CompanyName }}'s
+                                    submission to extend the period to bring in foreign capital</span>
+                            </strong>
                         </span>
                     </div>
                 </div>
@@ -83,7 +91,10 @@
                 <br>
                 <div class="row">
                     <div class="col-md-12">
-                        <label>ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</label>
+                        <label>
+                           <span class="mm">ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</span>
+                           <span class="en">Information needs to be amended</span>
+                        </label>
                     </div>
                 </div>
                 <h5></h5>
@@ -94,7 +105,10 @@
                         @foreach ($attaches as $attach)
                             <div class="row mb-2 border-bottom p-2">
                                 <div class="col">
-                                    <label>{{ $attach->attach_description->nameMM }}</label>
+                                    <label>
+                                        <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                        <span class="en">{{ $attach->attach_description->name }}</span>
+                                    </label>
                                     <div class="row mt-1">
                                         <div class="col-md-6">
                                             <input type="file" class="form-control" required

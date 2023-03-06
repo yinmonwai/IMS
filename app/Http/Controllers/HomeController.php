@@ -1888,6 +1888,13 @@ class HomeController extends Controller
         $application_head = ApplicationHead::find($id);
         $appType_id = $application_head->applicationType_id;
     }
+
+    public function foreignCapitalExtendSendback($id){
+        $application_head = ApplicationHead::find($id);
+        $addAttaches = Attachment::where('applicationHead_id', $id)->get();
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
+        return view('amendments.capital.foreignCapitalExtendSenback',compact('application_head','attaches','addAttaches'));
+    }
     //foreignCapitalExtendShow
     public function foreignCapitalExtendShow($id){
         $profile = Profile::where('user_id', Auth::user()->id)->first();
