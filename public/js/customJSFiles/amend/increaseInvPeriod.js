@@ -1,37 +1,15 @@
 $(document).ready(function () {
-    var y = document.getElementById("oldStartDate_Y").value;
-    var m = document.getElementById("oldStartDate_M").value;
-    var m = m.replace(/^0+/, "");
-    var d = document.getElementById("oldStartDate_D").value;
-    var d = d.replace(/^0+/, "");
-    document.getElementById("oldStart").innerHTML =
-        uniConvert(d) + "-" + uniConvert(m) + "-" + uniConvert(y);
+    var oldstartdate = document.querySelector(".oldStartDate").value;
+    document.querySelector(".oldStart").innerHTML = oldstartdate;
 
-    var y = document.getElementById("oldEndDate_Y").value;
-    var m = document.getElementById("oldEndDate_M").value;
-    var m = m.replace(/^0+/, "");
-    var d = document.getElementById("oldEndDate_D").value;
-    var d = d.replace(/^0+/, "");
-    document.getElementById("oldEnd").innerHTML =
-        uniConvert(d) + "-" + uniConvert(m) + "-" + uniConvert(y);
+    var oldenddate = document.querySelector(".oldEndDate").value;
+    document.querySelector(".oldEnd").innerHTML = oldenddate;
 
-    var y = document.getElementById("newStartDate_Y").value;
-    var m = document.getElementById("newStartDate_M").value;
-    var m = m.replace(/^0+/, "");
-    var d = document.getElementById("newStartDate_D").value;
-    var d = d.replace(/^0+/, "");
-    document.getElementById("newStart").innerHTML =
-        uniConvert(d) + "-" + uniConvert(m) + "-" + uniConvert(y);
-    document.getElementById("newStart1").innerHTML =
-        uniConvert(d) + "-" + uniConvert(m) + "-" + uniConvert(y);
+    var newstartdate = document.querySelector(".newStartDate").value;
+    document.querySelector(".newStart").innerHTML = newstartdate;
+    document.getElementById("newStart1").innerHTML = newstartdate;
 
-    var y = document.getElementById("newEndDate_Y").value;
-    var m = document.getElementById("newEndDate_M").value;
-    var m = m.replace(/^0+/, "");
-    var d = document.getElementById("newEndDate_D").value;
-    var d = d.replace(/^0+/, "");
-    document.getElementById("newEnd").innerHTML =
-        uniConvert(d) + "-" + uniConvert(m) + "-" + uniConvert(y);
-    document.getElementById("newEnd1").innerHTML =
-        uniConvert(d) + "-" + uniConvert(m) + "-" + uniConvert(y);
+    var newenddate = document.querySelector(".newEndDate").value;
+    document.querySelector(".newEnd").innerHTML = newenddate;
+    document.getElementById("newEnd1").innerHTML = newenddate;
 });

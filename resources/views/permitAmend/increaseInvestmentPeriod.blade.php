@@ -51,22 +51,49 @@
             </p>
 
             <div class="row mt-4">
-                <div class="col-md-6">
-                    <label for=""><span class="en">Old Investment Period Start Date</span><span
-                            class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
-                    <input type="date" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="form-control mt-1" value="{{ $invPeriodStart->InvestmentStartDate }}"
-                        readonly>
-                </div>
-                <div class="col-md-6">
-                    <label></label>
-                    <label for=""><span class="en">Old Investment Period End Date</span><span
-                            class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
-                    <input type="date" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="form-control mt-1" value="{{ $invPeriodEnd->InvestmentEndDate }}" readonly>
-                </div>
-                <div class="col-12 mt-4">
+                <table class="table table-bordered table-responsive text-center">
+                    <thead>
+                        <tr>
+                            <th>
+                                <strong class="en">Old Investment Start Date</strong>
+                                <strong class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)</strong>
+                            </th>
+                            <th>
+                                <strong class="en">Old Investment End Date</strong>
+                                <strong class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)</strong>
+                            </th>
+                            <th>
+                                <strong class="en">Validity of Permit/Endorsement</strong>
+                                <strong class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</strong>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($proposalPeriod as $proposal)
+                        <tr>
+                            <td>
+                                <span class="mm">{{formatDateMM($proposal->InvestmentStartDate)}}</span>
+                                <span class="en">{{formatDateEN($proposal->InvestmentStartDate)}}</span>
+                            </td>
+                            <td>
+                                <span class="mm">{{formatDateMM($proposal->InvestmentEndDate)}}</span>
+                                <span class="en">{{formatDateEN($proposal->InvestmentEndDate)}}</span>
+                            </td>
+                            <td>
+                                <span class="mm">{{formatPeriodMM($proposal->InvYear,$proposal->InvMonth,$proposal->InvDay)}}</span>
+                                <span class="en">{{formatPeriodEN($proposal->InvYear,$proposal->InvMonth,$proposal->InvDay)}}</span>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+
+                <div hidden class="col-12 mt-4">
                     <label><span class="en">Current Validity of Permit</span><span
                             class="mm">လက်ရှိရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span> </label>
-                    <input style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" type="text" class="form-control mt-1" data-lang_mm="{{$period}}" data-lang_en="{{$periodEN}}" value="{{ $periodEN }}" readonly name="period">
+                    <span class="mm"><input type="text" class="form-control mt-1" value="{{ $period }}" readonly name="period"></span>
+                    <span class="en"><input type="text" class="form-control mt-1" value="{{ $periodEN }}" readonly name="periodEN"></span>
+
                 </div>
 
                 <div class="col-md-6 mt-4">

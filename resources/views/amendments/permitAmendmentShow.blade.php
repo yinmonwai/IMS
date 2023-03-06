@@ -83,7 +83,7 @@
                     <div class="col-md-2">
                         <p>
                             <span class="mm">အကြောင်းအရာ ။</span>
-                            <span class="en">Information -</span>
+                            <span class="en">Content -</span>
                         </p>
                     </div>
                     <div class="col-md-10">
@@ -92,8 +92,8 @@
                                 {{ $application_head->subject }}</strong>
                         </span>
                         <span style="line-height:200%;" class="en">
-                            <strong>From {{ $application_head->profile->CompanyName }}'s
-                                application for permission to change company name</strong>
+                            <strong>{{ $application_head->profile->CompanyName }}'s
+                                application for extension of permit or approval</strong>
                         </span>
                     </div>
                 </div>
@@ -188,69 +188,92 @@
                         </tr>
                     @endif
                     @if ($increaseInvPeriod)
-                        <input type="text" hidden id="oldStartDate_Y"
-                            value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate)->format('Y') }}" />
-                        <input type="text" hidden id="oldStartDate_M"
-                            value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate_M)->format('m') }}" />
-                        <input type="text" hidden id="oldStartDate_D"
-                            value="{{ \Carbon\Carbon::parse($history->InvestmentStartDate_D)->format('d') }}" />
-
-                        <input type="text" hidden id="oldEndDate_Y"
-                            value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('Y') }}" />
-                        <input type="text" hidden id="oldEndDate_M"
-                            value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('m') }}" />
-                        <input type="text" hidden id="oldEndDate_D"
-                            value="{{ \Carbon\Carbon::parse($history->InvestmentEndDate)->format('d') }}" />
-
-                        <input type="text" hidden id="newStartDate_Y"
-                            value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('Y') }}" />
-                        <input type="text" hidden id="newStartDate_M"
-                            value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('m') }}" />
-                        <input type="text" hidden id="newStartDate_D"
-                            value="{{ \Carbon\Carbon::parse($amend->InvestmentStartDate)->format('d') }}" />
-
-                        <input type="text" hidden id="newEndDate_Y"
-                            value="{{ \Carbon\Carbon::parse($amend->InvestmentEndDate)->format('Y') }}" />
-                        <input type="text" hidden id="newEndDate_M"
-                            value="{{ \Carbon\Carbon::parse($amend->InvestmentEndDate)->format('m') }}" />
-                        <input type="text" hidden id="newEndDate_D"
-                            value="{{ \Carbon\Carbon::parse($amend->InvestmentEndDate)->format('d') }}" />
-                        <tr>
-                            <td>
-                                ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း
-                            </td>
-                            <td>
-                                {{ $history->InvestmentPeriod }} (<span id="oldStart"></span> မှ <span
-                                    id="oldEnd"></span> အထိ)
-                            </td>
-                            <td>
-                                {{ $amend->InvestmentPeriod }}
-                            </td>
-                            <td>
-                                @php
-                                    $year = $history->InvYear + $amend->InvYear;
-                                    $month = $history->InvMonth + $amend->InvMonth;
-                                    $day = $history->InvDay + $amend->InvDay;
-
-                                @endphp
-                                @if ($year != 0 && $month != 0 && $day != 0)
-                                    {{ en2mmNumber($year) }}နှစ် {{ en2mmNumber($month) }}လ
-                                    {{ en2mmNumber($day) }}ရက်
-                                @elseif($year != 0 && $month != 0 && $day == 0)
-                                    {{ en2mmNumber($year) }}နှစ် {{ en2mmNumber($month) }}လ
-                                @elseif($year != 0 && $month == 0 && $day != 0)
-                                    {{ en2mmNumber($year) }}နှစ် {{ en2mmNumber($day) }}ရက်
-                                @elseif($year == 0 && $month != 0 && $day != 0)
-                                    {{ en2mmNumber($month) }}လ {{ en2mmNumber($day) }}ရက်
-                                @elseif($year != 0 && $month == 0 && $day == 0)
-                                    {{ en2mmNumber($year) }}နှစ်
-                                @elseif($year == 0 && $month != 0 && $day == 0)
-                                    {{ en2mmNumber($month) }}လ
-                                @endif
-
-                                (<span id="newStart"></span> မှ <span id="newEnd"></span> အထိ)
-                            </td>
-                        </tr>
+                        <table class="table table-bordered table-responsive text-center">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <span class="en">Information</span>
+                                        <span class="mm">အကြောင်းအရာ</span>
+                                    </th>
+                                    <th>
+                                        <span class="en">Investment Start Date</span>
+                                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)</span>
+                                    </th>
+                                    <th>
+                                        <span class="en">Investment End Date</span>
+                                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(အထိ)</span>
+                                    </th>
+                                    <th>
+                                        <span class="en">Validity of Permit/Endorsement</span>
+                                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($originperiod as $origin)
+                                    <tr>
+                                        @if ($loop->index==0)
+                                            <td rowspan="{{$loop->count}}">
+                                                <span class="mm">မူလရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span>
+                                                <span class="en">Original Investment Period</span>
+                                            </td>
+                                        @endif
+                                        <td>
+                                            <span class="mm">{{formatDateMM($origin->InvestmentStartDate)}}</span>
+                                            <span class="en">{{formatDateEN($origin->InvestmentStartDate)}}</span>
+                                        </td>
+                                        <td>
+                                            <span class="mm">{{formatDateMM($origin->InvestmentEndDate)}}</span>
+                                            <span class="en">{{formatDateEN($origin->InvestmentEndDate)}}</span>
+                                        </td>
+                                        <td>
+                                            <span class="mm">{{formatPeriodMM($origin->InvYear,$origin->InvMonth,$origin->InvDay)}}</span>
+                                            <span class="en">{{formatPeriodEN($origin->InvYear,$origin->InvMonth,$origin->InvDay)}}</span>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                <tr>
+                                    <td>
+                                        <span class="en">Extended Investment Period</span>
+                                        <span class="mm">ထပ်တိုးသည့်ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">{{formatDateMM($amend->InvestmentStartDate)}}</span>
+                                        <span class="en">{{formatDateEN($amend->InvestmentStartDate)}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">{{formatDateMM($amend->InvestmentEndDate)}}</span>
+                                        <span class="en">{{formatDateEN($amend->InvestmentEndDate)}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">{{formatPeriodMM($amend->InvYear,$amend->InvMonth,$amend->InvDay)}}</span>
+                                        <span class="en">{{formatPeriodEN($amend->InvYear,$amend->InvMonth,$amend->InvDay)}}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span class="en">Total Investment Period</span>
+                                        <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span>
+                                    </td>
+                                    <td>
+                                        <span class="en">{{formatDateEN($history->InvestmentStartDate)}}</span>
+                                        <span class="mm">{{formatDateMM($history->InvestmentStartDate)}}</span>
+                                    </td>
+                                    <td>
+                                        <span class="en">{{formatDateEN($amend->InvestmentStartDate)}}</span>
+                                        <span class="mm">{{formatDateMM($amend->InvestmentStartDate)}}</span>
+                                    </td>
+                                    <td>
+                                        @php
+                                            $year = $history->InvYear + $amend->InvYear;
+                                            $month = $history->InvMonth + $amend->InvMonth;
+                                            $day = $history->InvDay + $amend->InvDay;
+                                        @endphp
+                                        <span class="en">{{formatPeriodEN($year,$month,$day)}}</span>
+                                        <span class="mm">{{formatPeriodMM($year,$month,$day)}}</span>
+                                    </td>
+                                </tr>
+                        </table>
                     @endif
                     @if ($changeBusinessShow)
                         @if ($amend->ChangeType == 0)

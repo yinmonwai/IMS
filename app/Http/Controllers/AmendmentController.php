@@ -1176,7 +1176,7 @@ class AmendmentController extends Controller
                 $periodEN .= ' + ';
             }
         }
-        return view('permitAmend.increaseInvestmentPeriod', compact('profile', 'invPeriodStart', 'invPeriodEnd', 'period','periodEN'));
+        return view('permitAmend.increaseInvestmentPeriod', compact('profile', 'invPeriodStart', 'invPeriodEnd','proposalPeriod', 'period','periodEN'));
     }
 
     public function submitIncreaseInvPeriod(Request $request)
@@ -1207,18 +1207,20 @@ class AmendmentController extends Controller
             'reason' => $request->reason,
         ]);
 
-        $invPeriod = ProposalInvPeriod::where('user_id', Auth::user()->id)
-            ->orderBy('updated_at', 'desc')->first();
+        $invPerioddate = ProposalInvPeriod::where('user_id', Auth::user()->id)->selectRaw('SUM(InvYear) as totalyear, SUM(InvMonth) as totalmonth, SUM(InvDay) as totalday')->first();
+        $invPeriodStart = ProposalInvPeriod::where('user_id', Auth::user()->id)->first();
+        $invPeriodEnd = ProposalInvPeriod::where('user_id', Auth::user()->id)->latest()->first();
 
         IncreaseInvPeriodAmendHistory::create([
             'applicationHead_id' => $application_head->id,
             'user_id' => Auth::user()->id,
-            'InvestmentStartDate' => $invPeriod->InvestmentStartDate,
-            'InvestmentEndDate' => $invPeriod->InvestmentEndDate,
+            'InvestmentStartDate' => $invPeriodStart->InvestmentStartDate,
+            'InvestmentEndDate' => $invPeriodEnd->InvestmentEndDate,
             'InvestmentPeriod' => $request->period,
-            'InvYear' => $invPeriod->InvYear,
-            'InvMonth' => $invPeriod->InvMonth,
-            'InvDay' => $invPeriod->InvDay,
+            'InvestmentPeriodEN' => $request->periodEN,
+            'InvYear' => $invPerioddate->totalyear,
+            'InvMonth' => $invPerioddate->totalmonth,
+            'InvDay' => $invPerioddate->totalday,
         ]);
 
         $period = '';
@@ -1331,10 +1333,9 @@ class AmendmentController extends Controller
 
         $history = IncreaseInvPeriodAmendHistory::where('applicationHead_id', $id)->first();
         $amend = AppDetailIncreaseInvPeriod::where('applicationHead_id', $id)->first();
-
+        $originperiod = ProposalInvPeriod::where('user_id', Auth::user()->id)->get();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
-
-        return view('amendments.permitAmendmentShow', compact('application_head', 'history', 'amend', 'attaches'));
+        return view('amendments.permitAmendmentShow', compact('application_head', 'history', 'amend', 'attaches','originperiod'));
     }
 
     public function increaseInvPeriodSendbackShow($id)

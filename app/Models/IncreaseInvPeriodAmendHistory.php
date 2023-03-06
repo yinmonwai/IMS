@@ -9,6 +9,6 @@ class IncreaseInvPeriodAmendHistory extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id', 'user_id', 'InvestmentStartDate', 'InvestmentEndDate', 'InvestmentPeriod', 'InvYear', 'InvMonth', 'InvDay',
+    protected $fillable = ['applicationHead_id', 'user_id', 'InvestmentStartDate', 'InvestmentEndDate', 'InvestmentPeriod', 'InvestmentPeriodEN', 'InvYear', 'InvMonth', 'InvDay',
     ];
 }
