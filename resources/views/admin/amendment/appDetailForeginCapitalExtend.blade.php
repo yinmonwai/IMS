@@ -637,14 +637,14 @@
                                                 <label for=""><span
                                                         class="">သက်တမ်းတိုးမည့်ကာလ(မှ)</span></label>
                                                 <input type="date" class="form-control mt-2"
-                                                    id="capitalExtendDateFrom" name="capitalExtendDateFrom"
+                                                    style="background-color:#e9ecef; opacity:1;" id="capitalExtendDateFrom" name="capitalExtendDateFrom"
                                                     value="{{ $foreignCapital->CapitalBroughtDateFrom }}" readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for=""><span
                                                         class="">သက်တမ်းတိုးမည့်ကာလ(ထိ)</span></label>
                                                 <input type="date" class="form-control mt-2" id="capitalExtendDateTo"
-                                                    name="capitalExtendDateTo"
+                                                    style="background-color:#e9ecef; opacity:1;" name="capitalExtendDateTo"
                                                     value="{{ $foreignCapital->CapitalBroughtDateTo }}" readonly>
                                             </div>
                                         </div>
