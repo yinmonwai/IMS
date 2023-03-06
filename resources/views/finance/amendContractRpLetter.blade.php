@@ -216,6 +216,7 @@
             </div>
             <a href="{{ route('printAmendContract', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
+            <button type="button" onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
         </div>
         <br><br><br>
     </div>

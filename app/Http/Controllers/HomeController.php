@@ -2004,6 +2004,15 @@ class HomeController extends Controller
         return view('inspection.temporaryStopEnterpriseShow',compact('application_head','attaches'));
     }
 
+    public function amendContractRpLetter($id){
+        $micInfo = MICInformation::first();
+        $application_head = ApplicationHead::find($id);
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
+        return view('finance.amendContractRpLetter',compact('micInfo','letter_head','application_head','receiver'));
+    }
+
     public function amendContractSendbackShow($id){
         $application_head = ApplicationHead::find($id);
         $id = $application_head->id;
