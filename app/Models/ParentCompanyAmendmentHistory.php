@@ -9,14 +9,16 @@ class ParentCompanyAmendmentHistory extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'ParentCompanyName',
-        'parentEstablishCountry',
-        'ParentRegistrationNo',
-        'parentAddress',
-        'applicationHead_id',
-        'profile_id',
-    ];
+    // protected $fillable = [
+    //     'ParentCompanyName',
+    //     'parentEstablishCountry',
+    //     'ParentRegistrationNo',
+    //     'parentAddress',
+    //     'applicationHead_id',
+    //     'profile_id',
+    // ];
+
+    protected $guarded = [];
 
     public function country()
     {

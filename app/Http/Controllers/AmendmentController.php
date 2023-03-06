@@ -776,22 +776,79 @@ class AmendmentController extends Controller
         }
         $this->createAttach($att7, $companyExtractFileSize, 53, $application_head->id);
 
-        ParentCompanyAmendment::create([
-            'applicationHead_id' => $application_head->id,
-            'ParentCompanyName' => $request->newParentName,
-            'parentEstablishCountry' => $request->newParentCountry,
-            'parentAddress' => $request->newParentAddress,
-            'ParentRegistrationNo' => $request->newRegNo,
-        ]);
+        // ParentCompanyAmendment::create([
+        //     'applicationHead_id' => $application_head->id,
+        //     'ParentCompanyName' => $request->newParentName,
+        //     'parentEstablishCountry' => $request->newParentCountry,
+        //     'parentAddress' => $request->newParentAddress,
+        //     'ParentRegistrationNo' => $request->newRegNo,
+        // ]);
+        //
 
-        ParentCompanyAmendmentHistory::create([
-            'applicationHead_id' => $application_head->id,
-            'ParentCompanyName' => $profile->ParentCompanyName,
-            'parentEstablishCountry' => $profile->parentEstablishCountry,
-            'parentAddress' => $profile->parentAddress,
-            'ParentRegistrationNo' => $profile->ParentRegistrationNo,
+        $data = [
+            'applicationHead_id'=>$application_head->id,
+            'phone'=>$request->phone,
+            'fax'=>$request->fax,
+            'email'=>$request->email,
+            'parentAddress'=>$request->newParentAddress
+        ];
+
+        if($request->parentType == "Company"){
+
+            $data['ParentCompanyName'] = $request->newParentName;
+            $data['ParentRegistrationNo'] = $request->newRegNo;
+            $data['parentRegistrationDate'] = $request->newRegDate;
+            $data['parentEstablishCountry'] = $request->newParentCountry;
+            $data['ParentOrganizationType'] = "Company";
+
+        }else{
+            $data['parentGovName'] = $request->newGovName;
+            $data['parentMinistryName'] = $request->newMinistryName;
+            $data['ParentOrganizationType'] ="Government";
+        }
+
+        ParentCompanyAmendment::create($data);
+
+        if($profile->ParentOrganizationType == "Company"){
+            $phone = $profile->parent_company_phone;
+            $fax = $profile->parent_company_fax;
+            $email = $profile->parent_company_email;
+        }else{
+            $phone = $profile->parent_gov_phone;
+            $fax = $profile->parent_gov_fax;
+            $email = $profile->parent_gov_email;
+        }
+
+        $data2 =[
+            'applicationHead_id'=>$application_head->id,
             'profile_id' => $profile->id,
-        ]);
+            'parentAddress'=>$profile->parentAddress,
+            'phone'=>$phone,
+            'fax'=>$fax,
+            'email'=>$email
+        ];
+        // dd($profile->ParentOrganizationType);
+        if($profile->ParentOrganizationType == "Company"){
+            $data2['ParentCompanyName'] = $profile->ParentCompanyName;
+            $data2['ParentRegistrationNo'] = $profile->ParentRegistrationNo;
+            $data2['parentRegistrationDate'] = $profile->parent_company_registration_date;
+            $data2['parentEstablishCountry'] = $profile->parentEstablishCountry;
+            $data2['ParentOrganizationType'] = "Company";
+        }else{
+            $data2['parentGovName'] = $profile->ParentGovName;
+            $data2['parentMinistryName'] = $profile->parent_gov_ministry_name;
+            $data2['ParentOrganizationType'] = "Government";
+        }
+        ParentCompanyAmendmentHistory::create($data2);
+
+        // ParentCompanyAmendmentHistory::create([
+        //     'applicationHead_id' => $application_head->id,
+        //     'ParentCompanyName' => $profile->ParentCompanyName,
+        //     'parentEstablishCountry' => $profile->parentEstablishCountry,
+        //     'parentAddress' => $profile->parentAddress,
+        //     'ParentRegistrationNo' => $profile->ParentRegistrationNo,
+        //     'profile_id' => $profile->id,
+        // ]);
 
         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
 
@@ -800,12 +857,14 @@ class AmendmentController extends Controller
 
     public function showParentComAmend($id)
     {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $country = Country::all();
         $application_head = ApplicationHead::find($id);
         $parentComAmend = ParentCompanyAmendment::where('applicationHead_id', $application_head->id)->first();
         $parentComAmendHistory = ParentCompanyAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
 
-        return view('amendments.permitAmendmentShow', compact('attaches', 'application_head', 'parentComAmend', 'parentComAmendHistory'));
+        return view('amendments.permitAmendmentShow', compact('attaches', 'application_head', 'parentComAmend', 'parentComAmendHistory','profile','country'));
     }
 
     public function sendbackParentComAmend($id)

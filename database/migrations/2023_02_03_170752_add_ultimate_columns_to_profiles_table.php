@@ -39,6 +39,7 @@ class AddUltimateColumnsToProfilesTable extends Migration
     public function down()
     {
         Schema::table('profiles', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('ultimate_established_country');
             $table->dropColumn([
                 'ultimate_organization_type',
                 'ultimate_company_name',
@@ -53,7 +54,6 @@ class AddUltimateColumnsToProfilesTable extends Migration
                 'ultimate_gov_email',
                 'ultimate_gov_ministry_name',
                 'ultimate_address',
-                'ultimate_established_country',
             ]);
         });
     }

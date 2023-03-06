@@ -3807,6 +3807,7 @@ class AdminController extends Controller
         $letter_head = '';
 
         $application_head = ApplicationHead::find($id);
+        $country = Country::all();
 
         $stay_extensions = StayExtension::all();
 
@@ -3843,7 +3844,7 @@ class AdminController extends Controller
         $micInfo = MICInformation::first();
 
         return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'parentComAmend', 'profile', 'parentComAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo', 'question'));
+            'selectedLists', 'letter_head', 'parentComAmend', 'profile', 'parentComAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo', 'question','country'));
     }
 
     //form of investment amend

@@ -129,39 +129,33 @@
 
                     @if($isInvestor)
 
+                    @if ($isInvestor)
                         @include('amendments.investorAmendmentTable',[
-                            'header'=>"မူလ"
+                            'header_mm'=>"မူလ",
+                            'header'=>"Original",
+                            'type'=>"Investor Type",
+                            'type_mm'=>"ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား"
                         ])
                         @include('amendments.investorAmendmentTable',[
-                            'header'=>"ယခု ပြင်ဆင်ချက်"
+                            'header_mm'=>"ယခု ပြင်ဆင်ချက်",
+                            'header'=>"Amendment",
+                            'type'=>"Investor Type",
+                            'type_mm'=>"ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား"
                         ])
-                    @elseif ($isCompany)
-                        <table class="container table table-bordered text-center">
-                            <tr>
-                                <th>
-                                    <span class="mm">ခေါင်းစဥ်</span>
-                                    <span class="en">Title</span>
-                                </th>
-                                <th>
-                                    <span class="mm">မူလ</span>
-                                    <span class="en">Original</span>
-                                </th>
-                                <th>
-                                    <span class="mm">ယခု ပြင်ဆင်ချက်</span>
-                                    <span class="en">Amendment</span>
-                                </th>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <span class="mm">ကုမ္ပဏီအမည်</span>
-                                    <span class="en">Company Name</span>
-                                </td>
-                                <td>{{ $companyAmendHistory->CompanyName }}</td>
-                                <td>{{ $companyAmend->CompanyName }}</td>
-                            </tr>
-                        </table>
+                    @elseif ($isParent)
+                        @include('amendments.investorAmendmentTable',[
+                            'header_mm'=>"မူလ",
+                            'header'=>"Original",
+                            'type'=>"Organization Type",
+                            'type_mm'=>"အဖွဲ့အစည်း အမျိုးအစား"
+                        ])
+                        @include('amendments.investorAmendmentTable',[
+                            'header_mm'=>"ယခု ပြင်ဆင်ချက်",
+                            'header'=>"Amendment",
+                            'type'=>"Organization Type",
+                            'type_mm'=>"အဖွဲ့အစည်း အမျိုးအစား"
+                        ])
                     @endif
-                    
                     @if ($increaseInvPeriod)
                         <table class="table table-bordered table-responsive text-center mt-5">
                             <thead>
@@ -1825,14 +1819,15 @@
                         <tr>
                             <td style="width:300px;"> <span style="margin-left: 13px;"><b>(ဃ)
                                         ပင်မအဖွဲ့အစည်းအမည်နှင့်လိပ်စာ</b></span></td>
-                            <td><span
-                                    style="margin-left: 40px;">{{ $parentComAmend->ParentCompanyName }},{{ $parentComAmend->parentAddress }}</span>
+                            <td>
+                                {{-- <span
+                                    style="margin-left: 40px;">{{ $parentComAmend->ParentCompanyName }},{{ $parentComAmend->parentAddress }}</span> --}}
                             </td>
                         </tr>
                         <tr>
                             <td style="width:250px;"> <span style="margin-left: 13px;"><b>(င) ဖွဲ့စည်းရာအရပ်</b></span>
                             </td>
-                            <td><span style="margin-left: 40px;"> {{ $parentComAmend->country->CountryName }}</span></td>
+                            {{-- <td><span style="margin-left: 40px;"> {{ $parentComAmend->country->CountryName }}</span></td> --}}
                         </tr>
                     @elseif($isFormofInvest)
                         <tr style="margin-left: 30px;">

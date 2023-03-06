@@ -121,11 +121,17 @@
                 <div class="row mt-3 ">
                     @if($isInvestor)
                         @include('amendments.investorAmendmentTable',[
-                            'header'=>"မူလ"
+                            'header'=>"Original",
+                            'header_mm'=>"မူလ",
+                            'type'=>"Investor Type",
+                            'type_mm'=>"ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား"
                         ])
 
                         @include('amendments.investorAmendmentTable',[
-                            'header'=>"ယခု ပြင်ဆင်ချက်"
+                            'header'=>"Amendment",
+                            'header_mm'=>"ယခု ပြင်ဆင်ချက်",
+                            'type'=>"Investor Type",
+                            'type_mm'=>"ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား"
                         ])
                     @elseif($isCompany)
                         <table class="container table table-bordered text-center">
@@ -153,50 +159,21 @@
                             </tr>
                         </table>
                     @elseif($isParent)
-                        <tr>
-                            <td>
-                                ပင်မအဖွဲ့အစည်းအမည်
-                            </td>
-                            <td>
-                                {{ $parentComAmendHistory->ParentCompanyName }}
-                            </td>
-                            <td>
-                                {{ $parentComAmend->ParentCompanyName }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                လိပ်စာ
-                            </td>
-                            <td>
-                                {{ $parentComAmendHistory->parentAddress }}
-                            </td>
-                            <td>
-                                {{ $parentComAmend->parentAddress }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                ဖွဲ့စည်းရာအရပ်
-                            </td>
-                            <td>
-                                {{ $parentComAmendHistory->country->CountryName }}
-                            </td>
-                            <td>
-                                {{ $parentComAmend->country->CountryName }}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                ပင်မအဖွဲ့အစည်း၏ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
-                            </td>
-                            <td>
-                                {{ $parentComAmendHistory->ParentRegistrationNo }}
-                            </td>
-                            <td>
-                                {{ $parentComAmend->ParentRegistrationNo }}
-                            </td>
-                        </tr>
+                        @include('amendments.investorAmendmentTable',[
+                            'header_mm'=>"မူလ",
+                            'header'=>"Original",
+                            'type'=>"Organization Type",
+                            'type_mm'=>"အဖွဲ့အစည်း အမျိုးအစား"
+                        ])
+                        @include('amendments.investorAmendmentTable',[
+                            'header_mm'=>"ယခု ပြင်ဆင်ချက်",
+                            'header'=>"Amendment",
+                            'type'=>"Organization Type",
+                            'type_mm'=>"အဖွဲ့အစည်း အမျိုးအစား"
+                        ])
+                        {{-- {{ $parentComAmendHistory->country->CountryName }}
+                        {{ $parentComAmend->country->CountryName }} --}}
+
                     @elseif($isFormOfInvest)
                         <tr>
                             <td>
@@ -290,6 +267,15 @@
                             <td>{{ $amend->BusinessTypeDes }}</td>
                         </tr>
                     @endif
+                    <div class="row mt-3">
+                        <div class=" {{ $isParent || $isInvestor ? 'col-12' : 'col-6' }}">
+                            <label for="">
+                                <span class="en">Amend Reason -</span>
+                                <span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း -</span>
+                                <span class="text-danger">
+                                    {{ $application_head->reason }}</span> </label>
+                        </div>
+                    </div>
                     {{-- <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>

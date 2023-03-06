@@ -47,25 +47,36 @@
             @csrf
             <span class="mm"><p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
                 မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p></span>
-            <span class="en"><p class="text-danger">*If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.</p></span> 
+            <span class="en"><p class="text-danger">*If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.</p></span>
             <br>
             <label style="font-size: 20px;"><b> <span class="en">Old Information</span> <span
                         class="mm">ယခင်အချက်အလက်</span></b> </label>
-            <div class="row">
-                <div class="col-6">
-                    <fieldset class="form-group">
-                        <label>
-                            <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
-                            <span class="en">Organization Type</span>
-                        </label>
-                        <select class="form-control parentType" name="parentType" disabled>
-                            <option>
-                                {{ $profile->ParentOrganizationType }}
-                            </option>
-                        </select>
-                    </fieldset>
-                </div>
-            </div>
+                        <br>
+
+                @if ($profile->ParentOrganizationType !=0)
+                    <div class="row">
+                        <div class="col-6">
+                            <fieldset class="form-group">
+                                <label>
+                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                    <span class="en">Organization Type</span>
+                                </label>
+                                <select class="form-control parentType" name="parentType" disabled>
+                                    <option>
+                                        {{ $profile->ParentOrganizationType }}
+                                    </option>
+                                </select>
+                            </fieldset>
+                        </div>
+                    </div>
+                @else
+                    <div class="row">
+                        <div class="col-6">
+                            ပင်မအဖွဲ့အစည်း မရှိပါ
+                        </div>
+                    </div>
+                @endif
+
             @if ($profile->ParentOrganizationType == 'Company')
                 <div class="row mt-1">
                     <div class="col-md-6 mt-2">
@@ -225,33 +236,6 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-4 mt-2">
-                    <fieldset class="form-group">
-                        <label>
-                            <span class="mm">ဖုန်း</span>
-                            <span class="en">Phone</span>
-                        </label>
-                        <input required class="form-control" name="newComPhone">
-                    </fieldset>
-                </div>
-                <div class="col-md-4 mt-2">
-                    <fieldset class="form-group">
-                        <label>
-                            <span class="mm">ဖက်စ်</span>
-                            <span class="en">Fax</span>
-                        </label>
-                        <input required class="form-control" name="newComFax">
-                    </fieldset>
-                </div>
-                <div class="col-md-4 mt-2">
-                    <fieldset class="form-group">
-                        <label>
-                            <span class="mm">အီးမေးလ်</span>
-                            <span class="en">Email</span>
-                        </label>
-                        <input required class="form-control" name="newComEmail">
-                    </fieldset>
-                </div>
             </div>
             <div class="row mt-3 orgGov">
                 <div class="col-md-6">
@@ -264,13 +248,16 @@
                             class="mm">ပင်မဝန်ကြီးဌာနအမည်</span></label>
                     <input type="text" class="form-control mt-1" name="newMinistryName" required>
                 </div>
+            </div>
+
+            <div class="row mt-3">
                 <div class="col-md-4 mt-2">
                     <fieldset class="form-group">
                         <label>
                             <span class="mm">ဖုန်း</span>
                             <span class="en">Phone</span>
                         </label>
-                        <input class="form-control mt-1" name="newGovPhone" required>
+                        <input class="form-control mt-1" name="phone" required>
                     </fieldset>
                 </div>
                 <div class="col-md-4 mt-2">
@@ -279,7 +266,7 @@
                             <span class="mm">ဖက်စ်</span>
                             <span class="en">Fax</span>
                         </label>
-                        <input class="form-control mt-1" name="newGovFax" required>
+                        <input class="form-control mt-1" name="fax" required>
                     </fieldset>
                 </div>
                 <div class="col-md-4 mt-2">
@@ -288,10 +275,11 @@
                             <span class="mm">အီးမေးလ်</span>
                             <span class="en">Email</span>
                         </label>
-                        <input class="form-control mt-1" name="newGovEmail" required>
+                        <input class="form-control mt-1" name="email" required>
                     </fieldset>
                 </div>
             </div>
+
             <div class="col-md-12 mt-3">
                 <label for=""><span class="en"> Principal Organization Address</span><span
                         class="mm">လိပ်စာ</span></label>
@@ -315,7 +303,7 @@
                         <span class="mm">ပင်မအဖွဲ့အစည်းအမည် ၊ လိပ်စာနှင့်
                         ဖွဲ့စည်းရာအရပ်ပြောင်းလဲခြင်းကြောင့်ရှယ်ယာပြောင်းလဲမှုရှိပါသလား?</span>
                         <span class="en">Because of the changes of Main organization name, Address and place of incorporation, is there any changes of share?</span>
-                    </b> 
+                    </b>
                 </label>
                 <input type="radio" id="shareYes" name="share" value="1" style="width: 15px; height:15px;">
                 <label for="bodyes" style="margin-right: 20px;"><span class="en">Yes </span><span
