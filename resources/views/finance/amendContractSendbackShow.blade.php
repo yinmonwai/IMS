@@ -56,11 +56,17 @@
             <input type="hidden" name="head_id" value="{{ $id }}">
 
             <div class="my-5 tabcontent">
-                <label class="my-2 text-danger">ပြန်လည်ပြင်ဆင်ရမည့်ဖိုင်များ</label>
+                <label class="my-2 text-danger">
+                   <span class="mm">ပြန်လည်ပြင်ဆင်ရမည့်ဖိုင်များ</span>
+                   <span class="en">Attachments that need to be amended</span>
+                </label>
                 @foreach ($attaches as $attach)
                     <div class="row mb-2 border-bottom p-2">
                         <div class="col">
-                            <label class="mb-2">{{ $attach->attach_description->name }}</label>
+                            <label class="mb-2">
+                                <span class="en">{{ $attach->attach_description->name }}</span>
+                                <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                            </label>
                             <div class="row">
                                 <div class="col-md-6">
                                     <input type="file" class="form-control" required name="attach{{ $attach->id }}"
