@@ -64,7 +64,7 @@
                             class="mm">ရာထူး</span></th>
                     <th scope="col" style="width: 20%;"><span class="en">Nationality</span><span
                             class="mm">နိုင်ငံသား</span></th>
-                    <th scope="col"></th>
+                    <th scope="col"><span class="mm">လုပ်ဆောင်ချက်</span> <span class="en">Action</span> </th>
                 </tr>
             </thead>
             <tbody>
@@ -121,7 +121,7 @@
             </tbody>
         </table>
         <div class="mt-2">
-            <button onclick="history.back()" class="btn btn-outline-danger">Cancel</button>
+            <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
         </div>
     </div>
 @endsection
