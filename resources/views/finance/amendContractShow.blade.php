@@ -52,13 +52,16 @@
             <div class="row mt-3">
                 <div class="col-md-2">
                     <p class="mm">အကြောင်းအရာ ။</p>
-                    <p class="en">Subject :</p>
+                    <p class="en">Content -</p>
 
                 </div>
                 <div class="col-md-10">
                     <span style="line-height:200%;">
-                        <strong>{{ $application_head->profile->CompanyName }} မှ
-                            {{ $application_head->subject }}</strong>
+                        <strong>
+                            <span class="en">{{ $application_head->profile->CompanyName }}'s request for permission to amend the contract signed with the government department/organization</span>
+                            <span class="mm">{{ $application_head->profile->CompanyName }} မှ
+                                {{ $application_head->subject }}</span>
+                        </strong>
                     </span>
                 </div>
             </div>
