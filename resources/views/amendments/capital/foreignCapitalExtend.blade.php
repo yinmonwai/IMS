@@ -64,7 +64,7 @@
                         <b>
                             <span class="mm">မူလ</span>
                             <span class="en">Original</span>
-                        </b> 
+                        </b>
                     </label>
                 </div>
                 <div class="row mt-2">
@@ -99,7 +99,7 @@
                                                 <span class="en">As Per Proposal</span>
                                             @else
                                                 <span class="mm">ထပ်တိုး</span>
-                                                <span class="en">Another Extension</span> 
+                                                <span class="en">Another Extension</span>
                                             @endif
                                         </td>
                                         <td>
@@ -112,7 +112,7 @@
                                         </td>
                                         <td>
                                             <span class="mm">{{ formatPeriodMM($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
-                                            <span class="en">{{ formatPeriodEN($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span> 
+                                            <span class="en">{{ formatPeriodEN($result->capital_brought_year, $result->capital_brought_month, $result->capital_brought_day) }}</span>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -134,7 +134,7 @@
                     <label for="" class="" style="font-size: 18px;">
                     <b>
                         <span class="mm">ပြင်ဆင်ချက်</span>
-                        <span class="en">Amendment</span> 
+                        <span class="en">Amendment</span>
                     </b>
                 </label>
                 </div>
@@ -221,7 +221,10 @@
                     </div>
                 </div>
                 <div class="mt-1 d-flex">
-                    <label>Any Additional Attachments ?</label>
+                    <label>
+                        <span class="en">Any Additional Attachments ?</span>
+                        <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ ရှိပါသလား။</span>
+                    </label>
                     <div class="ms-3">
                         <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio">
                         <label for="">Yes</label>
@@ -233,11 +236,14 @@
                     </div>
                 </div>
                 <div id="more-attach" class="mt-3 d-none">
-                    <p class="fs-5">Additional Attachments</p>
+                    <p class="fs-5">
+                        <span class="en">Additional Attachments</span>
+                        <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ</span>
+                    </p>
                     <div id="more-attach-append-area">
                         <div class="d-flex px-1 mt-2">
-                            <input class="form-control" type="file" name="addAttach[]">
-                            <input placeholder="description" class="form-control ms-2" type="text"
+                            <input class="form-control attach" type="file" name="addAttach[]">
+                            <input placeholder="description" class="form-control ms-2 attachdesc" type="text"
                                 name="descAttach[]">
                         </div>
                     </div>
@@ -286,15 +292,17 @@
             if (show) {
                 moreAttach.classList.remove("d-none");
                 moreAttach.scrollIntoView();
+                $(".attach,.attachdesc").prop('required', true);
             } else {
                 moreAttach.classList.add("d-none");
+                $(".attach,.attachdesc").prop('required', false);
             }
         }
 
         function addMoreAttachment() {
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
         <div id='more-attach-div-${i}' class="d-flex px-1 mt-2">
-            <input class="form-control" type="file" name='addAttach[]'  required >
+            <input class="form-control" type="file" name='addAttach[]' required >
             <input placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
             <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
         </div>`);
