@@ -2442,10 +2442,10 @@ class ProfileController extends Controller
             $PledgeAllegianceSize = null;
             if ($request->file('PledgeAllegianceAttach')) {
                 $file8 = $request->file('PledgeAllegianceAttach');
-                $upload_path8 = public_path().'/pledge_of_allegiance/';
+                $upload_path8 = public_path().'/pledge_of_allegiance_attach/';
                 $name8 = Str::random(40).'PledgeAllegiance'.time().'.'.$file8->getClientOriginalExtension();
                 $file8->move($upload_path8, $name8);
-                $PledgeAllegiance = '/pledge_of_allegiance/'.$name8;
+                $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name8;
                 $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
             }
 
@@ -2536,10 +2536,10 @@ class ProfileController extends Controller
                 File::delete($filePath4);
 
                 $file4 = $request->file('PledgeAllegianceAttach');
-                $upload_path4 = public_path().'/pledge_of_allegiance/';
+                $upload_path4 = public_path().'/pledge_of_allegiance_attach/';
                 $name4 = Str::random(40).'PledgeAllegiance'.time().'.'.$file4->getClientOriginalExtension();
                 $file4->move($upload_path4, $name4);
-                $PledgeAllegiance = '/pledge_of_allegiance/'.$name4;
+                $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name4;
                 $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
             } else {
                 $PledgeAllegiance = $appointedLabour->PledgeAllegianceAttach;

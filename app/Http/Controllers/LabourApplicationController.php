@@ -141,34 +141,34 @@ class LabourApplicationController extends Controller
         $agreement = '/apply_labour_attach/'.$name5;
 
         $file6 = $request->file('PledgeAllegiance');
-        $upload_path6 = public_path().'/pledge_of_allegiance/';
+        $upload_path6 = public_path().'/pledge_of_allegiance_attach/';
         $name6 = Str::random(40).'PledgeAllegianceAttach'.time().'.'.$file6->getClientOriginalExtension();
         $file6->move($upload_path6, $name6);
-        $PledgeAllegiance = '/pledge_of_allegiance/'.$name6;
+        $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name6;
 
         $file7 = $request->file('TaxReturns');
-        $upload_path7 = public_path().'/tax_returns/';
+        $upload_path7 = public_path().'/tax_returns_attach/';
         $name7 = Str::random(40).'TaxReturnsAttach'.time().'.'.$file7->getClientOriginalExtension();
         $file7->move($upload_path7, $name7);
-        $TaxReturns = '/tax_returns/'.$name7;
+        $TaxReturns = '/tax_returns_attach/'.$name7;
 
         $file9 = $request->file('list_employment');
-        $upload_path9 = public_path().'/tax_returns/';
+        $upload_path9 = public_path().'/tax_returns_attach/';
         $name9 = Str::random(40).'listEmploymentAtt'.time().'.'.$file9->getClientOriginalExtension();
         $file9->move($upload_path9, $name9);
-        $ListEmployment = '/tax_returns/'.$name9;
+        $ListEmployment = '/tax_returns_attach/'.$name9;
 
         $file10 = $request->file('appointed_employment');
-        $upload_path10 = public_path().'/tax_returns/';
+        $upload_path10 = public_path().'/tax_returns_attach/';
         $name10 = Str::random(40).'appointedListAtt'.time().'.'.$file10->getClientOriginalExtension();
         $file10->move($upload_path10, $name10);
-        $appointedList = '/tax_returns/'.$name10;
+        $appointedList = '/tax_returns_attach/'.$name10;
 
         $file11 = $request->file('cv_form');
-        $upload_path11 = public_path().'/tax_returns/';
+        $upload_path11 = public_path().'/tax_returns_attach/';
         $name11 = Str::random(40).'cvFormAtt'.time().'.'.$file11->getClientOriginalExtension();
         $file11->move($upload_path11, $name11);
-        $cvForm = '/tax_returns/'.$name11;
+        $cvForm = '/tax_returns_attach/'.$name11;
         // dd($ListEmployment);
 
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
@@ -481,10 +481,10 @@ class LabourApplicationController extends Controller
             File::delete($filePath7);
 
             $file7 = $request->file('PledgeAllegiance');
-            $upload_path7 = public_path().'/pledge_of_allegiance/';
+            $upload_path7 = public_path().'/pledge_of_allegiance_attach/';
             $name7 = Str::random(40).'CompanyAgreementAttach'.time().'.'.$file7->getClientOriginalExtension();
             $file7->move($upload_path7, $name7);
-            $PledgeAllegiance = '/pledge_of_allegiance/'.$name7;
+            $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name7;
         } else {
             $PledgeAllegiance = $request->oldPledgeAllegiance;
         }

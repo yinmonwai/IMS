@@ -151,9 +151,6 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
-use Status;
-
-use function PHPUnit\Framework\isNull;
 
 class AdminController extends Controller
 {
@@ -532,7 +529,7 @@ class AdminController extends Controller
     }
 
     public function profiles() {
-        
+
         $remark = Profile::join('profile_remarks', 'profile_remarks.profile_id', '=', 'profiles.id')
         ->select('profiles.id')
         ->where('profile_remarks.submitted_section_id', Auth::user()->sections[0]->id)->get();
@@ -540,7 +537,7 @@ class AdminController extends Controller
         ->orderBy('created_at', 'desc');
         // ->where('status', '=', 2)->get();
         // $profiles = Profile::orderBy('created_at', 'desc')->get();
-     
+
         $status = request('status', 'applied');
 
 
