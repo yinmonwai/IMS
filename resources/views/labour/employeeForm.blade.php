@@ -2,7 +2,7 @@
     $isEdit = Request::route()->getName() === 'applyLabour.edit' || Request::route()->getName() === 'applyOpeningLabour.edit' || Request::route()->getName() === 'labourSendBack.edit';
     $isOpening = Request::route()->getName() === 'applyNewOpeningLabours' || Request::route()->getName() === 'applyOpeningLabour.edit';
     $isSendBack = Request::route()->getName() === 'labourSendBack.edit';
-    
+
     $postURL = route('applyNewLabours.storeDraft');
     if ($isEdit && !$isOpening) {
         $postURL = route('applyLabour.update', $detail->id);
@@ -16,7 +16,7 @@
     if ($isSendBack) {
         $postURL = route('labourSendBack.update', $detail->id);
     }
-    
+
     $employeeName = $isEdit ? $detail->LabourName : '';
     $phoneNumber = $isEdit ? $detail->phone : '';
     $email = $isEdit ? $detail->email : '';
@@ -31,21 +31,21 @@
     $passportExpireDate = $isEdit ? $detail->PassportExpireDate : '';
     $stayExpireDate = $isEdit ? $detail->StayExpireDate : '';
     $stayExtensionTime = $isEdit ? $detail->StayExtensionTime : '';
-    
+
     $currentSalary = $isEdit ? $detail->CurrentSalary : '';
     $currencyID = $isEdit ? $detail->currency_id : '';
-    
+
     $foreignAddress = $isEdit ? $detail->ForeignAddress : '';
     $localAddress = $isEdit ? $detail->LocalAddress : '';
-    
+
     $startWorkingDate = $isEdit ? $detail->StartWorkingDate : '';
     $endWorkingDate = $isEdit ? $detail->EndWorkingDate : '';
     $positionName = $isEdit ? $detail->position->PositionName : '';
     $occupation = $isEdit ? $detail->occupation : '';
-    
+
     $comissionApprovalLetterNo = $isEdit && $isOpening ? $detail->ApproveLetterNo : '';
     $comissionApprovalDate = $isEdit && $isOpening ? $detail->ApproveDate : '';
-    
+
     $workInMyanmar = $isEdit ? $detail->workInMyanmar : '';
     $previousCompanyName = $isEdit && $workInMyanmar === '1' ? $detail->PreviousCompanyName : '';
     $positionID = $isEdit && $workInMyanmar === '1' ? $detail->position->id : '';
@@ -53,11 +53,11 @@
     $previousTerm = $isEdit && $workInMyanmar === '1' ? $detail->WorkDuration : '';
     $permitNo = $isEdit && $workInMyanmar === '1' ? $detail->PermitNo : '';
     $permitDate = $isEdit && $workInMyanmar === '1' ? $detail->PermitDate : '';
-    
+
     $workPermitId = $isEdit && $isOpening ? $detail->stay_extension->id : '';
-    
+
     $graduated = $isEdit ? $detail->Graduated : '';
-    
+
     if ($isOpening) {
         $educationLength = $isEdit ? count($detail->appointed_education) : 1;
         $educations = $isEdit ? $detail->appointed_education : [];
@@ -68,7 +68,7 @@
         $educationLength = $isEdit ? count($detail->education_drafts) : 1;
         $educations = $isEdit ? $detail->education_drafts : [];
     }
-    
+
     $passportCopyAttach = $isEdit ? $detail->PassportCopyAttach : '';
     $degreeCertificateAttach = $isEdit ? $detail->CertificateAttach : '';
     $notryAttach = $isEdit ? $detail->NotryAttach : '';
@@ -77,7 +77,7 @@
     $pledgeAllegianceAttach = $isEdit ? $detail->PledgeAllegianceAttach : '';
     $permitAttach = $isEdit ? $detail->MICPermitAttach : '';
     $resignAttach = $isEdit ? $detail->CompanyResignAttach : '';
-    
+
 @endphp
 
 
@@ -252,7 +252,7 @@
             </x-employee.employee-form-input-fields-layout>
             {{-- Marital Status Select and Country of Passport Issue Select --}}
             <x-employee.employee-form-input-fields-layout>
-                
+
                 <div class="col-md-6">
                     <label for="maritalStatus"><span class="en">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
                     <select required name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
@@ -647,7 +647,7 @@
                 $('#dateAlert').empty();
                 document.getElementById('passport-expire-date').insertAdjacentHTML(
                     "afterend",
-                    "<span class='text-danger' id='dateAlert'>No more than today date.</span>"
+                    "<span class='text-danger' id='dateAlert'>Need to be more than today date.</span>"
                 );
             } else {
                 btn.disabled = false;
@@ -730,7 +730,7 @@
                         $('#expireAlert').empty();
                         document.getElementById('stayExpireDate').insertAdjacentHTML(
                             "afterend",
-                            "<span class='text-danger' id='expireAlert'>No more than one month.</span>"
+                            "<span class='text-danger' id='expireAlert'>Need to be more than one month.</span>"
                         );
                     } else {
                         btn.disabled = false;

@@ -234,9 +234,9 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
+                <button type="button" onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
         </div>
     </div>
 
