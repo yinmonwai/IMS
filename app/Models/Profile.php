@@ -165,24 +165,39 @@ class Profile extends Model
         return $this->hasMany(AppointedLabourOpening::class);
     }
 
-    public function product_export_type() {
+    public function product_export_type()
+    {
         return $this->belongsTo(ExportType::class);
     }
 
-    public function service_export_type() {
+    public function service_export_type()
+    {
         return $this->belongsTo(ExportType::class);
     }
 
-    public function machines() {
+    public function machines()
+    {
         return $this->hasMany(ApprovedProposalMachine::class);
     }
 
-    public function raw() {
+    public function raw()
+    {
         return $this->hasMany(ApprovedProposalRaw::class);
     }
 
     public function getFreezedAttribute()
     {
         return auth('admin')->check() || $this->status === 2;
+    }
+
+    public function remarked(Admin $admin)
+    {
+        return (bool) $this->profile_remark()->where('submitted_by', $admin->id)->count();
+    }
+
+    public function approvable()
+    {
+        return $this->profile_remark()->where('submitted_section_id', 1)->exists()
+        || $this->profile_remark()->count() === 4;
     }
 }

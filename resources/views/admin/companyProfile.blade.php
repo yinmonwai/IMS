@@ -162,7 +162,10 @@
         <div class="tab">
             <button id="defaultOpen" class="tablinksHead companyProfile btn btn-primary active"
                 onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">Company Profile</button>
-            @if ($profile->profile_remark()->count() || $profile->profile_remark_history()->count())
+            @if (
+                $profile->status != 2 &&
+                ($profile->remark != null || $profile->profile_remark()->count())
+            )
                 <button id="remark_btn"
                     class="tablinksHead remark btn btn-primary"
                     onclick="openCityTag(event, 'remark')"
@@ -3748,31 +3751,51 @@
         </div>
     </div>
 
-    <div class="mt-3 d-flex justify-content-left ms-4 mb-4">
-        <button class="bg-success  btn btn-green button @if (Auth::user()->sections->isEmpty()) d-none @endif"
-            type="button" style="margin-right: 10px;" data-bs-toggle="modal"
-            data-bs-target="#submitModal">Submit</button>
-        <a class="btn btn-success @if (!Auth::user()->sections->isEmpty()) d-none @endif"
-            href="{{ route('companyProfileApprove', $profile->id) }}" style="margin-right: 10px;"
-            onclick="return confirm('Are you sure you want to approve ?')">Approve</a>
-        <a class="btn btn-warning @if (!Auth::user()->sections->isEmpty()) d-none @endif" href=""
-            style="margin-right: 10px;" data-bs-toggle="modal" data-bs-target="#sendbackModal">Send Back</a>
-        <a class=" btn btn-outline-danger " href="{{ url()->previous() }}">Back</a>
+    <div class="mt-3 d-flex justify-content-left ms-4 mb-4 gap-2">
+
+        @if (!admin()->can('approve') && $profile->status == 1 && !$profile->remarked(admin()))
+            <button class="bg-success btn btn-green button" type="button" data-bs-toggle="modal"
+                data-bs-target="#submitModal">Submit</button>
+        @endif
+
+        @if ($profile->approvable() && admin()->can('approve'))
+            @if($profile->status != 2)
+                <a class="btn btn-success" href="{{ route('companyProfileApprove', $profile->id) }}"
+                    onclick="return confirm('Are you sure you want to approve ?')">
+                    Approve
+                </a>
+            @endif
+            <button class="btn btn-warning" type="button" data-bs-toggle="modal" data-bs-target="#sendbackModal">
+                Send Back
+            </button>
+        @endif
+
+        <a class="btn btn-outline-danger" href="{{ URL::previous() }}">Back</a>
     </div>
     </div>
     </form>
     </div>
     <div id="remark" class=" mb-5 tabcontentHead">
-        <div class="bordercontent">
-            <h3 class="text-center mt-4 ">
-                    Remarks
-            </h3>
-            <div class="container">
-                <div class="container mb-5">
-                    <x-remarks :remarks="$profile->profile_remark"/>
+        @if ($profile->status != 2)
+            <div class="bordercontent">
+                <h3 class="text-center mt-4 ">
+                    @if ($profile->remark) Director @endif Remarks
+                </h3>
+                <div class="container">
+                    <div class="container mb-5">
+                        @if ($profile->remark)
+                            <div class="row">
+                                <div class="col-md-6">
+                                    {{ $profile->remark }}
+                                </div>
+                            </div>
+                        @else
+                            <x-remarks :remarks="$profile->profile_remark"/>
+                        @endif
+                    </div>
                 </div>
             </div>
-        </div>
+        @endif
 
         {{-- <div class="bordercontent mt-4">
             <h3 class="text-center mt-4 ">

@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Admin;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use NumberFormatter;
 
@@ -26,6 +28,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+
+        Gate::define('approve', function (Admin $admin) {
+            return $admin->rank_id >= 6;
+        });
+
         $attrs = ['disabled', 'checked', 'selected'];
         foreach ($attrs as $attr) {
             $this->attr($attr);

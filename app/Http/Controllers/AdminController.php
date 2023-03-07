@@ -532,7 +532,7 @@ class AdminController extends Controller
     public function profiles()
     {
         $status = request('status', 'applied');
-        $director = admin()->rank_id >= 6;
+        $director = admin()->can('approve');
 
         $profiles = Profile::latest()
             ->when($status == 'applied', function ($q) use ($director) {
