@@ -966,7 +966,7 @@
                                             Price</span></th>
                                     <th><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total
                                             Amount</span></th>
-                                    <th><span class="mm">မားကတ်အမျိုးအစား</span><span class="en">Type of
+                                    <th><span class="mm">စျေးကွက်အမျိုးအစား</span><span class="en">Type of
                                             Market</span></th>
                                     <th><span class="mm">တင်ပို့သည့်နိုင်ငံ</span><span class="en">Export
                                             Country</span></th>
