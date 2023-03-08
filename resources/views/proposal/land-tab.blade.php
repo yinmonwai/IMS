@@ -68,7 +68,7 @@
                     </small>
                 </span>
                 <span class="en">
-                    Detail Information of Place(s) of Investment Project that will be doscribed on the
+                    Detail Information of Place(s) of Investment Project that will be described on the
                     Permit/ Endorsement
                     <small class="text-danger">
                         ** If the place(s) of Investment project is carried out on more than one plot,
