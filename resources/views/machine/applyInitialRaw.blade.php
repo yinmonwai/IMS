@@ -137,8 +137,8 @@
                                         name="termOfPayment[]" required>
                                 </div>
                                 <div class="col-md-6 px-4">
-                                    <label for="invoice"><span class="en">Invoice</span><span
-                                            class="mm">ကုန်ပို့လွှာ</span></label>
+                                    <label for="invoice"><span class="en text-danger">Please attach Invoice with .pdf format. *</span><span
+                                            class="mm text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ * </span></label>
                                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required
                                         accept=".pdf">
                                 </div>
@@ -155,30 +155,30 @@
                     </h5>
                     <div class="row">
                         <div class="col-6 mt-2">
-                            <label><span class="en">Cover Letter</span><span
-                                    class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
+                            <label class="required"><span class="en">Cover Letter </span><span
+                                    class="mm">ကုမ္ပဏီတင်ပြစာ </span></label>
                             <div class="d-flex">
                                 <input type="file" class="form-control mt-1" accept="application/pdf"
                                     name="coverLetter" required />
                             </div>
                         </div>
                         <div class="col-md-6 mt-2">
-                            <label><span class="en">Progress photo of factory</span><span
+                            <label class="required"><span class="en">Progress photo of factory </span><span
                                     class="mm">စက်ရုံတည်ဆောက်ပြီးစီးမှုနှင့်
-                                    စက်တပ်ဆင်ပြီးစီးမှုအခြေအနေမှတ်တမ်းဓါတ်ပုံ</span></label>
+                                    စက်တပ်ဆင်ပြီးစီးမှုအခြေအနေမှတ်တမ်းဓါတ်ပုံ </span></label>
                             <input type="file" class="form-control mt-1" name="progressImg" accept=".pdf" required>
                         </div>
                         <div class="col-6 mt-3">
-                            <label><span class="en">Evidence of completed investment capital</span><span
-                                    class="mm">မတည်ငွေရင်းထည့်ဝင်ပြီးစီးမှု(ငွေသား/ပစ္စည်း)</span></label>
+                            <label class="required"><span class="en">Evidence of completed investment capital </span><span
+                                    class="mm">မတည်ငွေရင်းထည့်ဝင်ပြီးစီးမှု(ငွေသား/ပစ္စည်း) </span></label>
                             <div class="d-flex">
                                 <input type="file" class="form-control mt-1" accept="application/pdf"
                                     name="investment" required />
                             </div>
                         </div>
                         <div class="col-6 mt-3">
-                            <label><span class="en">Credit advise for investment capital</span><span
-                                    class="mm">မတည်ငွေရင်း(ငွေသား)ထည့်ဝင်ပြီးစီးမှုအတွက် Credit advise</span></label>
+                            <label class="required"><span class="en">Credit advise for investment capital </span><span
+                                    class="mm">မတည်ငွေရင်း(ငွေသား)ထည့်ဝင်ပြီးစီးမှုအတွက် Credit advise </span></label>
                             <div class="d-flex">
                                 <input type="file" class="form-control mt-1" accept="application/pdf"
                                     name="creditAdvise" required />
@@ -188,21 +188,21 @@
                     <div class="row mt-2">
                         <div class="col-6">
                             <p class="text-danger my-2">
-                                <span class="en">If there is an endorsement from the relevant association committee, attach the file *</span>
-                                <span class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက ဖိုင်တွဲရန် *</span>
+                                <span class="en">If there is an endorsement from the relevant association committee, attach the file</span>
+                                <span class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထံမှ ထောက်ခံချက်ရှိပါက ဖိုင်တွဲရန်</span>
                             </p>
                         </div>
                         <div class="col-6">
                             <p class="text-danger my-2">
-                                <span class="en">Apart from commission reference letters, if there are any other approval letters, attach the file *</span>
-                                <span class="mm">ကော်မရှင်ရည်ညွှန်းစာများအပြင် အခြားခွင့်ပြုစာများရှိပါက ဖိုင်တွဲရန် *</span>
+                                <span class="en">Apart from commission reference letters, if there are any other approval letters, attach the file</span>
+                                <span class="mm">ကော်မရှင်ရည်ညွှန်းစာများအပြင် အခြားခွင့်ပြုစာများရှိပါက ဖိုင်တွဲရန်</span>
                             </p>
                         </div>
                         <div class="col-md-6">
                             <div id="dynamic-attach-area2" class="px-2">
                                 <label><span class="en">Recommendation Letter</span> <span
                                         class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထောက်ခံစာ</span> <span
-                                        class="text-danger">(*.pdf)</span></label>
+                                        class="text-danger">(.pdf)</span></label>
                                 <div class="d-flex">
                                     <input type="file" class="form-control mt-1" accept="application/pdf"
                                         name="addatt[]" />
@@ -210,14 +210,14 @@
                             </div>
                             <div class="mt-3 d-flex justify-content-center">
                                 <button type="button" onclick="addDynamicAttach2()" id="dynamic-attach-add-more-btn2"
-                                    class="btn-sm btn-outline-green">+ Add More</button>
+                                    class="btn btn-outline-green">+ Add More</button>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div id="dynamic-attach-area4" class="px-2">
                                 <label><span class="en">Other Approve Letter</span><span
                                         class="mm">အခြားခွင့်ပြုစာ</span> <span
-                                        class="text-danger">(*.pdf)</span></label>
+                                        class="text-danger">(.pdf)</span></label>
                                 <div class="d-flex">
                                     <input type="file" class="form-control mt-1" accept="application/pdf"
                                         name="otheratt[]" />
@@ -226,7 +226,7 @@
                             </div>
                             <div class="mt-3 d-flex justify-content-center">
                                 <button type="button" onclick="addDynamicAttach4()" id="dynamic-attach-add-more-btn4"
-                                    class="btn-sm btn-outline-green">+ Add More</button>
+                                    class="btn btn-outline-green">+ Add More</button>
                             </div>
                         </div>
                     </div>
@@ -516,26 +516,26 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="invoiceNo">Invoice No</label>
+                    <label for="invoiceNo"><span class="en">Invoice No</span><span class="mm">ကုန်ပို့လွှာနံပါတ်</span></label>
                     <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="invoiceDate">Invoice Date</label>
+                    <label for="invoiceDate"><span class="en">Invoice Date</span><span class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
                     <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]" required>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="amount">Amount</label>
+                    <label for="amount"><span class="en">Amount</span><span class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
                     <input id="amount" type="number" step="any" min="0" class="form-control mt-1 invoiceAmt" name="amount[]">
                   </div>
               </div>
 
               <div class="row my-3">
                   <div class="col-md-6 px-4">
-                    <label for="termOfPayment">Terms of Payment</label>
+                    <label for="termOfPayment"><span class="en">Terms of Payment</span><span class="mm">ငွေပေးချေမည့်စနစ်</span></label>
                     <input id="termOfPayment" type="text" class="form-control mt-1" name="termOfPayment[]" required>
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="invoice"><span class="text-danger mm">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span><span class="text-danger en">Please attach Invoice with .pdf format. </span></label>
+                    <label for="invoice"><span class="text-danger mm">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ *</span><span class="text-danger en">Please attach Invoice with .pdf format. * </span></label>
                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
 

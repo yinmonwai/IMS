@@ -17,6 +17,11 @@
             border-width: 2px;
             border-color: #eae5e5;
         }
+        .content {
+            padding-left: 5%;
+            width: 80%;
+            padding-bottom: 3%;
+        }
 
         @media screen and (min-width: 676px) {
             .modal-dialog {
@@ -51,11 +56,14 @@
             border-top: 1px solid #eae5e5;
         }
     </style>
-    <div class="container" style="margin-top: 50px;">
+    <div class="container tabcontent" style="margin-top: 50px;">
         <table class="table table-bordered display hover cell-border text-center" id="myTable">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
-                    <th colspan="8"><b>ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်းစာရင်း</b></th>
+                    <th colspan="8">
+                        <b class="mm">ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်းစာရင်း</b>
+                        <b class="en">Raw Materials to be imported from abroad</b>
+                    </th>
                 </tr>
                 <tr>
                     <th><span class="en">No</span><span class="mm">စဉ်</span></th>
@@ -103,11 +111,18 @@
             </tfoot>
         </table>
         <br><br>
+        <div>
+            <h5>
+                <span class="en"> Attachments</span>
+                <span class="mm">ဖိုင်တွဲများ</span>
+            </h5>
+        </div>
         <div class="mb-5">
             @foreach ($item_attaches as $attach)
                 <div class="row border-bottom p-2">
                     <div class="col">
-                        <p>{{ $attach->attach_description->name }}</p>
+                        <p class="en">{{ $attach->attach_description->name }}</p>
+                        <p class="mm">{{ $attach->attach_description->nameMM }}</p>
                     </div>
                     <div class="col">
                         <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -125,6 +140,10 @@
                 </div>
             @endforeach
         </div>
+
+    </div>
+    <div class=" d-flex justify-content-start mt-3 content">
+        <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
     </div>
     </div>
 
