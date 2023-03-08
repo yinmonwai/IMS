@@ -49,6 +49,7 @@ use App\Models\ConstructionPeriodRenewHistory;
 use App\Models\ConstructionPeriodRenew;
 use App\Models\AppDetailStopEnterprise;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -1906,6 +1907,77 @@ class HomeController extends Controller
         $addAttaches = Attachment::where('applicationHead_id', $id)->get();
 
         return view('amendments.capital.foreignCapitalExtendShow',compact('application_head','foreignCapital','foreignCapitalHistory','profile','attaches','addAttaches'));
+    }
+
+    //foreignCapitalExtendApprove
+    public function foreignCapitalExtendApprove($id){
+
+        $foreignCapitalHistory = ForeignCapitalBroughtExtendHistory::where('applicationHead_id',$id)->first();
+
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+        $addAttaches = Attachment::where('applicationHead_id', $id)->get();
+
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $application_head = ApplicationHead::find($id);
+        $micInfo = MICInformation::first();
+        $foreignCapital = ForeignCapitalBroughtExtend::where('applicationHead_id',$id)->first();
+        $foreignCapitalHistory = ForeignCapitalBroughtExtendHistory::where('applicationHead_id',$id)->get();
+
+        $year = '';
+        $date = '';
+        $permitYear = 0;
+        $permitMonth = 0;
+        $count = $foreignCapitalHistory->count();
+        $i = 1;
+        foreach ($foreignCapitalHistory as $result) {
+            $permitYear += $result->foreign_capital->capital_brought_year;
+            $permitMonth += $result->foreign_capital->capital_brought_month;
+            if ($i++ == $count) {
+                $date .= ' ('.$this->en2mmNumber(Carbon::parse($result->foreign_capital->CapitalBroughtDateFrom)->format('d-m-Y')).'-'.$this->en2mmNumber(Carbon::parse($result->foreign_capital->CapitalBroughtDateTo)->format('d-m-Y')).')';
+                if ($result->foreign_capital->capital_brought_year != 0 && $result->foreign_capital->capital_brought_month != 0) {
+                    $year .= $this->en2mmNumber($result->foreign_capital->capital_brought_year).'နှစ်'.$this->en2mmNumber($result->foreign_capital->capital_brought_month).'လ';
+                } elseif ($result->foreign_capital->capital_brought_year != 0 && $result->foreign_capital->capital_brought_month == 0) {
+                    $year .= $this->en2mmNumber($result->foreign_capital->capital_brought_year).'နှစ်';
+                } else {
+                    $year .= $this->en2mmNumber($result->foreign_capital->capital_brought_month).'လ';
+                }
+            } else {
+                $date .= '('.$this->en2mmNumber(Carbon::parse($result->foreign_capital->CapitalBroughtDateFrom)->format('d-m-Y')).' - '.$this->en2mmNumber(Carbon::parse($result->foreign_capital->CapitalBroughtDateTo)->format('d-m-Y')).') +';
+                if ($result->foreign_capital->capital_brought_year != 0 && $result->foreign_capital->capital_brought_month != 0) {
+                    $year .= $this->en2mmNumber($result->foreign_capital->capital_brought_year).'နှစ်'.$this->en2mmNumber($result->foreign_capital->capital_brought_month).'လ+';
+                } elseif ($result->foreign_capital->capital_brought_year != 0 && $result->foreign_capital->capital_brought_month == 0) {
+                    $year .= $this->en2mmNumber($result->foreign_capital->capital_brought_year).'နှစ်+';
+                } else {
+                    $year .= $this->en2mmNumber($result->foreign_capital->capital_brought_month).'လ+';
+                }
+            }
+        }
+
+        if ($permitMonth > 12) {
+            $permitYear = $permitYear + 1;
+            $permitMonth = $permitMonth - 12;
+        }
+        $permit = '';
+        if ($permitYear != 0 && $permitMonth != 0) {
+            $permit = $this->en2mmNumber($permitYear).'နှစ်'.$this->en2mmNumber($permitMonth).'လ';
+        } elseif ($permitYear == 0 && $permitMonth != 0) {
+            $permit = $this->en2mmNumber($permitMonth).'လ';
+        } else {
+            $permit = $this->en2mmNumber($permitYear).'နှစ်';
+        }
+
+
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+        $addAttaches = Attachment::where('applicationHead_id', $id)->get();
+
+        return view('amendments.capital.foreignCapitalExtendApprove',compact('application_head','foreignCapital','foreignCapitalHistory','profile','micInfo','permit','year','addAttaches','attaches'));
+    }
+    public function en2mmNumber($content)
+    {
+        $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
+
+        return str_replace($en, $my, (string) $content);
     }
 
     //amendContractShow

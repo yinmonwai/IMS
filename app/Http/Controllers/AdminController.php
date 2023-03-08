@@ -4146,7 +4146,7 @@ class AdminController extends Controller
         }
         $permit = '';
         if ($permitYear != 0 && $permitMonth != 0) {
-            $permit = $this->en2mmNumber($permitYear).'နှစ်'.$this->en2mmNumber($permitMonth);
+            $permit = $this->en2mmNumber($permitYear).'နှစ်'.$this->en2mmNumber($permitMonth).'လ';
         } elseif ($permitYear == 0 && $permitMonth != 0) {
             $permit = $this->en2mmNumber($permitMonth).'လ';
         } else {
