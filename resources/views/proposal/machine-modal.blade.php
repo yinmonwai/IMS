@@ -44,7 +44,8 @@
                     <div class="col-md-6">
                         <label class="modallabel col-md-12 required">
                             <span class="mm">HS ကုတ်နံပါတ်</span>
-                            <span class="en">HS Code (4 digits)</span>
+                            <span class="en">HS Code</span>
+                            (4 digits)
                         </label>
                         <select class="form-control machine_search" name="proposalHsCode_id" required
                             autocomplete="off">
@@ -58,8 +59,9 @@
                     </div>
                     <div class="col-md-6">
                         <label class="modallabel col-md-12">
-                            <span class="mm">HS ကုတ်နံပါတ် (8 digits)</span>
-                            <span class="en">HS Code (8 digits)</span>
+                            <span class="mm">HS ကုတ်နံပါတ်</span>
+                            <span class="en">HS Code</span>
+                            (10 digits)
                         </label>
                         <select class="form-control" name="firstHsCode_id" required disabled autocomplete="off">
                             <option value="">Select</option>

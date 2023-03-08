@@ -283,7 +283,7 @@ $(() => {
         });
         next.innerHTML += items
             .map((v) => {
-                const text = v.code.slice(0, 8) + "|" + v.name;
+                const text = v.code + "|" + v.name;
                 return `<option value="${v.id}">${text}</option>`;
             })
             .join("");
