@@ -44,7 +44,7 @@
             <br>
             <label>
                 <span class="mm"><b> မူလ </b></span>
-                <span class="en"><b> As Per Proposal </b></span> 
+                <span class="en"><b> As Per Proposal </b></span>
             </label><br>
             <div class="row">
                 <div class="col-md-12 mt-1">
@@ -132,7 +132,7 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea class="form-control" name="amendReason" required>{{old('amendReason')}}</textarea>
@@ -160,19 +160,19 @@
             <div class=" mt-3">
                 <div class="row">
                     <div class="col-md-4">
-                        <label for=""><span class="en">Cover Letter</span><span
+                        <label class="required" for=""><span class="en">Cover Letter </span><span
                                 class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
                             </span></label>
                         <input type="file" class="form-control mt-1" name="CVAttach" required>
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="en">Board of Directors' resolution </span><span
-                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label for="" class="required"><span class="en">Board of Directors' resolution </span><span
+                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="en">Company Extract</span><span
-                                class="mm">ကုမ္ပဏီအချက်အလက်အကျဉ်းချုပ်</span></label>
+                        <label class="required" for=""><span class="en">Company Extract </span><span
+                                class="mm">ကုမ္ပဏီအချက်အလက်အကျဉ်းချုပ် </span></label>
                         <input type="file" class="form-control mt-1" name="extract" required>
                     </div>
                 </div>
@@ -189,18 +189,18 @@
                     </div>
 
                     <div class="col-md-4">
-                        <label for=""><span class="en">Share Transfer Agreement (Draft is acceptable)
-                            </span><span class="mm">အစုရှယ်ယာလွှဲပြောင်းစာချုပ် (မူကြမ်း)</span></label>
+                        <label for="" class="required"><span class="en">Share Transfer Agreement (Draft is acceptable)
+                            </span><span class="mm">အစုရှယ်ယာလွှဲပြောင်းစာချုပ် (မူကြမ်း) </span></label>
                         <input type="file" class="form-control mt-1" name="shareTransfer" required>
 
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="en">Form 8 (attached required documents)</span><span
-                                class="mm">ပုံစံ (၈) (လိုအပ်သည့်အထောက်အထားများပူးတွဲရန်)</span></label>
+                        <label for="" class="required"><span class="en">Form 8 (attached required documents) </span><span
+                                class="mm">ပုံစံ (၈) (လိုအပ်သည့်အထောက်အထားများပူးတွဲရန်) </span></label>
                         <input type="file" class="form-control mt-1" name="form8" required>
                     </div>
                     <div class="col-md-4 mt-3">
-                        <label for=""><span class="en">Recommendation letter </span><span
+                        <label for="" class="required"><span class="en">Recommendation letter </span><span
                                 class="mm">အခွန်ကင်းရှင်းကြောင်းထောက်ခံချက်
                             </span></label>
                         <input type="file" class="form-control mt-1" name="taxFree" required>
@@ -208,13 +208,13 @@
                                 clearance of taxes(including commitment letter for capital gain tax if necessary)</span>
                             <span class="mm">အခွန်ကင်းရှင်းကြောင်းထောက်ခံချက်(လိုအပ်ပါကအခြေပစ္စည်းလွှဲပြောင်းရောင်းချ
                                 ခြင်း၊ လဲလှယ်ခြင်းမှ ရရှိသည့် မြတ်စွန်းငွေအပေါ် ပေးဆောင်ရသည့် အခွန်ကို ပေး
-                                ဆောင်မည်ဖြစ်ကြောင်း ကတိခံဝန်ချက်)</span></small>
+                                ဆောင်မည်ဖြစ်ကြောင်း ကတိခံဝန်ချက်) *</span></small>
                     </div>
 
                 </div>
                 <div class="mt-1 d-flex justify-content-center">
-                    <label> 
-                        <b> 
+                    <label>
+                        <b>
                             <span class="en">Any Additional Attachments ?</span>
                             <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ ရှိပါသလား ။</span>
                         </b>
@@ -274,7 +274,7 @@
                         <div class="row">
                             <div class="col form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span><span class="en">
+                                    <label class="required"><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span><span class="en">
                                             Organization Type </span></label>
                                     <select class="form-control shareHolderType" name="type">
                                         <option value="Individual">Individual</option>
@@ -286,14 +286,14 @@
                             </div>
                             <div class="col form-group" id="individualName">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အမည်</span><span class="en">Name </span></label>
+                                    <label class="required"><span class="mm">အမည် </span><span class="en">Name </span></label>
                                     <input type="text" class="form-control shareHolderName" name="shareHolderName">
                                 </fieldset>
                             </div>
 
                             <div class="col form-group d-none" id="shareComName">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ကုမ္ပဏီအမည်</span><span class="en">Company Name
+                                    <label class="required"><span class="mm">ကုမ္ပဏီအမည်</span><span class="en">Company Name
                                         </span></label>
                                     <input type="text" class="form-control " name="shareCompanyName">
                                 </fieldset>
@@ -301,7 +301,7 @@
 
                             <div class="col form-group d-none" id="shareGovName">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အစိုးရဌာနအမည်</span><span class="en">Government
+                                    <label class="required"><span class="mm">အစိုးရဌာနအမည်</span><span class="en">Government
                                             Department/Organization</span></label>
                                     <input type="text" class="form-control" name="shareGovernmentName">
                                 </fieldset>
@@ -310,7 +310,7 @@
                         <div class="row mt-3 " id="shareIndividual">
                             <div class="col-6 form-group ">
                                 <fieldset class="form-group">
-                                    <label><span class="mm"> နိုင်ငံသား </span><span class="en">
+                                    <label class="required"><span class="mm"> နိုင်ငံသား </span><span class="en">
                                             Nationality</span></label>
                                     <select class="form-control sharenationality " name="shareNationality">
                                         <option value="">Select</option>
@@ -323,7 +323,7 @@
                             </div>
                             <div class="col-6 form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">
+                                    <label class="required"><span class="mm">
                                             နိုင်ငံသားမှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span><span class="en">NRC
                                             No./Passport No.</span></label>
                                     <input type="text" class="form-control " name="sharePassport">
@@ -333,21 +333,21 @@
                         <div class="row d-none mt-3" id="shareComRegNo">
                             <div class="col-4 form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span><span
+                                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span><span
                                             class="en">Registration Number </span></label>
                                     <input type="text" class="form-control " name="shareCompanyRegNo">
                                 </fieldset>
                             </div>
                             <div class="col-4 form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span
+                                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span
                                             class="en">Company Registration Date </span></label>
                                     <input type="date" class="form-control " name="shareCompanyRegDate">
                                 </fieldset>
                             </div>
                             <div class="col-4 form-group ">
                                 <fieldset class="form-group">
-                                    <label><span class="mm"> နိုင်ငံ </span><span class="en">
+                                    <label class="required"><span class="mm"> နိုင်ငံ </span><span class="en">
                                             Country</span></label>
                                     <select class="form-control Country2 " name="country2">
                                         <option value="">Select</option>
@@ -373,7 +373,7 @@
                         <div class="row mt-3">
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အရေအတွက်</span><span class="en">Number of
+                                    <label class="required"><span class="mm">အရေအတွက်</span><span class="en">Number of
                                             Share</span></label>
                                     <input type="number" min="0" step="0.01" class="form-control shareqty mt-2" name="shareQty">
                                 </fieldset>
@@ -381,7 +381,7 @@
 
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ရှယ်ယာအချိုး</span><span class="en">Share Ratio
+                                    <label class="required"><span class="mm">ရှယ်ယာအချိုး</span><span class="en">Share Ratio
                                         </span></label>
                                     <input type="number" min="0" step="0.01" class="form-control shareratio mt-2" name="shareRatio">
                                 </fieldset>
@@ -390,19 +390,19 @@
                         <div class="row mt-3">
                             <div class="col-4">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">တစ်စုနှုန်းထား</span><span class="en">Share issued
+                                    <label class="required"><span class="mm">တစ်စုနှုန်းထား</span><span class="en">Share issued
                                             price</span></label>
                                     <input type="number" min="0" step="0.01" class="form-control sharerate  mt-2" name="shareRate">
                             </div>
                             <div class="col-4">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total
+                                    <label class="required"><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total
                                             Amount</span></label>
                                     <input type="number" min="0" step="0.01" class="form-control sharetotal mt-2" name="shareTotal">
                                 </fieldset>
                             </div>
                             <div class="col-4">
-                                <label><span class="mm"> ငွေကြေးပုံစံ </span><span class="en">
+                                <label class="required"><span class="mm"> ငွေကြေးပုံစံ </span><span class="en">
                                         Currency</span></label>
                                 <select class="form-control currency mt-2" name="currency">
                                     <option value="">Select</option>

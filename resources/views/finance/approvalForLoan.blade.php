@@ -89,12 +89,12 @@
                         <div class="loanApproval d-none">
                             <div class="row mt-2">
                                 <div class="col-md-6">
-                                    <label> <span class="en">Name of lender</span> <span
+                                    <label class="required"> <span class="en">Name of lender</span> <span
                                             class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span></label>
                                     <input type="text" class="form-control orgname" name="orgName" />
                                 </div>
                                 <div class="col-md-6 ">
-                                    <label> <span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
+                                    <label class="required"> <span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
                                             Type</span></label>
                                     <select name="loanType" class="form-control lonetype">
                                         <option value="">Select</option>
@@ -107,12 +107,12 @@
                             </div>
                             <div class="row mt-3">
                                 <div class="col-md-6">
-                                    <label> <span class="mm">ချေးငွေပမာဏ(In USD)</span> <span class="en">Foreign
+                                    <label class="required"> <span class="mm">ချေးငွေပမာဏ(In USD)</span> <span class="en">Foreign
                                             loan principal(amount in USD)</span></label>
                                     <input type="number" class="form-control foreignloan" min="0" step="0.01" name="amount"/>
                                 </div>
                                 <div class="col-md-6">
-                                    <label><span class="en">Interest rate per annum </span> <span
+                                    <label class="required"><span class="en">Interest rate per annum </span> <span
                                             class="mm">အတိုးနှုန်း</span></label>
                                     <input type="number" class="form-control interestrate" min="0" step="0.01" name="rate"/>
                                 </div>
@@ -121,7 +121,7 @@
                         <div class="loanChanges d-none">
                             <div class="row mt-2">
                                 <div class="col-md-12">
-                                    <label><span class="mm"> ချေးငွေပြင်ဆင်မည့်အဖွဲ့အစည်းကိုရွေးချယ်ပါ </span><span
+                                    <label class="required"><span class="mm"> ချေးငွေပြင်ဆင်မည့်အဖွဲ့အစည်းကိုရွေးချယ်ပါ </span><span
                                             class="en">Select Organization for loan changes</span></label>
                                     <select class="form-control changeLoanOrg " name="changeLoanOrg">
                                         <option value="">Select</option>
@@ -150,19 +150,19 @@
                                     <div class="row mt-3">
 
                                         <div class="col-md-12">
-                                            <label> <span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span><span class="en">Name of Lender</span></label>
+                                            <label class="required"> <span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span><span class="en">Name of Lender</span></label>
                                             <input type="text" class="form-control changeOrg" name="changeOrg"/>
                                         </div>
                                     </div>
                                     <div class="row mt-3">
                                         <div class="col-md-6">
-                                            <label> <span class="mm">ချေးငွေပမာဏ(In USD)</span> <span
+                                            <label class="required"> <span class="mm">ချေးငွေပမာဏ(In USD)</span> <span
                                                     class="en">Foreign loan principal(amount in USD)</span></label>
                                             <input type="number" class="form-control" step="any" id="changeAmount"
                                                 name="changeAmount" />
                                         </div>
                                         <div class="col-md-6">
-                                            <label><span class="en">Interest rate per annum </span> <span
+                                            <label class="required"><span class="en">Interest rate per annum </span> <span
                                                     class="mm">အတိုးနှုန်း</span></label>
                                             <input type="number" class="form-control" step="any"id="changeRate"
                                                 name="changeRate" />
@@ -187,25 +187,25 @@
                             <label for=""><b> <span class="en"> Current Invested Amount</span> <span
                                         class="mm">ယခုရင်းနှီးမြှုပ်နှံထားသည့်ပမာဏ</span></b></label>
                             <div class="col-md-6 mt-2">
-                                <label><span class="en"> In Cash (MMK)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(MMK)</span> </label>
+                                <label class="required"><span class="en"> In Cash (MMK)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(MMK)</span> </label>
                                 <input class="form-control mt-2" type="number" min="0" name="inCashMMK" step="0.01"
                                     required />
                             </div>
                             <div class="col-md-6 mt-2">
-                                <label><span class="en"> In Cash (USD)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(USD)</span> </label>
+                                <label class="required"><span class="en"> In Cash (USD)</span><span class="mm">ငွေသားထည့်ဝင်မှုပမာဏ(USD)</span> </label>
                                 <input class="form-control mt-2" type="number" min="0" name="inCashUSD" step="0.01"
                                     required />
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mt-2">
-                                <label> <span class="en"> In Kind(MMK)</span><span
+                                <label class="required"> <span class="en"> In Kind(MMK)</span><span
                                         class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှုပမာဏ(MMK)</span></label>
                                 <input class="form-control mt-2" type="number" min="0" name="inKindMMK" step="0.01"
                                     required />
                             </div>
                             <div class="col-md-6 mt-2">
-                                <label> <span class="en"> In Kind(USD)</span><span
+                                <label class="required"> <span class="en"> In Kind(USD)</span><span
                                         class="mm">ငွေသားမဟုတ်သည့်အခြားထည့်ဝင်မှုပမာဏ(USD)</span></label>
                                 <input class="form-control mt-2" type="number" min="0" name="inKindUSD" step="0.01"
                                     required />
@@ -213,7 +213,7 @@
                         </div>
                         <div class="row mt-2">
                             <div class="col-md-12">
-                                <label> <span class="en">Reason</span><span
+                                <label class="required"> <span class="en">Reason</span><span
                                         class="mm">အကြောင်းအရာ</span></label>
                                 <textarea required name="amendReason" cols="30" rows="3" class="form-control"></textarea>
                             </div>
@@ -242,7 +242,7 @@
                                     </div>
                                 </div>
                                 <div class="investTable d-none">
-                                    <label for=""><b>
+                                    <label class="required" for=""><b>
                                             {{-- <span class="en"> Current Invested Amount</span> --}}
                                             <span class="en">Modification of investment contribution model due to loan change</span>
                                             <span class="mm">ချေးငွေပြောင်းလဲခြင်းကြောင့်
@@ -353,7 +353,7 @@
                                 </b>
                             </p>
                             <div class="col-md-6">
-                                <label for=""><span class="en">Cover Letter (describe the specific
+                                <label for="" class="required"><span class="en">Cover Letter (describe the specific
                                         reasons)</span> <span class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့်
                                         အကြောင်းအရင်းဖော်ပြချက်)</span> </label>
                                 <input type="file" class="form-control mt-2" name="coverLetter"
@@ -361,7 +361,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for=""> <span class="en">Board of Directors' resolution
+                                <label class="required" for=""> <span class="en">Board of Directors' resolution
                                         (Original)</span> <span class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span>
                                 </label>
                                 <input type="file" class="form-control mt-2" name="bod"required
@@ -369,13 +369,13 @@
                             </div>
 
                             <div class="col-md-6 mt-2">
-                                <label for=""> <span class="en">Loan agreement </span> <span
+                                <label for="" class="required"> <span class="en">Loan agreement </span> <span
                                         class="mm">ချေးငွေသဘောတူညီချက်စာချုပ်မူကြမ်း</span></label>
                                 <input type="file" class="form-control mt-2" name="loanAgreement"
                                     accept="application/pdf" required />
                                 <small style="color:red;"><span class="en">(attached with the repayment
                                         schedule)</span><span
-                                        class="mm">(ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်နှင့်ငွေပမာဏကိုပူးတွဲတင်ပြရန်)</span></small>
+                                        class="mm">(ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်နှင့်ငွေပမာဏကိုပူးတွဲတင်ပြရန်) *</span></small>
                             </div>
                             <div class="col-md-6 mt-2">
                                 <label for=""> <span class="en">Central Bank Of Myanmar Acceptance </span>
@@ -394,8 +394,8 @@
                             </div>
                         </div>
                         <div class="mt-3 d-flex justify-content-center">
-                            <label> <b> 
-                                <span class="en">Any Additional Attachments ?</span> 
+                            <label> <b>
+                                <span class="en">Any Additional Attachments ?</span>
                                 <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ ရှိပါသလား။</span>  </b></label>
                             <div class="ms-3">
                                 <input name="add-more-attach" onclick="return showHideMoreAttach(true)" type="radio">
@@ -408,9 +408,9 @@
                             </div>
                         </div>
                         <div id="more-attach" class="mt-3 d-none">
-                            <p class="fs-5"> 
-                                <span class="en">Additional Attachments</span> 
-                                <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ</span> 
+                            <p class="fs-5">
+                                <span class="en">Additional Attachments</span>
+                                <span class="mm">နောက်ထပ် ပူးတွဲပါဖိုင်များ</span>
                             </p>
                             <div id="more-attach-append-area">
                                 <div class="d-flex px-1 mt-2">
@@ -507,6 +507,7 @@
                 $('.removeLoan').removeClass('d-none');
             }
         });
+        $("#changeLoan").click();
 
         $('.currency').change(function(e) {
             e.preventDefault();

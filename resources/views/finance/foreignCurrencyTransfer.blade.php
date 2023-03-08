@@ -47,7 +47,7 @@
                 class="mm"><b>ဘဏ္ဍာငွေလွှဲပြောင်းခြင်း</b></label>
             <div class="row mt-2">
                 <div class="col-md-6">
-                    <label> <span class="en">Type of foreign currency mentioned in original proposal</span> <span
+                    <label class="required"> <span class="en">Type of foreign currency mentioned in original proposal </span> <span
                             class="mm">မူလအဆိုပြုလွှာတွင်ဖော်ပြခဲ့သည့်နိုင်ငံခြားငွေအမျိုးအစား</span> </label>
                     <select name="proposalCurrency" class="form-control" required>
                         <option value="">Select</option>
@@ -57,8 +57,8 @@
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label><span class="en">Source of income for the repatriation </span> <span
-                            class="mm">လွှဲပြောင်းမည့်နိုင်ငံခြားငွေရရှိမှုအရင်းအမြစ်</span> </label>
+                    <label class="required"><span class="en">Source of income for the repatriation </span> <span
+                            class="mm">လွှဲပြောင်းမည့်နိုင်ငံခြားငွေရရှိမှုအရင်းအမြစ် </span> </label>
                     <select name="incomeSource" class="form-control" required>
                         <option value="">Select</option>
                         <option value="Transfer of Share">Transfer of Share</option>
@@ -70,29 +70,29 @@
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label><span class="en">Bank balance of the company </span> <span
-                            class="mm">ကုမ္ပဏီ၏ဘဏ်လက်ကျန်</span> </label>
+                    <label class="required"><span class="en">Bank balance of the company </span> <span
+                            class="mm">ကုမ္ပဏီ၏ဘဏ်လက်ကျန် </span> </label>
                     <input type="text" class="form-control" name="bankBalance" required>
                 </div>
                 <div class="col-md-6">
-                    <label><span class="en">Commercial operation date</span> <span
+                    <label class="required"><span class="en">Commercial operation date</span> <span
                             class="mm">စီးပွားဖြစ်စတင်သည့်နေ့ရက်</span> </label>
                     <input required type="date" class="form-control" name="commercialDate">
                 </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-4">
-                    <label><span class="en">Operation period of the business </span> <span
+                    <label class="required"><span class="en">Operation period of the business </span> <span
                             class="mm">လုပ်ငန်း၏အကောင်အထည်ပေါ်မှုကာလ </span> </label>
                     <input type="text" required class="form-control" name="operationPeriod">
                 </div>
                 <div class="col-md-4">
-                    <label><span class="en">Funds repatriation period</span> <span class="mm">နိုင်ငံခြားငွေ
+                    <label class="required"><span class="en">Funds repatriation period</span> <span class="mm">နိုင်ငံခြားငွေ
                             လွှဲပြောင်းမည့်အချိန်ကာလ</span> </label>
                     <input type="text" required class="form-control" name="repatriationPeriod">
                 </div>
                 <div class="col-md-4">
-                    <label><span class="en">Funds repatriation frequency</span> <span class="mm">နိုင်ငံခြားငွေ
+                    <label class="required"><span class="en">Funds repatriation frequency</span> <span class="mm">နိုင်ငံခြားငွေ
                             လွှဲပြောင်းမည့်အကြိမ်အရေအတွက်</span> </label>
                     <input type="text" required class="form-control" name="repatriationFrequency">
                 </div>
@@ -172,14 +172,14 @@
             <div class=" mt-3">
                 <div class="row">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover Letter</span><span
+                        <label class="required" for=""><span class="en">Cover Letter</span><span
                                 class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
                             </span></label>
                         <input type="file" class="form-control mt-1" name="CVAttach" required
                             accept="application/pdf">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Board of Directors' resolution </span><span
+                        <label class="required" for=""><span class="en">Board of Directors' resolution </span><span
                                 class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
                         <input type="file" class="form-control mt-1" name="bod" required
                             accept="application/pdf">
@@ -187,14 +187,14 @@
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Audit Report</span><span
+                        <label class="required" for=""><span class="en">Audit Report</span><span
                                 class="mm">စာရင်းစစ်အစီရင်ခံစာ
                             </span></label>
                         <input type="file" class="form-control mt-1" name="auditAtt" required
                             accept="application/pdf">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Bank Statement </span><span
+                        <label class="required" for=""><span class="en">Bank Statement </span><span
                                 class="mm">ဘဏ်လက်ကျန်စာရင်း</span></label>
                         <input type="file" class="form-control mt-1" name="bankAtt" required
                             accept="application/pdf">
@@ -243,28 +243,28 @@
                         </ul>
                         <div class="row">
                             <div class="col-md-6">
-                                <label><span class="en">Budget Year </span> <span class="mm">ဘဏ္ဍာနှစ်</span>
+                                <label class="required"><span class="en">Budget Year </span> <span class="mm">ဘဏ္ဍာနှစ် </span>
                                 </label>
                                 <input type="text" class="form-control" name="budgetYear" step="any"
                                     placeholder="2015-2016" required>
                             </div>
                             <div class="col-md-6">
-                                <label><span class="mm">အသားတင်အမြတ်/(အရှုံး)</span>
-                                    <class class="en">Gross Profit And Loss</class>
+                                <label class="required"><span class="mm">အသားတင်အမြတ်/(အရှုံး) </span>
+                                    <class class="en">Gross Profit And Loss </class>
                                 </label>
                                 <input type="number" class="form-control" step="any" name="gross" required>
                             </div>
                         </div>
                         <div class="row mt-3">
                             <div class="col-md-6">
-                                <label> <span class="mm">ချန်ထားအမြတ်ငွေ</span>
-                                    <class class="en">Remain Profit</class>
+                                <label class="required"> <span class="mm">ချန်ထားအမြတ်ငွေ </span>
+                                    <class class="en">Remain Profit </class>
                                 </label>
                                 <input type="number" class="form-control" step="any" name="remainProfit" required>
                             </div>
                             <div class="col-md-6">
-                                <label> <span class="mm">ငွေကြေးပုံစံ</span>
-                                    <class class="en">Currency</class>
+                                <label class="required"> <span class="mm">ငွေကြေးပုံစံ </span>
+                                    <class class="en">Currency </class>
                                 </label>
                                 <select name="currency_id" class="form-control" required>
                                     <option value="">Select</option>
@@ -276,8 +276,8 @@
                             <span class="text-danger mt-3">
                                 <span class="mm">*ငွေပမာဏများ
                                 ထည့်သွင်းရာတွင်အမေရိကန်ဒေါ်လာသန်း(သို့မဟုတ်)မြန်မာကျပ်သန်းသို့ပြောင်းလဲပြီးထည့်သွင်းပေးပါရန်။</span>
-                                <span class="en">When entering amounts, convert them to million US dollars (or million Myanmar kyats) and enter them.</span> 
-                            </span>    
+                                <span class="en">When entering amounts, convert them to million US dollars (or million Myanmar kyats) and enter them.</span>
+                            </span>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -307,8 +307,8 @@
                         </ul>
                         <div class="row">
                             <div class="col-md-6">
-                                <label><span class="en"> Transferor Name</span> <span
-                                        class="mm">လွှဲပြောင်းမည့်လူပုဂ္ဂိုလ်အမည်</span> </label>
+                                <label class="required"><span class="en"> Transferor Name </span> <span
+                                        class="mm">လွှဲပြောင်းမည့်လူပုဂ္ဂိုလ်အမည် </span> </label>
                                 <select name="transferor" class="form-control mt-2" required>
                                     <option value="">Select</option>
                                     @foreach ($shareHolder as $result)
@@ -324,7 +324,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="row form-group">
-                                    <label class="col-md-12"><span class="mm">လွဲပြောင်းလိုသည့်ပမာဏ
+                                    <label class="col-md-12 required"><span class="mm">လွဲပြောင်းလိုသည့်ပမာဏ
                                             (သန်းဖြင့်ဖော်ပြရန်)</span> <span class="en">Amount to be repatriated (In
                                             million)</span> </label>
                                     <div class="col-md-9 mt-2">
@@ -345,8 +345,8 @@
                         </div>
                         <div class="row mt-3">
                             <div class="col-md-6">
-                                <label> <span class="mm">လက်ခံမည့်နိုင်ငံ</span> <span class="en">Country of
-                                        beneficiary</span></label>
+                                <label class="required"> <span class="mm">လက်ခံမည့်နိုင်ငံ </span> <span class="en">Country of
+                                        beneficiary </span></label>
                                 <select name="country_id" class="form-control mt-2" required>
                                     <option value="">Select</option>
                                     @foreach ($countries as $result)
@@ -356,21 +356,21 @@
 
                             </div>
                             <div class="col-md-6">
-                                <label> <span class="mm">ဘဏ်အမည်</span> <span class="en">Name of receiving
-                                        bank</span></label>
-                                <input type="text" class="form-control mt-2" name="receiver_bank">
+                                <label class="required"> <span class="mm">ဘဏ်အမည် </span> <span class="en">Name of receiving
+                                        bank </span></label>
+                                <input type="text" class="form-control mt-2" name="receiver_bank" required>
                             </div>
                         </div>
                         <div class="row mt-3">
                             <div class="col-md-6">
-                                <label> <span class="mm">လွှဲပြောင်းမည့်ဘဏ်အမည်</span> <span class="en">Name of
+                                <label class="required"> <span class="mm">လွှဲပြောင်းမည့်ဘဏ်အမည် </span> <span class="en">Name of
                                         bank to be transferred </span></label>
-                                <input type="text" class="form-control mt-2" name="transfer_bank">
+                                <input type="text" class="form-control mt-2" name="transfer_bank" required>
                             </div>
                             <div class="col-md-6">
-                                <label> <span class="mm">ဘဏ်စာရင်းအမှတ်</span> <span class="en">Bank Account
-                                        No.</span></label>
-                                <input type="text" class="form-control mt-2" name="bank_account_no">
+                                <label class="required"> <span class="mm">ဘဏ်စာရင်းအမှတ် </span> <span class="en">Bank Account
+                                        No. </span></label>
+                                <input type="text" class="form-control mt-2" name="bank_account_no" required>
                             </div>
                             <span class="text-danger mt-3">
                                 <span class="mm">*ငွေပမာဏများ
