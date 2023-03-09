@@ -202,17 +202,18 @@
                     @if ($appType_id == 5)
                         <div class="row">
                             <div class="col-md-6 p-2">
-                                <label for="investmentIncome"><span class="en">An expected amount as per year to be
-                                        earned from the investment</span><span
-                                        class="mm">ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းမှ ရရှိမည့်
-                                        တစ်နှစ်စာမျှော်မှန်းဝင်ငွေ</span></label>
+                                <label class="required" for="investmentIncome">
+                                    <span class="en">An expected amount as per year to be earned from the investment </span>
+                                    <span class="mm">ရင်းနှီးမြှုပ်နှံမှုလုပ်ငန်းမှ ရရှိမည့် တစ်နှစ်စာမျှော်မှန်းဝင်ငွေ </span>
+                                </label>
                                 <input id="investmentIncome" type="number" step="any" class="form-control mt-1"
                                     name="investmentIncome" required>
                             </div>
                             <div class="col-md-6 p-2">
-                                <label for="exportIncome"><span class="en">Foreign Currency from export as per
-                                        year</span><span class="mm">ပို့ကုန်များမှ ရရှိသောတစ်နှစ်စာ
-                                        နိုင်ငံခြားဝင်ငွေ</span></label>
+                                <label class="required" for="exportIncome">
+                                    <span class="en">Foreign Currency from export as per year </span>
+                                    <span class="mm">ပို့ကုန်များမှ ရရှိသောတစ်နှစ်စာ နိုင်ငံခြားဝင်ငွေ </span>
+                                </label>
                                 <input id="exportIncome" type="number" step="any" class="form-control mt-1"
                                     name="exportIncome" required>
                             </div>
@@ -225,25 +226,27 @@
                             <input type="file" class="form-control mt-1" name="comAppLetter" accept=".pdf">
                         </div>
                         <div class="col-md-6 p-2">
-                            <label><span class="en">Raw Materials used for one unit of Product(Norm)</span><span
-                                    class="mm">ကုန်ချောတစ်ယူနစ်ထွက်ရှိရန်အတွက် အသုံးပြုမည့်ကုန်ကြမ်းပမာဏ</span></label>
+                            <label class="required">
+                                <span class="en">Raw Materials used for one unit of Product(Norm) </span>
+                                <span class="mm">ကုန်ချောတစ်ယူနစ်ထွက်ရှိရန်အတွက် အသုံးပြုမည့်ကုန်ကြမ်းပမာဏ </span>
+                            </label>
                             <input type="file" class="form-control mt-1" name="rawForProduct" accept=".pdf"
                                 required>
                         </div>
                         <div class="col-md-6 p-2">
-                            <label><span class="en">Imported Raw Materials</span><span
-                                    class="mm">တင်သွင်းမည့်ကုန်ကြမ်းစာရင်း</span></label>
+                            <label class="required"><span class="en">Imported Raw Materials </span><span
+                                    class="mm">တင်သွင်းမည့်ကုန်ကြမ်းစာရင်း </span></label>
                             <input type="file" class="form-control mt-1" name="importRaw" accept=".pdf" required>
                         </div>
                         <div class="col-md-6 p-2">
-                            <label><span class="en">Imported Product Lists</span><span
-                                    class="mm">ထုတ်လုပ်မည့်ကုန်ချောစာရင်း</span></label>
+                            <label class="required"><span class="en">Imported Product Lists </span><span
+                                    class="mm">ထုတ်လုပ်မည့်ကုန်ချောစာရင်း </span></label>
                             <input type="file" class="form-control mt-1" name="importProduct" accept=".pdf"
                                 required>
                         </div>
                         <div class="col-md-6 p-2">
-                            <label><span class="en">Sale Plan of Production</span><span
-                                    class="mm">ကုန်ချောထုတ်လုပ်ရောင်းချမှုအစီအစဉ်</span></label>
+                            <label class="required"><span class="en">Sale Plan of Production </span><span
+                                    class="mm">ကုန်ချောထုတ်လုပ်ရောင်းချမှုအစီအစဉ် </span></label>
                             <input type="file" class="form-control mt-1" name="productPlan" accept=".pdf" required>
                         </div>
                         @if ($appType_id == 5)
@@ -253,21 +256,21 @@
                                 <input type="file" class="form-control mt-1" name="importDeclaration" accept=".pdf">
                                 <small class="text-danger">
                                     <span class="mm">ယခင်နှစ်တင်သွင်းခဲ့သည့် အထောက်အထားများ တင်ပြရန်</span>
-                                    <span class="en">To present the information presented last year</span> 
-                                </small>
-                            </div>
-                            <div class="col-md-6 p-2">
-                                <label><span class="en">Export Declaration</span><span
-                                        class="mm">ပို့ကုန်ကြေညာလွှာ</span></label>
-                                <input type="file" class="form-control mt-1" name="exportDeclaration" accept=".pdf"
-                                    required>
-                                <small class="text-danger">
-                                    <span class="mm">ယခင်နှစ်တင်သွင်းခဲ့သည့် အထောက်အထားများ တင်ပြရန်</span>
                                     <span class="en">To present the information presented last year</span>
                                 </small>
                             </div>
                             <div class="col-md-6 p-2">
-                                <label><span class="en">Form 6</span><span class="mm">ပုံစံ(၆)</span></label>
+                                <label class="required"><span class="en">Export Declaration </span><span
+                                        class="mm">ပို့ကုန်ကြေညာလွှာ </span></label>
+                                <input type="file" class="form-control mt-1" name="exportDeclaration" accept=".pdf"
+                                    required>
+                                <small class="text-danger">
+                                    <span class="mm">ယခင်နှစ်တင်သွင်းခဲ့သည့် အထောက်အထားများ တင်ပြရန် *</span>
+                                    <span class="en">To present the information presented last year</span>
+                                </small>
+                            </div>
+                            <div class="col-md-6 p-2">
+                                <label class="required"><span class="en">Form 6 </span><span class="mm">ပုံစံ(၆) </span></label>
                                 <input type="file" class="form-control mt-1" name="form6" accept=".pdf" required>
                             </div>
                         @endif
@@ -283,7 +286,7 @@
                         </div>
                         <div class="mt-3 d-flex justify-content-center">
                             <button type="button" onclick="addDynamicAttach()" id="dynamic-attach-add-more-btn"
-                                class="btn-sm btn-outline-green">+ Add More</button>
+                                class="btn btn-sm btn-outline-green">+ Add More</button>
                         </div>
                     </div>
                 </div>
@@ -548,8 +551,8 @@
                         </ul>
                         <div class="row mt-2">
                             <div class="col-12">
-                                <label><span class="en">Budget Year</span><span
-                                        class="mm">ဘဏ္ဍာနှစ်</span></label>
+                                <label class="required"><span class="en">Budget Year </span><span
+                                        class="mm">ဘဏ္ဍာနှစ် </span></label>
                                 <input type="text" name="BudgetYear" class="form-control BudgetYear mt-1"
                                     placeholder="၂၀၁၈-၂၀၁၉">
                             </div>
@@ -558,12 +561,12 @@
                             <label><span class="en">Approved by MIC</span><span class="mm">ကော်မရှင်မှ
                                     မူလတင်သွင်းခွင့်ပြုထားမှု</span></label>
                             <div class="col-6">
-                                <label><span class="en">Qty</span><span class="mm">ပမာဏ</span></label>
+                                <label class="required"><span class="en">Qty </span><span class="mm">ပမာဏ </span></label>
                                 <input type="number" step="any" name="ApprovedQty"
                                     class="form-control ApprovedQty mt-1">
                             </div>
                             <div class="col-6">
-                                <label><span class="en">Amount</span><span class="mm">တန်ဖိုး</span></label>
+                                <label class="required"><span class="en">Amount </span><span class="mm">တန်ဖိုး </span></label>
                                 <input type="number" step="any" name="ApprovedAmt"
                                     class="form-control ApprovedAmt mt-1">
                             </div>
@@ -572,12 +575,12 @@
                             <label><span class="en">Approve for importation by MIC</span><span
                                     class="mm">ကော်မရှင်မှ တင်သွင်းခွင့်ပြုခဲ့မှု</span></label>
                             <div class="col-6">
-                                <label><span class="en">Qty</span><span class="mm">ပမာဏ</span></label>
+                                <label class="required"><span class="en">Qty </span><span class="mm">ပမာဏ </span></label>
                                 <input type="number" step="any" name="ApprovedImportQty"
                                     class="form-control ApprovedImportQty mt-1">
                             </div>
                             <div class="col-6">
-                                <label><span class="en">Amount</span><span class="mm">တန်ဖိုး</span></label>
+                                <label class="required"><span class="en">Amount </span><span class="mm">တန်ဖိုး </span></label>
                                 <input type="number" step="any" name="ApprovedImportAmt"
                                     class="form-control ApprovedImportAmt mt-1">
                             </div>
@@ -586,12 +589,12 @@
                             <label><span class="en">Import Licence</span><span
                                     class="mm">သွင်းကုန်လိုင်စင်လျှောက်ထားခဲ့မှု </span></label>
                             <div class="col-6">
-                                <label><span class="en">Qty</span><span class="mm">ပမာဏ</span></label>
+                                <label class="required"><span class="en">Qty </span><span class="mm">ပမာဏ </span></label>
                                 <input type="number" step="any" name="ImportLicenceQty"
                                     class="form-control ImportLicenceQty mt-1">
                             </div>
                             <div class="col-6">
-                                <label><span class="en">Amount</span><span class="mm">တန်ဖိုး</span></label>
+                                <label class="required"><span class="en">Amount </span><span class="mm">တန်ဖိုး </span></label>
                                 <input type="number" step="any" name="ImportLicenceAmt"
                                     class="form-control ImportLicenceAmt mt-1">
                             </div>
@@ -600,12 +603,12 @@
                             <label><span class="en">Actually Imported</span><span
                                     class="mm">အမှန်တင်သွင်းခဲ့မှု</span></label>
                             <div class="col-6">
-                                <label><span class="en">Qty</span><span class="mm">ပမာဏ</span></label>
+                                <label class="required"><span class="en">Qty </span><span class="mm">ပမာဏ </span></label>
                                 <input type="number" step="any" name="ActualImportQty"
                                     class="form-control ActualImportQty mt-1">
                             </div>
                             <div class="col-6">
-                                <label><span class="en">Amount</span><span class="mm">တန်ဖိုး</span></label>
+                                <label class="required"><span class="en">Amount </span><span class="mm">တန်ဖိုး </span></label>
                                 <input type="number" step="any" name="ActualImportAmt"
                                     class="form-control ActualImportAmt mt-1">
                             </div>
@@ -614,12 +617,12 @@
                             <label><span class="en">Actually Manufactured</span><span
                                     class="mm">ထုတ်လုပ်ပြီးစီးမှု</span></label>
                             <div class="col-6">
-                                <label><span class="en">Qty</span><span class="mm">ပမာဏ</span></label>
+                                <label class="required"><span class="en">Qty </span><span class="mm">ပမာဏ </span></label>
                                 <input type="number" step="any" name="ActualManufactureQty"
                                     class="form-control ActualManufactureQty mt-1">
                             </div>
                             <div class="col-6">
-                                <label><span class="en">Amount</span><span class="mm">တန်ဖိုး</span></label>
+                                <label class="required"><span class="en">Amount</span><span class="mm">တန်ဖိုး</span></label>
                                 <input type="number" step="any" name="ActualManufactureAmt"
                                     class="form-control ActualManufactureAmt mt-1">
                             </div>

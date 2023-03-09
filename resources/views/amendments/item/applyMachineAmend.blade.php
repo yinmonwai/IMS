@@ -150,16 +150,16 @@
                         <span class="en">Reference letter approved by the Myanmar Investment Commission</span> *</p>
                         <div class="row mt-3">
                             <div class="col-md-4 px-4">
-                                <label for="permitno">
-                                    <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
-                                    <span class="en">Letter number (Enter in Burmese)</span>
+                                <label class="required" for="permitno">
+                                    <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ) </span>
+                                    <span class="en">Letter number (Enter in Burmese) </span>
                                 </label>
                                 <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
                                 <small class="text-danger"><span class="mm">ဥပမာ။</span>
                                     <span class="en">For Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                             </div>
                             <div class="col-md-4 px-4">
-                                <label for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span><span class="en">Date of issuance of letter number</span></label>
+                                <label class="required" for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ </span><span class="en">Date of issuance of letter number </span></label>
                                 <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                             </div>
                             <div class="col-md-4 p-6">
@@ -180,8 +180,8 @@
                 <div class="border ms-2 mr-4 mt-4">
                     <div class="row m-2 mb-4">
                         <div class="col-md-6">
-                            <label class="mb-2"><span class="en">Cover Letter</span><span
-                                    class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
+                            <label class="mb-2 required"><span class="en">Cover Letter </span><span
+                                    class="mm">ကုမ္ပဏီတင်ပြစာ </span></label>
                             <input required type="file" class="form-control mt-1" name="coverLetter" accept=".pdf">
                         </div>
                     </div>
@@ -388,9 +388,9 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="permitno">
-                        <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
-                        <span class="en">Letter number (enter in Burmese)</span>
+                    <label class="required" for="permitno">
+                        <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ) </span>
+                        <span class="en">Letter number (enter in Burmese) </span>
                     </label>
                     <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
                     <small class="text-danger">
@@ -399,9 +399,9 @@
                     </small>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="permitdate">
-                        <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</span>
-                        <span class="en">Date of issuance of letter number</span>
+                    <label class="required" for="permitdate">
+                        <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ </span>
+                        <span class="en">Date of issuance of letter number </span>
                     </label>
                     <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                   </div>

@@ -172,8 +172,8 @@
                             </small>
                         </div>
                         <div class="col-md-6 p-3">
-                            <label class="mb-2"><span class="en">Form 6</span><span
-                                    class="mm">ပုံစံ(၆)</span></label>
+                            <label class="mb-2 required"><span class="en">Form 6 </span><span
+                                    class="mm">ပုံစံ(၆) </span></label>
                             <input type="file" class="form-control mt-1" name="form6" accept=".pdf" required>
                         </div>
                     </div>
