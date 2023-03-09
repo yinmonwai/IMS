@@ -823,6 +823,8 @@
                                 </th>
                                 <th><span class="en">Foreign Service Type</span><span
                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
+                                    HS ကုတ်နံပါတ်</span></th>
 
                                 <!-- First Year Start -->
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
@@ -1019,7 +1021,8 @@
                                 </th>
                                 <th><span class="en">Foreign Service Type</span><span
                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
-
+                                <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
+                                    HS ကုတ်နံပါတ်</span></th>
                                 <!-- First Year Start -->
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
@@ -1205,6 +1208,8 @@
                                 @endunless
                                 <th><span class="en">Foreign Service Type</span><span
                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
+                                    HS ကုတ်နံပါတ်</span></th>
 
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
@@ -1279,6 +1284,8 @@
                                 <th><span class="en">Local Service Type</span><span
                                         class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
                                 </th>
+                                <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
+                                    HS ကုတ်နံပါတ်</span></th>
 
                                 <!-- First Year Start -->
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
@@ -1476,6 +1483,8 @@
                                 <th><span class="en">Local Service Type</span><span
                                         class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
                                 </th>
+                                <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
+                                    HS ကုတ်နံပါတ်</span></th>
 
                                 <!-- First Year Start -->
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
@@ -1661,6 +1670,8 @@
                                 @endunless
                                 <th><span class="en">Foreign Service Type</span><span
                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
+                                        HS ကုတ်နံပါတ်</span></th>
 
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 

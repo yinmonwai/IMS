@@ -18,7 +18,7 @@
                     <input id="service_currency_id" type="hidden" name="service_currency_id">
                     <div id="errorService"></div>
                     <div class="row mt-2">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label class="required"><span class="mm">ဝန်ဆောင်မှုနှင့်ပတ်သက်သည့်အချက်အလက်
                                 </span><span class="en">Information of Service </span>
                             </label>
@@ -28,14 +28,27 @@
                                 <option data-lang_en="Another Extension" data-lang_mm="ထပ်တိုး" value="1">Another Extension</option>
                             </select>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
+                            <label class="required">
+                                <span class="en">HS Code</span>
+                                <span class="mm">HS ကုတ်နံပါတ်</span>
+                            </label>
+                            <select class="form-control service_proposalHsCode_id product_search mt-2" name="proposalHsCode_id"
+                                required autocomplete="off">
+                                <option value="">Select</option>
+                                @foreach ($hsCode as $code)
+                                    <option id="Pcode{{ $code->id }}" value="{{ $code->id }}">
+                                        {{ $code->code }} | {{ $code->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-4">
                             <label class="modallabel required">
                                 <span id="s_label_eng" class="en"></span>
                                 <span id="s_label_mm" class="mm"></span>
                             </label>
                             <input class="form-control Service_Description mt-2" required>
                         </div>
-
                         <!--Start------ First Year Product Foreign ---------------------------------->
                         <div class="row mt-5">
                             <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">First

@@ -274,8 +274,8 @@ $(() => {
     $("[name=proposalHsCode_id]").change(async function (e) {
         var hsCode_id = this.value;
         const next = this.closest("form").firstHsCode_id;
-        next.innerHTML = "<option value>Select</option>";
-        if (!hsCode_id) return;
+        $(next).html("<option value>Select</option>");
+        if (!hsCode_id || !next) return;
 
         next.disabled = false;
         const items = await $.get(route("get_firstHscode"), {

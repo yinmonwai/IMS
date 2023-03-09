@@ -28,7 +28,20 @@
                                     class="mm">အရေအတွက်</span><span class="en">Qty</span></label>
                             <input type="number" class="form-control" name="qty" min="0" required>
                         </div>
-
+                        <div class="col">
+                            <label class="required">
+                                <span class="en">HS Code</span>
+                                <span class="mm">HS ကုတ်နံပါတ်</span>
+                            </label>
+                            <select class="form-control proposalHsCode_id service_search" name="hs_code_id"
+                                required autocomplete="off">
+                                <option value="">Select</option>
+                                @foreach ($hsCode as $code)
+                                    <option id="Pcode{{ $code->id }}" value="{{ $code->id }}">
+                                        {{ $code->code }} | {{ $code->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                         <div class="col">
                             <label class="modallabel col-md-6 required" style="padding:0px;"><span
                                     class="mm">ရေတွက်ပုံ</span><span class="en">Unit</span></label>

@@ -15,11 +15,17 @@ class YearlyProduct extends Model
         'product_id',
         'quantity',
         'unit',
+        'proposalHsCode_id',
         'price',
         'currency_id',
         'total',
         'year',
     ];
+
+    public function hscode()
+    {
+        return $this->belongsTo(HsCode::class, 'proposalHsCode_id', 'id');
+    }
 
     public function user()
     {

@@ -367,9 +367,10 @@ class ProposalController extends Controller
         $rules = [
             'Description' => 'required',
             'type' => 'required',
+            'proposalHsCode_id' => 'required',
         ];
         if ($is_product) {
-            $rules['proposalHsCode_id'] = 'required';
+
             $rules['Brand'] = 'required';
         }
 
@@ -397,6 +398,7 @@ class ProposalController extends Controller
                 'product_id' => $product->id,
                 'quantity' => $request->qty[$i],
                 'unit' => $request->unit[$i],
+                'proposalHsCode_id' => $request->proposalHsCode_id,
                 'price' => $request->price[$i],
                 'currency_id' => $request->currency,
                 'total' => $request->total[$i],
@@ -414,7 +416,7 @@ class ProposalController extends Controller
     public function fetchProduct(Request $request)
     {
         $products = SpecificProduct::where('user_id', Auth::user()->id)->with('hscode')->get();
-        $yearly_products = YearlyProduct::where('user_id', Auth::user()->id)->get();
+        $yearly_products = YearlyProduct::where('user_id', Auth::user()->id)->with('hscode')->get();
 
         return response()->json([
             'products' => $products,
@@ -443,9 +445,10 @@ class ProposalController extends Controller
             'type' => 'required',
         ];
         if ($product->product_type == 'product_foreign' || $product->product_type == 'product_local') {
-            $rules['proposalHsCode_id'] = 'required';
             $rules['Brand'] = 'required';
+            $rules['proposalHsCode_id'] = 'required';
         } elseif ($product->product_type == 'service_foreign' || $product->product_type == 'service_local') {
+            $rules['proposalHsCode_id'] = 'required';
         }
 
         $request->validate($rules);
@@ -554,6 +557,7 @@ class ProposalController extends Controller
             'qty' => 'required|integer|min:1',
             'total' => 'required|numeric|min:1',
             'export_type' => 'required|in:local,foreign',
+            'hs_code_id' => 'required|exists:hs_codes,id',
             'currency_id' => 'required|exists:currencies,id',
             'remark' => '',
         ]);
@@ -578,7 +582,7 @@ class ProposalController extends Controller
             ->when(request('export_type'), function ($query, $export_type) {
                 $query->where('export_type', $export_type);
             })
-            ->with(['currency'])
+            ->with(['hs_code','currency'])
             ->get();
     }
 

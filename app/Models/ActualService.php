@@ -16,6 +16,7 @@ class ActualService extends Model
         'qty',
         'total',
         'export_type',
+        'hs_code_id',
         'currency_id',
         'user_id',
         'profile_id',
@@ -24,5 +25,9 @@ class ActualService extends Model
     public function currency()
     {
         return $this->belongsTo(Currency::class);
+    }
+    public function hs_code()
+    {
+        return $this->belongsTo(HsCode::class);
     }
 }
