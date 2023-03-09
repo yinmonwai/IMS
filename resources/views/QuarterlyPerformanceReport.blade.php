@@ -78,11 +78,11 @@
                     <div>
                         <label for=""><span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span><span class="en">Company
                                 Name</span></label>
-                        <input type="text" name="comName" class="form-control"
+                        <input type="text" name="comName" class="form-control" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
                             @if ($quarterlyCreate) value="{{ $profile->CompanyName }}"
-                    @elseif($quarterlyShow)
-                    value="{{ $quarterlyReport->CompanyName }}" @endif
-                            readonly>
+                            @elseif($quarterlyShow)
+                            value="{{ $quarterlyReport->CompanyName }}" @endif
+                                    readonly>
                     </div>
                 </div>
 
@@ -103,14 +103,14 @@
                         <label for=""><span class="mm">DICA
                                 မှတ်ပုံတင်စာရင်းရှိကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span><span class="en"> Company Registration
                                 Number in DICA Register</span></label>
-                        <input readonly type="text" class="form-control"
+                        <input readonly type="text" class="form-control" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
                             @if ($quarterlyCreate) value="{{ $profile->CompanyRegistrationNo }}" @elseif($quarterlyShow) value="{{ $quarterlyReport->CompanyRegistrationNo }}" @endif
                             name="comRegNo">
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="mm">MIC ခွင့်ပြုမိန့် သို့မဟုတ် အတည်ပြုမိန့်အမှတ်</span><span
                                 class="en"> MIC Permit or Endorsement Number</span></label>
-                        <input readonly type="text" class="form-control" required
+                        <input readonly type="text" class="form-control" required style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
                             @if ($quarterlyCreate) value="{{ $profile->PermitNo }}" @elseif($quarterlyShow) value="{{ $quarterlyReport->PermitNo }}" @endif
                             name="permitNo">
                     </div>
@@ -118,7 +118,7 @@
                         <label for=""><span class="mm">MIC ခွင့်ပြုမိန့် သို့မဟုတ်
                                 အတည်ပြုမိန့်ထုတ်ပေးသည့်ရက်စွဲ</span><span class="en"> Date of MIC Permit or
                                 Endorsement</span></label>
-                        <input readonly type="date" class="form-control"
+                        <input readonly type="date" class="form-control" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
                             @if ($quarterlyCreate) value="{{ $profile->PermitDate }}" @elseif($quarterlyShow) value="{{ $quarterlyReport->PermitDate }}" @endif
                             name="permitDate">
                     </div>
@@ -161,7 +161,7 @@
                             <option data-lang_mm="ဇူလိုင်လမှ စက်တင်ဘာလအထိ(အောက်တိုဘာ ၃၁ ရက်နေ့ နောက်ဆုံးထားပြီး သတင်းပို့ပါ)" data-lang_en="July - September (Report due 31 October)" value="3"
                                 @if ($quarterlyShow) @if ($quarterlyReport->quarterlyPeriod == '3') selected @endif
                                 @endif>July - September (Report due 31 October)</option>
-                                
+
                             <option data-lang_mm="အောက်တိုဘာလမှ ဒီဇင်ဘာလအထိ(ဇန်နဝါရီ ၃၁ ရက်နေ့ နောက်ဆုံးထားပြီး သတင်းပို့ပါ)" data-lang_en="October - December (Report due 31 January)" value="4"
                                 @if ($quarterlyShow) @if ($quarterlyReport->quarterlyPeriod == '4') selected @endif
                                 @endif>October - December (Report due 31 January)</option>
@@ -174,7 +174,7 @@
                         <label for=""><span class="mm">အဓိကစီးပွားရေးလုပ်ငန်း(ISIC Class Code
                                 ပါသည့်အတိုင်း)</span><span class="en">Main Economic Activity (as per ISIC
                                 Code)</span></label>
-                        <select class="form-control " readonly name="businessType" required>
+                        <select class="form-control " style="background-color:var(--bs-form-control-disabled-bg); opacity:1; pointer-events: none;" required readonly name="businessType">
                             <option value="">Select</option>
                             @foreach ($businessType as $result)
                                 <option value="{{ $result->id }}"
@@ -189,7 +189,7 @@
                         <label for=""><span class="mm">လုပ်ငန်းအမျိုးအစား(MIC
                                 ခွင့်ပြုမိန့်ပါအတိုင်း)</span><span class="en">Type of Business(as per MIC
                                 Approval)</span></label>
-                        <select class="form-control " disabled required>
+                        <select class="form-control " style="background-color:var(--bs-form-control-disabled-bg); opacity:1; pointer-events: none;" required readonly>
                             <option value="">Select</option>
                             @foreach ($businessType as $result)
                                 <option data-lang_mm="{{ $result->nameMM }}" data-lang_en="{{ $result->name }}"
@@ -536,7 +536,7 @@
                             @php
                                 $total = 0;
                             @endphp
-                            
+
                             @if ($quarterlyCreate)
                                 <tbody id="localEmpTable">
 

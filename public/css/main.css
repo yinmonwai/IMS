@@ -7,7 +7,9 @@
 .tr:nth-of-type(odd) {
     background: #eee;
 }
-
+select[readonly] option, select[readonly] optgroup {
+    display: none;
+}
 th {
     color: black;
     font-weight: bold;
