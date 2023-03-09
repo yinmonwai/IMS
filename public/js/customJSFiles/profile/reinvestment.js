@@ -74,6 +74,7 @@ $(document).ready(function () {
                 } else {
                     $("#ReinvestModal").modal("hide");
                     fetchReinvestAmount();
+                    alert(response.message);
                 }
             },
             error: function (response) {
