@@ -215,8 +215,8 @@
                             <tr>
                                 <td style="width: 250px; vertical-align:top;"> <span><b>(ဌ)
                                             ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</b></span> </td>
-                                <td> <b>{{ $history->InvestmentPeriod }} + {{ $amend->InvestmentPeriod }} (<span
-                                            id="newStart"></span> မှ <span id="newEnd"></span> ထိ)</b></td>
+                                <td> <b>{{ ($history->InvestmentPeriod) }} + {{ $amend->InvestmentPeriod }}
+                                    (<span id="newStart"></span> မှ <span id="newEnd"></span> ထိ)</b></td>
                             </tr>
                             <script type="text/javascript">
                                 var y = document.getElementById("newStartDate_Y").value;
@@ -354,6 +354,7 @@
             @elseif($foreignCapitalBrought){{ route('printForeignCapitalExtend', $application_head->id) }}
             @elseif($investmentCapitalChange){{ route('printInvestmentCapital', $application_head->id) }} @endif"
                     class="btn btn-primary my-5" style="margin-left:60px;" target="blank">Print</a>
+                <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
             </div>
         </div>
     </div>
