@@ -554,7 +554,7 @@
 
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
-                        <h5>Attachments</h5>
+                        <h5>ဖိုင်တွဲများ</h5>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
                                 <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
