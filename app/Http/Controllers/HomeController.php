@@ -230,6 +230,13 @@ class HomeController extends Controller
 
         return view('labourDetail.labourReplyLetter', compact('application_details', 'application_head', 'letter_head', 'micInfo'));
     }
+
+    public function constructionPeriodRenewSendback($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        return view('inspection.constructionPeriodRenewSendback',compact('application_head','attaches'));
+    }
+
     public function constructionPeriodRenewShow($id){
         $application_head = ApplicationHead::find($id);
         $profile = Profile::where('user_id', Auth::user()->id)->first();
