@@ -665,7 +665,7 @@ class AmendmentController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
         $micInfo = MICInformation::first();
 
-        return view('amendments.permitAmendmentApprove', compact('application_head', 'letter_head', 'companyAmend', 'profile', 'letter_head'));
+        return view('amendments.permitAmendmentApprove', compact('application_head', 'letter_head', 'companyAmend', 'profile', 'letter_head','micInfo'));
     }
 
     //parent company amend
