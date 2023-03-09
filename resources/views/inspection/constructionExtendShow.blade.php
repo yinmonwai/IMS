@@ -348,6 +348,7 @@
                 <a
                     href="{{ route('amendment.payment', $application_head->id) }}"class="btn btn-success @if ($application_head->status_id == 12) d-none @endif">Make
                     A Payment</a>
+                <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
             </div>
     </div>
 @else
