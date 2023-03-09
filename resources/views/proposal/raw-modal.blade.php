@@ -42,7 +42,7 @@
                 <div class="row mt-2">
                     <div class="col-md-6">
                         <label class="modallabel col-md-12 required">
-                            <span class="mm">HS ကုတ်နံပါတ်</span>
+                            <span class="mm">HS ကုတ်နံပါတ် (4 digits)</span>
                             <span class="en">HS Code (4 digits)</span>
                         </label>
                         <select class="form-control raw_search" name="proposalHsCode_id" required
