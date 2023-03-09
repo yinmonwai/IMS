@@ -47,7 +47,10 @@
             enctype="multipart/form-data">
             @csrf
             <div class="mb-5 tabcontent">
-                <h4>Construction Period Renewal</h4>
+                <h4>
+                    <span class="mm">တည်ဆောက်ရေးကာလ ပြန်လည်သတ်မှတ်ပေးပါရန် တင်ပြခြင်း</span>
+                    <span class="en">Construction Period Renewal</span>
+                </h4>
                 <hr>
                 <h5></h5>
                 <label><b> <span class="mm">ယခင်တည်ဆောက်ရေးကာလအချက်အလက်</span> <span class="en">Previous
