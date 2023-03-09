@@ -402,12 +402,12 @@
                 </div>
                 <div class="row mt-3 tabcontent">
                     <p style="font-size: 18px;"><span class="mm">ရင်းနှီးမြှုပ်နှံမှု ပြုလုပ်သည့် ကုမ္ပဏီ၏ လက်ရှိ
-                            အစုရှယ်ယာပိုင်ဆိုင်မှုကိုဖော်ပြပါ။</span><span class="en">Shareholding </span></p>
+                            အစုရှယ်ယာပိုင်ဆိုင်မှု</span><span class="en">Shareholding </span></p>
                     <div class="col-md-12">
-                        <button type="button"
+                        {{-- <button type="button"
                             class="btn btn-sm btn-success @if ($quarterlyShow) d-none @endif "
                             data-bs-toggle="modal" data-bs-target="#quarterly_shareholder"><i
-                                class="fa fa-plus-circle"></i><span class="mm">အသစ်ထည့်ပါ</span><span class="en">New</span></button>
+                                class="fa fa-plus-circle"></i><span class="mm">အသစ်ထည့်ပါ</span><span class="en">New</span></button> --}}
                         <table class="table table-bordered mt-1" style="text-align: center;border-color:black;">
                             <thead>
                                 <tr>
@@ -418,19 +418,19 @@
                                             Investment company </span></th>
                                     <th><span class="mm">ပင်ရင်းနိုင်ငံ</span><span class="en">Country of Origin
                                         </span></th>
-                                    @if ($quarterlyCreate)
+                                    {{-- @if ($quarterlyCreate)
                                         <th><span class="mm">လုပ်ဆောင်ချက်</span> <span class="en">Action</span></th>
-                                    @endif
+                                    @endif --}}
                                 </tr>
                             </thead>
-                            @if ($quarterlyCreate)
+                            {{-- @if ($quarterlyCreate)
                                 <tbody id="quarterlyShare">
 
                                 </tbody>
                             @elseif($quarterlyShow)
                                 <tbody>
                                     @php $i=1; @endphp
-                                    @foreach ($quarterlyReport->quarterly_share as $result)
+                                    @foreach ($quarterlyCreate->quarterly_share as $result)
                                         <tr>
                                             <td>{{ $i++ }}</td>
                                             <td>{{ $result->name }}</td>
@@ -439,7 +439,18 @@
                                         </tr>
                                     @endforeach
                                 </tbody>
-                            @endif
+                            @endif --}}
+                            <tbody>
+                                @php $i=1; @endphp
+                                @foreach ($profile->share_holder as $share)
+                                    <tr>
+                                        <td>{{$i++}}</td>
+                                        <td>{{$share?->name ?? $share?->CompanyName ?? $share?->GovernmentName}}</td>
+                                        <td>{{$share->ratio}}</td>
+                                        <td>{{$share->country?->CountryName ?? $share->nationality?->NationalityName}}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
                         </table>
                     </div>
                 </div>
