@@ -95,7 +95,7 @@
                     <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>
-                                <th></th>
+                                <th>အကြောင်းအရာ</th>
                                 <th>တည်ဆောက်ရေးကာလ</th>
                                 <th>တည်ဆောက်ရေးကာလသက်တမ်း</th>
                             </tr>
@@ -105,8 +105,9 @@
                                 @if ($result->ApplyTimes == 0)
                                     <tr>
                                         <td>မူလ</td>
-                                        <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}</td>
-                                        @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
+                                        <td>{{ formatDateMM($result->construction_date_from) }} မှ {{ formatDateMM($result->construction_date_to) }} ထိ</td>
+                                        <td>{{ formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay) }}</td>
+                                        {{-- @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
                                             <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
                                                 {{ $result->ConstructionDay }}ရက်</td>
                                         @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
@@ -120,15 +121,15 @@
                                             <td>{{ $result->ConstructionYear }}နှစ် </td>
                                         @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
                                             <td>{{ $result->ConstructionMonth }}လ </td>
-                                        @endif
+                                        @endif --}}
                                     </tr>
                                 @endif
                                 @if ($result->ApplyTimes == 1)
                                     <tr>
                                         <td>ပထမအကြိမ်</td>
-                                        <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}
-                                        </td>
-                                        @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
+                                        <td>{{ formatDateMM($result->construction_date_from) }} မှ {{ formatDateMM($result->construction_date_to) }} ထိ</td>
+                                        <td>{{ formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay) }}</td>
+                                        {{-- @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
                                             <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
                                                 {{ $result->ConstructionDay }}ရက်</td>
                                         @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
@@ -142,15 +143,15 @@
                                             <td>{{ $result->ConstructionYear }}နှစ် </td>
                                         @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
                                             <td>{{ $result->ConstructionMonth }}လ </td>
-                                        @endif
+                                        @endif --}}
                                     </tr>
                                 @endif
                                 @if ($result->ApplyTimes == 2)
                                     <tr>
                                         <td>ဒုတိယအကြိမ်</td>
-                                        <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}
-                                        </td>
-                                        @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
+                                        <td>{{ formatDateMM($result->construction_date_from) }} မှ {{ formatDateMM($result->construction_date_to) }} ထိ</td>
+                                        <td>{{ formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay) }}</td>
+                                        {{-- @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
                                             <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
                                                 {{ $result->ConstructionDay }}ရက်</td>
                                         @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
@@ -164,15 +165,15 @@
                                             <td>{{ $result->ConstructionYear }}နှစ် </td>
                                         @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
                                             <td>{{ $result->ConstructionMonth }}လ </td>
-                                        @endif
+                                        @endif --}}
                                     </tr>
                                 @endif
                                 @if ($result->ApplyTimes == 3)
                                     <tr>
                                         <td>ထပ်တိုး</td>
-                                        <td>{{ $result->construction_date_from }} - {{ $result->construction_date_to }}
-                                        </td>
-                                        @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
+                                        <td>{{ formatDateMM($result->construction_date_from) }} မှ {{ formatDateMM($result->construction_date_to) }} ထိ</td>
+                                        <td>{{ formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay) }}</td>
+                                        {{-- @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
                                             <td>{{ $result->ConstructionYear }}နှစ် {{ $result->ConstructionMonth }}လ
                                                 {{ $result->ConstructionDay }}ရက်</td>
                                         @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
@@ -186,23 +187,23 @@
                                             <td>{{ $result->ConstructionYear }}နှစ် </td>
                                         @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
                                             <td>{{ $result->ConstructionMonth }}လ </td>
-                                        @endif
+                                        @endif --}}
                                     </tr>
                                 @endif
                             @endforeach
                             @if ($constructionPeriod != null)
                                 <tr>
                                     <td>ယခု</td>
-                                    <td>{{ $constructionPeriod->construction_date_from }} -
-                                        {{ $constructionPeriod->construction_date_to }}</td>
-                                    @if ($constructionPeriod->ConstructionYear != null && $constructionPeriod->ConstructionMonth != null)
+                                    <td>{{ formatDateMM($constructionPeriod->construction_date_from) }} မှ {{ formatDateMM($constructionPeriod->construction_date_to) }} ထိ</td>
+                                    <td>{{ formatPeriodMM($constructionPeriod->ConstructionYear,$constructionPeriod->ConstructionMonth,$constructionPeriod->ConstructionDay) }}</td>
+                                    {{-- @if ($constructionPeriod->ConstructionYear != null && $constructionPeriod->ConstructionMonth != null)
                                         <td>{{ $constructionPeriod->ConstructionYear }}နှစ်
                                             {{ $constructionPeriod->ConstructionMonth }}လ</td>
                                     @elseif($constructionPeriod->ConstructionYear == null)
                                         <td>{{ $constructionPeriod->ConstructionMonth }}လ</td>
                                     @elseif($constructionPeriod->ConstructionMonth == null)
                                         <td>{{ $constructionPeriod->ConstructionYear }}နှစ်</td>
-                                    @endif
+                                    @endif --}}
                                 </tr>
                             @endif
                         </tbody>
@@ -216,7 +217,7 @@
                     </div>
                 </div>
                 <div class="mx-2">
-                    <h4>Attachments</h4>
+                    <h4>ဖိုင်တွဲများ</h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
