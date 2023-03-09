@@ -30,6 +30,8 @@ $(document).ready(function () {
             ckltotal: $("#ckltotal").val(),
             currency2_id: $("#currency2_id").val(),
             totalpercent: $("#totalpercent").val(),
+            ultiInvest: $('#ultiInvest').val(),
+            ultiCountry: $('.ultiCountry').val(),
         };
         console.log(data);
         $.ajaxSetup({
@@ -72,6 +74,8 @@ $(document).ready(function () {
                     $(".shareNationality").val("");
                     $("#currency1").val("");
                     $("#currency2_id").val("");
+                    $('#ultiInvest').val(""),
+                    $(".ultiCountry").val(''),
                     $("#country2").val("");
                     fetchShareholder();
                 }
@@ -91,6 +95,8 @@ $(document).ready(function () {
         $("#currency1").val("");
         $("#currency2_id").val("");
         $("#country2").val("");
+        $('#ultiInvest').val(""),
+        $(".ultiCountry").val(''),
         $(".add_shareHolder").html("Save Changes");
         $('#share_id').val("");
     });
@@ -123,6 +129,18 @@ $(document).ready(function () {
                     $("#ckltotal").val(response.ckltotal),
                     $("#currency2_id").val(response.currency2_id),
                     $("#totalpercent").val(response.totalpercent),
+                    $('#ultiInvest').val(response.ultiInvest),
+                    $(".ultiCountry")
+                    .select({
+                        theme: "bootstrap-5",
+                        width: $(this).data("width")
+                            ? $(this).data("width")
+                            : $(this).hasClass("w-100")
+                            ? "100%"
+                            : "style",
+                        dropdownParent: "#shareholder_info",
+                    })
+                    .val(response.ultiCountry).trigger("change")
                     $(".shareNationality")
                     .select({
                         theme: "bootstrap-5",
@@ -174,6 +192,12 @@ $(document).ready(function () {
                             "</td>\
                                 <td>" +
                             shareName +
+                            "</td>\
+                                <td>" +
+                            item.ultiInvest +
+                            "</td>\
+                                <td>" +
+                            item.ulticountry.CountryName +
                             "</td>\
                                 <td>" +
                             item.qty +

@@ -33,7 +33,10 @@ class Shareholder extends Model
     {
         return $this->belongsTo(Country::class, 'country_id', 'id');
     }
-
+    public function ulticountry()
+    {
+        return $this->belongsTo(Country::class, 'ultiCountry', 'id');
+    }
     public function nationality()
     {
         return $this->belongsTo(Nationality::class, 'nationality_id', 'id');

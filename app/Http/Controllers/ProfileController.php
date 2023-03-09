@@ -1082,6 +1082,9 @@ class ProfileController extends Controller
 
             'shareGovernmentName' => 'required_if:type,Government',
             'shareGovAddress' => 'required_if:type,Government',
+
+            'ultiInvest' => 'required',
+            'ultiCountry' => 'required',
         ])->sometimes(
             ['currency2_id', 'totalpercent', 'incash', 'inkind', 'loan'],
             [
@@ -1140,6 +1143,9 @@ class ProfileController extends Controller
             'ckltotal' => request('ckltotal'),
             'currency2_id' => request('currency2_id'),
             'totalpercent' => request('totalpercent'),
+            'ultiInvest' => request('ultiInvest'),
+            'ultiCountry' => request('ultiCountry'),
+
         ]);
 
         return response()->json([
@@ -1158,7 +1164,7 @@ class ProfileController extends Controller
     {
         $shareholder = Shareholder::leftJoin('currencies', 'currencies.id', '=', 'shareholders.currency_id')
             ->select('shareholders.*', 'currencies.type as currency')
-            ->where('user_id', Auth::user()->id)->get();
+            ->where('user_id', Auth::user()->id)->with('ulticountry')->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 
         return response()->json([

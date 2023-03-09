@@ -254,6 +254,14 @@
                                             <span class="en">Shareholder Name</span>
                                         </th>
                                         <th>
+                                            <span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူအမည်</span>
+                                            <span class="en">Ultimate Investor Name</span>
+                                        </th>
+                                        <th>
+                                            <span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူနိုင်ငံ</span>
+                                            <span class="en">Ultmate Investor Country</span>
+                                        </th>
+                                        <th>
                                             <span class="mm">အရေအတွက်</span>
                                             <span class="en">Quantity</span>
                                         </th>
