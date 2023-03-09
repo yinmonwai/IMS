@@ -595,30 +595,30 @@
                                     <div class="row mt-2">
                                         <div class="col-md-6">
                                             <label for=""><span class="">တည်ဆောက်ရေးကာလ(မှ)</span></label>
-                                            <input type="date" class="form-control mt-2" name="constructDateFrom"
-                                                value="{{ $constructionPeriod->construction_date_from }}">
+                                            <input type="date" class="form-control mt-2" id="constructStartDate" name="constructDateFrom"
+                                                oninput="calculateConLastDate()" value="{{ $constructionPeriod->construction_date_from }}">
                                         </div>
                                         <div class="col-md-6">
                                             <label for=""><span class="">တည်ဆောက်ရေးကာလ(ထိ)</span></label>
-                                            <input type="date" class="form-control mt-2" name="constructDateTo"
+                                            <input readonly id="constructEndDate" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" type="date" class="form-control mt-2" name="constructDateTo"
                                                 value="{{ $constructionPeriod->construction_date_to }}">
                                         </div>
                                     </div>
                                     <div class="row mt-2">
                                         <div class="col-md-4">
                                             <label for=""><span class="">တည်ဆောက်ရေးကာလ(နှစ်)</span></label>
-                                            <input type="number" class="form-control mt-2" name="constructYear"
-                                                value="{{ $constructionPeriod->ConstructionYear }}">
+                                            <input type="number" id="conYear" min="0" class="form-control mt-2" name="constructYear"
+                                                oninput="calculateConLastDate()" value="{{ $constructionPeriod->ConstructionYear }}">
                                         </div>
                                         <div class="col-md-4">
                                             <label for=""><span class="">တည်ဆောက်ရေးကာလ(လ)</span></label>
-                                            <input type="number" class="form-control mt-2" name="constructMonth"
-                                                value="{{ $constructionPeriod->ConstructionMonth }}">
+                                            <input type="number" id="conMonth" min="0" class="form-control mt-2" name="constructMonth"
+                                                oninput="calculateConLastDate()" value="{{ $constructionPeriod->ConstructionMonth }}">
                                         </div>
                                         <div class="col-md-4">
                                             <label for=""><span class="">တည်ဆောက်ရေးကာလ(ရက်)</span></label>
-                                            <input type="number" class="form-control mt-2" name="constructDay"
-                                                value="{{ $constructionPeriod->ConstructionDay }}">
+                                            <input type="number" id="conDay" min="0" class="form-control mt-2" name="constructDay"
+                                                oninput="calculateConLastDate()" value="{{ $constructionPeriod->ConstructionDay }}">
                                         </div>
                                     </div>
                                     <div class="modal-footer">
@@ -1005,6 +1005,27 @@
                 timeout: 8000
             })
         });
+    </script>
+    <script>
+        function calculateConLastDate() {
+            var year = parseInt($('#conYear').val()) || 0;
+            var month = parseInt($('#conMonth').val()) || 0;
+            var day = parseInt($('#conDay').val()) || 0;
+
+            if (year || month || day) {
+                var noOfmonths = (year * 12) + month;
+                dt = new Date($('#constructStartDate').val());
+
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1);
+
+                var con_endDate = dt.toISOString().split('T')[0];
+                $('#constructEndDate').val(con_endDate);
+            } else {
+                $('#constructEndDate').val("");
+            }
+        }
     </script>
 
     <!-- ------------------------------------------------------------------------------------------------------------------------------ -->
