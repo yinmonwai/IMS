@@ -408,9 +408,9 @@
         <div class="mt-3">
             <div class="row">
                 <div class="col-md-6">
-                    <label for="" class="my-2">
-                        <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span>
-                        <span class="en">Investor Type</span>
+                    <label for="" class="my-2 required">
+                        <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား </span>
+                        <span class="en">Investor Type </span>
                     </label>
                     <select id="investor_type" class="form-select" name="main_investor_type"
                         >
@@ -446,11 +446,11 @@
                 <div class="row mt-3">
                     <div class="col-12">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ရင်းနှီးမြှုပ်နံသူ/ ကမကထပြုသူ အမည်</span>
-                                <span class="en">Investor/ Promoter Name</span>
+                            <label class="required">
+                                <span class="mm">ရင်းနှီးမြှုပ်နံသူ/ ကမကထပြုသူ အမည် </span>
+                                <span class="en">Investor/ Promoter Name </span>
                             </label>
-                            <input id="individual_field" class="form-control" name="InvestorName"
+                            <input id="individual_field" class="form-control inv_name" name="InvestorName"
                                 value="">
                         </fieldset>
                     </div>
@@ -458,41 +458,41 @@
                 <div class="row">
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်</span>
-                                <span class="en">NRC No</span>
+                            <label class="required">
+                                <span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ် </span>
+                                <span class="en">NRC No </span>
                             </label>
-                            <input id="individual_field" class="form-control" name="localInvestorNRC"
+                            <input id="individual_field" class="form-control local_inv" name="localInvestorNRC"
                                 value="">
                         </fieldset>
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ဖက်စ်</span>
-                                <span class="en">Fax</span>
+                            <label class="required">
+                                <span class="mm">ဖက်စ် </span>
+                                <span class="en">Fax </span>
                             </label>
-                            <input id="individual_field" class="form-control" name="investor_individual_local_fax"
+                            <input id="individual_field" class="form-control local_inv" name="investor_individual_local_fax"
                                 value="">
                         </fieldset>
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">အီးမေးလ်လိပ်စာ</span>
-                                <span class="en">Email Address</span>
+                            <label class="required">
+                                <span class="mm">အီးမေးလ်လိပ်စာ </span>
+                                <span class="en">Email Address </span>
                             </label>
-                            <input id="individual_field" class="form-control" name="emailLocal"
+                            <input id="individual_field" class="form-control local_inv" name="emailLocal"
                                 value="">
                         </fieldset>
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ဖုန်းနံပါတ်</span>
-                                <span class="en">Phone No</span>
+                            <label class="required">
+                                <span class="mm">ဖုန်းနံပါတ် </span>
+                                <span class="en">Phone No </span>
                             </label>
-                            <input id="individual_field" class="form-control" name="phoneNoLocal"
+                            <input id="individual_field" class="form-control local_inv" name="phoneNoLocal"
                                 value="">
                         </fieldset>
                     </div>
@@ -501,23 +501,23 @@
                     <div class="row">
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
-                                    <span class="mm">ပါ့စပိုစ်နံပတ်</span>
-                                    <span class="en">Passport No</span>
+                                <label class="required">
+                                    <span class="mm">ပါ့စပိုစ်နံပတ် </span>
+                                    <span class="en">Passport No </span>
                                 </label>
-                                <input id="individual_field" class="form-control" name="investorPassport"
+                                <input id="individual_field" class="form-control foreign_inv" name="investorPassport"
                                     value=""
                                     >
                             </fieldset>
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label>
-                                    <span class="mm">နိုင်ငံသား</span>
-                                    <span class="en">Nationality</span>
+                                <label class="required">
+                                    <span class="mm">နိုင်ငံသား </span>
+                                    <span class="en">Nationality </span>
                                 </label>
                                 <select id="individual_field" name="investorNationality"
-                                    class="form-control search individual_field"
+                                    class="form-control search individual_field foreign_inv"
                                     >
                                     <option value="">Select</option>
                                     @foreach ($nationality as $result)
@@ -531,11 +531,11 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
-                                    <span class="mm">ဖက်စ်</span>
-                                    <span class="en">Fax</span>
+                                <label class="required">
+                                    <span class="mm">ဖက်စ် </span>
+                                    <span class="en">Fax </span>
                                 </label>
-                                <input id="individual_field" class="form-control"
+                                <input id="individual_field" class="form-control foreign_inv"
                                     name="investor_individual_foreign_fax"
                                     value=""
                                     >
@@ -543,49 +543,48 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
-                                    <span class="mm">အီးမေးလ်လိပ်စာ</span>
-                                    <span class="en">Emial Address</span>
+                                <label class="required">
+                                    <span class="mm">အီးမေးလ်လိပ်စာ </span>
+                                    <span class="en">Emial Address </span>
                                 </label>
-                                <input id="individual_field" class="form-control" name="emailForeign"
+                                <input id="individual_field" class="form-control foreign_inv" name="emailForeign"
                                     value=""
                                     >
                             </fieldset>
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label>
-                                    <span class="mm">ဖုန်းနံပါတ်</span>
-                                    <span class="en">Phone No</span>
+                                <label class="required">
+                                    <span class="mm">ဖုန်းနံပါတ် </span>
+                                    <span class="en">Phone No </span>
                                 </label>
                                 {{--  phoneNoForeign--}}
-                                <input id="individual_field" class="form-control" name="phoneNoForeign"
+                                <input id="individual_field" class="form-control foreign_inv" name="phoneNoForeign"
                                     value="" >
                             </fieldset>
                         </div>
                     </div>
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ပြည်ပလိပ်စာ</span>
-                                <span class="en"> Address in Foreign</span>
+                            <label class="required">
+                                <span class="mm">ပြည်ပလိပ်စာ </span>
+                                <span class="en"> Address in Foreign </span>
                             </label>
                             <b class="text-danger">*</b>
                             <br />
-                            <textarea id="individual_field" class="form-control" name="comIncorporateAddress"
+                            <textarea id="individual_field" class="form-control foreign_inv" name="comIncorporateAddress"
                                 ></textarea>
                         </fieldset>
                     </div>
                 </div>
                 <div class="col-12 mt-3">
                     <fieldset class="form-group">
-                        <label>
-                            <span class="mm">ပြည်တွင်းလိပ်စာ</span>
-                            <span class="en"> Address in Local</span>
+                        <label class="required">
+                            <span class="mm">ပြည်တွင်းလိပ်စာ </span>
+                            <span class="en"> Address in Local </span>
                         </label>
-                        <b class="text-danger">*</b>
                         <br />
-                        <textarea id="individual_field" class="form-control" name="comLocalAddress"
+                        <textarea id="individual_field" class="form-control inv_address" name="comLocalAddress"
                             ></textarea>
                     </fieldset>
                 </div>
@@ -594,33 +593,33 @@
                 <div class="row mt-3">
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ကုမ္ပဏီအမည်</span>
-                                <span class="en">Company Name</span>
+                            <label class="required">
+                                <span class="mm">ကုမ္ပဏီအမည် </span>
+                                <span class="en">Company Name </span>
                             </label>
-                            <input id="company_field" class="form-control" name="investor_company_name"
+                            <input id="company_field" class="form-control company_inv" name="investor_company_name"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                <span class="en">Company Registration No</span>
+                            <label class="required">
+                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ် </span>
+                                <span class="en">Company Registration No </span>
                             </label>
-                            <input id="company_field" class="form-control" name="investor_company_registration_no"
+                            <input id="company_field" class="form-control company_inv" name="investor_company_registration_no"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
-                                <span class="en">Company Registration Date</span>
+                            <label class="required">
+                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ </span>
+                                <span class="en">Company Registration Date </span>
                             </label>
-                            <input id="company_field" type="date" class="form-control"
+                            <input id="company_field" type="date" class="form-control company_inv"
                                 name="investor_company_registration_date"
                                 value=""
                                 >
@@ -628,11 +627,11 @@
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">နိုင်ငံ</span>
-                                <span class="en">Country</span>
+                            <label class="required">
+                                <span class="mm">နိုင်ငံ </span>
+                                <span class="en">Country </span>
                             </label>
-                            <select name="investor_company_country_id" class="form-control company_field search"
+                            <select name="investor_company_country_id" class="form-control company_inv company_field search"
                                 >
                                 <option value="">Select</option>
                                 {{-- @foreach ($nationality as $result)
@@ -652,47 +651,45 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ဖုန်း</span>
-                                <span class="en">Phone</span>
+                            <label class="required">
+                                <span class="mm">ဖုန်း </span>
+                                <span class="en">Phone </span>
                             </label>
-                            <input id="company_field" class="form-control" name="investor_company_phone"
+                            <input id="company_field" class="form-control company_inv" name="investor_company_phone"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ဖက်စ်</span>
-                                <span class="en">Fax</span>
+                            <label class="required">
+                                <span class="mm">ဖက်စ် </span>
+                                <span class="en">Fax </span>
                             </label>
-                            <input id="company_field" class="form-control" name="investor_company_fax"
+                            <input id="company_field" class="form-control company_inv" name="investor_company_fax"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">အီးမေးလ်</span>
-                                <span class="en">Email</span>
+                            <label class="required">
+                                <span class="mm">အီးမေးလ် </span>
+                                <span class="en">Email </span>
                             </label>
-                            <input id="company_field" class="form-control" name="investor_company_email"
+                            <input id="company_field" class="form-control company_inv" name="investor_company_email"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
-                                <span class="en">Company Address</span>
+                            <label class="required">
+                                <span class="mm">ကုမ္ပဏီလိပ်စာ </span>
+                                <span class="en">Company Address </span>
                             </label>
-                            <b class="text-danger">*</b>
                             <br />
-                            <textarea id="company_field" class="form-control" name="investor_company_address"
-                                ></textarea>
+                            <textarea id="company_field" class="form-control company_inv" name="investor_company_address"></textarea>
                         </fieldset>
                     </div>
                 </div>
@@ -701,68 +698,67 @@
                 <div class="row mt-3">
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">အစိုးရဌာနအမည်</span>
-                                <span class="en">Government Department Name</span>
+                            <label class="required">
+                                <span class="mm">အစိုးရဌာနအမည် </span>
+                                <span class="en">Government Department Name </span>
                             </label>
-                            <input id="government_field" class="form-control" name="investor_gov_department_name"
+                            <input id="government_field" class="form-control gov_inv" name="investor_gov_department_name"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ဝန်ကြီးဌာနအမည်</span>
-                                <span class="en">Ministry Name</span>
+                            <label class="required">
+                                <span class="mm">ဝန်ကြီးဌာနအမည် </span>
+                                <span class="en">Ministry Name </span>
                             </label>
-                            <input id="government_field" class="form-control" name="investor_gov_ministry_name"
+                            <input id="government_field" class="form-control gov_inv" name="investor_gov_ministry_name"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ဖုန်း</span>
-                                <span class="en">Phone</span>
+                            <label class="required">
+                                <span class="mm">ဖုန်း </span>
+                                <span class="en">Phone </span>
                             </label>
-                            <input id="government_field" class="form-control" name="investor_gov_phone"
+                            <input id="government_field" class="form-control gov_inv" name="investor_gov_phone"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">ဖက်စ်</span>
-                                <span class="en">Fax</span>
+                            <label class="required">
+                                <span class="mm">ဖက်စ် </span>
+                                <span class="en">Fax </span>
                             </label>
-                            <input id="government_field" class="form-control" name="investor_gov_fax"
+                            <input id="government_field" class="form-control gov_inv" name="investor_gov_fax"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">အီးမေးလ်</span>
-                                <span class="en">Email</span>
+                            <label class="required">
+                                <span class="mm">အီးမေးလ် </span>
+                                <span class="en">Email </span>
                             </label>
-                            <input id="government_field" class="form-control" name="investor_gov_email"
+                            <input id="government_field" class="form-control gov_inv" name="investor_gov_email"
                                 value=""
                                 >
                         </fieldset>
                     </div>
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
-                            <label>
-                                <span class="mm">လိပ်စာ</span>
-                                <span class="en">Address</span>
+                            <label class="required">
+                                <span class="mm">လိပ်စာ </span>
+                                <span class="en">Address </span>
                             </label>
-                            <b class="text-danger">*</b>
                             <br />
-                            <textarea id="government_field" class="form-control" name="investor_gov_address"
+                            <textarea id="government_field" class="form-control gov_inv" name="investor_gov_address"
                                 ></textarea>
                         </fieldset>
                     </div>

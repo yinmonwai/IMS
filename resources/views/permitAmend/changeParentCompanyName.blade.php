@@ -195,9 +195,9 @@
                         class="mm">ပြောင်းလဲမည့်အချက်အလက်</span></b> </label>
             <div class="col-6">
                 <fieldset class="form-group mt-2">
-                    <label>
-                        <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
-                        <span class="en">Organization Type</span>
+                    <label class="required">
+                        <span class="mm">အဖွဲ့အစည်း အမျိုးအစား </span>
+                        <span class="en">Organization Type </span>
                     </label>
                     <select class="form-control parentType" name="parentType">
                         <option value="Company" {{ $profile->ParentOrganizationType == 'Company' ? 'selected' : '' }}>
@@ -212,23 +212,23 @@
             </div>
             <div class="row mt-3 orgCom">
                 <div class="col-md-6">
-                    <label for=""><span class="en"> Principal Company Name</span><span
-                            class="mm">ပင်မကုမ္ပဏီအမည်</span></label>
+                    <label class="required" for=""><span class="en"> Principal Company Name </span><span
+                            class="mm">ပင်မကုမ္ပဏီအမည် </span></label>
                     <input type="text" class="form-control mt-1" name="newParentName" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en"> Principal Company Registration Number </span><span
-                            class="mm">ပင်မကုမ္ပဏီ၏ ယခုမှတ်ပုံတင်အမှတ်</span></label>
+                    <label class="required" for=""><span class="en"> Principal Company Registration Number </span><span
+                            class="mm">ပင်မကုမ္ပဏီ၏ ယခုမှတ်ပုံတင်အမှတ် </span></label>
                     <input type="text" class="form-control mt-1" name="newRegNo" required>
                 </div>
                 <div class="col-md-6 mt-2">
-                    <label for=""><span class="en"> Principal Company Registration Date (old)
-                        </span><span class="mm">ပင်မကုမ္ပဏီ၏ မှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span></label>
+                    <label class="required" for=""><span class="en"> Principal Company Registration Date (old)
+                        </span><span class="mm">ပင်မကုမ္ပဏီ၏ မှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ </span></label>
                     <input type="date" class="form-control mt-1" name="newRegDate" required>
                 </div>
                 <div class="col-md-6 mt-2">
-                    <label for=""><span class="en"> Place of corporation</span><span
-                            class="mm">ဖွဲ့စည်းရာအရပ်</span></label>
+                    <label class="required" for=""><span class="en"> Place of corporation </span><span
+                            class="mm">ဖွဲ့စည်းရာအရပ် </span></label>
                     <select class="form-control search new_com_country" name="newParentCountry" required>
                         <option value="">Select</option>
                         @foreach ($country as $result)
@@ -239,13 +239,13 @@
             </div>
             <div class="row mt-3 orgGov">
                 <div class="col-md-6">
-                    <label for=""><span class="en"> Principal Government Department Name</span><span
-                            class="mm">ပင်မအစိုးရဌာနအမည်</span></label>
+                    <label class="required" for=""><span class="en"> Principal Government Department Name </span><span
+                            class="mm">ပင်မအစိုးရဌာနအမည် </span></label>
                     <input type="text" class="form-control mt-1" name="newGovName" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en"> Principal Ministry Name </span><span
-                            class="mm">ပင်မဝန်ကြီးဌာနအမည်</span></label>
+                    <label class="required" for=""><span class="en"> Principal Ministry Name </span><span
+                            class="mm">ပင်မဝန်ကြီးဌာနအမည် </span></label>
                     <input type="text" class="form-control mt-1" name="newMinistryName" required>
                 </div>
             </div>
@@ -253,27 +253,27 @@
             <div class="row mt-3">
                 <div class="col-md-4 mt-2">
                     <fieldset class="form-group">
-                        <label>
-                            <span class="mm">ဖုန်း</span>
-                            <span class="en">Phone</span>
+                        <label class="required">
+                            <span class="mm">ဖုန်း </span>
+                            <span class="en">Phone </span>
                         </label>
                         <input class="form-control mt-1" name="phone" required>
                     </fieldset>
                 </div>
                 <div class="col-md-4 mt-2">
                     <fieldset class="form-group">
-                        <label>
-                            <span class="mm">ဖက်စ်</span>
-                            <span class="en">Fax</span>
+                        <label class="required">
+                            <span class="mm">ဖက်စ် </span>
+                            <span class="en">Fax </span>
                         </label>
                         <input class="form-control mt-1" name="fax" required>
                     </fieldset>
                 </div>
                 <div class="col-md-4 mt-2">
                     <fieldset class="form-group">
-                        <label>
-                            <span class="mm">အီးမေးလ်</span>
-                            <span class="en">Email</span>
+                        <label class="required">
+                            <span class="mm">အီးမေးလ် </span>
+                            <span class="en">Email </span>
                         </label>
                         <input class="form-control mt-1" name="email" required>
                     </fieldset>
@@ -281,15 +281,15 @@
             </div>
 
             <div class="col-md-12 mt-3">
-                <label for=""><span class="en"> Principal Organization Address</span><span
-                        class="mm">လိပ်စာ</span></label>
+                <label class="required" for=""><span class="en"> Principal Organization Address </span><span
+                        class="mm">လိပ်စာ </span></label>
                 <br />
                 <textarea class="form-control" name="newParentAddress" style="height: 80px;" required></textarea>
             </div>
             <div class="row mt-3">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea class="form-control" name="amendReason" required></textarea>
@@ -315,34 +315,34 @@
             </div>
             <div class="row d-none mt-2" id="shareChange">
                 <div class="col-6">
-                    <label for="">MYCO Extract</label>
+                    <label class="required" for="">MYCO Extract </label>
                     <input type="file" class="form-control mt-1" name="mycoExtract">
                 </div>
                 <div class="col-6">
-                    <label for=""><span class="en">Share Transfer Evidence</span><span
-                            class="mm">ရှယ်ယာပြောင်းအထောက်အထား</span></label>
+                    <label class="required" for=""><span class="en">Share Transfer Evidence </span><span
+                            class="mm">ရှယ်ယာပြောင်းအထောက်အထား </span></label>
                     <input type="file" class="form-control mt-1" name="shareChanges">
                 </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="en">Cover Letter(In Details)</span><span
+                    <label class="required" for=""><span class="en">Cover Letter(In Details) </span><span
                             class="mm">ကုမ္ပဏီတင်ပြစာ
-                            (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်)</span></label>
+                            (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်) </span></label>
                     <input type="file" class="form-control mt-1" name="CVAttach" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en"> Principal Organization Company Registration
-                            Attach</span><span class="mm">ပင်မအဖွဲ့အစည်း၏ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်</span></label>
+                    <label class="required" for=""><span class="en"> Principal Organization Company Registration
+                            Attach </span><span class="mm">ပင်မအဖွဲ့အစည်း၏ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ် </span></label>
                     <input type="file" class="form-control mt-1" name="comReg" required>
                 </div>
                 <div class="col-md-6 mt-3">
-                    <label for=""><span class="en">Board of Directors' resolution</span><span
-                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                    <label class="required" for=""><span class="en">Board of Directors' resolution </span><span
+                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                     <input type="file" class="form-control mt-1" name="bod" required>
                 </div>
                 <div class="col-md-6 mt-3">
-                    <label for="">Company Extract</label>
+                    <label class="required" for="">Company Extract </label>
                     <input type="file" class="form-control mt-1" name="companyExtract" required>
                 </div>
                 <div class="col-md-6 mt-3">

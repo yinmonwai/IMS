@@ -47,7 +47,7 @@
                     <span class="mm">*ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
                     မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။</span>
                     <span class="en">If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.
-                    </span> 
+                    </span>
                 </p>
             <br>
 
@@ -59,8 +59,8 @@
 
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">New Company Name</span><span
-                            class="mm">ကုမ္ပဏီသစ်အမည်</span></label>
+                    <label class="required" for=""><span class="en">New Company Name </span><span
+                            class="mm">ကုမ္ပဏီသစ်အမည် </span></label>
                     <input type="text" class="form-control mt-1" name="comName" required>
                 </div>
             </div>
@@ -81,7 +81,7 @@
             <div class="row mt-3">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea required class="form-control" name="amendReason"></textarea>
@@ -94,24 +94,24 @@
                     class="mm">ဖိုင်တွဲများ</span></h4>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="en">Cover Letter (Reason Details)</span><span
-                            class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်)</span></label>
+                    <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
+                            class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်) </span></label>
                     <input type="file" class="form-control mt-1" name="coverLetter" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">Company Registration Certificate</span><span
+                    <label class="required" for=""><span class="en">Company Registration Certificate </span><span
                             class="mm">ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်
                         </span></label>
                     <input type="file" class="form-control mt-1" name="comRegAtt" required>
-                    <small class="form-text" style="color: red;"><span class="en">(Attach Company Registration
+                    <small class="form-text required" style="color: red;"><span class="en">(Attach Company Registration
                             Certificate
                             which already
                             changed in MyCo)</span><span class="mm">MyCo တွင်ပြောင်းလဲထားပြီးဖြစ်သည့်
-                            ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်တင်ပြရန်</span></small>
+                            ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်တင်ပြရန် </span></small>
                 </div>
                 <div class="col-md-6 mt-2">
-                    <label for=""><span class="en">Board of Direcotrs' resolution</span><span
-                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                    <label class="required" for=""><span class="en">Board of Direcotrs' resolution </span><span
+                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                     <input type="file" class="form-control mt-1" name="bod" required>
                 </div>
                 <div class="col-md-6 mt-2">
@@ -120,7 +120,7 @@
                     <input type="file" class="form-control mt-1" name="mycoExtract">
                 </div>
                 <div class="col-md-6 mt-3">
-                    <label for="">Company Extract</label>
+                    <label class="required" for="">Company Extract </label>
                     <input type="file" class="form-control mt-1" name="companyExtract" required>
                 </div>
                 <div class="col-md-6 mt-3">

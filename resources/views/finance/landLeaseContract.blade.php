@@ -94,8 +94,8 @@
                     <div class="my-3 bg-light py-2">
                         <div class="col-8 p-4 pb-4">
                             <p class="text-danger"><span class="en">Please choose land address for
-                                    amendment.</span><span class="mm">မြေငှားစာချုပ်တွင် ပြင်ဆင်မည့် မြေနေရာအား
-                                    ရွေးချယ်ပါ။</span> </p>
+                                    amendment. *</span><span class="mm">မြေငှားစာချုပ်တွင် ပြင်ဆင်မည့် မြေနေရာအား
+                                    ရွေးချယ်ပါ။ *</span> </p>
                             <select class="form-control" name="land_id" id="land_id">
                                 <option value="">Select</option>
                                 @foreach ($lands as $val)
@@ -113,7 +113,7 @@
                         <div class="row">
                             <div class="col-4">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">မြေငှားသက်တမ်း(စတင်)
+                                    <label class="required"><span class="mm">မြေငှားသက်တမ်း(စတင်)
                                         </span><span class="en">Land rights authorization period Start Date
                                         </span></label>
                                     <input type="date" class="form-control mt-2" name="landRentFrom" id="landRentFrom"
@@ -122,16 +122,16 @@
                             </div>
                             <div class="col-4">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
-                                        </span><span class="en">Land rights authorization period End Date</span></label>
+                                    <label class="required"><span class="mm">မြေငှားသက်တမ်း(ကုန်ဆုံး)
+                                        </span><span class="en">Land rights authorization period End Date </span></label>
                                     <input type="date" class="form-control mt-2" name="landRentTo" id="landRentTo"
                                         onchange="calculateLandLeasePeriod()">
                                 </fieldset>
                             </div>
                             <div class="col-4">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">မြေငှားသက်တမ်းကာလ
-                                        </span><span class="en">Land rights authorization period</span></label>
+                                    <label class="required"><span class="mm">မြေငှားသက်တမ်းကာလ
+                                        </span><span class="en">Land rights authorization period </span></label>
                                     <input type="text" class="form-control mt-2" name="leasePeriod" id="leasePeriod"
                                         readonly>
                                 </fieldset>
@@ -140,8 +140,8 @@
                         <div class="row mt-3">
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ပိုင်ရှင်အမျိုးအစား
-                                        </span><span class="en">Owner of Land</span></label>
+                                    <label class="required"><span class="mm">ပိုင်ရှင်အမျိုးအစား
+                                        </span><span class="en">Owner of Land </span></label>
                                     <select class="form-control landOwnerType mt-2" name="landOwnerType" id="landOwnerType">
                                         <option value="1">Individual</option>
                                         <option value="2">Company</option>
@@ -151,9 +151,9 @@
                             </div>
                             <div class="col-6 landIndividaul" id="LandInd">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">မြေပိုင်ရှင်အမည်
+                                    <label class="required"><span class="mm">မြေပိုင်ရှင်အမည်
                                         </span><span class="en">Name of current administrator of
-                                            land/building</span></label>
+                                            land/building </span></label>
                                     <input type="text" class="form-control mt-2" name="landIndName" id="landIndName">
                                 </fieldset>
                             </div>
@@ -161,15 +161,15 @@
                         <div class="row landCompany mt-3">
                             <div class="col-6 ">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ကုမ္ပဏီအမည်
-                                        </span><span class="en">Company Name</span></label>
+                                    <label class="required"><span class="mm">ကုမ္ပဏီအမည်
+                                        </span><span class="en">Company Name </span></label>
                                     <input type="text" class="form-control mt-2" name="landComName" id="landComName">
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
-                                        </span><span class="en">Company Registration No</span></label>
+                                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်
+                                        </span><span class="en">Company Registration No </span></label>
                                     <input type="text" class="form-control mt-2" name="landComReg" id="landComReg">
                                 </fieldset>
                             </div>
@@ -177,8 +177,8 @@
                         <div class="row landGov mt-3">
                             <div class="col-12">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အစိုးရဌာနအမည်
-                                        </span><span class="en">Government Name</span></label>
+                                    <label class="required"><span class="mm">အစိုးရဌာနအမည်
+                                        </span><span class="en">Government Name </span></label>
                                     <input type="text" class="form-control mt-2" name="landGovName" id="landGovName">
                                 </fieldset>
                             </div>
@@ -188,32 +188,32 @@
                                     class="en">Contact Information</span></h6>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အမည်
-                                        </span><span class="en">Name</span></label>
+                                    <label class="required"><span class="mm">အမည်
+                                        </span><span class="en">Name </span></label>
                                     <input type="text" class="form-control mt-2" name="landContactName"
                                         id="landContactName">
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ရာထူး
-                                        </span><span class="en">Position</span></label>
+                                    <label class="required"><span class="mm">ရာထူး
+                                        </span><span class="en">Position </span></label>
                                     <input type="text" class="form-control mt-2" name="landContactPosition"
                                         id="landContactPosition">
                                 </fieldset>
                             </div>
                             <div class="col-6 mt-2">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ဖုန်းနံပါတ်
-                                        </span><span class="en">Phone Number</span></label>
+                                    <label class="required"><span class="mm">ဖုန်းနံပါတ်
+                                        </span><span class="en">Phone Number </span></label>
                                     <input type="text" class="form-control mt-2" name="landContactPhone"
                                         id="landContactPhone">
                                 </fieldset>
                             </div>
                             <div class="col-6 mt-2">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အီးမေးလ်လိပ်စာ
-                                        </span><span class="en">Email</span></label>
+                                    <label class="required"><span class="mm">အီးမေးလ်လိပ်စာ
+                                        </span><span class="en">Email </span></label>
                                     <input type="text" class="form-control mt-2" name="landContactEmail"
                                         id="landContactEmail">
                                 </fieldset>
@@ -262,7 +262,10 @@
                                 </fieldset>
                             </div>
                             <div class="col-2">
-                                <label></label>
+                                <label class="required">
+                                    <span class="mm">ငွေကြေး</span>
+                                    <span class="en">Currency</span>
+                                </label>
                                 <select class="form-select mt-2" name="currency" id="currency">
                                     <option value="1">USD</option>
                                     <option value="2">MMK</option>
@@ -300,7 +303,7 @@
                                 </div>
                             </div>
                         </div>
-                        <label class="mt-2 text-danger"> <span class="en">Others</span><span
+                        <label class="mt-2 text-danger"> <span class="en">Other Rental Items?</span><span
                                 class="mm">အခြားငှားရမ်းပစ္စည်းများရှိပါသလား</span></label><br>
                         <div class="form-check form-check-inline my-2">
                             <input class="form-check-input" type="radio" name="otherCheck" id="otherYes">
@@ -313,7 +316,10 @@
                         <div class="row d-none" id="otherRental">
                             <div class="col-12">
                                 <fieldset class="form-group">
-                                    <label class="mb-2">အခြားငှားရမ်းပစ္စည်း</label>
+                                    <label class="mb-2 required">
+                                        <span class="en">Other Rental </span>
+                                        <span class="mm">အခြားငှားရမ်းပစ္စည်း </span>
+                                    </label>
                                     <textarea type="text" class="form-control mb-2" name="otherRental" id="others"></textarea>
                                 </fieldset>
                             </div>
@@ -370,8 +376,8 @@
                     </div>
                 </div>
                 <p class="my-4 text-danger"><span class="en">Please fill reson details of amendment in contract list
-                        by list.</span><span class="mm">စာချုပ်တွင် ပြင်ဆင်မည့် အချက်အလက်များကို အသေးစိတ်ပြည့်စုံစွာ
-                        တင်ပြပါရန်</span></p>
+                        by list. *</span><span class="mm">စာချုပ်တွင် ပြင်ဆင်မည့် အချက်အလက်များကို အသေးစိတ်ပြည့်စုံစွာ
+                        တင်ပြပါရန် *</span></p>
                 <div class="border ms-1 mr-3">
                     @php
                         $i = 0;
@@ -379,13 +385,13 @@
                     <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
                         <div class="row">
                             <div class="col-md-6">
-                                <label for=""><span class="en">Original</span><span
-                                        class="mm">မူလ</span></label>
+                                <label class="required" for=""><span class="en">Original </span><span
+                                        class="mm">မူလ </span></label>
                                 <textarea name="original[]" id="" class="form-control mt-1" required></textarea>
                             </div>
                             <div class="col-md-6">
-                                <label for=""><span class="en">Amend</span><span
-                                        class="mm">ယခုပြင်ဆင်ချက်</span></label>
+                                <label class="required" for=""><span class="en">Amend </span><span
+                                        class="mm">ယခုပြင်ဆင်ချက် </span></label>
                                 <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
                             </div>
                         </div>
@@ -397,39 +403,39 @@
                 </div>
                 <div class="row mt-4">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover letter (Completely written application
-                                )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
-                                လျှောက်လွှာ)</span></label>
+                        <label class="required" for=""><span class="en">Cover letter (Completely written application
+                                ) </span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
+                                လျှောက်လွှာ) </span></label>
                         <input required type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">BOD Resolution</span><span
-                                class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label class="required" for=""><span class="en">BOD Resolution </span><span
+                                class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                         <input required type="file" class="form-control mt-1" name="bod">
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Old Land Contract</span><span
+                        <label class="required" for=""><span class="en">Old Land Contract </span><span
                                 class="mm">မူလစာချုပ် </span></label>
                         <input required type="file" class="form-control mt-1" name="oldContract">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">New Land Contract</span><span
-                                class="mm">ပြင်ဆင်မည့်စာချုပ်(မူကြမ်း)</span></label>
+                        <label class="required" for=""><span class="en">New Land Contract </span><span
+                                class="mm">ပြင်ဆင်မည့်စာချုပ်(မူကြမ်း) </span></label>
                         <input required type="file" class="form-control mt-1" name="newContract">
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="en"> New land contract by MIC & Ministry of Law
+                        <label class="required" for=""><span class="en"> New land contract by MIC & Ministry of Law
                             </span><span class="mm">ပြည်ထောင်စုရှေ့နေချုပ်ရုံးနှင့် MIC တို့၏ သဘောထားမှတ်ချက်နှင့်အညီ
                                 ပြင်ဆင်ထားသည့် ပြင်ဆင်မည့်စာချုပ် (အပြီးသတ်မူကြမ်း) </span></label>
                         <input required type="file" class="form-control mt-1" name="micLandContract">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Application of amending contract by
-                                government</span><span class="mm">အစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့်
+                        <label class="required" for=""><span class="en">Application of amending contract by
+                                government </span><span class="mm">အစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့်
                                 စာချုပ်ပြင်ဆင်ခြင်းကို သက်ဆိုင်ရာအစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းက ကော်မရှင်ထံတင်ပြသည့်
                                 လျှောက်ထားလွှာ </span></label>
                         <input type="file" required class="form-control mt-1" name="govLandContract">
@@ -459,21 +465,21 @@
                     </div>
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
-                            <label><span class="mm">အဆောက်အဦးအရေအတွက်</span><span class="en">Building
-                                    Quantity</span></label>
+                            <label class="required"><span class="mm">အဆောက်အဦးအရေအတွက် </span><span class="en">Building
+                                    Quantity </span></label>
                             <input type="number" min="0" step="any" class="form-control buildingInfoQty">
                         </fieldset>
                     </div>
                     <div class="col-6 form-group">
                         <fieldset class="form-group">
-                            <label><span class="mm">အတိုင်းအတာ(အလွှာ)</span><span class="en">Dimensions
-                                    (layers)</span></label>
+                            <label class="required"><span class="mm">အတိုင်းအတာ(အလွှာ) </span><span class="en">Dimensions
+                                    (layers) </span></label>
                             <input min="0" type="number" class="form-control buildingInfoFloor">
                         </fieldset>
                     </div>
                     <div class="col-6 form-group mt-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">ယူနစ်</span><span class="en">Unit</span></label>
+                            <label class="required"><span class="mm">ယူနစ် </span><span class="en">Unit </span></label>
                             <select class="form-control form-select buildingUnit">
                                 <option value="feet">စတုရန်းပေ</option>
                                 <option value="meter">စတုရန်းမီတာ</option>
@@ -482,7 +488,7 @@
                     </div>
                     <div class="col-6 form-group mt-3">
                         <fieldset class="form-group">
-                            <label><span class="mm">ဧရိယာ</span><span class="en">Area</span></label>
+                            <label class="required"><span class="mm">ဧရိယာ </span><span class="en">Area </span></label>
                             <input min="0" type="number" step="any" class="form-control buildingHeight">
                         </fieldset>
                     </div>
@@ -870,11 +876,11 @@
     <hr>
     <div class="row mt-2">
         <div class="col-md-6">
-            <label for=""><span class="en">Original</span><span class="mm">မူလ</span></label>
+            <label class="required" for=""><span class="en">Original </span><span class="mm">မူလ </span></label>
             <textarea name="original[]" id="" class="form-control mt-1" required></textarea>
         </div>
         <div class="col-md-6">
-            <label for=""><span class="en">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></label>
+            <label class="required" for=""><span class="en">Amend </span><span class="mm">ယခုပြင်ဆင်ချက် </span></label>
             <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
         </div>
     </div>

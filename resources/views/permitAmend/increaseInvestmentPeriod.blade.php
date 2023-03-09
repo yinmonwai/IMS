@@ -97,21 +97,21 @@
                 </div>
 
                 <div class="col-md-6 mt-4">
-                    <label for=""><span class="en">Investment Period Start Date(New)</span><span
-                            class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
+                    <label class="required" for=""><span class="en">Investment Period Start Date(New) </span><span
+                            class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်) </span></label>
                     <input type="date" class="form-control mt-1" name="investmentStartDate" required
                         id="investmentStartDate" oninput="calculateInvLastDate()">
                 </div>
                 <div class="col-md-6 mt-4">
-                    <label for=""><span class="en">Investment Period End Date(New)</span><span
+                    <label class="required" for=""><span class="en">Investment Period End Date(New)</span><span
                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
                     <input style="background-color:#e9ecef; opacity:1;" type="date" class="form-control mt-1" name="investmentEndDate" required id="investmentEndDate"
                         readonly>
                 </div>
             </div>
             <div class="row">
-                <p class="mt-3"><span class="mm">ယခုပြင်ဆင်မည့် ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span><span
-                        class="en">Amend Validity of Permit/Endorsement</span></p>
+                <p class="mt-3 required"><span class="mm">ယခုပြင်ဆင်မည့် ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း </span><span
+                        class="en">Amend Validity of Permit/Endorsement </span></p>
                 <div class="col-4">
                     <fieldset class="form-group">
                         <label><span class="mm">နှစ်</span><span class="en">Year</span>
@@ -170,7 +170,7 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Reason
                             </span></label>
                         <br />
                         <textarea required class="form-control mt-1" name="reason"></textarea>
@@ -181,31 +181,31 @@
                     class="mm">ဖိုင်တွဲများ</span></h4>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="en">Cover Letter (Reason Details)</span><span
-                            class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
+                    <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
+                            class="mm">ကုမ္ပဏီတင်ပြစာ </span></label>
                     <input type="file" class="form-control mt-1" name="coverLetter" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">Board of Direcotrs' resolution</span><span
-                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                    <label class="required" for=""><span class="en">Board of Direcotrs' resolution </span><span
+                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                     <input type="file" class="form-control mt-1" name="bod" required>
                 </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="en">Land Contract</span><span
-                            class="mm">မြေငှားစာချူပ်</span></label>
+                    <label class="required" for=""><span class="en">Land Contract </span><span
+                            class="mm">မြေငှားစာချူပ် </span></label>
                     <input type="file" class="form-control mt-1" name="landContract" required>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">Tax incentive evidence</span><span
-                            class="mm">အခွန်ကင်းရှင်းကြောင်း အထောက်အထား</span></label>
+                    <label class="required" for=""><span class="en">Tax incentive evidence </span><span
+                            class="mm">အခွန်ကင်းရှင်းကြောင်း အထောက်အထား </span></label>
                     <input type="file" class="form-control mt-1" name="evidence" required>
                 </div>
                 <div class="col-6 form-group mt-2">
                     <fieldset class="form-group">
-                        <label><span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား(မြေဂရန်) </span><span
-                                class="en">Evidence of Owner of Land</span></label>
+                        <label class="required"><span class="mm">မြေပိုင်ဆိုင်မှုအထောက်အထား(မြေဂရန်) </span><span
+                                class="en">Evidence of Owner of Land </span></label>
                         <input required type="file" accept="application/pdf" class="form-control mt-2"
                             name="landOwnerEvidence">
                     </fieldset>

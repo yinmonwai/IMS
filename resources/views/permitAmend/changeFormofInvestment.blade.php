@@ -55,8 +55,8 @@
                     <input type="text" class="form-control mt-1 en" value="{{ $profile->investment_type?->descriptionNameENG }}" disabled>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">Form Of Investment </span><span class="mm">ပြောင်းလဲမည့်
-                            ရင်းနှီးမြှုပ်နှံမှုပုံစံ</span></label>
+                    <label class="required" for=""><span class="en">Form Of Investment </span><span class="mm">ပြောင်းလဲမည့်
+                            ရင်းနှီးမြှုပ်နှံမှုပုံစံ </span></label>
                     <select name="comFormOfInvest" id="comFormOfInvest" class="form-control comFormOfInvest" required>
                         <option value="">Select</option>
                         @foreach ($formOfInvestment as $result)
@@ -90,18 +90,18 @@
                     <div class="row">
                         <div id="RomcDiv" class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
+                                <label class="required"><span class="mm">မြန်မာနိုင်ငံသားရင်းနှီးမြှုပ်နံမှုရာခိုင်နှုန်း</span>
                                     <span class="en">Ratio Of Myanmar Citizen</span></label>
-                                <input type="number" name="romc" class="form-control romcInput"
+                                <input type="number" name="romc" class="form-control inv_ratio romcInput"
                                     value="{{ $profile->romc }}" min="1" max="99"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
                         </div>
                         <div id="RofiDiv" class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
+                                <label class="required"><span class="mm">နိုင်ငံခြားရင်းနှီးမြှုပ်နှံမှုရာခိုင်နှုန်း</span><span
                                         class="en">Ratio Of Foreign Investment</span></label>
-                                <input type="number" name="rofi" class="form-control rofiInput"
+                                <input type="number" name="rofi" class="form-control inv_ratio rofiInput"
                                     value="{{ $profile->rofi }}" min="1" max="99"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}>
                             </fieldset>
@@ -112,7 +112,7 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea required class="form-control" name="amendReason"></textarea>
@@ -122,24 +122,24 @@
             <div class=" mt-3">
                 <div class="row">
                     <div class="col-md-4">
-                        <label for=""><span class="en">Cover Letter</span><span
+                        <label class="required" for=""><span class="en">Cover Letter </span><span
                                 class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
                             </span></label>
                         <input required type="file" class="form-control mt-1" name="CVAttach">
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="en">Board of Directors' resolution </span><span
-                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label class="required" for=""><span class="en">Board of Directors' resolution </span><span
+                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                         <input required type="file" class="form-control mt-1" name="bod">
                     </div>
                     <div class="col-md-4">
                         <label for=""><span class="en">Amendment of JV agreement (Draft is acceptable)
                             </span><span class="mm">ဖက်စပ်သဘောတူစာချုပ်ပြင်ဆင်ချက် (မူကြမ်း) </span></label>
                         <input type="file" class="form-control mt-1" name="jointVenture">
-                        <small style="color: red;">*<span class="mm">ရင်းနှီးမြှုပ်နှံမှုအမျိုးအစားကို
-                                ရာခိုင်နှုန်းပြည့်နိုင်ငံခြား/ မြန်မာနိုင်ငံသားမှ ဖက်စပ်ရင်းနှီးမြှုပ်နှံမှုသို့
-                                ပြောင်းလဲခြင်း ဖြစ်ပါက</span><span class="en">If type of investment change from Wholly
-                                Foreign/Myanmar change to JV</span></small>
+                        <small style="color: red;">
+                            <span class="mm">ရင်းနှီးမြှုပ်နှံမှုအမျိုးအစားကို ရာခိုင်နှုန်းပြည့်နိုင်ငံခြား/ မြန်မာနိုင်ငံသားမှ ဖက်စပ်ရင်းနှီးမြှုပ်နှံမှုသို့ ပြောင်းလဲခြင်း ဖြစ်ပါက</span>
+                            <span class="en">If type of investment change from Wholly Foreign/Myanmar change to JV</span>
+                        </small>
                     </div>
                 </div>
                 <div class="row mt-3">
@@ -148,9 +148,10 @@
                                 class="mm">ယခင်ရင်းနှီးမြှုပ်နှံမှုပုံစံပြောင်းလဲခဲ့သောစာရွက်စာတမ်းများ</span><span
                                 class="en">Previous Form of Investment Amend </span></label>
                         <input type="file" class="form-control mt-1" name="preAmend">
-                        <small style="color: red;">*<span
-                                class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span class="en">If
-                                no previous form of investment amend (No need to attach a file)</span></small>
+                        <small style="color: red;">
+                            <span class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span>
+                            <span class="en">If no previous form of investment amend (No need to attach a file)</span>
+                        </small>
                     </div>
 
                     <div class="col-md-4">
@@ -158,9 +159,10 @@
                                 acceptable) </span><span class="mm">အစုရှယ်ယာလွှဲပြောင်းခြင်းဆိုင်ရာ လိုအပ်သည့်
                                 စာရွက်စာတမ်းများ </span></label>
                         <input type="file" class="form-control mt-1" name="shareTransfer">
-                        <small style="color: red;">*<span class="mm">အစုရှယ်ယာ လွှဲပြောင်းခြင်းကြောင့်
-                                ရင်းနှီးမြှုပ်နှံမှုပုံစံပြင်ဆင်ခြင်းဖြစ်ပါက</span><span class="en">If Share transfer
-                                process is involved in the change of type of investment</span></small>
+                        <small style="color: red;">
+                            <span class="mm">အစုရှယ်ယာ လွှဲပြောင်းခြင်းကြောင့် ရင်းနှီးမြှုပ်နှံမှုပုံစံပြင်ဆင်ခြင်းဖြစ်ပါက</span>
+                            <span class="en">If Share transfer process is involved in the change of type of investment</span>
+                        </small>
                     </div>
 
                     <div class="col-md-4 mt-3">
@@ -168,10 +170,12 @@
                             </span><span class="mm">အခွန်ကင်းရှင်းကြောင်းထောက်ခံချက်
                             </span></label>
                         <input type="file" class="form-control mt-1" name="taxFree">
-                        <small class="form-text" style="color: red;">*<span class="en">including commitment letter for
-                                capital gain tax if necessary</span>
+                        <small class="form-text" style="color: red;">
+                            <span class="en">including commitment letter for capital gain tax if necessary</span>
                             <span class="mm">လိုအပ်ပါကအခြေပစ္စည်းလွှဲပြောင်းရောင်းချ ခြင်း၊ လဲလှယ်ခြင်းမှ ရရှိသည့်
-                                မြတ်စွန်းငွေအပေါ် ပေးဆောင်ရသည့် အခွန်ကို ပေး ဆောင်မည်ဖြစ်ကြောင်း ကတိခံဝန်ချက်</span></small>
+                                မြတ်စွန်းငွေအပေါ် ပေးဆောင်ရသည့် အခွန်ကို ပေး ဆောင်မည်ဖြစ်ကြောင်း ကတိခံဝန်ချက်
+                            </span>
+                        </small>
                     </div>
 
                 </div>
@@ -206,9 +210,15 @@
             if (investmentFormValueO == 3 || investmentFormValueO == 4) {
                 $("#RomcDiv").show(500);
                 $("#RofiDiv").show(500);
+                //add required for investor ratio
+                    // $('.inv_ratio').attr('required','true');
+
             } else {
                 $("#RomcDiv").hide(500);
                 $("#RofiDiv").hide(500);
+
+                //remove required for investor ratio
+                    // $('.inv_ratio').removeAttr('required');
             }
             $(".romcInput").on("input", function() {
                 var total = 100;
@@ -232,22 +242,33 @@
                 if (investmentFormValue == 1) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
+                    //remove required for investor ratio
+                        $('.inv_ratio').removeAttr('required');
                 }
                 if (investmentFormValue == 2) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
+                    //remove required for investor ratio
+                        $('.inv_ratio').removeAttr('required');
                 }
                 if (investmentFormValue == 0) {
                     $("#RomcDiv").hide(500);
                     $("#RofiDiv").hide(500);
+
+                    //remove required for investor ratio
+                        $('.inv_ratio').removeAttr('required');
                 }
                 if (investmentFormValue == 3) {
                     $("#RomcDiv").show(500);
                     $("#RofiDiv").show(500);
+                    //add required for investor ratio
+                        $('.inv_ratio').attr('required','true');
                 }
                 if (investmentFormValue == 4) {
                     $("#RomcDiv").show(500);
                     $("#RofiDiv").show(500);
+                    //add required for investor ratio
+                        $('.inv_ratio').attr('required','true');
                 }
             });
         });

@@ -181,10 +181,10 @@
                 <div class="row mt-2">
                     <div class="col-12 ">
                         <fieldset class="form-group">
-                            <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend
+                            <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Amend
                                     Reason </span></label>
                             <br />
-                            <textarea class="form-control" name="amendReason"></textarea>
+                            <textarea class="form-control" name="amendReason" required></textarea>
                         </fieldset>
                     </div>
                 </div>
@@ -232,27 +232,27 @@
 
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover Letter (Reason Details)</span><span
-                                class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်)</span></label>
+                        <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
+                                class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်) </span></label>
                         <input type="file" class="form-control mt-1" name="coverLetter" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Board of Directors' resolution</span><span
-                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label class="required" for=""><span class="en">Board of Directors' resolution </span><span
+                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>
                     <div class="col-md-6 mt-3">
-                        <label for=""><span class="en">Passport Copy or NRC Card</span><span
-                                class="mm">နိုင်ငံသားကူးလက်မှတ် သို့မဟုတ် မှတ်ပုံတင်ကဒ်</span></label>
+                        <label class="required" for=""><span class="en">Passport Copy or NRC Card </span><span
+                                class="mm">နိုင်ငံသားကူးလက်မှတ် သို့မဟုတ် မှတ်ပုံတင်ကဒ် </span></label>
                         <input type="file" class="form-control mt-1" name="passportAtt" required>
                     </div>
                     <div class="col-md-6 mt-3">
-                        <label for="">Company Extract</label>
+                        <label class="required" for="">Company Extract </label>
                         <input type="file" class="form-control mt-1" name="companyExtract" required>
                     </div>
                     <div class="col-md-6 mt-3">
-                        <label for=""><span class="en">Company Registration Certificate</span><span
-                                class="mm">ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်</span></label>
+                        <label class="required" for=""><span class="en">Company Registration Certificate </span><span
+                                class="mm">ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ် </span></label>
                         <input type="file" class="form-control mt-1" name="comReg" required>
                     </div>
                     <div class="col-md-6 mt-3">
@@ -295,7 +295,7 @@
          $(document).ready(function() {
             console.log("Investor Profile");
 
-        var affiliateComGet = "{{ route('getAffiliateCompany') }}";
+            var affiliateComGet = "{{ route('getAffiliateCompany') }}";
 
             const noData =
                 '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
@@ -343,9 +343,15 @@
             }
 
             let investor_type = "{{ $profile->main_investor_type }}";
+            let investor_radio = "{{ $profile->investorType}}";
+
             console.log(typeof(investor_type)+investor_type);
 
             if (investor_type == "1") {
+                //remove required for company
+                    $('.company_inv').removeAttr('required');
+                //remove required for government
+                    $('.gov_inv').removeAttr('required');
 
                 $('#old_inv_individual').show(800);
                 $('#old_inv_company').hide(1000);
@@ -355,7 +361,28 @@
                 $('#inv_company').hide(1000);
                 $('#inv_government').hide(1000);
 
+                //add required to investor individual
+                    $('.inv_name').attr('required','true');
+                    $('.inv_address').attr('required','true');
+                    if(investor_radio == "local"){
+                        //local
+                        $('.local_inv').attr('required','true');
+                    }else{
+                        //foreign
+                        $('.foreign_inv').attr('required','true');
+                    }
             } else if (investor_type == "2") {
+
+                //remove required for individual
+                    $('.inv_name').removeAttr('required');
+                    $('.inv_address').removeAttr('required');
+                    $('.local_inv').removeAttr('required');
+                    $('.foreign_inv').removeAttr('required');
+                //remove required for government
+                    $('.gov_inv').removeAttr('required');
+
+                //add required for company
+                $('.company_inv').attr('required','true');
 
                 $('#old_inv_company').show();
                 $('#old_inv_individual').hide();
@@ -366,6 +393,17 @@
                 $('#inv_government').hide();
 
             } else if (investor_type == "3") {
+
+                //remove required for individual
+                    $('.inv_name').removeAttr('required');
+                    $('.inv_address').removeAttr('required');
+                    $('.local_inv').removeAttr('required');
+                    $('.foreign_inv').removeAttr('required');
+                //remove required for company
+                    $('.company_inv').removeAttr('required');
+
+                //add required for government
+                    $('.gov_inv').attr('required','true');
 
                 $('#old_inv_government').show(800);
                 $('#old_inv_individual').hide(1000);
@@ -407,19 +445,56 @@
 
                 if (inv_type == 1) {
                     console.log("indi")
-                    $('#inv_individual').show(800);
-                    $('#inv_company').hide(1000);
-                    $('#inv_government').hide(1000);
+
+                    //remove required for company
+                        $('.company_inv').removeAttr('required');
+
+                    //remove required for government
+                        $('.gov_inv').removeAttr('required');
+
+                    //add required for individual
+                        $('.inv_name').attr('required','true');
+                        $('.inv_address').attr('required','true');
+
+                    //show and hide form
+                        $('#inv_individual').show(800);
+                        $('#inv_company').hide(1000);
+                        $('#inv_government').hide(1000);
+
                 } else if (inv_type == 2) {
                     console.log("com")
-                    $('#inv_company').show(800);
-                    $('#inv_individual').hide(1000);
-                    $('#inv_government').hide(1000);
+                    //remove required for individual
+                        $('.inv_name').removeAttr('required');
+                        $('.inv_address').removeAttr('required');
+                        $('.local_inv').removeAttr('required');
+                        $('.foreign_inv').removeAttr('required');
+                    //remove required for government
+                        $('.gov_inv').removeAttr('required');
+
+                    //add required for company
+                        $('.company_inv').attr('required','true');
+
+                    //show and hide form
+                        $('#inv_company').show(800);
+                        $('#inv_individual').hide(1000);
+                        $('#inv_government').hide(1000);
                 } else if (inv_type == 3) {
                     console.log("gov")
-                    $('#inv_government').show(800);
-                    $('#inv_individual').hide(1000);
-                    $('#inv_company').hide(1000);
+                    //remove required for individual
+                        $('.inv_name').removeAttr('required');
+                        $('.inv_address').removeAttr('required');
+                        $('.local_inv').removeAttr('required');
+                        $('.foreign_inv').removeAttr('required');
+                    //remove required for company
+                        $('.company_inv').removeAttr('required');
+
+                    //add required for government
+                        $('.gov_inv').attr('required','true');
+
+                    //show and hide form
+                        $('#inv_government').show(800);
+                        $('#inv_individual').hide(1000);
+                        $('#inv_company').hide(1000);
                 } else {
                     $('#inv_government').hide(1000);
                     $('#inv_individual').hide(1000);
@@ -443,10 +518,18 @@
                 $('.foreignInvestor').removeClass('d-none');
                 $(".foreignInvestor").show(1000);
                 $(".localInvestor").hide(1000);
+                //add required to investor individual
+                $('.foreign_inv').attr('required','true');
+                $('.local_inv').removeAttr('required');
+
             } else {
                 $('.localInvestor').removeClass('d-none');
                 $(".foreignInvestor").hide(1000);
                 $(".localInvestor").show(1000);
+
+                $('.local_inv').attr('required','true');
+                $('.foreign_inv').removeAttr('required');
+
             }
         });
 

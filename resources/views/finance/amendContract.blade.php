@@ -76,7 +76,7 @@
             <div class="my-5 tabcontent">
                 <label class="my-2 text-danger"><span class="en">Please fill reson details of amendment in contract list
                         by list.</span><span class="mm">စာချုပ်တွင် ပြင်ဆင်မည့် အချက်အလက်များကို အသေးစိတ်ပြည့်စုံစွာ
-                        တင်ပြပါရန်</span></label>
+                        တင်ပြပါရန် * </span></label>
                 <div class="border ms-2 mr-4">
                     @php
                         $i = 0;
@@ -84,13 +84,13 @@
                     <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
                         <div class="row">
                             <div class="col-md-6">
-                                <label for=""><span class="en">Original</span><span
-                                        class="mm">မူလ</span></label>
+                                <label class="required" for=""><span class="en">Original</span><span
+                                        class="mm">မူလ </span></label>
                                 <textarea name="original[]" id="" class="form-control mt-1" required></textarea>
                             </div>
                             <div class="col-md-6">
-                                <label for=""><span class="en">Amend</span><span
-                                        class="mm">ယခုပြင်ဆင်ချက်</span></label>
+                                <label class="required" for=""><span class="en">Amend</span><span
+                                        class="mm">ယခုပြင်ဆင်ချက် </span></label>
                                 <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
                             </div>
                         </div>
@@ -102,27 +102,27 @@
                 </div>
                 <div class="row mt-4">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover letter (Completely written application
-                                )</span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
-                                လျှောက်လွှာ)</span></label>
+                        <label class="required" for=""><span class="en">Cover letter (Completely written application
+                                ) </span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
+                                လျှောက်လွှာ) </span></label>
                         <input required type="file" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">BOD Resolution</span><span
-                                class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label class="required" for=""><span class="en">BOD Resolution </span><span
+                                class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                         <input required type="file" accept="application/pdf" class="form-control mt-1" name="bod">
                     </div>
                 </div>
 
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Old Land Contract</span><span class="mm">မူလစာချုပ်
+                        <label class="required" for=""><span class="en">Old Land Contract </span><span class="mm">မူလစာချုပ်
                             </span></label>
                         <input required type="file" accept="application/pdf" class="form-control mt-1" name="oldContract">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">New Land Contract</span><span
-                                class="mm">ပြင်ဆင်မည့်စာချုပ်(မူကြမ်း)</span></label>
+                        <label class="required" for=""><span class="en">New Land Contract </span><span
+                                class="mm">ပြင်ဆင်မည့်စာချုပ်(မူကြမ်း) </span></label>
                         <input required type="file" accept="application/pdf" class="form-control mt-1" name="newContract">
                     </div>
                 </div>
@@ -159,11 +159,11 @@
     <hr>
     <div class="row mt-2">
         <div class="col-md-6">
-            <label for=""><span class="en">Original</span><span class="mm">မူလ</span></label>
+            <label class="required" for=""><span class="en">Original</span><span class="mm">မူလ </span></label>
             <textarea name="original[]" id="" class="form-control mt-1" required></textarea>
         </div>
         <div class="col-md-6">
-            <label for=""><span class="en">Amend</span><span class="mm">ယခုပြင်ဆင်ချက်</span></label>
+            <label class="required" for=""><span class="en">Amend</span><span class="mm">ယခုပြင်ဆင်ချက် </span></label>
             <textarea name="amend[]" id="" class="form-control mt-1" required></textarea>
         </div>
     </div>
