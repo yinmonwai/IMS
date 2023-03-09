@@ -115,20 +115,21 @@
                 </div>
                 <div class="row mt-3">
                     <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                        <p><span> Cover Letter </span>{{-- <span class="mm">ကုမ္ပဏီ တင်ပြစာ</span> --}}</p>
+                        <p><span> ကုမ္ပဏီ တင်ပြစာ </span>{{-- <span class="mm">Cover Letter</span> --}}</p>
                         <a href="{{ URL::to($saleRatioAmend->CVAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                        <p><span> Board Of Director Resolution </span>{{-- <span class="mm">ကုမ္ပဏီ တင်ပြစာ</span> --}}</p>
+                        <p><span> ဒါရိုက်တာဘုတ်အဖွဲ့၏ဆုံးဖြတ်ချက် </span>{{-- <span class="mm"> Board Of Director Resolution</span> --}}</p>
                         <a href="{{ URL::to($saleRatioAmend->BODAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
-                    <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                        <p><span> Original and revised plan of Foreign Capital Brought In </span>{{-- <span class="mm">ကုမ္ပဏီ တင်ပြစာ</span> --}}</p>
-                        <a href="{{ URL::to($saleRatioAmend->CapitalBroughtAtt) }}" class="btn btn-outline-green">View</a>
-                    </div>
-                    @if ($saleRatioAmend->PreviousAmendAttach)
+                    @if ($saleRatioAmend->CapitalBroughtAtt)
                         <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                            <p><span> Original and revised plan of Foreign Capital Brought In </span>{{-- <span class="mm">ကုမ္ပဏီ တင်ပြစာ</span> --}}
+                            <p><span> နိုင်ငံခြားရင်းနှီးမြုပ်နှံမှု၏ မူရင်းနှင့် ပြန်လည်ပြင်ဆင်ထားသော အစီအစဉ် </span>{{-- <span class="mm">Original and revised plan of Foreign Capital Brought In</span> --}}</p>
+                            <a href="{{ URL::to($saleRatioAmend->CapitalBroughtAtt) }}" class="btn btn-outline-green">View</a>
+                        </div>
+                    @else
+                        <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                            <p><span> နိုင်ငံခြားရင်းနှီးမြုပ်နှံမှု၏ မူရင်းနှင့် ပြန်လည်ပြင်ဆင်ထားသော အစီအစဉ် </span>{{-- <span class="mm">Original and revised plan of Foreign Capital Brought In</span> --}}
                             </p>
                             <a href="{{ URL::to($saleRatioAmend->PreviousAmendAttach) }}"
                                 class="btn btn-outline-green">View</a>
