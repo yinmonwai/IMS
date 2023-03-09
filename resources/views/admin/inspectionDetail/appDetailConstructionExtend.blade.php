@@ -277,26 +277,9 @@
                                                         @elseif($result->ApplyTimes == 3)
                                                             <td>ထပ်တိုး</td>
                                                         @endif
-                                                        <td>{{ $result->construction_date_from }} မှ
-                                                            {{ $result->construction_date_to }} ထိ</td>
-                                                        @if ($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                                            <td>{{ $result->ConstructionYear }}နှစ်
-                                                                {{ $result->ConstructionMonth }}လ
-                                                                {{ $result->ConstructionDay }}ရက်</td>
-                                                        @elseif($result->ConstructionYear != null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                                            <td>{{ $result->ConstructionYear }}နှစ်
-                                                                {{ $result->ConstructionMonth }}လ </td>
-                                                        @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay != null)
-                                                            <td>{{ $result->ConstructionYear }}နှစ်
-                                                                {{ $result->ConstructionDay }}ရက်</td>
-                                                        @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay != null)
-                                                            <td> {{ $result->ConstructionMonth }}လ
-                                                                {{ $result->ConstructionDay }}ရက်</td>
-                                                        @elseif($result->ConstructionYear != null && $result->ConstructionMonth == null && $result->ConstructionDay == null)
-                                                            <td>{{ $result->ConstructionYear }}နှစ် </td>
-                                                        @elseif($result->ConstructionYear == null && $result->ConstructionMonth != null && $result->ConstructionDay == null)
-                                                            <td>{{ $result->ConstructionMonth }}လ </td>
-                                                        @endif
+                                                        <td>{{ formatDateMM($result->construction_date_from) }} မှ
+                                                            {{ formatDateMM($result->construction_date_to) }} ထိ</td>
+                                                        <td>{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</td>
                                                         <td class="@if ($application_head->status_id == 11 ||
                                                             $application_head->status_id == 12 ||
                                                             $application_head->status_id == 9) d-none @endif">
@@ -801,7 +784,7 @@
                                                 <label><span class="">တည်ဆောက်ရေးကာလ (စတင်)
                                                     </span>
                                                 </label>
-                                                <input type="date" class="form-control mt-2" name="conStartDate"
+                                                <input type="date" oninput="calculateConLastDate()" id="conStartDate" class="form-control mt-2" name="conStartDate"
                                                     required>
                                             </fieldset>
                                         </div>
@@ -810,7 +793,7 @@
                                                 <label><span class="">တည်ဆောက်ရေးကာလ (ပြီဆုံး)
                                                     </span>
                                                 </label>
-                                                <input type="date" class="form-control mt-2" name="conEndDate"
+                                                <input type="date" readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="form-control mt-2" id="conEndDate" name="conEndDate"
                                                     required>
                                             </fieldset>
                                         </div>
@@ -822,7 +805,7 @@
                                                 <label><span class="">တည်ဆောက်ရေးကာလ (နှစ်)
                                                     </span>
                                                 </label>
-                                                <input type="number" class="form-control mt-2" min="0"
+                                                <input oninput="calculateConLastDate()" type="number" id="conYear" class="form-control mt-2" min="0"
                                                     max="100" name="conYear">
                                             </fieldset>
                                         </div>
@@ -831,7 +814,7 @@
                                                 <label><span class="">တည်ဆောက်ရေးကာလ (လ)
                                                     </span>
                                                 </label>
-                                                <input type="number" class="form-control mt-2" min="1"
+                                                <input oninput="calculateConLastDate()" id="conMonth" type="number" class="form-control mt-2" min="1"
                                                     max="12" name="conMonth">
                                             </fieldset>
                                         </div>
@@ -840,7 +823,7 @@
                                                 <label><span class="">တည်ဆောက်ရေးကာလ (ရက်)
                                                     </span>
                                                 </label>
-                                                <input type="number" class="form-control mt-2" min="1"
+                                                <input oninput="calculateConLastDate()" id="conDay" type="number" class="form-control mt-2" min="1"
                                                     max="31" name="conDay">
                                             </fieldset>
                                         </div>
@@ -880,7 +863,7 @@
                                                         <input type="checkbox" name="attach{{ $attach->id }}"
                                                             class="mr-4" id="des{{ $attach->id }}">
                                                         <label
-                                                            for="des{{ $attach->id }}">{{ $attach->attach_description->name }}</label>
+                                                            for="des{{ $attach->id }}">{{ $attach->attach_description->nameMM }}</label>
                                                     </p>
                                                 </div>
                                                 <div class="col-2">
@@ -1590,6 +1573,30 @@
 
         function deleteDyanmicAttach(id) {
             dynamicAttachArea.removeChild(document.getElementById(id));
+        }
+    </script>
+    <script>
+        $('#construction_info').on('hidden.bs.modal',function(){
+            $('#construction_info').find("input,select").val("");
+        });
+         function calculateConLastDate() {
+            var year = parseInt($('#conYear').val()) || 0;
+            var month = parseInt($('#conMonth').val()) || 0;
+            var day = parseInt($('#conDay').val()) || 0;
+
+            if (year || month || day) {
+                var noOfmonths = (year * 12) + month;
+                dt = new Date($('#conStartDate').val());
+
+                dt.setMonth(dt.getMonth() + noOfmonths);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1);
+
+                var con_endDate = dt.toISOString().split('T')[0];
+                $('#conEndDate').val(con_endDate);
+            } else {
+                $('#conEndDate').val("");
+            }
         }
     </script>
 @endsection
