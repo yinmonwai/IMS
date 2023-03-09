@@ -86,7 +86,7 @@
 
                 <br>
                 <p>သို့</p>
-                {!! $receiver->SendTo !!}
+                {!! $receiver?->SendTo !!}
 
                 <div class="row">
                     <!-- <div class="col" style="width: 100px;">
@@ -133,7 +133,7 @@
                         <p style="margin-left:20px;">(ဂ) ရင်းနှီးမြှုပ်နှံမှုပုံစံ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->investment_type->descriptionNameMM }}</p>
+                        <p> {{ $application_head->investment_type?->descriptionNameMM }}</p>
                     </div>
 
                     <div class="col-md-3">
@@ -152,7 +152,7 @@
                 </div>
                 <br>
 
-                {!! $receiver->Description !!}
+                {!! $receiver?->Description !!}
                 <div class="my-5 text-center" style="line-height:40px;">
                     <div class="row mt-3">
                         <div class="col">
@@ -184,7 +184,7 @@
                     <div class="row mt-3 ms-2">
                         <div class="col">
                             <p>မိတ္တူကို</p>
-                            {!! $receiver->CopyTo !!}
+                            {!! $receiver?->CopyTo !!}
 
                         </div>
 
@@ -193,6 +193,7 @@
             </div>
             <a href="{{ route('saleRatio.amend.print', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
+            <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
         </div>
     </div>
 

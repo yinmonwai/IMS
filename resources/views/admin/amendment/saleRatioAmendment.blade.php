@@ -850,7 +850,7 @@
                         <p style="margin-left:20px;">(ဂ) ရင်းနှီးမြှုပ်နှံမှုပုံစံ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->investment_type->descriptionNameMM }}</p>
+                        <p> {{ $application_head->investment_type?->descriptionNameMM }}</p>
                     </div>
 
                     <div class="col-md-3">
