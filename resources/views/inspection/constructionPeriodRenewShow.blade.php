@@ -104,7 +104,10 @@
                     <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>
-                                <th></th>
+                                <th>
+                                    <span class="mm">အကြောင်းအရာ</span>
+                                    <span class="en">Information</span>
+                                </th>
                                 <th>
                                     <span class="mm">ယခင်</span>
                                     <span class="en">Before</span>
