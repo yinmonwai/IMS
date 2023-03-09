@@ -122,12 +122,33 @@
                     <x-quarterly-report-modal :quarterly="$quarterly" />
                 </div>
                 {{-- Applicant detail --}}
-
+                <table class="container table table-bordered text-center">
+                    <tr>
+                        <th>
+                            <span class="mm">ခေါင်းစဥ်</span>
+                            <span class="en">Title</span>
+                        </th>
+                        <th>
+                            <span class="mm">မူလ</span>
+                            <span class="en">Original</span>
+                        </th>
+                        <th>
+                            <span class="mm">ယခု ပြင်ဆင်ချက်</span>
+                            <span class="en">Amendment</span>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="mm">ကုမ္ပဏီအမည်</span>
+                            <span class="en">Company Name</span>
+                        </td>
+                        <td>{{ $companyAmendHistory->CompanyName }}</td>
+                        <td>{{ $companyAmend->CompanyName }}</td>
+                    </tr>
+                </table>
                 {{-- amendment change table --}}
 
                 <div class="row mt-3">
-
-                    @if($isInvestor)
 
                     @if ($isInvestor)
                         @include('amendments.investorAmendmentTable',[
