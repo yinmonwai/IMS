@@ -185,20 +185,21 @@
                                     <th>မြေငှားသက်တမ်း</th>
                                     <th>ပိုင်ရှင်အမျိုးအစား</th>
                                     <th>ပိုင်ရှင်အမည်</th>
-                                    <th>ဧရိယာအကျယ်အဝန်</th>
+                                    <th>ဧရိယာအကျယ်အဝန်း</th>
                                     <th>မြေအမျိုးအစား</th>
-                                    <th>မြေငှားရမ်းခ</th>
+                                    <th>မြေငှားရမ်းခ(တစ်လ)</th>
+                                    <th>မြေငှားရမ်းခ(တစ်နှစ်)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td>{{ $land->DetailAddress }}</td>
-                                    <td>{{ $land->leasePeriod }}({{ en2mmNumber($land->leaseStartDate) }} မှ
-                                        {{ en2mmNumber($land->leaseEndDate) }} အထိ)</td>
+                                    <td>{{ $land->leasePeriod }}({{ formatDateMM($land->leaseStartDate) }} မှ
+                                        {{ formatDateMM($land->leaseEndDate) }} အထိ)</td>
                                     <td>{{ $land->owner_type->nameMM }}</td>
                                     <td>{{ $land->Name }}{{ $land->CompanyName }}{{ $land->GovernmentName }}</td>
-                                    <td>{{ en2mmNumber($land->landAreaAcres) }} ဧက</td>
-                                    <td>{{ $land->land_type->nameMM }}</td>
+                                    <td>{{ en2mm($land->LandArea->landAreaAcres) }} ဧက</td>
+                                    <td>{{ $land->LandArea->landType }}</td>
                                     @php
                                         $currency = '';
                                         if ($land->currency_id == 1) {
@@ -207,7 +208,18 @@
                                             $currency = 'ကျပ်';
                                         }
                                     @endphp
-                                    <td>{{ $currency . ' ' . en2mmNumber($land->leasePriceOneYear) }}</td>
+                                    @if ($land->LandArea->leasePriceOneYear)
+                                        <td>{{  en2mm($land->LandArea->leasePriceOneYear). ' ' . $currency }}</td>
+                                    @else
+                                        <td>-</td>
+                                    @endif
+
+                                    @if ($land->LandArea->leasePriceOneMonth)
+                                        <td>{{  en2mm($land->LandArea->leasePriceOneMonth). ' ' . $currency }}</td>
+                                    @else
+                                        <td>-</td>
+                                    @endif
+
                                 </tr>
                             </tbody>
                         </table>
