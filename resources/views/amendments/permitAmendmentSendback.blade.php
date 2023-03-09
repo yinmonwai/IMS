@@ -248,14 +248,14 @@
                                             Date(New)</span><span
                                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(စတင်)</span></label>
                                     <input type="date" class="form-control mt-1" name="investmentStartDate" required
-                                        id="investmentStartDate" onchange="calculateInvPeriod()"
+                                        id="investmentStartDate" oninput="calculateInvPeriod()"
                                         value="{{ $amend->InvestmentStartDate }}">
                                 </div>
                                 <div class="col-md-6 mt-4">
                                     <label for=""><span class="en">Investment Period End Date(New)</span><span
                                             class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ(ကုန်ဆုံး)</span></label>
                                     <input type="date" class="form-control mt-1" name="investmentEndDate" required
-                                        id="investmentEndDate" onchange="calculateInvPeriod()" readonly
+                                        id="investmentEndDate" oninput="calculateInvPeriod()" readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
                                         value="{{ $amend->InvestmentEndDate }}">
                                 </div>
                             </div>
@@ -264,8 +264,8 @@
                                     <fieldset class="form-group">
                                         <label><span class="mm">နှစ်</span><span class="en">Year</span>
                                         </label>
-                                        <input type="number" class="form-control mt-2" name="invYear"
-                                            onchange="calculateInvLastDate()" id="invYear"
+                                        <input min="0" type="number" class="form-control mt-2" name="invYear"
+                                            oninput="calculateInvLastDate()" id="invYear"
                                             value="{{ $amend->InvYear }}">
                                     </fieldset>
                                 </div>
@@ -273,8 +273,8 @@
                                     <fieldset class="form-group">
                                         <label><span class="mm">လ</span><span class="en">Month</span>
                                         </label>
-                                        <input type="number" class="form-control mt-2" name="invMonth"
-                                            onchange="calculateInvLastDate()" id="invMonth"
+                                        <input type="number" min="0" class="form-control mt-2" name="invMonth"
+                                            oninput="calculateInvLastDate()" id="invMonth"
                                             value="{{ $amend->InvMonth }}">
                                     </fieldset>
                                 </div>
@@ -282,8 +282,8 @@
                                     <fieldset class="form-group">
                                         <label><span class="mm">ရက်</span><span class="en">Day</span>
                                         </label>
-                                        <input type="number" class="form-control mt-2" name="invDay"
-                                            onchange="calculateInvLastDate()" id="invDay"
+                                        <input type="number" min="0" class="form-control mt-2" name="invDay"
+                                            oninput="calculateInvLastDate()" id="invDay"
                                             value="{{ $amend->InvDay }}">
                                     </fieldset>
                                 </div>
@@ -339,16 +339,16 @@
     @if ($increaseInvPeriod)
         <script type="text/javascript">
             function calculateInvLastDate() {
-                var year = parseInt(document.getElementById('invYear').value);
-                var month = parseInt(document.getElementById('invMonth').value);
-                var day = parseInt(document.getElementById('invDay').value);
-                var noOfmonths = (year * 12) + month;
-                dt = new Date(document.getElementById('investmentStartDate').value);
-                dt.setMonth(dt.getMonth() + noOfmonths);
-                dt.setDate(dt.getDate() + day);
-                dt.setDate(dt.getDate() - 1)
-                $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
-            }
+                    var year = parseInt(document.getElementById('invYear').value);
+                    var month = parseInt(document.getElementById('invMonth').value);
+                    var day = parseInt(document.getElementById('invDay').value);
+                    var noOfmonths = (year * 12) + month;
+                    dt = new Date(document.getElementById('investmentStartDate').value);
+                    dt.setMonth(dt.getMonth() + noOfmonths);
+                    dt.setDate(dt.getDate() + day);
+                    dt.setDate(dt.getDate() - 1)
+                    $('#investmentEndDate').val(dt.toISOString().split('T')[0]);
+                }
         </script>
     @endif
 
