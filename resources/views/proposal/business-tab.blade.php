@@ -6,7 +6,7 @@
 
             <div class="col-12 mt-3">
                 <fieldset class="form-group">
-                    <label class="required"><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား <span style="color:red">*</span> </span><span class="en">Type of
+                    <label class="required"><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား </span><span class="en">Type of
                             Business</span></label> <br>
                     <select name="comBusinessType" class="form-select search"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
