@@ -95,22 +95,22 @@
                     <table class="table table-bordered table-responsive text-center" id="TableHeader">
                         <thead>
                             <tr>
-                                <th></th>
-                                <th>ယခု</th>
+                                <th>အကြောင်းအရာ</th>
+                                <th>ယခင်</th>
                                 <th>ပြင်ဆင်ချက်</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>တည်ဆောက်ရေးကာလ</td>
-                                <td>{{ $constructionPeriodHistory->construction_date_from }} -
-                                    {{ $constructionPeriodHistory->construction_date_to }}</td>
-                                <td>{{ $constructionPeriod->construction_date_from }} -
-                                    {{ $constructionPeriod->construction_date_to }}</td>
+                                <td>( {{ formatDateMM($constructionPeriodHistory->construction_date_from) }} )  မှ  ( {{ formatDateMM($constructionPeriodHistory->construction_date_to) }} ) အထိ</td>
+                                <td>( {{ formatDateMM($constructionPeriod->construction_date_from) }} )  မှ  ( {{ formatDateMM($constructionPeriod->construction_date_to) }} ) အထိ</td>
                             </tr>
                             <tr>
                                 <td>တည်ဆောက်ရေးကာလသက်တမ်း</td>
-                                @if ($constructionPeriodHistory->ConstructionYear != null &&
+                                <td>{{formatPeriodMM($constructionPeriodHistory->ConstructionYear,$constructionPeriodHistory->ConstructionMonth, $constructionPeriodHistory->ConstructionDay)}}</td>
+                                <td>{{formatPeriodMM($constructionPeriod->ConstructionYear,$constructionPeriod->ConstructionMonth, $constructionPeriod->ConstructionDay)}}</td>
+                                {{-- @if ($constructionPeriodHistory->ConstructionYear != null &&
                                     $constructionPeriodHistory->ConstructionMonth != null &&
                                     $constructionPeriodHistory->ConstructionDay != null)
                                     <td>{{ $constructionPeriodHistory->ConstructionYear }}နှစ်
@@ -169,7 +169,7 @@
                                     $constructionPeriod->ConstructionMonth != null &&
                                     $constructionPeriod->ConstructionDay == null)
                                     <td>{{ $constructionPeriod->ConstructionMonth }}လ </td>
-                                @endif
+                                @endif --}}
 
                             </tr>
                         </tbody>
@@ -183,7 +183,7 @@
                     </div>
                 </div>
                 <div class="mx-2">
-                    <h4>Attachments</h4>
+                    <h4>ဖိုင်တွဲများ</h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
@@ -655,7 +655,7 @@
                                                         <input type="checkbox" name="attach{{ $attach->id }}"
                                                             class="mr-4" id="des{{ $attach->id }}">
                                                         <label
-                                                            for="des{{ $attach->id }}">{{ $attach->attach_description->name }}</label>
+                                                            for="des{{ $attach->id }}">{{ $attach->attach_description->nameMM }}</label>
                                                     </p>
                                                 </div>
                                                 <div class="col-2">
