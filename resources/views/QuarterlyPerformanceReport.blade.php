@@ -327,7 +327,7 @@
                         <div class="row mt-3" style="display:none;" id="ConstructionCommencedDate">
                             <div class="col-md-3">
                                 <label for="">
-                                    <span class="mm">စတင်တည်ဆောက်မည့်ရက်</span>
+                                    <span class="mm">စတင်တည်ဆောက်သည့်ရက်</span>
                                     <span class="en">Construction commenced date</span>
                                 </label>
                             </div>
