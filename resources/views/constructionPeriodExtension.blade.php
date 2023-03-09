@@ -97,7 +97,9 @@
                                                 <span class="en">Another Extension</span>
                                             </td>
                                         @endif
-                                        <td><span class="en">from</span> {{ $result->construction_date_from }} <span class="mm">မှ</span> <span class="en">to</span>  {{ $result->construction_date_to }} <span class="mm">ထိ</span>
+                                        <td>
+                                            <span class="en">From {{ formatDateEN($result->construction_date_from) }} To {{ formatDateEN($result->construction_date_to) }}</span>
+                                            <span class="mm">{{ formatDateMM($result->construction_date_from) }} မှ {{ formatDateMM($result->construction_date_to) }} ထိ </span>
                                         </td>
                                         <td>
                                             <span class="mm">{{formatPeriodMM($result->ConstructionYear,$result->ConstructionMonth,$result->ConstructionDay)}}</span>
