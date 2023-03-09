@@ -225,8 +225,6 @@
             </div>
             <a href="{{ route('printReinvestProfit', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
-        </div>
-        <div class=" d-flex justify-content-start mt-3">
             <a href="{{ URL::previous() }}" class="btn btn-outline-dark">Back</a>
         </div>
         <br><br><br>
