@@ -228,6 +228,7 @@
             </div>
             <a href="{{ route('labourIncrease.print', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
+            <a href="{{ url()->previous() }}" class="ms-3 btn btn-outline-danger">Cancel</a>
         </div>
     </div>
 
