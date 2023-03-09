@@ -225,6 +225,14 @@ class HomeController extends Controller
         $attaches = AmendAttachment::where('applicationHead_id',$id)->get();
         return view('inspection.constructionPeriodRenewShow', compact('application_head','constructionPeriodHistory','constructionPeriod','attaches'));
     }
+
+    public function constructionPeriodRenewApprove($id){
+        $application_head = ApplicationHead::find($id);
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $micInfo = MICInformation::first();
+        $constructionPeriod = ConstructionPeriodRenew::where('applicationHead_id', $id)->first();
+        return view('inspection.constructionPeriodRenewReplyLetter',compact('application_head','constructionPeriod','micInfo','profile'));
+    }
     // labour detail show (inprocess)
     public function labourShow($id)
     {

@@ -205,6 +205,7 @@
             <div>
                 <a href="{{ route('printConstructionPeriodRenew', $application_head->id) }}" class="btn btn-primary my-5"
                     style="margin-left:60px;" target="blank">Print</a>
+                <a class=" btn btn-outline-danger " href="{{ url()->previous() }}">Cancel</a>
             </div>
         </div>
     </div>
