@@ -89,10 +89,8 @@
                     <div class="col-md-10">
                         <span style="line-height:200%;">
                             <strong>
-                                <span class="mm">{{ $application_head->profile->CompanyName }} မှ
-                                    {{ $application_head->subject }}</span>
-                                <span class="en">{{ $application_head->profile->CompanyName }}'s
-                                    application for permission to change company name</span>
+                                {{ $application_head->profile->CompanyName }} မှ
+                                    {{ $application_head->subject }}
                             </strong>
                         </span>
                     </div>
