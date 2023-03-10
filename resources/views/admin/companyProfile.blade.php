@@ -3035,7 +3035,8 @@
                                                 <th>အကြောင်းအရာ</th>
                                                 <th><span class="en">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span><span
                                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
-
+                                                <th><span class="en">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span>
+                                                    <span class="mm">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span></th>
                                                 <!-- First Year Start -->
                                                 <th><span class="en">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span>
@@ -3237,6 +3238,7 @@
                                                     <td>{{ $loop->index + 1 }}</td>
                                                     <td>{{ $service_foreigner->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $service_foreigner->Description }}</td>
+                                                    <td>{{ $service_foreigner->Description .' / '}}{{ $service_foreigner->hscode->code ?? '-'}}</td>
 
                                                     @foreach ($yearlyProducts as $yearlyProduct)
                                                         @if ($yearlyProduct->product_id == $service_foreigner->id)
@@ -3270,7 +3272,8 @@
                                             <th>#</th>
                                             <th><span class="en">Service Type</span><span
                                                     class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
-
+                                            <th><span class="en">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span><span
+                                                    class="mm">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span></th>
                                             <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
                                             </th>
 
@@ -3294,6 +3297,7 @@
                                             <tr>
                                                 <td>{{ $loop->index + 1 }}</td>
                                                 <td>{{ $item->desc }}</td>
+                                                <td>{{ $item->desc.' / ' }}{{ $item->hs_code->code }}</td>
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
@@ -3337,7 +3341,8 @@
                                                 <th>အကြောင်းအရာ</th>
                                                 <th><span class="en">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span><span
                                                         class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span></th>
-
+                                                <th><span class="en">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span><span
+                                                    class="mm">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span></th>
                                                 <!-- First Year Start -->
                                                 <th><span class="en">Unit</span><span
                                                         class="mm">ရေတွက်ပုံ</span>
@@ -3539,6 +3544,7 @@
                                                     <td>{{ $loop->index + 1 }}</td>
                                                     <td>{{ $service_localer->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $service_localer->Description }}</td>
+                                                    <td>{{ $service_localer->Description.' / ' }}{{ $service_localer->hscode->code ?? '-' }}</td>
 
                                                     @foreach ($yearlyProducts as $yearlyProduct)
                                                         @if ($yearlyProduct->product_id == $service_localer->id)
@@ -3573,7 +3579,8 @@
                                             <th>#</th>
                                             <th><span class="en">Service Type</span><span
                                                     class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
-
+                                            <th><span class="en">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span><span
+                                                    class="mm">ဝန်ဆောင်မှုအမည်/HS ကုတ်နံပါတ်</span></th>
                                             <th><span class="en">အရေအတွက်</span><span class="mm">အရေအတွက်</span>
                                             </th>
 
@@ -3597,6 +3604,7 @@
                                             <tr>
                                                 <td>{{ $loop->index + 1 }}</td>
                                                 <td>{{ $item->desc }}</td>
+                                                <td>{{ $item->desc.' / ' }}{{ $item->hs_code->code }}</td>
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>

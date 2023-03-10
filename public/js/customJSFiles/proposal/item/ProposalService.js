@@ -186,12 +186,26 @@ $(document).ready(function () {
                         service_currency_inputs[i].value = "MMK";
                     }
                 }
-
                 $(".modal-body #product_id").val(res.product.id);
                 $(".Service_Description").val(res.product.Description);
                 $("#serviceinfoselect").val(res.product.type);
                 $(".Remark").val(res.product.Remark);
-
+                // Remove selected value
+                for (let child of document.querySelector(".service_proposalHsCode_id")
+                    .children) {
+                    child.removeAttribute("selected");
+                }
+                // Set selected value
+                $(".service_proposalHsCode_id > option").each(function () {
+                    if (this.value == res.product.proposalHsCode_id) {
+                        document
+                            .getElementById(`Scode${this.value}`)
+                            .setAttribute("selected", "");
+                        console.log(
+                            document.getElementById(`Scode${this.value}`)
+                        );
+                    }
+                });
                 for (let i = 1; i <= 10; i++) {
                     $(`.s-${i}-qty`).val(res.yearly_products[i - 1].quantity);
                     $(`.s-${i}-unit`).val(res.yearly_products[i - 1].unit);
@@ -352,6 +366,7 @@ $(document).ready(function () {
                             }else{
                                 row += `<td>-</td>`;
                             }
+                            row += `<td>${val.Description}</td>`;
                             row += `<td>${val.Description}<br>${code}</td>`;
 
                     $.each(res.yearly_products, function (ykey, yval) {

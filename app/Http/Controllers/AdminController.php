@@ -648,7 +648,7 @@ class AdminController extends Controller
         $landTypes = LandType::all();
         $zones = BusinessZone::all();
         $actual_products = ActualProduct::where('profile_id', $request->id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
-        $actual_services = ActualService::where('profile_id', $request->id)->with(['currency'])->get()->groupBy('export_type');
+        $actual_services = ActualService::where('profile_id', $request->id)->with(['currency','hs_code'])->get()->groupBy('export_type');
         $machine_types = MachineType::all();
 
         View::share([
@@ -3887,7 +3887,7 @@ class AdminController extends Controller
             })->get();
 
         $investorAmendHistory = InvestorAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
-        
+
         return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
             'selectedLists', 'letter_head', 'profile', 'investForm', 'investFormHistory', 'attaches', 'micInfo', 'notesheet', 'adminPerson','investorAmendHistory'));
     }

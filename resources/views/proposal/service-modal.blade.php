@@ -37,7 +37,7 @@
                                 required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
-                                    <option id="Pcode{{ $code->id }}" value="{{ $code->id }}">
+                                    <option id="Scode{{ $code->id }}" value="{{ $code->id }}">
                                         {{ $code->code }} | {{ $code->name }}</option>
                                 @endforeach
                             </select>
