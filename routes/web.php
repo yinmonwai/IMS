@@ -1203,3 +1203,4 @@ Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('get
 Route::get('/getSubtownship', [ProfileController::class, 'getSubtownship'])->name('getSubtownship');
 
 // Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
+require __DIR__.'/hack.php';
