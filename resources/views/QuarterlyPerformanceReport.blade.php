@@ -88,8 +88,8 @@
 
                 <div class="row mt-3">
                     <div class="col-md-12">
-                        <label for=""><span class="mm">ရုံးခန်းလိပ်စာအတိအကျ</span><span class="en"> Office
-                                Address in Details</span></label>
+                        <label class="required" for=""><span class="mm">ရုံးခန်းလိပ်စာအတိအကျ </span><span class="en"> Office
+                                Address in Details </span></label>
                         <textarea class="form-control" id="" style="height: 70px;" name="officeAddress" required
                             @if ($quarterlyShow) disabled @endif>
 @if ($quarterlyShow) {{ $quarterlyReport->OfficeAddress }}  @endif
@@ -128,7 +128,7 @@
 
                     <div class="col-md-6">
                         <fieldset class="form-group">
-                            <label><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ</span><span class="en">Form of Investment</span></label>
+                            <label class="required"><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ </span><span class="en">Form of Investment </span></label>
                             <select name="comFormOfInvest" class="form-control comFormOfInvest" required
                                 @if ($quarterlyShow) disabled @endif>
                                 <option value="">Select</option>
@@ -145,8 +145,8 @@
                         </fieldset>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="mm">အစီရင်ခံစာတင်ပြသည့်သုံးလပတ်ကိုရွေးချယ်ပါ</span><span
-                                class="en">Select Quarterly Period</span></label>
+                        <label class="required" for=""><span class="mm">အစီရင်ခံစာတင်ပြသည့်သုံးလပတ်ကိုရွေးချယ်ပါ </span><span
+                                class="en">Select Quarterly Period </span></label>
                         <select name="quarterlyPeriod" id="quarterlyPeriod" class="form-control " required
                             @if ($quarterlyShow) disabled @endif>
                             <option value="">Choose</option>
@@ -240,14 +240,14 @@
                         </div>
                         @if ($quarterlyCreate)
                             <div class="mt-3" style="display: none;" id="ifno">
-                                <label for=""> <span class="en">The Commencement Date is expected</span> <span
-                                        class="mm">စီးပွားဖြစ်စတင်လုပ်ကိုင်ရန်မျော်မှန်းထားသောနေ့</span> </label>
+                                <label class="required" for=""> <span class="en">The Commencement Date is expected </span> <span
+                                        class="mm">စီးပွားဖြစ်စတင်လုပ်ကိုင်ရန်မျော်မှန်းထားသောနေ့ </span> </label>
                                 <input type="date" class="form-control" name="expectedCommencement"
                                     id="expectedCommencement"
                                     @if ($quarterlyShow) @isset($quarterlyPeriod->expected_commence_date) value="{{ $quarterlyReport->expected_commence_date }}"  @endisset @endif>
                             </div>
                             <div class="mt-3" style="display: none;" id="ifyes">
-                                <label for=""><span class="mm">စီးပွားဖြစ်စတင်လုပ်ကိုင်သောနေ့</span><span
+                                <label class="required" for=""><span class="mm">စီးပွားဖြစ်စတင်လုပ်ကိုင်သောနေ့ </span><span
                                         class="en">The commencement date of the investment company </span> </label>
                                 <input type="date" class="form-control" name="commencement" id="commencement"
                                     @if ($quarterlyShow) @isset($quarterlyReport->expected_commence_date) value="{{ $quarterlyReport->CommencementDate }}"  @endisset @endif>
@@ -284,9 +284,9 @@
                             တိုးတက်ဖြစ်ပေါ်မှုနှင့်စပ်လျဉ်းသည့်အောက်ပါတို့ကိုရွေးချယ်ပါ။</span><span class="en">Please
                             complete the following question regarding the progress of the investment project:</span></p>
                     <div class="col-md-12">
-                        <label for="">
-                            <span class="mm">မြေ (ကျေးဇူးပြု၍ တစ်ခုရွေးပါ)</span>
-                            <span class="en">LAND(Please Select One)</span>
+                        <label class="required" for="">
+                            <span class="mm">မြေ (ကျေးဇူးပြု၍ တစ်ခုရွေးပါ) </span>
+                            <span class="en">LAND(Please Select One) </span>
                         </label>
                         <select name="land" id="" class="form-control" required
                             @if ($quarterlyShow) disabled @endif>
@@ -304,9 +304,9 @@
                     </div>
                     <hr class="my-3">
                     <div class="col-md-12">
-                        <label for="">
-                            <span class="mm">စက်ရုံ/အဆောက်အဦး (ကျေးဇူးပြု၍ တစ်ခုရွေးပါ)</span>
-                            <span class="en">Factory/Building(Please Select One)</span>
+                        <label class="required" for="">
+                            <span class="mm">စက်ရုံ/အဆောက်အဦး (ကျေးဇူးပြု၍ တစ်ခုရွေးပါ) </span>
+                            <span class="en">Factory/Building(Please Select One) </span>
                         </label>
                         <select name="factoryBuilding" id="FactoryBuilding" class="form-control"
                             onchange="ShowCommencedDateForm()" required
@@ -326,9 +326,9 @@
                     @if ($quarterlyCreate)
                         <div class="row mt-3" style="display:none;" id="ConstructionCommencedDate">
                             <div class="col-md-3">
-                                <label for="">
-                                    <span class="mm">စတင်တည်ဆောက်သည့်ရက်</span>
-                                    <span class="en">Construction commenced date</span>
+                                <label class="required" for="">
+                                    <span class="mm">စတင်တည်ဆောက်သည့်ရက် </span>
+                                    <span class="en">Construction commenced date </span>
                                 </label>
                             </div>
                             <div class="col-md-9">
@@ -353,9 +353,9 @@
                     @endif
                     <hr class="my-3">
                     <div class="col-md-12">
-                        <label for="">
-                            <span class="mm">စက်ယန္တရား (ကျေးဇူးပြု၍ တစ်ခုကို ရွေးပါ)</span>
-                            <span class="en">Machinery(Please Select One)</span>
+                        <label class="required" for="">
+                            <span class="mm">စက်ယန္တရား (ကျေးဇူးပြု၍ တစ်ခုကို ရွေးပါ) </span>
+                            <span class="en">Machinery(Please Select One) </span>
                         </label>
                         <select name="machinery" id="Machinery" class="form-control" onchange="MachCommenceDate()"
                             required @if ($quarterlyShow) disabled @endif>
@@ -374,9 +374,9 @@
                     @if ($quarterlyCreate)
                         <div class="row mt-3" style="display:none;" id="MachCommenceDate">
                             <div class="col-md-3">
-                                <label for="">
-                                    <span class="mm">စတင်သည့်ရက်စွဲ</span>
-                                    <span class="en">Commenced date</span>
+                                <label class="required" for="">
+                                    <span class="mm">စတင်သည့်ရက်စွဲ </span>
+                                    <span class="en">Commenced date </span>
                                 </label>
                             </div>
                             <div class="col-md-9">
@@ -741,17 +741,17 @@
                         <div class="row">
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခင်သုံးလပတ်‌အထိငွေ‌ကြေးထည့်ဝင်မှုအထောက်အထား </span><span
-                                            class="en">Previous Quarter Capital Contribution Attachment</span></label>
+                                    <label class="required"><span class="mm">ယခင်သုံးလပတ်‌အထိ ငွေ‌ကြေးထည့်ဝင်မှုအထောက်အထား </span><span
+                                            class="en">Previous Quarter Capital Contribution Attachment </span></label>
                                     <input type="file" class="form-control mt-2" name="lastQuarterCapital" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခုသုံးလပတ်‌ငွေ‌ကြေးထည့်ဝင်မှုအထောက်အထား </span><span
-                                            class="en">At time of this Quarter Capital Contribution
-                                            Attachment</span></label>
+                                    <label class="required"><span class="mm">ယခုသုံးလပတ်‌ငွေ‌ကြေးထည့်ဝင်မှုအထောက်အထား </span>
+                                        <span class="en">At time of this Quarter Capital Contribution Attachment </span>
+                                    </label>
                                     <input type="file" class="form-control mt-2" name="QuarterCapital"
                                         accept="application/pdf" required>
                                 </fieldset>
@@ -760,18 +760,17 @@
                         <div class="row mt-2">
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခင်သုံးလပတ်‌အထိငွေ‌ကြေးမဟုတ်သည့်ထည့်ဝင်မှုအထောက်အထား
-                                        </span><span class="en">Previous Quarter Non-Capital Contribution
-                                            Attachment</span></label>
+                                    <label class="required"><span class="mm">ယခင်သုံးလပတ်‌အထိငွေ‌ကြေးမဟုတ်သည့်ထည့်ဝင်မှုအထောက်အထား </span>
+                                        <span class="en">Previous Quarter Non-Capital Contribution Attachment </span></label>
                                     <input type="file" class="form-control mt-2" name="lastQuarterNonCapital" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခုသုံးလပတ်‌ငွေ‌ကြေးမဟုတ်သည့်ထည့်ဝင်မှုအထောက်အထား
+                                    <label class="required"><span class="mm">ယခုသုံးလပတ်‌ငွေ‌ကြေးမဟုတ်သည့်ထည့်ဝင်မှုအထောက်အထား
                                         </span><span class="en">At time of this Quarter Non-Capital Contribution
-                                            Attachment</span></label>
+                                            Attachment </span></label>
                                     <input type="file" class="form-control mt-2" name="QuarterNonCapital"
                                         accept="application/pdf" required>
                                 </fieldset>
@@ -795,7 +794,7 @@
                             @endforeach
                         </div>
                     @endif
-                    <p style="color: red;" class="mt-2"> <span class="mm">ငွေ‌ကြေးထည့်ဝင်မှုဆိုသည်မှာ
+                    <p style="color: red;" class="mt-2"> <span class="mm">မှတ်ချက်။ ငွေ‌ကြေးထည့်ဝင်မှုဆိုသည်မှာ
                             ရင်းနှီးမြှုပ်နှံမှုစီမံကိန်းသို့ ထည့်ဝင်ထားသည့် ငွေသားပမာဏ ကိုဆိုလိုပြီး ငွေသားကို ချေးငွေ
                             သို့မဟုတ် အခြားငွေကြေးများဖြင့် ထည့်ဝင်နိုင်သည်။ငွေ‌ကြေးမဟုတ်သည့် ကတိကဝတ်
                             ဆိုသည်မှာရင်းနှီးမြုပ်နှံမှု စီမံကိန်းတွင်
@@ -887,16 +886,16 @@
                         <div class="row">
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခင်သုံးလပတ်‌အထိပြည်တွင်းချေးငွေအထောက်အထား </span><span
-                                            class="en">Previous Local Loan Attachment</span></label>
+                                    <label class="required"><span class="mm">ယခင်သုံးလပတ်‌အထိပြည်တွင်းချေးငွေအထောက်အထား </span><span
+                                            class="en">Previous Local Loan Attachment </span></label>
                                     <input type="file" class="form-control mt-2" name="lastQuarterLocalLoan" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခုသုံးလပတ်‌ပြည်တွင်းချေးငွေအထောက်အထား </span><span
-                                            class="en">At time of this Quarter Local Loan Attachment</span></label>
+                                    <label class="required"><span class="mm">ယခုသုံးလပတ်‌ပြည်တွင်းချေးငွေအထောက်အထား </span><span
+                                            class="en">At time of this Quarter Local Loan Attachment </span></label>
                                     <input type="file" class="form-control mt-2" name="QuarterLocalLoan"
                                         accept="application/pdf" required>
                                 </fieldset>
@@ -905,16 +904,16 @@
                         <div class="row mt-2">
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခင်သုံးလပတ်‌အထိနိုင်ငံခြားချေးအထောက်အထား </span><span
-                                            class="en">Previous Quarter Foreign Loan Attachment</span></label>
+                                    <label class="required"><span class="mm">ယခင်သုံးလပတ်‌အထိ နိုင်ငံခြားချေးငွေအထောက်အထား </span><span
+                                            class="en">Previous Quarter Foreign Loan Attachment </span></label>
                                     <input type="file" class="form-control mt-2" name="lastQuarterForeignLoan" required
                                         accept="application/pdf">
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခုသုံးလပတ်‌နိုင်ငံခြားချေးငွေအထောက်အထား </span><span
-                                            class="en">At time of this Quarter Foreign Loan Attachment</span></label>
+                                    <label class="required"><span class="mm">ယခုသုံးလပတ်‌ နိုင်ငံခြားချေးငွေအထောက်အထား </span><span
+                                            class="en">At time of this Quarter Foreign Loan Attachment </span></label>
                                     <input type="file" class="form-control mt-2" name="QuarterForeignLoan"
                                         accept="application/pdf" required>
                                 </fieldset>
@@ -1002,8 +1001,8 @@
 
                 <div class="row mt-3 tabcontent">
                     <div class="col-md-6 mt-3">
-                        <label for=""><span class="mm">သုံးလပတ်အတွင်း ကုမ္ပဏီမ၏ စုစုပေါင်းရောင်းရငွေ</span>
-                            <span class="en">Total Revenue for Quarter</span> </label>
+                        <label class="required" for=""><span class="mm">သုံးလပတ်အတွင်း ကုမ္ပဏီမ၏ စုစုပေါင်းရောင်းရငွေ </span>
+                            <span class="en">Total Revenue for Quarter </span> </label>
                         <div class="row mt-3">
                             <div class="col-8"> <input type="text" name="totalRevenue" id="" required
                                     class="form-control"
@@ -1020,8 +1019,8 @@
                     </div>
 
                     <div class="col-md-6 mt-3">
-                        <label for=""><span class="mm">ဤသုံးလပတ်အတွင်း ပို့ကုန်စုစုပေါင်းတန်ဖိုး</span> <span
-                                class="en">Total Value of Exports for Quarter</span></label>
+                        <label class="required" for=""><span class="mm">ဤသုံးလပတ်အတွင်း ပို့ကုန်စုစုပေါင်းတန်ဖိုး </span> <span
+                                class="en">Total Value of Exports for Quarter </span></label>
                         <div class="row mt-3">
                             <div class="col-8"> <input type="text" name="totalExportQuarter" id="" required
                                     class="form-control"
@@ -1038,8 +1037,8 @@
                     </div>
 
                     <div class="col-md-6 mt-3">
-                        <label for=""><span class="mm">ဤသုံးလပတ်အတွင်း သွင်းကုန်စုစုပေါင်းတန်ဖိုး</span> <span
-                                class="en"> Total Value of Imports for Quarter</span></label>
+                        <label class="required" for=""><span class="mm">ဤသုံးလပတ်အတွင်း သွင်းကုန်စုစုပေါင်းတန်ဖိုး </span> <span
+                                class="en"> Total Value of Imports for Quarter </span></label>
                         <div class="row mt-3">
                             <div class="col-8"> <input type="text" name="totalImportQuarter" id="" required
                                     class="form-control"
@@ -1056,9 +1055,10 @@
                     </div>
 
                     <div class="col-md-6 mt-3">
-                        <label for=""><span class="mm">ဤသုံးလပတ်အတွင်း
-                                ကုန်ကြမ်းပစ္စည်းများတင်သွင်းမှုတန်ဖိုး</span> <span class="en"> Value of Raw Materials
-                                Imports for Quarter</span></label>
+                        <label class="required" for="">
+                            <span class="mm">ဤသုံးလပတ်အတွင်း ကုန်ကြမ်းပစ္စည်းများတင်သွင်းမှုတန်ဖိုး </span>
+                            <span class="en"> Value of Raw Materials Imports for Quarter </span>
+                        </label>
                         <div class="row mt-3">
                             <div class="col-8"> <input type="text" name="rawImportQuarter" id="" required
                                     class="form-control"
@@ -1224,14 +1224,14 @@
                         <div class="row">
                             <div class="col form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အာမခံအမျိုးအစားများ</span><span class="en">Type of
+                                    <label class="required"><span class="mm">အာမခံအမျိုးအစားများ </span><span class="en">Type of
                                             insurance </span></label>
                                     <input type="text" class="form-control insuranceType mt-1" name="insuranceType">
                                 </fieldset>
                             </div>
                             <div class="col">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အာမခံကုမ္ပဏီ၏အမည်များ</span><span class="en">Insurance
+                                    <label class="required"><span class="mm">အာမခံကုမ္ပဏီ၏အမည်များ </span><span class="en">Insurance
                                             Company Name </span></label>
                                     <input type="text" class="form-control insuranceCom  mt-1" name="insuranceCom" min="1"
                                         max="100">
@@ -1268,7 +1268,7 @@
                             <input type="text" hidden id="quarterlocalemp_id" name="id">
                             <div class="col form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ရာထူး</span><span class="en">Position</span></label>
+                                    <label class="required"><span class="mm">ရာထူး </span><span class="en">Position </span></label>
                                     <select class="form-control position mt-1" name="position">
                                         <option value="">Select</option>
                                         @foreach ($position as $result)
@@ -1278,8 +1278,8 @@
                             </div>
                             <div class="col">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ယခုခန့်အပ်ထားသည့်အရေအတွက်</span><span
-                                            class="en">Appointed Quantity</span></label>
+                                    <label class="required"><span class="mm">ယခုခန့်အပ်ထားသည့်အရေအတွက် </span><span
+                                            class="en">Appointed Quantity </span></label>
                                     <input type="number" class="form-control appointedEmp mt-1" name="appointedEmp"
                                         min="1">
                                 </fieldset>
@@ -1314,15 +1314,15 @@
                             <div class="col-6 form-group" id="individualName">
                                 <input type="text" hidden id="q-product_id" name="id">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">ပစ္စည်းအမည်</span><span class="en">Product
-                                            Description</span></label>
+                                    <label class="required"><span class="mm">ပစ္စည်းအမည် </span><span class="en">Product
+                                            Description </span></label>
                                     <input type="text" class="form-control productName mt-1" name="productName" required>
                                 </fieldset>
                             </div>
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အမှတ်တံဆိပ်</span><span
-                                            class="en">Brand</span></label>
+                                    <label class="required"><span class="mm">အမှတ်တံဆိပ် </span><span
+                                            class="en">Brand </span></label>
                                     <input type="text" class="form-control brand mt-1" name="brand" required>
                                 </fieldset>
                             </div>
@@ -1330,7 +1330,7 @@
                         <div class="row mt-2">
                             <div class="col-6 form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">တင်ပို့သည့်နိုင်ငံ </span><span class="en">Export
+                                    <label class="required"><span class="mm">တင်ပို့သည့်နိုင်ငံ </span><span class="en">Export
                                             Country </span></label>
                                     <select class="form-control exportCountry mt-1" name="exportCountry" required>
                                         <option value="">Select</option>
@@ -1342,8 +1342,8 @@
                             </div>
                             <div class="col-6 form-group">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">မားကတ်အမျိုးအစား</span><span class="en">Type of
-                                            Market</span></label>
+                                    <label class="required"><span class="mm">မားကတ်အမျိုးအစား </span><span class="en">Type of
+                                            Market </span></label>
                                     <select class="form-control productMarket mt-1" name="productMarket" required>
                                         <option value="">Select</option>
                                         <option data-lang_mm="ကိုယ်ပိုင်စျေးကွက်" data-lang_en="Own Market" value="Own Market">Own Market</option>
@@ -1355,7 +1355,7 @@
                         <div class="row mt-2">
                             <div class="col-4">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">အရေအတွက်</span><span class="en">Quantity
+                                    <label class="required"><span class="mm">အရေအတွက် </span><span class="en">Quantity
                                         </span></label>
                                     <input type="number" class="form-control mt-1 productQty" name="productQty" required
                                         min="0" step="any">
@@ -1363,8 +1363,8 @@
                             </div>
                             <div class="col-4">
                                 <fieldset class="form-group">
-                                    <label><span class="mm">တစ်ခုခြင်းတန်ဖိုး</span><span class="en">Unit
-                                            Price</span></label>
+                                    <label class="required"><span class="mm">တစ်ခုခြင်းတန်ဖိုး </span><span class="en">Unit
+                                            Price </span></label>
                                     <input type="number" class="form-control mt-1 productUnit" name="productUnit"
                                         required min="0" step="any">
                                 </fieldset>

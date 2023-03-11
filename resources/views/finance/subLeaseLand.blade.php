@@ -76,8 +76,8 @@
             <form action="{{ route('submitSubLeaseLand') }}" method="post" enctype="multipart/formdata">
                 @csrf
                 <div class="tabcontent my-2">
-                    <p class="text-danger"><span class="en">Please choose sub-lease land address.</span><span
-                            class="mm">တစ်ဆင့်ပြန်လည်ငှားရမ်းမည့် မြေကွက်အား ရွေးချယ်ပါ။</span></p>
+                    <p class="text-danger required"><span class="en">Please choose sub-lease land address. </span><span
+                            class="mm">တစ်ဆင့်ပြန်လည်ငှားရမ်းမည့် မြေကွက်အား ရွေးချယ်ပါ။ </span></p>
                     <select class="form-control form-select" name="land" id="land_id">
                         <option value="">Select</option>
                         @foreach ($lands as $val)
@@ -90,13 +90,13 @@
                             buildings</span><span class="mm">တစ်ဆင့်ငှားရမ်းထားသည့် ရင်းနှီးမြုပ်နှံသူအမည်</span></p>
                     <div class="row my-2">
                         <div class="col-md-6">
-                            <label for=""><span class="en">Name</span><span class="mm">အမည်</span></label>
+                            <label class="required" for=""><span class="en">Name </span><span class="mm">အမည် </span></label>
                             <input type="text" class="form-control mt-1" name="name" required
                                 value="{{ $subLeaseLandDetail ? $subLand->name : '' }}">
                         </div>
                         <div class="col-md-6">
-                            <label for=""><span class="en">Father’s Name </span><span
-                                    class="mm">အဖအမည်</span></label>
+                            <label class="required" for=""><span class="en">Father’s Name </span><span
+                                    class="mm">အဖအမည် </span></label>
                             <input type="text" class="form-control mt-1" name="fatherName" required
                                 value="{{ $subLeaseLandDetail ? $subLand->fatherName : '' }}">
                         </div>
@@ -104,8 +104,8 @@
 
                     <div class="row my-2">
                         <div class="col-md-6">
-                            <label for=""><span class="en">Citizenship</span><span
-                                    class="mm">နိုင်ငံသား</span></label>
+                            <label class="required" for=""><span class="en">Citizenship </span><span
+                                    class="mm">နိုင်ငံသား </span></label>
                             @if ($subLeaseLandDetail)
                                 <select class="form-select" disabled>
                                     @foreach ($nationality as $val)
@@ -137,14 +137,14 @@
                             </div>
                         @else
                             <div class="col-md-6 d-none" id="nrc">
-                                <label for=""><span class="en">National Registration Card No</span><span
-                                        class="mm">နိုင်ငံသားစိစစ်ရေးကတ်အမှတ်</span></label>
-                                <input type="text" class="form-control mt-1" name="nrc">
+                                <label class="required" for=""><span class="en">National Registration Card No </span><span
+                                        class="mm">နိုင်ငံသားစိစစ်ရေးကတ်အမှတ် </span></label>
+                                <input type="text" class="form-control nrc mt-1" name="nrc">
                             </div>
                             <div class="col-md-6" id="passport">
-                                <label for=""><span class="en">Passport No</span><span
-                                        class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span> </label>
-                                <input type="text" class="form-control mt-1" name="passport">
+                                <label class="required" for=""><span class="en">Passport No </span><span
+                                        class="mm">နိုင်ငံကူးလက်မှတ်အမှတ် </span> </label>
+                                <input type="text" class="form-control passport mt-1" name="passport">
                             </div>
                         @endif
 
@@ -152,22 +152,22 @@
 
                     <div class="row my-2">
                         <div class="col-md-12">
-                            <label for=""><span class="en">Address</span><span
-                                    class="mm">နေရပ်လိပ်စာ</span></label>
+                            <label class="required" for=""><span class="en">Address </span><span
+                                    class="mm">နေရပ်လိပ်စာ </span></label>
                             <textarea name="address" id="" cols="30" rows="2" class="form-control mt-1" required>{{ $subLeaseLandDetail ? $subLand->address : '' }}</textarea>
                         </div>
                     </div>
 
                     <div class="row my-2">
                         <div class="col-md-6">
-                            <label for=""><span class="en">Phone /Fax</span><span class="mm">တယ်လီဖုန်း /
-                                    ဖက်စ်</span></label>
+                            <label class="required" for=""><span class="en">Phone /Fax </span><span class="mm">တယ်လီဖုန်း /
+                                    ဖက်စ် </span></label>
                             <input type="number" class="form-control mt-1" name="phone" required
                                 value="{{ $subLeaseLandDetail ? $subLand->phone : '' }}">
                         </div>
                         <div class="col-md-6">
-                            <label for=""><span class="en">E-mail Address</span><span
-                                    class="mm">အီးမေးလ်လိပ်စာ</span> </label>
+                            <label class="required" for=""><span class="en">E-mail Address </span><span
+                                    class="mm">အီးမေးလ်လိပ်စာ </span> </label>
                             <input type="email" class="form-control mt-1" name="email" required
                                 value="{{ $subLeaseLandDetail ? $subLand->email : '' }}">
                         </div>
@@ -175,8 +175,8 @@
 
                     <div class="row my-2">
                         <div class="col-md-12">
-                            <label for=""><span class="en">Name of Parent Company</span><span
-                                    class="mm">ပင်မကုမ္ပဏီအမည်</span> </label>
+                            <label class="required" for=""><span class="en">Name of Parent Company </span><span
+                                    class="mm">ပင်မကုမ္ပဏီအမည် </span> </label>
                             <input type="text" class="form-control mt-1" name="parentCompany" required
                                 value="{{ $subLeaseLandDetail ? $subLand->parentCompany : '' }}">
                         </div>
@@ -184,8 +184,8 @@
 
                     <div class="row my-2">
                         <div class="col-md-12">
-                            <label for=""><span class="en">Type of Investment Business</span><span
-                                    class="mm">ရင်းနှီးမြှုပ်နှံမှုဆောင်ရွက်လျက်ရှိသည့်လုပ်ငန်းအမျိုးအစား</span>
+                            <label class="required" for=""><span class="en">Type of Investment Business </span><span
+                                    class="mm">ရင်းနှီးမြှုပ်နှံမှုဆောင်ရွက်လျက်ရှိသည့်လုပ်ငန်းအမျိုးအစား </span>
                             </label>
                             <input type="text" class="form-control mt-1" name="invType" required
                                 value="{{ $subLeaseLandDetail ? $subLand->invType : '' }}">
@@ -194,8 +194,8 @@
 
                     <div class="row my-2">
                         <div class="col-md-12">
-                            <label for=""><span class="en">Address of Parent Company</span><span
-                                    class="mm">ပင်မကုမ္ပဏီ တည်ရှိရာလိပ်စာ</span></label>
+                            <label class="required" for=""><span class="en">Address of Parent Company </span><span
+                                    class="mm">ပင်မကုမ္ပဏီ တည်ရှိရာလိပ်စာ </span></label>
                             <textarea name="parentCompanyAddress" id="" cols="30" rows="2" class="form-control mt-1"
                                 required>{{ $subLeaseLandDetail ? $subLand->parentCompanyAddress : '' }}</textarea>
                         </div>
@@ -270,8 +270,8 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label for=""><span class="en">Size and Number of Building (s)</span><span
-                                    class="mm">အဆောက်အအုံအရွယ်အစား / အရေအတွက်</span> </label>
+                            <label class="required" for=""><span class="en">Size and Number of Building (s) </span><span
+                                    class="mm">အဆောက်အအုံအရွယ်အစား / အရေအတွက် </span> </label>
                             <input type="text" class="form-control mt-1" name="noOfBuilding" id="noOfBuilding"
                                 required value="{{ $subLeaseLandDetail ? $subLand->noOfBuilding : '' }}">
                         </div>
@@ -279,8 +279,8 @@
 
                     <div class="row my-2">
                         <div class="col-md-6">
-                            <label for=""><span class="en"> Value of Building</span><span
-                                    class="mm">အဆောက်အအုံတန်ဖိုး (ခန့်မှန်း)</span> </label>
+                            <label class="required" for=""><span class="en"> Value of Building </span><span
+                                    class="mm">အဆောက်အအုံတန်ဖိုး (ခန့်မှန်း) </span> </label>
                             <input type="number" class="form-control mt-1" name="buildingAmount" id="buildingAmount"
                                 required step="any"
                                 value="{{ $subLeaseLandDetail ? $subLand->buildingAmount : '' }}">
@@ -314,8 +314,8 @@
                 </div>
                 <div class="row my-2">
                     <div class="col-md-12">
-                        <label for=""><span class="en">Land Use Premium – ( LUP )Rate per Acre</span><span
-                                class="mm">မြေအသုံးချမှုပရီမီယံကြေး (Land Use Perminum- LUP)</span></label>
+                        <label class="required" for=""><span class="en">Land Use Premium – ( LUP )Rate per Acre </span><span
+                                class="mm">မြေအသုံးချမှုပရီမီယံကြေး (Land Use Perminum- LUP) </span></label>
                         <input type="number" name="premiumPrice" id="premiumPrice" class="form-control mt-1" required
                             step="any" value="{{ $subLeaseLandDetail ? $subLand->premiumPrice : '' }}">
                     </div>
@@ -334,9 +334,13 @@
             if ($('#nationality').val() == 119) {
                 $('#nrc').removeClass('d-none');
                 $('#passport').addClass('d-none');
+                $('.nrc').attr('required','true');
+                $('.passport').removeAttr('required');
             } else {
                 $('#nrc').addClass('d-none');
                 $('#passport').removeClass('d-none');
+                $('.passport').attr('required','true');
+                $('.nrc').removeAttr('required');
             }
         });
         var searchSubLeaseLand = "{{ route('searchSubLeaseLand') }}";
