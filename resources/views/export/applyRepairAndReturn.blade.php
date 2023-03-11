@@ -216,24 +216,24 @@
                                 </p>
                                 <div class="row mt-3">
                                     <div class="col-md-4 px-4">
-                                        <label for="permitno">
-                                            <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span>
-                                            <span class="en">Letter number (Enter in Burmese)</span>
+                                        <label class="required" for="permitno">
+                                            <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ) </span>
+                                            <span class="en">Letter number (Enter in Burmese) </span>
                                         </label>
                                         <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
                                         <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                                     </div>
                                     <div class="col-md-4 px-4">
-                                        <label for="permitdate">
-                                            <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ</span>
-                                            <span class="en">Date of issuance of letter number</span>
+                                        <label class="required" for="permitdate">
+                                            <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ </span>
+                                            <span class="en">Date of issuance of letter number </span>
                                         </label>
                                         <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                                     </div>
                                     <div class="col-md-4 p-6">
-                                        <label for="permit">
-                                            <span class="mm">MIC အတည်ပြုပေးစာ <span class="text-danger">(*.pdf)</span></span>
-                                            <span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span>
+                                        <label class="required" for="permit">
+                                            <span class="mm">MIC အတည်ပြုပေးစာ <span class="text-danger">(*.pdf) </span></span>
+                                            <span class="en">MIC Approve Letter <span class="text-danger">(*.pdf) </span></span>
                                         </label>
                                         <input required id="permit" type="file" class="form-control mt-1" name="permit[]"
                                             accept=".pdf">
@@ -265,29 +265,29 @@
                                 </p>
                                 <div class="row mt-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="invoiceNo"><span class="en">Invoice No</span><span
-                                                class="mm">ကုန်ပို့လွှာအမှတ်</span></label>
+                                        <label class="required" for="invoiceNo"><span class="en">Invoice No </span><span
+                                                class="mm">ကုန်ပို့လွှာအမှတ် </span></label>
                                         <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]"
                                             required>
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="invoiceDate"><span class="en">Invoice Date</span><span
-                                                class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
+                                        <label class="required" for="invoiceDate"><span class="en">Invoice Date </span><span
+                                                class="mm">ကုန်ပို့လွှာရက်စွဲ </span></label>
                                         <input id="invoiceDate" type="date" class="form-control mt-1"
                                             name="invoiceDate[]" required>
                                     </div>
                                 </div>
                                 <div class="row my-3">
                                     <div class="col-md-6 px-4">
-                                        <label for="amount"><span class="en">Amount</span><span
-                                                class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
+                                        <label class="required" for="amount"><span class="en">Amount </span><span
+                                                class="mm">တင်သွင်းမည့်တန်ဖိုး </span></label>
                                         <input required id="amount" type="number" step="any" min="0"
                                             class="form-control mt-1 invoiceAmt" name="amount[]"
                                             onchange="checkInvoiceAmt()">
                                     </div>
                                     <div class="col-md-6 px-4">
-                                        <label for="invoice"><span class="en">Invoice</span><span
-                                                class="mm">ကုန်ပို့လွှာ</span></label>
+                                        <label class="required" for="invoice"><span class="en">Invoice </span><span
+                                                class="mm">ကုန်ပို့လွှာ </span></label>
                                         <input id="invoice" type="file" class="form-control mt-1" name="invoice[]"
                                             required accept=".pdf">
                                     </div>
@@ -306,8 +306,8 @@
                     <div class="border ms-2 mr-">
                         <div class="row my-4 ms-1">
                             <div class="col-6">
-                                <label><span class="en">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span>
-                                    <span class="text-danger">(*.pdf)</span></label>
+                                <label class="required"><span class="en">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span>
+                                    <span class="text-danger">(*.pdf) </span></label>
                                 <div class="d-flex">
                                     <input required type="file" class="form-control mt-1" accept="application/pdf"
                                         name="coverLetter" />
@@ -317,9 +317,9 @@
                         <div class="row mt-2">
                             <div class="col-md-6 p-3">
                                 <div id="dynamic-attach-area2" class="px-2">
-                                    <label><span class="en">Recommendation Letter</span> <span
+                                    <label class="required"><span class="en">Recommendation Letter</span> <span
                                             class="mm">သက်ဆိုင်ရာအသင်းအဖွဲ့ကော်မတီထောက်ခံစာ</span> <span
-                                            class="text-danger">(*.pdf)</span></label>
+                                            class="text-danger">(*.pdf) </span></label>
                                     <div class="d-flex">
                                         <input required type="file" class="form-control mt-1" accept="application/pdf"
                                             name="addatt[]" />
@@ -388,22 +388,22 @@
 
               <div class="row mt-3">
                   <div class="col-md-6 px-4">
-                    <label for="invoiceNo"><span class="en">Invoice No</span><span class="mm">ကုန်ပို့လွှာအမှတ်</span></label>
+                    <label class="required" for="invoiceNo"><span class="en">Invoice No </span><span class="mm">ကုန်ပို့လွှာအမှတ် </span></label>
                     <input required id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]" required>
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="invoiceDate"><span class="en">Invoice Date</span><span class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
+                    <label class="required" for="invoiceDate"><span class="en">Invoice Date </span><span class="mm">ကုန်ပို့လွှာရက်စွဲ </span></label>
                     <input required id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]" required>
                   </div>
               </div>
 
               <div class="row my-3">
                   <div class="col-md-6 px-4">
-                    <label for="amount"><span class="en">Amount</span><span class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
+                    <label class="required" for="amount"><span class="en">Amount </span><span class="mm">တင်သွင်းမည့်တန်ဖိုး </span></label>
                     <input required id="amount" type="number" step="any" min="0" class="form-control mt-1 invoiceAmt" name="amount[]" onchange="checkInvoiceAmt()">
                   </div>
                   <div class="col-md-6 px-4">
-                    <label for="invoice"><span class="en">Invoice</span><span class="mm">ကုန်ပို့လွှာ</span></label>
+                    <label class="required" for="invoice"><span class="en">Invoice </span><span class="mm">ကုန်ပို့လွှာ </span></label>
                     <input required id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                   </div>
 
@@ -442,16 +442,16 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="permitno"><span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</span><span class="en">Letter number (Enter in Burmese)</span></label>
+                    <label class="required" for="permitno"><span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ) </span><span class="en">Letter number (Enter in Burmese) </span></label>
                     <input required id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
                     <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ</span><span class="en">Date of issuance of letter number</span></label>
+                    <label class="required" for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ </span><span class="en">Date of issuance of letter number </span></label>
                     <input required id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
                   </div>
                   <div class="col-md-4 p-6">
-                    <label for="permit"><span class="mm">MIC အတည်ပြုပေးစာ <span class="text-danger">(*.pdf)</span></span><span class="en">MIC Approve Letter <span class="text-danger">(*.pdf)</span></span></label>
+                    <label class="required" for="permit"><span class="mm">MIC အတည်ပြုပေးစာ <span class="text-danger">(*.pdf) </span></span><span class="en">MIC Approve Letter <span class="text-danger">(*.pdf) </span></span></label>
                     <input required id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
                   </div>
               </div>

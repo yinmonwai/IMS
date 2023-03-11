@@ -106,39 +106,44 @@
                             $i = 0;
                         @endphp
                         <div id="dynamic-attach-area" class="mt-3 px-2" value="{{ $i }}">
-                            <p class="text-danger mt-3">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
-                                တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
-                                ဝန်ခံဂတိပြုပါသည်။</p>
+                            <p class="text-danger mt-3">
+                                <span class="mm">** ယခုတင်သွင်းရန် တင်ပြထားသည့် ပစ္စည်းအမျိုးအမည်၊ အရေအတွက်၊
+                                    တန်ဖိုးများနှင့် ပူးတွဲတင်ပြထားသည့် Invoice ပါ အချက်အလက်များ ကိုက်ညီမှုရှိကြောင်း
+                                    ဝန်ခံဂတိပြုပါသည်။</span>
+                                <span class="en">** I hereby certify that the type, quantity, and value of the items submitted
+                                    for import are consistent with the information on the attached invoice.
+                                </span>
+                            </p>
                             <div class="row mt-3">
                                 <div class="col-md-4 px-4">
-                                    <label for="invoiceNo"><span class="en">Invoice No</span><span
-                                            class="mm">ကုန်ပို့လွှာနံပါတ်</span></label>
+                                    <label class="required" for="invoiceNo"><span class="en">Invoice No </span><span
+                                            class="mm">ကုန်ပို့လွှာနံပါတ် </span></label>
                                     <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]"
                                         required>
                                 </div>
                                 <div class="col-md-4 px-4">
-                                    <label for="invoiceDate"><span class="en">Invoice Date</span><span
-                                            class="mm">ကုန်ပို့လွှာရက်စွဲ</span></label>
+                                    <label class="required" for="invoiceDate"><span class="en">Invoice Date </span><span
+                                            class="mm">ကုန်ပို့လွှာရက်စွဲ </span></label>
                                     <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]"
                                         required>
                                 </div>
                                 <div class="col-md-4 px-4">
-                                    <label for="amount"><span class="en">Amount</span><span
-                                            class="mm">တင်သွင်းမည့်တန်ဖိုး</span></label>
-                                    <input id="amount" type="number" step="any" min="0"
+                                    <label class="required" for="amount"><span class="en">Amount </span><span
+                                            class="mm">တင်သွင်းမည့်တန်ဖိုး </span></label>
+                                    <input id="amount" type="number" step="any" min="0" required
                                         class="form-control mt-1" name="amount[]">
                                 </div>
                             </div>
                             <div class="row my-3">
                                 <div class="col-md-6 px-4">
-                                    <label for="termOfPayment"><span class="en">Terms of Payment</span><span
-                                            class="mm">ငွေပေးချေမည့်စနစ်</span></label>
+                                    <label class="required" for="termOfPayment"><span class="en">Terms of Payment </span><span
+                                            class="mm">ငွေပေးချေမည့်စနစ် </span></label>
                                     <input id="termOfPayment" type="text" class="form-control mt-1"
                                         name="termOfPayment[]" required>
                                 </div>
                                 <div class="col-md-6 px-4">
-                                    <label for="invoice"><span class="en">Invoice</span><span
-                                            class="mm">ကုန်ပို့လွှာ</span></label>
+                                    <label class="required" for="invoice"><span class="en">Invoice </span><span
+                                            class="mm">ကုန်ပို့လွှာ </span></label>
                                     <input id="invoice" type="file" class="form-control mt-1" name="invoice[]"
                                         required accept=".pdf">
                                 </div>
@@ -152,19 +157,19 @@
                 </div>
                 <div class="row m-1">
                     <div class="col-6">
-                        <label><span class="en">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span> <span
-                                class="text-danger">(*.pdf)</span></label>
+                        <label class="required"><span class="en">Cover Letter</span><span class="mm">ကုမ္ပဏီတင်ပြစာ</span> <span
+                                class="text-danger">(*.pdf) </span></label>
                         <div class="d-flex">
-                            <input type="file" class="form-control mt-1" accept="application/pdf"
+                            <input type="file" class="form-control mt-1" accept="application/pdf" required
                                 name="coverLetter" />
                         </div>
                     </div>
                     <div class="col-md-6">
                         <small class="text-danger mb-2"></small>
-                        <label><span class="en">MIC Approve Letter</span><span
+                        <label class="required"><span class="en">MIC Approve Letter</span><span
                                 class="mm">မူလအဆိုပြုချက်ပါတွင်တင်သွင်းခွင့်တင်ပြခဲ့ပါက ကော်မရှင်ခ္ငင့်ပြုစာ</span>
-                            <span class="text-danger">(*.pdf)</span></label>
-                        <input type="file" class="form-control mt-1" name="comAppLetter" accept=".pdf">
+                            <span class="text-danger">(*.pdf) </span></label>
+                        <input type="file" class="form-control mt-1" name="comAppLetter" accept=".pdf" required>
                     </div>
                 </div>
                 <div class="row mt-2">
@@ -180,7 +185,7 @@
                         </div>
                         <div class="mt-3 d-flex justify-content-center">
                             <button type="button" onclick="addDynamicAttach2()" id="dynamic-attach-add-more-btn2"
-                                class="btn-sm btn-outline-green">+ Add More</button>
+                                class="btn btn-sm btn-outline-green">+ Add More</button>
                         </div>
                     </div>
                     <div class="col-md-6 p-3">
@@ -195,7 +200,7 @@
                         </div>
                         <div class="mt-3 d-flex justify-content-center">
                             <button type="button" onclick="addDynamicAttach4()" id="dynamic-attach-add-more-btn4"
-                                class="btn-sm btn-outline-green">+ Add More</button>
+                                class="btn btn-sm btn-outline-green">+ Add More</button>
                         </div>
                     </div>
                 </div>
@@ -362,26 +367,26 @@
 
                 <div class="row mt-3">
                     <div class="col-md-4 px-4">
-                      <label for="invoiceNo">Invoice No</label>
+                      <label class="required" for="invoiceNo"><span class="en">Invoice No </span><span class="mm">ကုန်ပို့လွှာနံပါတ် </span></label>
                       <input id="invoiceNo" type="text" class="form-control mt-1" name="invoiceNo[]" required>
                     </div>
                     <div class="col-md-4 px-4">
-                      <label for="invoiceDate">Invoice Date</label>
+                      <label class="required" for="invoiceDate"><span class="en">Invoice Date </span><span class="mm">ကုန်ပို့လွှာရက်စွဲ </span></label>
                       <input id="invoiceDate" type="date" class="form-control mt-1" name="invoiceDate[]" required>
                     </div>
                     <div class="col-md-4 px-4">
-                      <label for="amount">Amount</label>
-                      <input id="amount" type="number" step="any" min="0" class="form-control mt-1" name="amount[]" >
+                      <label class="required" for="amount"><span class="en">Amount </span><span class="mm">တင်သွင်းမည့်တန်ဖိုး </span></label>
+                      <input id="amount" type="number" step="any" min="0" class="form-control mt-1" name="amount[]" required>
                     </div>
                 </div>
 
                 <div class="row my-3">
                     <div class="col-md-6 px-4">
-                      <label for="termOfPayment">Terms of Payment</label>
+                      <label class="required" for="termOfPayment"><span class="en">Terms of Payment </span><span class="mm">ငွေပေးချေမည့်စနစ် </span></label>
                       <input id="termOfPayment" type="text" class="form-control mt-1" name="termOfPayment[]" required>
                     </div>
                     <div class="col-md-6 px-4">
-                      <label for="invoice"><span class="text-danger">Invoice အား .pdf format ဖြင့်ဖိုင်တွဲပါ။ </span></label>
+                      <label class="required" for="invoice"><span class="mm">ကုန်ပို့လွှာ </span><span class="en">Invoice </span></label>
                       <input id="invoice" type="file" class="form-control mt-1" name="invoice[]" required accept=".pdf">
                     </div>
 

@@ -65,19 +65,19 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="mm">ပြည်တွင်းရောင်းချမှုအချိုးအသစ်</span><span
+                        <label class="required" for=""><span class="mm">ပြည်တွင်းရောင်းချမှုအချိုးအသစ် </span><span
                                 class="en"> New Domestic market sales / Total sales (%) </span></label>
                         <input type="number" class="form-control mt-2 saleRatioLocal" name="saleRatioLocal" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="mm">ပြည်ပရောင်းချမှုအချိုးအသစ်</span><span class="en">
+                        <label class="required" for=""><span class="mm">ပြည်ပရောင်းချမှုအချိုးအသစ် </span><span class="en">
                                 New Export market sales / Total sales (%) </span></label>
                         <input type="number" class="form-control mt-2 saleRatioFor" name="saleRatioFor" required>
                     </div>
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-12">
-                        <label for=""><span class="mm">အကြောင်းအရာ</span><span class="en"> Reason
+                        <label class="required" for=""><span class="mm">အကြောင်းအရာ </span><span class="en"> Reason
                             </span></label>
                         <textarea id="" cols="30" rows="3" class="form-control mt-2" name="amendReason" required></textarea>
                     </div>
@@ -86,13 +86,13 @@
                 <hr>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover Letter (Reason Details)</span><span
-                                class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်)</span></label>
+                        <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
+                                class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်) </span></label>
                         <input type="file" class="form-control mt-1" name="CVAttach" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း)</span><span
-                                class="en">Board of Directors’ Resolution (Original)</span></label>
+                        <label class="required" for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း) </span><span
+                                class="en">Board of Directors’ Resolution (Original) </span></label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>
                 </div>
@@ -100,12 +100,15 @@
                 <div class="row mt-2">
 
                     <div class="col-md-6">
-                        <label for=""><span
-                                class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာမည့်ကာလမူလနှင့်ပြင်ဆင်ချက်ဇယား </span><span
-                                class="en">Original and revised plan of Foreign Capital Brought In </span></label>
+                        <label class="required" for="">
+                            <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းယူဆောင်လာမည့်ကာလမူလနှင့်ပြင်ဆင်ချက်ဇယား </span>
+                            <span class="en">Original and revised plan of Foreign Capital Brought In </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="foreignInvestAtt" required>
-                        <small style="color: red;"><span class="mm">(အချိန်ကာလဖော်ပြရန်)</span><span
-                                class="en">(with time period)</span></small>
+                        <small style="color: red;">
+                            <span class="mm">(အချိန်ကာလဖော်ပြရန်) *</span>
+                            <span class="en">(with time period) *</span>
+                        </small>
                     </div>
 
                     <div class="col-md-6">

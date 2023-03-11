@@ -143,14 +143,14 @@
                 </div>
                 <div class="modal-body">
                     <div>
-                        <p>
-                            <span class="en">Local Employee or Foregin Employee ?</span>
-                            <span class="mm">ပြည်တွင်းအလုပ်သမား (ဒါမှမဟုတ်) ပြည်ပအလုပ်သမား</span>
+                        <p class="required">
+                            <span class="en">Local Employee or Foregin Employee ? </span>
+                            <span class="mm">ပြည်တွင်းအလုပ်သမား (ဒါမှမဟုတ်) ပြည်ပအလုပ်သမား </span>
                         </p>
                         @foreach ($labourType as $result)
                             <div class="form-check">
                                 {{-- Backend Modify - * Add name and value for foregin check box  --}}
-                                <input class="form-check-input" type="radio" name="labourtype"
+                                <input class="form-check-input" type="radio" name="labourtype" required
                                     id="flexRadioDefault{{ $result->id }}" value="{{ $result->id }}">
                                 <label class="form-check-label" for="flexRadioDefault{{ $result->id }}">
                                     {{ $result->name }}
@@ -160,9 +160,9 @@
                     </div>
 
                     <div class="mt-4">
-                        <p>
-                            <span class="en">Apply Position</span>
-                            <span class="mm">လျှောက်ထားမည့်ရာထူး</span>
+                        <p class="required">
+                            <span class="en">Apply Position </span>
+                            <span class="mm">လျှောက်ထားမည့်ရာထူး </span>
                         </p>
                         {{-- Backend Modify - * Add name for Position Select Box  --}}
                         <select class="form-select" aria-label="Default select example" name="position">
@@ -173,13 +173,13 @@
                     </div>
 
                     <div class="mt-4">
-                        <label for="basic-url" class="form-label">
-                            <span class="en">Total Employee</span>
-                            <span class="mm">စုစုပေါင်း အလုပ်သမား</span>
+                        <label class="required" for="basic-url" class="form-label">
+                            <span class="en">Total Employee </span>
+                            <span class="mm">စုစုပေါင်း အလုပ်သမား </span>
                         </label>
                         {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
                         <div class="input-group mb-3">
-                            <input type="number" class="form-control" id="basic-url" aria-describedby="basic-addon3"
+                            <input type="number" class="form-control" id="basic-url" aria-describedby="basic-addon3" required
                                 name="qty">
                         </div>
                     </div>
@@ -260,9 +260,9 @@
                 </div>
                 <div class="modal-body">
                     <div>
-                        <label for="basic-url" class="form-label">
-                            <span class="en">Labour Increase Reason</span>
-                            <span class="mm">အလုပ်သမားတိုးလာရခြင်းအကြောင်းအရင်း</span>
+                        <label for="basic-url" class="form-label required">
+                            <span class="en">Labour Increase Reason </span>
+                            <span class="mm">အလုပ်သမားတိုးလာရခြင်းအကြောင်းအရင်း </span>
                         </label>
                         {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
                         <div class="input-group mb-3">
@@ -272,26 +272,26 @@
                     </div>
 
                     <div class="mt-3">
-                        <label for="company-letter">
-                            <span class="en">Company Letter</span>
-                            <span class="mm">ကုမ္ပဏီစာ</span>
+                        <label class="required" for="company-letter">
+                            <span class="en">Company Letter </span>
+                            <span class="mm">ကုမ္ပဏီတင်ပြစာ </span>
                         </label>
                         <input class="mt-2 form-control" id="company-letter" name="companyLetter" type="file"
                             required />
                     </div>
 
                     <div class="mt-3">
-                        <label for="bod-permit">
-                            <span class="en">Board of Director Resolution</span>
-                            <span class="mm">ဒါရိုက်တာဘုတ်အဖွဲ့၏ဆုံးဖြတ်ချက်</span>
+                        <label class="required" for="bod-permit">
+                            <span class="en">Board of Director Resolution </span>
+                            <span class="mm">ဒါရိုက်တာဘုတ်အဖွဲ့၏ဆုံးဖြတ်ချက် </span>
                         </label>
                         <input class="mt-2 form-control" id="bod-permit" type="file" name="BODPermit" required />
                     </div>
 
                     <div class="mt-3">
-                        <label for="bod-permit">
-                            <span class="en">Previous Increase Permit</span>
-                            <span class="mm">ယခင်ခွင့်ပြုမိန့်တိုးမြင့်မှု</span>
+                        <label class="required" for="bod-permit">
+                            <span class="en">Previous Increase Permit </span>
+                            <span class="mm">ယခင်ခွင့်ပြုမိန့်တိုးမြင့်မှု </span>
                         </label>
                         <input required class="mt-2 form-control" id="bod-permit" type="file" name="increasePermit" />
                     </div>

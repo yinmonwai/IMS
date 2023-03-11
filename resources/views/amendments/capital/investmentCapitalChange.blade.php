@@ -59,17 +59,23 @@
             <hr>
             <form action="{{ route('investmentCapitalStore') }}" method="post" enctype="multipart/form-data">
                 @csrf
-                <label class="mt-3 pe-4"><span class="en">Choose Investment Capital Amount Increase or Decrease ?
-                    </span><span class="mm"> မတည်ငွေရင်းပမာဏတိုးမည်လား/လျော့ချမည်လားကိုရွေးချယ်ပါ။</span></label>
-                <input type="radio" id="increaseCaptial" name="capitalChange" value="1"
-                    style="width: 15px; height:15px;">
-                <label for="increaseCaptial" style="margin-right: 20px;"><span class="en"> Increase </span><span
-                        class="mm">တိုးမည်လား </span></label>
-                <input type="radio" id="decreaseCaptial" name="capitalChange" value="0"
-                    style="width: 15px; height:15px;">
-                <label for="decreaseCaptial"><span class="en"> Decrease </span><span class="mm">လျှော့ချမည်လား
-                    </span></label>
+                <label class="mt-3 pe-4 required">
+                    <span class="en">Choose Investment Capital Amount Increase or Decrease ? </span>
+                    <span class="mm"> မတည်ငွေရင်းပမာဏတိုးမည်လား/လျော့ချမည်လားကိုရွေးချယ်ပါ။ </span>
+                </label>
 
+                <input type="radio" id="increaseCaptial" name="capitalChange" value="1" required
+                    style="width: 15px; height:15px;">
+                <label for="increaseCaptial" style="margin-right: 20px;">
+                    <span class="en"> Increase </span>
+                    <span class="mm">တိုးမည်လား </span>
+                </label>
+                <input type="radio" id="decreaseCaptial" name="capitalChange" value="0" required
+                    style="width: 15px; height:15px;">
+                <label for="decreaseCaptial">
+                    <span class="en"> Decrease </span>
+                    <span class="mm">လျှော့ချမည်လား</span>
+                </label>
                 <div class="row mt-3">
                     <div class="col-md-4">
                         <label for=""><span class="mm">ခွင့်ပြုထားသည့်မတည်ငွေရင်းပမာဏ(USD) </span><span
@@ -102,20 +108,20 @@
                 </div>
                 <div class="row mt-3 increaseAmt d-none">
                     <div class="col-md-4">
-                        <label for=""><span class="mm">တိုးမြှင့်မည့်ပမာဏ(USD) </span><span
-                                class="en">Investment capital Approved By MIC (USD)</span></label>
-                        <input type="text" class="form-control mt-2 investmentCapital" name="increaseUSD">
+                        <label class="required" for=""><span class="mm">တိုးမြှင့်မည့်ပမာဏ(USD) </span><span
+                                class="en">Investment capital Approved By MIC (USD) </span></label>
+                        <input type="text" class="form-control mt-2 inv_cap_inc investmentCapital" name="increaseUSD">
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="mm">တိုးမြှင့်မည့်ပမာဏ(MMK) </span><span
-                                class="en">Investment capital Approved By MIC (MMK)</span></label>
-                        <input type="text" class="form-control mt-2 investmentCapital" name="increaseMMK">
+                        <label class="required" for=""><span class="mm">တိုးမြှင့်မည့်ပမာဏ(MMK) </span><span
+                                class="en">Investment capital Approved By MIC (MMK) </span></label>
+                        <input type="text" class="form-control mt-2 inv_cap_inc investmentCapital" name="increaseMMK">
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="mm">စုစုပေါင်းတိုးမြှင့်မည့်ပမာဏ </span><span
-                                class="en">Total Investment capital Approved By MIC</span></label>
+                        <label class="required" for=""><span class="mm">စုစုပေါင်းတိုးမြှင့်မည့်ပမာဏ </span><span
+                                class="en">Total Investment capital Approved By MIC </span></label>
                         <div class="d-flex mt-2">
-                            <input type="text" class="form-control  investmentCapital me-2" name="increaseTotal">
+                            <input type="text" class="form-control inv_cap_inc investmentCapital me-2" name="increaseTotal">
                             <select class="form-control  capitalCurrency" style="width: 75px;" name="currency">
                                 @foreach ($currencies as $currency)
                                     <option value="{{ $currency->id }}">{{ $currency->type }}</option>
@@ -126,20 +132,20 @@
                 </div>
                 <div class="row mt-3 d-none decreaseAmt ">
                     <div class="col-md-4">
-                        <label for=""><span class="mm">လျော့ချမည့်ပမာဏ(USD) </span><span
-                                class="en">Investment capital Approved By MIC (USD)</span></label>
-                        <input type="text" class="form-control mt-2 investmentCapital" name="decreaseUSD">
+                        <label class="required" for=""><span class="mm">လျော့ချမည့်ပမာဏ(USD) </span><span
+                                class="en">Investment capital Approved By MIC (USD) </span></label>
+                        <input type="text" class="form-control mt-2 inv_cap_dec investmentCapital" name="decreaseUSD">
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="mm">လျော့ချမည့်ပမာဏ(MMK) </span><span
-                                class="en">Investment capital Approved By MIC (MMK)</span></label>
-                        <input type="text" class="form-control mt-2 investmentCapital" name="decreaseMMK">
+                        <label class="required" for=""><span class="mm">လျော့ချမည့်ပမာဏ(MMK) </span><span
+                                class="en">Investment capital Approved By MIC (MMK) </span></label>
+                        <input type="text" class="form-control mt-2 inv_cap_dec investmentCapital" name="decreaseMMK">
                     </div>
                     <div class="col-md-4">
-                        <label for=""><span class="mm">စုစုပေါင်းလျော့ချမည့်ပမာဏ </span><span
-                                class="en">Total Investment capital Approved By MIC</span></label>
+                        <label class="required" for=""><span class="mm">စုစုပေါင်းလျော့ချမည့်ပမာဏ </span><span
+                                class="en">Total Investment capital Approved By MIC </span></label>
                         <div class="d-flex mt-2">
-                            <input type="text" class="form-control  investmentCapital me-2" name="decreaseTotal">
+                            <input type="text" class="form-control inv_cap_dec investmentCapital me-2" name="decreaseTotal">
                             <select class="form-control  capitalCurrency" style="width: 75px;" name="currencyCapital">
                                 @foreach ($currencies as $currency)
                                     <option value="{{ $currency->id }}">{{ $currency->type }}</option>
@@ -349,9 +355,11 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-12">
-                        <label for=""><span class="mm">အကြောင်းအရင်း</span><span
-                                class="en">Reasons</span></label>
-                        <textarea name="amendReason" id="" cols="30" rows="3" class="form-control mt-2"></textarea>
+                        <label class="required" for="">
+                            <span class="mm">အကြောင်းအရင်း</span>
+                            <span class="en">Reasons</span>
+                        </label>
+                        <textarea name="amendReason" id="" cols="30" rows="3" class="form-control mt-2" required></textarea>
                     </div>
                 </div>
                 <hr>
@@ -401,33 +409,35 @@
                 <hr>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover Letter (Reason Details)</span><span
-                                class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်)</span></label>
+                        <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
+                                class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်) </span></label>
                         <input type="file" class="form-control mt-1" name="coverLetter" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း)</span><span
-                                class="en">Board of Directors’ Resolution (Original)</span></label>
+                        <label class="required" for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း) </span><span
+                                class="en">Board of Directors’ Resolution (Original) </span></label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
-                        <label for=""><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ (ပြင်ဆင်ချက်)</span><span
-                                class="en">Investment Plan to be attached (Revised)</span></label>
+                        <label class="required" for=""><span class="mm">ရင်းနှီးမြှုပ်နံမှုပုံစံ (ပြင်ဆင်ချက်) </span><span
+                                class="en">Investment Plan to be attached (Revised) </span></label>
                         <input type="file" class="form-control mt-1" name="formOfInvest" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span
-                                class="mm">ထည့်ဝင်ပြီးရင်းနှီးမြုပ်နှံမှုပုံစံ(ဇယားဖြင့်)</span><span
-                                class="en">Amount of Capital that hase already invested(with table)</span></label>
+                        <label class="required" for=""><span
+                                class="mm">ထည့်ဝင်ပြီးရင်းနှီးမြုပ်နှံမှုပုံစံ(ဇယားဖြင့်) </span><span
+                                class="en">Amount of Capital that hase already invested(with table) </span></label>
                         <input type="file" class="form-control mt-1" name="investedCapital" required>
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6 d-none" id="machineDecrease">
-                        <label for=""><span class="mm">မူလနှင့်တင်သွင်းပြီး၊ကျန်ရှိသည့်စက်ပစ္စည်းစာရင်း
-                            </span><span class="en">Balance Of Machinery List</span></label>
+                        <label class="required" for="">
+                            <span class="mm">မူလနှင့်တင်သွင်းပြီး၊ကျန်ရှိသည့်စက်ပစ္စည်းစာရင်း </span>
+                            <span class="en">Balance Of Machinery List </span>
+                        </label>
                         <input type="file" class="form-control mt-1 decreaseMachineList" name="balanceMachine">
                     </div>
                 </div>
@@ -478,6 +488,9 @@
                     $('.decreaseMachineList,#decrease').removeAttr('required');
                     $('#increase').attr('required', true);
                     $('#total').val("");
+                    //add and remove required for increase and decrease
+                        $('.inv_cap_inc').attr('required','true');
+                        $('.inv_cap_dec').removeAttr('required');
                 } else {
                     $("#loanInfo,#machineList,#loanIncrease,.increaseAmt,#machineIncrease").addClass(
                         'd-none');
@@ -486,6 +499,9 @@
                     $('.decreaseMachineList,#decrease').attr('required', true);
                     $('#increase').removeAttr('required');
                     $('#total').val("");
+                    //add and remove required for increase and decrease
+                        $('.inv_cap_dec').attr('required','true');
+                        $('.inv_cap_inc').removeAttr('required');
                 }
             });
             $("input[name='machinery']").click(function() {

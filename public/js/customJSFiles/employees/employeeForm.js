@@ -66,24 +66,24 @@ $(document).ready(function () {
         $("#dynamicForm").append(`
                  <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">
                     <div class="col-md-12 mt-3">
-                        <label for="eduBackground"><span class="en">Educational Background</span><span class="mm">ပညာအရည်အချင်း</span></label>
+                        <label class="required" for="eduBackground"><span class="en">Educational Background </span><span class="mm">ပညာအရည်အချင်း </span></label>
                         <input required type="text" name="eduBackground[]" class="mt-3 form-control" value="">
                     </div>
 
                      <div class="col-md-12 mt-3">
-                         <label for="institutionName"><span class="en">Institution Name</span><span class="mm">အဖွဲ့အစည်းအမည်</span></label>
+                         <label class="required" for="institutionName"><span class="en">Institution Name </span><span class="mm">အဖွဲ့အစည်းအမည် </span></label>
                          <input required type="text" name="institutionName[]" class="form-control">
                      </div>
 
                      <div class="row mt-4">
                         <div class="col-md-6">
-                            <label for="courseStartDate"><span class="en">Start Date</span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ)</span></label>
+                            <label class="required" for="courseStartDate"><span class="en">Start Date </span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ) </span></label>
                             <input required type="date" class="mt-3 form-control" name="courseStartDate[]" id="startdate${i}">
                         </div>
 
                         <div class="col-md-6">
-                            <label for="courseEndDate"><span class="en">End Date</span><span class="mm">
-                            တက်ရောက်ခဲ့သည့်ကာလ(အထိ)</span></label>
+                            <label class="required" for="courseEndDate"><span class="en">End Date </span><span class="mm">
+                            တက်ရောက်ခဲ့သည့်ကာလ(အထိ) </span></label>
                             <input style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" required type="date" class="mt-3 form-control" name="courseEndDate[]" id="enddate${i}">
                         </div>
 
@@ -110,7 +110,7 @@ $(document).ready(function () {
 
                  </div>
              `);
-        
+
         $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).on('input',
             function () {
                 var year = parseInt(document.getElementById(`year${i}`).value) || 0;
@@ -126,7 +126,7 @@ $(document).ready(function () {
                 }
                 else{
                     $(`#enddate${i}`).val("");
-                }   
+                }
             }
         );
     });

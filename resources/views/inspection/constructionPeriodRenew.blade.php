@@ -95,14 +95,18 @@
                             Period Renewal</span> </b> </label>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""> <span class="en">New Construction Period Date (From)</span><span
-                                class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (မှ)</span></label>
+                        <label class="required" for="">
+                            <span class="en">New Construction Period Date (From) </span>
+                            <span class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (မှ) </span>
+                        </label>
                         <input type="date" class="form-control mt-1" name="constDateFrom" id="constDateFrom"
                             onchange="calculate()" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""> <span class="en">New Construction Period Date (To)</span><span
-                                class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (အထိ)</span></label>
+                        <label class="required" for="">
+                            <span class="en">New Construction Period Date (To) </span>
+                            <span class="mm">ပြန်လည်သတ်မှတ်မည့်တည်ဆောက်ရေးကာလ (အထိ) </span>
+                        </label>
                         <input type="date" class="form-control mt-1" name="constDateTo" id="constDateTo"
                             onchange="calculate()" required>
                     </div>
@@ -128,8 +132,10 @@
                 <div class="row mt-2">
                     <div class="col-12 ">
                         <fieldset class="form-group">
-                            <label><span class="mm">တည်ဆောက်ရေးကာလပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span
-                                    class="en">Construction Period Renewal Reasons </span></label>
+                            <label class="required">
+                                <span class="mm">တည်ဆောက်ရေးကာလပြောင်းလဲရသည့်အကြောင်းအရင်း </span>
+                                <span class="en">Construction Period Renewal Reasons </span>
+                            </label>
                             <br />
                             <textarea class="form-control" name="amendReason" required></textarea>
                         </fieldset>
@@ -138,25 +144,31 @@
                 <hr>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover letter (describe the specific
-                                reasons)</span><span class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့်
-                                အကြောင်းအရင်းဖော်ပြချက်)</span></label>
+                        <label class="required" for="">
+                            <span class="en">Cover letter (describe the specific reasons) </span>
+                            <span class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့် အကြောင်းအရင်းဖော်ပြချက်) </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="coverLetter" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Construction Permit </span><span class="mm">
-                                တည်ဆောက်ခွင့်ပြုချက် ရရှိသည့် အထောက်အထား စာရွက်စာတမ်းမျာ</span></label>
+                        <label class="required" for="">
+                            <span class="en">Construction Permit </span>
+                            <span class="mm">တည်ဆောက်ခွင့်ပြုချက် ရရှိသည့် အထောက်အထား စာရွက်စာတမ်းများ </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="permitAtt" required>
-                        <small style="color:red;"><span class="en">(Construction permit obtained by the relevant
-                                government department or government organization)</span><span class="mm">(သက်ဆိုင်ရာ
-                                အစိုးရဌာန သို့မဟုတ် အစိုးရအဖွဲ့အစည်းထံမှ တည်ဆောက်ခွင့်ပြုချက် )</span></small>
+                        <small style="color:red;">
+                            <span class="en">(Construction permit obtained by the relevant government department or government organization) *</span>
+                            <span class="mm">(သက်ဆိုင်ရာ အစိုးရဌာန သို့မဟုတ် အစိုးရအဖွဲ့အစည်းထံမှ တည်ဆောက်ခွင့်ပြုချက် ) *</span>
+                        </small>
                     </div>
                 </div>
 
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Board Of Director Resolution </span><span
-                                class="mm"> ဒါရိုက်တာအဖွဲအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label class="required" for="">
+                            <span class="en">Board Of Director Resolution </span>
+                            <span class="mm"> ဒါရိုက်တာအဖွဲအစည်းအဝေးဆုံးဖြတ်ချက် </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>
                 </div>

@@ -117,13 +117,17 @@
                             Extend</span> </b> </label>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""> <span class="en">New Extention Date (From)</span><span
-                                class="mm">သက်တမ်းတိုးရက်စွဲ (မှ)</span></label>
+                        <label class="required" for="">
+                            <span class="en">New Extention Date (From) </span>
+                            <span class="mm">သက်တမ်းတိုးရက်စွဲ (မှ) </span>
+                        </label>
                         <input onchange="calculate()" type="date" class="form-control mt-1" id="extendDateFrom" name="extendDateFrom" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""> <span class="en">New Extention Date (To)</span><span
-                                class="mm">သက်တမ်းတိုးရက်စွဲ (အထိ)</span></label>
+                        <label class="required" for="">
+                            <span class="en">New Extention Date (To) </span>
+                            <span class="mm">သက်တမ်းတိုးရက်စွဲ (အထိ) </span>
+                        </label>
                         <input onchange="calculate()" type="date" class="form-control mt-1" id="extendDateTo" name="extendDateTo" required>
                     </div>
                 </div>
@@ -147,8 +151,10 @@
                 <div class="row mt-2">
                     <div class="col-12 ">
                         <fieldset class="form-group">
-                            <label><span class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုးရသည့်အကြောင်းအရင်း</span><span
-                                    class="en">Construction Extend Reasons </span></label>
+                            <label class="required">
+                                <span class="mm">တည်ဆောက်ရေးကာလသက်တမ်းတိုးရသည့်အကြောင်းအရင်း </span>
+                                <span class="en">Construction Extend Reasons </span>
+                            </label>
                             <br />
                             <textarea class="form-control" name="amendReason" required></textarea>
                         </fieldset>
@@ -157,29 +163,38 @@
                 <hr>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover letter (describe the specific reasons)</span><span
-                                class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့် အကြောင်းအရင်းဖော်ပြချက်)</span></label>
+                        <label class="required" for="">
+                            <span class="en">Cover letter (describe the specific reasons) </span>
+                            <span class="mm">ကုမ္ပဏီ၏ တင်ပြစာ (ခိုင်လုံသည့် အကြောင်းအရင်းဖော်ပြချက်) </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="coverLetter" required>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Progress in Construction or Renovation with percentage
-                                and Photos</span><span class="mm">စက်ရုံတည်ဆောက်ဆဲ ဓါတ်ပုံအထောက်အထားများနှင့်
-                                တည်ဆောက်ပြီစီးမှု ရာခိုင်နှုန်းဖော်ပြချက်</span></label>
+                        <label class="required" for="">
+                            <span class="en">Progress in Construction or Renovation with percentage and Photos </span>
+                            <span class="mm">စက်ရုံတည်ဆောက်ဆဲ ဓါတ်ပုံအထောက်အထားများနှင့် တည်ဆောက်ပြီစီးမှု ရာခိုင်နှုန်းဖော်ပြချက် </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="ConstructionAttach" required>
                     </div>
                 </div>
 
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Imported Machinery List and Balance </span><span
-                                class="mm">တင်သွင်းခွင့်ပြုစာရင်းနှင့် တင်သွင်းရန်ကျန်စာရင်းများ </span></label>
+                        <label class="required" for="">
+                            <span class="en">Imported Machinery List and Balance </span>
+                            <span class="mm">တင်သွင်းခွင့်ပြုစာရင်းနှင့် တင်သွင်းရန်ကျန်စာရင်းများ </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="machineAttach" required>
-                        <small style="color:red;"><span class="en">( mention with MIC approval Letter No.)</span><span
-                                class="mm">( ကော်မရှင် ခွင့်ပြုစာအမှတ် )</span></small>
+                        <small style="color:red;">
+                            <span class="en">( mention with MIC approval Letter No.) *</span>
+                            <span class="mm">( ကော်မရှင် ခွင့်ပြုစာအမှတ် ) *</span>
+                        </small>
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Board Of Director Resolution </span><span
-                                class="mm"> ဒါရိုက်တာအဖွဲအစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label class="required" for="">
+                            <span class="en">Board Of Director Resolution </span>
+                            <span class="mm"> ဒါရိုက်တာအဖွဲအစည်းအဝေးဆုံးဖြတ်ချက် </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>
                 </div>

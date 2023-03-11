@@ -109,11 +109,11 @@
             <x-employee.employee-form-input-fields-layout>
                 {{-- <x-employee.employee-form-input-field labelEng="Name" labelMM="နာမည်" type="text" id="name" name="name" :value="$employeeName" /> --}}
                 <div class="col-md-6">
-                    <label for="name"><span class="en">Name</span><span class="mm">နာမည်</span></label>
+                    <label class="required" for="name"><span class="en">Name </span><span class="mm">နာမည် </span></label>
                     <input type="text" class="form-control mt-2" id="name" name="name"
                         value="{{ $employeeName }}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
                 </div>
-                <x-employee.employee-form-input-field labelEng="Phone No." labelMM="ဖုန်းနံပါတ်" type="tel"
+                <x-employee.employee-form-input-field labelEng="Phone No. " labelMM="ဖုန်းနံပါတ် " type="tel"
                     id="phoneNo" name="phone" :value="$phoneNumber" />
             </x-employee.employee-form-input-fields-layout>
 
@@ -124,8 +124,8 @@
                     name="email" :value="$email" />
                 {{-- <x-employee.employee-form-input-field labelEng="Passport No." labelMM="နိုင်ငံကူးလက်မှတ်အမှတ်" type="text" id="passportNo" name="passportNo" :value="$passportNo" /> --}}
                 <div class="col-md-6">
-                    <label for="passportNo"><span class="en">Passport No</span><span
-                            class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
+                    <label class="required" for="passportNo"><span class="en">Passport No </span><span
+                            class="mm">နိုင်ငံကူးလက်မှတ်အမှတ် </span></label>
                     <input type="text" class="form-control mt-2" id="passportNo" name="passportNo"
                         value="{{ $passportNo }}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
                 </div>
@@ -151,8 +151,8 @@
 
             <x-employee.employee-form-input-fields-layout>
                 <div class="col-md-6">
-                    <label for="nationality"><span class="en">Nationality</span><span
-                            class="mm">နိုင်ငံသား</span></label>
+                    <label class="required" for="nationality"><span class="en">Nationality </span><span
+                            class="mm">နိုင်ငံသား </span></label>
                     <select required class="mt-2 form-control" name="nationality_id" id="nationality">
                         <option value="">Choose</option>
                         @foreach ($nationalities as $n)
@@ -188,15 +188,15 @@
                 <x-employee.employee-form-input-fields-layout>
                     {{-- <x-employee.employee-form-input-field labelEng="Date of Birth" labelMM="မွေးသက္ကရာဇ် (လရက်နှစ်)" type="date" id="dateOfBirth" name="dateOfBirth" :value="$dateOfBirth" /> --}}
                     <div class="col-md-6">
-                        <label for="dateOfBirth"><span class="en">Date of Birth</span><span class="mm">မွေးသက္ကရာဇ်
-                                (လ/ရက်/နှစ်)</span></label>
+                        <label class="required" for="dateOfBirth"><span class="en">Date of Birth </span><span class="mm">မွေးသက္ကရာဇ်
+                                (လ/ရက်/နှစ်) </span></label>
                         <input type="date" class="form-control mt-2" id="dateOfBirth" name="dateOfBirth"
                             value="{{ $dateOfBirth }}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')"
                             required>
                     </div>
 
                     <div class="col-md-6">
-                        <label for="gender"><span class="en">Gender</span><span class="mm">ကျား/မ</span></label>
+                        <label class="required" for="gender"><span class="en">Gender</span><span class="mm">ကျား/မ </span></label>
                         <select required id="gender" class="mt-2 form-control" name="gender" id="gender">
                             <option value="">Choose</option>
                             <option value="0" @if ($gender === '0') selected @endif>Male</option>
@@ -211,7 +211,7 @@
 
             <x-employee.employee-form-input-fields-layout>
                 <div class="col-md-6 ">
-                    <label for="workDurationFrom"><span class="en">
+                    <label class="required" for="workDurationFrom"><span class="en">
                             @if ($isOpening)
                                 MIC Aprrove Duration (From)
                             @else
@@ -254,7 +254,7 @@
             <x-employee.employee-form-input-fields-layout>
 
                 <div class="col-md-6">
-                    <label for="maritalStatus"><span class="en">Marital Status</span><span class="mm">အိမ်ထောင် ရှိ/မရှိ</span></label>
+                    <label class="required" for="maritalStatus"><span class="en">Marital Status </span><span class="mm">အိမ်ထောင် ရှိ/မရှိ </span></label>
                     <select required name="maritalStatus" id="maritalStatus" class="mt-2 form-control">
                         <option value="">Choose</option>
                         <option value="0" data-lang_mm="မရှိ" data-lang_en="Unmarried" @if ($maritalStatus === '0') selected @endif >Married</option>
@@ -263,7 +263,7 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label for="issueDate"><span class="en">Country of Passport Issue</span><span class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
+                    <label class="required" for="issueDate"><span class="en">Country of Passport Issue </span><span class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ </span></label>
                     <select required class="mt-2 form-control" name="country_id">
                         <option value="">Choose</option>
                           @foreach ($countries as $c)
@@ -291,8 +291,8 @@
                         name="stayExpireDate" :value="$stayExpireDate" />
 
                     <div class="col-md-6">
-                        <label for="Work Duration"><span class="en">Work Duration</span><span
-                                class="mm">ခန့်ထားမည့်ကာလ</span></label>
+                        <label class="required" for="Work Duration"><span class="en">Work Duration </span><span
+                                class="mm">ခန့်ထားမည့်ကာလ </span></label>
                         <select required class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
                             <option value="">Choose</option>
                             <option value="၆လ" data-lang_en="6-months" data-lang_mm="၆လ" @if ('၆လ' === $stayExtensionTime) selected @endif>6-months</option>
@@ -308,8 +308,8 @@
             {{-- Employee Position Select and Currency --}}
             <x-employee.employee-form-input-fields-layout>
                 <div class="col-md-6">
-                    <label for="employeePositon"><span class="en">Labour Position</span><span
-                            class="mm">ဝန်ထမ်းရာထူး</span></label>
+                    <label class="required" for="employeePositon"><span class="en">Labour Position </span><span
+                            class="mm">ဝန်ထမ်းရာထူး </span></label>
                     <select class="mt-2 form-control" name="position_id" id="position" required>
                         <option value="">Choose</option>
                         @foreach ($positions as $p)
@@ -319,8 +319,8 @@
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">Current Salary</span><span
-                            class="mm">လက်ရှိလစာ</span></label>
+                    <label class="required" for=""><span class="en">Current Salary </span><span
+                            class="mm">လက်ရှိလစာ </span></label>
                     <div class="mt-2 row">
                         <div class="col-9">
                             <input type="number" class="form-control" name="currentSalary"
@@ -343,16 +343,16 @@
             <x-employee.employee-form-input-fields-layout>
                 <div class="col-md-6">
                     <fieldset class="form-group">
-                        <label class="mb-2"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ</span><span
-                                class="en"> Address in Local</span></label>
+                        <label class="mb-2 required"><span class="mm">ပြည်တွင်းနေရပ်လိပ်စာအပြည့်အစုံ </span><span
+                                class="en"> Address in Local </span></label>
                         <br />
                         <textarea class="form-control" name="localAddress" required>{{ $localAddress }}</textarea>
                     </fieldset>
                 </div>
                 <div class="col-md-6">
                     <fieldset class="form-group">
-                        <label class="mb-2"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ</span><span class="en">
-                                Address in Foreign</span></label>
+                        <label class="mb-2 required"><span class="mm">ပြည်ပနေရပ်လိပ်စာအပြည့်အစုံ </span><span class="en">
+                                Address in Foreign </span></label>
                         <br />
                         <textarea class="form-control" name="foreignAddress" required>{{ $foreignAddress }}</textarea>
                     </fieldset>
@@ -397,8 +397,8 @@
                             labelMM="ယခင်ကုမ္ပဏီအမည်" type="text" id="nameOfPreviousCompany"
                             name="previousCompanyName" :value="$previousCompanyName" :required="$workInMyanmar === '1'" />
                         <div class="col-md-6">
-                            <label for="previousPosition"><span class="en">Position</span><span
-                                    class="mm">ရာထူး</span></label>
+                            <label class="required" for="previousPosition"><span class="en">Position </span><span
+                                    class="mm">ရာထူး </span></label>
                             <select class="mt-2 form-control" name="previous_position_id" id="previousPosition"
                                 @if ($workInMyanmar === '1') required @endif>
                                 <option id="if-no-default" value="">Choose</option>
@@ -463,7 +463,7 @@
                         သို့မဟုတ် ဘွဲ့ သို့မဟုတ် ဒီပလိုမာများ)</span></h5>
 
                 <div class="mt-5">
-                    <p>
+                    <p class="required">
                         <span class="en">Employee Education Level</span>
                         <span class="mm">အလုပ်သမား၏ ပညာအရည်အချင်း</span>
                     </p>

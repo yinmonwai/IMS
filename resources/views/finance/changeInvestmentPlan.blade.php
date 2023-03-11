@@ -234,7 +234,7 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Amend Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Amend Reason
                             </span></label>
                         <br />
                         <textarea class="form-control" name="amendReason" required></textarea>
@@ -245,15 +245,16 @@
             <div class=" mt-3">
                 <div class="row">
                     <div class="col-md-6">
-                        <label for=""><span class="en">Cover Letter</span><span
-                                class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
-                            </span></label>
+                        <label class="required" for="">
+                            <span class="en">Cover Letter </span>
+                            <span class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ </span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="CVAttach" required
                             accept="application/pdf">
                     </div>
                     <div class="col-md-6">
-                        <label for=""><span class="en">Board of Directors' resolution </span><span
-                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                        <label class="required" for=""><span class="en">Board of Directors' resolution </span><span
+                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                         <input type="file" class="form-control mt-1" name="bod" required
                             accept="application/pdf">
                     </div>

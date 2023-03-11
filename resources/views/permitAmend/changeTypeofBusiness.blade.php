@@ -79,25 +79,35 @@
         <form action="{{ route('submitChangeTypeofBusiness') }}" id="myForm" class="formborder mt-5" method="post"
             enctype="multipart/form-data">
             @csrf
-            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
-                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p>
+            <p class="text-danger">
+                <span class="mm">* ဝန်ကြီးဌာနနှင့်ဖက်ဆက်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
+                    မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။
+                </span>
+                <span class="en">* If faxing with the ministry, it must be submitted to the
+                    Myanmar Investment Commission through the relevant ministry.
+                </span>
+            </p>
             <div class="bg-light p-3 my-3">
                 <div class="form-check mt-2">
                     <input class="form-check-input isChangeIncrease" type="radio" name="isChangeIncrease" id="isIncrease"
                         value="increase" checked>
                     <label class="form-check-label" for="isIncrease">
-                        တိုးချဲ့မည်လား
+                        <span class="mm">တိုးချဲ့မည်လား</span>
+                        <span class="en">Extend?</span>
                     </label>
                 </div>
                 <div class="form-check mt-2">
                     <input class="form-check-input isChangeIncrease" type="radio" name="isChangeIncrease" id="isChange"
                         value="change">
                     <label class="form-check-label" for="isChange">
-                        ပြောင်းလဲဆောင်ရွက်မည်လား
+                        <span class="mm">ပြောင်းလဲဆောင်ရွက်မည်လား</span>
+                        <span class="en">Change?</span>
                     </label>
                 </div>
             </div>
-            <p class="text-danger">မူလလုပ်ငန်းအမျိုးအစားသည် ရင်းနှီးမြှုပ်နှံမှုမြှင့်တင်ခြင်းကဏ္ဍတွင် ပါဝင်ခြင်းရှိ/မရှိ
+            <p class="text-danger">
+                <span class="mm">မူလလုပ်ငန်းအမျိုးအစားသည် ရင်းနှီးမြှုပ်နှံမှုမြှင့်တင်ခြင်းကဏ္ဍတွင် ပါဝင်ခြင်းရှိ/မရှိ</span>
+                <span class="en">Whether or not the primary type of business is in the investment promotion sector</span>
             </p>
             <div class="form-check form-check-inline my-2">
                 <input class="form-check-input" type="radio" name="checkOrigin" id="originYes" value="1">
@@ -145,9 +155,9 @@
             </div>
             <div class="row d-none mt-3" id="isicDiv">
                 <div class="col-md-12">
-                    <label for="" class="mb-1"><span class="en">Type of Business Amendment</span><span
-                            class="mm">ယခုပြင်ဆင်မည့် လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစားကို ရွေးချယ်ပါ။</span></label>
-                    <select name="businessType_id" class="form-control form-select select2 businessDiv">
+                    <label class="required" for="" class="mb-1"><span class="en">Type of Business Amendment </span><span
+                            class="mm">ယခုပြင်ဆင်မည့် လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစားကို ရွေးချယ်ပါ။ </span></label>
+                    <select name="businessType_id" class="form-control form-select select2 businessDiv" required>
                         <option value="">Select</option>
                         @foreach ($businessTypes as $val)
                             <option value="{{ $val->id }}">{{ $val->code }}|{{ $val->name }}</option>
@@ -164,61 +174,74 @@
             </div>
             <div class="row mt-3">
                 <div class="col-md-12">
-                    <label for=""><span class="en">Type of Business(Detail) </span><span
-                            class="mm">ပြန်လည်ပြင်ဆင်လိုသည့် လုပ်ငန်းအမျိုးအစား (အသေးစိတ်)</span></label>
-                    <input type="text" class="form-control mt-1" name="businessType">
+                    <label class="required" for=""><span class="en">Type of Business(Detail) </span><span
+                            class="mm">ပြန်လည်ပြင်ဆင်လိုသည့် လုပ်ငန်းအမျိုးအစား (အသေးစိတ်) </span></label>
+                    <input type="text" class="form-control mt-1" name="businessType" required>
                 </div>
             </div>
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Reason
                             </span></label>
                         <br />
-                        <textarea class="form-control mt-1" name="reason" rows="4"></textarea>
+                        <textarea class="form-control mt-1" name="reason" rows="4" required></textarea>
                     </fieldset>
                 </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-12">
-                    <p class="mb-3 text-danger">လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့်
-                        ရင်းနှီးမြှုပ်နှံမှုပြောင်းလဲခြင်းရှိ/ မရှိ?</p>
+                    <p class="mb-3 text-danger">
+                        <span class="mm">လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့် ရင်းနှီးမြှုပ်နှံမှုပြောင်းလဲခြင်းရှိ/ မရှိ?</span>
+                        <span class="en">Is there a change in investment due to a change in business type?</span>
+                    </p>
                     <input type="radio" name="isChangeInv" id="changeYes" value="1" class="form-check-input">
                     <label for="changeYes">Yes</label>
                     <input type="radio" name="isChangeInv" id="changeNo" class="ms-3 form-check-input" checked
                         value="0"> <label for="changeNo">No</label>
-                    <p id="changeInvDiv" class="d-none mt-2 text-primary">ရင်းနှီးမြှုပ်နှံမှုပြောင်းလဲခြင်းရှိပါက
-                        မတည်းတိုးချဲ့သည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။ <a
-                            href="{{ route('investmentCapital') }}">[Link]</a></p>
+                    <p id="changeInvDiv" class="d-none mt-2 text-primary">
+                        <span class="mm">ရင်းနှီးမြှုပ်နှံမှုပြောင်းလဲခြင်းရှိပါက မတည်းတိုးချဲ့သည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။ </span>
+                        <span class="en">If there is a change in investment, the extension application must be applied again.</span>
+                        <a href="{{ route('investmentCapital') }}">[Link]</a>
+                    </p>
                 </div>
             </div>
 
             <div class="row mt-3">
                 <div class="col-md-12">
-                    <p class="mb-3 text-danger">လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့် လုပ်သားအင်အားပြောင်းလဲခြင်းရှိ/ မရှိ?
+                    <p class="mb-3 text-danger">
+                        <span class="mm">လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့် လုပ်သားအင်အားပြောင်းလဲခြင်းရှိ/ မရှိ?</span>
+                        <span class="en">Has the workforce changed due to a change in business type?</span>
                     </p>
                     <input type="radio" name="isChangeEmp" id="empYes" value="1" class="form-check-input">
                     <label for="empYes">Yes</label>
                     <input type="radio" name="isChangeEmp" id="empNo" class="ms-3 form-check-input" checked
                         value="0"> <label for="empNo">No</label>
-                    <p id="changeEmpDiv" class="d-none mt-2 text-primary">လုပ်သားအင်အားပြောင်းလဲခြင်းရှိပါက
-                        ဝန်ထမ်းတိုးချဲ့သည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။ <a
-                            href="{{ route('increaseLabour.index') }}">[Link]</a></p>
+                    <p id="changeEmpDiv" class="d-none mt-2 text-primary">
+                        <span class="mm">လုပ်သားအင်အားပြောင်းလဲခြင်းရှိပါက ဝန်ထမ်းတိုးချဲ့သည့် လျှောက်လွှာအား ထပ်မံလျှောက်ထားရမည် ဖြစ်ပါသည်။ </span>
+                        <span class="en">If there is a change in the workforce, the employee expansion application must be applied again.</span>
+                        <a href="{{ route('increaseLabour.index') }}">[Link]</a>
+                    </p>
                 </div>
             </div>
             <div class="mt-3">
-                <p class="text-danger mb-3">လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့် စက်ပစ္စည်းများ တိုးမြှင့်တင်သွင်းရန်
-                    အစီအစဉ်ရှိပါသလား။ </p>
+                <p class="text-danger mb-3">
+                    <span class="mm"> လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့် စက်ပစ္စည်းများ တိုးမြှင့်တင်သွင်းရန် အစီအစဉ်ရှိပါသလား။ </span>
+                    <span class="en">Do you plan to import more equipment due to a change in business type? </span>
+                </p>
                 <input type="radio" name="changeMachine" id="machineYes" value="1" class="form-check-input">
                 <label for="machineYes">Yes</label>
                 <input type="radio" name="changeMachine" id="machineNo" class="ms-3 form-check-input" checked
                     value="0"> <label for="machineNo">No</label>
                 <br>
-                <p class="text-primary d-none" id="machineChangeAlert">စက်ပစ္စည်းများ ထပ်မံတိုးချဲ့လိုပါက
-                    မတည်တိုးလျှောက်လွှာတွင် တိုးချဲ့မည့် စက်ပစ္စည်းများကိုပါ လျှောက်ထားရမည်ဖြစ်ပါသည်။ <a
-                        href="{{ route('investmentCapital') }}">[Link]</a></p>
-                <p class="text-danger my-3">လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့် ထုတ်ကုန်ပစ္စည်းနှင့်ကုန်ကြမ်းများပါ
-                    ပြောင်းလဲမှုရှိပါသလား။ </p>
+                <p class="text-primary d-none" id="machineChangeAlert">
+                    <span class="mm">စက်ပစ္စည်းများ ထပ်မံတိုးချဲ့လိုပါက မတည်တိုးလျှောက်လွှာတွင် တိုးချဲ့မည့် စက်ပစ္စည်းများကိုပါ လျှောက်ထားရမည်ဖြစ်ပါသည်။ </span>
+                    <span class="en">If you want to expand the equipment, you must apply for the equipment to be expanded in the extension application.</span>
+                    <a href="{{ route('investmentCapital') }}">[Link]</a></p>
+                <p class="text-danger my-3">
+                    <span class="mm">လုပ်ငန်းအမျိုးအစားပြောင်းလဲမှုကြောင့် ထုတ်ကုန်ပစ္စည်းနှင့်ကုန်ကြမ်းများပါ ပြောင်းလဲမှုရှိပါသလား။ </span>
+                    <span class="en">Is there a change in products and raw materials due to the change in business type? </span>
+                </p>
                 <input type="radio" name="productChange" id="productYes" value="1" class="form-check-input">
                 <label for="productYes">Yes</label>
                 <input type="radio" name="productChange" id="productNo" class="ms-3 form-check-input" checked
@@ -334,18 +357,24 @@
             </div>
             {{-- To check product list amend update in specific product --}}
             <div id="productChangeAlert" class="d-none">
-                <p class="text-primary">ထုတ်ကုန်ပစ္စည်းနှင့် ကုန်ကြမ်းတိုးမြှင့်သည့်လျှောက်လွှာအား
-                    လျှောက်ထားဆဲဖြစ်နေပါသဖြင့် ကော်မရှင်ခွင့်ပြုပြီးမှ ထပ်မံလျှောက်ထားရမည်ဖြစ်ပါသည်။</p>
+                <p class="text-primary">
+                    <span class="mm">ထုတ်ကုန်ပစ္စည်းနှင့် ကုန်ကြမ်းတိုးမြှင့်သည့်လျှောက်လွှာအား
+                        လျှောက်ထားဆဲဖြစ်နေပါသဖြင့် ကော်မရှင်ခွင့်ပြုပြီးမှ ထပ်မံလျှောက်ထားရမည်ဖြစ်ပါသည်။
+                    </span>
+                    <span class="en">The application for increasing product and raw materials is still being applied for, and
+                        will have to be applied again after the commission approves.
+                    </span>
+                </p>
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="en">Cover Letter (Reason Details)</span><span
-                            class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
+                    <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
+                            class="mm">ကုမ္ပဏီတင်ပြစာ </span></label>
                     <input type="file" class="form-control mt-1" name="coverLetter" required accept=".pdf">
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">Board of Direcotrs' resolution</span><span
-                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                    <label class="required" for=""><span class="en">Board of Direcotrs' resolution </span><span
+                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                     <input type="file" class="form-control mt-1" name="bod" required accept=".pdf">
                 </div>
                 <div class="col-md-6 d-none mt-2" id="increaseInv">
@@ -389,7 +418,7 @@
                     </div>
                     <div class="mt-3 d-flex justify-content-center">
                         <button type="button" onclick="addDynamicAttach2()" id="dynamic-attach-add-more-btn2"
-                            class="btn-sm btn-outline-green">+ Add More</button>
+                            class="btn btn-sm btn-outline-green">+ Add More</button>
                     </div>
                 </div>
                 <hr class="mt-3">

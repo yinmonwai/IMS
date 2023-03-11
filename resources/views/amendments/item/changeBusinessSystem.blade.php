@@ -107,38 +107,51 @@
             <div class="row mt-2">
                 <div class="col-12 ">
                     <fieldset class="form-group">
-                        <label><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း</span><span class="en">Reason
+                        <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Reason
                             </span></label>
                         <br />
-                        <textarea class="form-control mt-1" name="reason" rows="4"></textarea>
+                        <textarea class="form-control mt-1" name="reason" rows="4" required></textarea>
                     </fieldset>
                 </div>
             </div>
             <div class="mt-3 text-primary">
                 <input type="radio" name="changeType" id="cmp" value="cmp" class="form-check-input">
-                <label for="cmp">CMP မှ FOB သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) FOB မှ CMP သို့ ပြောင်းလဲခြင်း ဖြစ်ပါက
+                <label for="cmp">
+                    <span class="mm">CMP မှ FOB သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) FOB မှ CMP သို့ ပြောင်းလဲခြင်း ဖြစ်ပါက</span>
+                    <span class="en">In case of conversion from CMP to FOB (or conversion from FOB to CMP)</span>
                 </label>
                 <br><br>
                 <input type="radio" name="changeType" id="skd" value="skd" class="form-check-input">
-                <label for="skd">SKD မှ CKD သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) CKD မှ SKD သို့ ပြောင်းလဲခြင်း ဖြစ်ပါက
+                <label for="skd">
+                    <span class="mm"> SKD မှ CKD သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) CKD မှ SKD သို့ ပြောင်းလဲခြင်း ဖြစ်ပါက</span>
+                    <span class="en">In case of conversion from SKD to CKD (or conversion from CKD to SKD)</span>
                 </label>
                 <br><br>
             </div>
             <input type="checkbox" name="productChange" id="productChange">
-            <label for="productChange" class="text-primary mb-3">လုပ်ငန်းဆောင်ရွက်သည့်စနစ် ပြောင်းလဲခြင်းကြောင့်
-                ထုတ်ကုန်ပစ္စည်းနှင့်ကုန်ကြမ်းများပါ ပြောင်းလဲမှုရှိပါသလား။ </label>
+            <label for="productChange" class="text-primary mb-3">
+                <span class="en">Are there changes in products and raw materials due to changes in the operating system? </span>
+                <span class="mm">လုပ်ငန်းဆောင်ရွက်သည့်စနစ် ပြောင်းလဲခြင်းကြောင့် ထုတ်ကုန်ပစ္စည်းနှင့်ကုန်ကြမ်းများပါ ပြောင်းလဲမှုရှိပါသလား။ </span>
+            </label>
             <div id="productChangeAlert" class="d-none">
-                <p class="text-danger">ထုတ်ကုန်တိုးနှင့် ကုန်ကြမ်းတိုးမြှင့်မည့် လျှောက်လွှာအားထပ်မံလျှောက်ထားရမည်ဖြစ်ပါသည်။
+                <p class="text-danger">
+                    <span class="mm">ထုတ်ကုန်တိုးနှင့် ကုန်ကြမ်းတိုးမြှင့်မည့် လျှောက်လွှာအားထပ်မံလျှောက်ထားရမည်ဖြစ်ပါသည်။</span>
+                    <span class="en">The application that will increase the product and increase the raw material will have to be applied again.</span>
                     <a href="{{ route('amendProduct') }}">[Link]</a>
                 </p>
             </div>
             <div class="my-3">
                 <input type="checkbox" name="changeRatio" id="changeRatio" value="1">
-                <label class="text-primary" for="changeRatio">လုပ်ငန်းဆောင်ရွက်သည့်စနစ် ပြောင်းလဲခြင်းကြောင့် ထုတ်ကုန်များ၏
-                    ပြည်တွင်း/ပြည်ပရောင်းချသည့်ပုံစံပြောင်းလဲပါသလား။</label>
+                <label class="text-primary" for="changeRatio">
+                    <span class="mm">လုပ်ငန်းဆောင်ရွက်သည့်စနစ် ပြောင်းလဲခြင်းကြောင့် ထုတ်ကုန်များ၏ ပြည်တွင်း/ပြည်ပရောင်းချသည့်ပုံစံပြောင်းလဲပါသလား။</span>
+                    <span class="en">Has the way the products are sold domestically/externally changed due to the change in the operating system?</span>
+                </label>
             </div>
             <div id="changeRatioDiv" class="d-none mt-2">
-                <p class="text-danger">ထုတ်ကုန်များ၏ ပြည်တွင်း/ပြည်ပရောင်းချသည့်ပုံစံအား ပြင်ဆင်ရန်</p>
+                <p class="text-danger">
+                    <span class="mm">ထုတ်ကုန်များ၏ ပြည်တွင်း/ပြည်ပရောင်းချသည့်ပုံစံအား ပြင်ဆင်ရန် </span>
+                    <span class="en">To prepare the internal/external sales model of the products </span>
+                </p>
                 <table class="table table-bordered hover cell-border data-table text-center" id="myTableProduct"
                     width="100%">
                     <thead>
@@ -164,24 +177,24 @@
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
-                    <label for=""><span class="en">Cover Letter (Reason Details)</span><span
-                            class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
+                    <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
+                            class="mm">ကုမ္ပဏီတင်ပြစာ </span></label>
                     <input type="file" class="form-control mt-1" name="coverLetter" required accept=".pdf">
                 </div>
                 <div class="col-md-6">
-                    <label for=""><span class="en">Board of Direcotrs' resolution</span><span
-                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက်</span></label>
+                    <label class="required" for=""><span class="en">Board of Direcotrs' resolution </span><span
+                            class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                     <input type="file" class="form-control mt-1" name="bod" required accept=".pdf">
                 </div>
                 <div class="col-md-6 mt-3">
-                    <label for=""><span class="en">MIC Permit</span><span
-                            class="mm">ကော်မရှင်ခွင့်ပြုမိန့်(သို့)အတည်ပြုမိန့်</span></label>
+                    <label for=""><span class="en">MIC Permit </span><span
+                            class="mm">ကော်မရှင်ခွင့်ပြုမိန့်(သို့)အတည်ပြုမိန့် </span></label>
                     <input type="file" class="form-control mt-1" name="permit" accept=".pdf">
                 </div>
                 <div class="col-md-6">
                     <label for="" class="mt-3"><span class="en">Contract (draft)</span><span
                             class="mm">စာချုပ်ချုပ်ဆိုထားခြင်းရှိပါက စာချုပ်မူကြမ်း</span><span
-                            class="text-danger">(If any*)</span></label>
+                            class="text-danger">(If any)</span></label>
                     <input type="file" class="form-control mt-1" name="draftContract" accept=".pdf">
                 </div>
                 <div class="col-md-6">
@@ -232,7 +245,10 @@
                 </div>
             </div>
             <div class="row mt-3">
-                <small class="text-danger mt-2">ယခင်ပြင်ဆင်၊ ဖြည့်စွက်သည့်စာရှိပါက ဖိုင်တွဲရန်</small>
+                <small class="text-danger mt-2">
+                    <span class="mm">ယခင်ပြင်ဆင်၊ ဖြည့်စွက်သည့်စာရှိပါက ဖိုင်တွဲရန်</span>
+                    <span class="en">If there is a supplemental letter, attach it to the file</span>
+                </small>
                 <div class="col-md-6 p-3">
                     <div id="dynamic-attach-area2">
                         <label><span class="en">MIC Approve Letter</span><span
@@ -244,7 +260,7 @@
                     </div>
                     <div class="mt-3 d-flex justify-content-center">
                         <button type="button" onclick="addDynamicAttach2()" id="dynamic-attach-add-more-btn2"
-                            class="btn-sm btn-outline-green">+ Add More</button>
+                            class="btn btn-sm btn-outline-green">+ Add More</button>
                     </div>
                 </div>
                 <hr class="mt-3">

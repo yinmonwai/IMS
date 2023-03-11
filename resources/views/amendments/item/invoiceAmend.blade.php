@@ -115,21 +115,30 @@
                         $i = 0;
                     @endphp
                     <div id="dynamic-attach-area3" class="mt-3 px-2" value="{{ $i }}">
-                        <p class="text-danger my-3">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့်
-                            ရည်ညွှန်းစာ *</p>
+                        <p class="text-danger my-3 mm">** မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏ တင်သွင်းခွင့်ပြုခဲ့သည့် ရည်ညွှန်းစာ *</p>
+                        <p class="text-danger my-3 en">** Reference letter approved by the Myanmar Investment Commission *</p>
                         <div class="row mt-3">
                             <div class="col-md-4 px-4">
-                                <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
-                                <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]">
-                                <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                                <label class="required" for="permitno">
+                                    <span class="en">Letter number (Enter in Burmese) </span>
+                                    <span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ) </span>
+                                </label>
+                                <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]" required>
+                                <small class="text-danger"><span class="mm"> ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                             </div>
                             <div class="col-md-4 px-4">
-                                <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
-                                <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
+                                <label class="required" for="permitdate">
+                                    <span class="en">Date of issuance of letter number </span>
+                                    <span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ </span>
+                                </label>
+                                <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]" required>
                             </div>
                             <div class="col-md-4 p-6">
-                                <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
-                                <input id="permit" type="file" class="form-control mt-1" name="permit[]"
+                                <label class="required" for="permit">
+                                    <span class="mm">MIC အတည်ပြုပေးစာ</span>
+                                    <span class="en">MIC Approve Letter</span>
+                                <span class="text-danger">(*.pdf) </span></label>
+                                <input id="permit" type="file" class="form-control mt-1" name="permit[]" required
                                     accept=".pdf">
                             </div>
                         </div>
@@ -142,9 +151,11 @@
                 <div class="border ms-2 mr-4 mt-4">
                     <div class="row m-2 mb-4">
                         <div class="col-md-6">
-                            <label class="mb-2"><span class="en">Cover Letter</span><span
-                                    class="mm">ကုမ္ပဏီတင်ပြစာ</span></label>
-                            <input type="file" class="form-control mt-1" name="coverLetter" accept=".pdf">
+                            <label class="mb-2 required">
+                                <span class="en">Cover Letter </span>
+                                <span class="mm">ကုမ္ပဏီတင်ပြစာ </span>
+                            </label>
+                            <input type="file" class="form-control mt-1" name="coverLetter" accept=".pdf" required>
                         </div>
                     </div>
                 </div>
@@ -367,17 +378,17 @@
 
               <div class="row mt-3">
                   <div class="col-md-4 px-4">
-                    <label for="permitno">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ)</label>
-                    <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]" >
-                    <small class="text-danger">ဥပမာ။ မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
+                    <label class="required" for="permitno"><span class="mm">စာနံပါတ် (မြန်မာလိုရိုက်ထည့်ပါ) </span><span class="en">Letter number (Enter in Burmese) </span></label>
+                    <input id="permitno" type="text" class="form-control mt-1" name="permitNo[]" required>
+                    <small class="text-danger"><span class="mm">ဥပမာ။</span><span class="en">Example:</span> မရက-၉/န-ထွေ/၂၀၂၂(၂၀၄၃၉)</small>
                   </div>
                   <div class="col-md-4 px-4">
-                    <label for="permitdate">စာနံပါတ်ထုတ်ပေးသည့်နေစွဲ</label>
-                    <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]">
+                    <label class="required" for="permitdate"><span class="mm">စာနံပါတ်ထုတ်ပေးသည့်နေ့စွဲ </span><span class="en">Date of issuance of letter number </span></label>
+                    <input id="permitdate" type="date" class="form-control mt-1" name="permitDate[]" required>
                   </div>
                   <div class="col-md-4 p-6">
-                    <label for="permit">MIC Approve Letter <span class="text-danger">(*.pdf)</span></label>
-                    <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" >
+                    <label for="permit"><span class="en">MIC Approve Letter</span><span class="mm">MIC အတည်ပြုပေးစာ</span><span class="text-danger">(*.pdf) </span></label>
+                    <input id="permit" type="file" class="form-control mt-1" name="permit[]"  accept=".pdf" required>
                   </div>
               </div>
 
