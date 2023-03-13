@@ -27,6 +27,21 @@ $(document).ready(function () {
                     $("#shareloan").val(response.shareholder.loan);
                     $("#shareckltotal").val(response.shareholder.ckltotal);
                     $("#sharetotalpercent").val(response.shareholder.totalpercent);
+                    $('#ultiInvest').val(response.shareholder.ultiInvest);
+
+                    var ultiCountryName = "";
+                    for (var i = 0; i < country.length; i++) {
+                        if (
+                            response.shareholder.ultiCountry == country[i]["id"]
+                        ) {
+                            ultiCountryName = country[i]["CountryName"];
+                            break;
+                        }
+                    }
+                    var ultiCountry="";
+                    ultiCountry += `<option >${ultiCountryName}</option>`;
+                    $(".ultiCountry").html(ultiCountry);
+                    
                     if (response.shareholder.currency_id == 1) {
                         $("#currency_idu").val("USD");
                     } else {

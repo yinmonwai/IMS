@@ -3949,6 +3949,21 @@
                             </fieldset>
                         </div>
                     </div>
+                    <div class="row mt-3">
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required"><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူအမည်</span><span class="en">Ultimate Investor Name</span></label>
+                                <input id="ultiInvest" type="text" class="form-control ultiInvest" name="ultiInvest" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required"><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူနိုင်ငံ</span><span class="en">Ultmate Investor Country</span></label>
+                                <select id="ultiCounty" class="form-control ultiCountry" name="ultiCountry" disabled>
+                                </select>
+                            </fieldset>
+                        </div>
+                    </div>
                     <div class="ifshare">
 
                     </div>
