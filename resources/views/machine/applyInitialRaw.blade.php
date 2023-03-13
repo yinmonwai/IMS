@@ -73,7 +73,7 @@
             @csrf
             <input type="hidden" name="appType_id" value="{{ $appType_id }}">
             <div class="my-5 tabcontent mx-2">
-                <table class="hover cell-border text-center compact" id="myTableRaw">
+                <table class="table table-border mt-2 hover cell-border text-center compact" id="myTableRaw">
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr class="tr">
                             <th colspan="10"><span class="mm"><b>ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်း ပစ္စည်း</b></span>
@@ -89,13 +89,33 @@
                             <th><span class="en">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
                             <th><span class="en">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
                                     နိုင်ငံ</span></th>
-                            <th><span class="en">Import Qty</span><span class="mm">တင်သွင်းမည့် <br> အရေအတွက်</span>
-                            </th>
-                            <th></th>
-                            <th></th>
+                            <th><span class="en">Original Import Qty</span><span class="mm">မူလတင်သွင်းမည့် <br> အရေအတွက်</span></th>
+                            <th><span class="en">Amend Import Qty</span><span class="mm">ယခုတင်သွင်းမည့် <br> အရေအတွက်</span></th>
+                            {{-- <th></th> --}}
+                            {{-- <th></th> --}}
                         </tr>
                     </thead>
-
+                    <tbody>
+                        @php
+                            $i = 1;
+                        @endphp
+                        @foreach ($raws as $raw)
+                            @php
+                                $qty = (($raw->Qty)/12)*2;
+                            @endphp
+                            <tr>
+                                <td>{{ $i++ }}</td>
+                                <td>{{ $raw->Description }}<br>{{ $raw->hs_code->code }}</td>
+                                <td>{{ $raw->Unit }}</td>
+                                <td>{{ $raw->Qty }}</td>
+                                <td>{{ $raw->UnitPrice }}</td>
+                                <td>{{ $raw->TotalPrice }}</td>
+                                <td><x-countries :countries="$countries" :val="$raw" /></td>
+                                <td><input class="text-center" type="number" value="{{ number_format($qty,2) }}" disabled></td>
+                                <td><input class="text-center" name="qty{{ $raw->id }}" max="{{ number_format($qty,2) }}" step="0.01" type="number"></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
                 </table>
                 <input type="hidden" id="totalAmount">
                 <div class="my-5">

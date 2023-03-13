@@ -1,1 +1,1 @@
-{{$countries->whereIn('id', $val->countries_id)->map->CountryName->join(', ')}}
+{{$countries->whereIn('id', explode(',', $val->countries_id))->map->CountryName->join(', ')}}

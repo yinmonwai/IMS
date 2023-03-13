@@ -1607,8 +1607,9 @@ class HomeController extends Controller
         $raws = ApplicationDetailInitialRaw::where('applicationHead_id', $id)->get();
         $item_attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
+        $countries = Country::all();
 
-        return view('machine.initialRawShow', compact('raws', 'item_attaches', 'invoices'));
+        return view('machine.initialRawShow', compact('raws', 'item_attaches', 'invoices','countries'));
     }
 
     // initial raw form 6 send back

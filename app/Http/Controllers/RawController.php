@@ -975,7 +975,21 @@ class RawController extends Controller
         $hsCode = HsCode::all();
         $countries = Country::all();
 
-        return view('machine.applyInitialRaw', compact('hsCode', 'countries', 'appType_id'));
+        // $raws = DB::table('approved_proposal_raws as am')
+        //     ->leftjoin('countries', 'am.country_id', '=', 'countries.id')
+        //     ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
+        //     ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
+        //     ->select('am.*', 'countries.CountryName', 'am.proposalHsCode_id as proposalCode', 'sec_hs_code_gps.code as HsCode', 'hs_codes.code as code')
+        //     ->where('user_id', Auth::user()->id)
+        //     ->where('itemType_id', '=', 1)
+        //     ->where('IsActive', '!=', 0)
+        //     ->get();
+        $raws = ApprovedProposalRaw::where('user_id', Auth::user()->id)
+            ->where('itemType_id', '=', 1)
+            ->where('IsActive', '!=', 0)
+            ->get();
+
+        return view('machine.applyInitialRaw', compact('hsCode', 'countries', 'appType_id','raws'));
     }
 
     // fetch initial raw
@@ -1075,7 +1089,10 @@ class RawController extends Controller
             ->where('IsActive', '!=', 0)
             ->get();
         foreach ($raws as $raw) {
-            if ($request->has('checkbox'.$raw->id)) {
+            $imp_qty = 'qty'.$raw->id;
+            // $countries = implode(",",$country_array);
+
+            // if ($request->has('checkbox'.$raw->id)) {
                 ApplicationDetailInitialRaw::create([
                     'applicationHead_id' => $application_head->id,
                     'user_id' => $user_id,
@@ -1093,9 +1110,12 @@ class RawController extends Controller
                     'itemType_id' => $raw->itemType_id,
                     'IsTaxExempted' => $raw->IsTaxExempted,
                     'IsTaxExemptedCO' => 1,
-                    'ImportQty' => $request->qty[$raw->id],
+                    // 'ImportQty' => $request->qty[$raw->id],
+                    'countries_id'=>$raw->countries_id,
+                    'ImportQty' => $request->$imp_qty,
+
                 ]);
-            }
+            // }
         }
         // Save invoice data and attach
         if ($request->hasfile('invoice')) {

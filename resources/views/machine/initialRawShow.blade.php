@@ -75,7 +75,8 @@
                     <th><span class="en">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
                     <th><span class="en">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
                             နိုင်ငံ</span></th>
-                    <th><span class="en">Import Qty</span><span class="mm">တင်သွင်းမည့် <br> အရေအတွက်</span></th>
+                    <th><span class="en">Original Import Qty</span><span class="mm">မူလ တင်သွင်းမည့် <br> အရေအတွက်</span></th>
+                    <th><span class="en">Amend Import Qty</span><span class="mm">ယခု တင်သွင်းမည့် <br> အရေအတွက်</span></th>
                 </tr>
             </thead>
 
@@ -90,16 +91,19 @@
                         $unitPrice = $val->UnitPrice;
                         $subTotal = $val->TotalPrice;
                         $total += $subTotal;
+                        $original_imp_qty = ((($val->Qty)/12) * 2);
                     @endphp
                     <tr>
                         <td>{{ $i++ }}</td>
-                        <td>{{ $val->Description }} <br> {{ $val->sec_hs_code->code }}</td>
+                        <td>{{ $val->Description }} <br> {{ $val->hs_code->code }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $subTotal }}</td>
-                        <td>{{ $val->country != null ? $val->country->CountryName : '-' }}</td>
-                        <td>{{ $val->ImportQty }}</td>
+                        {{-- <td>{{ $val->country != null ? $val->country->CountryName : '-' }}</td> --}}
+                        <td><x-countries :val="$val" :countries="$countries" /></td>
+                        <td>{{ number_format($original_imp_qty,2) }}</td>
+                        <td>{{ number_format($val->ImportQty,2) }}</td>
                     </tr>
                 @endforeach
             </tbody>

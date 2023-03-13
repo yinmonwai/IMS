@@ -42,14 +42,9 @@ class ApprovedProposalRaw extends Model
         return $this->belongsTo(SecHsCodeGp::class, 'hsCode_id');
     }
 
-    public function getCountriesIdAttribute($v)
-    {
-        return explode(',', $v);
-    }
-
     public function getCountriesAttribute($v)
     {
-        return Country::whereIn('id', $this->countries_id)->get();
+        return Country::whereIn('id', explode(',', $this->countries_id))->get();
     }
 
     public function qty_amends()
