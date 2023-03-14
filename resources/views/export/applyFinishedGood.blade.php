@@ -219,7 +219,10 @@
                                 {{-- hide completely applied item ($balanceQty is 0) --}}
                                 <tr>
                                     <td>{{ $i++ }}</td>
-                                    <td>{{ $val->Description }} <br> {{ $val->code }}</td>
+                                    <td>
+                                        <input type="hidden" name="description[{{ $val->id }}]" id="" value="{{ $val->Description }}">
+                                        <input type="hidden" name="code[{{ $val->id }}]" id="" value="{{ $val->code }}">
+                                        {{ $val->Description }} <br> {{ $val->code }}</td>
                                     <td>{{ $val->Qty }}</td>
                                     <td>{{ $total }} $</td>
                                     <td>{{ $appliedQty }}</td>
@@ -411,7 +414,10 @@
                                 {{-- hide completely applied item ($balanceQty is 0) --}}
                                 <tr>
                                     <td>{{ $i++ }}</td>
-                                    <td>{{ $val->Description }} <br> {{ $val->code }}</td>
+                                    <td>
+                                        <input type="hidden" name="description[{{ $val->id }}]" value="{{ $val->Description }}" id="">
+                                        <input type="hidden" name="code[{{ $val->id }}]" value="{{ $val->code }}" id="">
+                                        {{ $val->Description }} <br> {{ $val->code }}</td>
                                     <td>{{ $val->Qty }}</td>
                                     <td>{{ $total }} $</td>
                                     <td>{{ $appliedQty }}</td>

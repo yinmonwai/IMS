@@ -91,7 +91,7 @@
                             $appliedAmount = 0;
                             $applyingQty = 0;
                             $applyingAmount = 0;
-                            
+
                             $applied = DB::table('application_detail_finished_goods as ad')
                                 ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportAmount) AS amount'))
                                 ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -101,7 +101,7 @@
                                 ->where('ad.user_id', Auth::user()->id)
                                 ->groupBy('ad.product_id')
                                 ->get();
-                            
+
                             $applying = DB::table('application_detail_finished_goods as ad')
                                 ->select(DB::raw('SUM(ExportQty) AS qty, SUM(ExportQty) AS amount'))
                                 ->join('application_heads as ah', 'ad.applicationHead_id', '=', 'ah.id')
@@ -112,23 +112,23 @@
                                 ->where('ad.user_id', Auth::user()->id)
                                 ->groupBy('ad.product_id')
                                 ->get();
-                            
+
                             $subtotal = $val->Qty * $val->UnitPrice;
                             $total += $subtotal;
-                            
+
                             if ($applied->count() != 0) {
                                 $appliedQty = $applied[0]->qty;
                                 $appliedAmount = $applied[0]->amount;
                             }
-                            
+
                             if ($applying->count() != 0) {
                                 $applyingQty = $applying[0]->qty;
                                 $applyingAmount = $applying[0]->amount;
                             }
-                            
+
                             // for balance qty and amount
                             $balanceQty = $val->Qty - ($appliedQty + $applyingQty);
-                            
+
                             if ($balanceQty == 0) {
                                 $balanceAmt = 0;
                             } else {
@@ -199,6 +199,9 @@
                 </div>
             </div>
             <br><br>
+            <a href="{{ URL::previous() }}" class="btn btn-outline-dark">Back</a>
+            <br><br>
+
         </div>
 
         <!-- ------------------------------------------------------------------------------------------------ -->
@@ -227,7 +230,7 @@
                     `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);

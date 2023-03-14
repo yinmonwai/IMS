@@ -9,7 +9,7 @@ class ApplicationDetailFinishedGood extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id', 'user_id', 'product_id', 'ApplyTimes', 'status_id', 'ExportQty', 'ExportPrice', 'ExportAmount'];
+    protected $fillable = ['applicationHead_id', 'user_id', 'product_id', 'ApplyTimes', 'status_id', 'ExportQty', 'ExportPrice', 'ExportAmount','Description','code'];
 
     public function country()
     {

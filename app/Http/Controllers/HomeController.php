@@ -56,6 +56,7 @@ use App\Models\OtherProposalCapital;
 use App\Models\ProposalCapital;
 use App\Models\LandLeaseContractHistory;
 use App\Models\AppDetailLandLeaseContract;
+use App\Models\ApplicationDetailFinishedGood;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -2175,5 +2176,14 @@ class HomeController extends Controller
         $amendList = AppDetailAmendContract::where('applicationHead_id',$id)->get();
 
         return view('finance.landContractShow',compact('history','amend','amendList','attaches'));
+    }
+    public function finishGoodShow($id){
+        $products= ApplicationDetailFinishedGood::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
+        $item_data = ApplyItemData::where('applicationHead_id',$id)->where('status_id',1)->first();
+
+        $item_attaches = ItemAttach::where('applicationHead_id',$id)->get();
+        $invoices = Invoice::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
+
+        return view('export.finishGoodShow',compact('products','item_data','item_attaches','invoices'));
     }
 }
