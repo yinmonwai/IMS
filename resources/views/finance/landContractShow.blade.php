@@ -63,34 +63,74 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>ငှားရမ်းမည့်မြေနေရာ</td>
+                        <td>
+                            <span class="mm">ငှားရမ်းမည့်မြေနေရာ</span>
+                            <span class="en">Land to be leased</span>
+                        </td>
                         <td>{{ $history->DetailAddress }}</td>
                         <td>{{ $amend->DetailAddress }}</td>
                     </tr>
                     <tr>
-                        <td>ငှားရမ်းသည့်ပစ္စည်း</td>
-                        <td>{{ $history->rentTypes == 1 ? 'မြေ' : 'မြေနှင့်အဆောက်အဦး' }}</td>
-                        <td>{{ $amend->rentTypes == 1 ? 'မြေ' : 'မြေနှင့်အဆောက်အဦး' }}</td>
+                        <td>
+                            <span class="en">Rental property</span>
+                            <span class="mm">ငှားရမ်းသည့်ပစ္စည်း</span>
+                        </td>
+                        <td>
+                            <span class="mm">{{ $history->rentTypes == 1 ? 'မြေ' : 'မြေနှင့်အဆောက်အဦး' }}</span>
+                            <span class="en">{{ $history->rentTypes == 1 ? 'Land' : 'LandAndBuilding' }}</span>
+                        </td>
+                        <td>
+                            <span class="mm">{{ $amend->rentTypes == 1 ? 'မြေ' : 'မြေနှင့်အဆောက်အဦး' }}</span>
+                            <span class="en">{{ $amend->rentTypes == 1 ? 'Land' : 'LandAndBuilding' }}</span>
+                        </td>
                     </tr>
                     <tr>
-                        <td>မြေငှားကာလ</td>
-                        <td>{{ $history->leasePeriod }} <br> (<span id="oldStart"></span> မှ <span id="oldEnd"></span>
-                            ထိ)</td>
-                        <td>{{ $amend->leasePeriod }} <br> (<span id="newStart"></span> မှ <span id="newEnd"></span>
-                            ထိ)</td>
+                        <td>
+                            <span class="mm">မြေငှားကာလ</span>
+                            <span class="en">Land lease period</span>
+                        </td>
+                        <td>
+                            {{ $history->leasePeriod }} <br> (<span id="oldStart"></span> မှ <span id="oldEnd"></span>
+                                ထိ)
+                        </td>
+                        <td>
+                            {{ $amend->leasePeriod }} <br> (<span id="newStart"></span> မှ <span id="newEnd"></span>
+                            ထိ)
+                        </td>
                     </tr>
                     <tr>
-                        <td>မြေဧရိယာအကျယ်အဝန်း</td>
-                        <td><?php echo en2mmNumber($history->landAreaAcres); ?> ဧက</td>
-                        <td><?php echo en2mmNumber($amend->landAreaAcres); ?> ဧက</td>
+                        <td>
+                            <span class="mm">မြေဧရိယာအကျယ်အဝန်း</span>
+                            <span class="en">Land Area</span>
+                        </td>
+                        <td>
+                            <span class="mm"><?php echo en2mmNumber($history->landAreaAcres); ?> ဧက</span>
+                            <span class="en"> {{ $history->landAreaAcres }} Acres</span>
+                        </td>
+                        <td>
+                            <span class="mm"><?php echo en2mmNumber($amend->landAreaAcres); ?> ဧက</span>
+                            <span class="en">{{ $amend->landAreaAcres }} Acres</span>
+                        </td>
                     </tr>
                     <tr>
-                        <td>မြေငှားရမ်းခ</td>
-                        <td>တစ်နှစ်လျှင် {{ $history->currency_id == 1 ? 'ကျပ် ' : '$ ' }} <?php echo en2mmNumber($history->leasePriceOneYear); ?></td>
-                        <td>တစ်နှစ်လျှင် {{ $amend->currency_id == 1 ? 'ကျပ် ' : '$ ' }} <?php echo en2mmNumber($amend->leasePriceOneYear); ?></td>
+                        <td>
+                            <span class="mm">မြေငှားရမ်းခ</span>
+                            <span class="en">Land rent</span>
+                        </td>
+                        <td>
+                            <span class="mm">တစ်နှစ်လျှင် {{ $history->currency_id == 1 ? 'ကျပ် ' : '$ ' }} <?php echo en2mmNumber($history->leasePriceOneYear); ?></span>
+                            <span class="en"> {{ $history->currency_id == 1 ? 'Kyat ' : '$ ' }} {{ $history->leasePriceOneYear }} per year</span>
+                        </td>
+                        <td>
+                            <span class="mm">တစ်နှစ်လျှင် {{ $amend->currency_id == 1 ? 'ကျပ် ' : '$ ' }} <?php echo en2mmNumber($amend->leasePriceOneYear); ?></span>
+                            <span class="en">{{ $amend->currency_id == 1 ? 'Kyat ' : '$ ' }} {{ $amend->leasePriceOneYear }} per year</span>
+                        </td>
                     </tr>
                     <tr>
-                        <td>မြေပိုင်ရှင်အမည်</td>
+                        <td>
+                            <span class="mm">မြေပိုင်ရှင်အမည်</span>
+                            <span class="en">Land Owner</span>
+                        </td>
                         <td>{{ $history->Name }}{{ $history->CompanyName }}{{ $history->GovernmentName }}</td>
                         <td>{{ $amend->Name }}{{ $history->CompanyName }}{{ $history->GovernmentName }}</td>
                     </tr>
@@ -100,7 +140,10 @@
             <table class="table table-bordered m-2 mt-5 text-center {{ $amendList->count() == 0 ? 'd-none' : '' }}">
                 <thead>
                     <tr>
-                        <th colspan="2">စာချုပ်ပါအချက်များ ပြင်ဆင်ချက်ပြ ဇယား</th>
+                        <th colspan="2">
+                            <span class="en">Table showing amendment of contract points</span>
+                            <span class="mm">စာချုပ်ပါအချက်များ ပြင်ဆင်ချက်ပြ ဇယား</span>
+                        </th>
                     </tr>
                     <tr>
                         <th width="50%"><span class="en">Original</span><span class="mm">မူလ</span></th>
@@ -121,7 +164,7 @@
             {
                 $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
                 $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-            
+
                 return str_replace($en, $my, (string) $content);
             }
             ?>
@@ -131,7 +174,10 @@
                 @foreach ($attaches as $attach)
                     <div class="row">
                         <div class="col">
-                            <p>{{ $attach->attach_description->name }}</p>
+                            <p>
+                                <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                <span class="en">{{ $attach->attach_description->name }}</span>
+                            </p>
                         </div>
                         <div class="col">
                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -140,6 +186,7 @@
                     <hr class="text-center" style="max-width: 95%;">
                 @endforeach
             </div>
+            <a href="{{ URL::previous() }}" class="btn btn-outline-dark">Back</a>
         </div>
         <br><br>
         <script src="{{ asset('js/customJSFiles/amend/landLeaseContract.js') }}"></script>
