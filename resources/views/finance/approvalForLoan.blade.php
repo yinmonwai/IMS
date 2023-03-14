@@ -507,7 +507,6 @@
                 $('.removeLoan').removeClass('d-none');
             }
         });
-        $("#changeLoan").click();
 
         $('.currency').change(function(e) {
             e.preventDefault();
