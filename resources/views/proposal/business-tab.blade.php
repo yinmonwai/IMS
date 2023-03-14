@@ -135,6 +135,12 @@
                         construction extend)</span>
                 </span>
                 <br>
+                <x-yes-no class="mt-2" name="is_phase_construction" :value="profile()->is_phase_construction">
+                    <x-slot name="title">
+                        <div class="mm"><strong>Phase</strong> ဖြင့်တည်ဆောက်ခြင်းဖြစ်ပါသလား</div>
+                        <div class="en">Are constructions with <strong>Phase</strong>?</div>
+                    </x-slot>
+                </x-yes-no>
                 <a class="mb-2 btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}" data-bs-toggle="modal"
                     data-bs-target="#construction_info"><i class="fa fa-plus-circle"></i> <span
                         class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></a>
@@ -144,6 +150,10 @@
                             <table class="table-bordered table text-center">
                                 <thead>
                                     <tr>
+                                        <th class="phase-info">
+                                            <span class="mm">တည်ဆောက်ရေးကာလအဆင့်</span>
+                                            <span class="en">Construction Phase</span>
+                                        </th>
                                         <th>
                                             <span class="mm">အကြောင်းအရာ</span> <span
                                                 class="en">Information</span>
@@ -170,6 +180,18 @@
 
                                 </tbody>
                             </table>
+
+                            {{-- todo --}}
+                            <p @class(["phase_construction_period alert alert-danger", 'd-none' => !profile()->phaseMissing])>
+                                <strong class="mm">တည်ဆောက်ရေးကာလများအားလုံးတွင် Phase လိုအပ်ပါသည်</strong>
+                                <strong class="en">Construction Phase is required for all construction periods</strong>
+                            </p>
+
+                            {{-- todo --}}
+                            <p @class(["duplicated_construction_period alert alert-danger", 'd-none' => !profile()->hasDuplicatedConstruction])>
+                                <strong class="mm">(မူလ, ပထမအကြိမ်, ဒုတိယအကြိမ်)တည်ဆောက်ရေးကာလများသည် တစ်ခုထက်ပို၍မရပါ</strong>
+                                <strong class="en">Duplicated construction periods</strong>
+                            </p>
                         </div>
                     </div>
                 </div>

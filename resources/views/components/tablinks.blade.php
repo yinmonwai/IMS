@@ -85,7 +85,8 @@
     $(window).on('popstate', () => navigate())
     $(() => navigate())
 
-    function navigate(hash = location.hash || '#profile') {
+    function navigate(hash = location.hash || sessionStorage.hash || '#profile') {
+        location.hash = sessionStorage.hash = hash
         $('.tablinks.current, .tabcontent.current').removeClass('current')
         $(hash).addClass('current')
         $('.tablinks').filter((_, v) => $(v).attr('href') === hash)

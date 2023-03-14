@@ -12,7 +12,7 @@
     @endforeach
     <td>{{ $val->UnitPrice }} $</td>
     <td>{{ $val->TotalPrice }} $</td>
-    <td><x-countries :val="$val"/></td>
+    <td><x-countries :val="$machine"/></td>
     <td>{{ $val->IsTaxExempted == 1 ? 'အခွန်ကင်းလွတ်' : 'အခွန်ပေးဆောင်' }}</td>
     <td>{{ $val->ImportQty }}</td>
     <td>{{ $val->ImportAmount }} $</td>
