@@ -15,7 +15,21 @@
                     </div>
                     <div class="row">
                         <input type="text" hidden id="con_id" name="id">
-                        <div class="col-12 mt-3">
+                        <div class="phase-info col mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">တည်ဆောက်ရေးကာလအဆင့်</span>
+                                    <span class="en">Construction Phase</span>
+                                </label>
+                                <select class="form-control" name="phase">
+                                    <option value="">Select</option>
+                                    @foreach (range(1,5) as $phase)
+                                        <option value="{{ $phase }}">Phase {{ $phase }}</option>
+                                    @endforeach
+                                </select>
+                            </fieldset>
+                        </div>
+                        <div class="col mt-3">
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">တည်ဆောက်ရေးကာလနှင့်ပတ်သက်သည့်အချက်အလက်
                                     </span><span class="en">Information of Construction Period </span>

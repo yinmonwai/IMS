@@ -3,6 +3,7 @@ $(document).ready(function () {
         '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
     getConstructionInfo();
 
+    let profile
     function getConstructionInfo() {
         let constructionTable = "";
         $.ajax({
@@ -11,25 +12,29 @@ $(document).ready(function () {
             dataType: "json",
             success: function (response) {
                 //  console.log(response.director)
+                profile = response.profile;
                 if (response.constructionPeriod.length !== 0) {
-                    let profileStatus = response.profile[0].status;
                     $("#constructionTable").html("");
+                    // todo
+                    $('.duplicated_construction_period').toggleClass('d-none', !profile.hasDuplicatedConstruction)
+                    // todo
+                    $('.phase_construction_period').toggleClass('d-none', !profile.phaseMissing)
+
+                    const labels = {
+                        0: {en: 'As Per Proposal', mm: 'မူလ'},
+                        1: {en: 'First Time Extenstion', mm: 'ပထမအကြိမ်'},
+                        2: {en: 'Second Times Extenstion', mm: 'ဒုတိယအကြိမ်'},
+                        3: {en: 'Another Extension', mm: 'ထပ်တိုး'},
+                    }
 
                     $.each(response.constructionPeriod, function (key, item) {
                         constructionTable += `<tr>`;
-                        if (item.ApplyTimes == "0") {
-                            constructionTable += `<td><span class="mm">မူလ</span><span class="en">As Per Proposal</span></td>`;
-                        } else if (item.ApplyTimes == "1") {
-                            constructionTable += `<td><span class="mm">ပထမအကြိမ်</span><span class="en">First Time Extenstion</span></td>`;
-                        } else if (item.ApplyTimes == "2") {
-                            constructionTable += `<td><span class="mm">ဒုတိယအကြိမ်</span><span class="en">Second Times Extenstion</span></td>`;
-                        } else if (item.ApplyTimes == "3") {
-                            constructionTable += `<td><span class="mm">ထပ်တိုး</span><span class="en">Another Extension</span></td>`;
-                        }
+                        constructionTable += `<td class="phase-info">${item.phase ? `Phase ${item.phase}` : '-'}</td>`;
+                        constructionTable += `<td><span class="mm">${labels[item.ApplyTimes].mm}</span><span class="en">${labels[item.ApplyTimes].en}</span></td>`;
                         constructionTable += `<td>${item.construction_date_from}</td>
 													<td>${item.construction_date_to}</td>`;
                         constructionTable += `<td>${formatPeriod(item.ConstructionYear,item.ConstructionMonth,item.ConstructionDay)}</td>`;
-                        if (profileStatus != 2) {
+                        if (profile.status != 2) {
                             constructionTable += `<td><button class="btn btn-warning edit_construction btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#construction_info" value="${item.id}"><i class="fas fa-edit"></i></button>
                             <button class="btn btn-danger delete_construction btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>\
 								</tr>`;
@@ -40,6 +45,7 @@ $(document).ready(function () {
                     constructionTable = noDataHTML;
                     $("#constructionTable").html(constructionTable);
                 }
+                $(myForm.is_phase_construction).trigger('change')
             },
         });
     }
@@ -77,6 +83,7 @@ $(document).ready(function () {
         e.preventDefault();
         let formData = new FormData($("#addConstructionInfo")[0]);
         formData.append(conEndDate.name, conEndDate.value);
+        formData.append('is_phase_construction', myForm.is_phase_construction.value);
         $.ajaxSetup({
             headers: {
                 "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
@@ -135,6 +142,7 @@ $(document).ready(function () {
             url:  route('getindiconstruction', {construction: construction_id}),
             dataType: "json",
             success: function (response) {
+                $(addConstructionInfo.phase).val(response.phase);
                 $("#constructionType").select().val(response.ApplyTimes).trigger("change");
                 $("#conStartDate").val(response.construction_date_from);
                 $("#conEndDate").val(response.construction_date_to);
@@ -144,4 +152,11 @@ $(document).ready(function () {
             },
         });
     });
+
+    $(myForm.is_phase_construction).change(function () {
+        const value = Boolean(+myForm.is_phase_construction.value)
+        $('.phase-info').toggle(value)
+        $('.phase_construction_period').toggleClass('d-none', !profile?.phaseMissing && !value)
+        $('.duplicated_construction_period').toggleClass('d-none', value || !profile?.hasDuplicatedConstruction)
+    }).trigger('change')
 });

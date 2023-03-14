@@ -5,6 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property int $hasDuplicatedConstruction
+ * @property bool $phaseMissing
+ */
 class Profile extends Model
 {
     use HasFactory;
@@ -17,6 +21,7 @@ class Profile extends Model
     //                     'OfficeAddress','CompanyLogo','CompanyLogoFileSize','investorType','local_sale_ratio','foreign_sale_ratio', 'BusinessTypeDes', 'BusinessSystem', 'phoneNo','emailAddress','status','remark','approved_by','ApproveDate'];
 
     protected $guarded = [];
+    protected $appends = ['hasDuplicatedConstruction', 'phaseMissing'];
 
     protected static function booted()
     {
@@ -199,5 +204,13 @@ class Profile extends Model
     {
         return $this->profile_remark()->where('submitted_section_id', 1)->exists()
         || $this->profile_remark()->count() === 4;
+    }
+
+    public function getHasDuplicatedConstructionAttribute() {
+        return $this->construction_period()->groupBy('phase', 'ApplyTimes')->havingRaw('COUNT(*) > 1')->selectRaw('null')->count();
+    }
+
+    public function getPhaseMissingAttribute() {
+        return $this->is_phase_construction && $this->construction_period()->whereNull('phase')->exists();
     }
 }

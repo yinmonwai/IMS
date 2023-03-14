@@ -2,13 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ActualProduct;
-use App\Models\ActualService;
 use App\Models\AffiliateInvestCompany;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppointedLabourOpening;
-use App\Models\ApprovedProposalMachine;
-use App\Models\ApprovedProposalRaw;
 use App\Models\BuildingInformation;
 use App\Models\BusinessActivity;
 use App\Models\BusinessInformation;
@@ -29,7 +25,6 @@ use App\Models\ForeignCapitalBroughtInfo;
 use App\Models\FormOfInvestment;
 use App\Models\HsCode;
 use App\Models\JointCompany;
-use App\Models\LabourIncreaseOpening;
 use App\Models\LandType;
 use App\Models\LoanInformation;
 use App\Models\LoanType;
@@ -47,7 +42,6 @@ use App\Models\ProfileAttatchment;
 use App\Models\ProfitTransfer;
 use App\Models\ProposalEmployee;
 use App\Models\ProposalEmploymentPlan;
-use App\Models\ProposalInvPeriod;
 use App\Models\ProposalLand;
 use App\Models\ProposalLandArea;
 use App\Models\ProposalLandLease;
@@ -55,12 +49,10 @@ use App\Models\Region;
 use App\Models\Sector;
 use App\Models\Shareholder;
 use App\Models\ShareTransfer;
-use App\Models\SpecificProduct;
 use App\Models\Subtownship;
 use App\Models\Township;
 use App\Models\User;
 use App\Models\WorkPermitDuration;
-use App\Models\YearlyProduct;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -174,7 +166,7 @@ class ProfileController extends Controller
         ));
     }
 
-    public function validateProfile()
+    public function profileValidator()
     {
         /** @var Profile */
         $profile = Auth::user()->profile;
@@ -189,7 +181,8 @@ class ProfileController extends Controller
         $total_investment_in_mmk = request('TotalInvestmentAmount') * (request('total_currency_id', 1) == 1 ? request('exchange_rate') : 1);
 
         $required_attach = fn ($tag, $field = true) => Rule::requiredIf(($field === true || request($field)) && $profile->profile_attaches()->tag($tag)->doesntExist());
-        validator(
+
+        return validator(
             request()->all(),
             collect([
                 'permit_attach',
@@ -224,8 +217,8 @@ class ProfileController extends Controller
                 'updated_raw_list_attach',
                 'amend_production_list_attach',
             ])->mapWithKeys(fn ($v) => [$v => $required_attach($v, Str::remove('_attach', $v))]))->toArray()
-        )->after(
-            fn (Validator $v) => $v->errors()->addIf(
+        )->after(fn (Validator $v) => $v->errors()
+            ->addIf(
                 $proposalEmp != $appointedLabour,
                 'appointed_labour',
                 'Appointed List must be equal to Foregin Technician List'
@@ -258,7 +251,8 @@ class ProfileController extends Controller
                 profile()->machines()->where('IsTaxExempted', 1)->sum('ImportAmount') > profile()->machines()->where('IsTaxExempted', 1)->sum('TotalPrice'),
                 'imported_exempt_machine_total',
                 'Total Imported Exempt Machines Amount must be less than or equal to Total Exempt Machines Amount'
-            ))->validate();
+            )
+        );
     }
 
     /**
@@ -286,6 +280,8 @@ class ProfileController extends Controller
             'totalMMK' => $getTotal('MMK'),
             'totalUSD' => $getTotal('USD'),
         ]);
+
+        $request->is_phase_construction || profile()->construction_period()->update(['phase' => null]);
 
         $profile->service_countries()->syncWithPivotValues($request->Scountry, ['type' => 'service']);
         $profile->product_countries()->syncWithPivotValues($request->Pcountry, ['type' => 'product']);
@@ -476,6 +472,8 @@ class ProfileController extends Controller
             'OfficeAddress' => $request->comOffAddress,
 
             'main_investor_type' => $main_investor_type,
+
+            'is_phase_construction' => request('is_phase_construction'),
 
             // Common Fileds
             'InvestorName' => $investor_individual_name,
@@ -685,12 +683,26 @@ class ProfileController extends Controller
             }
         }
 
-        $request->btnApprove && $this->validateProfile();
-        $profile->update(['status' => request('btnDraft') ? 0 : 1]);
+        if ($request->btnApprove) {
+            $v = $this->profileValidator();
+            $v->after(fn (Validator $v) => $v->errors()
+                ->addIf(
+                    profile()->hasDuplicatedConstruction,
+                    'duplicated_construction_period',
+                    'Duplication construction periods'
+                )->addIf(
+                    profile()->phaseMissing,
+                    'phase_construction_period',
+                    'Construction Phase is required for all construction period',
+                )
+            );
+            $v->validate();
+            $profile->update(['status' => 1]);
+        }
 
         Alert::success(request('btnDraft') ? 'Your profile/ve been updated' : 'Your profile/ve been submitted');
 
-        return back()->withInput();
+        return back();
     }
 
     public function saveOtherAttachments($name, $att, $fileSize, $group, $request, $profile)
@@ -2186,18 +2198,22 @@ class ProfileController extends Controller
     //add construction period
     public function addConstructionInfo(Request $request)
     {
+        $is_phase = $request->is_phase_construction == 1;
         $validator = validator($request->all(), [
             'conStartDate' => 'required|date',
             'conEndDate' => 'required|date|after_or_equal:conStartDate',
+            'phase' => [Rule::when($is_phase, Rule::in(range(1, 5)))],
             'constructionType' => [
-                'required',
+                Rule::in(range(0, 3)),
                 Rule::when(
                     fn ($input) => collect([
                         0, // မူလ
                         1, // ပထမအကြိမ်
                         2, // ဒုတိယအကြိမ်
-                    ])->except(ConstructionPeriodInformation::find($input->id)?->ApplyTimes)->contains($input->constructionType),
-                    Rule::unique(ConstructionPeriodInformation::class, 'ApplyTimes')->where('user_id', Auth::user()->id),
+                    ])->contains($input->constructionType),
+                    Rule::unique(ConstructionPeriodInformation::class, 'ApplyTimes')->where('user_id', Auth::user()->id)
+                        ->whereNot('id', $request->id)
+                        ->where('phase', $request->phase),
                 ),
             ],
         ]);
@@ -2212,6 +2228,7 @@ class ProfileController extends Controller
         ConstructionPeriodInformation::updateOrCreate(['id' => $request->id], [
             'user_id' => Auth::user()->id,
             'profile_id' => Auth::user()->profile->id,
+            'phase' => $is_phase ? $request->phase : null,
             'ApplyTimes' => $request->constructionType,
             'ConstructionYear' => $request->conYear,
             'ConstructionMonth' => $request->conMonth,
@@ -2233,12 +2250,11 @@ class ProfileController extends Controller
 
     public function fetchConstructionInfo()
     {
-        $constructionPeriod = ConstructionPeriodInformation::where('user_id', Auth::user()->id)->orderBy('ApplyTimes')->orderBy('construction_date_to')->get();
-        $profile = Profile::where('user_id', Auth::user()->id)->get();
+        $constructionPeriod = ConstructionPeriodInformation::where('user_id', Auth::user()->id)->orderBy('phase')->orderBy('ApplyTimes')->orderBy('construction_date_to')->get();
 
         return response()->json([
             'constructionPeriod' => $constructionPeriod,
-            'profile' => $profile,
+            'profile' => profile()->only('status', 'hasDuplicatedConstruction', 'phaseMissing'),
         ]);
     }
 

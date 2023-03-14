@@ -18,5 +18,6 @@ class ConstructionPeriodInformation extends Model
         'ConstructionDay',
         'construction_date_from',
         'construction_date_to',
+        'phase',
     ];
 }
