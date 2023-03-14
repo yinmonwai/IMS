@@ -77,7 +77,7 @@
                     @foreach ($machines as $val)
                         <tr>
                             <td>{{ $i++ }}</td>
-                            <td>{{ $val->machine->Description }} <br> {{ $val->machine->sec_hs_code->code }}</td>
+                            <td>{{ $val->machine->Description }} <br> {{ $val->machine->first_hs_code->code }}</td>
                             <td>{{ $val->machine->Unit }}</td>
                             <td>{{ $val->machine->Qty }}</td>
                             <td>{{ $val->machine->UnitPrice }}</td>
@@ -125,6 +125,9 @@
                         <hr class="text-center" style="max-width: 95%;">
                     @endforeach
                 </div>
+            </div>
+            <div class=" d-flex justify-content-start mt-3">
+                <a href="{{ URL::previous() }}" class="btn btn-outline-dark px-4 py-2">Back</a>
             </div>
         </div>
         <br><br>

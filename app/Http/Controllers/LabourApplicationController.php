@@ -106,6 +106,10 @@ class LabourApplicationController extends Controller
     public function storeDraft(Request $request)
     {
         // dd($request->all());
+        $request->validate([
+            'issueDate' => 'required|date',
+            'passportExpireDate' => 'required|date|after_or_equal:issueDate',
+        ]);
         //get login use id
         $user_id = Auth::user()->id;
 
@@ -279,6 +283,10 @@ class LabourApplicationController extends Controller
         ]);
 
         foreach ($request->eduBackground as $key => $eduBackground) {
+            $request->validate([
+                'courseStartDate.*' => 'required|min:1|date',
+                'courseEndDate.*' => 'required|min:1|date|after_or_equal:StartDate'
+            ]);
             EducationDraft::create([
                 'labourDetailDraft_id' => $labourDetailDraft->id,
                 'EducationBackground' => $eduBackground,

@@ -491,6 +491,7 @@
                 <div class="row" id="dynamicForm">
                     @if ($isEdit)
                         @foreach ($educations as $key => $edu)
+                        
                             <x-employee.employee-form-educations :graduated="$edu->Graduated" :eduBackground="$edu->EducationBackground" :institutionName="$edu->InstitutionName"
                                 :startDate="$edu->StartDate" :endDate="$edu->EndDate" :address="$edu->Address" :id="$key" />
                         @endforeach

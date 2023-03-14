@@ -1,3 +1,6 @@
+{{-- Validation For Edu --}}
+
+
 {{-- Education Form --}}
 <div class="px-3 py-4 rounded mt-4" id="education-form-{{ $id }}" style="background-color: rgb(241, 241, 241);">
     <div class="col-md-12 mt-3">

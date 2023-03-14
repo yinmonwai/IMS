@@ -57,6 +57,16 @@
                 <span class="mm">နိုင်ငံခြားရင်းနှီးငွေ ယူဆောင်လာရမည့်ကာလတိုးချဲ့ခြင်း</span>
             </h4>
             <hr>
+            @if (count($errors) > 0)
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @foreach ($errors->all() as $error)
+                        <li>
+                            <strong>{{ $error }}</strong>
+                        </li>
+                    @endforeach
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
             <form action="{{ route('foreignCapitalStore') }}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div>
@@ -197,12 +207,12 @@
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
                                 class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်) </span></label>
-                        <input required type="file" class="form-control mt-1" name="coverLetter">
+                        <input required type="file" class="form-control mt-1" name="coverLetter" accept="application/pdf">
                     </div>
                     <div class="col-md-6">
                         <label class="required" for=""><span class="mm">ဒါရိုက်တာအဖွဲ့ဆုံးဖြတ်ချက် (မူရင်း) </span><span
                                 class="en">Board of Directors’ Resolution (Original) </span></label>
-                        <input required type="file" class="form-control mt-1" name="bod">
+                        <input required type="file" class="form-control mt-1" name="bod" accept="appliction/pdf">
                     </div>
                 </div>
 
@@ -210,12 +220,12 @@
                     <div class="col-md-6">
                         <label class="required" for=""><span class="mm">ယူဆောင်လာပြီးသည့်နိုင်ငံခြားရင်းနှီးငွေနှင့်အထောက်အထား
                             </span><span class="en">Capital brought amount and evidence </span></label>
-                        <input required type="file" class="form-control mt-1" name="capitalBroughtEvidence">
+                        <input required type="file" class="form-control mt-1" name="capitalBroughtEvidence" accept="application/pdf">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="mm">နိုင်ငံခြားရင်းနှီးငွေထပ်မံယူဆောင်လာမည့်အစီအစဉ်
                             </span><span class="en">Revised plan of Foreign Capital Brought In </span></label>
-                        <input type="file" class="form-control mt-1" name="capitalBrought">
+                        <input type="file" class="form-control mt-1" name="capitalBrought" accept="application/pdf">
                         <small style="color: red;"><span class="mm">(အချိန်ကာလဖော်ပြရန်)</span><span
                                 class="en">(with time period)</span></small>
                     </div>

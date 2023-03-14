@@ -48,6 +48,12 @@ use App\Models\AppDetailAmendContract;
 use App\Models\ConstructionPeriodRenewHistory;
 use App\Models\ConstructionPeriodRenew;
 use App\Models\AppDetailStopEnterprise;
+use App\Models\ApplicationDetailReturnAndRepair;
+use App\Models\InvestmentCapitalChangeHistory;
+use App\Models\InvestmentPlanChange;
+use App\Models\InvestmentPlanChangeHistory;
+use App\Models\OtherProposalCapital;
+use App\Models\ProposalCapital;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -2139,5 +2145,24 @@ class HomeController extends Controller
          Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
 
          return redirect()->route('home');
+    }
+
+    public function repairShow($id){
+        $machines = ApplicationDetailReturnAndRepair::where('applicationHead_id',$id)->get();
+        $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
+        $item_attaches = ItemAttach::where('applicationHead_id', $id)->get();
+        $invoices = Invoice::where('applicationHead_id', $id)->get();
+        return view('machine.repairShow', compact('machines', 'micLetters', 'item_attaches', 'invoices'));
+        
+    }
+
+
+    public function investmentPlanChangeShow($id){
+        $capitalHistory = InvestmentPlanChangeHistory::where('applicationHead_id', $id)->get();
+        $profile = Profile::where('user_id', '=', Auth::user()->id)->first();
+        $capital = ProposalCapital::where('profile_id', $profile->id)->get();
+        $otherCapitalHistory = OtherProposalCapital::where('profile_id', $profile->id)->get(); 
+        $application_head = ApplicationHead::where('profile_id', $profile->id)->get();
+        return view('finance.changeInvestmentPlanShow' , compact('capitalHistory', 'profile', 'capital', 'otherCapitalHistory','application_head'));
     }
 }

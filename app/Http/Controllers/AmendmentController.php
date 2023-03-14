@@ -1156,6 +1156,7 @@ class AmendmentController extends Controller
     // investment period increase
     public function increaseInvestmentPeriod()
     {
+        
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $invPeriodStart = ProposalInvPeriod::where('user_id', Auth::user()->id)->first();
@@ -1181,6 +1182,16 @@ class AmendmentController extends Controller
 
     public function submitIncreaseInvPeriod(Request $request)
     {
+        $request->validate([
+            'investmentStartDate'    => 'required|date',
+            'investmentEndDate' => 'required|date|after_or_equal:investmentStartDate',
+            'reason' => 'required',
+            'coverLetter' => 'required',
+            'bod' => 'required',
+            'landContract' => 'required',
+            'evidence' => 'required',
+            'landOwnerEvidence' => 'required',
+        ]);
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $subject = 'ခွင့်ပြုမိန့် သို့မဟုတ် အတည်ပြုမိန့် သက်တမ်း တိုးမြှင့်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း';
@@ -1961,6 +1972,17 @@ class AmendmentController extends Controller
 
     public function foreignCapitalStore(Request $request)
     {
+        $request->validate([
+            'capitalExtendDateFrom' => 'required|date',
+            'capitalExtendDateTo' => 'required|date|after_or_equal:capitalExtendDateFrom',
+            'foreignAmount' => 'required',
+            'foreignAmountRatio' => 'required',
+            'amendReason' => 'required',
+            'coverLetter' => 'required',
+            'bod' => 'required',
+            'capitalBroughtEvidence' => 'required',
+            'capitalBrought' => 'required'
+        ]);
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $foreignCapital = ForeignCapitalBroughtInfo::where('profile_id', $profile->id)->get();

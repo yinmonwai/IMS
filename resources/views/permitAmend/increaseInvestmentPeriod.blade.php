@@ -18,6 +18,8 @@
     </style>
 
     <div class="container">
+       
+ 
         <div class="row">
             <div class="col-6">
             <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
@@ -42,6 +44,16 @@
                 မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။</span>
                 <span class="en">If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry</span>
             </p>
+            @if (count($errors) > 0)
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @foreach ($errors->all() as $error)
+                        <li>
+                            <strong>{{ $error }}</strong>
+                        </li>
+                    @endforeach
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
 
             <p>
                 <span class="mm">ခွင့်ပြုမိန့်သက်တမ်းနှင့်အတူ မြေငှားသက်တမ်းပါ တိုးမြှင့်ရန်ရှိပါက ဤ <a
@@ -183,24 +195,24 @@
                 <div class="col-md-6">
                     <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
                             class="mm">ကုမ္ပဏီတင်ပြစာ </span></label>
-                    <input type="file" class="form-control mt-1" name="coverLetter" required>
+                    <input type="file" class="form-control mt-1" name="coverLetter" required  accept="application/pdf">
                 </div>
                 <div class="col-md-6">
                     <label class="required" for=""><span class="en">Board of Direcotrs' resolution </span><span
                             class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
-                    <input type="file" class="form-control mt-1" name="bod" required>
+                    <input type="file" class="form-control mt-1" name="bod" required  accept="application/pdf">
                 </div>
             </div>
             <div class="row mt-3">
                 <div class="col-md-6">
                     <label class="required" for=""><span class="en">Land Contract </span><span
                             class="mm">မြေငှားစာချူပ် </span></label>
-                    <input type="file" class="form-control mt-1" name="landContract" required>
+                    <input type="file" class="form-control mt-1" name="landContract" required  accept="application/pdf">
                 </div>
                 <div class="col-md-6">
                     <label class="required" for=""><span class="en">Tax incentive evidence </span><span
                             class="mm">အခွန်ကင်းရှင်းကြောင်း အထောက်အထား </span></label>
-                    <input type="file" class="form-control mt-1" name="evidence" required>
+                    <input type="file" class="form-control mt-1" name="evidence" required  accept="application/pdf">
                 </div>
                 <div class="col-6 form-group mt-2">
                     <fieldset class="form-group">
