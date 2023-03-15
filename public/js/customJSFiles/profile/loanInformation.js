@@ -24,7 +24,7 @@ $(document).ready(function () {
                                             <td>${item.name}</td>
 											<td>${item.LoanInfo}</td>
 											<td>${item.LoanOrganization}</td>
-                                            <td>${item.country?.CountryName}</td>
+                                            <td>${item.country?.CountryName ?? '-'}</td>
                                             <td>${item.creditor_relation?.creditor_relation_en ?? '-'}</td>
                                             <td>${item.term_range?.termrange_en ?? '-'}</td>
 											<td>${item.LoanAmount}</td>
