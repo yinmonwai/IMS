@@ -168,7 +168,8 @@ $(document).ready(function () {
     async function getMachine() {
         const machines = await $.get(route("machine.index"));
         tables.forEach((v) => v.clear().draw());
-        let exemptedTotal = 0, importedExemptTotal = 0;
+        let exemptedTotal = 0,
+            importedExemptTotal = 0;
         const idx = {};
         const getIndex = (k) => (idx[k] = (idx[k] ?? 0) + 1);
 
@@ -188,12 +189,7 @@ $(document).ready(function () {
 
             const type = `<span class="en">${val.machine_type.name}</span><span class="mm">${val.machine_type.name_mm}</span>`;
             const countries =
-                val.countries
-                    .map(
-                        (v) =>
-                            `<span class="badge bg-primary badge-sm">${v.CountryName}</span>`
-                    )
-                    .join("") || "-";
+                val.countries.map((v) => v.CountryName).join(", ") || "-";
 
             datatable.row.add(
                 $(`\
@@ -224,10 +220,10 @@ ${getActions(val)}
 
         tables.forEach((v) => v.draw());
         exemptMachineTotal.innerText = exemptedTotal;
-        importedExemptMachineTotal.innerText = importedExemptTotal
-        const exceed = importedExemptTotal > exemptedTotal
-        $('.imported-machine-total').toggleClass('bg-danger', exceed)
-        $('.imported-machine-alert').toggleClass('d-none', !exceed)
+        importedExemptMachineTotal.innerText = importedExemptTotal;
+        const exceed = importedExemptTotal > exemptedTotal;
+        $(".imported-machine-total").toggleClass("bg-danger", exceed);
+        $(".imported-machine-alert").toggleClass("d-none", !exceed);
     }
 });
 

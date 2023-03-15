@@ -172,12 +172,7 @@ $(document).ready(function () {
                     ? "<span class='mm'>အခွန်ကင်းလွတ်</span><span class='en'>Tax incentive</span>"
                     : "<span class='mm'>အခွန်ပေးဆောင်</span><span class='en'>Tax</span>";
             const countries =
-                val.countries
-                    .map(
-                        (v) =>
-                            `<span class="badge bg-primary badge-sm">${v.CountryName}</span>`
-                    )
-                    .join("") || "-";
+                val.countries.map((v) => v.CountryName).join(", ") || "-";
 
             datatable.row.add(
                 $(`\

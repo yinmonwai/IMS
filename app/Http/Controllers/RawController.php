@@ -975,15 +975,6 @@ class RawController extends Controller
         $hsCode = HsCode::all();
         $countries = Country::all();
 
-        // $raws = DB::table('approved_proposal_raws as am')
-        //     ->leftjoin('countries', 'am.country_id', '=', 'countries.id')
-        //     ->leftjoin('sec_hs_code_gps', 'sec_hs_code_gps.id', '=', 'am.hsCode_id')
-        //     ->join('hs_codes', 'hs_codes.id', '=', 'am.proposalHsCode_id')
-        //     ->select('am.*', 'countries.CountryName', 'am.proposalHsCode_id as proposalCode', 'sec_hs_code_gps.code as HsCode', 'hs_codes.code as code')
-        //     ->where('user_id', Auth::user()->id)
-        //     ->where('itemType_id', '=', 1)
-        //     ->where('IsActive', '!=', 0)
-        //     ->get();
         $raws = ApprovedProposalRaw::where('user_id', Auth::user()->id)
             ->where('itemType_id', '=', 1)
             ->where('IsActive', '!=', 0)
