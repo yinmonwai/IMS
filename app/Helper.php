@@ -89,3 +89,10 @@ if (! function_exists('profile')) {
         return user()->profile;
     }
 }
+
+
+if (! function_exists('unit')) {
+    function unit($v, $u = ' $') {
+        return $v == null ? '-' : "{$v} {$u}";
+    }
+}

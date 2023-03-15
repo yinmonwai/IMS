@@ -3651,7 +3651,6 @@
 
     </div>
 
-    @php $machineTotal = 0; @endphp
     <div id="machine" class="tabcontent">
         <label style="font-weight: bold;">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</label><br>
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
@@ -3659,32 +3658,30 @@
             စက်ကိရိယာများစာရင်း</label><br>
         @foreach ($machineTaxExempts->groupBy('machineType_id') as $type => $machines)
             <h6 class="fs-5 text-center">{{ $machine_types->find($type)->name_mm }}</h6>
-            @component('proposal.machine-table')
+            @component('proposal.machine-table-admin', ['items' => $machines])
                 @foreach ($machines as $val)
                     @include('admin.machine-row', ['val' => $val])
-                    @php $machineTotal += $val->TotalPrice; @endphp
                 @endforeach
             @endcomponent
         @endforeach
         <br>
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
         <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </label><br>
-        @component('proposal.machine-table')
+        @component('proposal.machine-table-admin', ['items' => $machineTax])
             @foreach ($machineTax as $val)
                 @include('admin.machine-row', ['val' => $val])
-                @php $machineTotal += $val->TotalPrice; @endphp
             @endforeach
         @endcomponent
         <br>
         <label class="text-secondary"><span class="en">Local Purchase</span>ပြည်တွင်းဝယ်ယူမှု</span></label><br>
-        @component('proposal.machine-table')
+        @component('proposal.machine-table-admin', ['items' => $localMachines])
             @foreach ($localMachines as $val)
                 @include('admin.machine-row', ['val' => $val])
-                @php $machineTotal += $val->TotalPrice; @endphp
             @endforeach
         @endcomponent
         <br>
-        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Total Value - {{ $machineTotal }} $</span>
+        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Machine Total - {{ $machineTaxExempts->merge($machineTax)->merge($localMachines)->sum('proposal_total') }} $</span>
+        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Tax Exempt Machine Total - {{ $machineTaxExempts->sum('proposal_total') }} $</span>
 
         <x-yes-no-file class="mt-3" name="amend_machinery_list">
             <span class="en">Have you ever amended Machinery List?</span>
@@ -3724,34 +3721,27 @@
         </div>
     </div>
     {{-- Raw Proposal --}}
-    @php $rawTotal = 0; @endphp
+
     <div id="raw" class="tabcontent">
         <label style="font-weight: bold;"><span class="en">Detail Value of Raw Materials</span>ကုန်ကြမ်းပစ္စည်းများ၏
             အသေးစိတ်စာရင်း</span></label><br>
         <label class="text-secondary"><span class="en">Foreign Purchase</span>ပြည်ပဝယ်ယူမှု</span></label><br>
 
-        @component('proposal.raw-table')
+        @component('proposal.raw-table-admin', ['items' => $foreignRaws])
             @foreach ($foreignRaws as $val)
                 @include('admin.raw-row', ['val' => $val])
-                @php $rawTotal += $val->TotalPrice; @endphp
             @endforeach
         @endcomponent
 
         <br>
         <label class="text-secondary">ပြည်တွင်းဝယ်ယူမှု</label><br>
-        @component('proposal.raw-table')
+        @component('proposal.raw-table-admin', ['items' => $localRaws])
             @foreach ($localRaws as $val)
                 @include('admin.raw-row', ['val' => $val])
-                @php $rawTotal += $val->TotalPrice; @endphp
             @endforeach
         @endcomponent
         <br>
-        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Total Value - {{ $rawTotal }} $</span>
-
-        <span class="badge bg-info my-3 p-2 text-white" style="font-size: 16px;">
-            <span class="en">Total Value</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span> - <span
-                id="rawTotal"></span> $
-        </span>
+        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Raw Total - {{ $localRaws->merge($foreignRaws)->sum('proposal_total') }} $</span>
         <!-- Raw Modal -->
         <x-yes-no-file class="mt-3" name="amend_raw_list">
             <span class="en">Have you ever amended Raw Material List?</span>
@@ -5236,7 +5226,7 @@
     <script>
         $(() => {
             const tables = $('.raw.table, .machine.table');
-            Array.from(tables).forEach(makeMachineDataTable)
+            // Array.from(tables).forEach(makeMachineDataTable)
         })
     </script>
 @endsection

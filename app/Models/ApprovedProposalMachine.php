@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\HasAmends;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ApprovedProposalMachine extends Model
 {
-    use HasFactory;
+    use HasFactory, HasAmends;
 
     // protected $fillable = ['countries_id', 'applicationHead_id', 'status_id', 'user_id', 'profile_id', 'Description', 'proposalHsCode_id', 'firstHsCode_id', 'hsCode_id', 'Unit', 'UnitPrice', 'currency_id', 'ExchangeRate', 'Qty', 'TotalPrice', 'country_id', 'itemType_id', 'IsTaxExempted', 'IsTaxExemptedCO', 'machineType_id', 'IsProposal', 'IsAmendProposal', 'IsActive', 'Action', 'ImportQty', 'ImportPrice', 'ImportAmount', 'total_foreign_wtax_machines'];
     protected $guarded = [];
@@ -48,13 +49,5 @@ class ApprovedProposalMachine extends Model
 
     public function getCountriesAttribute($v) {
         return Country::whereIn('id', $this->countries_id)->get();
-    }
-
-    public function qty_amends() {
-        return $this->morphMany(QtyAmend::class, 'item')->orderBy('time');
-    }
-
-    public function getQtyAmendsKeyedAttribute() {
-        return $this->qty_amends->keyBy('time');
     }
 }
