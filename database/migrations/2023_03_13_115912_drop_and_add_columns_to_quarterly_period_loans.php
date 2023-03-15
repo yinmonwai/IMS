@@ -17,8 +17,8 @@ class DropAndAddColumnsToQuarterlyPeriodLoans extends Migration
     {
         Schema::table('quarterly_period_loans', function (Blueprint $table) {
             //dropping previous columns
-            // $table->dropConstrainedForeignId('loanType_id');
-            // $table->dropColumn('quarterly_share_id');
+            $table->dropColumn('loanType_id');
+            $table->dropColumn('quarterly_share_id');
             $table->dropColumn('debtInsLast');
             $table->dropColumn('newDebtLast');
             $table->dropColumn('debtExtLast');
@@ -57,6 +57,8 @@ class DropAndAddColumnsToQuarterlyPeriodLoans extends Migration
             $table->dropColumn('loanEndingStock');
 
             //adding old columns
+            $table->unsignedBigInteger('quarterly_share_id');
+            $table->unsignedBigInteger('loanType_id');
             $table->double('debtInsLast')->nullable();
             $table->double('newDebtLast')->nullable();
             $table->double('debtExtLast')->nullable();

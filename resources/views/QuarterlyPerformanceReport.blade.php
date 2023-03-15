@@ -693,7 +693,7 @@
                                             <td>{{ $share?->name ?? $share?->CompanyName ?? $share?->GovernmentName }}</td>
                                             <td>{{ $share->country?->CountryName ?? $share->nationality?->NationalityName }}</td>
                                             <td>{{ $share->ultiInvest }}</td>
-                                            <td>{{ $share->ulticountry->CountryName }}</td>
+                                            <td>{{ $share->ulticountry?->CountryName }}</td>
                                             <td>{{ $share->ratio }}%</td>
                                             <td><input type="number" class="text-center beginningstock" name="beginningstock{{$share->id}}"></td>
                                             <td><input type="number" class="text-center increaseininvestment" name="increaseininvestment{{$share->id}}"></td>
@@ -731,7 +731,7 @@
                                             <td>{{ $share->shareholder?->name ?? $share->shareholder?->CompanyName ?? $share->shareholder?->GovernmentName }}</td>
                                             <td>{{ $share->shareholder->country?->CountryName ?? $share->shareholder->nationality?->NationalityName }}</td>
                                             <td>{{ $share->shareholder->ultiInvest }}</td>
-                                            <td>{{ $share->shareholder->ulticountry->CountryName }}</td>
+                                            <td>{{ $share->shareholder->ulticountry?->CountryName ?? '-' }}</td>
                                             <td>{{ $share->shareholder->ratio }}%</td>
                                             <td>{{ $share->beginningStock }}</td>
                                             <td>{{ $share->increaseInInvestment }}</td>
@@ -912,12 +912,12 @@
                                     @foreach ($profile->loan as $result)
                                         <tr>
                                             <td>{{ $result->LoanOrganization }}</td>
-                                            <td>{{ $result->country->CountryName }}</td>
-                                            <td>{{ $result->creditor_relation->creditor_relation_en }}</td>
-                                            <td>{{ $result->loan_type->name }}</td>
-                                            <td>{{ $result->term_range->termrange_en }}</td>
+                                            <td>{{ $result->country?->CountryName ?? '-' }}</td>
+                                            <td>{{ $result->creditor_relation?->creditor_relation_en ?? '-' }}</td>
+                                            <td>{{ $result->loan_type?->name ?? '-' }}</td>
+                                            <td>{{ $result->term_range?->termrange_en ?? '-' }}</td>
                                             <td>
-                                                {{$result->currency?->type}}
+                                                {{$result->currency?->type ?? '-'}}
                                             </td>
                                             <td><input type="number" name="loanbeginningstock{{$result->id}}" class="text-center loanbstock"></td>
                                             <td><input type="number" name="disbursement{{$result->id}}" class="text-center disbursement"></td>

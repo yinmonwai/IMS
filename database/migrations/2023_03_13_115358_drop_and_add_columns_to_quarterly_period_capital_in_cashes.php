@@ -18,7 +18,7 @@ class DropAndAddColumnsToQuarterlyPeriodCapitalInCashes extends Migration
         Schema::table('quarterly_period_capital_in_cashes', function (Blueprint $table) {
 
             //dropping previous columns
-            // $table->dropColumn('quarterly_share_id');
+            $table->dropColumn('quarterly_share_id');
             $table->dropColumn('capitalLastQuarter');
             $table->dropColumn('nonCapitalLastQuarter');
             $table->dropColumn('retainLastQuarter');
@@ -38,7 +38,7 @@ class DropAndAddColumnsToQuarterlyPeriodCapitalInCashes extends Migration
             //adding new columns
             $table->double('beginningStock')->nullable();
             $table->double('increaseInInvestment')->nullable();
-            $table->foreignIdFor(Shareholder::class)->constrained();
+            $table->foreignIdFor(Shareholder::class);
             $table->double('decreaseInInvestment')->nullable();
             $table->double('endingStock')->nullable();
         });
@@ -54,13 +54,14 @@ class DropAndAddColumnsToQuarterlyPeriodCapitalInCashes extends Migration
         Schema::table('quarterly_period_capital_in_cashes', function (Blueprint $table) {
 
             //dropping new columns
-            $table->dropConstrainedForeignId('shareholder_id');
+            $table->dropColumn('shareholder_id');
             $table->dropColumn('beginningStock');
             $table->dropColumn('increaseInInvestment');
             $table->dropColumn('decreaseInInvestment');
             $table->dropColumn('endingStock');
 
             //adding old columns
+            $table->unsignedBigInteger('quarterly_share_id');
             $table->double('capitalLastQuarter')->nullable();
             $table->double('nonCapitalLastQuarter')->nullable();
             $table->double('retainLastQuarter')->nullable();

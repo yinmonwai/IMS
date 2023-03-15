@@ -1,6 +1,6 @@
 $(document).ready(function () {
     const noDataHTML =
-        '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+        '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="11">No Data Added</td>';
     fetchLoanInfo();
     // // console.log(directorGet);
     function fetchLoanInfo() {
@@ -24,12 +24,12 @@ $(document).ready(function () {
                                             <td>${item.name}</td>
 											<td>${item.LoanInfo}</td>
 											<td>${item.LoanOrganization}</td>
-                                            <td>${item.country.CountryName}</td>
-                                            <td>${item.creditor_relation.creditor_relation_en}</td>
-                                            <td>${item.term_range.termrange_en}</td>
+                                            <td>${item.country?.CountryName}</td>
+                                            <td>${item.creditor_relation?.creditor_relation_en ?? '-'}</td>
+                                            <td>${item.term_range?.termrange_en ?? '-'}</td>
 											<td>${item.LoanAmount}</td>
 											<td>${item.interest}</td>
-											<td>${item.currency.type}</td>`;
+											<td>${item.currency?.type ?? '-'}</td>`;
                         if (item.LoanAttah == null) {
                             loanInfoTable += `<td>-</td>`;
                         } else {
