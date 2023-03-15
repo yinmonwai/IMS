@@ -33,7 +33,7 @@ class DropAndAddColumnsToQuarterlyPeriodLoans extends Migration
 
             $table->double('loanBeginningStock')->nullable();
             $table->double('disbursement')->nullable();
-            $table->foreignIdFor(LoanInformation::class)->constrained()->on('loan_information');
+            $table->foreignIdFor(LoanInformation::class)->nullable()->constrained()->on('loan_information');
             $table->double('repayment')->nullable();
             $table->double('loanEndingStock')->nullable();
         });
