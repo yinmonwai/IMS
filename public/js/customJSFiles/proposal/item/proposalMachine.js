@@ -277,22 +277,20 @@ function calcTotal(form, modal) {
     const currency_id = form.currency_id.value;
     const amends = modal.find(".qty_amend");
 
-    // last amended price or proposal
-    const price =
-        amends.last().find(".amend_price").val() ||
-        form.UnitPrice.valueAsNumber;
+    const price = form.UnitPrice.valueAsNumber;
     const qty = form.Qty.valueAsNumber;
     const rate = currency_id == 2 ? form.ExchangeRate.valueAsNumber : 1;
 
-    const total =
-        [...amends].reduce(
-            (p, c) =>
-                p +
-                $(c).find(".amend_qty").first().val() *
-                    $(c).find(".step").first().val(),
-            qty
-        ) *
-        (price / rate);
+    const last_amended_price = amends.last().find(".amend_price").val();
+    const amended_qty = [...amends].reduce(
+        (p, c) =>
+            p +
+            $(c).find(".amend_qty").first().val() *
+                $(c).find(".step").first().val(),
+        qty
+    );
+    const amended_total = amended_qty * (last_amended_price / rate);
 
+    const total = qty * (price / rate);
     form.TotalPrice.value = isNaN(total) ? "" : total.toFixed(4);
 }
