@@ -695,10 +695,10 @@
                                             <td>{{ $share->ultiInvest }}</td>
                                             <td>{{ $share->ulticountry?->CountryName }}</td>
                                             <td>{{ $share->ratio }}%</td>
-                                            <td><input type="number" class="text-center beginningstock" name="beginningstock{{$share->id}}"></td>
-                                            <td><input type="number" class="text-center increaseininvestment" name="increaseininvestment{{$share->id}}"></td>
-                                            <td><input type="number" class="text-center decreaseininvestment" name="decreaseininvestment{{$share->id}}"></td>
-                                            <td><input type="number" readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="text-center endingstock" name="endingstock{{$share->id}}"></td>
+                                            <td><input type="number" required class="text-center beginningstock" value="0" name="beginningstock{{$share->id}}"></td>
+                                            <td><input type="number" required class="text-center increaseininvestment" value="0" name="increaseininvestment{{$share->id}}"></td>
+                                            <td><input type="number" required class="text-center decreaseininvestment" value="0" name="decreaseininvestment{{$share->id}}"></td>
+                                            <td><input type="number" required readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" value="0" class="text-center endingstock" name="endingstock{{$share->id}}"></td>
                                             <td>
                                                 MMK
                                             </td>
@@ -919,11 +919,11 @@
                                             <td>
                                                 {{$result->currency?->type ?? '-'}}
                                             </td>
-                                            <td><input type="number" name="loanbeginningstock{{$result->id}}" class="text-center loanbstock"></td>
-                                            <td><input type="number" name="disbursement{{$result->id}}" class="text-center disbursement"></td>
-                                            <td><input type="number" name="repayment{{$result->id}}" class="text-center repayment"></td>
+                                            <td><input type="number" required value="0" name="loanbeginningstock{{$result->id}}" class="text-center loanbstock"></td>
+                                            <td><input type="number" required value="0" name="disbursement{{$result->id}}" class="text-center disbursement"></td>
+                                            <td><input type="number" required value="0" name="repayment{{$result->id}}" class="text-center repayment"></td>
                                             <td>{{ $result->interest }}</td>
-                                            <td><input type="number" readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" name="loanendingstock{{$result->id}}" class="text-center loanestock"></td>
+                                            <td><input type="number" required readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" name="loanendingstock{{$result->id}}" value="0" class="text-center loanestock"></td>
                                         </tr>
                                         {{-- @php
                                         $totalinterest += $result->interest;
