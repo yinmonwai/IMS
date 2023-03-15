@@ -16,9 +16,8 @@ class DropAndAddColumnsToQuarterlyPeriodLoans extends Migration
     public function up()
     {
         Schema::table('quarterly_period_loans', function (Blueprint $table) {
-            //dropping previous columns
-            $table->dropConstrainedForeignId('loanType_id');
             $table->dropColumn('quarterly_share_id');
+            $table->dropConstrainedForeignId('loanType_id');
             $table->dropColumn('debtInsLast');
             $table->dropColumn('newDebtLast');
             $table->dropColumn('debtExtLast');
@@ -32,10 +31,9 @@ class DropAndAddColumnsToQuarterlyPeriodLoans extends Migration
             $table->dropColumn('totalDebtExt');
             $table->dropColumn('totalDebt');
 
-            //adding new columns
             $table->double('loanBeginningStock')->nullable();
             $table->double('disbursement')->nullable();
-            $table->foreignIdFor(LoanInformation::class);
+            $table->foreignIdFor(LoanInformation::class)->constrained()->on('loan_information');
             $table->double('repayment')->nullable();
             $table->double('loanEndingStock')->nullable();
         });
@@ -49,14 +47,6 @@ class DropAndAddColumnsToQuarterlyPeriodLoans extends Migration
     public function down()
     {
         Schema::table('quarterly_period_loans', function (Blueprint $table) {
-            //dropping new columns
-            $table->dropColumn('loan_information_id');
-            $table->dropConstrainedForeignId('loanBeginningStock');
-            $table->dropColumn('disbursement');
-            $table->dropColumn('repayment');
-            $table->dropColumn('loanEndingStock');
-
-            //adding old columns
             $table->unsignedBigInteger('quarterly_share_id');
             $table->unsignedBigInteger('loanType_id');
             $table->foreign('loanType_id')->references('id')->on('loan_types');
@@ -72,6 +62,12 @@ class DropAndAddColumnsToQuarterlyPeriodLoans extends Migration
             $table->double('totalNewDebt')->nullable();
             $table->double('totalDebtExt')->nullable();
             $table->double('totalDebt')->nullable();
+
+            $table->dropColumn('loanBeginningStock');
+            $table->dropColumn('disbursement');
+            $table->dropConstrainedForeignId('loan_information_id');
+            $table->dropColumn('repayment');
+            $table->dropColumn('loanEndingStock');
         });
     }
 }
