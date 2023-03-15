@@ -3641,7 +3641,6 @@
 
     @php $machineTotal = 0; @endphp
     <div id="machine" class="tabcontent">
-        <p class="text-danger my-2 text-center">** ယခုလက်ရှိ အဆိုပြုချက်ပါ စက်ပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</p>
         <label style="font-weight: bold;">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</label><br>
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
         <label class="text-secondary">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
@@ -3715,7 +3714,6 @@
     {{-- Raw Proposal --}}
     @php $rawTotal = 0; @endphp
     <div id="raw" class="tabcontent">
-        <p class="text-danger my-2 text-center">** ယခုလက်ရှိ အဆိုပြုချက်ပါ ကုန်ကြမ်းပစ္စည်းစာရင်းအား ထည့်သွင်းရပါမည်။</p>
         <label style="font-weight: bold;"><span class="en">Detail Value of Raw Materials</span>ကုန်ကြမ်းပစ္စည်းများ၏
             အသေးစိတ်စာရင်း</span></label><br>
         <label class="text-secondary"><span class="en">Foreign Purchase</span>ပြည်ပဝယ်ယူမှု</span></label><br>
