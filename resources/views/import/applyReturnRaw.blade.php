@@ -76,7 +76,7 @@
                         <span class="en">Please select the year to apply. </span>
                     </p>
                     <label class="required"><span class="en">Year </span><span class="mm">နှစ် </span></label>
-                    <select class="form-control" name="year">
+                    <select class="form-control" name="year" required>
                         <option value="">Select</option>
                         @foreach ($years as $y)
                             <option value="{{ $y->Year }}">Year {{ $y->Year }}</option>
@@ -102,7 +102,7 @@
                 @endif
 
                 <div class="tabcontent p-3 mb-5">
-                    <table class="hover cell-border text-center compact" id="myTable">
+                    <table class="table table-bordered hover cell-border text-center compact" id="myTable">
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr>
                                 <th colspan="2"></th>
@@ -332,7 +332,7 @@
                     </div>
                     <div>
                         <div class="border mr-4 mt-4 px-3">
-                            <h5 class="my-3"><span class="en">Attachment</span><span
+                            <h5 class="my-3"><span class="en">Attachments</span><span
                                     class="mm">ဖိုင်တွဲများ</span></h5>
                             <div class="row mt-2">
                                 <div class="col-6">

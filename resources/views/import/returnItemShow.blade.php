@@ -63,24 +63,72 @@
                 <thead style="vertical-align:middle; text-align:center;">
                     <tr>
                         <th colspan="2"></th>
-                        <th colspan="2">မူလအဆိုပြချက်ပါ</th>
-                        <th>ခွင့်ပြုပြီး</th>
-                        <th>ပြန်လည်အပ်နှံပြီး</th>
-                        <th>လျှောက်ထားဆဲ</th>
-                        <th>လက်ကျန်</th>
-                        <th colspan="2">ပြန်လည်အပ်နှံမည့်</th>
+                        <th colspan="2">
+                            <span class="en">Proposal</span>
+                            <span class="mm">မူလအဆိုပြချက်ပါ</span>
+                        </th>
+                        <th>
+                            <span class="en">Approved</span>
+                            <span class="mm">ခွင့်ပြုပြီး</span>
+                        </th>
+                        <th>
+                            <span class="en">Returned</span>
+                            <span class="mm">ပြန်လည်အပ်နှံပြီး</span>
+                        </th>
+                        <th>
+                            <span class="en">Applying</span>
+                            <span class="mm">လျှောက်ထားဆဲ</span>
+                        </th>
+                        <th>
+                            <span class="en">Remain</span>
+                            <span class="mm">လက်ကျန်</span>
+                        </th>
+                        <th colspan="2">
+                            <span class="en">Current Return</span>
+                            <span class="mm">ပြန်လည်အပ်နှံမည့်</span>
+                        </th>
                     </tr>
                     <tr>
-                        <th>No</th>
-                        <th>Applied Date</th>
-                        <th>Description/ HS Code</th>
-                        <th width="13%">Qty</th>
-                        <th width="13%">Qty</th>
-                        <th width="13%">Qty</th>
-                        <th width="13%">Qty</th>
-                        <th width="13%">Qty</th>
-                        <th width="13%">Qty</th>
-                        <th width="13%">Amount</th>
+                        <th>
+                            <span class="en">No</span>
+                            <span class="mm">စဥ်</span>
+                        </th>
+                        <th>
+                            <span class="en">Applied Date</span>
+                            <span class="mm">ခွင့်ပြုရက်စွဲ</span>
+                        </th>
+                        <th>
+                            <span class="en">Description/ HS Code</span>
+                            <span class="mm">စက်ပစ္စည်းအမည်/ HS ကုတ်နံပါတ်</span>
+                        </th>
+                        <th width="13%">
+                            <span class="en">Qty</span>
+                            <span class="mm">အရေအတွက်</span>
+                        </th>
+                        <th width="13%">
+                            <span class="en">Qty</span>
+                            <span class="mm">အရေအတွက်</span>
+                        </th>
+                        <th width="13%">
+                            <span class="en">Qty</span>
+                            <span class="mm">အရေအတွက်</span>
+                        </th>
+                        <th width="13%">
+                            <span class="en">Qty</span>
+                            <span class="mm">အရေအတွက်</span>
+                        </th>
+                        <th width="13%">
+                            <span class="en">Qty</span>
+                            <span class="mm">အရေအတွက်</span>
+                        </th>
+                        <th width="13%">
+                            <span class="en">Qty</span>
+                            <span class="mm">အရေအတွက်</span>
+                        </th>
+                        <th width="13%">
+                            <span class="en">Amount</span>
+                            <span class="mm">စုစုပေါင်း တန်ဖိုး</span>
+                        </th>
                     </tr>
                 </thead>
 
@@ -140,9 +188,7 @@
                                 $returningQty = $isReturning[0]->qty;
                             }
                             $appliedQty = $val->ImportQty;
-                            
                             $remain = $appliedQty - ($returnedQty + $returningQty);
-                            
                         @endphp
                         <tr>
                             <td>{{ $i++ }}</td>
@@ -162,11 +208,17 @@
 
             <div class="row m-1 mt-4" style="border: 1px solid lightgray;">
                 <div class="m-4">
-                    <h4>Attachments</h4>
+                    <h4>
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                        <span class="en">Attachments</span>
+                    </h4>
                     @foreach ($item_attaches as $attach)
                         <div class="row p-1 ">
                             <div class="col">
-                                <p>{{ $attach->attach_description->name }}</p>
+                                <p>
+                                    <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                    <span class="en">{{ $attach->attach_description->name }}</span>
+                                </p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -177,7 +229,10 @@
                     @foreach ($invoices as $val)
                         <div class="row p-1 ">
                             <div class="col">
-                                <p>Invoice No: {{ $val->InvoiceNo }}/ {{ $val->InvoiceDate }}</p>
+                                <p>
+                                    <span class="mm">ကုန်ပို့လွှာနံပါတ် -</span>
+                                    <span class="en">Invoice No : </span>
+                                    {{ $val->InvoiceNo }}/ {{ $val->InvoiceDate }}</p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($val->InvoiceAttach) }}" class="btn btn-outline-green">View</a>
@@ -187,6 +242,9 @@
                     @endforeach
                 </div>
             </div>
+            <br>
+            <a href="{{ URL::previous() }}" class="btn btn-outline-dark">Back</a>
+            <br><br>
         </div>
         <br><br>
         <!-- ------------------------------------------------------------------------------------------------ -->
@@ -197,6 +255,8 @@
                 $('#myTable').DataTable({
                     "scrollY": '60vh',
                     "scrollCollapse": true,
+                    "scrollX": true,
+                    "paging": false,
                 });
                 $('#myTable1').DataTable({
                     "scrollY": '60vh',
@@ -215,7 +275,7 @@
                     `
     <div class="d-flex mt-3" id='dynamic-attach-input-${i}'>
         <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
-        
+
         <button type='button' onclick="deleteDyanmicAttach('dynamic-attach-input-${i}')" class="ms-2 btn btn-sm btn-danger" style="">Delete</button>
     </div>
     `);

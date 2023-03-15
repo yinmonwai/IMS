@@ -59,6 +59,8 @@ use App\Models\ProposalCapital;
 use App\Models\LandLeaseContractHistory;
 use App\Models\AppDetailLandLeaseContract;
 use App\Models\ApplicationDetailFinishedGood;
+use App\Models\ApplicationDetailReturnRaw;
+use App\Models\ApplicationDetailDrawbackTI;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -2196,5 +2198,21 @@ class HomeController extends Controller
         $invoices = Invoice::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
 
         return view('export.finishGoodShow',compact('products','item_data','item_attaches','invoices'));
+    }
+    public function returnRawShow($id){
+        $raws = ApplicationDetailReturnRaw::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
+        $micApprovedLetters = MicApproveLetter::where('applicationHead_id',$id)->get();
+        $item_attaches = ItemAttach::where('applicationHead_id',$id)->get();
+        $invoices = Invoice::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
+
+        return view('import.returnItemShow',compact('raws','item_attaches','invoices','micApprovedLetters'));
+    }
+    public function drawbackTIShow($id){
+        $drawback = ApplicationDetailDrawbackTI::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
+        $invoices = Invoice::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
+        $item_attaches = ItemAttach::where('applicationHead_id',$id)->where('status_id',1)->get();
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->get();
+
+        return view('machine.drawbackTIShow',compact('drawback','invoices','item_attaches','attaches'));
     }
 }

@@ -51,28 +51,75 @@
 
     <div class="container">
 
-        <h4 class="text-center my-5"><u>ကုန်ချောပစ္စည်းများ ပြည်ပသို့တင်ပို့ခွင့်ပြုပါရန် တင်ပြခြင်း</u></h4>
+        <h4 class="text-center my-5">
+            <u>
+                <span class="mm">ကုန်ချောပစ္စည်းများ ပြည်ပသို့တင်ပို့ခွင့်ပြုပါရန် တင်ပြခြင်း</span>
+                <span class="en">Submitting to allow export of finished goods</span>
+            </u>
+        </h4>
         <div class="tabcontent">
             <table class="table table-bordered hover cell-border text-center" id="myTable">
                 <thead style="vertical-align:middle; text-align:center;">
                     <tr>
                         <th rowspan="2">#</th>
-                        <th rowspan="2">ကုန်ချောအမျိုးအမည်<br>HS Code</th>
-                        <th colspan="2">တင်ပို့ပြီး</th>
-                        <th colspan="2">လျှောက်ထားဆဲ</th>
-                        <th colspan="2">လက်ကျန်</th>
-                        <th colspan="3">တင်ပို့မည့်</th>
+                        <th rowspan="2">
+                            <span class="mm">ကုန်ချောအမျိုးအမည်/<br>HS ကုတ်နံပါတ်</span>
+                            <span class="en">Description /<br>HS code</span>
+                        </th>
+                        <th colspan="2">
+                            <span class="mm">တင်ပို့ပြီး</span>
+                            <span class="en">Shipped</span>
+                        </th>
+                        <th colspan="2">
+                            <span class="mm">လျှောက်ထားဆဲ</span>
+                            <span class="en">Applying</span>
+                        </th>
+                        <th colspan="2">
+                            <span class="en">Remain</span>
+                            <span class="mm">လက်ကျန်</span>
+                        </th>
+                        <th colspan="3">
+                            <span class="mm">တင်ပို့မည့်</span>
+                            <span class="en">Export</span>
+                        </th>
                     </tr>
                     <tr>
-                        <th>Qty</th>
-                        <th>Amount</th>
-                        <th>Qty</th>
-                        <th>Amount</th>
-                        <th>Qty</th>
-                        <th>Amount</th>
-                        <th>Qty</th>
-                        <th>Unit Price</th>
-                        <th>Amount</th>
+                        <th>
+                            <span class="mm">အရေအတွက်</span>
+                            <span class="en">Qty</span>
+                        </th>
+                        <th>
+                            <span class="mm">စုစုပေါင်း တန်ဖိုး</span>
+                            <span class="en">Amount</span>
+                        </th>
+                        <th>
+                            <span class="mm">အရေအတွက်</span>
+                            <span class="en">Qty</span>
+                        </th>
+                        <th>
+                            <span class="mm">စုစုပေါင်း တန်ဖိုး</span>
+                            <span class="en">Amount</span>
+                        </th>
+                        <th>
+                            <span class="mm">အရေအတွက်</span>
+                            <span class="en">Qty</span>
+                        </th>
+                        <th>
+                            <span class="mm">စုစုပေါင်း တန်ဖိုး</span>
+                            <span class="en">Amount</span>
+                        </th>
+                        <th>
+                            <span class="mm">အရေအတွက်</span>
+                            <span class="en">Qty</span>
+                        </th>
+                        <th>
+                            <span class="mm">တစ်ခုချင်း စျေးနှုန်း</span>
+                            <span class="en">Unit Price</span>
+                        </th>
+                        <th>
+                            <span class="mm">စုစုပေါင်း တန်ဖိုး</span>
+                            <span class="en">Amount</span>
+                        </th>
                     </tr>
                 </thead>
 
@@ -156,14 +203,21 @@
 
             <div class="row m-1 mt-4" style="border: 1px solid lightgray;">
                 <div class="m-4">
-                    <h4>Attachments</h4>
+                    <h4>
+                        <span class="en">Attachments</span>
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                    </h4>
                     <div class="row p-1 {{ $item_data->PermitNo == null ? 'd-none' : '' }}">
                         <div class="col">
-                            <span class="text-primary">MIC Approve Letter No - မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏
+                            <span class="text-primary mm">MIC အတည်ပြုပေးစာ အမှတ်၊ - မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်၏
                                 {{ $item_data->PermitNo }}</span>
+                                <span class="text-primary en">MIC Approve Letter No - Myanmar Investment Commission's
+                                    {{ $item_data->PermitNo }}</span>
                         </div>
                         <div class="col">
-                            <span class="text-primary">MIC Approve Letter Date -
+                            <span class="text-primary">
+                                <span class="mm">MIC မှ ခွင့်ပြုပေးသည့်နေ့စွဲ - </span>
+                                <span class="en">MIC Approve Letter Date -</span>
                                 {{ Carbon\Carbon::parse($item_data->PermitDate)->format('d-m-Y') }}</span>
                         </div>
                     </div>
@@ -177,7 +231,10 @@
                     @foreach ($item_attaches as $attach)
                         <div class="row p-1 ">
                             <div class="col">
-                                <p>{{ $attach->attach_description->name }}</p>
+                                <p>
+                                    <span class="mm"> {{ $attach->attach_description->nameMM }}</span>
+                                    <span class="en"> {{ $attach->attach_description->name }}</span>
+                                </p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -188,7 +245,10 @@
                     @foreach ($invoices as $val)
                         <div class="row p-1 ">
                             <div class="col">
-                                <p>Invoice No: {{ $val->InvoiceNo }}/ {{ $val->InvoiceDate }}</p>
+                                <p>
+                                    <span class="mm">ကုန်ပို့လွှာနံပါတ် -</span>
+                                    <span class="en">Invoice No : </span>
+                                    {{ $val->InvoiceNo }}/ {{ $val->InvoiceDate }}</p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($val->InvoiceAttach) }}" class="btn btn-outline-green">View</a>
@@ -212,6 +272,7 @@
                 $('#myTable').DataTable({
                     "scrollY": '60vh',
                     "scrollCollapse": true,
+                    'scrollX':'60vh',
                 });
                 $('#myTable1').DataTable({
                     "scrollY": '60vh',

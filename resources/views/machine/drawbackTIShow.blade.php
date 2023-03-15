@@ -55,7 +55,10 @@
                 <table class="table table-bordered hover cell-border text-center" id="myTable1">
                     <thead style="vertical-align:middle; text-align:center;">
                         <tr>
-                            <th colspan="9">ပြည်ပမှတင်သွင်းမည့် စက်ပစ္စည်း</th>
+                            <th colspan="9">
+                                <span class="mm">ပြည်ပမှတင်သွင်းမည့် စက်ပစ္စည်း</span>
+                                <span class="en">Equipment to be imported from abroad</span>
+                            </th>
                         </tr>
                         <tr>
                             <th><span class="en">No</span><span class="mm">စဉ်</span></th>
@@ -92,7 +95,10 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="5" class="text-center">စုစုပေါင်း</td>
+                            <td colspan="5" class="text-center">
+                                <span class="mm">စုစုပေါင်း</span>
+                                <span class="en">Total</span>
+                            </td>
                             <td colspan="1">{{ $total }} $</td>
                             <td></td>
                         </tr>
@@ -161,11 +167,28 @@
             @endif
             <div class="row m-1 mt-4" style="border: 1px solid lightgray;">
                 <div class="m-4">
-                    <h4 class="mb-3">Attachments</h4>
+                    <h4 class="mb-3">
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                        <span class="en">Attachments</span>
+                    </h4>
+                    {{-- <div>{{ $attaches }}</div> --}}
+                    @foreach ($attaches as $att)
+                        <div class="row p-1 ">
+                            <div class="col">
+                                <p>{{ $att->attach_description->name }}</p>
+                            </div>
+                            <div class="col">
+                                <a href="{{ URL::to($att->path) }}" class="btn btn-outline-green">View</a>
+                            </div>
+                        </div>
+                    @endforeach
                     @foreach ($invoices as $val)
                         <div class="row p-1 ">
                             <div class="col">
-                                <p>Invoice : {{ $val->InvoiceNo }}/ {{ $val->InvoiceDate }}</p>
+                                <p>
+                                    <span class="mm">ကုန်ပို့လွှာ - </span>
+                                    <span class="en">Invoice : </span>
+                                    {{ $val->InvoiceNo }}/ {{ $val->InvoiceDate }}</p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($val->InvoiceAttach) }}" class="btn btn-outline-green">View</a>
@@ -176,7 +199,10 @@
                     @foreach ($item_attaches as $attach)
                         <div class="row p-1 ">
                             <div class="col">
-                                <p>{{ $attach->attach_description->name }}</p>
+                                <p>
+                                    <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                    <span class="en">{{ $attach->attach_description->name }}</span>
+                                </p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -185,7 +211,8 @@
                         <hr class="text-center" style="max-width: 95%;">
                     @endforeach
                 </div>
-            </div>
+            </div><br><br>
+            <a href="{{ URL::previous() }}" class="btn btn-outline-dark">Back</a>
         </div>
 
     </div>
