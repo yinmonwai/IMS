@@ -942,18 +942,18 @@
                                 <tbody>
                                     @foreach ($quarterlyPeriodLoan as $result)
                                     <tr>
-                                        <td>{{ $result->loan?->LoanOrganization }}</td>
-                                        <td>{{ $result->loan->country->CountryName }}</td>
-                                        <td>{{ $result->loan->creditor_relation->creditor_relation_en }}</td>
-                                        <td>{{ $result->loan?->loan_type->name }}</td>
-                                        <td>{{ $result->loan->term_range->termrange_en }}</td>
+                                        <td>{{ $result->loan?->LoanOrganization ?? '-' }}</td>
+                                        <td>{{ $result->loan?->country?->CountryName ?? '-' }}</td>
+                                        <td>{{ $result->loan?->creditor_relation?->creditor_relation_en ?? '-' }}</td>
+                                        <td>{{ $result->loan?->loan_type?->name ?? '-' }}</td>
+                                        <td>{{ $result->loan?->term_range?->termrange_en ?? '-' }}</td>
                                         <td>
-                                            {{$result->loan?->currency->type}}
+                                            {{$result->loan?->currency?->type ?? '-'}}
                                         </td>
                                         <td>{{$result->loanBeginningStock}}</td>
                                         <td>{{$result->disbursement}}</td>
                                         <td>{{$result->repayment}}</td>
-                                        <td>{{$result->loan->interest }}</td>
+                                        <td>{{$result->loan?->interest ?? '-' }}</td>
                                         <td>{{$result->loanEndingStock}}</td>
                                     </tr>
                                 </tbody>
