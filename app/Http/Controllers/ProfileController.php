@@ -17,6 +17,7 @@ use App\Models\CompanyStatus;
 use App\Models\CompanyType;
 use App\Models\ConstructionPeriodInformation;
 use App\Models\Country;
+use App\Models\CreditorRelation;
 use App\Models\Currency;
 use App\Models\DirectorProfile;
 use App\Models\District;
@@ -51,6 +52,7 @@ use App\Models\Sector;
 use App\Models\Shareholder;
 use App\Models\ShareTransfer;
 use App\Models\Subtownship;
+use App\Models\TermRange;
 use App\Models\Township;
 use App\Models\User;
 use App\Models\WorkPermitDuration;
@@ -118,6 +120,8 @@ class ProfileController extends Controller
         $export_types = ExportType::all();
         $permitType = PermitEndorsementType::all();
         $currencies = Currency::all();
+        $creditorRelations = CreditorRelation::all();
+        $termranges = TermRange::all();
         $loanType = LoanType::all();
         $ownerTypes = OwnerType::all();
 
@@ -166,6 +170,8 @@ class ProfileController extends Controller
             'foreignCurrency',
             'localCurrency',
             'machine_types',
+            'creditorRelations',
+            'termranges',
         ));
     }
 
@@ -1979,7 +1985,10 @@ class ProfileController extends Controller
             'loanOrg' => 'required',
             'loanAmount' => 'required|numeric',
             'loanInterest' => 'required|numeric',
-            'loneCurrency' => 'required',
+            'loanCurrency' => 'required',
+            'loanTermRange' => 'required',
+            'creditorRelation' => 'required',
+            'loancountry' => 'required',
 
         ];
         if ($request->input('loanId')) {
@@ -2005,8 +2014,11 @@ class ProfileController extends Controller
                 'LoanInfo' => $request->input('loanInfo'),
                 'LoanOrganization' => $request->input('loanOrg'),
                 'LoanAmount' => $request->input('loanAmount'),
-                'currency' => $request->input('loneCurrency'),
+                'currency_id' => $request->input('loanCurrency'),
                 'interest' => $request->input('loanInterest'),
+                'country_id' => $request->input('loancountry'),
+                'creditor_relation_id' => $request->input('creditorRelation'),
+                'term_range_id' => $request->input('loanTermRange'),
                 'user_id' => Auth::user()->id,
                 'profile_id' => Auth::user()->profile->id,
             ];
@@ -2042,6 +2054,7 @@ class ProfileController extends Controller
     {
         $loanInfo = LoanInformation::join('loan_types', 'loan_types.id', '=', 'loan_information.LoanType')
             ->select('loan_information.*', 'loan_types.name')
+            ->with(['country', 'currency', 'creditor_relation', 'term_range'])
             ->where('loan_information.user_id', Auth::user()->id)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 

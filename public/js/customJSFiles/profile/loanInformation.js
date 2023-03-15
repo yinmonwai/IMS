@@ -24,9 +24,12 @@ $(document).ready(function () {
                                             <td>${item.name}</td>
 											<td>${item.LoanInfo}</td>
 											<td>${item.LoanOrganization}</td>
+                                            <td>${item.country.CountryName}</td>
+                                            <td>${item.creditor_relation.creditor_relation_en}</td>
+                                            <td>${item.term_range.termrange_en}</td>
 											<td>${item.LoanAmount}</td>
 											<td>${item.interest}</td>
-											<td>${item.currency}</td>`;
+											<td>${item.currency.type}</td>`;
                         if (item.LoanAttah == null) {
                             loanInfoTable += `<td>-</td>`;
                         } else {
@@ -144,9 +147,12 @@ $(document).ready(function () {
                 $('#loanType').val(res.loanInfo.LoanType);
                 $('#loanInfo').val(res.loanInfo.LoanInfo);
                 $('#loanOrg').val(res.loanInfo.LoanOrganization);
+                $('#loancountry').val(res.loanInfo.country_id);
+                $('#creditorRelation').val(res.loanInfo.creditor_relation_id);
+                $('#loanTermRange').val(res.loanInfo.term_range_id);
                 $('#loanInterest').val(res.loanInfo.interest);
                 $('#loanAmount').val(res.loanInfo.LoanAmount);
-                $('#reinvestCurrency').val(res.loanInfo.currency);
+                $('#reinvestCurrency').val(res.loanInfo.currency_id);
                 if(res.loanInfo.LoanAttah !=null){
                     $('#loanYes').click();
 

@@ -501,9 +501,11 @@
                                 <tbody>
                                     @php $i=1; @endphp
                                     @foreach ($quarterlyReport->quarterly_insurace as $result)
+                                    <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>{{ $result->insuranceType }}</td>
                                         <td>{{ $result->insuranceName }}</td>
+                                    </tr>
                                     @endforeach
                                 </tbody>
                             @endif
@@ -621,116 +623,140 @@
                 <div class="tabcontent row mt-3">
 
                     <div class=" mt-3 " style="overflow-x:auto;">
-                        <p style="font-size:18px;" class="en">The amount of capital and non-capital contribution</p>
-                        <p style="font-size:18px;" class="mm">အရင်းအနှီးပမာဏနှင့် အရင်းအနှီးမဟုတ်သော အလှူငွေများ</p>
+                        <p style="font-size:18px;" class="en">Equity (data reported in millions of MMK)</p>
+                        <p style="font-size:18px;" class="mm">စုစုပေါင်းထည့်ဝင်ပြီးရင်းနှီးမြှုပ်နှံမှုပမာဏ (မြန်မာကျပ်ငွေသန်းပေါင်းဖြင့်သာ ဖော်ပြရန်)</p>
                         <table class="table w-100 table-bordered"
                             style="text-align: center;border-color:black;vertical-align:middle;">
                             <thead style="width:50%;">
                                 <tr>
-                                    <th class="en">Direct investors Name </th>
-                                    <th class="mm">တိုက်ရိုက်ရင်းနှီးမြုပ်နှံသူအမည်</th>
+                                    <th>
+                                        <span class="en"> Investor's Name </span>
+                                        <span class="mm"> ရင်းနှီးမြှုပ်နှံသူ </span>
+                                    </th>
 
-                                    <th class="en">Country of residence of the investor </th>
-                                    <th class="mm">ရင်းနှီးမြှုပ်နှံသူ၏နေထိုင်ရာနိုင်ငံ</th>
+                                    <th>
+                                        <span class="en"> Investor's Country </span>
+                                        <span class="mm"> ရင်းနှီးမြှုပ်နှံသူ၏ နိုင်ငံ </span>
+                                    </th>
 
-                                    <th class="en">Currency of Reporting</th>
-                                    <th class="mm">ငွေကြေးအစီရင်ခံခြင်း</th>
+                                    <th>
+                                        <span class="en"> Ultimate Investor's Name </span>
+                                        <span class="mm"> မူရင်းအစုများ ပိုင်ဆိုင်သည့် ကုမ္ပဏီအမည် </span>
+                                    </th>
 
-                                    <th class="en">Share Ratio</th>
-                                    <th class="mm">ရှယ်ယာအချိုး</th>
+                                    <th>
+                                        <span class="en"> Ultimate Investor's Country </span>
+                                        <span class="mm"> မူရင်းအစုများ ပိုင်ဆိုင်သည့် ကုမ္ပဏီ၏ နိုင်ငံ </span>
+                                    </th>
 
-                                    <th class="en">Capital Paid Untill Last Quarter</th>
-                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ ငွေအရင်းအနှီးပေးချေခြင်း</th>
+                                    <th>
+                                        <span class="en"> Investor's % Share (% of equity shareholding) </span>
+                                        <span class="mm"> ရင်းနှီးမြှုပ်နှံသူ၏ အစုယာ (% ) </span>
+                                    </th>
 
-                                    <th class="en">Non-Capital(In Kind) Paid Untill Last Quarter</th>
-                                    <th class="mm">အရင်းအနှီးမဟုတ်သော (အမျိုးအစားအားဖြင့်) နောက်ဆုံးသုံးလပတ်အထိ ပေးချေခြင်း</th>
+                                    <th>
+                                        <span class="en"> Beginning Stock (stock @ pervious quarter) </span>
+                                        <span class="mm"> ထည့်ဝင်ခဲ့ပြီး ရင်းနှီးငွေ (ယခင်အစီရင်ခံခဲ့သည့် ကာလအထိ) </span>
+                                    </th>
 
-                                    <th class="en">Retained earnings/losses cumulated Untill Last Quarter</th>
-                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ သိမ်းဆည်းထားသော ၀င်ငွေ/ဆုံးရှုံးမှု</th>
+                                    <th>
+                                        <span class="en"> Increase in Investment (during this quarter) </span>
+                                        <span class="mm"> ထည့်ဝင်သည့် ရင်းနှီးငွေ (အစီရင်ခံသည့် ကာလအတွင်း) </span>
+                                    </th>
 
-                                    <th class="en" style="width:50px;">Reserve Untill Last Quarter</th>
-                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ ကြိုတင်မှာယူခြင်း</th>
+                                    <th style="width:50px;">
+                                        <span class="en"> Decrease in Investment (during this quarter) </span>
+                                        <span class="mm"> လျော့ချသည့် ရင်းနှီးငွေ (အစီရင်ခံသည့် ကာလအတွင်း) </span>
+                                    </th>
 
-                                    <th class="en">Total equity Untill Last Quarter</th>
-                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ စုစုပေါင်းရှယ်ယာ</th>
+                                    <th>
+                                        <span class="en"> Ending Stock (stock @ this quarter) </span>
+                                        <span class="mm"> ထည့်ဝင်ပြီး ရင်းနှီးငွေ (အစီရင်ခံသည့် ကာလအထိ) </span>
+                                    </th>
 
-                                    <th class="en">Capital Paid in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် ငွေအရင်းအနှီးပေးချေ</th>
-
-                                    <th class="en">Non-Capital(In Kind) Paid in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် အရင်းအနှီးမဟုတ်သော (အမျိုးအစား) ပေးချေခြင်း</th>
-
-                                    <th class="en">Retained earnings/losses cumulated in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် သိမ်းဆည်းထားသော ၀င်ငွေ/ဆုံးရှုံးမှုမျာ</th>
-
-                                    <th class="en">Reserve in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် ကြိုတင်စာရင်းသွင်းခြင်း</th>
-
-                                    <th class="en">Total equity in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် စုစုပေါင်းရှယ်ယာ</th>
-
+                                    <th class="en">
+                                        <span class="en"> Currency Type </span>
+                                        <span class="mm"> ငွေအမျိုးအစား </span>
+                                    </th>
                                 </tr>
                             </thead>
                             @if ($quarterlyCreate)
-                                <tbody id="capitalAmt">
+                                {{-- <tbody id="capitalAmt">
 
-                                </tbody>
-                            @elseif($quarterlyShow)
+                                </tbody> --}}
                                 <tbody>
                                     @php
-                                        $totalCapitalLast = 0;
-                                        $totalNonCapitalLast = 0;
-                                        $totalRetainLast = 0;
-                                        $totalReserveLast = 0;
-                                        $totalEquityLast = 0;
-                                        $totalCapital = 0;
-                                        $totalRetain = 0;
-                                        $totalReserve = 0;
-                                        $totalEquity = 0;
-                                        $totalNonCapital = 0;
+                                        $totalRatio = 0;
                                     @endphp
-                                    @foreach ($quarterlyReport->capital_incash as $result)
+                                    @foreach ($profile->share_holder as $share)
                                         <tr>
-                                            <td>{{ $result->share_holder->name }}</td>
-                                            <td>{{ $result->share_holder->country->CountryName }}</td>
-                                            <td>{{ $result->currency->type }}</td>
-                                            <td>{{ $result->share_holder->ratio }}%</td>
-                                            <td>{{ $result->capitalLastQuarter }}</td>
-                                            <td>{{ $result->nonCapitalLastQuarter }}</td>
-                                            <td>{{ $result->retainLastQuarter }}</td>
-                                            <td>{{ $result->reserveLastQuarter }}</td>
-                                            <td>{{ $result->totalEquityLastQuarter }}</td>
-                                            <td>{{ $result->capital }}</td>
-                                            <td>{{ $result->nonCapital }}</td>
-                                            <td>{{ $result->retain }}</td>
-                                            <td>{{ $result->reserve }}</td>
-                                            <td>{{ $result->equity }}</td>
+                                            <td>{{ $share?->name ?? $share?->CompanyName ?? $share?->GovernmentName }}</td>
+                                            <td>{{ $share->country?->CountryName ?? $share->nationality?->NationalityName }}</td>
+                                            <td>{{ $share->ultiInvest }}</td>
+                                            <td>{{ $share->ulticountry->CountryName }}</td>
+                                            <td>{{ $share->ratio }}%</td>
+                                            <td><input type="number" class="text-center beginningstock" name="beginningstock{{$share->id}}"></td>
+                                            <td><input type="number" class="text-center increaseininvestment" name="increaseininvestment{{$share->id}}"></td>
+                                            <td><input type="number" class="text-center decreaseininvestment" name="decreaseininvestment{{$share->id}}"></td>
+                                            <td><input type="number" readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" class="text-center endingstock" name="endingstock{{$share->id}}"></td>
+                                            <td>
+                                                MMK
+                                            </td>
                                         </tr>
                                         @php
-                                            $totalCapitalLast += $result->capitalLastQuarter;
-                                            $totalNonCapitalLast += $result->nonCapitalLastQuarter;
-                                            $totalRetainLast += $result->retainLastQuarter;
-                                            $totalReserveLast += $result->reserveLastQuarter;
-                                            $totalEquityLast += $result->totalEquityLastQuarter;
-                                            $totalCapital += $result->capital;
-                                            $totalNonCapital += $result->totalNonCapital;
-                                            $totalRetain += $result->retain;
-                                            $totalReserve += $result->reserve;
-                                            $totalEquity += $result->equity;
+                                            $totalRatio += $share->ratio;
                                         @endphp
                                     @endforeach
                                     <tr>
                                         <td colspan="4">Total</td>
-                                        <td>{{ $totalCapitalLast }}</td>
-                                        <td>{{ $totalNonCapitalLast }}</td>
-                                        <td>{{ $totalRetainLast }}</td>
-                                        <td>{{ $totalReserveLast }}</td>
-                                        <td>{{ $totalEquityLast }}</td>
-                                        <td>{{ $totalCapital }}</td>
-                                        <td>{{ $totalNonCapital }}</td>
-                                        <td>{{ $totalRetain }}</td>
-                                        <td>{{ $totalReserve }}</td>
-                                        <td>{{ $totalEquity }}</td>
+                                        <td>{{ $totalRatio }}%</td>
+                                        <td><span class="totalbstock" ></span></td>
+                                        <td><span class="totaliinvest" ></span></td>
+                                        <td><span class="totaldinvest" ></span></td>
+                                        <td><span class="totalestock" ></span></td>
+                                        <td>MMK</td>
+                                    </tr>
+                                </tbody>
+                            @elseif($quarterlyShow)
+                                <tbody>
+                                    @php
+                                        $totalRatio = 0;
+                                        $totalbstock = 0;
+                                        $totaliinvest = 0;
+                                        $totaldinvest = 0;
+                                        $totalestock = 0;
+                                    @endphp
+                                    @foreach ($quarterlyPeriodCapital as $share)
+                                        <tr>
+                                            <td>{{ $share->shareholder?->name ?? $share->shareholder?->CompanyName ?? $share->shareholder?->GovernmentName }}</td>
+                                            <td>{{ $share->shareholder->country?->CountryName ?? $share->shareholder->nationality?->NationalityName }}</td>
+                                            <td>{{ $share->shareholder->ultiInvest }}</td>
+                                            <td>{{ $share->shareholder->ulticountry->CountryName }}</td>
+                                            <td>{{ $share->shareholder->ratio }}%</td>
+                                            <td>{{ $share->beginningStock }}</td>
+                                            <td>{{ $share->increaseInInvestment }}</td>
+                                            <td>{{ $share->decreaseInInvestment }}</td>
+                                            <td>{{ $share->endingStock }}</td>
+                                            <td>
+                                                MMK
+                                            </td>
+                                        </tr>
+                                        @php
+                                            $totalRatio += $share->shareholder->ratio;
+                                            $totalbstock += $share->beginningStock;
+                                            $totaliinvest += $share->increaseInInvestment;
+                                            $totaldinvest += $share->decreaseInInvestment;
+                                            $totalestock += $share->endingStock;
+                                        @endphp
+                                    @endforeach
+                                    <tr>
+                                        <td colspan="4">Total</td>
+                                        <td>{{ $totalRatio }}%</td>
+                                        <td><span>{{$totalbstock}}</span></td>
+                                        <td><span>{{$totaliinvest}}</span></td>
+                                        <td><span>{{$totaldinvest}}</span></td>
+                                        <td><span>{{$totalestock}}</span></td>
+                                        <td>MMK</td>
                                     </tr>
                                 </tbody>
                             @endif
@@ -781,13 +807,15 @@
                             @foreach ($quarterlyReport->quarterly_attachments as $result)
                                 @for ($i = 13; $i <= 16; $i++)
                                     @if ($result->attach_description_id == $i)
-                                        <div class="col-md-3">
-                                            <label for=""><span
-                                                    class="en">{{ $result->description->name }}</span><span
-                                                    class="mm">{{ $result->description->nameMM }}</span></label>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <a href="{{ URL::to($result->path) }}" class="btn btn-info btn-info">View</a>
+                                        <div class="row mt-2">
+                                            <div class="col-md-6">
+                                                <label for=""><span
+                                                        class="en">{{ $result->description->name }}</span><span
+                                                        class="mm">{{ $result->description->nameMM }}</span></label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <a href="{{ URL::to($result->path) }}" class="btn btn-info btn-info">View</a>
+                                            </div>
                                         </div>
                                     @endif
                                 @endfor
@@ -812,73 +840,124 @@
                 </div>
                 <div class="tabcontent row mt-3">
                     <div class=" mt-3 " style="overflow-x:auto;">
-                        <p style="font-size: 18px;"> <span class="en">Loans</span> <span class="mm">
-                                ချေးငွေ</span> </p>
+                        <p style="font-size: 18px;"> <span class="en">Borrowings with affiliated companies, e.g. parent company, fellow companies (please report in MILLIONS OF the original currency in which debt is denominated)</span> <span class="mm">
+                            ချေးငွေပမာဏ ဖော်ပြရန်</span> </p>
                         <table class="table w-100 table-bordered"
                             style="text-align: center;border-color:black;vertical-align:middle;">
                             <thead style="width:100%;">
                                 <tr>
-                                    <th class="en">Direct investors Name </th>
-                                    <th class="mm">တိုက်ရိုက်ရင်းနှီးမြုပ်နှံသူအမည်</th>
+                                    <th>
+                                        <span class="mm">အကြွေးရှင် (ထုတ်ချေးသူ)</span>
+                                        <span class="en">Creditor's Name</span>
+                                    </th>
 
-                                    <th class="en">Country of residence of the investor </th>
-                                    <th class="mm">ရင်းနှီးမြှုပ်နှံသူ၏နေထိုင်ရာနိုင်ငံ</th>
+                                    <th>
+                                        <span class="mm">ချေးယူသည့် နိုင်ငံ</span>
+                                        <span class="en">Creditor's Country</span>
+                                    </th>
 
-                                    <th class="en">Loan Type</th>
-                                    <th class="mm">ချေးငွေအမျိုးအစား</th>
+                                    <th>
+                                        <span class="mm">အကြွေးရှင်နှင့် ဆက်နွယ်မှု</span>
+                                        <span class="en">Relationship with Creditor</span>
+                                    </th>
 
-                                    <th class="en">Currency of Reporting</th>
-                                    <th class="mm">ငွေကြေးအစီရင်ခံခြင်း</th>
+                                    <th>
+                                        <span class="en">Type of Debt Instrument</span>
+                                        <span class="mm">ချေးငွေ အမျိုးအစား</span>
+                                    </th>
 
-                                    <th class="en">Debt instruments Untill Last Quarter</th>
-                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ အကြွေးများ</th>
+                                    <th>
+                                        <span class="en">Term Range</span>
+                                        <span class="mm"> ချေးယူသည့် ကာလအမျိုး အစား</span>
+                                    </th>
 
-                                    <th class="en">New debt incurred in Last Quarter</th>
-                                    <th class="mm">နောက်ဆုံးသုံးလပတ်တွင် ပေါ်ပေါက်ခဲ့သော အကြွေးအသစ်</th>
+                                    <th>
+                                        <span class="en"></span> Currency of Debt Incurred
+                                        <span class="mm"></span> ချေးယူသည့် ငွေအမျိုးအစား
+                                    </th>
 
-                                    <th class="en" style="width:50px;">Debt extinguished in Last Quarter</th>
-                                    <th class="mm"></th>
+                                    <th style="width:50px;">
+                                        <span class="mm">စုစုပေါင်း ချေးယူခဲ့ပြီးသည့် ပမာဏ (ယခင်အစီရင်ခံခဲ့သည့် ကာလအထိ)</span>
+                                        <span class="en">Beginning Stock (stock @ previous quarter)</span>
+                                    </th>
+                                    <th>
+                                        <span class="en"> Disbursement (during this quarter)</span>
+                                        <span class="mm"> ချေးငွေယူသည့် ပမာဏ (အစီရင်ခံသည့် ကာလအတွင်း)</span>
+                                    </th>
 
-                                    <th class="en">Total Debt instruments Untill Last Quarter</th>
-                                    <th class="mm">နောက်ဆုံးသုံးလပတ်အထိ စုစုပေါင်းအကြွေး</th>
+                                    <th>
+                                        <span class="en"> Repayment (during this quarter)</span>
+                                        <span class="mm"> ပြန်ဆပ်ငွေ (အစီရင်ခံသည့် ကာလအတွင်း)</span>
+                                    </th>
 
-                                    <th class="en">Debt instruments in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် အကြွေး</th>
+                                    <th>
+                                        <span class="en"> Interest Payment (during this quarter)</span>
+                                        <span class="mm"> အတိုးနှုန်း (အစီရင်ခံသည့် ကာလအတွင်း)</span>
+                                    </th>
 
-                                    <th class="en">New debt incurred in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် ပေါ်ပေါက်ခဲ့သော အကြွေးအသစ်</th>
-
-                                    <th class="en">Debt extinguished in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်မှာ ငြိမ်းသွားသောအကြွေး</th>
-
-                                    <th class="en">Total Debt instruments in this Quarter</th>
-                                    <th class="mm">ယခုသုံးလပတ်တွင် စုစုပေါင်းအကြွေး</th>
-
+                                    <th>
+                                        <span class="en"> Ending Stock (stock @ this quarter)</span>
+                                        <span class="mm"> စုစုပေါင်း ချေးယူခဲ့ပြီးသည့် ပမာဏ (အစီရင်ခံသည့် ကာလအထိ)</span>
+                                    </th>
                                 </tr>
                             </thead>
                             @if ($quarterlyCreate)
-                                <tbody id="loanAmt">
+                                {{-- <tbody id="loanAmt">
 
+                                </tbody> --}}
+                                {{-- @php
+                                    $totalinterest = 0
+                                @endphp --}}
+                                <tbody>
+                                    @foreach ($profile->loan as $result)
+                                        <tr>
+                                            <td>{{ $result->LoanOrganization }}</td>
+                                            <td>{{ $result->country->CountryName }}</td>
+                                            <td>{{ $result->creditor_relation->creditor_relation_en }}</td>
+                                            <td>{{ $result->loan_type->name }}</td>
+                                            <td>{{ $result->term_range->termrange_en }}</td>
+                                            <td>
+                                                {{$result->currency?->type}}
+                                            </td>
+                                            <td><input type="number" name="loanbeginningstock{{$result->id}}" class="text-center loanbstock"></td>
+                                            <td><input type="number" name="disbursement{{$result->id}}" class="text-center disbursement"></td>
+                                            <td><input type="number" name="repayment{{$result->id}}" class="text-center repayment"></td>
+                                            <td>{{ $result->interest }}</td>
+                                            <td><input type="number" readonly style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" name="loanendingstock{{$result->id}}" class="text-center loanestock"></td>
+                                        </tr>
+                                        {{-- @php
+                                        $totalinterest += $result->interest;
+                                        @endphp --}}
+                                    @endforeach
+                                    {{-- <tr>
+                                        <td colspan="6">Total</td>
+                                        <td class="loanTotalBstock"></td>
+                                        <td class="totalDisbursement"></td>
+                                        <td class="totalRepayment"></td>
+                                        <td class="">{{$totalinterest}}</td>
+                                        <td class="loanTotalEstock"></td>
+                                    </tr> --}}
                                 </tbody>
                             @elseif($quarterlyShow)
                                 <tbody>
-                                    @foreach ($quarterlyReport->loan as $result)
-                                        <tr>
-                                            <td>{{ $result->share_holder->name }}</td>
-                                            <td>{{ $result->share_holder->country->CountryName }}</td>
-                                            <td>{{ $result->loan_type->name }}</td>
-                                            <td>{{ $result->currency->type }}</td>
-                                            <td>{{ $result->debtInsLast }}</td>
-                                            <td>{{ $result->newDebtLast }}</td>
-                                            <td>{{ $result->debtExtLast }}</td>
-                                            <td>{{ $result->totalDebtLast }}</td>
-                                            <td>{{ $result->debtIns }}</td>
-                                            <td>{{ $result->newDebt }}</td>
-                                            <td>{{ $result->debtExt }}</td>
-                                            <td>{{ $result->debt }}</td>
-                                        </tr>
-                                    @endforeach
+                                    @foreach ($quarterlyPeriodLoan as $result)
+                                    <tr>
+                                        <td>{{ $result->loan?->LoanOrganization }}</td>
+                                        <td>{{ $result->loan->country->CountryName }}</td>
+                                        <td>{{ $result->loan->creditor_relation->creditor_relation_en }}</td>
+                                        <td>{{ $result->loan?->loan_type->name }}</td>
+                                        <td>{{ $result->loan->term_range->termrange_en }}</td>
+                                        <td>
+                                            {{$result->loan?->currency->type}}
+                                        </td>
+                                        <td>{{$result->loanBeginningStock}}</td>
+                                        <td>{{$result->disbursement}}</td>
+                                        <td>{{$result->repayment}}</td>
+                                        <td>{{$result->loan->interest }}</td>
+                                        <td>{{$result->loanEndingStock}}</td>
+                                    </tr>
                                 </tbody>
+                                @endforeach
                             @endif
                         </table>
                     </div>
@@ -886,8 +965,10 @@
                         <div class="row">
                             <div class="col-6">
                                 <fieldset class="form-group">
-                                    <label class="required"><span class="mm">ယခင်သုံးလပတ်‌အထိပြည်တွင်းချေးငွေအထောက်အထား </span><span
-                                            class="en">Previous Local Loan Attachment </span></label>
+                                    <label class="required">
+                                        <span class="mm">ယခင်သုံးလပတ်‌အထိပြည်တွင်းချေးငွေအထောက်အထား </span>
+                                        <span class="en">Previous Local Loan Attachment </span>
+                                    </label>
                                     <input type="file" class="form-control mt-2" name="lastQuarterLocalLoan" required
                                         accept="application/pdf">
                                 </fieldset>
@@ -924,13 +1005,16 @@
                             @foreach ($quarterlyReport->quarterly_attachments as $result)
                                 @for ($i = 17; $i <= 20; $i++)
                                     @if ($result->attach_description_id == $i)
-                                        <div class="col-md-3">
-                                            <label for=""><span
-                                                    class="en">{{ $result->description->name }}</span><span
-                                                    class="mm">{{ $result->description->nameMM }}</span></label>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <a href="{{ URL::to($result->path) }}" class="btn btn-info btn-info">View</a>
+                                        <div class="row mt-2">
+                                            <div class="col-md-6">
+                                                <label for="">
+                                                    <span class="en">{{ $result->description->name }}</span>
+                                                    <span class="mm">{{ $result->description->nameMM }}</span>
+                                                </label>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <a href="{{ URL::to($result->path) }}" class="btn btn-info btn-info">View</a>
+                                            </div>
                                         </div>
                                     @endif
                                 @endfor
@@ -945,6 +1029,50 @@
                             ဖော်ပြ၍ နိုင်ငံခြားသားပိုင်နှင့် ဖက်ဆက်လုပ်ငန်းဖြစ်ပါက အမေရိကန်ဒေါ်လာဖြင့်ဖော်ပြရမည်။</span>
                     </p>
                 </div>
+
+                <div class="row mt-3 tabcontent">
+                    <p style="font-size: 18px;"><span class="mm">အမြတ်ငွေ ပြန်လည်ခွဲမှုနှင့် ပြန်လည်ရင်းနှီးမြှုပ်နှံမှု (မြန်မာကျပ်သန်းပေါင်းဖြင့်သာ ဖော်ပြပါရန်)</span><span
+                            class="en">Operating Profit after Tax</span></p>
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col">
+                                <label class="mb-1">
+                                    <span class="mm">အခွန်ပေးမဆောင်မီ အမြတ်/ (အရှုံး) <br> (အစီရင်ခံသည့် ကာလအတွင်း)</span>
+                                    <span class="en">Operating Profit after Tax <br> (during this quarter)</span>
+                                </label>
+                                <input type="number" min="0" step="0.001" name="profitAfterTax" required class="form-control profitAfterTax"
+                                    @if($quarterlyShow)
+                                        value="{{$dividend->profitAfterTax}}"
+                                        disabled
+                                    @endif>
+                            </div>
+                            <div class="col">
+                                <label class="mb-1">
+                                    <span class="mm">အမြတ်ငွေခွဲဝေမှု <br> (အစီရင်ခံသည့် ကာလအတွင်း)</span>
+                                    <span class="en">Dividend <br> (during this quarter)</span>
+                                </label>
+                                <input type="number" min="0" step="0.001" name="dividend" required class="form-control dividend"
+                                    @if($quarterlyShow)
+                                        value="{{$dividend->dividend}}"
+                                        disabled
+                                    @endif>
+                            </div>
+                            <div class="col">
+                                <label class="mb-1">
+                                    <span class="mm">ပြန်လည်ရင်းနှီးမြှုပ်နှံငွေ <br> (အစီရင်ခံသည့် ကာလအတွင်း)</span>
+                                    <span class="en">Retained Earnings <br> (during this quarter)</span>
+                                </label>
+                                <input type="number" min="0" step="0.001" name="retainedEarnings" required class="form-control retainedEarnings" readonly
+                                 style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
+                                    @if($quarterlyShow)
+                                        value="{{$dividend->retainedEarnings}}"
+                                        disabled
+                                    @endif>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="row mt-3 tabcontent">
                     <p style="font-size: 18px;"><span class="mm">ထုတ်လုပ်သည့်ပစ္စည်းများ</span><span
                             class="en">Products</span></p>
@@ -1004,7 +1132,7 @@
                         <label class="required" for=""><span class="mm">သုံးလပတ်အတွင်း ကုမ္ပဏီမ၏ စုစုပေါင်းရောင်းရငွေ </span>
                             <span class="en">Total Revenue for Quarter </span> </label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="totalRevenue" id="" required
+                            <div class="col-8"> <input type="number" name="totalRevenue" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->total_revenue_quarter }}" disabled @endif>
                             </div>
@@ -1022,7 +1150,7 @@
                         <label class="required" for=""><span class="mm">ဤသုံးလပတ်အတွင်း ပို့ကုန်စုစုပေါင်းတန်ဖိုး </span> <span
                                 class="en">Total Value of Exports for Quarter </span></label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="totalExportQuarter" id="" required
+                            <div class="col-8"> <input type="number" name="totalExportQuarter" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->total_value_export_quarter }}" disabled @endif>
                             </div>
@@ -1040,7 +1168,7 @@
                         <label class="required" for=""><span class="mm">ဤသုံးလပတ်အတွင်း သွင်းကုန်စုစုပေါင်းတန်ဖိုး </span> <span
                                 class="en"> Total Value of Imports for Quarter </span></label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="totalImportQuarter" id="" required
+                            <div class="col-8"> <input type="number" name="totalImportQuarter" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->total_value_import_quarter }}" disabled @endif>
                             </div>
@@ -1060,7 +1188,7 @@
                             <span class="en"> Value of Raw Materials Imports for Quarter </span>
                         </label>
                         <div class="row mt-3">
-                            <div class="col-8"> <input type="text" name="rawImportQuarter" id="" required
+                            <div class="col-8"> <input type="number" name="rawImportQuarter" id="" required
                                     class="form-control"
                                     @if ($quarterlyShow) value="{{ $quarterlyReport->value_raw_import_quarter }}" disabled @endif>
                             </div>
@@ -1554,4 +1682,121 @@
             });
         </script>
     @endif
+    <script>
+        //Equity (data reported in millions of MMK)
+        $('table').on('input','.beginningstock', function(){
+
+            let totalbstock = 0;
+
+            $('.beginningstock').each(function(){
+                totalbstock += parseFloat($(this).val()) || 0;
+            });
+
+            $('.totalbstock').text(totalbstock);
+
+        }).on('input','.increaseininvestment', function(){
+
+            let totaliinvest = 0;
+
+            $('.increaseininvestment').each(function(){
+                totaliinvest += parseFloat($(this).val()) || 0;
+            });
+
+            $('.totaliinvest').text(totaliinvest);
+
+        }).on('input','.decreaseininvestment', function(){
+
+            let totaldinvest = 0
+
+            $('.decreaseininvestment').each(function(){
+                totaldinvest += parseFloat($(this).val()) || 0;
+            });
+
+            $('.totaldinvest').text(totaldinvest);
+
+        }).on('input','.increaseininvestment, .beginningstock, .decreaseininvestment', function(){
+
+            const tr = $(this).closest('tr');
+            let totalestock = 0;
+            let totalincrease = parseFloat(tr.find('.increaseininvestment').val()) || 0;
+            let totalbegin = parseFloat(tr.find('.beginningstock').val()) || 0;
+            let totaldecrease = parseFloat(tr.find('.decreaseininvestment').val()) || 0;
+            let totalend = totalincrease + totalbegin - totaldecrease;
+
+            tr.find('.endingstock').val(totalend);
+
+            $('.endingstock').each(function(){
+                totalestock += parseFloat($(this).val()) || 0
+            });
+
+            $('.totalestock').text(totalestock);
+
+        });
+
+        //Borrowings with affiliated companies, e.g. parent company, fellow companies (please report in MILLIONS OF the original currency in which debt is denominated)
+        $('table').on('input', '.loanbstock', function(){
+
+            let totalloanbstock = 0;
+
+            $('.loanbstock').each(function(){
+                totalloanbstock += parseFloat($(this).val()) || 0;
+            });
+
+            $('.loanTotalBstock').text(totalloanbstock);
+
+        }).on('input', '.disbursement', function(){
+
+            let totaldisbursement = 0;
+
+            $('.disbursement').each(function(){
+                totaldisbursement += parseFloat($(this).val()) || 0
+            });
+
+            $('.totalDisbursement').text(totaldisbursement);
+
+        }).on('input', '.repayment', function(){
+
+            let totalrepayment = 0;
+
+            $('.repayment').each(function(){
+                totalrepayment += parseFloat($(this).val()) || 0;
+            });
+
+            $('.totalRepayment').text(totalrepayment);
+
+        }).on('input', '.loanestock', function(){
+
+            let totalloanestock = 0;
+
+            $('.loanestock').each(function(){
+                totalloanestock += parseFloat($(this).val()) || 0;
+            });
+
+            $('.loanTotalEstock').text(totalloanestock);
+
+        }).on('input', '.loanbstock, .disbursement, .repayment', function(){
+
+            const tr = $(this).closest('tr');
+            let loanbstock = parseFloat(tr.find('.loanbstock').val()) || 0;
+            let disbursement = parseFloat(tr.find('.disbursement').val()) || 0;
+            let repayment = parseFloat(tr.find('.repayment').val()) || 0;
+
+            let loanestock = loanbstock + disbursement - repayment;
+
+            tr.find('.loanestock').val(loanestock);
+
+        })
+
+        //Operating Profit after Tax
+        $('.profitAfterTax, .dividend').on('input', function(){
+
+            let profitaftertax = parseFloat($('.profitAfterTax').val()) || 0;
+            let dividend = parseFloat($('.dividend').val()) || 0;
+
+            let retainedearnings = profitaftertax - dividend;
+
+            $('.retainedEarnings').val(retainedearnings);
+
+        });
+    </script>
 @endsection

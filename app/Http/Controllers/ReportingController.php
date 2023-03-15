@@ -10,6 +10,7 @@ use App\Models\BusinessActivity;
 use App\Models\ConstructionReceipt;
 use App\Models\CostofOperation;
 use App\Models\Country;
+use App\Models\Currency;
 use App\Models\District;
 use App\Models\ElectricityProduction;
 use App\Models\FinancialPosition;
@@ -29,6 +30,7 @@ use App\Models\QuarterlyReportInsurance;
 use App\Models\QuarterlyReportLocalEmployee;
 use App\Models\QuarterlyReportProduct;
 use App\Models\QuarterlyReportShareholder;
+use App\Models\DividendAndRetainedEarnings;
 use App\Models\Region;
 use App\Models\TotalAnnualEquity;
 use App\Models\Township;
@@ -55,6 +57,7 @@ class ReportingController extends Controller
 
     public function quarterlyReport()
     {
+        $currencies = Currency::all();
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $region = Region::all();
         $district = District::all();
@@ -160,7 +163,7 @@ class ReportingController extends Controller
         $totalForeign = $totalForeignInc + $proposalForeign;
         $totalLocal = $totalLocalInc + $proposalLocal;
 
-        return view('QuarterlyPerformanceReport', compact('profile', 'region', 'district', 'township', 'businessType', 'countries', 'position', 'totalForeign', 'totalLocal', 'finishLabour'));
+        return view('QuarterlyPerformanceReport', compact('profile', 'currencies', 'region', 'district', 'township', 'businessType', 'countries', 'position', 'totalForeign', 'totalLocal', 'finishLabour'));
     }
 
     public function quarterlyReportShare(Request $request)
@@ -425,7 +428,7 @@ class ReportingController extends Controller
             'product' => $product,
         ]);
     }
-    
+
     public function getindiproduct(QuarterlyReportProduct $product){
         return $product;
     }
@@ -446,7 +449,6 @@ class ReportingController extends Controller
     public function storeQuarterlyReport(Request $request)
     {
         $profile = Profile::where('user_id', Auth::user()->id)->first();
-
         $oldQuarterly = QuarterlyPeriodReport::where('profile_id', $profile->id)->get();
 
         // dd($request->all());
@@ -520,79 +522,58 @@ class ReportingController extends Controller
             'appointed_emp' => $request->appointedForeign,
         ]);
 
-        $shareHolders = QuarterlyReportShareholder::where('profile_id', $profile->id)
-            ->whereNull('quarterly_report_id')->get();
+        // $shareHolders = QuarterlyReportShareholder::where('profile_id', $profile->id)
+        //     ->whereNull('quarterly_report_id')->get();
 
-        foreach ($shareHolders as $shareHolder) {
-            $currency_id = 'currencyCapital'.$shareHolder->id;
-
-            $capitalLastQuarter = 'capitalLastQuarter'.$shareHolder->id;
-            $NonCapitalLastQuarter = 'NonCapitalLastQuarter'.$shareHolder->id;
-            $retainLastQuarter = 'retainLastQuarter'.$shareHolder->id;
-            $reserveLastQuarter = 'reserveLastQuarter'.$shareHolder->id;
-            $totalEquityLastQuarter = 'totalEquityLastQuarter'.$shareHolder->id;
+        foreach ($profile->share_holder as $shareHolder) {
 
             $capital = 'capital'.$shareHolder->id;
-            $nonCapital = 'nonCapital'.$shareHolder->id;
-            $retain = 'retain'.$shareHolder->id;
-            $reserve = 'reserve'.$shareHolder->id;
-            $equity = 'equity'.$shareHolder->id;
+            $beginningStock = 'beginningstock'.$shareHolder->id;
+            $increaseInInvestment = 'increaseininvestment'.$shareHolder->id;
+            $decreaseInInvestment = 'decreaseininvestment'.$shareHolder->id;
+            $endingStock = 'endingstock'.$shareHolder->id;
 
             QuarterlyPeriodCapitalInCash::create([
                 'quarterly_report_id' => $quarterlyPeriod->id,
                 'profile_id' => $profile->id,
-                'quarterly_share_id' => $shareHolder->id,
-                'currency_id' => $request->$currency_id,
-                'capitalLastQuarter' => $request->$capitalLastQuarter,
-                'nonCapitalLastQuarter' => $request->$NonCapitalLastQuarter,
-                'retainLastQuarter' => $request->$retainLastQuarter,
-                'reserveLastQuarter' => $request->$reserveLastQuarter,
-                'totalEquityLastQuarter' => $request->$totalEquityLastQuarter,
-                'capital' => $request->$capital,
-                'nonCapital' => $request->$nonCapital,
-                'retain' => $request->$retain,
-                'reserve' => $request->$reserve,
-                'equity' => $request->$equity,
-                'totalCapital' => $request->$capitalLastQuarter + $request->$capital,
-                'totalNonCapital' => $request->$NonCapitalLastQuarter + $request->$nonCapital,
-                'totalRetain' => $request->$retainLastQuarter + $request->$retain,
-                'totalReserve' => $request->$reserveLastQuarter + $request->$reserve,
-                'totalEquity' => $request->$totalEquityLastQuarter + $request->$equity,
+                'shareholder_id' => $shareHolder->id,
+                'currency_id' => 2, //fixed MMK
+                'beginningStock' => $request->$beginningStock,
+                'increaseInInvestment' => $request->$increaseInInvestment,
+                'decreaseInInvestment' => $request->$decreaseInInvestment,
+                'endingStock' => $request->$endingStock,
             ]);
+        }
 
-            $currency_loan = 'currencyLoan'.$shareHolder->id;
-            $loanType_id = 'loanType'.$shareHolder->id;
+        foreach ($profile->loan as $Loan){
 
-            $debtInsLast = 'debtInsLast'.$shareHolder->id;
-            $newDebtLast = 'newDebtLast'.$shareHolder->id;
-            $debtExtLast = 'debtExtLast'.$shareHolder->id;
-            $totalDebtLast = 'totalDebtLast'.$shareHolder->id;
-
-            $debtIns = 'debtIns'.$shareHolder->id;
-            $newDebt = 'newDebt'.$shareHolder->id;
-            $debtExt = 'debtExt'.$shareHolder->id;
-            $debt = 'debt'.$shareHolder->id;
+            $loanBeginningStock = 'loanbeginningstock'.$Loan->id;
+            $disbursement = 'disbursement'.$Loan->id;
+            $decreaseInInvestment = 'decreaseininvestment'.$Loan->id;
+            $repayment = 'repayment'.$Loan->id;
+            $loanEndingStock = 'loanendingstock'.$Loan->id;
 
             QuarterlyPeriodLoan::create([
                 'quarterly_report_id' => $quarterlyPeriod->id,
                 'profile_id' => $profile->id,
-                'quarterly_share_id' => $shareHolder->id,
-                'loanType_id' => $request->$loanType_id,
-                'currency_id' => $request->$currency_loan,
-                'debtInsLast' => $request->$debtInsLast,
-                'newDebtLast' => $request->$newDebtLast,
-                'debtExtLast' => $request->$debtExtLast,
-                'totalDebtLast' => $request->$totalDebtLast,
-                'debtIns' => $request->$debtIns,
-                'newDebt' => $request->$newDebt,
-                'debtExt' => $request->$debtExt,
-                'debt' => $request->$debt,
-                'totalDebtIns' => $request->$loanType_id + $request->$debtIns,
-                'totalNewDebt' => $request->$newDebtLast + $request->$newDebt,
-                'totalDebtExt' => $request->$debtExtLast + $request->$debtExt,
-                'totalDebt' => $request->$totalDebtLast + $request->$debt,
+                'loan_information_id' => $Loan->id,
+                'loanBeginningStock' => $request->$loanBeginningStock,
+                'disbursement' => $request->$disbursement,
+                'currency_id' => $Loan->currency->id,
+                'repayment' => $request->$repayment,
+                'loanEndingStock' => $request->$loanEndingStock,
+
             ]);
         }
+
+        DividendAndRetainedEarnings::create([
+            'currency_id' => 2, //Fixed MMK
+            'quarterly_period_report_id' => $quarterlyPeriod->id,
+            'profile_id' => $profile->id,
+            'profitAfterTax' => $request->profitAfterTax,
+            'dividend' => $request->dividend,
+            'retainedEarnings' => $request->retainedEarnings,
+        ]);
         // for store in quarterly_period_attachments
         $att1 = null;
         $LastCapitalFileSize = null;
@@ -699,6 +680,7 @@ class ReportingController extends Controller
 
     public function showQuarterlyReport($id)
     {
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
         $quarterlyReport = QuarterlyPeriodReport::find($id);
         $region = Region::all();
         $district = District::all();
@@ -706,8 +688,11 @@ class ReportingController extends Controller
         $businessType = BusinessActivity::all();
         $countries = Country::all();
         $position = Position::all();
+        $quarterlyPeriodLoan = QuarterlyPeriodLoan::with('loan')->get();
+        $quarterlyPeriodCapital = QuarterlyPeriodCapitalInCash::with('shareholder')->get();
+        $dividend = DividendAndRetainedEarnings::firstWhere('quarterly_period_report_id', $id);
 
-        return view('QuarterlyPerformanceReport', compact('quarterlyReport', 'region', 'district', 'township', 'businessType', 'countries', 'position'));
+        return view('QuarterlyPerformanceReport', compact('quarterlyReport','quarterlyPeriodLoan','quarterlyPeriodCapital','dividend', 'region', 'district', 'township', 'businessType', 'countries', 'position', 'profile'));
     }
 
     public function annualReportList($value = '')

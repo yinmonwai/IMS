@@ -9,31 +9,14 @@ class QuarterlyPeriodCapitalInCash extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'quarterly_report_id',
-        'profile_id',
-        'quarterly_share_id',
-        'currency_id',
-        'capitalLastQuarter',
-        'retainLastQuarter',
-        'reserveLastQuarter',
-        'totalEquityLastQuarter',
-        'capital',
-        'retain',
-        'reserve',
-        'equity',
-        'totalCapital',
-        'totalRetain',
-        'totalReserve',
-        'totalEquity',
-        'nonCapitalLastQuarter',
-        'nonCapital',
-        'totalNonCapital',
-    ];
+    protected $guarded = [];
 
-    public function share_holder()
-    {
-        return $this->belongsTo(QuarterlyReportShareholder::class, 'quarterly_share_id', 'id');
+    // public function share_holder()
+    // {
+    //     return $this->belongsTo(QuarterlyReportShareholder::class, 'quarterly_share_id', 'id');
+    // }
+    public function shareholder(){
+        return $this->belongsTo(Shareholder::class, 'shareholder_id', 'id');
     }
 
     public function currency()

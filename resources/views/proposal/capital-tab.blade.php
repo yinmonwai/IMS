@@ -411,6 +411,18 @@
                                                 of Lender</span>
                                         </th>
                                         <th>
+                                            <span class="mm">ချေးယူသည့် နိုင်ငံ</span>
+                                            <span class="en">Creditor's Country</span>
+                                        </th>
+                                        <th>
+                                            <span class="mm">အကြွေးရှင်နှင့် ဆက်နွယ်မှု</span>
+                                            <span class="en">Relationship with Creditor</span>
+                                        </th>
+                                        <th>
+                                            <span class="mm">ချေးယူသည့် ကာလအမျိုး အစား</span>
+                                            <span class="en">Term Range</span>
+                                        </th>
+                                        <th>
                                             <span class="mm">ချေးငွေပမာဏ</span> <span class="en">Loan
                                                 Amount</span>
                                         </th>

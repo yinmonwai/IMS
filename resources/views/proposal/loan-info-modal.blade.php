@@ -40,11 +40,55 @@
 
                     </div>
                     <div class="row mt-3">
-                        <div class="col-12 form-group">
+                        <div class="col-6 form-group">
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">ချေးယူမည့်အဖွဲ့အစည်း</span> <span class="en">Name of
                                         Lender</span></label>
                                 <input class="form-control" name="loanOrg" id="loanOrg">
+                            </fieldset>
+                        </div>
+                        <div class="col-6 form-group">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ချေးယူသည့် နိုင်ငံ</span>
+                                    <span class="en">Creditor's Country</span>
+                                </label>
+                                <select id="loancountry" class="form-control loancountry" name="loancountry">
+                                    <option value="">Select</option>
+                                    @foreach ($countries as $result)
+                                        <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
+                                    @endforeach
+                                </select>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-6 form-group">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">အကြွေးရှင်နှင့် ဆက်နွယ်မှု</span>
+                                    <span class="en">Relationship with Creditor</span>
+                                </label>
+                                <select id="creditorRelation" class="form-control creditorRelation" name="creditorRelation">
+                                    <option value="">Select</option>
+                                    @foreach ($creditorRelations as $result)
+                                        <option value="{{ $result->id }}">{{ $result->creditor_relation_en }}</option>
+                                    @endforeach
+                                </select>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 form-group">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ချေးယူသည့် ကာလအမျိုး အစား</span>
+                                    <span class="en">Term Range</span>
+                                </label>
+                                <select id="loanTermRange" class="form-control loanTermRange" name="loanTermRange">
+                                    <option value="">Select</option>
+                                    @foreach ($termranges as $result)
+                                        <option value="{{ $result->id }}">{{ $result->termrange_en }}</option>
+                                    @endforeach
+                                </select>
                             </fieldset>
                         </div>
                     </div>
@@ -65,10 +109,10 @@
                         </div>
                         <div class="col-3 form-group">
                             <label class="required"><span class="mm">ငွေကြေး</span><span class="en">Currency</span></label>
-                            <select id="reinvestCurrency" class="form-control form-select" name="loneCurrency">
+                            <select id="reinvestCurrency" class="form-control form-select" name="loanCurrency">
                                 <option value="">Select</option>
                                 @foreach ($currencies as $val)
-                                    <option value="{{ $val->type }}">{{ $val->type }}</option>
+                                    <option value="{{ $val->id }}">{{ $val->type }}</option>
                                 @endforeach
                             </select>
                         </div>
