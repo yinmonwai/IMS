@@ -79,6 +79,8 @@ class ProposalMachineController extends Controller
             'itemType_id',
             'IsTaxExempted',
             'IsTaxExemptedCO',
+            'IsProposal',
+            'IsActive',
         ]));
 
         $times = request('time', []);
