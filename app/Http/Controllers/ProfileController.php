@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin;
 use App\Models\AffiliateInvestCompany;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppointedLabourOpening;
@@ -77,6 +78,8 @@ class ProfileController extends Controller
      */
     public function index()
     {
+        if (Auth::guard('admin')->check()) return redirect('/admin');
+
         /** @var User */
         $user = Auth::user();
         /** @var Profile */

@@ -1,30 +1,29 @@
+{{-- <script src="https://cdn.tailwindcss.com"></script> --}}
+
+<a href="/switch/users/">Logout</a>
+<a href="/home">Home</a>
+<a href="/dashboard">Dashboard</a>
+<hr />
 <h1> Users </h1>
-<table>
+<div>
     @foreach ($users as $user)
-        @if (auth()->user()?->id === $user->id)
-            <tr>
-                <td><a href="/switch/users/{{$user->id}}">{{$user->name}}</a>*</td>
-            </tr>
-        @else
-            <tr>
-                <td><a href="/switch/users/{{$user->id}}">{{$user->name}}</a></td>
-            </tr>
-        @endif
+        <div>
+            <a href="/switch/users/{{ $user->id }}">{{ $user->name }}</a>
+            @if (auth()->user()?->id === $user->id)
+                *
+            @endif
+        </div>
     @endforeach
-</table>
+</div>
 
 <h1> Admins </h1>
-<table>
+<div>
     @foreach ($admins as $admin)
-        @if (auth('admin')->user()?->id === $admin->id)
-            <tr>
-                <td><a href="/switch/admins/{{$admin->id}}">{{$admin->UserName}}</a>*</td>
-            </tr>
-        @else
-            <tr>
-                <td><a href="/switch/admins/{{$admin->id}}">{{$admin->UserName}}</a></td>
-            </tr>
-        @endif
+        <div>
+            <a href="/switch/users/{{ $admin->id }}/admin">{{ $admin->UserName }}</a>
+            @if (auth('admin')->user()?->id === $admin->id)
+                *
+            @endif
+        </div>
     @endforeach
-</table>
-
+</div>
