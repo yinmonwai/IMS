@@ -91,6 +91,7 @@
         $(hash).addClass('current')
         $('.tablinks').filter((_, v) => $(v).attr('href') === hash)
             .addClass('current')
+        $(window).trigger('resize')
     }
     $('.tablinks').click(function(e) {
         e.preventDefault()
