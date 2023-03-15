@@ -1796,6 +1796,15 @@
                                                             ချေးယူမည့်အဖွဲ့အစည်း
                                                         </th>
                                                         <th>
+                                                            ချေးယူသည့် နိုင်ငံ
+                                                        </th>
+                                                        <th>
+                                                            အကြွေးရှင်နှင့် ဆက်နွယ်မှု
+                                                        </th>
+                                                        <th>
+                                                            ချေးယူသည့် ကာလအမျိုး အစား
+                                                        </th>
+                                                        <th>
                                                             ချေးငွေပမာဏ
                                                         </th>
                                                         <th>
@@ -1815,9 +1824,12 @@
                                                             <td>{{ $result->loan_type?->name }}</td>
                                                             <td>{{ $result->LoanInfo }}</td>
                                                             <td>{{ $result->LoanOrganization }}</td>
+                                                            <td>{{ $result->country?->CountryName ?? '-'}}</td>
+                                                            <td>{{ $result->creditor_relation?->creditor_relation_en ?? '-'}}</td>
+                                                            <td>{{ $result->term_range?->termrange_en ?? '-'}}</td>
                                                             <td>{{ $result->LoanAmount }}</td>
                                                             <td>{{ $result->interest }}</td>
-                                                            <td>{{ $result->currency }} </td>
+                                                            <td>{{ $result->currency?->type ?? '-' }} </td>
 
                                                             <td>
                                                                 @if ($result->LoanAttah != null)
