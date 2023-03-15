@@ -674,7 +674,7 @@
                                         <span class="mm"> ထည့်ဝင်ပြီး ရင်းနှီးငွေ (အစီရင်ခံသည့် ကာလအထိ) </span>
                                     </th>
 
-                                    <th class="en">
+                                    <th>
                                         <span class="en"> Currency Type </span>
                                         <span class="mm"> ငွေအမျိုးအစား </span>
                                     </th>
