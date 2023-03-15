@@ -22,37 +22,20 @@ $(document).ready(function () {
         $(qty_amends_header).hide();
     });
 
-    $(form.currency_id).change(function (e) {
+    $(form.currency_id).on("input", function (e) {
         const input = form.ExchangeRate;
-        input.disabled = this.value == 1;
         cached(input);
+        if ((input.disabled = this.value == 1)) {
+            input._value = input.value;
+            input.value = "";
+        }
     });
 
-    $(form).on("input", ".qty_amend", calcTotal);
+    $(form).on("input", ".qty_amend", () => calcTotal(form, modal));
     $([form.currency_id, form.UnitPrice, form.Qty, form.ExchangeRate]).on(
         "input",
-        calcTotal
+        () => calcTotal(form, modal)
     );
-
-    function calcTotal() {
-        const currency_id = form.currency_id.value;
-
-        const UnitPrice = form.UnitPrice.valueAsNumber;
-        const Qty = form.Qty.valueAsNumber;
-        const ExchangeRate = form.ExchangeRate.valueAsNumber;
-
-        const total =
-            [...modal.find(".qty_amend")].reduce(
-                (p, c) =>
-                    p +
-                    $(c).find(".amend_qty").first().val() *
-                        $(c).find(".step").first().val(),
-                Qty
-            ) *
-            (UnitPrice / (currency_id == 2 ? ExchangeRate : 1));
-
-        form.TotalPrice.value = isNaN(total) ? "" : total.toFixed(4);
-    }
 
     $.ajaxSetup({
         headers: {
@@ -125,7 +108,7 @@ $(document).ready(function () {
         refill(form, machine);
         $(qty_amends).append(machine.qty_amends.map(getQtyAmendTemplate));
         $(qty_amends_header).toggle(!!machine.qty_amends.length);
-        modal.find("select, input").trigger("change");
+        modal.find("select, input").trigger("change").trigger("input");
         countries.loadOptions();
         modal.modal("show");
     });
@@ -258,9 +241,11 @@ $(() => {
 
     $(document).on("click", ".delete_qty_amend", function () {
         if (!confirm("Are you sure you want to delete this?")) return;
-        this.closest(".qty_amend").remove();
+        const amend = this.closest(".qty_amend");
+        const modal = amend.closest(".modal");
+        amend.remove();
+        $(modal).find("input, select").trigger("input");
         getCount(this) || $(qty_amends_header).hide();
-        $(".qty_amend").trigger("input");
     });
 });
 
@@ -287,3 +272,27 @@ $(() => {
         next.selectedIndex == -1 && (next.selectedIndex = 0);
     });
 });
+
+function calcTotal(form, modal) {
+    const currency_id = form.currency_id.value;
+    const amends = modal.find(".qty_amend");
+
+    // last amended price or proposal
+    const price =
+        amends.last().find(".amend_price").val() ||
+        form.UnitPrice.valueAsNumber;
+    const qty = form.Qty.valueAsNumber;
+    const rate = currency_id == 2 ? form.ExchangeRate.valueAsNumber : 1;
+
+    const total =
+        [...amends].reduce(
+            (p, c) =>
+                p +
+                $(c).find(".amend_qty").first().val() *
+                    $(c).find(".step").first().val(),
+            qty
+        ) *
+        (price / rate);
+
+    form.TotalPrice.value = isNaN(total) ? "" : total.toFixed(4);
+}

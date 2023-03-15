@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class QtyAmend extends Model
 {
     use HasFactory;
-    protected $fillable = ['time', 'qty', 'item_id', 'item_type'];
+    protected $fillable = ['time', 'qty', 'item_id', 'item_type', 'price'];
 }

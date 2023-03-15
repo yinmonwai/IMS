@@ -15,7 +15,15 @@ class ProposalRawController extends Controller
 
         $old = ApprovedProposalRaw::find(request('id'));
 
-        $validator = validator(request()->all(), [
+        $validator = validator(request()->merge([
+            'user_id' => user()->id,
+            'profile_id' => profile()->id,
+            'IsProposal' => 1,
+            'IsActive' => 1,
+
+            'IsTaxExemptedCO' => request('IsTaxExempted'),
+            'itemType_id' => $old?->itemType_id ?? request('table_id'),
+        ])->all(), [
             'Description' => 'required',
             'apply_times' => 'required|gte:0|lte:10',
             'proposalHsCode_id' => 'required',
@@ -43,25 +51,12 @@ class ProposalRawController extends Controller
             ]);
         }
 
-        request()->merge([
-            'user_id' => user()->id,
-            'profile_id' => profile()->id,
-            'IsProposal' => 1,
-            'IsActive' => 1,
-
-            'IsTaxExemptedCO' => request('IsTaxExempted'),
-            'itemType_id' => $old?->itemType_id ?? request('table_id'),
-        ]);
-
         $countries_id = request('itemType_id') == 2
             ? 151 // Myanmar
             : implode(',', request('countries_id', []));
         request()->merge(compact('countries_id'));
 
-        $raw = ApprovedProposalRaw::updateOrCreate(request()->only('id'), request()->merge([
-            'user_id' => user()->id,
-            'profile_id' => profile()->id,
-        ])->only([
+        $raw = ApprovedProposalRaw::updateOrCreate(request()->only('id'), request()->only([
             'user_id',
             'profile_id',
             'apply_times',
@@ -85,9 +80,9 @@ class ProposalRawController extends Controller
 
         $times = request('time', []);
         $raw->qty_amends()->whereNotIn('time', $times)->delete();
-        $items = request()->collect('amend_qty')->zip($times);
-        foreach ($items as [$qty, $time]) {
-            $raw->qty_amends()->updateOrCreate(compact('time'), compact('qty'));
+        $items = request()->collect('amend_qty')->zip($times, request('amend_price'));
+        foreach ($items as [$qty, $time, $price]) {
+            $raw->qty_amends()->updateOrCreate(compact('time'), compact('qty', 'price'));
         }
 
         return response()->json([

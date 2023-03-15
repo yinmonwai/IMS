@@ -40,31 +40,11 @@ $(document).ready(function () {
         cached(input);
     });
 
-    $(form).on("input", ".qty_amend", calcTotal);
+    $(form).on("input", ".qty_amend", () => calcTotal(form, modal));
     $([form.currency_id, form.UnitPrice, form.Qty, form.ExchangeRate]).on(
         "input",
-        calcTotal
+        () => calcTotal(form, modal)
     );
-
-    function calcTotal() {
-        const currency_id = form.currency_id.value;
-
-        const UnitPrice = form.UnitPrice.valueAsNumber;
-        const Qty = form.Qty.valueAsNumber;
-        const ExchangeRate = form.ExchangeRate.valueAsNumber;
-
-        const total =
-            [...modal.find(".qty_amend")].reduce(
-                (p, c) =>
-                    p +
-                    $(c).find(".amend_qty").first().val() *
-                        $(c).find(".step").first().val(),
-                Qty
-            ) *
-            (UnitPrice / (currency_id == 2 ? ExchangeRate : 1));
-
-        form.TotalPrice.value = isNaN(total) ? "" : total.toFixed(4);
-    }
 
     $.ajaxSetup({
         headers: {

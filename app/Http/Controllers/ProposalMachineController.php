@@ -15,7 +15,16 @@ class ProposalMachineController extends Controller
 
         $old = ApprovedProposalMachine::find(request('id'));
 
-        $validator = validator(request()->all(), [
+        $validator = validator(request()->merge([
+            'user_id' => user()->id,
+            'profile_id' => profile()->id,
+            'IsProposal' => 1,
+            'IsActive' => 1,
+
+            'IsTaxExempted' => $old?->IsTaxExempted ?? (request('table_id') != 2),
+            'IsTaxExemptedCO' => $old?->IsTaxExemptedCO ?? (request('table_id') != 2),
+            'itemType_id' => $old?->itemType_id ?? (request('table_id') == 3 ? 2 : 1),
+        ])->all(), [
             'Description' => 'required',
             'apply_times' => 'required|gte:0|lte:10',
             'proposalHsCode_id' => 'required',
@@ -31,6 +40,7 @@ class ProposalMachineController extends Controller
             'time.*' => 'sometimes|required|distinct|gt:apply_times',
             'step.*' => 'sometimes|required',
             'amend_qty.*' => 'sometimes|required',
+            'amend_price.*' => 'sometimes|required',
         ], [], [
             'apply_times' => 'Apply Time',
             'time.*' => 'Amend Time :input',
@@ -43,26 +53,12 @@ class ProposalMachineController extends Controller
             ]);
         }
 
-        request()->merge([
-            'user_id' => user()->id,
-            'profile_id' => profile()->id,
-            'IsProposal' => 1,
-            'IsActive' => 1,
-
-            'IsTaxExempted' => $old?->IsTaxExempted ?? (request('table_id') != 2),
-            'IsTaxExemptedCO' => $old?->IsTaxExemptedCO ?? (request('table_id') != 2),
-            'itemType_id' => $old?->itemType_id ?? (request('table_id') == 3 ? 2 : 1),
-        ]);
-
         $countries_id = request('itemType_id') == 2
             ? 151 // Myanmar
             : implode(',', request('countries_id', []));
         request()->merge(compact('countries_id'));
 
-        $machine = ApprovedProposalMachine::updateOrCreate(request()->only('id'), request()->merge([
-            'user_id' => user()->id,
-            'profile_id' => profile()->id,
-        ])->only([
+        $machine = ApprovedProposalMachine::updateOrCreate(request()->only('id'), request()->only([
             'user_id',
             'profile_id',
             'apply_times',
@@ -87,9 +83,9 @@ class ProposalMachineController extends Controller
 
         $times = request('time', []);
         $machine->qty_amends()->whereNotIn('time', $times)->delete();
-        $items = request()->collect('amend_qty')->zip($times);
-        foreach ($items as [$qty, $time]) {
-            $machine->qty_amends()->updateOrCreate(compact('time'), compact('qty'));
+        $items = request()->collect('amend_qty')->zip($times, request('amend_price'));
+        foreach ($items as [$qty, $time, $price]) {
+            $machine->qty_amends()->updateOrCreate(compact('time'), compact('qty', 'price'));
         }
 
         return response()->json([
