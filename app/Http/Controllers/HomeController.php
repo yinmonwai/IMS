@@ -48,17 +48,14 @@ use App\Models\AppDetailAmendContract;
 use App\Models\ConstructionPeriodRenewHistory;
 use App\Models\ConstructionPeriodRenew;
 use App\Models\AppDetailStopEnterprise;
-<<<<<<< HEAD
 use App\Models\ApplicationDetailReturnAndRepair;
 use App\Models\InvestmentCapitalChangeHistory;
 use App\Models\InvestmentPlanChange;
 use App\Models\InvestmentPlanChangeHistory;
 use App\Models\OtherProposalCapital;
 use App\Models\ProposalCapital;
-=======
 use App\Models\LandLeaseContractHistory;
 use App\Models\AppDetailLandLeaseContract;
->>>>>>> 2587ead723213aa1baca6630dd98c5d08dd0f942
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -2159,7 +2156,7 @@ class HomeController extends Controller
         $item_attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         return view('machine.repairShow', compact('machines', 'micLetters', 'item_attaches', 'invoices'));
-        
+
     }
 
 
@@ -2167,10 +2164,10 @@ class HomeController extends Controller
         $capitalHistory = InvestmentPlanChangeHistory::where('applicationHead_id', $id)->get();
         $profile = Profile::where('user_id', '=', Auth::user()->id)->first();
         $capital = ProposalCapital::where('profile_id', $profile->id)->get();
-        $otherCapitalHistory = OtherProposalCapital::where('profile_id', $profile->id)->get(); 
+        $otherCapitalHistory = OtherProposalCapital::where('profile_id', $profile->id)->get();
         $application_head = ApplicationHead::where('profile_id', $profile->id)->get();
         return view('finance.changeInvestmentPlanShow' , compact('capitalHistory', 'profile', 'capital', 'otherCapitalHistory','application_head'));
-        
+
     public function landContractShow($id){
         $history = LandLeaseContractHistory::where('applicationHead_id',$id)->first();
         $amend = AppDetailLandLeaseContract::where('applicationHead_id',$id)->first();
