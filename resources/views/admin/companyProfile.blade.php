@@ -3681,7 +3681,7 @@
         @endcomponent
         <br>
         <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Machine Total - {{ $machineTaxExempts->merge($machineTax)->merge($localMachines)->sum('proposal_total') }} $</span>
-        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Tax Exempt Machine Total - {{ $machineTaxExempts->sum('proposal_total') }} $</span>
+        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Tax Exempt Machine Total - {{ $machineTaxExempts->sum('   proposal_total') }} $</span>
 
         <x-yes-no-file class="mt-3" name="amend_machinery_list">
             <span class="en">Have you ever amended Machinery List?</span>
@@ -5226,7 +5226,7 @@
     <script>
         $(() => {
             const tables = $('.raw.table, .machine.table');
-            // Array.from(tables).forEach(makeMachineDataTable)
+            Array.from(tables).forEach(makeMachineDataTable)
         })
     </script>
 @endsection

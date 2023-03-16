@@ -145,7 +145,10 @@ $(document).ready(function () {
         "#myTable3",
         ...[1, 2, 3].map((v) => exemptMachine + v),
     ];
-    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id)]));
+    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id, {
+        columnDefs,
+        footerCallback,
+    })]));
     getMachine();
 
     async function getMachine() {
@@ -209,6 +212,24 @@ ${getActions(val)}
         $(".imported-machine-alert").toggleClass("d-none", !exceed);
     }
 });
+
+const columnDefs = [
+    {
+        orderable: false,
+        targets: Array.from({ length: 10 }, (_, i) => 5 + i).concat(-1),
+    },
+]
+
+function footerCallback(row, data) {
+    if (!data.length) {
+        $(row).hide();
+        return;
+    }
+    $(row).show();
+    $(this.DataTable().column(16).footer()).html(
+        data.reduce((p, c) => p + (parseInt(c[16]) || 0), 0) + " $"
+    );
+}
 
 function getApplyTimes(val) {
     return apply_times[val.apply_times];

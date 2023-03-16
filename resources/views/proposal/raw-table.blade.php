@@ -67,11 +67,15 @@
     </thead>
     <tbody>{{ $slot ?? '' }}</tbody>
     <tfoot class="">
-        <tr class="bg-light">
-            <td style="border-bottom:inherit" colspan="15"></td>
-            <td style="border-bottom:inherit">Subtotal</td>
-            <td class="text-nowrap text-center" style="border-bottom:inherit"></td>
-            <td style="border-bottom:inherit" colspan="{{ $profile->freezed ? 4 : 5 }}"></td>
+        <tr class="">
+            <td class=""></td>
+            <td colspan="14"></td>
+            <td>Subtotal</td>
+            <td class="text-nowrap text-center"></td>
+            <td colspan="4"></td>
+            @unless ($profile->freezed)
+                <td class="bg-light"></td>
+            @endunless
         </tr>
     </tfoot>
 </table>

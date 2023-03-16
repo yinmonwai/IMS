@@ -40,8 +40,10 @@
                 <span class="mm">တင်သွင်းပြီးတန်ဖိုး</span>
             </th>
             @unless($profile->freezed)
-                <th rowspan="2" width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }} bg-light"><span
-                        class="en">Action</span><span class="mm">လုပ်ဆောင်ချက်</span></th>
+                <th rowspan="2" width="8%" class="{{ $profile->status == 2 ? 'd-none' : '' }} bg-light">
+                    <span class="en">Action</span>
+                    <span class="mm">လုပ်ဆောင်ချက်</span>
+                </th>
             @endunless
         </tr>
         <tr>
@@ -50,15 +52,17 @@
             @endforeach
         </tr>
     </thead>
-    <tbody>
-        {{ $slot ?? '' }}
-    </tbody>
+    <tbody>{{ $slot ?? '' }}</tbody>
     <tfoot class="">
-        <tr class="bg-light">
-            <td style="border-bottom:inherit" colspan="15"></td>
-            <td style="border-bottom:inherit">Subtotal</td>
-            <td class="text-nowrap text-center" style="border-bottom:inherit"></td>
-            <td style="border-bottom:inherit" colspan="{{ $profile->freezed ? 4 : 5 }}"></td>
+        <tr class="">
+            <td class=""></td>
+            <td colspan="14"></td>
+            <td>Subtotal</td>
+            <td class="text-nowrap text-center"></td>
+            <td colspan="4"></td>
+            @unless ($profile->freezed)
+                <td class="bg-light"></td>
+            @endunless
         </tr>
     </tfoot>
 </table>

@@ -128,7 +128,10 @@ $(document).ready(function () {
     });
 
     const ids = ["#myRawTable1", "#myRawTable2"];
-    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id)]));
+    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id, {
+        columnDefs,
+        footerCallback,
+    })]));
 
     getRaw();
 
