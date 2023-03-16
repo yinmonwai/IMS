@@ -1077,7 +1077,7 @@ class ProfileController extends Controller
     public function addShareholder(Request $request)
     {
         $ratio = 100;
-        $invest = Shareholder::select(DB::raw('SUM(ratio) as sumRatio'))->groupby('user_id')->where('user_id', Auth::user()->id)->first();
+        $invest = Shareholder::select(DB::raw('SUM(ratio) as sumRatio'))->groupby('user_id')->where('user_id', Auth::user()->id)->where('id', '!=', $request->id)->first();
         if ($invest == null) {
             $invest = 0;
         } else {
