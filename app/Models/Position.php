@@ -14,4 +14,34 @@ class Position extends Model
     protected $fillable = [
         'PositionName', 'PositionNameMM',
     ];
+
+    public function employee()
+    {
+        return $this->hasMany(ProposalEmployee::class);
+    }
+
+    public function employee_local()
+    {
+        return $this->hasOne(ProposalEmployee::class)->local();
+    }
+
+    public function employee_foreign()
+    {
+        return $this->hasOne(ProposalEmployee::class)->foreign();
+    }
+
+    public function employee_inc()
+    {
+        return $this->hasMany(LabourIncreaseOpening::class);
+    }
+
+    public function employee_inc_local()
+    {
+        return $this->hasOne(LabourIncreaseOpening::class)->approved()->local();
+    }
+
+    public function employee_inc_foreign()
+    {
+        return $this->hasOne(LabourIncreaseOpening::class)->approved()->foreign();
+    }
 }

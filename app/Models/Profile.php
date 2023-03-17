@@ -165,6 +165,10 @@ class Profile extends Model
         return $this->hasMany(ProposalEmployee::class);
     }
 
+    public function proposal_labour_inc() {
+        return $this->hasMany(LabourIncreaseOpening::class);
+    }
+
     public function appointed_labour_openings()
     {
         return $this->hasMany(AppointedLabourOpening::class);

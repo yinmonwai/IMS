@@ -9,7 +9,7 @@
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            
+
             <div class="modal-body">
                 <div id="error"></div>
                 <div class="row">
@@ -18,6 +18,7 @@
                         <label class="modallabel required">
                             <span class="en">Positions</span> <span class="mm">ရာထူး </span>
                         </label>
+                        <input type="hidden" name="id" />
                         <select id="employeeposition" class="form-control position" name="position">
                             <option value="">---select---</option>
                             @foreach ($position as $result)

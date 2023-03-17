@@ -204,7 +204,8 @@ Route::controller(ProfileController::class)->group(function () {
 Route::controller(ProposalController::class)->group(function () {
     //employee
     Route::post('employee', 'addEmployee')->name('employee.add');
-    Route::get('/get-employee', 'fetchEmployee')->name('employee.get');
+    Route::get('get-employee/{position}', 'getEmployee')->name('employee.get');
+    Route::get('/index-employee', 'fetchEmployee')->name('employee.index');
     Route::delete('/delete-employee', 'deleteEmployee')->name('employee.delete');
 
     // maybe extract this into a resource controller

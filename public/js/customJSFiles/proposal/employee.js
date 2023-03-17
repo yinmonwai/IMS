@@ -5,147 +5,46 @@ $(document).ready(function () {
     function fetchEmployee() {
         $.ajax({
             type: "get",
-            url: route('employee.get'),
+            url: route("employee.index"),
             dataType: "json",
-            success: function (response) {
-                // console.log(response.investor);
-                // $('.investorTable').html("");
-                html = "";
-                var t = 1;
-                var mmTotal = 0;
-                var mmSalary = 0;
-                var mmPermit = 0;
-                var mmIncrease = 0;
+            success: function (res) {
+                $(".empTable").html(
+                    res.positions
+                        .map((p, i) => {
+                            const actions = freezed
+                                ? ""
+                                : `<td>
+                                    <button class="btn btn-danger delete_emp btn-sm" type="button" data-key=${p.id}><i class="far fa-trash-alt"></i></button>
+                                    <button class="btn btn-warning edit_emp btn-sm" type="button" data-key=${p.id} data-bs-target="#emp_list" data-bs-toggle="modal"><i class="far fa-edit"></i></button>
+                                </td>`;
+                            return `<tr>
+                                ${actions}
+                                <td>${i + 1}</td>
+                                <td>${p.PositionName}</td>
+                                <td>${p.employee_local.quantity}</td>
+                                <td>${p.employee_local.amount}</td>
+                                <td>${p.employee_local.PermittedList}</td>
+                                <td>${p.employee_inc_local.quantity}</td>
+                                <td>${p.employee_foreign.quantity}</td>
+                                <td>${p.employee_foreign.amount}</td>
+                                <td>${p.employee_foreign.PermittedList}</td>
+                                <td>${p.employee_inc_foreign.quantity}</td>
+                            </tr>`;
+                        })
+                        .join("")
+                );
 
-                var forTotal = 0;
-                var forSalary = 0;
-                var forPermit = 0;
-                var forIncrease = 0;
-                var profileStatus = response.profile[0].status;
+                $(".mmtotal, #localTotal").html(res.local.proposal);
+                $(".mmPermit").html(res.local.permitted);
+                $(".mmIncrease").html(res.local.increased);
+                $(".mmOverallTotal").html(res.local.total);
+                $(".mmPermitLeft").html(res.local.balance);
 
-                $.each(response.localEmp, function (key, local) {
-                    // console.log (local);
-                    $.each(response.foreignEmp, function (key, foreign) {
-                        $.each(response.localInc, function (key, localInc) {
-                            $.each(
-                                response.foreignInc,
-                                function (key, foreignInc) {
-                                    //  console.log(foreignInc);
-                                    if (
-                                        local.position_id ==
-                                            foreign.position_id &&
-                                        local.position_id ==
-                                            localInc.position_id &&
-                                        local.position_id ==
-                                            foreignInc.position_id
-                                    ) {
-                                        if (profileStatus != 2) {
-                                            html += `
-                                        var
-                                        <tr>
-                                            <td>
-                                            <button class="btn btn-danger delete_emp" type="button" data-key=${
-                                                local.position_id
-                                            }><i class="far fa-trash-alt"></i></button></td>
-                                            <td>${t++}</td>
-                                            <td>${foreign.pname}</td>
-                                            <td colspan="1">${
-                                                local.quantity
-                                            }</td>
-                                            <td colspan="1" >${
-                                                local.amount
-                                            }</td>
-                                            <td colspan="1">${
-                                                local.PermittedList
-                                            }</td>
-                                            <td colspan="1" >${
-                                                localInc.quantity
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreign.quantity
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreign.amount
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreign.PermittedList
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreignInc.quantity
-                                            }</td>
-                                        </tr>`;
-                                        } else {
-                                            html += `
-                                        var
-                                        <tr>
-                                            <td>${t++}</td>
-                                            <td>${foreign.pname}</td>
-                                            <td colspan="1">${
-                                                local.quantity
-                                            }</td>
-                                            <td colspan="1" >${
-                                                local.amount
-                                            }</td>
-                                            <td colspan="1">${
-                                                local.PermittedList
-                                            }</td>
-                                            <td colspan="1" >${
-                                                localInc.quantity
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreign.quantity
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreign.amount
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreign.PermittedList
-                                            }</td>
-                                            <td colspan="1">${
-                                                foreignInc.quantity
-                                            }</td>
-                                        </tr>`;
-                                        }
-
-                                        mmTotal += parseInt(local.quantity);
-                                        mmSalary += parseInt(local.amount);
-                                        mmPermit += parseInt(
-                                            local.PermittedList
-                                        );
-                                        mmIncrease += parseInt(
-                                            localInc.quantity
-                                        );
-
-                                        forTotal += parseInt(foreign.quantity);
-                                        forSalary += parseInt(foreign.amount);
-                                        forPermit += parseInt(
-                                            foreign.PermittedList
-                                        );
-                                        forIncrease += parseInt(
-                                            foreignInc.quantity
-                                        );
-                                    }
-                                }
-                            );
-                        });
-                    });
-                });
-                // console.log(mmTotal);
-                $(".empTable").html(html);
-                $(".mmtotal").html(mmTotal);
-                $(".mmPermit").html(mmPermit);
-                $(".mmIncrease").html(mmIncrease);
-                $(".mmOverallTotal").html(mmTotal + mmIncrease);
-                $(".mmPermitLeft").html(mmTotal + mmIncrease - mmPermit);
-                $("#localTotal").val(mmTotal);
-
-                $(".forTotal").html(forTotal);
-
-                $(".forPermit").html(forPermit);
-                $(".forIncrease").html(forIncrease);
-                $(".forOverallTotal").html(forTotal + forIncrease);
-                $(".forPermitLeft").html(forTotal + forIncrease - forPermit);
-                $("#foreignTotal").val(forTotal);
+                $(".forTotal, #foreignTotal").html(res.foreign.proposal);
+                $(".forPermit").html(res.foreign.permitted);
+                $(".forIncrease").html(res.foreign.increased);
+                $(".forOverallTotal").html(res.foreign.total);
+                $(".forPermitLeft").html(res.foreign.balance);
             },
             error: function (response) {
                 console.log(response);
@@ -167,7 +66,7 @@ $(document).ready(function () {
             });
             $.ajax({
                 type: "delete",
-                url: route('employee.delete'),
+                url: route("employee.delete"),
                 data: { position: position_id },
                 success: function (response) {
                     alert(response.message);
@@ -178,6 +77,31 @@ $(document).ready(function () {
                 },
             });
         }
+    });
+
+    async function get(position) {
+        const eles = $(".addProposalEmp, #emp_list from input");
+        eles.prop("disabled", true);
+        const modal = emp_list;
+        const form = modal.querySelector("form");
+        const data = await $.get(route("employee.get", { position }));
+        const map = (a, b) => ({
+            [`${a}Qty`]: data[`employee_${b}`]?.quantity,
+            [`${a}IncreaseList`]: data[`employee_inc_${b}`]?.quantity,
+            [`${a}Amount`]: data[`employee_${b}`]?.amount,
+            [`${a}PermitList`]: data[`employee_${b}`]?.PermittedList,
+        });
+        refill(form, {
+            id: data.id,
+            position: data.id,
+            ...map("mm", "local"),
+            ...map("for", "foreign"),
+        });
+        eles.prop("disabled", false);
+    }
+
+    $(document).on("click", ".edit_emp ", function () {
+        get($(this).data("key"));
     });
 
     // investor add
@@ -204,6 +128,7 @@ $(document).ready(function () {
         }
 
         var data = {
+            id: emp_list.querySelector('form').id.value,
             position: $(".position").val(),
             "Qty[1]": mmQty,
             "Currency[1]": $(".mmCurrency").val(),
@@ -226,7 +151,7 @@ $(document).ready(function () {
         $(".addProposalEmp").prop("disabled", true);
         $.ajax({
             type: "post",
-            url: route('employee.add'),
+            url: route("employee.add"),
             data: data,
             dataType: "json",
             success: function (response) {

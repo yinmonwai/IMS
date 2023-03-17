@@ -16,22 +16,6 @@
             </button>
         </div>
 
-        @php
-            $permittedList = DB::table('proposal_employees')
-                ->where('user_id', Auth::user()->id)
-                ->where('labourType_id', 1)
-                ->sum('PermittedList');
-
-            $appointed = DB::table('appointed_labour_openings')
-                ->where('user_id', Auth::user()->id)
-                ->where('finish', 'yes')
-                ->count();
-        @endphp
-        <div class="{{ $profile->status == 2 ? 'd-none' : '' }}">
-            <a class="btn btn-success btn-sm {{ $profile->status != 2 || $permittedList <= $appointed ? 'd-none' : '' }}"
-                style="float: right" href="{{ route('applyOpeningLabour') }}">Add Appointed
-                Employee</a>
-        </div>
         <div class="col-md-12" style="overflow-x:scroll;">
             <div class="dataTables_wrapper form-inline dt-bootstrap">
                 <table id="InitEmpTbl" class="table-bordered nowrap table text-center"

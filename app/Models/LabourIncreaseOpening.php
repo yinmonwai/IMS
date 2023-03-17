@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -29,5 +30,19 @@ class LabourIncreaseOpening extends Model
             ->where('finish', 'yes')
             ->groupBy('labourType_id')
             ->sum('quantity');
+    }
+
+    public function scopeForeign(Builder $query)
+    {
+        return $query->where('labourType_id', 1);
+    }
+
+    public function scopeLocal(Builder $query)
+    {
+        return $query->where('labourType_id', 2);
+    }
+
+    public function scopeApproved(Builder $query) {
+        return $query->where('finish', 'yes');
     }
 }

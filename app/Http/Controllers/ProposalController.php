@@ -8,7 +8,6 @@ use App\Models\ApplicationDetailMachine;
 use App\Models\ApplicationHead;
 use App\Models\ApplicationType;
 use App\Models\ApprovedProposalMachine;
-use App\Models\ApprovedProposalRaw;
 use App\Models\Country;
 use App\Models\HsCode;
 use App\Models\LabourIncreaseOpening;
@@ -49,11 +48,8 @@ class ProposalController extends Controller
                 'required',
                 'exists:positions,id',
                 function ($attribute, $value, $fail) {
-                    $count = ProposalEmployee::where('position_id', $value)
-                        ->where('user_id', Auth::user()->id)->count();
-                    if ($count) {
-                        $fail('Position already exist');
-                    }
+                    profile()->proposal_employees()->whereIn('position_id', collect($value)->reject(request('id')))->exists()
+                    && $fail('Position already exist');
                 },
             ],
             'Qty.*' => 'required|integer',
@@ -63,57 +59,73 @@ class ProposalController extends Controller
             'IncreaseList.*' => 'required|integer',
         ]);
 
-        $j = 2;
+        $labourType_id = 2;
         for ($i = 1; $i <= 2; $i++) {
-            $employee = ProposalEmployee::create([
+            ProposalEmployee::updateOrCreate([
+                'labourType_id' => $labourType_id,
+                'position_id' => $request->id ?? $request->position,
+            ], [
+                'position_id' => $request->position,
                 'user_id' => Auth::user()->id,
                 'profile_id' => Auth::user()->profile->id,
-                'labourType_id' => $j,
-                'position_id' => $request->position,
                 'currency_id' => $request->Currency[$i],
                 'quantity' => $request->Qty[$i],
                 'amount' => $request->Amount[$i],
                 'PermittedList' => $request->PermitList[$i],
             ]);
-            $increaseEmployee = LabourIncreaseOpening::create([
+            LabourIncreaseOpening::updateOrCreate([
+                'labourType_id' => $labourType_id,
+                'position_id' => $request->id ?? $request->position,
+            ], [
+                'position_id' => $request->position,
                 'user_id' => Auth::user()->id,
                 'profile_id' => Auth::user()->profile->id,
-                'labourType_id' => $j,
-                'position_id' => $request->position,
                 'quantity' => $request->IncreaseList[$i],
                 'finish' => 'yes',
             ]);
-            $j--;
+            $labourType_id--;
         }
 
         return response()->json([
             'status' => 200,
-            'message' => 'Employee Added Already',
+            'message' => 'Success',
+        ]);
+    }
+
+    public function getEmployee(Position $position) {
+        return $position->load([
+            'employee_local',
+            'employee_foreign',
+            'employee_inc_local',
+            'employee_inc_foreign',
         ]);
     }
 
     public function fetchEmployee()
     {
-        $foreignEmp = DB::table('proposal_employees')
-            ->join('positions', 'positions.id', '=', 'proposal_employees.position_id')
-            ->select('proposal_employees.*', 'positions.PositionName as pname')
-            ->where('labourType_id', 1)
-            ->where('user_id', Auth::user()->id)
-            ->get();
-        $localEmp = ProposalEmployee::where('user_id', Auth::user()->id)
-            ->where('labourType_id', 2)->get();
-        $foreignInc = LabourIncreaseOpening::where('user_id', Auth::user()->id)
-            ->where('labourType_id', 1)->get();
-        $localInc = LabourIncreaseOpening::where('user_id', Auth::user()->id)
-            ->where('labourType_id', 2)->get();
-        $profile = Profile::where('user_id', Auth::user()->id)->get();
+        $positions = Position::has('employee')->with([
+            'employee_local',
+            'employee_foreign',
+            'employee_inc_local',
+            'employee_inc_foreign',
+        ])->get();
+
+        $map = function ($k) {
+            $sum = fn ($o, $k, $c) => $o->$k()->sum($c);
+
+            $proposal = $sum(profile()->proposal_employees(), $k, 'quantity');
+            $permitted = $sum(profile()->proposal_employees(), $k, 'PermittedList');
+            $increased = $sum(profile()->proposal_labour_inc(), $k, 'quantity');
+            $total = $proposal + $increased;
+            $balance = $total - $permitted;
+
+            return compact('proposal', 'permitted', 'increased', 'total', 'balance');
+        };
 
         return response()->json([
-            'foreignEmp' => $foreignEmp,
-            'localEmp' => $localEmp,
-            'foreignInc' => $foreignInc,
-            'localInc' => $localInc,
-            'profile' => $profile,
+            'positions' => $positions,
+            'local' => $map('local'),
+            'foreign' => $map('foreign'),
         ]);
     }
 
@@ -370,7 +382,6 @@ class ProposalController extends Controller
             'proposalHsCode_id' => 'required',
         ];
         if ($is_product) {
-
             $rules['Brand'] = 'required';
         }
 
@@ -582,7 +593,7 @@ class ProposalController extends Controller
             ->when(request('export_type'), function ($query, $export_type) {
                 $query->where('export_type', $export_type);
             })
-            ->with(['hs_code','currency'])
+            ->with(['hs_code', 'currency'])
             ->get();
     }
 

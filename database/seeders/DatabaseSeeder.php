@@ -23,6 +23,9 @@ class DatabaseSeeder extends Seeder
             AttachDescriptionSeeder::class,
             FormOfInvestmentSeeder::class,
             ExportTypeSeeder::class,
+            AttachDescriptionSeeder::class,
+            TermRangeSeeder::class,
+            CreditorRelationSeeder::class,
         ]);
     }
 }
