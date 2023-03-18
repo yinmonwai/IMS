@@ -13,6 +13,21 @@
                     <div id="errorInvPeriod"></div>
                     <div class="row">
                         <input type="text" hidden id="invest_id" name="invest_id">
+
+                        <div class="col-12 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required"><span class="mm">ရင်းနှီးမြုပ်နှံမှုသက်တမ်းနှင့်ပတ်သက်သည့်အချက်အလက်
+                                    </span><span class="en">Information of Investment Period </span>
+                                </label>
+                                <select id="investmentType" class="form-control" name="investmentType">
+                                    <option value="">Select</option>
+                                    <option data-lang_en="As Per Proposal" data-lang_mm="မူလ" value="0">As Per Proposal</option>
+                                    <option data-lang_en="First Time Extenstion" data-lang_mm="ပထမအကြိမ်" value="1">First Time Extenstion</option>
+                                    <option data-lang_en="Second Times Extenstion" data-lang_mm="ဒုတိယအကြိမ်" value="2">Second Times Extenstion</option>
+                                    <option data-lang_en="Another Extension" data-lang_mm="ထပ်တိုး" value="3">Another Extension</option>
+                                </select>
+                            </fieldset>
+                        </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)

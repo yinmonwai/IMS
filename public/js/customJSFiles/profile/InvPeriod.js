@@ -19,6 +19,7 @@ $(document).ready(function () {
             invYear: $("#invYear").val(),
             invMonth: $("#invMonth").val(),
             invDay: $("#invDay").val(),
+            investmentType: $("#investmentType").val(),
         };
 
         $.ajax({
@@ -61,6 +62,7 @@ $(document).ready(function () {
     $("#invPeriod_info").on("hidden.bs.modal",function(){
         $("#errorInvPeriod").html("");
         $("#invPeriod_info").find("input").val("");
+        $("#investmentType").select().val("");
         $("#investmentStartDate").val("");
         $("#investmentEndDate").val("");
         $('#invest_id').val("");
@@ -77,11 +79,12 @@ $(document).ready(function () {
             url:  route('getindiinvestperiod', {investperiod: InvPeriod_id}),
             dataType: "json",
             success: function (response) {
-                    $("#investmentStartDate").val(response.InvestmentStartDate),
-                    $("#investmentEndDate").val(response.InvestmentEndDate),
-                    $("#invYear").val(response.InvYear);
-                    $("#invMonth").val(response.InvMonth);
-                    $("#invDay").val(response.InvDay);
+                $("#investmentType").select().val(response.ApplyTimes).trigger("change");
+                $("#investmentStartDate").val(response.InvestmentStartDate);
+                $("#investmentEndDate").val(response.InvestmentEndDate);
+                $("#invYear").val(response.InvYear);
+                $("#invMonth").val(response.InvMonth);
+                $("#invDay").val(response.InvDay);
             },
         });
     });
@@ -110,21 +113,21 @@ $(document).ready(function () {
             type: "GET",
             success: function (res) {
                 if (res.data.length !== 0) {
+                    const labels = {
+                        0:{en: 'As Per Proposal',mm: 'မူလ'},
+                        1:{en: 'First Time Extension',mm: 'ပထမအကြိမ်'},
+                        2:{en: 'Second Times Extension',mm: 'ဒုတိယအကြိမ်'},
+                        3:{en: 'Another Extension',mm:'ထပ်တိုး'}
+                    }
                     let profileStatus = res.profile[0].status;
                     $("#invPeriodTable").html("");
 
                     $.each(res.data, function (key, val) {
-                        let perData =
-                            "<tr>\
-					<td>" +
-                            val.InvestmentStartDate +
-                            "</td>\
-					<td>" +
-                            val.InvestmentEndDate +
-                            "</td>\
-					<td>" +
-                    formatPeriod(val.InvYear,val.InvMonth,val.InvDay) +
-                            "</td>";
+                        let perData = "<tr>";
+					    perData += `<td><span class="mm">${labels[val.ApplyTimes].mm}</span><span class="en">${labels[val.ApplyTimes].en}</span></td>`;
+                        perData += "<td>" + val.InvestmentStartDate + "</td>\
+                                    <td>" + val.InvestmentEndDate + "</td>\
+					                <td>" + formatPeriod(val.InvYear,val.InvMonth,val.InvDay) + "</td>";
                         if (profileStatus != 2) {
                             perData +=
                                 '<td><button class="btn btn-warning edit_InvPeriod btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#invPeriod_info" value="' + val.id + '"><i class="fas fa-edit"></i></button>\

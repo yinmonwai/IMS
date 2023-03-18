@@ -96,6 +96,10 @@
                                 <thead>
                                     <tr>
                                         <th>
+                                            <span class="mm">အကြောင်းအရာ</span>
+                                            <span class="en">Information</span>
+                                        </th>
+                                        <th>
                                             <span class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ
                                                 (မှ)</span><span class="en">Investment Start
                                                 Date</span>

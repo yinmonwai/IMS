@@ -623,6 +623,18 @@ class ProposalController extends Controller
         $validator = Validator::make($request->all(), [
             'investmentStartDate' => 'required|date',
             'investmentEndDate' => 'required|date|after_or_equal:investmentStartDate',
+            'investmentType' => [
+                Rule::in(range(0, 3)),
+                Rule::when(
+                    fn ($input) => collect([
+                        0, // မူလ
+                        1, // ပထမအကြိမ်
+                        2, // ဒုတိယအကြိမ်
+                    ])->contains($input->investmentType),
+                    Rule::unique(ProposalInvPeriod::class, 'ApplyTimes')->where('user_id', Auth::user()->id)
+                        ->whereNot('id', $request->id)
+                ),
+            ],
         ]);
         if ($validator->fails()) {
             return response()->json([
@@ -632,6 +644,7 @@ class ProposalController extends Controller
         }
         ProposalInvPeriod::updateOrCreate(['id' => $request->id], [
             'user_id' => Auth::user()->id,
+            'ApplyTimes' => $request->input('investmentType'),
             'InvestmentStartDate' => $request->investmentStartDate,
             'InvestmentEndDate' => $request->investmentEndDate,
             'InvYear' => $request->invYear,
@@ -652,7 +665,7 @@ class ProposalController extends Controller
 
     public function fetchInvPeriod($value = '')
     {
-        $period = ProposalInvPeriod::where('user_id', Auth::user()->id)->get();
+        $period = ProposalInvPeriod::where('user_id', Auth::user()->id)->orderBy('ApplyTimes')->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 
         return response()->json([
