@@ -15,18 +15,18 @@
                 <div id="errorRaw"></div>
                 <div class="row mt-2">
                     <div class="col">
-                        <label class="modallabel required">
+                        <label class="mb-2 modallabel required">
                             <span class="en">Raw Name</span>
                             <span class="mm">ကုန်ကြမ်းအမည်</span>
                         </label>
                         <input class="form-control" name="Description" required>
                     </div>
                     <div class="col">
-                        <label class="required">
+                        <label class="mb-2 required">
                             <span class="en">Item Information</span>
                             <span class="mm">ပစ္စည်းနှင့်ပတ်သက်သည့်အချက်အလက်</span>
                         </label>
-                        <select class="form-control mt-2" name="apply_times">
+                        <select class="form-control" name="apply_times">
                             <option value="">Select</option>
                             <option {{-- data-lang_en="As Per Proposal" data-lang_mm="မူလ" --}} value="0">As Per Proposal
                             </option>
@@ -41,7 +41,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12 required">
+                        <label class="mb-2 modallabel col-md-12 required">
                             <span class="mm">HS ကုတ်နံပါတ် (4 digits)</span>
                             <span class="en">HS Code (4 digits)</span>
                         </label>
@@ -56,7 +56,7 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12">
+                        <label class="mb-2 modallabel col-md-12">
                             <span class="mm">HS ကုတ်နံပါတ်</span>
                             <span class="en">HS Code</span>
                             (10 digits)
@@ -66,7 +66,7 @@
                         </select>
                     </div>
                     {{-- <div class="col-md-4">
-                            <label class="modallabel col-md-12 ">
+                            <label class="mb-2 modallabel col-md-12 ">
                                 <span class="mm">HS ကုတ်နံပါတ်</span>
                                     <span class="en">HS Code</span>
                                 </label>
@@ -78,14 +78,14 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel required">
+                        <label class="mb-2 modallabel required">
                             <span class="en">Unit</span>
                             <span class="mm">ယူနစ်</span>
                         </label>
                         <input class="form-control" name="Unit" required>
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-6 required">
+                        <label class="mb-2 modallabel col-md-6 required">
                             <span class="mm">ဈေးနှုန်း</span>
                             <span class="en">Unit Price</span>
                         </label>
@@ -95,7 +95,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12 required">
+                        <label class="mb-2 modallabel col-md-12 required">
                             <span class="mm">ငွေကြေးပုံစံ</span>
                             <span class="en">Currency</span>
                         </label>
@@ -105,7 +105,7 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-12 required">
+                        <label class="mb-2 modallabel col-md-12 required">
                             <span class="mm">ငွေလဲလှယ်နှုန်း</span>
                             <span class="en">Exchange Rate</span>
                         </label>
@@ -114,7 +114,7 @@
                 </div>
                 <div class="row mt-2">
                     <div class="col-md-6">
-                        <label class="modallabel col-md-6 required">
+                        <label class="mb-2 modallabel col-md-6 required">
                             <span class="mm">အရေအတွက်</span>
                             <span class="en">Quantity</span>
                         </label>
@@ -122,7 +122,7 @@
                             step="any">
                     </div>
                     <div class="col-md-6">
-                        <label class="modallabel col-md-6">
+                        <label class="mb-2 modallabel col-md-6">
                             <span class="mm">စုစုပေါင်း</span>
                             <span class="en">Total Price</span>
                         </label>
@@ -133,7 +133,7 @@
                     <div class="col">
 
 
-                        <label class="col-md-12 required">
+                        <label class="mb-2 col-md-12 required">
                             <span class="mm">အခွန်ကင်းလွတ်(သို့မဟုတ်)အခွန်ပေးဆောင်</span>
                             <span class="en">Tax Exempted or Tax</span>
                         </label>
@@ -146,7 +146,7 @@
                         </select>
                     </div>
                     <div id="importCtryContainer" class="col">
-                        <label class="modallabel col-md-12 required">
+                        <label class="mb-2 modallabel col-md-12 required">
                             <span class="mm">တင်သွင်းသည့်နိုင်ငံ</span>
                             <span class="en">Country of Origin</span>
                         </label>
@@ -166,7 +166,7 @@
                 </div>
                 @include('proposal.amends')
                 <div class="row mt-2">
-                    <label class="text-danger my-2">
+                    <label class="mb-2 text-danger my-2">
                         <span class="en">
                             If there are imported raw items, fill in the current imported list
                         </span>
@@ -174,8 +174,8 @@
                             တင်သွင်းပြီးကုန်ကြမ်းပစ္စည်းများရှိပါက လက်ရှိတင်သွင်းပြီးစာရင်းအားဖြည့်သွင်းပါရန်
                         </span>
                     </label>
-                    <div class="col-md-4">
-                        <label class="modallabel">
+                    <div class="col-md-6">
+                        <label class="mb-2 modallabel">
                             <span class="mm">တင်သွင်းပြီးအရေအတွက်</span>
                             <span class="en">Imported Quantity</span>
                         </label>
@@ -186,8 +186,8 @@
                         </small>
                     </div>
 
-                    <div class="col-md-4">
-                        <label class="modallabel">
+                    <div class="col-md-6">
+                        <label class="mb-2 modallabel">
                             <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
                             <span class="en">Imported Amount</span>
                         </label>
