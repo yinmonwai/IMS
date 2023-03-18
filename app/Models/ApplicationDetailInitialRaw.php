@@ -18,6 +18,10 @@ class ApplicationDetailInitialRaw extends Model
         return $this->belongsTo(Country::class, 'country_id', 'id');
     }
 
+    public function getCountriesIdAttribute($v) {
+        return explode(',', $v);
+    }
+
     public function raw_type()
     {
         return $this->belongsTo(RawType::class, 'rawType_id', 'id');

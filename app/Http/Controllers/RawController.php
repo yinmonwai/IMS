@@ -1081,7 +1081,7 @@ class RawController extends Controller
             ->get();
         foreach ($raws as $raw) {
             $imp_qty = 'qty'.$raw->id;
-            // $countries = implode(",",$country_array);
+            $countries = implode(',', $raw->countries_id);
 
             // if ($request->has('checkbox'.$raw->id)) {
                 ApplicationDetailInitialRaw::create([
@@ -1102,7 +1102,7 @@ class RawController extends Controller
                     'IsTaxExempted' => $raw->IsTaxExempted,
                     'IsTaxExemptedCO' => 1,
                     // 'ImportQty' => $request->qty[$raw->id],
-                    'countries_id'=>$raw->countries_id,
+                    'countries_id'=>$countries,
                     'ImportQty' => $request->$imp_qty,
 
                 ]);

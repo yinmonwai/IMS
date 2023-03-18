@@ -110,7 +110,7 @@
             <tfoot>
                 <tr>
                     <td colspan="5" class="text-center">Total Value</td>
-                    <td colspan="2">{{ $total }} $</td>
+                    <td colspan="4">{{ $total }} $</td>
                 </tr>
             </tfoot>
         </table>
