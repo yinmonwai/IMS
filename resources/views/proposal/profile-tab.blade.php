@@ -67,7 +67,7 @@
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label class="required">
+                            <label>
                                 <span class="mm">ဖက်စ်</span>
                                 <span class="en">Fax</span>
                             </label>
@@ -78,7 +78,7 @@
                     </div>
                     <div class="col-6 localInvestor @if ($profile->investorType == 'foreign') d-none @endif mt-3">
                         <fieldset class="form-group">
-                            <label class="required">
+                            <label>
                                 <span class="mm">အီးမေးလ်လိပ်စာ</span>
                                 <span class="en">Email Address</span>
                             </label>
@@ -131,7 +131,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -143,7 +143,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
                                     <span class="en">Emial Address</span>
                                 </label>
@@ -254,7 +254,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label class="required">
+                            <label>
                                 <span class="mm">ဖက်စ်</span>
                                 <span class="en">Fax</span>
                             </label>
@@ -265,7 +265,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label class="required">
+                            <label>
                                 <span class="mm">အီးမေးလ်</span>
                                 <span class="en">Email</span>
                             </label>
@@ -324,7 +324,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label class="required">
+                            <label>
                                 <span class="mm">ဖက်စ်</span>
                                 <span class="en">Fax</span>
                             </label>
@@ -335,7 +335,7 @@
                     </div>
                     <div class="col-4 mt-3">
                         <fieldset class="form-group">
-                            <label class="required">
+                            <label>
                                 <span class="mm">အီးမေးလ်</span>
                                 <span class="en">Email</span>
                             </label>
@@ -466,7 +466,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -477,7 +477,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
@@ -525,7 +525,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -536,7 +536,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
@@ -669,7 +669,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -680,7 +680,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
@@ -728,7 +728,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">ဖက်စ်</span>
                                     <span class="en">Fax</span>
                                 </label>
@@ -739,7 +739,7 @@
                         </div>
                         <div class="col-4 mt-3">
                             <fieldset class="form-group">
-                                <label class="required">
+                                <label>
                                     <span class="mm">အီးမေးလ်</span>
                                     <span class="en">Email</span>
                                 </label>
