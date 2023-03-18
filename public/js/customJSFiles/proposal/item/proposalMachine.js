@@ -18,10 +18,6 @@ $(document).ready(function () {
         countrySelect.hide();
     });
 
-    modal.on("show.bs.modal", function () {
-        $(qty_amends_header).hide();
-    });
-
     $(form.currency_id).on("input", function (e) {
         const input = form.ExchangeRate;
         cached(input);
@@ -107,7 +103,8 @@ $(document).ready(function () {
         const machine = await $.get(route("machine.show", { id: this.value }));
         refill(form, machine);
         $(qty_amends).append(machine.qty_amends.map(getQtyAmendTemplate));
-        $(qty_amends_header).toggle(!!machine.qty_amends.length);
+        console.log(machine.qty_amends)
+        $(qty_amends_header).toggle(Boolean(machine.qty_amends.length));
         modal.find("select, input").trigger("change").trigger("input");
         countries.loadOptions();
         modal.modal("show");
@@ -252,8 +249,7 @@ function getActions(val) {
 }
 
 $(() => {
-    const getCount = (v) =>
-        $(v).closest(".modal #qty_amends .qty_amend").length;
+    const getCount = (v) => $(v).find("#qty_amends .qty_amend").length;
     $(document).on("click", "#add_qty_amend", function () {
         $(qty_amends_header).show();
         $(qty_amends).append($(getQtyAmendTemplate({ id: getCount(this) })));
@@ -266,7 +262,7 @@ $(() => {
         const modal = amend.closest(".modal");
         amend.remove();
         $(modal).find("input, select").trigger("input");
-        getCount(this) || $(qty_amends_header).hide();
+        getCount(modal) || $(qty_amends_header).hide();
     });
 });
 
