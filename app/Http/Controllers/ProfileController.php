@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin;
 use App\Models\AffiliateInvestCompany;
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\AppointedLabourOpening;
@@ -80,7 +79,9 @@ class ProfileController extends Controller
      */
     public function index()
     {
-        if (Auth::guard('admin')->check()) return redirect('/admin');
+        if (Auth::guard('admin')->check()) {
+            return redirect('/admin');
+        }
 
         /** @var User */
         $user = Auth::user();
@@ -127,7 +128,11 @@ class ProfileController extends Controller
 
         View::share([
             'profile' => $profile,
-            'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
+            'files' => ProfileAttachDescription::whereNotIn('tag_name', [
+                'amend_machinery_list_attach',
+                'amend_constrction_list_attach',
+                'amend_raw_list_attach',
+            ])->get()->keyBy('tag_name'),
             'attach' => [$profile, 'attach'],
             'attaches' => [$profile, 'attaches'],
         ]);
@@ -218,11 +223,11 @@ class ProfileController extends Controller
                 'construction_extension_attach',
                 'appointed_employment_list_attach',
                 'increased_employment_list_attach',
-                'amend_machinery_list_attach',
+                // 'amend_machinery_list_attach',
                 'updated_machinery_list_attach',
-                'amend_constrction_list_attach',
+                // 'amend_constrction_list_attach',
                 'updated_construction_list_attach',
-                'amend_raw_list_attach',
+                // 'amend_raw_list_attach',
                 'updated_raw_list_attach',
                 'amend_production_list_attach',
             ])->mapWithKeys(fn ($v) => [$v => $required_attach($v, Str::remove('_attach', $v))]))->toArray()
