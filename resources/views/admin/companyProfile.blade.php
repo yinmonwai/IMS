@@ -1458,7 +1458,7 @@
                                                             <td>{{ $result->qty }}</td>
                                                             <td>{{ $result->ratio }}</td>
                                                             <td>{{ $result->rate }}</td>
-                                                            <td>{{ $result->currency->type }}</td>
+                                                            <td>{{ $result->currency?->type }}</td>
                                                             <td><button type="button"
                                                                     class="btn btn-success show_shareHolder ms-1 btn-sm me-2"
                                                                     value="{{ $result->id }}" data-bs-toggle="modal"
@@ -1988,7 +1988,7 @@
                                             <td>{{ $val->BudgetYear }}</td>
                                             <td>{{ $val->ReinvestBudgetYear }} ( {{ $val->FromDate }} မှ
                                                 {{ $val->ToDate }} အထိ )</td>
-                                            <td>{{ $val->Profit }} {{ $val->reinvestCur->type }}</td>
+                                            <td>{{ $val->Profit }} {{ $val->reinvestCur?->type }}</td>
                                             <td>
                                                 @if ($val->ApprovedYear)
                                                     {{ $val->ApprovedYear }} ( {{ $val->ApprovedYearFrom }} မှ
@@ -2008,7 +2008,7 @@
                                             </td>
                                             <td>
                                                 @if ($val->TaxIncentiveProfit)
-                                                    {{ $val->TaxIncentiveProfit }} {{ $val->taxCur->type }}
+                                                    {{ $val->TaxIncentiveProfit }} {{ $val->taxCur?->type }}
                                                 @else
                                                     -
                                                 @endif
@@ -2057,9 +2057,9 @@
                                         <tr>
                                             <td>{{ $transfer->transfer_year }}</td>
                                             <td>{{ $transfer->transfer_amount }}</td>
-                                            <td>{{ $transfer->currency->type }}</td>
+                                            <td>{{ $transfer->currency?->type }}</td>
                                             <td>{{ $transfer->transfree_name }}</td>
-                                            <td>{{ $transfer->country->CountryName }}</td>
+                                            <td>{{ $transfer->country?->CountryName }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -2302,53 +2302,53 @@
                                     <tbody>
                                         <tr>
                                             <td>ပထမနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear1 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear1 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear1 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear1 }}</td>
                                         </tr>
                                         <tr>
                                             <td>ဒုတိယနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear2 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear2 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear2 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear2 }}</td>
                                         </tr>
                                         <tr>
                                             <td>တတိယနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear3 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear3 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear3 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear3 }}</td>
                                         </tr>
                                         <tr>
                                             <td>စတုထ္ထနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear4 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear4 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear4 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear4 }}</td>
                                         </tr>
                                         <tr>
                                             <td>ပဥ္စမနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear5 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear5 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear5 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear5 }}</td>
                                         </tr>
                                         <tr>
                                             <td>ဆဌမနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear6 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear6 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear6 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear6 }}</td>
                                         </tr>
                                         <tr>
                                             <td>သတ္တမနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear7 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear7 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear7 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear7 }}</td>
                                         </tr>
                                         <tr>
                                             <td>အဋ္ဌမနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear8 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear8 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear8 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear8 }}</td>
                                         </tr>
                                         <tr>
                                             <td>နဝမနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear9 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear9 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear9 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear9 }}</td>
                                         </tr>
                                         <tr>
                                             <td>ဒသမနှစ်</td>
-                                            <td>{{ $profile->proposal_plans->localYear10 }}</td>
-                                            <td>{{ $profile->proposal_plans->foreignYear10 }}</td>
+                                            <td>{{ $profile->proposal_plans?->localYear10 }}</td>
+                                            <td>{{ $profile->proposal_plans?->foreignYear10 }}</td>
                                         </tr>
                                         <tr>
                                             @php
@@ -2357,8 +2357,8 @@
                                                 for ($i = 1; $i < 11; $i++) {
                                                     $local = 'localYear' . $i;
                                                     $foreign = 'foreignYear' . $i;
-                                                    $avgLocal += (int) $profile->proposal_plans->$local;
-                                                    $avgForeign += (int) $profile->proposal_plans->$foreign;
+                                                    $avgLocal += (int) $profile->proposal_plans?->$local;
+                                                    $avgForeign += (int) $profile->proposal_plans?->$foreign;
                                                 }
                                             @endphp
                                             <td><b>ပျမ်းမျှဝန်ထမ်း</b></td>
@@ -3250,7 +3250,7 @@
                                                     <td>{{ $loop->index + 1 }}</td>
                                                     <td>{{ $service_foreigner->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $service_foreigner->Description }}</td>
-                                                    <td>{{ $service_foreigner->Description .' / '}}{{ $service_foreigner->hscode->code ?? '-'}}</td>
+                                                    <td>{{ $service_foreigner->Description .' / '}}{{ $service_foreigner->hscode?->code ?? '-'}}</td>
 
                                                     @foreach ($yearlyProducts as $yearlyProduct)
                                                         @if ($yearlyProduct->product_id == $service_foreigner->id)
@@ -3309,7 +3309,7 @@
                                             <tr>
                                                 <td>{{ $loop->index + 1 }}</td>
                                                 <td>{{ $item->desc }}</td>
-                                                <td>{{ $item->desc.' / ' }}{{ $item->hs_code->code }}</td>
+                                                <td>{{ $item->desc.' / ' }}{{ $item->hs_code?->code }}</td>
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
@@ -3556,7 +3556,7 @@
                                                     <td>{{ $loop->index + 1 }}</td>
                                                     <td>{{ $service_localer->type == 1 ? 'ထပ်တိုး' : 'မူလ' }}</td>
                                                     <td>{{ $service_localer->Description }}</td>
-                                                    <td>{{ $service_localer->Description.' / ' }}{{ $service_localer->hscode->code ?? '-' }}</td>
+                                                    <td>{{ $service_localer->Description.' / ' }}{{ $service_localer->hscode?->code ?? '-' }}</td>
 
                                                     @foreach ($yearlyProducts as $yearlyProduct)
                                                         @if ($yearlyProduct->product_id == $service_localer->id)
@@ -3616,7 +3616,7 @@
                                             <tr>
                                                 <td>{{ $loop->index + 1 }}</td>
                                                 <td>{{ $item->desc }}</td>
-                                                <td>{{ $item->desc.' / ' }}{{ $item->hs_code->code }}</td>
+                                                <td>{{ $item->desc.' / ' }}{{ $item->hs_code?->code }}</td>
                                                 <td>{{ $item->unit }}</td>
                                                 <td>{{ $item->qty }}</td>
                                                 <td>{{ $item->total }}</td>
