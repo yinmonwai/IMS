@@ -18,9 +18,9 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="registration_no">
-                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်<span class="text-danger"> *</span></span>
-                                <span class="en">Registeration No<span class="text-danger"> *</span></span>
+                            <label class="required" for="registration_no">
+                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                <span class="en">Registeration No</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -39,9 +39,9 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="company_name">
-                                <span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)<span class="text-danger"> *</span></span>
-                                <span class="en">Company Name<span class="text-danger"> *</span></span>
+                            <label class="required" for="company_name">
+                                <span class="mm">ကုမ္ပဏီအမည်(အင်္ဂလိပ်)</span>
+                                <span class="en">Company Name</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -61,9 +61,9 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="permit_no">
-                                <span class="mm">ခွင့်ပြုမိန့်အမှတ်<span class="text-danger"> *</span></span>
-                                <span class="en">Permit No.<span class="text-danger"> *</span></span>
+                            <label class="required" for="permit_no">
+                                <span class="mm">ခွင့်ပြုမိန့်အမှတ်</span>
+                                <span class="en">Permit No.</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -82,9 +82,9 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="permit_type">
-                                <span class="mm">ခွင့်ပြုမိန့်<span class="text-danger"> *</span></span>
-                                <span class="en">Permit Type<span class="text-danger"> *</span></span>
+                            <label class="required" for="permit_type">
+                                <span class="mm">ခွင့်ပြုမိန့်</span>
+                                <span class="en">Permit Type</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -111,9 +111,9 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="name" class="text-truncate">
-                                <span class="mm">ဆက်သွယ်ရမည့်ပုဂ္ဂိုလ် (Investor)<span class="text-danger"> *</span></span>
-                                <span class="en">Contact Person(Investor)<span class="text-danger"> *</span></span>
+                            <label class="required" for="name" class="text-truncate">
+                                <span class="mm">ဆက်သွယ်ရမည့်ပုဂ္ဂိုလ် (Investor)</span>
+                                <span class="en">Contact Person(Investor)</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -131,9 +131,9 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="phone">
-                                <span class="mm">ဖုန်းနံပါတ်<span class="text-danger"> *</span></span>
-                                <span class="en">Phone<span class="text-danger"> *</span></span>
+                            <label class="required" for="phone">
+                                <span class="mm">ဖုန်းနံပါတ်</span>
+                                <span class="en">Phone</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -152,9 +152,9 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="email">
-                                <span class="mm">ကုမ္ပဏီအီးမေးလ်လိပ်စာ<span class="text-danger"> *</span></span>
-                                <span class="en">Company Email<span class="text-danger"> *</span></span>
+                            <label class="required" for="email">
+                                <span class="mm">ကုမ္ပဏီအီးမေးလ်လိပ်စာ</span>
+                                <span class="en">Company Email</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -187,8 +187,8 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label class="mt-1" for="password">
-                                Password<span class="text-danger"> *</span>
+                            <label class="mt-1 required" for="password">
+                                Password
                             </label>
                         </div>
                         <div class="col-7">
@@ -230,8 +230,8 @@
                 <div class="my-2 col-lg-12 col-xl-6">
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
-                            <label for="password_confirmation">
-                                {{ __('Confirm Password') }}<span class="text-danger"> *</span>
+                            <label class="required" for="password_confirmation">
+                                {{ __('Confirm Password') }}
                             </label>
                         </div>
                         <div class="col-7">

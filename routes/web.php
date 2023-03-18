@@ -14,6 +14,7 @@ use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\RawController;
 use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\UserInfoController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +52,7 @@ Route::get('/clear-cache', function () {
 });
 
 // Route::view('/applyForms', 'applyForms')->name('applyForms');
+Route::resource('user', UserInfoController::class)->only('store', 'index');
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/applyForms', [HomeController::class, 'applyForms'])->name('applyForms');

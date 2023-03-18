@@ -17,7 +17,6 @@
         display: flex;
         height: 100%;
         align-items: center;
-        padding: 0 23px;
         position: relative;
     }
 
@@ -29,6 +28,7 @@
     .nav-item>a {
         color: white;
         text-decoration: none;
+        padding: 6px 14px;
     }
 
     .sub-nav-1,
@@ -183,72 +183,56 @@
 
 </nav> --}}
 
-<!-- Navbar -->
-<nav class="navbar bg-green shadow"
-     style="height:40px;margin-bottom: 40px;margin-bottom:10px;margin-top:10px;padding:0px;">
-    <!-- Container wrapper -->
-    <div class="container-fluid">
+<nav class="navbar p-0 px-2 bg-green shadow">
+    <ul class="nav gap-1">
+        @php
+            $profile = DB::table('profiles')
+                ->where('user_id', Auth::user()->id)
+                ->where('status', '2')
+                ->count();
 
-        <!-- Left links -->
-        <ul class="nav-items-container d-flex" style="margin-bottom: 0px;">
-            @php
-                $profile = DB::table('profiles')
-                    ->where('user_id', Auth::user()->id)
-                    ->where('status', '2')
-                    ->count();
+            $profileDetail = DB::table('profiles')
+                ->where('user_id', Auth::user()->id)
+                ->first();
+        @endphp
+        <li class="nav-item {{ Request::is('home') ? 'active' : '' }}">
+            <a href="{{ url('home') }}" class="mx-1">
+                <span class="en">Home</span>
+                <span class="mm">မူလစာမျက်နှာ</span>
+            </a>
+        </li>
+        <li class="nav-item {{ Request::is('profile') ? 'active' : '' }}">
+            <a href="{{ url('profile') }}">
+                <span class="en">Profile</span>
+                <span class="mm">ကုမ္ပဏီ အချက်အလက်များ</span>
+            </a>
+        </li>
+        <li class="nav-item {{ $profile == 0 ? 'd-none' : '' }} {{ Request::is('applyForms') ? 'active' : '' }}">
+            <a href="{{ url('applyForms') }}">
+                <span class="en">Apply Forms</span>
+                <span class="mm">လျှောက်လွှာများ</span>
+            </a>
+        </li>
 
-                $profileDetail = DB::table('profiles')
-                    ->where('user_id', Auth::user()->id)
-                    ->first();
-            @endphp
-            <li class="nav-item {{ Request::is('home') ? 'active' : '' }}">
-                <a href="{{ url('home') }}" style="padding:5px;margin-left: 10px;margin-right: 10px;" class="mx-1">
-                    <span class="en">Home</span>
-                    <span class="mm">မူလစာမျက်နှာ</span>
-                </a>
-            </li>
-            <li class="nav-item {{ Request::is('profile') ? 'active' : '' }}">
-                <a href="{{ url('profile') }}" style="padding:5px;margin-left: 10px;margin-right: 10px;">
-                    <span class="en">Profile</span>
-                    <span class="mm">ကုမ္ပဏီ အချက်အလက်များ</span>
-                </a>
-            </li>
-            <li class="nav-item {{ $profile == 0 ? 'd-none' : '' }} {{ Request::is('applyForms') ? 'active' : '' }}">
-                <a href="{{ url('applyForms') }}" style="padding:5px;margin-left: 10px;margin-right: 10px;">
-                    <span class="en">Apply Forms</span>
-                    <span class="mm">လျှောက်လွှာများ</span>
-                </a>
-            </li>
-
-        </ul>
-        <!-- Left links -->
-
-        <!-- Right elements -->
-        <div class="d-flex align-items-center">
-            <!-- Icon -->
-            <x-lang />
-
-            <div class="dropdown" style="padding-left:20px;">
-                <button onclick="myFunction()" class="dropbtn"
-                        style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
-                         src="{{ asset('images/arrow-204-48.png') }}" width="15" height="15"></button>
-                <div id="myDropdown" class="dropdown-content">
-                    <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
-                       onclick="event.preventDefault();
+    </ul>
+    <div class="d-flex gap-2 align-items-center">
+        <x-lang />
+        <div class="dropdown">
+            <button onclick="myFunction()" class="dropbtn" style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
+                    src="{{ asset('images/arrow-204-48.png') }}" width="15" height="15"></button>
+            <div id="myDropdown" class="dropdown-content">
+                <a href="{{ route('user.index') }}">Update User Info</a>
+                <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
+                    onclick="event.preventDefault();
                                                 document.getElementById('logout-form').submit();">
-                        <span class="en" style="color:black">Logout</span>
-                        <span class="mm" style="color:black">ထွက်မည်</span>
-                    </a>
+                    <span class="en" style="color:black">Logout</span>
+                    <span class="mm" style="color:black">ထွက်မည်</span>
+                </a>
 
-                </div>
             </div>
-
         </div>
-        <!-- Right elements -->
     </div>
-    <!-- Container wrapper -->
 </nav>
-<!-- Navbar -->
 
 <script>
     /* When the user clicks on the button,
