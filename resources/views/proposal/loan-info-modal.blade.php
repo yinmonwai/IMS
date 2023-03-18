@@ -18,7 +18,7 @@
                             <fieldset class="form-group">
                                 <label class="required"><span class="mm">ချေးငွေအမျိုးအစား</span> <span class="en">Loan
                                         Type</span></label>
-                                <select class="form-control" name="loanType" id="loanType">
+                                <select class="form-control loanType" name="loanType" id="loanType">
                                     <option value="">Select</option>
                                     @foreach ($loanType as $result)
                                         <option value="{{ $result->id }}">{{ $result->name }}</option>

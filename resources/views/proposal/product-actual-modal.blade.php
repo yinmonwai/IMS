@@ -25,7 +25,7 @@
                         <div class="col-md-4">
                             <label class="modallabel col-md-12 required" style="padding:0px;"><span class="mm">HS
                                     ကုတ်နံပါတ်</span><span class="en">HS Code </span></label>
-                            <select class="form-control" name="hs_code_id" autocomplete="off" required>
+                            <select class="form-control real_product" name="hs_code_id" autocomplete="off" required>
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option class="code{{ $code->id }}" value="{{ $code->id }}">

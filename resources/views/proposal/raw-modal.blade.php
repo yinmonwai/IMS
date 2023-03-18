@@ -61,7 +61,7 @@
                             <span class="en">HS Code</span>
                             (10 digits)
                         </label>
-                        <select class="form-control" name="firstHsCode_id" required disabled autocomplete="off">
+                        <select class="form-control hscode10_1" name="firstHsCode_id" required disabled autocomplete="off">
                             <option value="">Select</option>
                         </select>
                     </div>

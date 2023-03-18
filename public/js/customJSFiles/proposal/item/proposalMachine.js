@@ -9,7 +9,7 @@ $(document).ready(function () {
         form.reset();
         modal.find("select").trigger("change");
         modal.find("#errorMachine").empty();
-        $(".first_hsCode_id").prop("disabled", true);
+        $(form.proposalHsCode_id).trigger('change');
         $(".qtyAlert").addClass("d-none");
 
         btnSave.text("Save");
@@ -272,7 +272,7 @@ $(() => {
     $("[name=proposalHsCode_id]").change(async function (e) {
         var hsCode_id = this.value;
         const next = this.closest("form").firstHsCode_id;
-        $(next).html("<option value>Select</option>");
+        $(next).prop('disabled', true).html("<option value>Select</option>");
         if (!hsCode_id || !next) return;
 
         next.disabled = false;

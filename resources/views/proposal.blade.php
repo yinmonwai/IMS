@@ -803,6 +803,38 @@
                 var foreign = parseInt($(this).val());
                 $(".localBusinessRatio").val(total - foreign);
             });
+            //Global Search function
+            function select2(selector){
+                $(selector).select2({
+                theme: "bootstrap-5",
+                dropdownParent: $(selector).parent()
+                });
+            }
+            // select2('.director_search');
+            [
+                '.director_search',
+                '.shareNationality',
+                '.machine_search',
+                '.country2',
+                '.ultiCountry',
+                '.raw_search',
+                '.fellow_search',
+                '.fellow_search',
+                '.regionselect',
+                '.districtselect',
+                '.townshipselect',
+                '.subtownshipselect',
+                '.loanType',
+                '.loancountry',
+                '.transferCountry',
+                '.position',
+                '.hscode10',
+                '.hscode10_1',
+                '.product_code',
+                '.real_product',
+                '.product_service',
+                '.service_search',
+            ].forEach(select2);
 
             $('.search').select2({
                 theme: "bootstrap-5",
@@ -810,22 +842,10 @@
                     'style',
                 placeholder: $(this).data('placeholder'),
             });
-            $('.machine_search').select2({
-                theme: "bootstrap-5",
-                dropdownParent: $('#MachineModal')
-            });
-            $('.raw_search').select2({
-                theme: "bootstrap-5",
-                dropdownParent: $('#RawModal')
-            });
-            // $('.product_search').select2({
+            // $('.machine_search').select2({
             //     theme: "bootstrap-5",
-            //     dropdownParent: $('#ProposalProductModal')
+            //     dropdownParent: $('#MachineModal')
             // });
-            $('.fellow_search').select2({
-                theme: "bootstrap-5",
-                dropdownParent: $('#fellowInvestCom')
-            });
 
             $('#empNationality').select2({
                 theme: "bootstrap-5",
@@ -839,9 +859,6 @@
                     'style',
                 dropdownParent: "#appointed_list"
             });
-
-
-
         });
     </script>
     <script></script>

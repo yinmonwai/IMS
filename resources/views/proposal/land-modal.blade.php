@@ -210,7 +210,7 @@
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">ပြည်နယ်/
                                     တိုင်းဒေသကြီး</span><span class="en">Region/State</span></label>
-                            <select id="regionLandSelect" name="landRegion" class="form-control abc" data-val="1">
+                            <select id="regionLandSelect" name="landRegion" class="form-control regionselect" data-val="1">
                                 <option value>Select Region/State</option>
                                 @foreach ($region as $result)
                                     <option data-lang_en="{{ $result->RegionName }}"
@@ -224,7 +224,7 @@
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">ခရိုင် </span><span class="en">District
                                 </span></label>
-                            <select id="districtLandSelect" disabled name="landDistrict" class="form-control">
+                            <select id="districtLandSelect" disabled name="landDistrict" class="form-control districtselect">
                                 <option value>Select District</option>
                             </select>
                         </fieldset>
@@ -232,7 +232,7 @@
                     <div class="col-3">
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">မြို့နယ်</span><span class="en">Township</span></label>
-                            <select id="townshipLandSelect" disabled name="landTownship" class="form-control">
+                            <select id="townshipLandSelect" disabled name="landTownship" class="form-control townshipselect">
                                 <option value>Select Township</option>
                             </select>
                         </fieldset>
@@ -241,7 +241,7 @@
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">မြို့နယ်ခွဲ</span><span
                                     class="en">Subtownship</span></label>
-                            <select id="subtownshipSelect" disabled name="landSubtownship" class="form-control">
+                            <select id="subtownshipSelect" disabled name="landSubtownship" class="form-control subtownshipselect">
                                 <option value>Select Subtownship</option>
                             </select>
                         </fieldset>
