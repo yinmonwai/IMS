@@ -9,7 +9,7 @@
     $btn = 'add_' . $id;
 @endphp
 
-<div id="{{ $id }}" {{ $attributes->class([]) }}>
+<div id="{{ $id }}" {{ $attributes->class(['additional_attachments']) }}>
     <label class="form-label">
         {{ $slot }}
     </label>
@@ -38,11 +38,7 @@
 </div>
 
 @unless($profile->freezed)
-    <style>
-        .file:first-of-type .delete {
-            display: none;
-        }
-    </style>
+
     <script>
         $('#{{ $btn }}').click(function() {
             $(this).before($(

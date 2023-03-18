@@ -9,7 +9,7 @@
     $items = $attaches($item->tag_name);
 @endphp
 
-<div id="{{ $id }}" {{ $attributes->class([]) }}>
+<div id="{{ $id }}" {{ $attributes->class(['files']) }}>
     <label class="form-label">
         <span class="mm">{{ $item->nameMM }}</span>
         <span class="en">{{ $item->name }}</span>
@@ -39,7 +39,7 @@
 
 @unless($profile->freezed)
     <style>
-        .file:first-of-type .delete {
+        .files .file:first-of-type .delete {
             display: none;
         }
     </style>
