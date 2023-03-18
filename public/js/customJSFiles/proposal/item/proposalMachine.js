@@ -137,8 +137,9 @@ $(document).ready(function () {
         }
     });
     const exemptMachine = "#exempt-machine-";
+    const tax = "#tax"
     const ids = [
-        "#myTable2",
+        ...[1, 2, 3].map((v) => tax + v),
         "#myTable3",
         ...[1, 2, 3].map((v) => exemptMachine + v),
     ];
@@ -162,11 +163,12 @@ $(document).ready(function () {
                 val.Qty = "-";
             }
             let exempted;
+            let tax;
             const id =
                 val.itemType_id == 1
                     ? val.IsTaxExempted == 1
                         ? (exempted = "#exempt-machine-" + val.machineType_id)
-                        : "#myTable2"
+                        : (tax = "#tax" + val.machineType_id)
                     : "#myTable3";
             var datatable = tables.get(id);
 
