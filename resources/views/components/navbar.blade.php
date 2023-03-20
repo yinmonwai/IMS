@@ -117,7 +117,7 @@
         display: none;
         position: absolute;
         background-color: #f1f1f1;
-        min-width: 160px;
+        min-width: max-content;
         overflow: auto;
         box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
         right: 0;
@@ -219,9 +219,12 @@
         <x-lang />
         <div class="dropdown">
             <button onclick="myFunction()" class="dropbtn" style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
-                    src="{{ asset('images/arrow-204-48.png') }}" width="15" height="15"></button>
+                    src="{{ asset('images/arrow-204-48.png') }}" style="pointer-events: none;" width="15" height="15"></button>
             <div id="myDropdown" class="dropdown-content">
-                <a href="{{ route('user.index') }}">Update User Info</a>
+                <a href="{{ route('user.index') }}">
+                    <div class="en">Update User Info</div>
+                    <div class="mm">အသုံးပြုသူအချက်အလက်ပြင်ဆင်မည်</div>
+                </a>
                 <a style="text-decoration: none;" href="{{ route('logout') }}" class="text-reset ml-5"
                     onclick="event.preventDefault();
                                                 document.getElementById('logout-form').submit();">
