@@ -16,7 +16,7 @@ class NationalitySeeder extends Seeder
     {
         $all = getcsv(__DIR__.'/Nationalities.csv');
         foreach ($all as [$result]) {
-            Nationality::create(['NationalityName' => $result]);
+            Nationality::firstOrCreate(['NationalityName' => $result]);
         }
 
         Nationality::where('NationalityName', "Batswana")->update(['NationalityName' => 'Botswana']);

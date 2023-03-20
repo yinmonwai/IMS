@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             ExportTypeSeeder::class,
             TermRangeSeeder::class,
             CreditorRelationSeeder::class,
+            NationalitySeeder::class,
         ]);
     }
 }
