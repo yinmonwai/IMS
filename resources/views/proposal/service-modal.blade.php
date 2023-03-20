@@ -29,11 +29,11 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label class="required">
+                            <label class="required mb-2">
                                 <span class="en">HS Code</span>
                                 <span class="mm">HS ကုတ်နံပါတ်</span>
                             </label>
-                            <select class="form-control service_proposalHsCode_id product_search mt-2" name="proposalHsCode_id"
+                            <select class="form-control service_proposalHsCode_id product_service" name="proposalHsCode_id"
                                 required autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)

@@ -9,7 +9,7 @@ $(document).ready(function () {
         form.reset();
         modal.find("select").trigger("change");
         modal.find("#errorMachine").empty();
-        $(".first_hsCode_id").prop("disabled", true);
+        $(form.proposalHsCode_id).trigger('change');
         $(".qtyAlert").addClass("d-none");
 
         btnSave.text("Save");
@@ -137,8 +137,9 @@ $(document).ready(function () {
         }
     });
     const exemptMachine = "#exempt-machine-";
+    const tax = "#tax"
     const ids = [
-        "#myTable2",
+        ...[1, 2, 3].map((v) => tax + v),
         "#myTable3",
         ...[1, 2, 3].map((v) => exemptMachine + v),
     ];
@@ -162,11 +163,12 @@ $(document).ready(function () {
                 val.Qty = "-";
             }
             let exempted;
+            let tax;
             const id =
                 val.itemType_id == 1
                     ? val.IsTaxExempted == 1
                         ? (exempted = "#exempt-machine-" + val.machineType_id)
-                        : "#myTable2"
+                        : (tax = "#tax" + val.machineType_id)
                     : "#myTable3";
             var datatable = tables.get(id);
 
@@ -272,7 +274,7 @@ $(() => {
     $("[name=proposalHsCode_id]").change(async function (e) {
         var hsCode_id = this.value;
         const next = this.closest("form").firstHsCode_id;
-        $(next).html("<option value>Select</option>");
+        $(next).prop('disabled', true).html("<option value>Select</option>");
         if (!hsCode_id || !next) return;
 
         next.disabled = false;

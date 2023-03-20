@@ -21,7 +21,7 @@ $(document).ready(function () {
         form.reset();
         modal.find("select").trigger("change");
         modal.find("#errorRaw").empty();
-        $(".first_hsCode_id").prop("disabled", true);
+        $(form.proposalHsCode_id).trigger('change');
         $(".qtyAlert").addClass("d-none");
 
         btnSave.text("Save");

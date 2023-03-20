@@ -62,7 +62,14 @@
         <i class="fa fa-plus-circle"></i>
         <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
     </button>
-    @include('proposal.machine-table', ['id' => 'myTable2', 'bid' => 'taxMachine'])
+    @foreach ($machine_types as $type)
+        <section class="mt-3">
+            <h5 class="text-center">
+                <span class="en">{{ $type->name }}</span>
+                <span class="mm">{{ $type->name_mm }}</span>
+            </h5>
+        @include('proposal.machine-table', ['id' => 'tax'.$type->id, 'class' => 'tax', 'bid' => 'taxMachine'])
+    @endforeach
     <hr />
     <h4 class="text-secondary"><span class="en">Local Purchase</span><span class="mm">ပြည်တွင်းဝယ်ယူမှု</span>
     </h4>

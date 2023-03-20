@@ -37,7 +37,7 @@
                     <div class="col-6">
                         <label class="required" for=""> <span class="en">Transfer receiving country</span> <span
                                 class="mm">လွှဲပြောင်း လက်ခံသည့် နိုင်ငံ</span> </label>
-                        <select class="form-control" name="transferCountry" id="transferCountry">
+                        <select class="form-control transferCountry" name="transferCountry" id="transferCountry">
                             <option value="">Select</option>
                             @foreach ($countries as $country)
                                 <option value="{{ $country->id }}">
