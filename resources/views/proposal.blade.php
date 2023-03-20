@@ -812,7 +812,7 @@
             }
             // select2('.director_search');
             [
-                '.director_search',
+                '.directorNationality',
                 '.shareNationality',
                 '.machine_search',
                 '.country2',
