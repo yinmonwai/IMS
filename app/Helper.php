@@ -90,9 +90,22 @@ if (! function_exists('profile')) {
     }
 }
 
-
 if (! function_exists('unit')) {
-    function unit($v, $u = ' $') {
+    function unit($v, $u = ' $')
+    {
         return $v == null ? '-' : "{$v} {$u}";
+    }
+}
+
+if (! function_exists('getcsv')) {
+    function getcsv($f)
+    {
+        $csv = file($f);
+        $arr = [];
+        foreach ($csv as $line) {
+            $arr[] = str_getcsv($line);
+        }
+
+        return $arr;
     }
 }

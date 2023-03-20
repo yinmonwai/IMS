@@ -27,19 +27,10 @@ class RegionSeeder extends Seeder
 
         Schema::enableForeignKeyConstraints();
 
-        $getcsv = function ($f) {
-            $csv = file($f);
-            $arr = [];
-            foreach ($csv as $line) {
-                $arr[] = str_getcsv($line);
-            }
-
-            return $arr;
-        };
-        $all = $getcsv(__DIR__.'/regions.csv');
+        $all = getcsv(__DIR__.'/regions.csv');
         array_shift($all);
         $translations = collect(['regions', 'districts', 'townships', 'subtownships'])
-            ->flatMap(fn ($n) => $getcsv(__DIR__.'/'.$n.'_translation.csv'))
+            ->flatMap(fn ($n) => getcsv(__DIR__.'/'.$n.'_translation.csv'))
             ->mapWithKeys(fn ($k) => [$k[0] => $k[1]]);
         $t = fn ($k, $r = '') => Str::of($translations->get($k))->remove($r, false)->trim();
 
