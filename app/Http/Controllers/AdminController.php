@@ -580,8 +580,8 @@ class AdminController extends Controller
         // dd($profile);
         $transfers = ProfitTransfer::where('user_id', $profile->user_id)->get();
         $transfer = $transfers->count();
-        $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
-        $constPeriod = ConstructionPeriodInformation::where('profile_id', $profile->id)->get();
+        $investPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->orderBy('ApplyTimes')->get();
+        $constPeriod = ConstructionPeriodInformation::where('profile_id', $profile->id)->orderBy('ApplyTimes')->get();
         $directors = DirectorProfile::where('profile_id', $profile->id)->get();
         $nationality = Nationality::all();
         $countries = Country::all();

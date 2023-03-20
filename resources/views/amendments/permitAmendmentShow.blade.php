@@ -191,6 +191,7 @@
                         <table class="table table-bordered table-responsive text-center">
                             <thead>
                                 <tr>
+                                    <th></th>
                                     <th>
                                         <span class="en">Information</span>
                                         <span class="mm">အကြောင်းအရာ</span>
@@ -211,6 +212,21 @@
                             </thead>
                             <tbody>
                                 @foreach ($originperiod as $origin)
+                                    @php
+                                        if($origin->ApplyTimes == 0){
+                                            $informationMM = "မူလ";
+                                            $information = "As Per Proposal";
+                                        }elseif ($origin->ApplyTimes == 1) {
+                                            $informationMM = "ပထမအကြိမ်";
+                                            $information = "First Time Extension";
+                                        }elseif ($origin->ApplyTimes == 2) {
+                                            $informationMM = "ဒုတိယအကြိမ်";
+                                            $information = "Second Times Extension";
+                                        }else {
+                                            $informationMM = "ထပ်တိုး";
+                                            $information = "Another Extension";
+                                        }
+                                    @endphp
                                     <tr>
                                         @if ($loop->index==0)
                                             <td rowspan="{{$loop->count}}">
@@ -218,6 +234,10 @@
                                                 <span class="en">Original Investment Period</span>
                                             </td>
                                         @endif
+                                        <td>
+                                            <span class="mm">{{ $informationMM }}</span>
+                                            <span class="en">{{ $information }}</span>
+                                        </td>
                                         <td>
                                             <span class="mm">{{formatDateMM($origin->InvestmentStartDate)}}</span>
                                             <span class="en">{{formatDateEN($origin->InvestmentStartDate)}}</span>
@@ -237,6 +257,22 @@
                                         <span class="en">Extended Investment Period</span>
                                         <span class="mm">ထပ်တိုးသည့်ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span>
                                     </td>
+                                    @php
+                                        if($amend->ApplyTimes == 1){
+                                            $information = "First Time Extension";
+                                            $informationMM = "ပထမအကြိမ်";
+                                        }elseif ($amend->ApplyTimes ==2) {
+                                            $information = "Second Times Extension";
+                                            $informationMM = "ဒုတိယအကြိမ်";
+                                        }else{
+                                            $information = "Another Extension";
+                                            $informationMM = "ထပ်တိုး";
+                                        }
+                                    @endphp
+                                    <td>
+                                        <span class="mm">{{ $informationMM }}</span>
+                                        <span class="en">{{ $information }}</span>
+                                    </td>
                                     <td>
                                         <span class="mm">{{formatDateMM($amend->InvestmentStartDate)}}</span>
                                         <span class="en">{{formatDateEN($amend->InvestmentStartDate)}}</span>
@@ -254,6 +290,10 @@
                                     <td>
                                         <span class="en">Total Investment Period</span>
                                         <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နှံမှုသက်တမ်း</span>
+                                    </td>
+                                    <td>
+                                        <span class="mm">-</span>
+                                        <span class="en">-</span>
                                     </td>
                                     <td>
                                         <span class="en">{{formatDateEN($history->InvestmentStartDate)}}</span>

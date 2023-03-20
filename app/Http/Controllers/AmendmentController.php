@@ -1163,8 +1163,7 @@ class AmendmentController extends Controller
         $invPeriodEnd = ProposalInvPeriod::where('user_id', Auth::user()->id)
             ->latest()->first();
 
-        $proposalPeriod = ProposalInvPeriod::where('user_id', Auth::user()->id)
-            ->get();
+        $proposalPeriod = ProposalInvPeriod::where('user_id', Auth::user()->id)->orderBy('ApplyTimes')->get();
         $period = '';
         $periodEN = '';
         $i = 0;
@@ -1244,6 +1243,7 @@ class AmendmentController extends Controller
         if ($request->invDay != 0) {
             $period .= $this->en2mmNumber($request->invDay).'ရက် ';
         }
+        $apply_times = (int) $request->investmentType;
 
         AppDetailIncreaseInvPeriod::create([
             'applicationHead_id' => $application_head->id,
@@ -1254,6 +1254,7 @@ class AmendmentController extends Controller
             'InvYear' => $request->invYear,
             'InvMonth' => $request->invMonth,
             'InvDay' => $request->invDay,
+            'ApplyTimes' => $apply_times,
         ]);
 
         $att1 = null;
@@ -1344,7 +1345,7 @@ class AmendmentController extends Controller
 
         $history = IncreaseInvPeriodAmendHistory::where('applicationHead_id', $id)->first();
         $amend = AppDetailIncreaseInvPeriod::where('applicationHead_id', $id)->first();
-        $originperiod = ProposalInvPeriod::where('user_id', Auth::user()->id)->get();
+        $originperiod = ProposalInvPeriod::where('user_id', Auth::user()->id)->orderBy('ApplyTimes')->get();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
         return view('amendments.permitAmendmentShow', compact('application_head', 'history', 'amend', 'attaches','originperiod'));
     }

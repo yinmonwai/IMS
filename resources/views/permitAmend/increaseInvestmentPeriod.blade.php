@@ -18,8 +18,6 @@
     </style>
 
     <div class="container">
-       
- 
         <div class="row">
             <div class="col-6">
             <p class="mt-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br /> &nbsp;
@@ -67,6 +65,10 @@
                     <thead>
                         <tr>
                             <th>
+                                <strong class="mm">အကြောင်းအရာ</strong>
+                                <strong class="en">Information</strong>
+                            </th>
+                            <th>
                                 <strong class="en">Old Investment Start Date</strong>
                                 <strong class="mm">ရင်းနှီးမြှုပ်နှံမှုကာလ (မှ)</strong>
                             </th>
@@ -82,7 +84,30 @@
                     </thead>
                     <tbody>
                         @foreach ($proposalPeriod as $proposal)
+                            @php
+                                if ($proposal->ApplyTimes == 0) {
+                                    $information = "As Per Proposal";
+                                    $informationMM = "မူလ";
+
+                                }else if ($proposal->ApplyTimes == 1) {
+                                    $information = "First Time Extension";
+                                    $informationMM = "ပထမအကြိမ်";
+
+                                }elseif ($proposal->ApplyTimes == 2) {
+                                    $information = "Second Times Extension";
+                                    $informationMM = "ဒုတိယအကြိမ်";
+
+                                }else {
+                                    $information = "Another Extension";
+                                    $informationMM = "ထပ်တိုး";
+
+                                }
+                            @endphp
                         <tr>
+                            <td>
+                                <span class="mm">{{ $informationMM }}</span>
+                                <span class="en">{{ $information }}</span>
+                            </td>
                             <td>
                                 <span class="mm">{{formatDateMM($proposal->InvestmentStartDate)}}</span>
                                 <span class="en">{{formatDateEN($proposal->InvestmentStartDate)}}</span>
@@ -99,6 +124,38 @@
                     @endforeach
                     </tbody>
                 </table>
+                <div class="col-12 mt-3">
+                    <fieldset class="form-group">
+                        <label class="required">
+                            <span class="en">Information of Investment Period</span>
+                            <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်းနှင့်ပတ်သက်သည့်အချက်အလက်
+                            </span>
+                        </label>
+                        <select class="form-control" name="investmentType" required>
+                            @php
+                                $firstCount =0;
+                                $secondCount =0;
+                            @endphp
+                            @foreach ($proposalPeriod as $proposal)
+                                @php
+                                    if($proposal->ApplyTimes == 1){
+                                        $firstCount += 1; //ပထမအကြိမ် အရေအတွက်
+                                    }elseif ($proposal->ApplyTimes == 2) {
+                                        $secondCount += 1; //ဒုတိယအကြိမ် အရေအတွက်
+                                    }
+                                @endphp
+                            @endforeach
+                            <option value="">Select</option>
+                                @if ($firstCount != 1)
+                                    <option data-lang_mm="ပထမအကြိမ်" data-lang_en="First Time Extension" value="1">ပထမအကြိမ်</option>
+                                @endif
+                                @if ($secondCount != 1)
+                                    <option data-lang_mm="ဒုတိယအကြိမ်" data-lang_en="Second Times Extension" value="2">ဒုတိယအကြိမ်</option>
+                                @endif
+                            <option data-lang_mm="ထပ်တိုး" data-lang_en="Another Extension" value="3">ထပ်တိုး</option>
+                        </select>
+                    </fieldset>
+                </div>
 
                 <div hidden class="col-12 mt-4">
                     <label><span class="en">Current Validity of Permit</span><span
