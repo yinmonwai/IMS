@@ -61,6 +61,8 @@ use App\Models\AppDetailLandLeaseContract;
 use App\Models\ApplicationDetailFinishedGood;
 use App\Models\ApplicationDetailReturnRaw;
 use App\Models\ApplicationDetailDrawbackTI;
+use App\Models\OtherInvestmentPlanChange;
+use App\Models\OtherInvestmentPlanChangeHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -2181,12 +2183,17 @@ class HomeController extends Controller
 
 
     public function investmentPlanChangeShow($id){
-        $capitalHistory = InvestmentPlanChangeHistory::where('applicationHead_id', $id)->get();
+        $application_head = ApplicationHead::where('id', $id)->first();
+        // dd($application_head->profile->CompanyName);
         $profile = Profile::where('user_id', '=', Auth::user()->id)->first();
-        $capital = ProposalCapital::where('profile_id', $profile->id)->get();
-        $otherCapitalHistory = OtherProposalCapital::where('profile_id', $profile->id)->get();
-        $application_head = ApplicationHead::where('profile_id', $profile->id)->get();
-        return view('finance.changeInvestmentPlanShow' , compact('capitalHistory', 'profile', 'capital', 'otherCapitalHistory','application_head'));
+        $capital = InvestmentPlanChange::where('applicationHead_id', $application_head->id)->first();
+        $capitalHistory = InvestmentPlanChangeHistory::where('applicationHead_id', $id)->first();
+        $otherCapital = OtherInvestmentPlanChange::where('applicationHead_id', $application_head->id)->get();
+        $otherCapitalHistory = OtherInvestmentPlanChangeHistory::where('applicationHead_id', $application_head->id)->get();
+        $attaches = AmendAttachment::where('applicationHead_id', $application_head->id)->get();
+        // dd($capitalHistory);
+
+        return view('finance.changeInvestmentPlanShow' , compact('capitalHistory', 'profile', 'capital', 'otherCapitalHistory','application_head', 'otherCapital', 'attaches'));
     }
 
     public function landContractShow($id){

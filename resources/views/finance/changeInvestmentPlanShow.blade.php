@@ -70,7 +70,7 @@
 
                 <div class="row mt-3">
                     <div class="col-md-2">
-                        <p>အကြောင်းအရာ ။</p>
+                        <p><span class="en">Subject :</span><span class="mm">အကြောင်းအရာ ။</span></p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
@@ -94,7 +94,7 @@
                 <br>
                 <div class="row mt-3">
                     <div class="col-md-12">
-                        <h6> <b> <span>ကုမ္ပဏီတင်ပြချက်</span> </b> </h6>
+                        <h6> <b> <span class="mm">ကုမ္ပဏီတင်ပြချက်</span> <span class="en">Company Amendment</span></b> </h6>
                         <table class="table table-bordered text-center mt-3">
                             <thead>
                                 <tr>
@@ -122,6 +122,7 @@
                                     </th>
                                     <th colspan="1">
                                         <span class="mm">စုစုပေါင်းပမာဏ
+
                                             {{ $capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span> <span
                                             class="en">Total Amount
                                             {{ $capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
@@ -280,9 +281,11 @@
                     </div>
                 </div>
             </div>
-
+            <div class="mt-3">
+                <a href="{{ url()->previous() }}" class="btn btn-success px-4">Back</a>
+            </div>
         </div>
-
+        
     </div>
     </div>
     <script src="{{ asset('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
