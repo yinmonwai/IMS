@@ -27,7 +27,7 @@ class AddColumnToActualServices extends Migration
     public function down()
     {
         Schema::table('actual_services', function (Blueprint $table) {
-            Schema::dropIfExists('actual_services');
+            $table->dropColumn('hs_code_id');
         });
     }
 }
