@@ -34,7 +34,7 @@
                         <select id="dirnationality" class="form-control directorNationality" name="directorNationality">
                             <option value="">Select</option>
                             @foreach ($nationality as $result)
-                                <option value="{{ $result->NationalityName }}">{{ $result->NationalityName }}
+                                <option value="{{ $result->id }}">{{ $result->NationalityName }}
                                 </option>
                             @endforeach
                         </select>
