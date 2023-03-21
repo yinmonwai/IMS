@@ -17,8 +17,8 @@ $(document).ready(function () {
         $(".qty_amend").remove();
         countrySelect.hide();
     });
-
     $(form.currency_id).on("input", function (e) {
+        console.log('currency is', this.value);
         const input = form.ExchangeRate;
         cached(input);
         if ((input.disabled = this.value == 1)) {

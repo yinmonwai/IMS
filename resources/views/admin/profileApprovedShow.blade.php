@@ -3556,7 +3556,7 @@
         @endforeach
         <br>
         <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
-        <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </label><br>
+        <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း</label><br>
             @component('proposal.machine-table')
                 @foreach($machineTax as $val)
                     @include('admin.machine-row', ['val' => $val])

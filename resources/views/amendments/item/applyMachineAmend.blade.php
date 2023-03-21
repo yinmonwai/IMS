@@ -76,9 +76,9 @@
             @csrf
             <input type="hidden" id="appType_id" name="appType_id" value="{{ $appType_id }}">
 
-            <div class="mb-5 tabcontent">
+            <div class="mb-5 tabcontent" style="position:relative;">
                 <button type="button" class="btn btn-sm btn-success my-3" data-bs-toggle="modal"
-                    data-bs-target="#MachineModal" style="float: right;" id="table1">
+                    data-bs-target="#MachineModal" style="float: left; position: absolute;top:0;" id="table1">
                     <i class="fa fa-plus-circle"></i>
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
                 </button>
@@ -425,4 +425,5 @@
         }
     </script>
     <script src="{{ asset('js/customJSFiles/item/machineAmend.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
 @endsection

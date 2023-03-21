@@ -392,7 +392,7 @@
                 <option class="rawImport" value="2">Local</option>
               </select>
             </div> --}}
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <label class="modallabel col-md-12 " style="padding:0px;"><span
                                         class="mm">တင်သွင်းသည့်နိုင်ငံ</span><span class="en">Country of
                                         Origin</span></label>
