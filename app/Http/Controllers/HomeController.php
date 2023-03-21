@@ -410,6 +410,11 @@ class HomeController extends Controller
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
         return view('amendments.item.changeBusinessSystemShow', compact('amend','history','attaches'));
     }
+    public function businessSystemSendbackShow($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
+        return view('amendments.item.businessSystemSendbackShow', compact('application_head', 'id', 'attaches'));
+    }
     // labour sendback
     public function labourSendBack($id)
     {
