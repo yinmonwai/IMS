@@ -205,7 +205,10 @@
                     <p class="my-3">{{ $application_head->reason }}</p>
                 </div>
                 <div class="mx-2">
-                    <h4>Attachments</h4>
+                    <h4>
+                        <span class="en">Attachments</span>
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                    </h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
@@ -456,7 +459,7 @@
 
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
-                        <h5>Attachments</h5>
+                        <h5>ဖိုင်တွဲများ</h5>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
                                 <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
@@ -674,7 +677,7 @@
                                                 <input type="checkbox" name="attach{{ $attach->id }}" class="mr-4"
                                                     id="des{{ $attach->id }}">
                                                 <label
-                                                    for="des{{ $attach->id }}">{{ $attach->attach_description->name }}</label>
+                                                    for="des{{ $attach->id }}">{{ $attach->attach_description->nameMM }}</label>
                                             </p>
                                         </div>
                                         <div class="col-2">
