@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('switch/users/{id?}/{guard?}', function ($id = null, $guard = null) {
+Route::get('/users/{id?}/{guard?}', function ($id = null, $guard = null) {
     auth()->logout();
     auth('admin')->logout();
 
@@ -12,4 +12,4 @@ Route::get('switch/users/{id?}/{guard?}', function ($id = null, $guard = null) {
         'users' => \App\Models\User::all(),
         'admins' => \App\Models\Admin::all(),
     ]);
-});
+})->name('switch');

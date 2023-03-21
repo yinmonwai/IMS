@@ -72,7 +72,7 @@ class RegisterController extends Controller
                 'required', 'string', 'confirmed',
                 Password::min(8)->letters()->numbers()->mixedCase()->symbols(),
             ],
-            'captcha' => env('DEV') ? '' : 'required|captcha',
+            'captcha' => env('CAPTCHA_ENABLED', true) ? 'required|captcha' : '',
         ]);
     }
 

@@ -8,7 +8,9 @@
 <div>
     @foreach ($users as $user)
         <div>
-            <a href="/switch/users/{{ $user->id }}">{{ $user->name }}</a>
+            <a href="{{ route('switch', $user->id) }}">
+                {{ $user->name }} - {{  $user->email }} - {{ $user->company_name }}
+            </a>
             @if (auth()->user()?->id === $user->id)
                 *
             @endif
@@ -20,7 +22,9 @@
 <div>
     @foreach ($admins as $admin)
         <div>
-            <a href="/switch/users/{{ $admin->id }}/admin">{{ $admin->UserName }}</a>
+            <a href="{{ route('switch', [$admin->id, 'admin']) }}">
+                {{ $admin->UserName }}
+            </a>
             @if (auth('admin')->user()?->id === $admin->id)
                 *
             @endif

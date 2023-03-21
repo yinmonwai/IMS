@@ -1206,4 +1206,4 @@ Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('get
 Route::get('/getSubtownship', [ProfileController::class, 'getSubtownship'])->name('getSubtownship');
 
 // Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
-env('DEV') && require __DIR__.'/dev.php';
+env('DEV') && Route::prefix('dev')->group(fn () => require __DIR__.'/dev.php');
