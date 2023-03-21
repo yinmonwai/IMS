@@ -1394,7 +1394,7 @@ class AmendmentController extends Controller
             ->where('applicationType_id', 41)
             ->where('status_id', '!=', 8)
             ->where('status_id', '!=', 9)->count();
-
+        // dd($profile);
         // check if original product is already saved in product amend
         // if it's not saved ? save
         if ($amend == 0 && $application_head == 0 && $history == 0) {

@@ -62,22 +62,22 @@
                 <thead style="vertical-align:middle; text-align:center;">
                     <tr>
                         <th colspan="2"></th>
-                        <th colspan="2">မူလအဆိုပြချက်ပါ</th>
-                        <th>ခွင့်ပြုပြီး</th>
-                        <th colspan="1">ပြန်လည်တင်ပို့ပြီး</th>
-                        <th colspan="1">လက်ကျန်</th>
-                        <th colspan="2">ပြန်လည်တင်ပို့မည့်</th>
+                        <th colspan="2"><span class="en">As Par Proposal</span><span class="mm">မူလအဆိုပြချက်ပါ</span></th>
+                        <th><span class="en">Approved</span><span class="mm">ခွင့်ပြုပြီး</span></th>
+                        <th colspan="1"><span class="en">Reexport</span><span class="mm">ပြန်လည်တင်ပို့ပြီး</span></th>
+                        <th colspan="1"><span class="en">Remain</span><span>လက်ကျန်</span></th>
+                        <th colspan="2"><span class="en">Reexported</span><span class="mm">ပြန်လည်တင်ပို့မည့်</span></th>
                     </tr>
                     <tr>
-                        <th>No</th>
-                        <th>Applied Date</th>
-                        <th>Description/ HS Code</th>
-                        <th width="10%">Qty</th>
-                        <th width="10%">Qty</th>
-                        <th width="10%">Qty</th>
-                        <th width="10%">Qty</th>
-                        <th width="10%">Qty</th>
-                        <th width="10%">Amount</th>
+                        <th><span class="en">No</span><span class="mm">စဉ်</span></th>
+                        <th><span class="en">Applied Date</span><span class="mm">ခွင့် ပြု ပြီးရက်စွဲ</span></th>
+                        <th>Description/ HS Code <span class="mm">ကုန်ကြမ်းအမည်/HSကုဒ်</span></th>
+                        <th width="10%"><span class="mm">အရေအတွက်</span><span class="en">Qty</span></th>
+                        <th width="10%"><span class="mm">အရေအတွက်</span><span class="en">Qty</span></th>
+                        <th width="10%"><span class="mm">အရေအတွက်</span><span class="en">Qty</span></th>
+                        <th width="10%"><span class="mm">အရေအတွက်</span><span class="en">Qty</span></th>
+                        <th width="10%"><span class="mm">အရေအတွက်</span><span class="en">Qty</span></th>
+                        <th width="10%"><span class="en">Amount</span> <span class="mm">ပမာဏ</span></th>
                     </tr>
                 </thead>
 
@@ -199,7 +199,9 @@
                     @endforeach
                 </div>
             </div>
-            <br><br>
+            <div class="ms-1 mt-2">
+                <a href="{{ url()->previous() }}" class="btn btn-outline-success px-4 py-2">Back</a>
+            </div>
         </div>
 
         <!-- ------------------------------------------------------------------------------------------------ -->
