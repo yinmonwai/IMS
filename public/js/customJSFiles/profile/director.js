@@ -29,7 +29,7 @@ $(document).ready(function () {
                             item.email +
                             "</td>\
 								<td>" +
-                            item.nationality +
+                            item.nationality?.NationalityName +
                             "</td>\
 								<td>" +
                             item.nrcandpassport +
@@ -93,7 +93,7 @@ $(document).ready(function () {
             phone: $(".directorPhone").val(),
             email: $(".directorEmail").val(),
             address: $(".directorAddress").val(),
-            nationality: $(".directorNationality").val(),
+            nationality_id: $(".directorNationality").val(),
             nrcandpassport: $(".directorNrcandPass").val(),
             id: $("#director_id").val(),
         };

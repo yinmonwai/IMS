@@ -9,5 +9,10 @@ class DirectorProfile extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'phone', 'email', 'user_id', 'profile_id', 'address', 'nationality', 'nrcandpassport'];
+    protected $fillable = ['name', 'phone', 'email', 'user_id', 'profile_id', 'address', 'nationality', 'nrcandpassport', 'nationality_id'];
+
+    public function nationality()
+    {
+        return $this->belongsTo(Nationality::class);
+    }
 }

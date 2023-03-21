@@ -888,7 +888,7 @@ class ProfileController extends Controller
             'email' => 'required|email|max:191',
             'phone' => 'required|max:191',
             'address' => 'required',
-            'nationality' => 'required',
+            'nationality_id' => 'required|exists:nationalities,id',
             'nrcandpassport' => 'required',
         ]);
 
@@ -905,7 +905,7 @@ class ProfileController extends Controller
                 'phone' => $request->input('phone'),
                 'email' => $request->input('email'),
                 'address' => $request->input('address'),
-                'nationality' => $request->input('nationality'),
+                'nationality_id' => $request->input('nationality_id'),
                 'nrcandpassport' => $request->input('nrcandpassport'),
                 'user_id' => Auth::user()->id,
                 'profile_id' => Auth::user()->profile->id,
@@ -925,7 +925,7 @@ class ProfileController extends Controller
 
     public function fetchDirector()
     {
-        $director = DirectorProfile::where('user_id', Auth::user()->id)->get();
+        $director = DirectorProfile::with('nationality')->where('user_id', Auth::user()->id)->get();
         $profile = Profile::where('user_id', Auth::user()->id)->get();
 
         return response()->json([
