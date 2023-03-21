@@ -45,6 +45,8 @@ class InvestmentCapitalChange extends Model
         'intellectualTotal',
         'currency_id',
         'ExchangeRate',
+        'totalMMK',
+        'totalUSD',
     ];
     public function currency(){
         return $this->belongsTo(Currency::class, 'InvestmentType', 'id');

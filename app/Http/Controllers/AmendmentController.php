@@ -1156,7 +1156,7 @@ class AmendmentController extends Controller
     // investment period increase
     public function increaseInvestmentPeriod()
     {
-        
+
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $invPeriodStart = ProposalInvPeriod::where('user_id', Auth::user()->id)->first();
@@ -2113,20 +2113,16 @@ class AmendmentController extends Controller
         $changeInvestAmtUSD = 0;
         $changeInvestAmtMMK = 0;
         $changeTotalAmt = 0;
-
+        $changeInvestAmtUSD = $request->capitalUSD;
+        $changeInvestAmtMMK = $request->capitalMMK;
+        $changeTotalAmt = $request->capitalTotal;
         $subject = '';
         $type = '';
         if ($request->capitalChange == '1') {
             $subject = 'နိုင်ငံခြားမတည်ငွေရင်းပမာဏတိုးမြှင့်ခွင့်ပြုပါရန်တင်ပြလာခြင်းကိစ္စ';
-            $changeInvestAmtUSD = $request->increaseUSD;
-            $changeInvestAmtMMK = $request->increaseMMK;
-            $changeTotalAmt = $request->increaseTotal;
             $type = 'increase';
         } else {
             $subject = 'နိုင်ငံခြားမတည်ငွေရင်းပမာဏလျှော့ချခွင့်ပြုပါရန်တင်ပြလာခြင်းကိစ္စ';
-            $changeInvestAmtUSD = $request->decreaseUSD;
-            $changeInvestAmtMMK = $request->decreaseMMK;
-            $changeTotalAmt = $request->decreaseTotal;
             $type = 'decrease';
         }
         $appType = ApplicationType::find(35);
@@ -2255,6 +2251,8 @@ class AmendmentController extends Controller
             'furnitureTotal' => $request->furnitureTotal,
             'intellectualTotal' => $request->intellectualTotal,
             'ExchangeRate' => $request->exchangeRate,
+            'totalMMK' => $request->totalMMK1,
+            'totalUSD'=> $request->totalUSD1,
         ]);
 
         InvestmentCapitalChangeHistory::create([
@@ -2262,9 +2260,9 @@ class AmendmentController extends Controller
             'profile_id' => $profile->id,
             'currency_id' => $profile->capital->currency_id,
             'InvestmentType' => $profile->InvestmentType,
-            'ApproveInvestAmountUSD' => $profile->capital->ApproveInvestAmountUSD,
-            'ApproveInvestAmountMMK' => $profile->capital->ApproveInvestAmountMMK,
-            'TotalApproveAmount' => $profile->capital->ApproveInvestAmountMMK,
+            'ApproveInvestAmountUSD' => $profile->capital->ForeignCapitalAmount,
+            'ApproveInvestAmountMMK' => $profile->capital->LocalCapitalAmount,
+            'TotalApproveAmount' => $profile->capital->TotalInvestmentAmount,
             'cashMMK' => $profile->capital->cashMMK,
             'cashUSD' => $profile->capital->cashUSD,
             'machineMMK' => $profile->capital->machineMMK,
@@ -2281,6 +2279,9 @@ class AmendmentController extends Controller
             'furnitureUSD' => $profile->capital->furnitureUSD,
             'intellectualUSD' => $profile->capital->intellectualUSD,
             'intellectualMMK' => $profile->capital->intellectualMMK,
+            'ExchangeRate' => $profile->capital->exchange_rate,
+            'totalMMK' => $request->totalMMK,
+            'totalUSD' => $request->totalUSD,
             'cashTotal' => $profile->capital->cashTotal,
             'machineTotal' => $profile->capital->machineTotal,
             'constructionTotal' => $profile->capital->constructionTotal,

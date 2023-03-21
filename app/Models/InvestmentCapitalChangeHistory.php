@@ -41,6 +41,9 @@ class InvestmentCapitalChangeHistory extends Model
         'buildingTotal',
         'furnitureTotal',
         'intellectualTotal',
+        'ExchangeRate',
+        'totalMMK',
+        'totalUSD',
     ];
 
     public function currency()
