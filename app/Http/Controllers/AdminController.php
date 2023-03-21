@@ -2988,7 +2988,7 @@ class AdminController extends Controller
         if ($application_head->applicationType_id == 42) {
             $amend = AppDetailChangeBusinessSystem::where('applicationHead_id', $id)->first();
             Profile::where('user_id', $user_id)->update([
-                'BusinessSystem' => $amend->BusinessSystem,
+                'business_system_id' => $amend->BusinessSystem,
             ]);
         }
 
