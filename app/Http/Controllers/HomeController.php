@@ -177,7 +177,14 @@ class HomeController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
         return view('inspection.commercialDateRpLetter',compact('micInfo','letter_head','application_head','commercialDate'));
     }
-
+    public function businessSystemRpLetter($id){
+        $micInfo = MICInformation::first();
+        $application_head = ApplicationHead::find($id);
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
+        return view('amendments.item.businessSystemRpLetter', compact('micInfo', 'letter_head', 'application_head','receiver'));
+    }
     public function commercialDateSendbackShow($id){
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();

@@ -150,6 +150,14 @@
                     <div class="col-md-9">
                         <p> {{ $application_head->status_id == 9 ? $application_head->business_activity->nameMM : '' }}</p>
                     </div>
+
+                    <div class="col-md-3">
+                        <p style="margin-left:20px;">(စ) လုပ်ငန်း<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ဆောင်ရွက်မှုစနစ်</p>
+                    </div>
+                    <div class="col-md-9">
+                        <p> {{ $application_head->status_id == 9 ? $application_head->profile->business_system->name : '' }}</p>
+                    </div>
                 </div>
                 @if ($receiver != null && $receiver->Description != null)
                     <p style="line-height: 2;">{!! $receiver->Description !!}</p>
@@ -211,6 +219,7 @@
             </div>
             <a href="{{ route('printChangeBusinessSystem', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
+            <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
         </div>
         <br><br><br>
     </div>
