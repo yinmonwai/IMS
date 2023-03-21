@@ -91,12 +91,12 @@ $(document).ready(function () {
         $("#InCoGo").val("Individual").trigger("change");
         $("#shareholder_info").find("input").val("");
         $("#shareholder_info").find("textarea").val("");
-        $(".shareNationality").val("");
+        $(".shareNationality").val("").trigger('change');
         $("#currency1").val("");
         $("#currency2_id").val("");
         $("#country2").val("");
         $('#ultiInvest').val(""),
-        $(".ultiCountry").val(''),
+        $(".ultiCountry").val('').trigger('change'),
         $(".add_shareHolder").html("Save Changes");
         $('#share_id').val("");
     });

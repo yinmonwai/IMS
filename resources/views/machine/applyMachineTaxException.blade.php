@@ -127,7 +127,10 @@
                 {{-- <span class="badge bg-primary p-2 my-3" style="font-size: 16px;">Total Amount - <span id="total"></span> $</span> --}}
 
                 <div class="row m-1 mt-4" style="border: 1px solid lightgray;">
-                    <h4 class="p-3">Attachments</h4>
+                    <h4 class="p-3">
+                        <span class="en">Attachments</span>
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                    </h4>
                     @if (Request::route()->getName() === 'applyRawTaxException')
                         <div class="row">
                             <div class="col-md-6 p-3">
