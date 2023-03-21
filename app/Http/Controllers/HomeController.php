@@ -63,6 +63,7 @@ use App\Models\ApplicationDetailReturnRaw;
 use App\Models\ApplicationDetailDrawbackTI;
 use App\Models\OtherInvestmentPlanChange;
 use App\Models\OtherInvestmentPlanChangeHistory;
+use App\Models\InvestmentCapitalChange;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -244,7 +245,15 @@ class HomeController extends Controller
 
         return view('labourDetail.labourReplyLetter', compact('application_details', 'application_head', 'letter_head', 'micInfo'));
     }
-
+    public function investmentCapitalShow($id){
+        $application_head = ApplicationHead::find($id);
+        $otherCapital = OtherInvestmentPlanChange::where('applicationHead_id', $id)->get();
+        $otherCapitalHistory = OtherInvestmentPlanChangeHistory::where('applicationHead_id', $id)->get();
+        $attaches = AmendAttachment::where('applicationHead_id',$id)->get();
+        $investmentCapital = InvestmentCapitalChange::where('applicationHead_id', $application_head->id)->first();
+        $investmentCapitalHistory = InvestmentCapitalChangeHistory::where('applicationHead_id', $application_head->id)->first();
+        return view('amendments.capital.investmentCapitalChangeShow', compact('application_head','investmentCapital','investmentCapitalHistory','otherCapitalHistory','otherCapital','attaches'));
+    }
     public function constructionPeriodRenewSendback($id){
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
