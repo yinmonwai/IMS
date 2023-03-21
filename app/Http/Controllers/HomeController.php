@@ -63,6 +63,8 @@ use App\Models\ApplicationDetailReturnRaw;
 use App\Models\ApplicationDetailDrawbackTI;
 use App\Models\OtherInvestmentPlanChange;
 use App\Models\OtherInvestmentPlanChangeHistory;
+use App\Models\AppDetailChangeBusinessSystem;
+use App\Models\ChangeBusinessSystemHistory;
 use App\Models\InvestmentCapitalChange;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -402,7 +404,12 @@ class HomeController extends Controller
 
         return view('labourDetail.labourShow', compact('application_head', 'application_details', 'finishLabour', 'proposalLocal', 'proposalForeign', 'totalLocalInc', 'totalForeignInc', 'totalForeign', 'totalLocal', 'permitList'));
     }
-
+    public function changeBusinessSystemShow($id){
+        $amend = AppDetailChangeBusinessSystem::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->first();
+        $history = ChangeBusinessSystemHistory::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->first();
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
+        return view('amendments.item.changeBusinessSystemShow', compact('amend','history','attaches'));
+    }
     // labour sendback
     public function labourSendBack($id)
     {

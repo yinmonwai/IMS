@@ -26,10 +26,14 @@
     <div class="container">
         <div class="tabcontent mt-5">
             @if ($amend->AmendType == 'cmp')
-                <h6 class="my-4 ms-1 text-primary">CMP မှ FOB သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) FOB မှ CMP သို့ ပြောင်းလဲခြင်း
+                <h6 class="my-4 ms-1 text-primary">
+                    <span class="mm">CMP မှ FOB သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) FOB မှ CMP သို့ ပြောင်းလဲခြင်း</span>
+                    <span class="en">Change from CMP to FOB (or) FOB to CMP</span>
                 </h6>
             @else
-                <h5 class="my-4 ms-1 text-primary">SKD မှ CKD သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) CKD မှ SKD သို့ ပြောင်းလဲခြင်း
+                <h5 class="my-4 ms-1 text-primary">
+                    <span class="mm">SKD မှ CKD သို့ပြောင်းလဲခြင်း (သို့မဟုတ်) CKD မှ SKD သို့ ပြောင်းလဲခြင်း</span>
+                    <span class="en">Change from SKD to CKD (or) CKD to SKD</span>
                 </h5>
             @endif
 
@@ -53,7 +57,10 @@
                 @foreach ($attaches as $attach)
                     <div class="row">
                         <div class="col">
-                            <p>{{ $attach->attach_description->name }}</p>
+                            <p>
+                                <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                <span class="en">{{ $attach->attach_description->name }}</span>
+                            </p>
                         </div>
                         <div class="col">
                             <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -61,6 +68,9 @@
                     </div>
                     <hr class="text-center" style="max-width: 95%;">
                 @endforeach
+                <div>
+                    <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
+                </div>
             </div>
         </div>
         <br><br>
