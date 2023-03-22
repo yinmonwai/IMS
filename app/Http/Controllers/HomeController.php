@@ -2099,7 +2099,10 @@ class HomeController extends Controller
         $attaches =AmendAttachment::where('applicationHead_id',$id)->get();
         $addAttaches =Attachment::where('applicationHead_id',$id)->get();
 
-        return view('finance.shareTransferShow',compact('shareTransferHistory','application_head','shareTransfer','attaches','addAttaches'));
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $show_id = $id;
+
+        return view('finance.shareTransferShow',compact('shareTransferHistory','application_head','shareTransfer','attaches','addAttaches','show_id','profile'));
     }
     public function shareTransferApprove($id){
         $application_head = ApplicationHead::find($id);

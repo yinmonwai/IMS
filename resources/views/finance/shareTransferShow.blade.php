@@ -73,12 +73,12 @@
                     <div class="col-md-2">
                         <p>
                             <span class="mm">အကြောင်းအရာ ။</span>
-                            <span class="en">Content :</span>
+                            <span class="en">Subject :</span>
                         </p>
                     </div>
                     <div class="col-md-10">
                         <span style="line-height:200%;">
-                            <strong> 
+                            <strong>
                                 <span class="mm">{{ $application_head->profile->CompanyName }} မှ
                                 {{ $application_head->subject }}</span>
                                 <span class="en">{{ $application_head->profile->CompanyName }}'s
@@ -102,10 +102,10 @@
                 <br>
                 <div class="row mt-3 ">
                     <h6>
-                        <span class="mm">ယခင်</span>
-                        <span class="en">Proposal</span>
+                        <span class="mm">မူလ</span>
+                        <span class="en">As Per Proposal</span>
                     </h6>
-                    <table class="table table-bordered table-responsive text-center">
+                    {{-- <table class="table table-bordered table-responsive text-center">
                         <thead>
                             <tr>
                                 <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="en">Company Name</span></th>
@@ -134,14 +134,20 @@
                             @endforeach
 
                         </tbody>
-                    </table>
+                    </table> --}}
+                    <input type="hidden" id="show_id" value="{{ $show_id }}"/>
+                    @include('proposal.shareholder-table',[
+                        'class' => 'shareHolderTableShowOrigin',  //class name for shareholders show
+                        'actionOrNot' => 0, // hide action
+                        'status' => 'origin'
+                    ])
                 </div>
                 <div class="row mt-3 ">
                     <h6>
                         <span class="mm">ယခုပြင်ဆင်ချက်</span>
-                        <span class="en">Now</span>
+                        <span class="en">Amendment</span>
                     </h6>
-                    <table class="table table-bordered table-responsive text-center">
+                    {{-- <table class="table table-bordered table-responsive text-center">
                         <thead>
                             <tr>
                                 <th><span class="mm">ကုမ္ပဏီအမည်</span> <span class="en">Company Name</span></th>
@@ -167,7 +173,12 @@
                             @endforeach
 
                         </tbody>
-                    </table>
+                    </table> --}}
+                    @include('proposal.shareholder-table',[
+                        'class' => 'shareHolderTableShowAmend',
+                        'actionOrNot' => 0,
+                        'status' => 'amend'
+                    ])
                 </div>
 
                 <div class="col-md-6" style="align">

@@ -97,6 +97,7 @@ Route::controller(ProfileController::class)->group(function () {
     Route::post('shareholder', 'addShareholder')->name('addShareholder');
     Route::get('/get-getindishareholder/{shareholder}', 'getindishareholder')->name('getindishareholder');
     Route::get('/get-shareholder', 'fetchShareholder')->name('getShareholder');
+    Route::get('/show-shareholder', 'showShareholder')->name('showShareholder');
     Route::delete('/delete-shareholder', 'deleteShareholder')->name('deleteShareholder');
     Route::get('/detail-shareholder', 'detailShareholder')->name('detailShareholder');
 

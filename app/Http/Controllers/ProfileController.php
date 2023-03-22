@@ -55,6 +55,7 @@ use App\Models\TermRange;
 use App\Models\Township;
 use App\Models\User;
 use App\Models\WorkPermitDuration;
+use App\Models\ShareTransferHistory;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -1198,6 +1199,22 @@ class ProfileController extends Controller
             'profile' => $profile,
         ]);
     }
+    public function showShareholder(Request $request)
+    {
+        $id = $request->input('show_id');
+        $originOrAmend = $request->input('originOrAmend');
+        $profile = Profile::where('user_id', Auth::user()->id)->get();
+
+        if($originOrAmend == 'shareHolderTableShowAmend'){
+            $shareholder = ShareTransfer::where('applicationHead_id',$id)->with('ulticountry','currency')->get();
+        }else{
+            $shareholder = ShareTransferHistory::where('applicationHead_id',$id)->with('ulticountry','currency')->get();
+        }
+        return response()->json([
+            'profile' => $profile,
+            'shareholder' => $shareholder,
+        ]);
+    }
 
     public function deleteShareholder(Request $request)
     {
@@ -2307,6 +2324,8 @@ class ProfileController extends Controller
             'shareRate' => 'required',
             'shareTotal' => 'required',
             'currency' => 'required',
+            'ultiInvest' => 'required',
+            'ultiCountry' => 'required'
         ];
         if ($request->type == 'Individual') {
             $rules['shareHolderName'] = 'required';
@@ -2362,6 +2381,14 @@ class ProfileController extends Controller
                 $shareholder->ratio = $request->input('shareRatio');
                 $shareholder->total = $request->input('shareTotal');
                 $shareholder->currency_id = $request->input('currency');
+                $shareholder->incash = $request->input('incash');
+                $shareholder->inkind = $request->input('inkind');
+                $shareholder->loan = $request->input('loan');
+                $shareholder->ckltotal = $request->input('ckltotal1');
+                $shareholder->currency2_id = $request->input('currency2_id');
+                $shareholder->totalpercent = $request->input('totalpercent');
+                $shareholder->ultiInvest = $request->input('ultiInvest');
+                $shareholder->ultiCountry = $request->input('ultiCountry');
                 $shareholder->user_id = Auth::user()->id;
                 $shareholder->save();
 
@@ -2375,7 +2402,7 @@ class ProfileController extends Controller
 
     public function fetchInvestCompanyAmend()
     {
-        $investComInfo = ShareTransfer::with(['nationality', 'country', 'currency'])
+        $investComInfo = ShareTransfer::with(['nationality', 'ulticountry', 'country', 'currency'])
             ->where('user_id', Auth::user()->id)
             ->where('applicationHead_id', null)
             ->where('finish', 'no')

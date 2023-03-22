@@ -51,7 +51,7 @@
 
                     <span class="mm">ရှယ်ယာရှင်များ</span><span class="en"> Shareholders</span>
                     <br>
-                    <table class="table table-bordered text-center mt-2">
+                    {{-- <table class="table table-bordered text-center mt-2">
                         <thead>
                             <tr>
                                 <th><span class="mm">အမည်</span> <span class="en"> Name</span></th>
@@ -80,7 +80,11 @@
                             @endforeach
 
                         </tbody>
-                    </table>
+                    </table> --}}
+                    @include('proposal.shareholder-table',[
+                        'class'=>'shareHolderTable1',// shareHolder table from form
+                        'actionOrNot'=> 0, // hide action column
+                    ])
                 </div>
             </div>
             <h6 class="mt-2">
@@ -102,7 +106,7 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-sm-12">
-                                <table class="table table-bordered text-center">
+                                {{-- <table class="table table-bordered text-center">
                                     <thead>
                                         <tr>
                                             <th><span class="mm">အမည်</span> <span class="en"> Name</span></th>
@@ -121,7 +125,11 @@
                                     </thead>
                                     <tbody id="investComTable">
                                     </tbody>
-                                </table>
+                                </table> --}}
+                                @include('proposal.shareholder-table',[
+                                    'class' => 'investComTable',
+                                    'actionOrNot' => 1 //show action column
+                                ])
                             </div>
                         </div>
                     </div>
@@ -412,6 +420,106 @@
                                 </select>
                             </div>
                         </div>
+                        <div id="ultimate_shareholder">
+                            <div class="row mt-3">
+                                <div class="col-12 mt-3">
+                                    <fieldset class="form-group">
+                                        <h5>
+                                            <span class="mm">အဆင့်အမြင့်ဆုံး ရင်းနှီးမြှုပ်နှံသူ အချက်အလက်</span>
+                                            <span class="en">Ultimate Investor's Information</span>
+                                        </h5>
+                                        <hr style="color: green;" />
+                                    </fieldset>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-6 mt-3">
+                                    <fieldset class="form-group">
+                                        <label class="required"><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူအမည် </span><span class="en">Ultimate Investor Name </span></label>
+                                        <input type="text" class="form-control ultiInvest" name="ultiInvest" required>
+                                    </fieldset>
+                                </div>
+                                <div class="col-6 mt-3">
+                                    <fieldset class="form-group">
+                                        <label class="required"><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူနိုင်ငံ</span><span class="en">Ultmate Investor Country</span></label>
+                                        <select class="form-control ultiCountry" name="ultiCountry" required>
+                                            <option value="">Select</option>
+                                            @foreach ($countries as $result)
+                                                <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
+                                            @endforeach
+                                        </select>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12 mt-3">
+                                <fieldset class="form-group">
+                                    <h5>
+                                        <span class="mm">အစုရှယ်ယာရှင်၏ ရင်းနှီးမြှုပ်နှံမှု ထည့်ဝင်မှု စာရင်း</span>
+                                        <span class="en">List of shareholder's investment contributions</span>
+                                    </h5>
+                                    <hr style="color: green;" />
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="en">In
+                                            Cash</span></label>
+                                    <input type="number" class="form-control amout" name="incash">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="en">In
+                                            Kind</span></label>
+                                    <input type="number" class="form-control amout" name="inkind">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group totalForm">
+                                    <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
+                                            class="en">Loan</span></label>
+                                    <input type="number" class="form-control amout" name="loan">
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
+                                            class="en">Total Currency</span></label>
+                                    <input id="ckltotal" class="form-control total" disabled type="number" name="ckltotal">
+                                    <input id="ckltotal1" class="total" type="hidden" name="ckltotal1">
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-2">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency
+                                        </span></label>
+                                    <select class="form-control currency2 mt-2" name="currency2_id">
+                                        <option value="">Select</option>
+                                        @foreach ($currencies as $result)
+                                            <option value="{{ $result->id }}">{{ $result->type }}</option>
+                                        @endforeach
+                                    </select>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
+                                            class="en">Total %</span></label>
+                                    <input type="number" oninput="Percentvalidate()" class="form-control total"
+                                        name="totalpercent">
+                                </fieldset>
+                            </div>
+                            <div class="mt-2">
+                                <p id="overText" class="float-end text-danger" style="font-size: 0.8rem;"></p>
+                            </div>
+                        </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -484,6 +592,105 @@
                             </select>
                         </div>
                     </div>
+                    <div id="ultimate_shareholder">
+                        <div class="row mt-3">
+                            <div class="col-12 mt-3">
+                                <fieldset class="form-group">
+                                    <h5>
+                                        <span class="mm">အဆင့်အမြင့်ဆုံး ရင်းနှီးမြှုပ်နှံသူ အချက်အလက်</span>
+                                        <span class="en">Ultimate Investor's Information</span>
+                                    </h5>
+                                    <hr style="color: green;" />
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required"><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူအမည်</span><span class="en">Ultimate Investor Name</span></label>
+                                    <input id="ultiInvest" type="text" class="form-control ultiInvest" name="ultiInvest" disabled>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required"><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူနိုင်ငံ</span><span class="en">Ultmate Investor Country</span></label>
+                                    <select id="ultiCountry" class="form-control ultiCountry" name="ultiCountry" disabled>
+                                        <option value="">Select</option>
+                                        @foreach ($countries as $result)
+                                            <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
+                                        @endforeach
+                                    </select>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12 mt-3">
+                            <fieldset class="form-group">
+                                <h5>
+                                    <span class="mm">အစုရှယ်ယာရှင်၏ ရင်းနှီးမြှုပ်နှံမှု ထည့်ဝင်မှု စာရင်း</span>
+                                    <span class="en">List of shareholder's investment contributions</span>
+                                </h5>
+                                <hr style="color: green;" />
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group totalForm">
+                                <label><span class="mm">ငွေသားထည့်ဝင်မှု</span><span class="en">In
+                                        Cash</span></label>
+                                <input id="incash" type="number" class="form-control amout" name="incash" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group totalForm">
+                                <label><span class="mm">ငွေ​သားမဟုတ်သည့် ထည့်ဝင်မှု</span><span class="en">In
+                                        Kind</span></label>
+                                <input id="inkind" type="number" class="form-control amout" name="inkind" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group totalForm">
+                                <label><span class="mm">ချေး​ငွေထည့်ဝင်မှု</span><span
+                                        class="en">Loan</span></label>
+                                <input id="loan" type="number" class="form-control amout" name="loan" disabled>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​ငွေ</span><span
+                                        class="en">Total Currency</span></label>
+                                <input id="ckltotal2" class="form-control total" type="number" name="ckltotal" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-2">
+                            <fieldset class="form-group">
+                                <label><span class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency
+                                    </span></label>
+                                <select id="currency2_id" class="form-control currency mt-2" name="currency" disabled>
+                                    <option value="">Select</option>
+                                    @foreach ($currencies as $result)
+                                        <option value="{{ $result->id }}">{{ $result->type }}</option>
+                                    @endforeach
+                                </select>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label><span class="mm">စုစု​ပေါင်းရင်းနှီးမြှုပ်နှံ​မှု(%)</span><span
+                                        class="en">Total %</span></label>
+                                <input id="totalpercent" type="number" class="form-control total" name="totalpercent" disabled>
+                            </fieldset>
+                        </div>
+                        <div class="mt-2">
+                            <p id="overText" class="float-end text-danger" style="font-size: 0.8rem;"></p>
+                        </div>
+                    </div>
+
+
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -503,8 +710,40 @@
         var investComDetail = "{{ URL::route('detailInvestCom') }}";
     </script>
     <script src="{{ asset('js/customJSFiles/profile/amendFormofInvest.js') }}"></script>
+
     <script>
+        function Percentvalidate() {
+            $('#totalpercent').val();
+            let totalValue = $('#totalpercent').val();
+            let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
+            if (totalValue > 100) {
+                $('#overText').html(Over100);
+                $('#button100').prop('disabled', true);
+            } else {
+                console.log("Lower the 100");
+                $('#overText').html('');
+                $('#button100').prop('disabled', false);
+            }
+        };
+        $('.totalForm').on('input', '.amout', function() {
+            var totalSum = 0;
+            $('.totalForm .amout').each(function() {
+                var inputValue = $(this).val();
+                if ($.isNumeric(inputValue)) {
+                    totalSum += parseFloat(inputValue);
+                }
+            });
+            $('#ckltotal').val(totalSum);
+            $('#ckltotal1').val(totalSum);
+            // let totalValue = $('#ckltotal').val();
+            // let totalValue1 = $('#ckltotal1').val();
+            $('#overText').html('');
+            $('#button100').prop('disabled', false);
+        });
         $(document).ready(function() {
+            const noDataHTML =
+                '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+
             $('.shareHolderType').change(function(e) {
                 e.preventDefault();
                 var select = $(this).val();

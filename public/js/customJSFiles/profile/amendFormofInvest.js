@@ -12,7 +12,8 @@ $(document).ready(function () {
             success: function (response) {
                 //  console.log(response.director)
                 if (response.investComInfo.length !== 0) {
-                    $("#investComTable").html("");
+                    // $("#investComTable").html("");
+                    $(".investComTable").html("");
 
                     $.each(response.investComInfo, function (key, item) {
                         //  console.log(item);
@@ -25,18 +26,27 @@ $(document).ready(function () {
                         // } else if (item.GovernmentName != null) {
                         //     investname = item.GovernmentName;
                         // }
-                        investComTable += ` <td>${item.name||item.CompanyName||item.GovernmentName||'-'}</td>
-                                            <td>${item.type}</td>		
-                                                <td>${item.country?.CountryName || item.nationality?.NationalityName || '-'}</td>
-                                                <td>${item.ratio}</td>
-                                                <td style="width:100px;"><button type="button" class="btn btn-success show_investmentCom ms-1 btn-sm me-2" value="${item.id}" data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button>
-                                                <button class="btn btn-danger delete_investmentCom btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>
-                                                    </tr>`;
-                        $("#investComTable").html(investComTable);
+
+                        //  <td>${item.country?.CountryName || item.nationality?.NationalityName || '-'}</td>
+                        investComTable += ` <td>${item.type}</td>
+                            <td>${item.name||item.CompanyName||item.GovernmentName||'-'}</td>
+                            <td>${item.ultiInvest}</td>;
+                            <td>${item.ulticountry.CountryName}</td>
+                            <td>${item.qty}</td>
+                            <td>${item.rate}</td>
+                            <td>${item.ratio}</td>
+                            <td>${item.total}</td>
+                            <td>${item.currency.type}</td>
+                            <td style="width:100px;"><button type="button" class="btn btn-success show_investmentCom ms-1 btn-sm me-2" value="${item.id}" data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button>
+                            <button class="btn btn-danger delete_investmentCom btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>
+                        </tr>`;
+                        // $("#investComTable").html(investComTable);
+                        $(".investComTable").html(investComTable);
                     });
                 } else {
                     investComTable = noDataHTML;
-                    $("#investComTable").html(investComTable);
+                    // $("#investComTable").html(investComTable);
+                    $(".investComTable").html(investComTable);
                 }
             },
             error: function (response) {
@@ -133,7 +143,6 @@ $(document).ready(function () {
         $(".Country2").val("");
         $(".sharenationality").val("");
         $(".shareHolderType").val('Individual').trigger('change');
-        
     });
     $(document).on("click", ".show_investmentCom", function (e) {
         e.preventDefault();
@@ -158,6 +167,14 @@ $(document).ready(function () {
                     $("#shareRatio").val(response.shareholder.ratio);
                     $("#shareTotal").val(response.shareholder.total);
                     $("#currency").val(response.shareholder.currency_id);
+                    $("#ultiInvest").val(response.shareholder.ultiInvest);
+                    $("#ultiCountry").val(response.shareholder.ultiCountry);
+                    $("#incash").val(response.shareholder.incash);
+                    $("#inkind").val(response.shareholder.inkind);
+                    $("#loan").val(response.shareholder.loan);
+                    $("#ckltotal2").val(response.shareholder.ckltotal);
+                    $("#currency2_id").val(response.shareholder.currency2_id);
+                    $("#totalpercent").val(response.shareholder.totalpercent);
                     var nationName = "";
                     for (var i = 0; i < nationality.length; i++) {
                         if (
@@ -185,8 +202,8 @@ $(document).ready(function () {
                                                                 <span class="en">Organization Type</span>
                                                             </label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${response.shareholder.type}</option>            
-                                                            </select> 
+                                                                <option value="">${response.shareholder.type}</option>
+                                                            </select>
                                                         </fieldset>
                                                 </div>`;
                     if (response.shareholder.name != null) {
@@ -215,7 +232,7 @@ $(document).ready(function () {
                                                         <fieldset class="form-group">
                                                             <label >
                                                                 <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                                                <span class="en">Registration Number</span>    
+                                                                <span class="en">Registration Number</span>
                                                             </label>
                                                             <input type="text" disabled  class="form-control " value="${response.shareholder.CompanyRegistrationNo}">
                                                         </fieldset>
@@ -236,8 +253,8 @@ $(document).ready(function () {
                                                                 <span class="en"> Country</span>
                                                             </label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${countryName}</option>            
-                                                            </select> 
+                                                                <option value="">${countryName}</option>
+                                                            </select>
                                                         </fieldset>
                                                 </div>`;
                     } else if (response.shareholder.GovernmentName != null) {
@@ -260,8 +277,8 @@ $(document).ready(function () {
                                                                 <span class="en">Nationality</span>
                                                             </label>
                                                             <select class="form-control" disabled>
-                                                                <option value="">${nationName}</option>            
-                                                            </select> 
+                                                                <option value="">${nationName}</option>
+                                                            </select>
                                                         </fieldset>
                                                     </div>
                                                     <div class="col-6 form-group">
@@ -278,7 +295,7 @@ $(document).ready(function () {
                                                             <fieldset class="form-group">
                                                                 <label >
                                                                     <span class="mm">နေရပ်လိပ်စာအသေးစိတ် (အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်၊ မြို့၊ နိုင်ငံ)</span>
-                                                                    <span class="en">Detail Address</span>    
+                                                                    <span class="en">Detail Address</span>
                                                                 </label> <b class="text-danger">*</b>
                                                                 <br/>
                                                                 <textarea class="form-control" disabled >${response.shareholder.GovernmentAddress}</textarea>

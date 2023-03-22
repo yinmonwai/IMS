@@ -28,8 +28,20 @@ class ShareTransfer extends Model
         'user_id',
         'check',
         'finish',
-        'user_id'];
-
+        'user_id',
+        'incash',
+        'inkind',
+        'loan',
+        'ckltotal',
+        'currency2_id',
+        'totalpercent',
+        'ultiInvest',
+        'ultiCountry'
+    ];
+    public function ulticountry()
+    {
+        return $this->belongsTo(Country::class, 'ultiCountry', 'id');
+    }
     public function country()
     {
         return $this->belongsTo(Country::class, 'country_id', 'id');

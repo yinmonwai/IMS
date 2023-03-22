@@ -268,55 +268,10 @@
                 <div class="form-group">
                     <div class="row">
                         <div class="col-sm-12">
-                            <table class="table-bordered table text-center">
-                                <thead>
-                                    <tr>
-                                        <th>
-                                            <span class="mm">ရင်းနှီးမြှုပ်နံသူအမျိုးအစား</span>
-                                            <span class="en">Shareholder Type</span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">ရှယ်ယာရှင်အမည်</span>
-                                            <span class="en">Shareholder Name</span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူအမည်</span>
-                                            <span class="en">Ultimate Investor Name</span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူနိုင်ငံ</span>
-                                            <span class="en">Ultmate Investor Country</span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">အရေအတွက်</span>
-                                            <span class="en">Quantity</span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">တစ်စုနှုန်းထား</span>
-                                            <span class="en">Share issued price</span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">ရှယ်ယာအချိုး</span>
-                                            <span class="en">Share Ratio </span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
-                                            <span class="en">Total Amount </span>
-                                        </th>
-                                        <th>
-                                            <span class="mm">ငွေကြေးပုံစံ</span>
-                                            <span class="en">Currency </span>
-                                        </th>
-                                        <th class="{{ $profile->status == 2 ? 'd-none' : '' }}">
-                                            <span class="mm">လုပ်ဆောင်ချက်</span>
-                                            <span class="en">Action</span>
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody class="shareHolderTable">
-
-                                </tbody>
-                            </table>
+                            @include('proposal.shareholder-table',[
+                                'class' => 'shareHolderTable',
+                                'actionOrNot' => 1 // shareHolder table from profile
+                            ])
                         </div>
                     </div>
                 </div>
