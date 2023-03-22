@@ -217,7 +217,15 @@ class HomeController extends Controller
         $addAttaches = Attachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
         return view('finance.approvalForLoanSenback',compact('application_head','attaches','addAttaches'));
     }
-
+    public function investmentCapitalApprove($id){
+        $micInfo = MICInformation::first();
+        $application_head = ApplicationHead::find($id);
+        $investmentCapital = InvestmentCapitalChange::where('applicationHead_id', $application_head->id)->first();
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        return view('amendments.capital.investmentCapitalChangeApprove', compact('micInfo','letter_head','application_head','profile','investmentCapital'));
+    }
     // detail labour approve reply letter
     public function labourApprove($id)
     {
