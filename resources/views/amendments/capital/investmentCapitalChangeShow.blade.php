@@ -27,7 +27,8 @@
 
                 <div class="col-md-2">
                     <p>
-                        ရက်စွဲ : <span id="date1"></span>
+                        <span class="mm">ရက်စွဲ : {{formatDateMM(now())}}</span>
+                        <span class="en">Date : {{formatDateEN(now())}}</span>
                     </p>
                 </div>
 
@@ -42,11 +43,21 @@
 
             <div class="row mt-3">
                 <div class="col-md-2">
-                    <p>အကြောင်းအရာ ။</p>
+                    <p>
+                        <span class="mm">အကြောင်းအရာ ။</span>
+                        <span class="en">Content -</span>
+                    </p>
                 </div>
                 <div class="col-md-10">
                     <span style="line-height:200%;">
-                        <strong>{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }} </strong>
+                        <strong>
+                            <span class="mm">{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }}</span>
+                                @if ($application_head->subject == 'နိုင်ငံခြားမတည်ငွေရင်းပမာဏတိုးမြှင့်ခွင့်ပြုပါရန်တင်ပြလာခြင်းကိစ္စ')
+                                    <span class="en">{{ $application_head->profile->CompanyName }}'s proposal to increase the amount of foreign capital</span>
+                                @else
+                                    <span class="en">{{ $application_head->profile->CompanyName }}'s proposal to reduce the amount of foreign capital</span>
+                                @endif
+                        </strong>
                     </span>
                 </div>
             </div>
@@ -67,7 +78,10 @@
             </div>
             <div class="row">
                 <div class="col-md-12">
-                    <label>ပြင်ဆင်သည့်အကြောင်းအရာ</label>
+                    <label>
+                        <span class="mm">ပြင်ဆင်သည့်အကြောင်းအရာ</span>
+                        <span class="en">Amended Information</span>
+                    </label>
                 </div>
 
             </div>
@@ -76,61 +90,86 @@
                 <table class="table table-bordered table-responsive text-center" id="TableHeader">
                     <thead>
                         <tr>
-                            <th></th>
-                            <th>မူလထည့်ဝင်မှုပမာဏ</th>
-                            @if ($investmentCapital->amend_type == 'increase')
-                                <th>တိုးမြှင့်သည့်ပမာဏ</th>
-                            @else
-                                <th>လျှော့ချသည့်ပမာဏ </th>
-                            @endif
-                            <th>စုစုပေါင်းထည့်ဝင်မှု</th>
+                            <th>
+                                <span class="en">Information</span>
+                                <span class="mm">အကြောင်းအရာ</span>
+                            </th>
+                            <th>
+                                <span class="en">Foreign Capital Amount (In Million)</span>
+                                <span class="mm">နိုင်ငံခြားမတည်ငွေရင်းပမာဏ (သန်း)</span>
+
+                            </th>
+                            <th>
+                                <span class="mm">ပြည်တွင်းမတည်ငွေရင်းပမာဏ (သန်း)</span>
+                                <span class="en">Local Capital Amount (In Million)</span>
+                            </th>
+                            <th>
+                                <span class="en">Exchange Rate</span>
+                                <span class="mm">ငွေလဲလှယ်နှုန်းထား</span>
+                            </th>
+                            <th>
+                                <span class="en">Total Investment Amount (In Million)</span>
+                                <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း)</span>
+
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>USD</td>
-                            <td>{{ $investmentCapitalHistory->ApproveInvestAmountUSD }}</td>
-                            <td>{{ $investmentCapital->investAmountUSD }}</td>
-                            @if ($investmentCapital->amend_type == 'increase')
-                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountUSD + $investmentCapital->investAmountUSD }}
-                                </td>
-                            @else
-                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountUSD - $investmentCapital->investAmountUSD }}
-                                </td>
-                            @endif
+                            <td><span class="mm">မူလထည့်ဝင်မှုပမာဏ</span>
+                                <span class="en">Original contribution amount</span></td>
+                            <td>{{ $investmentCapitalHistory->ApproveInvestAmountUSD . ' USD' }} </td>
+                            <td>{{  $investmentCapitalHistory->ApproveInvestAmountMMK . ' MMK' }} </td>
+                            <td>{{$investmentCapitalHistory->ExchangeRate}}</td>
+                            <td>{{$investmentCapitalHistory->TotalApproveAmount }} {{ $investmentCapitalHistory->currency->type}}</td>
                         </tr>
                         <tr>
-                            <td>MMK</td>
-                            <td>{{ $investmentCapitalHistory->ApproveInvestAmountMMK }}</td>
-                            <td>{{ $investmentCapital->investAmountMMK }}</td>
                             @if ($investmentCapital->amend_type == 'increase')
-                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountMMK + $investmentCapital->investAmountMMK }}
+                                <td>
+                                    <span class="mm">တိုးမြှင့်သည့်ပမာဏ</span>
+                                    <span class="en">Amount of increase</span>
                                 </td>
                             @else
-                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountMMK - $investmentCapital->investAmountMMK }}
+                                <td>
+                                    <span class="mm">လျှော့ချသည့်ပမာဏ</span>
+                                    <span class="en">Amount of decrease</span>
                                 </td>
                             @endif
+                            <td>{{ $investmentCapital->investAmountUSD . ' USD' }}</td>
+                            <td>{{ $investmentCapital->investAmountMMK. ' MMK' }}</td>
+                            <td>{{ $investmentCapital->ExchangeRate }}</td>
+                            <td>{{ $investmentCapital->TotalApproveAmount }} {{ $investmentCapital->currency->type }}</td>
                         </tr>
                         <tr>
-                            <td>Total Amount {{ $investmentCapital->currency_id == 1 ? '(In USD)' : '(In MMK)' }}</td>
-                            <td>{{ $investmentCapitalHistory->TotalApproveAmount }}</td>
-                            <td>{{ $investmentCapital->TotalApproveAmount }}</td>
+                            <td>
+                                <span class="en">Total Amount</span>
+                                <span class="mm">စုစုပေါင်းတန်ဖိုး</span>
+                            </td>
                             @if ($investmentCapital->amend_type == 'increase')
-                                <td>{{ $investmentCapitalHistory->TotalApproveAmount + $investmentCapital->TotalApproveAmount }}
+                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountUSD + $investmentCapital->investAmountUSD. ' USD' }}
                                 </td>
                             @else
-                                <td>{{ $investmentCapitalHistory->TotalApproveAmount - $investmentCapital->TotalApproveAmount }}
+                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountUSD - $investmentCapital->investAmountUSD. ' USD' }}
+                                </td>
+                            @endif
+                            @if ($investmentCapital->amend_type == 'increase')
+                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountMMK + $investmentCapital->investAmountMMK . ' MMK' }}
+                                </td>
+                            @else
+                                <td>{{ $investmentCapitalHistory->ApproveInvestAmountMMK - $investmentCapital->investAmountMMK . ' MMK' }}
+                                </td>
+                            @endif
+                            <td> - </td>
+                            @if ($investmentCapital->amend_type == 'increase')
+                                <td>{{ $investmentCapitalHistory->TotalApproveAmount + $investmentCapital->TotalApproveAmount }} {{ $investmentCapital->currency->type }}
+                                </td>
+                            @else
+                                <td>{{ $investmentCapitalHistory->TotalApproveAmount - $investmentCapital->TotalApproveAmount }} {{ $investmentCapital->currency->type }}
                                 </td>
                             @endif
                         </tr>
                     </tbody>
                 </table>
-                <div class="row mb-3">
-                    <div class="col-md-6">
-                        <span class="mm">ငွေလဲလှယ်နှုန်းထား </span><span class="en">Exchange Rate</span> -
-                        {{ $investmentCapital->ExchangeRate }}
-                    </div>
-                </div>
                 <h6> <b> <span class="mm">ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</span> <span
                             class="en">Investment Amount as approved by MIC </span> </b> </h6>
                 <table class="table table-bordered text-center mt-3 ">
@@ -139,11 +178,11 @@
                             <th rowspan="2" style="width: 20%">
                                 <span class="mm">အမျိုးအစား</span> <span class="en">Categories</span>
                             </th>
-                            <th rowspan="1" colspan="3" style="width: 40%">
+                            <th rowspan="1" colspan="2" style="width: 40%">
                                 <span class="mm">မူလထည့်ဝင်မှုပုံစံ</span> <span class="en">Original Investment
                                     Plan</span>
                             </th>
-                            <th rowspan="1" colspan="3" style="width: 40%">
+                            <th rowspan="1" colspan="2" style="width: 40%">
                                 <span class="mm">တိုးမြှင့်/လျော့ချလိုသည့်ပုံစံ</span> <span class="en">Investment
                                     Plan to be Change</span>
                             </th>
@@ -159,24 +198,12 @@
                                     USD</span>
                             </th>
                             <th colspan="1">
-                                <span class="mm">စုစုပေါင်းပမာဏ
-                                    {{ $investmentCapital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span> <span
-                                    class="en">Total Amount
-                                    {{ $investmentCapital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
-                            </th>
-                            <th colspan="1">
                                 <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount in
                                     Myanmar</span>
                             </th>
                             <th colspan="1">
                                 <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ </span> <span class="en">Total Amount in
                                     Myanmar</span>
-                            </th>
-                            <th colspan="1">
-                                <span class="mm">စုစုပေါင်းပမာဏ
-                                    {{ $investmentCapital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span> <span
-                                    class="en">Total Amount
-                                    {{ $investmentCapital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
                             </th>
                         </tr>
                     </thead>
@@ -186,69 +213,55 @@
                             <td> <span class="mm">ငွေသား </span> <span class="en">Cash and Equivalents</span> </td>
                             <td>{{ $investmentCapitalHistory->cashMMK }}</td>
                             <td>{{ $investmentCapitalHistory->cashUSD }}</td>
-                            <td>{{ $investmentCapitalHistory->cashTotal }}</td>
                             <td>{{ $investmentCapital->cashMMK }}</td>
                             <td>{{ $investmentCapital->cashUSD }}</td>
-                            <td>{{ $investmentCapital->cashTotal }}</td>
                         </tr>
                         <tr>
                             <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span class="en">
                                     Machinery and Equipment</span></td>
                             <td>{{ $investmentCapitalHistory->machineMMK }}</td>
                             <td>{{ $investmentCapitalHistory->machineUSD }}</td>
-                            <td>{{ $investmentCapitalHistory->machineTotal }}</td>
                             <td>{{ $investmentCapital->machineMMK }}</td>
                             <td>{{ $investmentCapital->machineMMK }}</td>
-                            <td>{{ $investmentCapital->machineTotal }}</td>
                         </tr>
                         <tr>
                             <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="en"> Raw Materials</span>
                             </td>
                             <td>{{ $investmentCapitalHistory->rawMMK }}</td>
                             <td>{{ $investmentCapitalHistory->rawUSD }}</td>
-                            <td>{{ $investmentCapitalHistory->rawTotal }}</td>
                             <td>{{ $investmentCapital->rawMMK }}</td>
                             <td>{{ $investmentCapital->rawUSD }}</td>
-                            <td>{{ $investmentCapital->rawTotal }}</td>
                         </tr>
                         <tr>
                             <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span class="en">Construction
                                     Materials</span> </td>
                             <td>{{ $investmentCapitalHistory->constructionMMK }}</td>
                             <td>{{ $investmentCapitalHistory->constructionUSD }}</td>
-                            <td>{{ $investmentCapitalHistory->constructionTotal }}</td>
                             <td>{{ $investmentCapital->constructionMMK }}</td>
                             <td>{{ $investmentCapital->constructionUSD }}</td>
-                            <td>{{ $investmentCapital->constructionTotal }}</td>
                         </tr>
                         <tr>
                             <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="en">Vehicles</span> </td>
                             <td>{{ $investmentCapitalHistory->vehicleMMK }}</td>
                             <td>{{ $investmentCapitalHistory->vehicleUSD }}</td>
-                            <td>{{ $investmentCapitalHistory->vehicleTotal }}</td>
                             <td>{{ $investmentCapital->vehicleMMK }}</td>
                             <td>{{ $investmentCapital->vehicleUSD }}</td>
-                            <td>{{ $investmentCapital->vehicleTotal }}</td>
                         </tr>
                         <tr>
                             <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span> <span
                                     class="en">Land and Building</span></td>
                             <td>{{ $investmentCapitalHistory->buildingMMK }}</td>
                             <td>{{ $investmentCapitalHistory->buildingUSD }}</td>
-                            <td>{{ $investmentCapitalHistory->buildingTotal }}</td>
                             <td>{{ $investmentCapital->buildingMMK }}</td>
                             <td>{{ $investmentCapital->buildingUSD }}</td>
-                            <td>{{ $investmentCapital->buildingTotal }}</td>
                         </tr>
                         <tr>
                             <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
                                     class="en">Furniture and Fixtures</span> </td>
                             <td>{{ $investmentCapitalHistory->furnitureMMK }}</td>
                             <td>{{ $investmentCapitalHistory->furnitureUSD }}</td>
-                            <td>{{ $investmentCapitalHistory->furnitureTotal }}</td>
                             <td>{{ $investmentCapital->furnitureMMK }}</td>
                             <td>{{ $investmentCapital->furnitureUSD }}</td>
-                            <td>{{ $investmentCapital->furnitureTotal }}</td>
                         </tr>
                         <tr>
                             <td> <span class="mm">တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊
@@ -258,19 +271,9 @@
                                     property rights under any laws</span> </td>
                             <td>{{ $investmentCapitalHistory->intellectualUSD }}</td>
                             <td>{{ $investmentCapitalHistory->intellectualMMK }}</td>
-                            <td>{{ $investmentCapitalHistory->intellectualTotal }}</td>
                             <td>{{ $investmentCapital->intellectualMMK }}</td>
                             <td>{{ $investmentCapital->intellectualUSD }}</td>
-                            <td>{{ $investmentCapital->intellectualTotal }}</td>
                         </tr>
-                        @php
-                            $otherCapitalHistoryTotalMMK = 0;
-                            $otherCapitalHistoryTotalUSD = 0;
-                            $otherCapitalHistoryTotal = 0;
-                            $otherCapitalTotalMMK = 0;
-                            $otherCapitalTotalUSD = 0;
-                            $otherCapitalTotal = 0;
-                        @endphp
                         @foreach ($otherCapitalHistory as $otherCapHistory)
                             @foreach ($otherCapital as $otherCap)
                                 @if ($otherCapHistory->other_proposal_capital_id === $otherCap->other_proposal_capital_id)
@@ -278,19 +281,9 @@
                                         <td>{{ $otherCapHistory->other_capital->description }} </td>
                                         <td>{{ $otherCapHistory->otherMMK }}</td>
                                         <td>{{ $otherCapHistory->otherUSD }}</td>
-                                        <td>{{ $otherCapHistory->otherTotal }}</td>
                                         <td>{{ $otherCap->otherMMK }}</td>
                                         <td>{{ $otherCap->otherUSD }}</td>
-                                        <td>{{ $otherCap->otherTotal }}</td>
                                     </tr>
-                                    @php
-                                        $otherCapitalHistoryTotalMMK += $otherCapHistory->otherMMK;
-                                        $otherCapitalHistoryTotalUSD += $otherCapHistory->otherUSD;
-                                        $otherCapitalHistoryTotal += $otherCapHistory->otherTotal;
-                                        $otherCapitalTotalMMK += $otherCap->otherMMK;
-                                        $otherCapitalTotalUSD += $otherCap->otherUSD;
-                                        $otherCapitalTotal += $otherCap->otherTotal;
-                                    @endphp
                                 @endif
                             @endforeach
                         @endforeach
@@ -303,42 +296,31 @@
                                     <td>-</td>
                                     <td>{{ $otherCap->otherMMK }}</td>
                                     <td>{{ $otherCap->otherUSD }}</td>
-                                    <td>{{ $otherCap->otherTotal }}</td>
                                 </tr>
-                                @php
-                                    $otherCapitalTotalMMK += $otherCap->otherMMK;
-                                    $otherCapitalTotalUSD += $otherCap->otherUSD;
-                                    $otherCapitalTotal += $otherCap->otherTotal;
-                                @endphp
                             @endif
                         @endforeach
-                        @php
-                            $totalApproveMMK = $investmentCapitalHistory->cashMMK + $investmentCapitalHistory->machineMMK + $investmentCapitalHistory->rawMMK + $investmentCapitalHistory->constructionMMK + $investmentCapitalHistory->vehicleMMK + $investmentCapitalHistory->buildingMMK + $investmentCapitalHistory->furnitureMMK + $investmentCapitalHistory->intellectualMMK + $otherCapitalHistoryTotalMMK;
-                            $totalApproveUSD = $investmentCapitalHistory->cashUSD + $investmentCapitalHistory->machineUSD + $investmentCapitalHistory->rawUSD + $investmentCapitalHistory->constructionUSD + $investmentCapitalHistory->vehicleUSD + $investmentCapitalHistory->buildingUSD + $investmentCapitalHistory->furnitureUSD + $investmentCapitalHistory->intellectualUSD + $otherCapitalHistoryTotalUSD;
-                            $totalApprove = $investmentCapitalHistory->cashTotal + $investmentCapitalHistory->machineTotal + $investmentCapitalHistory->rawTotal + $investmentCapitalHistory->constructionTotal + $investmentCapitalHistory->vehicleTotal + $investmentCapitalHistory->buildingTotal + $investmentCapitalHistory->furnitureTotal + $investmentCapitalHistory->intellectualTotal + $otherCapitalHistoryTotal;
-                            
-                            $totalMMK = $investmentCapital->cashMMK + $investmentCapital->machineMMK + $investmentCapital->rawMMK + $investmentCapital->constructionMMK + $investmentCapital->vehicleMMK + $investmentCapital->buildingMMK + $investmentCapital->furnitureMMK + $investmentCapital->intellectualMMK + $otherCapitalTotalMMK;
-                            $totalUSD = $investmentCapital->cashUSD + $investmentCapital->machineUSD + $investmentCapital->rawUSD + $investmentCapital->constructionUSD + $investmentCapital->vehicleUSD + $investmentCapital->buildingUSD + $investmentCapital->furnitureUSD + $investmentCapital->intellectualUSD + $otherCapitalTotalUSD;
-                            $total = $investmentCapital->cashTotal + $investmentCapital->machineTotal + $investmentCapital->rawTotal + $investmentCapital->constructionTotal + $investmentCapital->vehicleTotal + $investmentCapital->buildingTotal + $investmentCapital->furnitureTotal + $investmentCapital->intellectualTotal + $otherCapitalTotal;
-                        @endphp
                         <tr>
 
                             <td> <b><span class="mm">စုစုပေါင်း </span> <span class="en">Total</span></b></td>
-                            <td> <b> {{ $totalApproveMMK }}</b></td>
-                            <td> <b> {{ $totalApproveUSD }}</b></td>
-                            <td><b>{{ $totalApprove }}</b></td>
-                            <td> <b> {{ $totalMMK }}</b></td>
-                            <td> <b> {{ $totalUSD }}</b></td>
-                            <td><b>{{ $total }}</b></td>
+                            <td> <b> {{ $investmentCapitalHistory->totalMMK }}</b></td>
+                            <td> <b> {{ $investmentCapitalHistory->totalUSD }}</b></td>
+                            <td> <b> {{ $investmentCapital->totalMMK }}</b></td>
+                            <td> <b> {{ $investmentCapital->totalUSD }}</b></td>
                         </tr>
                     </tbody>
                 </table>
                 <div class="mx-2">
-                    <h4 class="mb-4">Attachments</h4>
+                    <h4 class="mb-4">
+                        <span class="mm">ဖိုင်တွဲများ</span>
+                        <span class="en">Attachments</span>
+                    </h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
                             <div class="col">
-                                <p>{{ $attach->attach_description->name }}</p>
+                                <p>
+                                    <span class="en">{{ $attach->attach_description->name }}</span>
+                                    <span class="mm">{{ $attach->attach_description->nameMM }}</span>
+                                </p>
                             </div>
                             <div class="col">
                                 <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
@@ -352,6 +334,9 @@
                         <a href="{{ route('amendment.payment', $application_head->id) }}"class="btn btn-success">Make A
                             Payment</a>
                     @endif
+                </div>
+                <div class="mb-2">
+                    <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
                 </div>
             </div>
         </div>
