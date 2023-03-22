@@ -133,7 +133,7 @@
                                     <span class="en">Investment Capital Amount Decrease (USD)</span>
                                 </label>
                             </div>
-                        <input type="text" required class="form-control mt-2 inv_cap investmentCapital" name="capitalUSD">
+                        <input type="number" required class="form-control mt-2 inv_cap investmentCapital" name="capitalUSD">
                     </div>
                     <div class="col-md-3">
                             <div class="capitalincrease">
@@ -148,12 +148,12 @@
                                     <span class="en">Investment Capital Amount Decrease (MMK)</span>
                                 </label>
                             </div>
-                        <input type="text" required class="form-control mt-2 inv_cap investmentCapital" name="capitalMMK">
+                        <input type="number" required class="form-control mt-2 inv_cap investmentCapital" name="capitalMMK">
                     </div>
                     <div class="col-md-3">
                         <label class="required" for=""><span class="mm">ငွေလဲလှယ်နှုန်းပမာဏ </span><span
                                 class="en">Exchange Rate</span></label>
-                        <input type="text" class="form-control mt-2 " name="exchangeRate">
+                        <input type="number" class="form-control mt-2 " name="exchangeRate">
                     </div>
                     <div class="col-md-3">
                             <div class="capitalincrease">
@@ -169,7 +169,7 @@
                                 </label>
                             </div>
                         <div class="d-flex mt-2">
-                            <input type="text" required class="form-control inv_cap investmentCapital me-2" name="capitalTotal">
+                            <input type="number" required class="form-control inv_cap investmentCapital me-2" name="capitalTotal">
                             <select disabled class="form-control  capitalCurrency" style="width: 75px;" name="currency">
                                 @foreach ($currencies as $currency)
                                     <option value="{{ $currency->id }}"
