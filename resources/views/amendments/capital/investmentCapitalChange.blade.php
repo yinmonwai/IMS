@@ -170,9 +170,11 @@
                             </div>
                         <div class="d-flex mt-2">
                             <input type="text" required class="form-control inv_cap investmentCapital me-2" name="capitalTotal">
-                            <select class="form-control  capitalCurrency" style="width: 75px;" name="currency">
+                            <select disabled class="form-control  capitalCurrency" style="width: 75px;" name="currency">
                                 @foreach ($currencies as $currency)
-                                    <option value="{{ $currency->id }}">{{ $currency->type }}</option>
+                                    <option value="{{ $currency->id }}"
+                                        {{ $profile->capital->total_currency_id == $currency->id ? 'selected' : '' }}>
+                                        {{ $currency->type }}</option>
                                 @endforeach
                             </select>
                         </div>

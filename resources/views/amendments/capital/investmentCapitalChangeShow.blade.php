@@ -336,7 +336,7 @@
                     @endif
                 </div>
                 <div class="mb-2">
-                    <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
+                    <a href="{{url()->previous()}}" class="btn btn-outline-danger">Back</a>
                 </div>
             </div>
         </div>

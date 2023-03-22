@@ -48,6 +48,6 @@ class InvestmentCapitalChangeHistory extends Model
 
     public function currency()
     {
-        return $this->belongsTo(Currency::class, 'InvestmentType', 'id');
+        return $this->belongsTo(Currency::class);
     }
 }

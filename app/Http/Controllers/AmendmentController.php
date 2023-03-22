@@ -2219,7 +2219,7 @@ class AmendmentController extends Controller
         InvestmentCapitalChange::create([
             'applicationHead_id' => $application_head->id,
             'InvestmentType' => $profile->InvestmentType,
-            'currency_id' => $profile->capital->currency_id,
+            'currency_id' => $profile->capital->total_currency_id,
             'amend_type' => $type,
             'investAmountUSD' => $changeInvestAmtUSD,
             'investAmountMMK' => $changeInvestAmtMMK,
@@ -2258,7 +2258,7 @@ class AmendmentController extends Controller
         InvestmentCapitalChangeHistory::create([
             'applicationHead_id' => $application_head->id,
             'profile_id' => $profile->id,
-            'currency_id' => $profile->capital->currency_id,
+            'currency_id' => $profile->capital->total_currency_id,
             'InvestmentType' => $profile->InvestmentType,
             'ApproveInvestAmountUSD' => $profile->capital->ForeignCapitalAmount,
             'ApproveInvestAmountMMK' => $profile->capital->LocalCapitalAmount,

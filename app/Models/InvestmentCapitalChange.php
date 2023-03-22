@@ -49,6 +49,6 @@ class InvestmentCapitalChange extends Model
         'totalUSD',
     ];
     public function currency(){
-        return $this->belongsTo(Currency::class, 'InvestmentType', 'id');
+        return $this->belongsTo(Currency::class);
     }
 }
