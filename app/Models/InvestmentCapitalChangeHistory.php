@@ -42,4 +42,9 @@ class InvestmentCapitalChangeHistory extends Model
         'furnitureTotal',
         'intellectualTotal',
     ];
+
+    public function currency()
+    {
+        return $this->belongsTo(Currency::class, 'InvestmentType', 'id');
+    }
 }

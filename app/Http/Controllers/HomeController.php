@@ -250,8 +250,8 @@ class HomeController extends Controller
         $otherCapital = OtherInvestmentPlanChange::where('applicationHead_id', $id)->get();
         $otherCapitalHistory = OtherInvestmentPlanChangeHistory::where('applicationHead_id', $id)->get();
         $attaches = AmendAttachment::where('applicationHead_id',$id)->get();
-        $investmentCapital = InvestmentCapitalChange::where('applicationHead_id', $application_head->id)->first();
-        $investmentCapitalHistory = InvestmentCapitalChangeHistory::where('applicationHead_id', $application_head->id)->first();
+        $investmentCapital = InvestmentCapitalChange::where('applicationHead_id', $application_head->id)->with('currency')->first();
+        $investmentCapitalHistory = InvestmentCapitalChangeHistory::where('applicationHead_id', $application_head->id)->with('currency')->first();
         return view('amendments.capital.investmentCapitalChangeShow', compact('application_head','investmentCapital','investmentCapitalHistory','otherCapitalHistory','otherCapital','attaches'));
     }
     public function constructionPeriodRenewSendback($id){

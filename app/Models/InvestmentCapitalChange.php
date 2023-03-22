@@ -46,4 +46,7 @@ class InvestmentCapitalChange extends Model
         'currency_id',
         'ExchangeRate',
     ];
+    public function currency(){
+        return $this->belongsTo(Currency::class, 'InvestmentType', 'id');
+    }
 }
