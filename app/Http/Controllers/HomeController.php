@@ -210,7 +210,11 @@ class HomeController extends Controller
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
         return view('finance.approvalForLoanReplyLetter', compact( 'application_head', 'letter_head', 'micInfo', 'receiver', 'loanApproval'));
     }
-
+    public function investmentCapitalSendback($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches =  $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        return view('amendments.capital.investmentCapitalChangeSendback', compact('application_head', 'attaches'));
+    }
     public function loanApprovalSendback($id){
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
