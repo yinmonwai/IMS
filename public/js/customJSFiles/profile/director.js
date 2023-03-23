@@ -174,7 +174,7 @@ $(document).ready(function () {
         $("#errorDirector").html("");
         $("#director_list").find("input").val("");
         $("#director_list").find("textarea").val("");
-        $("#dirnationality").val("");
+        $("#dirnationality").val("").trigger('change');
         $(".addDirector").html("Save Changes");
         $("#director_id").val("");
     });

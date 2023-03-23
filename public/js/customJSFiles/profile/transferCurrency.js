@@ -7,7 +7,7 @@ $(document).ready(function () {
     $("#transferModal").on("hidden.bs.modal",function(){
         $("#profitTransfererror").html("");
         $("#transferModal").find("input").val("");
-        $("#transferCountry").val("");
+        $("#transferCountry").val("").trigger('change');
         $("#transferCurrency").val("1");
         $('#saveProfitTransfer').html('Save');
     });
