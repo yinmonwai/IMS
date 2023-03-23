@@ -2103,11 +2103,27 @@ class AmendmentController extends Controller
         $currencies = Currency::all();
         $otherCapital = OtherProposalCapital::where('profile_id', $profile->id)->get();
 
+
         return view('amendments.capital.investmentCapitalChange', compact('profile', 'otherCapital', 'currencies'));
     }
 
     public function investmentCapitalStore(Request $request)
     {
+        $total_capital_in_mmk = request('capitalMMK') + request('capitalUSD') * request('exchangeRate');
+        $total_capital_in_usd = request('capitalUSD') + request('capitalMMK')/request('exchangeRate');
+        $total_currency_id = request('currency');
+        $total_invest_amount_mmk = request('totalMMK1') + request('totalUSD1') * request('exchangeRate');
+        $total_invest_amount_usd = request('totalUSD1') + request('totalMMK1') / request('exchangeRate');
+
+        $request->validate([
+            'capitalTotal' => function ($attribute, $value, $fail) use ($total_capital_in_mmk, $total_currency_id, $total_capital_in_usd, $total_invest_amount_mmk, $total_invest_amount_usd){
+                if($total_currency_id=='2' && ($value !== $total_capital_in_mmk || $value != $total_invest_amount_mmk)){
+                    $fail('The '.$attribute.' MMK must be the correct amount.');
+                }else if($total_currency_id=='1' && ($value != $total_capital_in_usd || $value != $total_invest_amount_usd)){
+                    $fail('The '.$attribute.' USD must be the correct amount.');
+                }
+            }
+        ]);
         // dd($request);
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $otherCapital = OtherProposalCapital::where('profile_id', $profile->id)->get();
