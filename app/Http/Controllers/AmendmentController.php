@@ -2117,7 +2117,7 @@ class AmendmentController extends Controller
 
         $request->validate([
             'capitalTotal' => function ($attribute, $value, $fail) use ($total_capital_in_mmk, $total_currency_id, $total_capital_in_usd, $total_invest_amount_mmk, $total_invest_amount_usd){
-                if($total_currency_id=='2' && ($value !== $total_capital_in_mmk || $value != $total_invest_amount_mmk)){
+                if($total_currency_id=='2' && ($value != $total_capital_in_mmk || $value != $total_invest_amount_mmk)){
                     $fail('The '.$attribute.' MMK must be the correct amount.');
                 }else if($total_currency_id=='1' && ($value != $total_capital_in_usd || $value != $total_invest_amount_usd)){
                     $fail('The '.$attribute.' USD must be the correct amount.');

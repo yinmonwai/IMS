@@ -35,11 +35,13 @@ use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
 use App\Models\SubLeaseLandReport;
 use App\Traits\AppHeadTrait;
+use GuzzleHttp\Psr7\Message;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\MessageBag;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -731,7 +733,23 @@ class FinanceController extends Controller
 
      public function investmentPlanChangeStore(Request $request)
      {
-         $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $profile = profile();
+        $capital = $profile->capital;
+        $total_amount_mmk = request('totalMMK');
+        $total_amount_usd = request('totalUSD');
+        $total_amount_mmk1 = request('totalMMK1');
+        $total_amount_usd1 = request('totalUSD1');
+
+        $messages = [];
+        if($total_amount_mmk != $total_amount_mmk1){
+            $messages['total'] = "The Total Amount must be the same amount of proposal total capital amount.";
+        }elseif($total_amount_usd1 != $total_amount_usd){
+            $messages['total'] = 'The Total Amount must be the same amount of proposal total capital amount.';
+        }
+
+        if(count($messages)){
+            return back()->withErrors(new MessageBag($messages))->withInput();
+        }
 
          $capital = ProposalCapital::where('profile_id', $profile->id)->first();
          $otherCapital = OtherProposalCapital::where('profile_id', $profile->id)->get();

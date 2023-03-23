@@ -45,6 +45,15 @@
             <br>
 
             <div class="row mt-3">
+                @error('total')
+                    <div class="error mb-4">
+                        <ul class="alert alert-danger alert-dismissible">
+                            <li>{{ $message }}</li>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </ul>
+
+                    </div>
+                @enderror
                 <div class="col-md-12 table-responsive">
                     <h6> <b> <span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ</span> <span
                                 class="en">Investment Amount as approved by MIC </span> </b> </h6>
@@ -92,10 +101,10 @@
                                             <td>{{ $profile->capital->cashMMK }}</td>
                                             <td>{{ $profile->capital->cashUSD }}</td>
 
-                                            <td><input type="number" class="form-control mmk" min="0" name="cashMMK"
-                                                    value="0"></td>
-                                            <td><input type="number" class="form-control usd" min="0" name="cashUSD"
-                                                    value="0"></td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="cashMMK" value={{old('cashMMK')}}
+                                                    step="0.001"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="cashUSD" value={{old('cashUSD')}}
+                                                    step="0.001"></td>
 
 
                                         </tr>
@@ -105,10 +114,10 @@
                                             <td>{{ $profile->capital->machineMMK }}</td>
                                             <td>{{ $profile->capital->machineUSD }}</td>
 
-                                            <td><input type="number" class="form-control mmk" min="0" name="machineMMK"
-                                                    value="0"></td>
-                                            <td><input type="number" class="form-control usd" min="0" name="machineUSD"
-                                                    value="0"></td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="machineMMK" value={{old('machineMMK')}}
+                                                    step="0.001"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="machineUSD" value={{old('machineUSD')}}
+                                                    step="0.001"></td>
 
                                         </tr>
                                         <tr>
@@ -117,10 +126,10 @@
                                             <td>{{ $profile->capital->rawMMK }}</td>
                                             <td>{{ $profile->capital->rawUSD }}</td>
 
-                                            <td><input type="number" class="form-control mmk" min="0" name="rawMMK"
-                                                    value="0"></td>
-                                            <td><input type="number" class="form-control usd" min="0" name="rawUSD"
-                                                    value="0"></td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="rawMMK" value={{old('rawMMK')}}
+                                                    step="0.001"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="rawUSD" value={{old('rawUSD')}}
+                                                    step="0.001"></td>
 
                                         </tr>
                                         <tr>
@@ -130,9 +139,9 @@
                                             <td>{{ $profile->capital->constructionUSD }}</td>
 
                                             <td><input type="number" class="form-control mmk" min="0"
-                                                    name="constructionMMK" value="0"></td>
+                                                    name="constructionMMK" value={{old('constructionMMK')}} step="0.001"></td>
                                             <td><input type="number" class="form-control usd" min="0"
-                                                    name="constructionUSD" value="0"></td>
+                                                    name="constructionUSD" value={{old('constructionUSD')}} step="0.001"></td>
 
                                         </tr>
                                         <tr>
@@ -141,10 +150,10 @@
                                             <td>{{ $profile->capital->vehicleMMK }}</td>
                                             <td>{{ $profile->capital->vehicleUSD }}</td>
 
-                                            <td><input type="number" class="form-control mmk" min="0" name="vehicleMMK"
-                                                    value="0"></td>
-                                            <td><input type="number" class="form-control usd" min="0" name="vehicleUSD"
-                                                    value="0"></td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="vehicleMMK" value={{old('vehicleMMK')}}
+                                                    step="0.001"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="vehicleUSD" value={{old('vehicleUSD')}}
+                                                    step="0.001"></td>
 
                                         </tr>
                                         <tr>
@@ -152,10 +161,10 @@
                                                     class="en">Land and Building</span></td>
                                             <td>{{ $profile->capital->buildingMMK }}</td>
                                             <td>{{ $profile->capital->buildingUSD }}</td>
-                                            <td><input type="number" class="form-control mmk" min="0" name="buildingMMK"
-                                                    value="0"></td>
-                                            <td><input type="number" class="form-control usd" min="0" name="buildingUSD"
-                                                    value="0"></td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="buildingMMK" value={{old('buildingMMK')}}
+                                                    step="0.001"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="buildingUSD" value={{old('buildingUSD')}}
+                                                    step="0.001"></td>
 
                                         </tr>
                                         <tr>
@@ -163,10 +172,10 @@
                                                     class="en">Furniture and Fixtures</span> </td>
                                             <td>{{ $profile->capital->furnitureMMK }}</td>
                                             <td>{{ $profile->capital->furnitureUSD }}</td>
-                                            <td><input type="number" class="form-control mmk" min="0" name="furnitureMMK"
-                                                    value="0"></td>
-                                            <td><input type="number" class="form-control usd" min="0" name="furnitureUSD"
-                                                    value="0"></td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="furnitureMMK" value={{old('furnitureMMK')}}
+                                                    step="0.001"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="furnitureUSD" value={{old('furnitureUSD')}}
+                                                    step="0.001"></td>
 
                                         </tr>
                                         <tr>
@@ -178,9 +187,9 @@
                                             <td>{{ $profile->capital->intellectualUSD }}</td>
                                             <td>{{ $profile->capital->intellectualMMK }}</td>
                                             <td><input type="number" class="form-control mmk" min="0"
-                                                    name="intellectualMMK" value="0"></td>
+                                                    name="intellectualMMK" value={{old('intellectualMMK')}} step="0.001"></td>
                                             <td><input type="number" class="form-control usd" min="0"
-                                                    name="intellectualUSD" value="0"></td>
+                                                    name="intellectualUSD" value={{old('intellectualUSD')}} step="0.001"></td>
                                         </tr>
                                         @foreach ($otherCapital as $result)
                                             <tr>
@@ -189,9 +198,9 @@
                                                 <td>{{ $result->otherUSD }}</td>
 
                                                 <td><input type="number" class="form-control mmk" min="0"
-                                                        name="otherMMK{{ $result->id }}" value="0"></td>
+                                                        value="{{old('otherMMK' . $result->id)}}" name="otherMMK{{ $result->id }}" step="0.001"></td>
                                                 <td><input type="number" class="form-control usd" min="0"
-                                                        name="otherUSD{{ $result->id }}" value="0"></td>
+                                                        value="{{old('otherUSD' . $result->id)}}" name="otherUSD{{ $result->id }}" step="0.001"></td>
 
                                             </tr>
                                         @endforeach
@@ -264,7 +273,7 @@
                         <label class="required"><span class="mm">ပြောင်းလဲရသည့်အကြောင်းအရင်း </span><span class="en">Amend Reason
                             </span></label>
                         <br />
-                        <textarea class="form-control" name="amendReason" required></textarea>
+                        <textarea class="form-control" name="amendReason" required>{{old('amendReason')}}</textarea>
                     </fieldset>
                 </div>
             </div>
@@ -358,5 +367,6 @@
                 })
                 $('.totalMMK').val(totalMMK);
             }
+
     </script>
 @endsection
