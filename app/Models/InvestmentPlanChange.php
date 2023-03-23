@@ -37,5 +37,7 @@ class InvestmentPlanChange extends Model
         'furnitureTotal',
         'intellectualTotal',
         'currency_id',
+        'totalUSD',
+        'totalMMK',
     ];
 }

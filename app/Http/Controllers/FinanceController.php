@@ -788,6 +788,7 @@ class FinanceController extends Controller
          }
          $this->createAttach($att7, $previousAmendFileSize, 54, $application_head->id);
         //  dd($profile->capital->currency_id);
+
          InvestmentPlanChange::create([
              'applicationHead_id' => $application_head->id,
              'cashMMK' => $request->cashMMK,
@@ -815,7 +816,10 @@ class FinanceController extends Controller
              'furnitureTotal' => $request->furnitureTotal,
              'intellectualTotal' => $request->intellectualTotal,
              'currency_id' => $profile->capital->currency_id,
+             'totalMMK' => $request->totalMMK1,
+             'totalUSD' => $request->totalUSD1,
          ]);
+
          InvestmentPlanChangeHistory::create([
              'applicationHead_id' => $application_head->id,
              'profile_id' => $profile->id,
@@ -843,6 +847,8 @@ class FinanceController extends Controller
              'buildingTotal' => $capital->buildingTotal,
              'furnitureTotal' => $capital->furnitureTotal,
              'intellectualTotal' => $capital->intellectualTotal,
+             'totalMMK' => $request->totalMMK,
+             'totalUSD' => $request->totalUSD,
          ]);
         //  dd($request->otherDescription);
          if ($request->otherDescription) {
