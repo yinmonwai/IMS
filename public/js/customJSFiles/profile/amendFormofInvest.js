@@ -1,6 +1,6 @@
 $(document).ready(function () {
     const noDataHTML =
-        '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+        '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="15">No Data Added</td>';
     fetchInvestorCompanyAmend();
     // console.log(directorGet);
     function fetchInvestorCompanyAmend() {
@@ -28,6 +28,7 @@ $(document).ready(function () {
                         // }
 
                         //  <td>${item.country?.CountryName || item.nationality?.NationalityName || '-'}</td>
+                        // data-bs-target="#shareholderDetail"
                         investComTable += ` <td>${item.type}</td>
                             <td>${item.name||item.CompanyName||item.GovernmentName||'-'}</td>
                             <td>${item.ultiInvest}</td>;
@@ -37,7 +38,7 @@ $(document).ready(function () {
                             <td>${item.ratio}</td>
                             <td>${item.total}</td>
                             <td>${item.currency.type}</td>
-                            <td style="width:100px;"><button type="button" class="btn btn-success show_investmentCom ms-1 btn-sm me-2" value="${item.id}" data-bs-toggle="modal" data-bs-target="#shareholderDetail"><i class="fas fa-clipboard"></i></button>
+                            <td style="width:100px;"><button type="button" class="btn btn-warning edit_investmentCom ms-1 btn-sm me-2" value="${item.id}" data-bs-toggle="modal" data-bs-target="#investment_company"><i class="fas fa-edit"></i></button>
                             <button class="btn btn-danger delete_investmentCom btn-sm" type="button" value="${item.id}" ><i class="far fa-trash-alt"></i></button></td>
                         </tr>`;
                         // $("#investComTable").html(investComTable);
@@ -83,6 +84,7 @@ $(document).ready(function () {
 
     // capital add
     $(document).on("submit", "#addInvestCom", function (e) {
+        $(".add_shareTransfer").attr("disabled", true);
         e.preventDefault();
         let formData = new FormData($("#addInvestCom")[0]);
         $.ajaxSetup({
@@ -126,13 +128,16 @@ $(document).ready(function () {
                     $("#investment_company").find("textarea").val("");
                     $(".currency").val("");
                     $(".Country2").val("");
-                    $(".sharenationality").val("");
+                    $(".shareNationality").val("");
                     $(".shareHolderType").val('Individual').trigger('change');
                 }
             },
             error: function (response) {
                 console.log(response);
             },
+            complete: function(){
+                $(".add_shareTransfer").attr("disabled", null);
+            }
         });
     });
     $("#investment_company").on("hidden.bs.modal", function(){
@@ -140,11 +145,17 @@ $(document).ready(function () {
         $("#investment_company").find("input").val("");
         $("#investment_company").find("textarea").val("");
         $(".currency").val("");
+        $(".currency2").val("");
         $(".Country2").val("");
-        $(".sharenationality").val("");
+        $(".shareNationality").val('').trigger('change');
+        $(".ultiCountry").val('').trigger('change');
         $(".shareHolderType").val('Individual').trigger('change');
+        $('.add_shareTransfer').html('Save Changes');
     });
-    $(document).on("click", ".show_investmentCom", function (e) {
+
+
+    $(document).on("click", ".edit_investmentCom", function (e) {
+        $('.add_shareTransfer').html('Update');
         e.preventDefault();
         var shareholder_id = $(this).val();
         // console.log(shareholder_id);
@@ -154,157 +165,45 @@ $(document).ready(function () {
             data: { sharholderID: shareholder_id },
             dataType: "json",
             success: function (response) {
-                let first_shareHolder = "";
-                let second_shareHolder = "";
-                let third_shareHolder = "";
                 if (response.status == 404) {
                     $("#success_message").html("");
                     $("#success_message").addClass("alert alert-danger");
                     $("#success_message").text(response.message);
                 } else {
-                    $("#shareQty").val(response.shareholder.qty);
-                    $("#shareRate").val(response.shareholder.rate);
-                    $("#shareRatio").val(response.shareholder.ratio);
-                    $("#shareTotal").val(response.shareholder.total);
-                    $("#currency").val(response.shareholder.currency_id);
+                    $('#id').val(shareholder_id);
+                    $(".shareqty").val(response.shareholder.qty);
+                    $(".sharerate").val(response.shareholder.rate);
+                    $(".shareratio").val(response.shareholder.ratio);
+                    $(".sharetotal").val(response.shareholder.total);
+                    $(".currency").val(response.shareholder.currency_id);
                     $("#ultiInvest").val(response.shareholder.ultiInvest);
-                    $("#ultiCountry").val(response.shareholder.ultiCountry);
+                    $("#ultiCountry").val(response.shareholder.ultiCountry).trigger('change');
                     $("#incash").val(response.shareholder.incash);
                     $("#inkind").val(response.shareholder.inkind);
                     $("#loan").val(response.shareholder.loan);
-                    $("#ckltotal2").val(response.shareholder.ckltotal);
+                    $("#ckltotal").val(response.shareholder.ckltotal);
+                    $("#ckltotal1").val(response.shareholder.ckltotal);
                     $("#currency2_id").val(response.shareholder.currency2_id);
                     $("#totalpercent").val(response.shareholder.totalpercent);
-                    var nationName = "";
-                    for (var i = 0; i < nationality.length; i++) {
-                        if (
-                            response.shareholder.nationality_id ==
-                            nationality[i]["id"]
-                        ) {
-                            nationName = nationality[i]["NationalityName"];
-                            break;
-                        }
-                    }
-                    var countryName = "";
-                    for (var i = 0; i < country.length; i++) {
-                        if (
-                            response.shareholder.country_id == country[i]["id"]
-                        ) {
-                            countryName = country[i]["CountryName"];
-                            break;
-                        }
-                    }
 
-                    first_shareHolder += ` <div class="col-6 form-group ">
-                                                        <fieldset class="form-group">
-                                                            <label >
-                                                                <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
-                                                                <span class="en">Organization Type</span>
-                                                            </label>
-                                                            <select class="form-control" disabled>
-                                                                <option value="">${response.shareholder.type}</option>
-                                                            </select>
-                                                        </fieldset>
-                                                </div>`;
-                    if (response.shareholder.name != null) {
-                        first_shareHolder += ` <div class="col-6 form-group" >
-                                                    <fieldset class="form-group">
-                                                        <label >
-                                                            <span class="mm">အမည်</span>
-                                                            <span class="en">Name</span>
-                                                        </label>
-                                                        <input type="text" disabled  class="form-control" value="${response.shareholder.name}">
-                                                    </fieldset>
-                                                </div>`;
-                    } else if (response.shareholder.CompanyName != null) {
-                        first_shareHolder += `    <div class="col-6 form-group " >
-                                                        <fieldset class="form-group">
-                                                            <label >
-                                                                <span class="mm">ကုမ္ပဏီအမည်</span>
-                                                                <span class="en">Company Name</span>
-                                                            </label>
-                                                            <input type="text" disabled  class="form-control " value="${response.shareholder.CompanyName}">
-                                                        </fieldset>
-                                                    </div>
-                                                    `;
+                    if(response.shareholder.name !=null){
+                        $('.shareHolderType').val('Individual').trigger('change');
+                        $('#shareHolderName').val(response.shareholder.name);
+                        $('#shareNationality').val(response.shareholder.nationality_id).trigger('change');
+                        $('#sharePassport').val(response.shareholder.passport);
+                    }else if(response.shareholder.CompanyName !=null){
+                        $('.shareHolderType').val('Company').trigger('change');
+                        $('#country2').val(response.shareholder.country_id).trigger('change');
+                        $('#shareCompanyName').val(response.shareholder.CompanyName);
+                        $('#shareCompanyRegNo').val(response.shareholder.CompanyRegistrationNo);
+                        $('#shareCompanyRegDate').val(response.shareholder.CompanyRegistrationDate);
 
-                        third_shareHolder += `<div class="col-4 form-group " >
-                                                        <fieldset class="form-group">
-                                                            <label >
-                                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                                                <span class="en">Registration Number</span>
-                                                            </label>
-                                                            <input type="text" disabled  class="form-control " value="${response.shareholder.CompanyRegistrationNo}">
-                                                        </fieldset>
-                                                </div>
-                                                <div class="col-4 form-group " >
-                                                        <fieldset class="form-group">
-                                                            <label >
-                                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span>
-                                                                <span class="en">Company Registration Date</span>
-                                                            </label>
-                                                            <input type="text" disabled  class="form-control " value="${response.shareholder.CompanyRegistrationDate}">
-                                                        </fieldset>
-                                                </div>
-                                                <div class="col-4 form-group ">
-                                                        <fieldset class="form-group">
-                                                            <label >
-                                                                <span class="mm"> နိုင်ငံ</span>
-                                                                <span class="en"> Country</span>
-                                                            </label>
-                                                            <select class="form-control" disabled>
-                                                                <option value="">${countryName}</option>
-                                                            </select>
-                                                        </fieldset>
-                                                </div>`;
-                    } else if (response.shareholder.GovernmentName != null) {
-                        first_shareHolder += `<div class="col-6 form-group ">
-                                                            <fieldset class="form-group">
-                                                                <label >
-                                                                    <span class="mm">အစိုးရဌာနအမည်</span>
-                                                                    <span class="en">Government Department/Organization</span>
-                                                                </label>
-                                                                <input type="text" disabled  class="form-control" value="${response.shareholder.GovernmentName}">
-                                                            </fieldset>
-                                                 </div>`;
-                    }
+                    }else{
+                        $('.shareHolderType').val('Government').trigger('change');
+                        $('#shareGovernmentName').val(response.shareholder.GovernmentName);
+                        $('#shareGovAddress').val(response.shareholder.GovernmentAddress);
 
-                    if (response.shareholder.name != null) {
-                        second_shareHolder = `<div class="col-6 form-group ">
-                                                        <fieldset class="form-group">
-                                                            <label >
-                                                                <span class="mm"> နိုင်ငံသား </span>
-                                                                <span class="en">Nationality</span>
-                                                            </label>
-                                                            <select class="form-control" disabled>
-                                                                <option value="">${nationName}</option>
-                                                            </select>
-                                                        </fieldset>
-                                                    </div>
-                                                    <div class="col-6 form-group">
-                                                        <fieldset class="form-group">
-                                                            <label >
-                                                                <span class="mm"> နိုင်ငံကူးလက်မှတ်အမှတ်</span>
-                                                                <span class="en">NRC No./Passport No.</span>
-                                                            </label>
-                                                            <input type="text" disabled  class="form-control" value="${response.shareholder.passport}">
-                                                        </fieldset>
-                                                    </div>`;
-                    } else if (response.shareholder.GovernmentName != null) {
-                        second_shareHolder = ` <div class="col-12 mt-3">
-                                                            <fieldset class="form-group">
-                                                                <label >
-                                                                    <span class="mm">နေရပ်လိပ်စာအသေးစိတ် (အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်၊ မြို့၊ နိုင်ငံ)</span>
-                                                                    <span class="en">Detail Address</span>
-                                                                </label> <b class="text-danger">*</b>
-                                                                <br/>
-                                                                <textarea class="form-control" disabled >${response.shareholder.GovernmentAddress}</textarea>
-                                                            </fieldset>
-                                                        </div>`;
                     }
-                    $(".first_shareHolder").html(first_shareHolder);
-                    $(".second_shareHolder").html(second_shareHolder);
-                    $(".third_shareHolder").html(third_shareHolder);
                 }
             },
             error: function (response) {

@@ -51,7 +51,7 @@
 </table>
 <script>
     $(document).ready(function(){
-        const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+        const noDataHTML = '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="15">No Data Added</td>';
         //show shareholder origin from apply form
         fetchShareholder();
         let show_id = $('#show_id').val();

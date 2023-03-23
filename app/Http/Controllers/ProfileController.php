@@ -1239,7 +1239,6 @@ class ProfileController extends Controller
     public function detailInvestCom(Request $request)
     {
         $shareholder = ShareTransfer::find($request->sharholderID);
-
         return response()->json([
             'shareholder' => $shareholder,
         ]);
@@ -2365,36 +2364,41 @@ class ProfileController extends Controller
                 } else {
                     $country = $request->country2;
                 }
-                $shareholder = new ShareTransfer;
-                $shareholder->type = $request->input('type');
-                $shareholder->country_id = $country;
-                $shareholder->name = $request->input('shareHolderName');
-                $shareholder->nationality_id = $request->input('shareNationality');
-                $shareholder->passport = $request->input('sharePassport');
-                $shareholder->CompanyName = $request->input('shareCompanyName');
-                $shareholder->CompanyRegistrationNo = $request->input('shareCompanyRegNo');
-                $shareholder->CompanyRegistrationDate = $request->input('shareCompanyRegDate');
-                $shareholder->GovernmentName = $request->input('shareGovernmentName');
-                $shareholder->GovernmentAddress = $request->input('shareGovAddress');
-                $shareholder->qty = $request->input('shareQty');
-                $shareholder->rate = $request->input('shareRate');
-                $shareholder->ratio = $request->input('shareRatio');
-                $shareholder->total = $request->input('shareTotal');
-                $shareholder->currency_id = $request->input('currency');
-                $shareholder->incash = $request->input('incash');
-                $shareholder->inkind = $request->input('inkind');
-                $shareholder->loan = $request->input('loan');
-                $shareholder->ckltotal = $request->input('ckltotal1');
-                $shareholder->currency2_id = $request->input('currency2_id');
-                $shareholder->totalpercent = $request->input('totalpercent');
-                $shareholder->ultiInvest = $request->input('ultiInvest');
-                $shareholder->ultiCountry = $request->input('ultiCountry');
-                $shareholder->user_id = Auth::user()->id;
-                $shareholder->save();
+                $shareholder_id = $request->input('id');
+                $shareholder = ShareTransfer::updateOrCreate([
+                    'id' => $shareholder_id,
+                ],[
+                    'type' =>$request->input('type'),
+                    'country_id' => $country,
+                    'name' =>$request->input('shareHolderName'),
+                    'nationality_id' =>$request->input('shareNationality'),
+                    'passport' =>$request->input('sharePassport'),
+                    'CompanyName' =>$request->input('shareCompanyName'),
+                    'CompanyRegistrationNo' =>$request->input('shareCompanyRegNo'),
+                    'CompanyRegistrationDate' =>$request->input('shareCompanyRegDate'),
+                    'GovernmentName' =>$request->input('shareGovernmentName'),
+                    'GovernmentAddress' =>$request->input('shareGovAddress'),
+                    'qty' =>$request->input('shareQty'),
+                    'rate' =>$request->input('shareRate'),
+                    'ratio' =>$request->input('shareRatio'),
+                    'total' =>$request->input('shareTotal'),
+                    'currency_id' =>$request->input('currency'),
+                    'incash' =>$request->input('incash'),
+                    'inkind' =>$request->input('inkind'),
+                    'loan' =>$request->input('loan'),
+                    'ckltotal' =>$request->input('ckltotal1'),
+                    'currency2_id' =>$request->input('currency2_id'),
+                    'totalpercent' =>$request->input('totalpercent'),
+                    'ultiInvest' =>$request->input('ultiInvest'),
+                    'ultiCountry' =>$request->input('ultiCountry'),
+                    'user_id' => Auth::user()->id,
+                ]);
+
+                $message = $shareholder_id ? 'Updated' : 'Successed';
 
                 return response()->json([
                     'status' => 200,
-                    'message' => 'Success',
+                    'message' => $message,
                 ]);
             }
         }
