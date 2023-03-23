@@ -15,6 +15,13 @@ class Position extends Model
         'PositionName', 'PositionNameMM',
     ];
 
+    public function scopeProfile($q)
+    {
+        $p = fn ($q) => $q->where('profile_id', profile()->id);
+        ProposalEmployee::addGlobalScope($p);
+        LabourIncreaseOpening::addGlobalScope($p);
+    }
+
     public function employee()
     {
         return $this->hasMany(ProposalEmployee::class);

@@ -97,6 +97,7 @@ $(document).ready(function () {
             ...map("mm", "local"),
             ...map("for", "foreign"),
         });
+        $(form).find('.select2-hidden-accessible').trigger('change')
         eles.prop("disabled", false);
     }
 

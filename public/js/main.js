@@ -9,5 +9,6 @@ function makeMachineDataTable(id, opts = {}) {
 $(() => {
     $(document).on("reset", (e) => {
         $(e.target).find("[type=hidden]").val("");
+        setTimeout(() => $(e.target).find(".select2-hidden-accessible").trigger('change'))
     });
 });
