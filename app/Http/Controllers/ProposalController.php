@@ -61,28 +61,28 @@ class ProposalController extends Controller
 
         $labourType_id = 2;
         for ($i = 1; $i <= 2; $i++) {
-            ProposalEmployee::updateOrCreate([
-                'labourType_id' => $labourType_id,
+            profile()->proposal_employees()->updateOrCreate([
                 'position_id' => $request->id ?? $request->position,
+                'labourType_id' => $labourType_id,
             ], [
                 'position_id' => $request->position,
                 'user_id' => Auth::user()->id,
-                'profile_id' => Auth::user()->profile->id,
                 'currency_id' => $request->Currency[$i],
                 'quantity' => $request->Qty[$i],
                 'amount' => $request->Amount[$i],
                 'PermittedList' => $request->PermitList[$i],
             ]);
-            LabourIncreaseOpening::updateOrCreate([
-                'labourType_id' => $labourType_id,
+
+            profile()->proposal_labour_inc()->updateOrCreate([
                 'position_id' => $request->id ?? $request->position,
+                'labourType_id' => $labourType_id,
             ], [
                 'position_id' => $request->position,
                 'user_id' => Auth::user()->id,
-                'profile_id' => Auth::user()->profile->id,
                 'quantity' => $request->IncreaseList[$i],
                 'finish' => 'yes',
             ]);
+
             $labourType_id--;
         }
 
@@ -104,11 +104,16 @@ class ProposalController extends Controller
     public function fetchEmployee()
     {
         $positions = Position::has('employee')->with([
+            'employee_local' => fn ($q) => $q->where('profile_id', profile()->id),
+            'employee_foreign' => fn ($q) => $q->where('profile_id', profile()->id),
+            'employee_inc_local' => fn ($q) => $q->where('profile_id', profile()->id),
+            'employee_inc_foreign' => fn ($q) => $q->where('profile_id', profile()->id),
+        ])->get()->filter(fn ($p) => collect([
             'employee_local',
             'employee_foreign',
             'employee_inc_local',
             'employee_inc_foreign',
-        ])->get();
+        ])->every(fn ($k) => $p->$k));
 
         $map = function ($k) {
             $sum = fn ($o, $k, $c) => $o->$k()->sum($c);
@@ -123,7 +128,7 @@ class ProposalController extends Controller
         };
 
         return response()->json([
-            'positions' => $positions,
+            'positions' => [...$positions],
             'local' => $map('local'),
             'foreign' => $map('foreign'),
         ]);
