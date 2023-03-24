@@ -44,8 +44,11 @@
         </div>
         <div class="formborder">
 
-            <p class="text-danger"> *ဝန်ကြီးဌာနနှင့်ဖက်စပ်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
-                မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p>
+            <p class="text-danger">
+                <span class="mm">*ဝန်ကြီးဌာနနှင့်ဖက်စပ်ဆောင်ရွက်နေသည်ဖြစ်ပါက သက်ဆိုင်ရာဝန်ကြီးဌာနမှတစ်ဆင့်
+                    မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။</span>
+                <span class="en">*If it is a joint venture with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.</span>
+            </p>
 
             <form action="{{ route('investor.amendment.store') }}" enctype="multipart/form-data" method="POST">
                 @csrf
@@ -189,7 +192,9 @@
                     </div>
                 </div>
                 <div class="mt-3">
-                    <label for=""><b> ပြောင်းလဲမှုနှင့်ပတ်သက်ပြီး BOD အစည်းအဝေးမှသဘောတူညီမှုရှိပါသလား ?
+                    <label for=""><b>
+                        <span class="en">Is there consensus from the BOD meeting regarding the change?</span>
+                        <span class="mm">ပြောင်းလဲမှုနှင့်ပတ်သက်ပြီး BOD အစည်းအဝေးမှသဘောတူညီမှုရှိပါသလား ?</span>
                         </b></label>
                     <input type="radio" id="bodyes" name="bod" value="1"
                         style="width: 15px; height:15px;" checked>
@@ -203,8 +208,7 @@
                 <div>
 
                     <label style="font-size: 16px;" class="mt-3"> <b><span
-                                class="en">ရင်းနှီးမြှုပ်နှံသူပြောင်းလဲခြင်းကြောင့်အစုရှယ်ယာပြောင်းလဲမှုရှိပါသလား
-                                ?</span><span
+                                class="en">Is there a change to shareholders due to changing investors?</span><span
                                 class="mm">ရင်းနှီးမြှုပ်နှံသူပြောင်းလဲခြင်းကြောင့်အစုရှယ်ယာပြောင်းလဲမှုရှိပါသလား
                                 ?</span></b></label>
                     <input type="radio" id="shareYes" name="shareType" value="1"
@@ -220,12 +224,12 @@
                 <div class="row mt-2" id="shareAtt">
                     <div class="col-md-6">
                         <label for=""><span class="en">Share Transfer Attachment</span><span
-                                class="mm">Share Transfer Attachment</span></label>
+                                class="mm">အစုရှယ်ယာ လွှဲပြောင်းခြင်းစာ</span></label>
                         <input type="file" class="form-control mt-1" name="shareTransfer">
                     </div>
                     <div class="col-md-6">
                         <label for=""><span class="en">MYCO Extract Form</span><span class="mm">MYCO
-                                Extract Form</span></label>
+                            ထုတ်ယူမှုဖောင်</span></label>
                         <input type="file" class="form-control mt-1" name="mycoExtract">
                     </div>
                 </div>
@@ -247,7 +251,10 @@
                         <input type="file" class="form-control mt-1" name="passportAtt" required>
                     </div>
                     <div class="col-md-6 mt-3">
-                        <label class="required" for="">Company Extract </label>
+                        <label class="required" for="">
+                            <span class="en">Company Extract</span>
+                            <span class="mm">ကုမ္ပဏီထုတ်ယူမှုဖောင်</span>
+                        </label>
                         <input type="file" class="form-control mt-1" name="companyExtract" required>
                     </div>
                     <div class="col-md-6 mt-3">

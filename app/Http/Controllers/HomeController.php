@@ -2099,7 +2099,10 @@ class HomeController extends Controller
         $attaches =AmendAttachment::where('applicationHead_id',$id)->get();
         $addAttaches =Attachment::where('applicationHead_id',$id)->get();
 
-        return view('finance.shareTransferShow',compact('shareTransferHistory','application_head','shareTransfer','attaches','addAttaches'));
+        $profile = Profile::where('user_id', Auth::user()->id)->first();
+        $show_id = $id;
+
+        return view('finance.shareTransferShow',compact('shareTransferHistory','application_head','shareTransfer','attaches','addAttaches','show_id','profile'));
     }
     public function shareTransferApprove($id){
         $application_head = ApplicationHead::find($id);
@@ -2220,7 +2223,21 @@ class HomeController extends Controller
         return view('machine.repairShow', compact('machines', 'micLetters', 'item_attaches', 'invoices'));
 
     }
-
+    public function investmentPlanChangeApprove($id){
+        $micInfo = MICInformation::first();
+        $application_head = ApplicationHead::find($id);
+        $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $letter_head = $approveLetter->approve_letter_no->LetterNo;
+        $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
+        return view('finance.changeInvestmentPlanReplyLetter', compact('micInfo','letter_head','application_head','receiver'));
+    }
+    public function investmentPlanChangeSendback($id){
+        $application_head = ApplicationHead::where('id', $id)->first();
+        $capital = InvestmentPlanChange::where('applicationHead_id', $application_head->id)->first();
+        $otherCapital = OtherInvestmentPlanChange::where('applicationHead_id', $application_head->id)->get();
+        $attaches = AmendAttachment::where('applicationHead_id', $application_head->id)->where('status_id', 0)->get();
+        return view('finance.changeInvestmentPlanSendback', compact('application_head','capital','otherCapital','attaches'));
+    }
 
     public function investmentPlanChangeShow($id){
         $application_head = ApplicationHead::where('id', $id)->first();

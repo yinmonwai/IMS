@@ -681,22 +681,30 @@ class FinanceController extends Controller
 
          foreach ($shareHolder as $result) {
              ShareTransferHistory::create([
-                 'type' => $result->type,
-                 'name' => $result->name,
-                 'nationality_id' => $result->nationality_id,
-                 'country_id' => $result->country_id,
-                 'passport' => $result->passport,
-                 'CompanyName' => $result->CompanyName,
-                 'CompanyRegistrationNo' => $result->CompanyRegistrationNo,
-                 'GovernmentName' => $result->GovernmentName,
-                 'GovernmentAddress' => $result->GovernmentAddress,
-                 'qty' => $result->qty,
-                 'rate' => $result->rate,
-                 'ratio' => $result->ratio,
-                 'total' => $result->total,
-                 'currency_id' => $result->currency_id,
-                 'applicationHead_id' => $application_head->id,
-                 'profile_id' => $profile->id,
+                'type' => $result->type,
+                'name' => $result->name,
+                'nationality_id' => $result->nationality_id,
+                'country_id' => $result->country_id,
+                'passport' => $result->passport,
+                'CompanyName' => $result->CompanyName,
+                'CompanyRegistrationNo' => $result->CompanyRegistrationNo,
+                'GovernmentName' => $result->GovernmentName,
+                'GovernmentAddress' => $result->GovernmentAddress,
+                'qty' => $result->qty,
+                'rate' => $result->rate,
+                'ratio' => $result->ratio,
+                'total' => $result->total,
+                'currency_id' => $result->currency_id,
+                'incash' =>$result->incash,
+                'inkind' =>$result->inkind,
+                'loan' =>$result->loan,
+                'ckltotal' =>$result->ckltotal,
+                'currency2_id' =>$result->currency2_id,
+                'totalpercent' =>$result->totalpercent,
+                'ultiInvest' =>$result->ultiInvest,
+                'ultiCountry' =>$result->ultiCountry,
+                'applicationHead_id' => $application_head->id,
+                'profile_id' => $profile->id,
              ]);
          }
 
@@ -780,7 +788,7 @@ class FinanceController extends Controller
          }
          $this->createAttach($att7, $previousAmendFileSize, 54, $application_head->id);
         //  dd($profile->capital->currency_id);
-        
+
          InvestmentPlanChange::create([
              'applicationHead_id' => $application_head->id,
              'cashMMK' => $request->cashMMK,
@@ -808,8 +816,10 @@ class FinanceController extends Controller
              'furnitureTotal' => $request->furnitureTotal,
              'intellectualTotal' => $request->intellectualTotal,
              'currency_id' => $profile->capital->currency_id,
+             'totalMMK' => $request->totalMMK1,
+             'totalUSD' => $request->totalUSD1,
          ]);
-         
+
          InvestmentPlanChangeHistory::create([
              'applicationHead_id' => $application_head->id,
              'profile_id' => $profile->id,
@@ -837,6 +847,8 @@ class FinanceController extends Controller
              'buildingTotal' => $capital->buildingTotal,
              'furnitureTotal' => $capital->furnitureTotal,
              'intellectualTotal' => $capital->intellectualTotal,
+             'totalMMK' => $request->totalMMK,
+             'totalUSD' => $request->totalUSD,
          ]);
         //  dd($request->otherDescription);
          if ($request->otherDescription) {

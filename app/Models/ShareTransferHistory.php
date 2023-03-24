@@ -27,7 +27,18 @@ class ShareTransferHistory extends Model
         'currency_id',
         'applicationHead_id',
         'profile_id',
+        'incash',
+        'inkind',
+        'loan',
+        'ckltotal',
+        'currency2_id',
+        'totalpercent',
+        'ultiInvest',
+        'ultiCountry'
     ];
+    public function ulticountry(){
+        return $this->belongsTo(Country::class,'ultiCountry','id');
+    }
 
     public function country()
     {

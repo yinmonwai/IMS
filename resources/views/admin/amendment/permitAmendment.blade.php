@@ -121,31 +121,6 @@
                             သုံးလပတ်အစီရင်ခံစာကြည့်ရန်</u></a>
                     <x-quarterly-report-modal :quarterly="$quarterly" />
                 </div>
-                {{-- Applicant detail --}}
-                <table class="container table table-bordered text-center">
-                    <tr>
-                        <th>
-                            <span class="mm">ခေါင်းစဥ်</span>
-                            <span class="en">Title</span>
-                        </th>
-                        <th>
-                            <span class="mm">မူလ</span>
-                            <span class="en">Original</span>
-                        </th>
-                        <th>
-                            <span class="mm">ယခု ပြင်ဆင်ချက်</span>
-                            <span class="en">Amendment</span>
-                        </th>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="mm">ကုမ္ပဏီအမည်</span>
-                            <span class="en">Company Name</span>
-                        </td>
-                        <td>{{ $companyAmendHistory->CompanyName }}</td>
-                        <td>{{ $companyAmend->CompanyName }}</td>
-                    </tr>
-                </table>
                 {{-- amendment change table --}}
 
                 <div class="row mt-3">
@@ -1297,7 +1272,7 @@
 
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
-                        <h5>Attachments</h5>
+                        <h5>ဖိုင်တွဲများ</h5>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
                                 <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />

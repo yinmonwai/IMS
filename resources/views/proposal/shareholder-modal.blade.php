@@ -52,7 +52,7 @@
                         <fieldset class="form-group">
                             <label class="required"><span class="mm"> နိုင်ငံသား </span><span class="en">
                                     Nationality</span></label>
-                            <select class="form-control shareNationality" name="shareNationality">
+                            <select class="form-control shareNationality" id="shareNationality" name="shareNationality">
                                 <option value="">Select</option>
                                 @foreach ($nationality as $result)
                                     <option value="{{ $result->id }}">{{ $result->NationalityName }}</option>
@@ -123,14 +123,14 @@
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">အရေအတွက်</span><span class="en">Number of
                                     Share</span></label>
-                            <input class="form-control shareQty mt-2" type="number" name="shareQty">
+                            <input class="form-control shareQty mt-2" type="number" name="shareQty" required>
                         </fieldset>
                     </div>
                     <div class="col-6">
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">ရှယ်ယာအချိုး</span><span class="en">Share Ratio
                                 </span></label>
-                            <input class="form-control shareRatio mt-2" type="number" name="shareRatio">
+                            <input class="form-control shareRatio mt-2" type="number" name="shareRatio" required>
                         </fieldset>
                     </div>
                 </div>
@@ -139,21 +139,21 @@
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">တစ်စုနှုန်းထား</span><span class="en">Share issued
                                     price</span></label>
-                            <input class="form-control shareRate mt-2" type="number" name="shareRate">
+                            <input class="form-control shareRate mt-2" type="number" name="shareRate" required>
                         </fieldset>
                     </div>
                     <div class="col-4">
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total
                                     Amount</span></label>
-                            <input class="form-control shareTotal mt-2" type="number" name="shareTotal">
+                            <input class="form-control shareTotal mt-2" type="number" name="shareTotal" required>
                         </fieldset>
                     </div>
                     <div class="col-4">
                         <fieldset class="form-group">
                             <label class="required"><span class="mm">ငွေကြေးပုံစံ</span><span class="en">Currency
                                 </span></label>
-                            <select id="currency1" class="form-control currency mt-2" name="currency">
+                            <select id="currency1" class="form-control currency mt-2" name="currency" required>
                                 <option value="">Select</option>
                                 @foreach ($currencies as $result)
                                     <option value="{{ $result->id }}">{{ $result->type }}</option>
@@ -264,7 +264,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 <button id="button100" type="button" class="btn btn-primary add_shareHolder">Save
-                    changes</button>
+                    Changes</button>
             </div>
         </div>
     </div>

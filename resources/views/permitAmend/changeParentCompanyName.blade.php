@@ -342,7 +342,10 @@
                     <input type="file" class="form-control mt-1" name="bod" required>
                 </div>
                 <div class="col-md-6 mt-3">
-                    <label class="required" for="">Company Extract </label>
+                    <label class="required" for="">
+                        <span class="en">Company Extract</span>
+                        <span class="mm">ကုမ္ပဏီထုတ်နုတ်ချက်</span>
+                    </label>
                     <input type="file" class="form-control mt-1" name="companyExtract" required>
                 </div>
                 <div class="col-md-6 mt-3">

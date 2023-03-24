@@ -89,8 +89,10 @@
                     <div class="col-md-10">
                         <span style="line-height:200%;">
                             <strong>
-                                {{ $application_head->profile->CompanyName }} မှ
-                                    {{ $application_head->subject }}
+                                <span class="en">{{ $application_head->profile->CompanyName }}'s amendment of Investor details and Address </span>
+                                <span class="mm"><span class="mm">{{ $application_head->profile->CompanyName }} မှ
+                                    {{ $application_head->subject }}</span></span>
+                                <span class="en">{{ $application_head->profile->CompanyName }}'s amendment of principle organization's name, address and other details</span>
                             </strong>
                         </span>
                     </div>
@@ -303,12 +305,12 @@
                             </label>
                             @foreach ($attaches as $attach)
                                 <div class="row mb-2 border-bottom p-2">
-                                    <div class="col">
+                                    <div class="col mb-2">
                                         <label>
                                             <span class="mm">{{ $attach->attach_description->nameMM }}</span>
                                             <span class="en">{{ $attach->attach_description->name }}</span>
                                         </label>
-                                        <div class="row">
+                                        <div class="row mt-2">
                                             <div class="col-md-6">
                                                 <input type="file" class="form-control" required
                                                     name="attach{{ $attach->id }}" accept=".pdf">

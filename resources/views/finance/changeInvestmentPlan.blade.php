@@ -45,190 +45,217 @@
             <br>
 
             <div class="row mt-3">
-                <div class="col-md-12">
+                <div class="col-md-12 table-responsive">
                     <h6> <b> <span class="mm">ခွင့်ပြုမိန့်ပါရင်းနှီးမြှုပ်နှံမှုပမာဏ</span> <span
                                 class="en">Investment Amount as approved by MIC </span> </b> </h6>
-                    <table class="table table-bordered text-center mt-3">
-                        <thead>
-                            <tr>
-                                <th rowspan="2" style="width: 20%">
-                                    <span class="mm">အမျိုးအစား</span> <span class="en">Categories</span>
-                                </th>
-                                <th rowspan="1" colspan="3" style="width: 30%">
-                                    <span class="mm">မူလထည့်ဝင်မှုပုံစံ</span> <span class="en">Original Investment
-                                        Plan</span>
-                                </th>
-                                <th rowspan="1" colspan="3" style="width: 50%">
-                                    <span class="mm">ပြင်ဆင်မည့်ထည့်ဝင်မှုပုံစံ</span> <span class="en">Investment
-                                        Plan to be Change</span>
-                                </th>
-                            </tr>
-                            <tr>
-                                <th colspan="1">
-                                    <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount in MMK
-                                    </span>
-                                </th>
-                                <th colspan="1">
-                                    <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ</span> <span class="en">Total Amount in
-                                        USD</span>
-                                </th>
-                                <th colspan="1">
-                                    <span class="mm">စုစုပေါင်းပမာဏ
-                                        {{ $profile->capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span>
-                                    <span class="en">Total Amount
-                                        {{ $profile->capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
-                                </th>
-                                <th colspan="1">
-                                    <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount in
-                                        Myanmar</span>
-                                </th>
-                                <th colspan="1">
-                                    <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ </span> <span class="en">Total Amount in
-                                        Myanmar</span>
-                                </th>
-                                <th colspan="1">
-                                    <span class="mm">စုစုပေါင်းပမာဏ
-                                        {{ $profile->capital->currency_id == 1 ? '(ဒေါ်လာ)' : '(မြန်မာကျပ်)' }} </span>
-                                    <span class="en">Total Amount
-                                        {{ $profile->capital->currency_id == 1 ? '(In USD)' : '(In MMK)' }} </span>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody id="otherCapital">
-                            <tr>
-                                <td> <span class="mm">ငွေသား </span> <span class="en">Cash and Equivalents</span>
-                                </td>
-                                <td>{{ $profile->capital->cashMMK }}</td>
-                                <td>{{ $profile->capital->cashUSD }}</td>
-                                <td>{{ $profile->capital->cashTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="cashMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="cashUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="cashTotal"
-                                        value="0"></td>
+                                <table class="table table-bordered text-center mt-3">
+                                    <thead>
+                                        <tr>
+                                            <th rowspan="2" style="width: 20%">
+                                                <span class="mm">အမျိုးအစား</span> <span class="en">Categories</span>
+                                            </th>
+                                            <th rowspan="1" colspan="2" style="width: 30%">
+                                                <span class="mm">မူလထည့်ဝင်မှုပုံစံ</span> <span class="en">Original
+                                                    Investment Plan</span>
+                                            </th>
+                                            <th rowspan="1" colspan="2" style="width: 30%">
+                                                <span class="mm">ပြင်ဆင်မည့်ထည့်ဝင်မှုပုံစံ</span> <span
+                                                    class="en">IInvestment Plan to be Change</span>
+                                            </th>
+                                            {{-- <th rowspan="2" style="width: 20%">
+                                        <span class="mm">စုစုပေါင်းပမာဏ {{$profile->capital->currency_id == 1 ? '(ဒေါ်လာ)': '(မြန်မာကျပ်)'}} </span> <span class="en">Total Amount {{$profile->capital->currency_id == 1 ? '(In USD)': '(In MMK)'}} </span>
+                                    </th>									 --}}
+                                        </tr>
+                                        <tr>
+                                            <th colspan="1">
+                                                <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount
+                                                    in MMK </span>
+                                            </th>
+                                            <th colspan="1">
+                                                <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ</span> <span class="en">Total Amount
+                                                    in USD</span>
+                                            </th>
+                                            <th colspan="1">
+                                                <span class="mm">မြန်မာကျပ်ငွေပမာဏ </span> <span class="en">Total Amount
+                                                    in Myanmar</span>
+                                            </th>
+                                            <th colspan="1">
+                                                <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ </span> <span class="en">Total Amount
+                                                    in Myanmar</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="otherCapital">
+                                        <tr>
+                                            <td> <span class="mm">ငွေသား </span> <span class="en">Cash and
+                                                    Equivalents</span> </td>
+                                            <td>{{ $profile->capital->cashMMK }}</td>
+                                            <td>{{ $profile->capital->cashUSD }}</td>
 
-                            </tr>
-                            <tr>
-                                <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span class="en">
-                                        Machinery and Equipment</span></td>
-                                <td>{{ $profile->capital->machineMMK }}</td>
-                                <td>{{ $profile->capital->machineUSD }}</td>
-                                <td>{{ $profile->capital->machineTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="machineMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="machineUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="machineTotal"
-                                        value="0"></td>
-                            </tr>
-                            <tr>
-                                <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="en"> Raw
-                                        Materials</span></td>
-                                <td>{{ $profile->capital->rawMMK }}</td>
-                                <td>{{ $profile->capital->rawUSD }}</td>
-                                <td>{{ $profile->capital->rawTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="rawMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="rawUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="rawTotal"
-                                        value="0"></td>
-                            </tr>
-                            <tr>
-                                <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
-                                        class="en">Construction Materials</span> </td>
-                                <td>{{ $profile->capital->constructionMMK }}</td>
-                                <td>{{ $profile->capital->constructionUSD }}</td>
-                                <td>{{ $profile->capital->constructionTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="constructionMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="constructionUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="constructionTotal"
-                                        value="0"></td>
-                            </tr>
-                            <tr>
-                                <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="en">Vehicles</span> </td>
-                                <td>{{ $profile->capital->vehicleMMK }}</td>
-                                <td>{{ $profile->capital->vehicleUSD }}</td>
-                                <td>{{ $profile->capital->vehicleTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="vehicleMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="vehicleUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="vehicleTotal"
-                                        value="0"></td>
-                            </tr>
-                            <tr>
-                                <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span> <span
-                                        class="en">Land and Building</span></td>
-                                <td>{{ $profile->capital->buildingMMK }}</td>
-                                <td>{{ $profile->capital->buildingUSD }}</td>
-                                <td>{{ $profile->capital->buildingTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="buildingMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="buildingUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="buildingTotal"
-                                        value="0"></td>
-                            </tr>
-                            <tr>
-                                <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
-                                        class="en">Furniture and Fixtures</span> </td>
-                                <td>{{ $profile->capital->furnitureMMK }}</td>
-                                <td>{{ $profile->capital->furnitureUSD }}</td>
-                                <td>{{ $profile->capital->furnitureTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="furnitureMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="furnitureUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="furnitureTotal"
-                                        value="0"></td>
-                            </tr>
-                            <tr>
-                                <td> <span class="mm">တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊
-                                        မူပိုင်ခွင့်
-                                        စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
-                                        (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
-                                        class="en">Itellectual property rights under any laws</span> </td>
-                                <td>{{ $profile->capital->intellectualUSD }}</td>
-                                <td>{{ $profile->capital->intellectualMMK }}</td>
-                                <td>{{ $profile->capital->intellectualTotal }}</td>
-                                <td><input type="number" class="form-control " min="0" name="intellectualMMK"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="intellectualUSD"
-                                        value="0"></td>
-                                <td><input type="number" class="form-control " min="0" name="intellectualTotal"
-                                        value="0"></td>
-                            </tr>
-                            @foreach ($otherCapital as $result)
-                                <tr>
-                                    <td>{{ $result->description }} </td>
-                                    <td>{{ $result->otherMMK }}</td>
-                                    <td>{{ $result->otherUSD }}</td>
-                                    <td>{{ $result->otherTotal }}</td>
-                                    <td><input type="number" class="form-control " min="0"
-                                            name="otherMMK{{ $result->id }}" value="0"></td>
-                                    <td><input type="number" class="form-control " min="0"
-                                            name="otherUSD{{ $result->id }}" value="0"></td>
-                                    <td><input type="number" class="form-control " min="0"
-                                            name="otherTotal{{ $result->id }}" value="0"></td>
-                                </tr>
-                            @endforeach
-                            <tr>
-                                <td colspan="4">
-                                    <span class="mm">အခြား</span> <span class="en">Other items</span>
-                                    <button type="button" class="btn btn-sm btn-success ms-3 "
-                                        onclick="addCapitalOther()"><i class="fa fa-plus-circle"></i> <span
-                                            class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></button>
-                                </td>
-                                <td colspan="3">
+                                            <td><input type="number" class="form-control mmk" min="0" name="cashMMK"
+                                                    value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="cashUSD"
+                                                    value="0"></td>
 
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">စက်ပစ္စည်းများ နှင့် စက်ကိရိယာများ</span> <span
+                                                    class="en"> Machinery and Equipment</span></td>
+                                            <td>{{ $profile->capital->machineMMK }}</td>
+                                            <td>{{ $profile->capital->machineUSD }}</td>
+
+                                            <td><input type="number" class="form-control mmk" min="0" name="machineMMK"
+                                                    value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="machineUSD"
+                                                    value="0"></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">ကုန်ကြမ်းပစ္စည်းများ</span> <span class="en"> Raw
+                                                    Materials</span></td>
+                                            <td>{{ $profile->capital->rawMMK }}</td>
+                                            <td>{{ $profile->capital->rawUSD }}</td>
+
+                                            <td><input type="number" class="form-control mmk" min="0" name="rawMMK"
+                                                    value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="rawUSD"
+                                                    value="0"></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">ဆောက်လုပ်ရေးသုံးပစ္စည်းများ</span> <span
+                                                    class="en">Construction Materials</span> </td>
+                                            <td>{{ $profile->capital->constructionMMK }}</td>
+                                            <td>{{ $profile->capital->constructionUSD }}</td>
+
+                                            <td><input type="number" class="form-control mmk" min="0"
+                                                    name="constructionMMK" value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0"
+                                                    name="constructionUSD" value="0"></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">စက်တပ်ယာဉ်များ</span> <span class="en">Vehicles</span>
+                                            </td>
+                                            <td>{{ $profile->capital->vehicleMMK }}</td>
+                                            <td>{{ $profile->capital->vehicleUSD }}</td>
+
+                                            <td><input type="number" class="form-control mmk" min="0" name="vehicleMMK"
+                                                    value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="vehicleUSD"
+                                                    value="0"></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">မြေ/ အဆောက်အဦးငှားရမ်းခ သို့မဟုတ် တန်ဖိုး</span> <span
+                                                    class="en">Land and Building</span></td>
+                                            <td>{{ $profile->capital->buildingMMK }}</td>
+                                            <td>{{ $profile->capital->buildingUSD }}</td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="buildingMMK"
+                                                    value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="buildingUSD"
+                                                    value="0"></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">ပရိဘောဂနှင့် လုပ်ငန်းသုံးပစ္စည်းများ</span> <span
+                                                    class="en">Furniture and Fixtures</span> </td>
+                                            <td>{{ $profile->capital->furnitureMMK }}</td>
+                                            <td>{{ $profile->capital->furnitureUSD }}</td>
+                                            <td><input type="number" class="form-control mmk" min="0" name="furnitureMMK"
+                                                    value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0" name="furnitureUSD"
+                                                    value="0"></td>
+
+                                        </tr>
+                                        <tr>
+                                            <td> <span class="mm">တီထွင်မှု ပိုင်ဆိုင်ခွင့် ၊ စက်မှုဒီဇိုင်း၊ ကုန်အမှတ်တံဆိပ်၊
+                                                    မူပိုင်ခွင့်
+                                                    စသည်တို့အပါအဝင်ဥပဒေများအရအသိဉာဏ်ဆိုင်ရာပစ္စည်းများကိုတန်ဖိုးဖြတ်နိုင်သောအခွင့်အရေးများ
+                                                    (intellectual property rights) ၏ တန်ဖိုးပမာဏ</span> <span
+                                                    class="en">Itellectual property rights under any laws</span> </td>
+                                            <td>{{ $profile->capital->intellectualUSD }}</td>
+                                            <td>{{ $profile->capital->intellectualMMK }}</td>
+                                            <td><input type="number" class="form-control mmk" min="0"
+                                                    name="intellectualMMK" value="0"></td>
+                                            <td><input type="number" class="form-control usd" min="0"
+                                                    name="intellectualUSD" value="0"></td>
+                                        </tr>
+                                        @foreach ($otherCapital as $result)
+                                            <tr>
+                                                <td>{{ $result->description }} </td>
+                                                <td>{{ $result->otherMMK }}</td>
+                                                <td>{{ $result->otherUSD }}</td>
+
+                                                <td><input type="number" class="form-control mmk" min="0"
+                                                        name="otherMMK{{ $result->id }}" value="0"></td>
+                                                <td><input type="number" class="form-control usd" min="0"
+                                                        name="otherUSD{{ $result->id }}" value="0"></td>
+
+                                            </tr>
+                                        @endforeach
+                                        <tr>
+                                            <td>
+                                                <span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total Value</span>
+                                            </td>
+                                            @php
+                                                $othercapital = $otherCapital->sum('otherMMK');
+                                                $othercapital1 = $otherCapital->sum('otherUSD');
+
+                                                $cash = $profile->capital->cashMMK;
+                                                $machine = $profile->capital->machineMMK;
+                                                $raw = $profile->capital->rawMMK;
+                                                $construction = $profile->capital->constructionMMK;
+                                                $vehicle = $profile->capital->vehicleMMK;
+                                                $building = $profile->capital->buildingMMK;
+                                                $furniture = $profile->capital->furnitureMMK;
+                                                $intellectual = $profile->capital->intellectualMMK;
+
+                                                $cash1 = $profile->capital->cashUSD;
+                                                $machine1 = $profile->capital->machineUSD;
+                                                $raw1 = $profile->capital->rawUSD;
+                                                $construction1 = $profile->capital->constructionUSD;
+                                                $vehicle1 = $profile->capital->vehicleUSD;
+                                                $building1 = $profile->capital->buildingUSD;
+                                                $furniture1 = $profile->capital->furnitureUSD;
+                                                $intellectual1 = $profile->capital->intellectualUSD;
+
+                                                $totalMMK = 0;
+                                                $totalUSD = 0;
+                                                $totalUSD += $cash1 + $machine1 + $raw1 + $construction1 + $vehicle1 + $building1 + $furniture1 + $intellectual1 + $othercapital1;
+                                                $totalMMK += $cash + $machine + $raw + $construction + $vehicle + $building + $furniture + $intellectual + $othercapital;
+                                            @endphp
+                                            <td>
+                                                <input step="0.001" type="number" min="0" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
+                                                class="form-control text-center" name="totalMMK" value="{{$totalMMK}}" readonly>
+                                            </td>
+                                            <td>
+                                                <input step="0.001" type="number" min="0" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
+                                                class="form-control text-center" name="totalUSD" value="{{$totalUSD}}" readonly>
+                                            </td>
+                                            <td>
+                                                <input step="0.001" type="number" min="0" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
+                                                class="form-control totalMMK" name="totalMMK1" readonly>
+                                            </td>
+                                            <td>
+                                                <input step="0.001" type="number" min="0" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
+                                                class="form-control totalUSD" name="totalUSD1" readonly>
+                                            </td>
+                                        </tr>
+                                        {{-- <tr>
+                                            <td colspan="4">
+                                                <span class="mm">အခြား</span> <span class="en">Other items</span>
+                                                <button type="button" class="btn btn-sm btn-success ms-3 "
+                                                    onclick="addCapitalOther()"><i class="fa fa-plus-circle"></i> <span
+                                                        class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span></button>
+                                            </td>
+                                            <td colspan="3">
+
+                                            </td>
+                                        </tr> --}}
+                                    </tbody>
+                                </table>
                 </div>
             </div>
             <div class="row mt-2">
@@ -306,5 +333,30 @@
         function deleteDyanmicAttach2(id) {
             otherCapital.removeChild(document.getElementById(id));
         }
+        $(document).on('input', '.mmk', calcTotalMMK)
+            $(document).on('input', '.usd', calcTotalUSD)
+            calcTotalMMK()
+            calcTotalUSD()
+            function calcTotalUSD() {
+                var totalUSD = 0;
+                $('.usd').each(function() {
+                    var value = $(this).val();
+                    if ($.isNumeric(value)) {
+                        totalUSD += parseFloat(value);
+                    }
+                })
+                $('.totalUSD').val(totalUSD);
+            }
+
+            function calcTotalMMK() {
+                var totalMMK = 0;
+                $('.mmk').each(function() {
+                    var value = $(this).val();
+                    if ($.isNumeric(value)) {
+                        totalMMK += parseFloat(value);
+                    }
+                })
+                $('.totalMMK').val(totalMMK);
+            }
     </script>
 @endsection

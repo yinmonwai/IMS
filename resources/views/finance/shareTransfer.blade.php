@@ -51,36 +51,12 @@
 
                     <span class="mm">ရှယ်ယာရှင်များ</span><span class="en"> Shareholders</span>
                     <br>
-                    <table class="table table-bordered text-center mt-2">
-                        <thead>
-                            <tr>
-                                <th><span class="mm">အမည်</span> <span class="en"> Name</span></th>
-                                <th><span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span> <span
-                                        class="en">Shareholder Type</span></th>
-                                <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ/နိုင်ငံသား</span> <span
-                                        class="en">Incorporated Country</span></th>
-                                <th><span class="mm">ရင်နှီးမြှုပ်နှံသည့်အချိုး</span> <span class="en">Investment
-                                        Ratio</span></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($shareHolder as $result)
-                                <tr>
-                                    @if ($result->name != null)
-                                        <td>{{ $result->name }}</td>
-                                    @elseif($result->CompanyName != null)
-                                        <td>{{ $result->CompanyName }}</td>
-                                    @elseif($result->GovernmentName != null)
-                                        <td>{{ $result->GovernmentName }}</td>
-                                    @endif
-                                    <td>{{ $result->type }}</td>
-                                    <td>{{ $result->nationality?->NationalityName }}{{$result->country?->CountryName}}</td>
-                                    <td>{{ $result->ratio }}</td>
-                                </tr>
-                            @endforeach
-
-                        </tbody>
-                    </table>
+                    {{-- not use --}}
+                    {{-- @include('finance.shareTransfer-table-old') --}}
+                    @include('proposal.shareholder-table',[
+                        'class'=>'shareHolderTable1', // shareHolder data for proposal from form
+                        'actionOrNot'=> 0, // hide action column
+                    ])
                 </div>
             </div>
             <h6 class="mt-2">
@@ -102,26 +78,12 @@
                     <div class="form-group">
                         <div class="row">
                             <div class="col-sm-12">
-                                <table class="table table-bordered text-center">
-                                    <thead>
-                                        <tr>
-                                            <th><span class="mm">အမည်</span> <span class="en"> Name</span></th>
-                                            <th><span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span> <span
-                                                    class="en">Shareholder Type</span></th>
-                                            <th><span class="mm">ဖွဲ့စည်းတည်ထောင်သည့်နိုင်ငံ/နိုင်ငံသား </span> <span
-                                                    class="en">Incorporated Country</span></th>
-                                            <th><span class="mm">ရင်းနှီးမြှုပ်နှံသည့်အချိုး</span> <span
-                                                    class="en">Investment Ratio</span></th>
-                                            <th width="10%" class="sorting sorting_asc" tabindex="0"
-                                                aria-controls="DirectorTbl" rowspan="1" colspan="1"
-                                                aria-sort="ascending" style="width: 48px;">
-                                                <span class="mm">လုပ်ဆောင်ချက်</span> <span class="en">Action</span>
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="investComTable">
-                                    </tbody>
-                                </table>
+                                {{-- not use --}}
+                                {{-- @include('finance.shareTransfer-table-old') --}}
+                                @include('proposal.shareholder-table',[
+                                    'class' => 'investComTable', //shareholder data for amend
+                                    'actionOrNot' => 1 //show action column
+                                ])
                             </div>
                         </div>
                     </div>
@@ -256,241 +218,11 @@
         </form>
     </div>
 
-    {{-- share holder information --}}
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="investment_company" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content ">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel"><span class="mm"> အစုရှယ်ယာရှင် ၏
-                            အချက်အလက်များ</span><span class="en"> Shareholder Information</span></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form id="addInvestCom" method="POST">
-                    @csrf
-                    <div class="modal-body ">
-                        <div id="errorInvest">
-                        </div>
-                        <div class="row">
-                            <div class="col form-group">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm"> အဖွဲ့အစည်း အမျိုးအစား </span><span class="en">
-                                            Organization Type </span></label>
-                                    <select class="form-control shareHolderType" name="type">
-                                        <option value="Individual">Individual</option>
-                                        <option value="Company">Company</option>
-                                        <option value="Government">Government</option>
-                                    </select>
+    @include('finance.shareTransfer-modal')
 
-                                </fieldset>
-                            </div>
-                            <div class="col form-group" id="individualName">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">အမည် </span><span class="en">Name </span></label>
-                                    <input type="text" class="form-control shareHolderName" name="shareHolderName">
-                                </fieldset>
-                            </div>
+    {{-- shareholder information show old // not use  --}}
+    {{-- @include('finance.shareTransfer-showInformation') --}}
 
-                            <div class="col form-group d-none" id="shareComName">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">ကုမ္ပဏီအမည်</span><span class="en">Company Name
-                                        </span></label>
-                                    <input type="text" class="form-control " name="shareCompanyName">
-                                </fieldset>
-                            </div>
-
-                            <div class="col form-group d-none" id="shareGovName">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">အစိုးရဌာနအမည်</span><span class="en">Government
-                                            Department/Organization</span></label>
-                                    <input type="text" class="form-control" name="shareGovernmentName">
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row mt-3 " id="shareIndividual">
-                            <div class="col-6 form-group ">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm"> နိုင်ငံသား </span><span class="en">
-                                            Nationality</span></label>
-                                    <select class="form-control sharenationality " name="shareNationality">
-                                        <option value="">Select</option>
-                                        @foreach ($nationality as $result)
-                                            <option value="{{ $result->id }}">{{ $result->NationalityName }}</option>
-                                        @endforeach
-                                    </select>
-
-                                </fieldset>
-                            </div>
-                            <div class="col-6 form-group">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">
-                                            နိုင်ငံသားမှတ်ပုံတင်အမှတ်/နိုင်ငံကူးလက်မှတ်အမှတ်</span><span class="en">NRC
-                                            No./Passport No.</span></label>
-                                    <input type="text" class="form-control " name="sharePassport">
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row d-none mt-3" id="shareComRegNo">
-                            <div class="col-4 form-group">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span><span
-                                            class="en">Registration Number </span></label>
-                                    <input type="text" class="form-control " name="shareCompanyRegNo">
-                                </fieldset>
-                            </div>
-                            <div class="col-4 form-group">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span
-                                            class="en">Company Registration Date </span></label>
-                                    <input type="date" class="form-control " name="shareCompanyRegDate">
-                                </fieldset>
-                            </div>
-                            <div class="col-4 form-group ">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm"> နိုင်ငံ </span><span class="en">
-                                            Country</span></label>
-                                    <select class="form-control Country2 " name="country2">
-                                        <option value="">Select</option>
-                                        @foreach ($countries as $result)
-                                            <option value="{{ $result->id }}">{{ $result->CountryName }}</option>
-                                        @endforeach
-                                    </select>
-
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row mt-3 d-none" id="shareGov">
-                            <div class="col-12 mt-3">
-                                <fieldset class="form-group">
-                                    <label><span class="mm">နေရပ်လိပ်စာအသေးစိတ် (အမှတ်၊ လမ်း၊ ရပ်ကွက်၊ မြို့နယ်၊ မြို့၊
-                                            နိုင်ငံ)</span><span class="en"> Detail Address</span></label> <b
-                                        class="text-danger">*</b>
-                                    <br />
-                                    <textarea class="form-control " name="shareGovAddress"></textarea>
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-6">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">အရေအတွက်</span><span class="en">Number of
-                                            Share</span></label>
-                                    <input type="number" min="0" step="0.01" class="form-control shareqty mt-2" name="shareQty">
-                                </fieldset>
-                            </div>
-
-                            <div class="col-6">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">ရှယ်ယာအချိုး</span><span class="en">Share Ratio
-                                        </span></label>
-                                    <input type="number" min="0" step="0.01" class="form-control shareratio mt-2" name="shareRatio">
-                                </fieldset>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">တစ်စုနှုန်းထား</span><span class="en">Share issued
-                                            price</span></label>
-                                    <input type="number" min="0" step="0.01" class="form-control sharerate  mt-2" name="shareRate">
-                            </div>
-                            <div class="col-4">
-                                <fieldset class="form-group">
-                                    <label class="required"><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total
-                                            Amount</span></label>
-                                    <input type="number" min="0" step="0.01" class="form-control sharetotal mt-2" name="shareTotal">
-                                </fieldset>
-                            </div>
-                            <div class="col-4">
-                                <label class="required"><span class="mm"> ငွေကြေးပုံစံ </span><span class="en">
-                                        Currency</span></label>
-                                <select class="form-control currency mt-2" name="currency">
-                                    <option value="">Select</option>
-                                    @foreach ($currencies as $result)
-                                        <option value="{{ $result->id }}">{{ $result->type }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Save changes</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    {{-- share holder information show --}}
-    <div class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="shareholderDetail" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel"><span class="mm"> အစုရှယ်ယာရှင် ၏
-                            အချက်အလက်များ</span><span class="en"> Shareholder Information</span></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body ">
-                    <div class="row first_shareHolder">
-
-
-                    </div>
-                    <div class="row second_shareHolder  mt-3">
-
-                    </div>
-                    <div class="row third_shareHolder  mt-3">
-
-                    </div>
-                    <div class="row mt-3">
-                        <div class="col-6">
-                            <fieldset class="form-group">
-                                <label><span class="mm">အရေအတွက်</span><span class="en">Number of
-                                        Share</span></label>
-                                <input type="number" id="shareQty" class="form-control  mt-2" disabled>
-                            </fieldset>
-                        </div>
-
-                        <div class="col-6">
-                            <fieldset class="form-group">
-                                <label><span class="mm">ရှယ်ယာအချိုး</span><span class="en">Share Ratio
-                                    </span></label>
-                                <input type="number" id="shareRatio" class="form-control   mt-2" disabled>
-                            </fieldset>
-                        </div>
-                    </div>
-                    <div class="row mt-3">
-                        <div class="col-4">
-                            <fieldset class="form-group">
-                                <label><span class="mm">တစ်စုနှုန်းထား</span><span class="en">Share issued
-                                        price</span></label>
-                                <input type="text" class="form-control   mt-2" id="shareRate" disabled>
-                        </div>
-                        <div class="col-4">
-                            <fieldset class="form-group">
-                                <label><span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total
-                                        Amount</span></label>
-                                <input type="text" class="form-control  mt-2" id="shareTotal" disabled>
-                            </fieldset>
-                        </div>
-                        <div class="col-4">
-                            <label><span class="mm"> ငွေကြေးပုံစံ </span><span class="en"> Currency</span></label>
-                            <select class="form-control mt-2" name="currency" id="currency" disabled>
-                                <option value="">Select</option>
-                                @foreach ($currencies as $result)
-                                    <option value="{{ $result->id }}">{{ $result->type }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @section('scripts')
@@ -503,8 +235,54 @@
         var investComDetail = "{{ URL::route('detailInvestCom') }}";
     </script>
     <script src="{{ asset('js/customJSFiles/profile/amendFormofInvest.js') }}"></script>
+
     <script>
+        function select2(selector){
+            $(selector).select2({
+            theme: "bootstrap-5",
+            dropdownParent: $(selector).parent()
+            });
+        }
+        ['.shareNationality','.Country2 ','.ultiCountry1','.ultiCountry'].forEach(select2);
+
+        function Percentvalidate() {
+            $('#totalpercent').val();
+            let totalValue = $('#totalpercent').val();
+            let Over100 = "* Total value of In Cash, In Kind and Loan must not exceed 100%"
+            if (totalValue > 100) {
+                $('#overText').html(Over100);
+                $('#button100').prop('disabled', true);
+            } else {
+                console.log("Lower the 100");
+                $('#overText').html('');
+                $('#button100').prop('disabled', false);
+            }
+        };
+        $('.totalForm').on('input', '.amout', function() {
+            var totalSum = 0;
+            $('.totalForm .amout').each(function() {
+                var inputValue = $(this).val();
+                if ($.isNumeric(inputValue)) {
+                    totalSum += parseFloat(inputValue);
+                }
+            });
+            $('#ckltotal').val(totalSum);
+            $('#ckltotal1').val(totalSum);
+            // let totalValue = $('#ckltotal').val();
+            // let totalValue1 = $('#ckltotal1').val();
+            $('#overText').html('');
+            $('#button100').prop('disabled', false);
+        });
         $(document).ready(function() {
+            const noDataHTML =
+                '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
+
+            $(".shareHolderType").val('Individual').trigger('change');
+            // add required for individual
+                $('#shareHolderName').attr('required','true');
+                $('#shareNationality').attr('required','true');
+                $('#sharePassport').attr('required','true');
+
             $('.shareHolderType').change(function(e) {
                 e.preventDefault();
                 var select = $(this).val();
@@ -514,33 +292,73 @@
                     $('#shareGov').find("textarea").val("");
                     $('.Country2').val("");
                     $("#shareIndividual,#individualName").removeClass('d-none');
-                    $('.shareqty').val("");
-                    $('.shareratio').val("");
-                    $('.sharerate').val("");
-                    $('.sharetotal').val("");
-                    $('.currency').val("");
+                    // add required for individual
+                        $('#shareHolderName').attr('required','true');
+                        $('#shareNationality').attr('required','true');
+                        $('#sharePassport').attr('required','true');
+                    // remove required
+                        // For company
+                        $('#shareCompanyName').removeAttr('required');
+                        $('#shareCompanyRegNo').removeAttr('required');
+                        $('#shareCompanyRegDate').removeAttr('required');
+                        $('#country2').removeAttr('required');
+                        // For government
+                        $('#shareGovernmentName').removeAttr('required');
+                        $('#shareGovAddress').removeAttr('required');
+                    // $('.shareqty').val("");
+                    // $('.shareratio').val("");
+                    // $('.sharerate').val("");
+                    // $('.sharetotal').val("");
+                    // $('.currency').val("");
                 } else if (select == 'Company') {
                     $("#shareIndividual,#individualName,#shareGovName,#shareGov").addClass('d-none');
                     $('#shareIndividual,#shareGovName,#individualName').find("input").val("");
                     $('#shareIndividual').find("select").val("");
                     $('#shareGov').find("textarea").val("");
                     $("#shareComName,#shareComRegNo").removeClass('d-none');
-                    $('.shareqty').val("");
-                    $('.shareratio').val("");
-                    $('.sharerate').val("");
-                    $('.sharetotal').val("");
-                    $('.currency').val("");
+                    // add required for company
+                        $('#shareCompanyName').attr('required','true');
+                        $('#shareCompanyRegNo').attr('required','true');
+                        $('#shareCompanyRegDate').attr('required','true');
+                        $('#country2').attr('required','true');
+                    // remove required
+                        // For individual
+                        $('#shareHolderName').removeAttr('required');
+                        $('#shareNationality').removeAttr('required');
+                        $('#sharePassport').removeAttr('required');
+                        // For government
+                        $('#shareGovernmentName').removeAttr('required');
+                        $('#shareGovAddress').removeAttr('required');
+                    // $('.shareqty').val("");
+                    // $('.shareratio').val("");
+                    // $('.sharerate').val("");
+                    // $('.sharetotal').val("");
+                    // $('.currency').val("");
                 } else if (select == 'Government') {
                     $("#shareComName,#shareComRegNo,#shareIndividual,#individualName").addClass('d-none');
                     $('#shareIndividual').find("select").val("");
                     $("#shareGovName,#shareGov").removeClass('d-none');
                     $('.Country2').val("");
                     $('#shareIndividual,#shareComName,#individualName,#shareComRegNo').find("input").val("");
-                    $('.shareqty').val("");
-                    $('.shareratio').val("");
-                    $('.sharerate').val("");
-                    $('.sharetotal').val("");
-                    $('.currency').val("");
+                    // add required
+                        $('#shareGovernmentName').attr('required','true');
+                        $('#shareGovAddress').attr('required','true');
+                    // remove required
+                        // For individual
+                        $('#shareHolderName').removeAttr('required');
+                        $('#shareNationality').removeAttr('required');
+                        $('#sharePassport').removeAttr('required');
+                        // For company
+                        $('#shareCompanyName').removeAttr('required','true');
+                        $('#shareCompanyRegNo').removeAttr('required');
+                        $('#shareCompanyRegDate').removeAttr('required');
+                        $('#country2').removeAttr('required');
+
+                    // $('.shareqty').val("");
+                    // $('.shareratio').val("");
+                    // $('.sharerate').val("");
+                    // $('.sharetotal').val("");
+                    // $('.currency').val("");
                 }
 
             });

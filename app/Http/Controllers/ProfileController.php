@@ -55,6 +55,7 @@ use App\Models\TermRange;
 use App\Models\Township;
 use App\Models\User;
 use App\Models\WorkPermitDuration;
+use App\Models\ShareTransferHistory;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -1198,6 +1199,22 @@ class ProfileController extends Controller
             'profile' => $profile,
         ]);
     }
+    public function showShareholder(Request $request)
+    {
+        $id = $request->input('show_id');
+        $originOrAmend = $request->input('originOrAmend');
+        $profile = Profile::where('user_id', Auth::user()->id)->get();
+
+        if($originOrAmend == 'shareHolderTableShowAmend'){
+            $shareholder = ShareTransfer::where('applicationHead_id',$id)->with('ulticountry','currency')->get();
+        }else{
+            $shareholder = ShareTransferHistory::where('applicationHead_id',$id)->with('ulticountry','currency')->get();
+        }
+        return response()->json([
+            'profile' => $profile,
+            'shareholder' => $shareholder,
+        ]);
+    }
 
     public function deleteShareholder(Request $request)
     {
@@ -1222,7 +1239,6 @@ class ProfileController extends Controller
     public function detailInvestCom(Request $request)
     {
         $shareholder = ShareTransfer::find($request->sharholderID);
-
         return response()->json([
             'shareholder' => $shareholder,
         ]);
@@ -2307,6 +2323,8 @@ class ProfileController extends Controller
             'shareRate' => 'required',
             'shareTotal' => 'required',
             'currency' => 'required',
+            'ultiInvest' => 'required',
+            'ultiCountry' => 'required'
         ];
         if ($request->type == 'Individual') {
             $rules['shareHolderName'] = 'required';
@@ -2346,28 +2364,41 @@ class ProfileController extends Controller
                 } else {
                     $country = $request->country2;
                 }
-                $shareholder = new ShareTransfer;
-                $shareholder->type = $request->input('type');
-                $shareholder->country_id = $country;
-                $shareholder->name = $request->input('shareHolderName');
-                $shareholder->nationality_id = $request->input('shareNationality');
-                $shareholder->passport = $request->input('sharePassport');
-                $shareholder->CompanyName = $request->input('shareCompanyName');
-                $shareholder->CompanyRegistrationNo = $request->input('shareCompanyRegNo');
-                $shareholder->CompanyRegistrationDate = $request->input('shareCompanyRegDate');
-                $shareholder->GovernmentName = $request->input('shareGovernmentName');
-                $shareholder->GovernmentAddress = $request->input('shareGovAddress');
-                $shareholder->qty = $request->input('shareQty');
-                $shareholder->rate = $request->input('shareRate');
-                $shareholder->ratio = $request->input('shareRatio');
-                $shareholder->total = $request->input('shareTotal');
-                $shareholder->currency_id = $request->input('currency');
-                $shareholder->user_id = Auth::user()->id;
-                $shareholder->save();
+                $shareholder_id = $request->input('id');
+                $shareholder = ShareTransfer::updateOrCreate([
+                    'id' => $shareholder_id,
+                ],[
+                    'type' =>$request->input('type'),
+                    'country_id' => $country,
+                    'name' =>$request->input('shareHolderName'),
+                    'nationality_id' =>$request->input('shareNationality'),
+                    'passport' =>$request->input('sharePassport'),
+                    'CompanyName' =>$request->input('shareCompanyName'),
+                    'CompanyRegistrationNo' =>$request->input('shareCompanyRegNo'),
+                    'CompanyRegistrationDate' =>$request->input('shareCompanyRegDate'),
+                    'GovernmentName' =>$request->input('shareGovernmentName'),
+                    'GovernmentAddress' =>$request->input('shareGovAddress'),
+                    'qty' =>$request->input('shareQty'),
+                    'rate' =>$request->input('shareRate'),
+                    'ratio' =>$request->input('shareRatio'),
+                    'total' =>$request->input('shareTotal'),
+                    'currency_id' =>$request->input('currency'),
+                    'incash' =>$request->input('incash'),
+                    'inkind' =>$request->input('inkind'),
+                    'loan' =>$request->input('loan'),
+                    'ckltotal' =>$request->input('ckltotal1'),
+                    'currency2_id' =>$request->input('currency2_id'),
+                    'totalpercent' =>$request->input('totalpercent'),
+                    'ultiInvest' =>$request->input('ultiInvest'),
+                    'ultiCountry' =>$request->input('ultiCountry'),
+                    'user_id' => Auth::user()->id,
+                ]);
+
+                $message = $shareholder_id ? 'Updated' : 'Successed';
 
                 return response()->json([
                     'status' => 200,
-                    'message' => 'Success',
+                    'message' => $message,
                 ]);
             }
         }
@@ -2375,7 +2406,7 @@ class ProfileController extends Controller
 
     public function fetchInvestCompanyAmend()
     {
-        $investComInfo = ShareTransfer::with(['nationality', 'country', 'currency'])
+        $investComInfo = ShareTransfer::with(['nationality', 'ulticountry', 'country', 'currency'])
             ->where('user_id', Auth::user()->id)
             ->where('applicationHead_id', null)
             ->where('finish', 'no')

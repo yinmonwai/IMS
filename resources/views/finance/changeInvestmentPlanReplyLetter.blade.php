@@ -93,7 +93,7 @@
 
                 <br>
                 <p>သို့</p>
-                {!! $receiver->SendTo !!}
+                {!! $receiver?->SendTo !!}
                 <div class="row">
                     <!-- <div class="col" style="width: 100px;">
                       </div> -->
@@ -158,7 +158,7 @@
                 <br>
 
                 <div>
-                    {!! $receiver->Description !!}
+                    {!! $receiver?->Description !!}
                 </div>
                 <div class="my-5 text-center" style="line-height:40px;">
                     <div class="row mt-3">
@@ -211,6 +211,7 @@
             </div>
             <a href="{{ route('printInvestmentPlanChange', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
+            <a href="{{url()->previous()}}" class="btn btn-outline-danger">Cancel</a>
         </div>
     </div>
 
