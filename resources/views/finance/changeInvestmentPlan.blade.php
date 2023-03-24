@@ -200,12 +200,9 @@
                                                 <span class="mm">စုစုပေါင်းတန်ဖိုး</span><span class="en">Total Value</span>
                                             </td>
                                             @php
-                                                foreach ($otherCapital as $value) {
-                                                    $othercapital = 0;
-                                                    $othercapital1 = 0;
-                                                    $othercapital += $value->otherMMK;
-                                                    $othercapital1 += $value->otherUSD;
-                                                }
+                                                $othercapital = $otherCapital->sum('otherMMK');
+                                                $othercapital1 = $otherCapital->sum('otherUSD');
+
                                                 $cash = $profile->capital->cashMMK;
                                                 $machine = $profile->capital->machineMMK;
                                                 $raw = $profile->capital->rawMMK;
