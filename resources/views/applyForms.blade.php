@@ -66,7 +66,7 @@
             </div>
         </div>
         <div class="container">
-            <div class="accordion accordion-flush" id="">
+            <div id="" class="accordion accordion-flush">
                 <div class="accordion-item my-3">
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
@@ -78,7 +78,7 @@
                     <div id="investment-capital" class="accordion-collapse collapse main-collapse"
                         data-bs-parent="#mainAccordion">
                         <div class=" main-body">
-                            <div class="accordion" id="subAccordion">
+                            <div id="subAccordion" class="accordion">
                                 <div class="accordion-item">
                                     <div class="accordion-collapse collapse show">
                                         <div class="accordion-body">
@@ -100,7 +100,12 @@
                                                 <tbody>
                                                     @foreach ($ic as $item)
                                                         <tr>
-                                                            <td>{{ $item['formNo'] }}</td>
+                                                            <td>
+                                                                @if (env('APP_DEBUG'))
+                                                                    ({{ $item['id'] }})
+                                                                @endif
+                                                                {{ $item['formNo'] }}
+                                                            </td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
                                                                 <span class="en">{{ $item['name'] }}</span>
@@ -161,7 +166,7 @@
                     <div id="business-operation" class="accordion-collapse collapse main-collapse"
                         data-bs-parent="#mainAccordion">
                         <div class=" main-body">
-                            <div class="accordion" id="subAccordion">
+                            <div id="subAccordion" class="accordion">
                                 <div class="accordion-item">
                                     <div class="accordion-collapse collapse show">
                                         <div class="accordion-body">
@@ -183,7 +188,12 @@
                                                 <tbody>
                                                     @foreach ($bo as $item)
                                                         <tr>
-                                                            <td>{{ $item['formNo'] }}</td>
+                                                            <td>
+                                                                @if (env('APP_DEBUG'))
+                                                                    ({{ $item['id'] }})
+                                                                @endif
+                                                                {{ $item['formNo'] }}
+                                                            </td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
                                                                 <span class="en">{{ $item['name'] }}</span>
@@ -243,7 +253,7 @@
                     <div id="investment-amendment" class="accordion-collapse collapse main-collapse"
                         data-bs-parent="#mainAccordion">
                         <div class=" main-body">
-                            <div class="accordion" id="subAccordion">
+                            <div id="subAccordion" class="accordion">
                                 <div class="accordion-item">
                                     <div class="accordion-collapse collapse show">
                                         <div class="accordion-body">
@@ -265,7 +275,12 @@
                                                 <tbody>
                                                     @foreach ($ia as $item)
                                                         <tr>
-                                                            <td>{{ $item['formNo'] }}</td>
+                                                            <td>
+                                                                @if (env('APP_DEBUG'))
+                                                                    ({{ $item['id'] }})
+                                                                @endif
+                                                                {{ $item['formNo'] }}
+                                                            </td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
                                                                 <span class="en">{{ $item['name'] }}</span>
@@ -325,7 +340,7 @@
                     <div id="reporting" class="accordion-collapse collapse main-collapse"
                         data-bs-parent="#mainAccordion">
                         <div class=" main-body">
-                            <div class="accordion" id="subAccordion">
+                            <div id="subAccordion" class="accordion">
                                 <div class="accordion-item">
                                     <div class="accordion-collapse collapse show">
                                         <div class="accordion-body">
@@ -347,7 +362,12 @@
                                                 <tbody>
                                                     @foreach ($ir as $item)
                                                         <tr>
-                                                            <td>{{ $item['formNo'] }}</td>
+                                                            <td>
+                                                                @if (env('APP_DEBUG'))
+                                                                    ({{ $item['id'] }})
+                                                                @endif
+                                                                {{ $item['formNo'] }}
+                                                            </td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
                                                                 <span class="en">{{ $item['name'] }}</span>
@@ -407,7 +427,7 @@
                     <div id="other_issue" class="accordion-collapse collapse main-collapse"
                         data-bs-parent="#mainAccordion">
                         <div class=" main-body">
-                            <div class="accordion" id="subAccordion">
+                            <div id="subAccordion" class="accordion">
                                 <div class="accordion-item">
                                     <div class="accordion-collapse collapse show">
                                         <div class="accordion-body">
@@ -429,7 +449,12 @@
                                                 <tbody>
                                                     @foreach ($oi as $item)
                                                         <tr>
-                                                            <td>{{ $item['formNo'] }}</td>
+                                                            <td>
+                                                                @if (env('APP_DEBUG'))
+                                                                    ({{ $item['id'] }})
+                                                                @endif
+                                                                {{ $item['formNo'] }}
+                                                            </td>
                                                             <td>
                                                                 <span class="mm">{{ $item['nameMM'] }}</span>
                                                                 <span class="en">{{ $item['name'] }}</span>
@@ -483,3 +508,12 @@
         <br><br>
     </section>
 @endsection
+
+{{-- just for development --}}
+@if (env('APP_DEBUG'))
+    @section('scripts')
+        <script>
+            $('.accordion-header').hide().find('button').click()
+        </script>
+    @endsection
+@endif
