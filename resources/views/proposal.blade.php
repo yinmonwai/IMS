@@ -992,24 +992,23 @@
                 if (select == 'Individual') {
                     $("#shareGovName,#shareComName,#shareGov,#shareComRegNo").addClass('d-none');
                     $('#shareGovName,#shareComName,#shareComRegNo').find("input").val("");
-                    $('#shareComRegNo').find("select").val("");
+                    $('#shareComRegNo').find("select").val("").trigger('change');
                     $('#shareGov').find("textarea").val("");
                     $("#shareIndividual,#individualName").removeClass('d-none');
                 } else if (select == 'Company') {
                     $("#shareIndividual,#individualName,#shareGovName,#shareGov").addClass('d-none');
                     $('#shareIndividual,#shareGovName,#individualName').find("input").val("");
-                    $('#shareIndividual').find("select").val("");
+                    $('#shareIndividual').find("select").val("").trigger('change');
                     $('#shareGov').find("textarea").val("");
                     $("#shareComName,#shareComRegNo").removeClass('d-none');
                 } else {
                     $("#shareComName,#shareComRegNo,#shareIndividual,#individualName").addClass('d-none');
-                    $('#shareIndividual').find("select").val("");
+                    $('#shareIndividual').find("select").val("").trigger('change');
                     $("#shareGovName,#shareGov").removeClass('d-none');
                     $('#shareIndividual,#shareComName,#individualName,#shareComRegNo').find("input").val(
                         "");
-                    $('#shareComRegNo').find("select").val("");
+                    $('#shareComRegNo').find("select").val("").trigger('change');
                 }
-
             });
             //land data
             $('.landOwnerType').change(function(e) {

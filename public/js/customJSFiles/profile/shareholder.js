@@ -94,7 +94,7 @@ $(document).ready(function () {
         $(".shareNationality").val("").trigger('change');
         $("#currency1").val("");
         $("#currency2_id").val("");
-        $("#country2").val("");
+        $("#country2").val("").trigger('change');
         $('#ultiInvest').val(""),
         $(".ultiCountry").val('').trigger('change'),
         $(".add_shareHolder").html("Save Changes");
