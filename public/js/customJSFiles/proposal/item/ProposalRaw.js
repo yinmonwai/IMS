@@ -21,17 +21,13 @@ $(document).ready(function () {
         form.reset();
         modal.find("select").trigger("change");
         modal.find("#errorRaw").empty();
-        $(form.proposalHsCode_id).trigger('change');
+        $(form.proposalHsCode_id).trigger("change");
         $(".qtyAlert").addClass("d-none");
 
         btnSave.text("Save");
-        $(qty_amends_header).hide();
-        $(".qty_amend").remove();
+        modal.find(".qty_amends_header").hide();
+        modal.find(".qty_amend").remove();
         countrySelect.hide();
-    });
-
-    modal.on("show.bs.modal", function () {
-        $(qty_amends_header).hide();
     });
 
     $(form.currency_id).change(function (e) {
@@ -93,8 +89,10 @@ $(document).ready(function () {
 
         const item = await $.get(route("raw.show", { id: this.value }));
         refill(form, item);
-        $(qty_amends).append(item.qty_amends.map(getQtyAmendTemplate));
-        $(qty_amends_header).toggle(!!item.qty_amends.length);
+        modal
+            .find(".qty_amends")
+            .append(item.qty_amends.map(getQtyAmendTemplate));
+        modal.find(".qty_amends_header").toggle(!!item.qty_amends.length);
         modal.find("select, input").trigger("change");
         countries.loadOptions();
         modal.modal("show");
@@ -128,10 +126,15 @@ $(document).ready(function () {
     });
 
     const ids = ["#myRawTable1", "#myRawTable2"];
-    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id, {
-        columnDefs,
-        footerCallback,
-    })]));
+    const tables = new Map(
+        ids.map((id) => [
+            id,
+            makeMachineDataTable(id, {
+                columnDefs,
+                footerCallback,
+            }),
+        ])
+    );
 
     getRaw();
 

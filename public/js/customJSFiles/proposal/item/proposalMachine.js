@@ -9,16 +9,16 @@ $(document).ready(function () {
         form.reset();
         modal.find("select").trigger("change");
         modal.find("#errorMachine").empty();
-        $(form.proposalHsCode_id).trigger('change');
+        $(form.proposalHsCode_id).trigger("change");
         $(".qtyAlert").addClass("d-none");
 
         btnSave.text("Save");
-        $(qty_amends_header).hide();
-        $(".qty_amend").remove();
+        modal.find(".qty_amends_header").hide();
+        modal.find(".qty_amend").remove();
         countrySelect.hide();
     });
     $(form.currency_id).on("input", function (e) {
-        console.log('currency is', this.value);
+        console.log("currency is", this.value);
         const input = form.ExchangeRate;
         cached(input);
         if ((input.disabled = this.value == 1)) {
@@ -102,9 +102,12 @@ $(document).ready(function () {
 
         const machine = await $.get(route("machine.show", { id: this.value }));
         refill(form, machine);
-        $(qty_amends).append(machine.qty_amends.map(getQtyAmendTemplate));
-        console.log(machine.qty_amends)
-        $(qty_amends_header).toggle(Boolean(machine.qty_amends.length));
+        modal
+            .find(".qty_amends")
+            .append(machine.qty_amends.map(getQtyAmendTemplate));
+        modal
+            .find(".qty_amends_header")
+            .toggle(Boolean(machine.qty_amends.length));
         modal.find("select, input").trigger("change").trigger("input");
         countries.loadOptions();
         modal.modal("show");
@@ -137,16 +140,21 @@ $(document).ready(function () {
         }
     });
     const exemptMachine = "#exempt-machine-";
-    const tax = "#tax"
+    const tax = "#tax";
     const ids = [
         ...[1, 2, 3].map((v) => tax + v),
         "#myTable3",
         ...[1, 2, 3].map((v) => exemptMachine + v),
     ];
-    const tables = new Map(ids.map((id) => [id, makeMachineDataTable(id, {
-        columnDefs,
-        footerCallback,
-    })]));
+    const tables = new Map(
+        ids.map((id) => [
+            id,
+            makeMachineDataTable(id, {
+                columnDefs,
+                footerCallback,
+            }),
+        ])
+    );
     getMachine();
 
     async function getMachine() {
@@ -217,7 +225,7 @@ const columnDefs = [
         orderable: false,
         targets: Array.from({ length: 10 }, (_, i) => 5 + i).concat(-1),
     },
-]
+];
 
 function footerCallback(row, data) {
     if (!data.length) {
@@ -252,10 +260,15 @@ function getActions(val) {
 
 $(() => {
     const getCount = (v) => $(v).find("#qty_amends .qty_amend").length;
-    $(document).on("click", "#add_qty_amend", function () {
-        $(qty_amends_header).show();
-        $(qty_amends).append($(getQtyAmendTemplate({ id: getCount(this) })));
-        $(".qty_amend").trigger("input");
+    $(".qty_amends_header").hide();
+
+    $(document).on("click", ".add_qty_amend", function () {
+        const modal = $(this).closest(".modal");
+        modal.find(".qty_amends_header").show();
+        modal
+            .find(".qty_amends")
+            .append($(getQtyAmendTemplate({ id: getCount(this) })));
+        modal.find(".qty_amend").trigger("input");
     });
 
     $(document).on("click", ".delete_qty_amend", function () {
@@ -264,7 +277,7 @@ $(() => {
         const modal = amend.closest(".modal");
         amend.remove();
         $(modal).find("input, select").trigger("input");
-        getCount(modal) || $(qty_amends_header).hide();
+        getCount(modal) || $(modal).find(".qty_amends_header").hide();
     });
 });
 
@@ -274,7 +287,7 @@ $(() => {
     $("[name=proposalHsCode_id]").change(async function (e) {
         var hsCode_id = this.value;
         const next = this.closest("form").firstHsCode_id;
-        $(next).prop('disabled', true).html("<option value>Select</option>");
+        $(next).prop("disabled", true).html("<option value>Select</option>");
         if (!hsCode_id || !next) return;
 
         next.disabled = false;

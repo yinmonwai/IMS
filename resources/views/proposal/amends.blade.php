@@ -2,13 +2,13 @@
     <h5 class="col-12">
         <span class="mm">ပြင်ဆင်ချက်များ</span>
         <span class="en">Amendments</span>
-        <button id="add_qty_amend" type="button" class="col-auto m-1 ms-2 btn btn-sm btn-green">
+        <button type="button" class="add_qty_amend col-auto m-1 ms-2 btn btn-sm btn-green">
             <i class="fa fa-plus-circle"></i> <span class="mm"> အသစ်ထည့်ပါ</span> <span class="en"> Add</span>
         </button>
     </h5>
 
-    <div id="qty_amends" class="container">
-        <div id="qty_amends_header" class="row mt-2">
+    <div class="container qty_amends">
+        <div class="row mt-2 qty_amends_header">
             <div class="col-3">
                 <label class="form-label">
                     <span class="en">Amended Time</span>
