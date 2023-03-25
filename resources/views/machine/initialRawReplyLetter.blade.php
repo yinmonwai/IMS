@@ -202,7 +202,7 @@
                             <tr>
                                 <td>{{ $i++ }}</td>
                                 <td>{{ $invoice->InvoiceNo }}/ {{ $invoice->InvoiceDate }}</td>
-                                <td>{{ $invoice->InvoiceAttach }}</td>
+                                <td>{{ $invoice->Amount }} $</td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -257,7 +257,7 @@
                 $total_all = 0;
                 if (Request::route()->getName() === 'initialRawForm6ReplyLetter') {
                     $item1 = $raws;
-                
+
                     $thead1 = 'ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်းစာရင်း';
                 }
             @endphp
@@ -286,25 +286,27 @@
                     @endphp
                     @foreach ($item1 as $val)
                         @php
+                            $total = $item1->sum('TotalPrice');
                             $qty = $val->Qty;
                             $unitPrice = $val->UnitPrice;
                             $subTotal = $qty * $unitPrice;
                         @endphp
                         <tr>
                             <td>{{ $i++ }}</td>
-                            <td>{{ $val->Description }} <br> {{ $val->sec_hs_code->code }}</td>
+                            <td>{{ $val->Description }} <br> {{ $val->hs_code->code }}</td>
                             <td>{{ $val->Unit }}</td>
                             <td>{{ $val->Qty }}</td>
                             <td>{{ $val->UnitPrice }} $</td>
                             <td>{{ $subTotal }} $</td>
-                            <td>{{ $val->country->CountryName }}</td>
+                            <td><x-countries :countries="$countries" :val="$val" /></td>
                         </tr>
                     @endforeach
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="6" class="text-center">စုစုပေါင်း</td>
+                        <td colspan="5" class="text-center">စုစုပေါင်း</td>
                         <td colspan="1">{{ $total }} $</td>
+                        <td></td>
                     </tr>
                 </tfoot>
             </table>

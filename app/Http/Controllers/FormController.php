@@ -55,6 +55,7 @@ use App\Models\SaleRatioAmendment;
 use App\Models\ShareTransfer;
 use App\Models\ShareTransferHistory;
 use App\Models\TypeofBusinessAmendHistory;
+use App\Models\Country;
 use Illuminate\Support\Facades\DB;
 
 class FormController extends Controller
@@ -406,6 +407,7 @@ class FormController extends Controller
     // print initial raw form 6
     public function printInitialRaw($id)
     {
+        $countries = Country::all();
         $micInfo = MICInformation::first();
         $application_head = ApplicationHead::find($id);
         //$user_id = $application_head->user_id;
@@ -420,7 +422,7 @@ class FormController extends Controller
         $invoices = Invoice::where('applicationHead_id', $id)->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
-        return view('machine.printInitialRaw', compact('application_head', 'letter_head', 'raws', 'item_attaches', 'invoices', 'micInfo', 'receiver'));
+        return view('machine.printInitialRaw', compact('application_head', 'letter_head', 'raws', 'item_attaches', 'invoices', 'micInfo', 'receiver','countries'));
     }
 
      //print investor amend

@@ -348,28 +348,22 @@
                     <th>Total Price</th>
                     <th>Country of <br>Origin</th>
                 </tr>
-                @php
-                    $i = 1;
-                    $total = 0;
-                @endphp
                 @foreach ($raws as $val)
                     @php
-                        $qty = $val->Qty;
-                        $unitPrice = $val->UnitPrice;
-                        $total += $val->TotalPrice;
+                        $total = $raws->sum('TotalPrice');
                     @endphp
                     <tr>
-                        <td>{{ $i++ }}</td>
-                        <td>{{ $val->Description }} <br> {{ $val->sec_hs_code->code }}</td>
+                        <td>{{ ++$loop->index }}</td>
+                        <td>{{ $val->Description }} <br> {{ $val->hs_code->code }}</td>
                         <td>{{ $val->Unit }}</td>
                         <td>{{ $val->Qty }}</td>
                         <td>{{ $val->UnitPrice }} $</td>
                         <td>{{ $val->TotalPrice }} $</td>
-                        <td>{{ $val->country != null ? $val->country->CountryName : '-' }}</td>
+                        <td><x-countries :countries="$countries" :val="$val" /></td>
                     </tr>
                 @endforeach
                 <tr>
-                    <td colspan="6" style="text-align: center;">Total value</td>
+                    <td colspan="5" style="text-align: center;">Total value</td>
                     <td colspan="1">{{ $total }} $</td>
                 </tr>
             </table>

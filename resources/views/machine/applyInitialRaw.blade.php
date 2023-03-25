@@ -81,7 +81,7 @@
                         </tr>
                         <tr>
                             <th><span class="en">No</span><span class="mm">စဉ်</span></th>
-                            <th><span class="en">Raw Name/ <br> HS Code</span><span class="mm">ကုန်ကြမ်းအမျိုးအမည်
+                            <th><span class="en">Raw Name/ <br> HS Code</span><span class="mm">ကုန်ကြမ်းအမျိုးအမည်/
                                     <br> HS ကုတ်</span> </th>
                             <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
                             <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
@@ -582,7 +582,10 @@
     <script type="text/javascript">
         $(document).ready(function() {
             $('#myTableRaw').DataTable({
-                "paging": false,
+                paging: false,
+                scrollX: true,
+                scrollY: "60vh",
+                scrollCollapse: true,
             });
         });
     </script>

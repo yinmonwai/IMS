@@ -1447,6 +1447,7 @@ class AdminController extends Controller
     public function appDetailInitialRawForm6($id, $formId)
     {
         $letter_head = '';
+        $countries = Country::all();
         $application_head = ApplicationHead::find($id);
         $user_id = $application_head->user_id;
 
@@ -1458,7 +1459,7 @@ class AdminController extends Controller
 
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
 
-        $raws = ApplicationDetailInitialRaw::where('applicationHead_id', $id)->get();
+        $raws = ApplicationDetailInitialRaw::where('applicationHead_id', $id)->with('hs_code')->get();
 
         $attaches = ItemAttach::where('applicationHead_id', $id)->get();
         $invoices = Invoice::where('applicationHead_id', $id)->get();
@@ -1477,7 +1478,7 @@ class AdminController extends Controller
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
-        return view('admin.itemDetail.appDetailInitialRawForm6', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'raws', 'attaches', 'invoices', 'micInfo', 'receiver', 'notesheet', 'adminPerson'));
+        return view('admin.itemDetail.appDetailInitialRawForm6', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'raws', 'attaches', 'invoices', 'micInfo', 'receiver', 'notesheet', 'adminPerson','countries'));
     }
 
     // invoice amend

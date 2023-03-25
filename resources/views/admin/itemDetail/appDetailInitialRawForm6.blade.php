@@ -95,6 +95,14 @@
                             ရက်စွဲ : <span id="date1"></span>
                         </p>
                     </div>
+                    <input type="text" hidden id="date_sourceID"
+                        value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d-m-Y') }}" />
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            var dd = document.getElementById("date_sourceID").value;
+                            document.getElementById("date1").innerHTML = uniConvert(dd);
+                        });
+                    </script>
 
                 </div>
 
@@ -118,7 +126,7 @@
                     <form action="{{ route('applicationSend') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <input type="hidden" name="application_head_id" value="{{ $application_head->id }}">
-                        <table class="hover nowrap cell-border text-center compact" id="myTable">
+                        <table class="table hover nowrap cell-border text-center compact" id="myTable">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr">
                                     <th colspan="10"><b>ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်းစာရင်း</b></th>
@@ -139,14 +147,11 @@
 
                             <tbody>
                                 @php
-                                    $i = 1;
-                                    $total = 0;
                                     $importAmt = 0;
                                 @endphp
                                 @foreach ($raws as $val)
                                     @php
-                                        $subTotal = $val->TotalPrice;
-                                        $total += $subTotal;
+                                        $total = $raws->sum('TotalPrice');
 
                                         $importTotal = $val->ImportQty * $val->UnitPrice;
                                         $importAmt += $importTotal;
@@ -163,7 +168,7 @@
                                     @endphp
                                     <tr
                                         style="background-color: {{ abs($twoMonthQty) > abs((float) $val->ImportQty) ? '#f0fdfd' : 'none' }};">
-                                        <td>{{ $i++ }}</td>
+                                        <td>{{ ++$loop->index }}</td>
                                         <td>
                                             @if (count($editHistory) != 0)
                                                 <a href="" title="View Proposal Data" data-bs-toggle="modal"
@@ -176,14 +181,14 @@
                                                     data-country="{{ $editHistory[0]->CountryName }}"><u>{{ $val->Description }}</u>
                                                     <br>{{ $val->sec_hs_code->code }}</a>
                                             @else
-                                                {{ $val->Description }}/ <br>{{ $val->sec_hs_code->code }}
+                                                {{ $val->Description }}/ <br>{{ $val->hs_code->code }}
                                             @endif
                                         </td>
                                         <td>{{ $val->Unit }}</td>
                                         <td>{{ $val->Qty }}</td>
                                         <td>{{ $val->UnitPrice }} $</td>
                                         <td>{{ $val->TotalPrice }} $</td>
-                                        <td>{{ $val->country != null ? $val->country->CountryName : '-' }}</td>
+                                        <td><x-countries :countries="$countries" :val="$val" /></td>
                                         <td>{{ $twoMonthQty }}</td>
                                         <td>{{ $val->ImportQty }}</td>
                                         <td>{{ $importTotal }} $</td>

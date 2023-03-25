@@ -57,14 +57,20 @@
             <input type="hidden" name="head_id" value="{{ $id }}">
             <div class="tabcontent">
                 <label
-                    class="mb-2 text-danger {{ $item_attaches->count() == 0 ? 'd-none' : '' }}">ပြန်လည်ပြင်ဆင်ရမည့်ဖိုင်များ</label>
+                    class="mb-2 text-danger {{ $item_attaches->count() == 0 ? 'd-none' : '' }}">
+                    <span class="mm">ပြန်လည်ပြင်ဆင်ရမည့်ဖိုင်များ</span>
+                    <span class="en">Files to be modified</span>
+                </label>
                 @foreach ($item_attaches as $attach)
                     <div class="row border-bottom p-2">
                         <div class="col">
-                            <label>{{ $attach->attach_description->name }}</label>
+                            <label class="required">
+                                <span class="mm">{{ $attach->attach_description->nameMM }} </span>
+                                <span class="en">{{ $attach->attach_description->name }} </span>
+                            </label>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="file" class="form-control" required name="attach{{ $attach->id }}"
+                                    <input type="file" id="reAttach" class="form-control" required name="attach{{ $attach->id }}"
                                         accept=".pdf">
                                 </div>
                                 <div class="col-md-2">
@@ -80,7 +86,7 @@
                             <label>Invoice No: {{ $invoice->InvoiceNo }}/ {{ $invoice->InvoiceDate }}</label>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="file" class="form-control" required name="invoice{{ $invoice->id }}"
+                                    <input type="file" id="reAttachInvoice" class="form-control" required name="invoice{{ $invoice->id }}"
                                         accept=".pdf">
                                 </div>
                                 <div class="col-md-2">

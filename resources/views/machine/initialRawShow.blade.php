@@ -17,11 +17,6 @@
             border-width: 2px;
             border-color: #eae5e5;
         }
-        .content {
-            padding-left: 5%;
-            width: 80%;
-            padding-bottom: 3%;
-        }
 
         @media screen and (min-width: 676px) {
             .modal-dialog {
@@ -60,14 +55,14 @@
         <table class="table table-bordered display hover cell-border text-center" id="myTable">
             <thead style="vertical-align:middle; text-align:center;">
                 <tr>
-                    <th colspan="8">
+                    <th colspan="9">
                         <b class="mm">ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်းစာရင်း</b>
                         <b class="en">Raw Materials to be imported from abroad</b>
                     </th>
                 </tr>
                 <tr>
                     <th><span class="en">No</span><span class="mm">စဉ်</span></th>
-                    <th><span class="en">Raw Name/ <br> HS Code</span><span class="mm">ကုန်ကြမ်းအမျိုးအမည် <br> HS
+                    <th><span class="en">Raw Name/ <br> HS Code</span><span class="mm">ကုန်ကြမ်းအမျိုးအမည်/ <br> HS
                             ကုတ်</span> </th>
                     <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
                     <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
@@ -75,8 +70,8 @@
                     <th><span class="en">Total Price</span><span class="mm">စုစုပေါင်းတန်ဖိုး</span></th>
                     <th><span class="en">Country of <br> Origin</span><span class="mm">တင်သွင်းသည့် <br>
                             နိုင်ငံ</span></th>
-                    <th><span class="en">Original Import Qty</span><span class="mm">မူလ တင်သွင်းမည့် <br> အရေအတွက်</span></th>
-                    <th><span class="en">Amend Import Qty</span><span class="mm">ယခု တင်သွင်းမည့် <br> အရေအတွက်</span></th>
+                    <th><span class="en">Original Import Qty</span><span class="mm">မူလတင်သွင်းမည့် <br> အရေအတွက်</span></th>
+                    <th><span class="en">Amend Import Qty</span><span class="mm">ယခုတင်သွင်းမည့် <br> အရေအတွက်</span></th>
                 </tr>
             </thead>
 
@@ -144,18 +139,21 @@
                 </div>
             @endforeach
         </div>
+        <div class="d-flex justify-content-start mt-3">
+            <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
+        </div>
+    </div>
 
     </div>
-    <div class=" d-flex justify-content-start mt-3 content">
-        <a href="{{ route('home') }}" class="btn btn-outline-dark">Back</a>
-    </div>
-    </div>
+    <br><br>
 
     <script type="text/javascript">
         $(document).ready(function() {
             $('#myTable').DataTable({
-                "scrollY": '60vh',
-                "scrollCollapse": true,
+                scrollY: '60vh',
+                scrollCollapse: true,
+                scrollX: true,
+                paging: false,
             });
         });
     </script>

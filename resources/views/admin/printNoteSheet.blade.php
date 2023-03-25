@@ -2500,10 +2500,6 @@
                 <br>
                 {{-- reexport machine/raw --}}
             @elseif($application_head->applicationType_id == 12 || $application_head->applicationType_id == 13)
-                <div style="margin-top: 80em;margin-bottom: 10px;">
-                    <span style="margin-left:30px;">Ref: {{ $application_head->ReferenceID }}</span>
-                    <span style="margin-left: 39em;">ပူးတွဲ</span>
-                </div>
                 @php
                     if ($application_head->applicationType_id == 12) {
                         $itemName = 'စက်ပစ္စည်း';
@@ -2511,104 +2507,30 @@
                         $itemName = 'ကုန်ကြမ်း';
                     }
                 @endphp
-                <table class="tb_price">
-                    <thead>
-                        <tr class="tr">
-                            <th colspan="7"><b>ပြည်ပသို့ပြန်လည်တင်ပို့မည့် {{ $itemName }}စာရင်း</b></th>
-                        </tr>
-                        <tr>
-                            <th>စဉ်</th>
-                            <th>{{ $itemName }}အမည်</th>
-                            <th>HS ကုတ်</th>
-                            <th>ရေတွက်ပုံ</th>
-                            <th>အရေအတွက်</th>
-                            <th>တစ်ခုချင်းတန်ဖိုး</th>
-                            <th>စုစုပေါင်းတန်ဖိုး</th>
-                        </tr>
-                    </thead>
-                    @php
-                        $i = 1;
-                        $total = 0;
-                        $total_all = 0;
-                    @endphp
-                    @foreach ($items as $val)
-                        @php
-                            $total += $val->ReExportAmount;
-                        @endphp
-                        <tr>
-                            <td>{{ $i++ }}</td>
-                            <td>{{ $val->Description }}</td>
-                            <td>{{ $val->code }}</td>
-                            <td>{{ $val->Unit }}</td>
-                            <td>{{ $val->ReExportQty }}</td>
-                            <td>{{ $val->ReExportPrice }} $</td>
-                            <td>{{ $val->ReExportAmount }} $</td>
-                        </tr>
-                    @endforeach
-                    @php
-                        $total_all += $total;
-                    @endphp
-                    <tr>
-                        <td colspan="6" style="text-align: center;">စုစုပေါင်းတန်ဖိုး</td>
-                        <td colspan="1">{{ $total }} $</td>
-                    </tr>
-                </table>
+                @include('admin.reexport-machine-raw-print',[
+                    'referenceID' => $application_head->ReferenceID,
+                    'title' => 'ပြည်ပသို့ပြန်လည်တင်ပို့မည့်'.$itemName.' စာရင်း',
+                    'name' => $itemName.' အမည်',
+                    'qty' => 'ReExportQty',
+                    'price' => 'ReExportPrice',
+                    'total' => 'ReExportAmount',
+                    'hasCountry' => false
+                ])
                 <br>
                 {{-- reexport machine/raw --}}
             @elseif($application_head->applicationType_id == 11)
-                <div style="margin-top: 80em;margin-bottom: 10px;">
-                    <span style="margin-left:30px;">Ref: {{ $application_head->ReferenceID }}</span>
-                    <span style="margin-left: 39em;">ပူးတွဲ</span>
-                </div>
-                <table class="tb_price">
-                    <thead>
-                        <tr class="tr">
-                            <th colspan="7"><b>ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းစာရင်း</b></th>
-                        </tr>
-                        <tr>
-                            <th>စဉ်</th>
-                            <th>ကုန်ကြမ်းအမည်</th>
-                            <th>HS ကုတ်</th>
-                            <th>ရေတွက်ပုံ</th>
-                            <th>အရေအတွက်</th>
-                            <th>တစ်ခုချင်းတန်ဖိုး</th>
-                            <th>စုစုပေါင်းတန်ဖိုး</th>
-                        </tr>
-                    </thead>
-                    @php
-                        $i = 1;
-                        $total = 0;
-                        $total_all = 0;
-                    @endphp
-                    @foreach ($raws as $val)
-                        @php
-                            $total += $val->TotalPrice;
-                        @endphp
-                        <tr>
-                            <td>{{ $i++ }}</td>
-                            <td>{{ $val->Description }}</td>
-                            <td>{{ $val->sec_hs_code->code }}</td>
-                            <td>{{ $val->Unit }}</td>
-                            <td>{{ $val->Qty }}</td>
-                            <td>{{ $val->UnitPrice }} $</td>
-                            <td>{{ $val->TotalPrice }} $</td>
-                        </tr>
-                    @endforeach
-                    @php
-                        $total_all += $total;
-                    @endphp
-                    <tr>
-                        <td colspan="6" style="text-align: center;">စုစုပေါင်းတန်ဖိုး</td>
-                        <td colspan="1">{{ $total }} $</td>
-                    </tr>
-                </table>
+                @include('admin.reexport-machine-raw-print',[
+                    'referenceID' => $application_head->ReferenceID,
+                    'title' => 'ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းစာရင်း',
+                    'name' =>'ကုန်ကြမ်း အမည်',
+                    'qty' => 'Qty',
+                    'price' => 'UnitPrice',
+                    'total' => 'TotalPrice',
+                    'hasCountry' => false
+                ])
                 <br>
                 {{-- reexport machine/raw --}}
             @elseif($application_head->applicationType_id == 23 || $application_head->applicationType_id == 27)
-                <div style="margin-top: 80em;margin-bottom: 10px;">
-                    <span style="margin-left:30px;">Ref: {{ $application_head->ReferenceID }}</span>
-                    <span style="margin-left: 39em;">ပူးတွဲ</span>
-                </div>
                 @php
                     if ($application_head->applicationType_id == 23) {
                         $titleName = 'Drawback/TI စနစ်ဖြင့် တင်သွင်းမည့် စက်ပစ္စည်း';
@@ -2616,43 +2538,31 @@
                         $titleName = 'Drawback/TI စနစ်ဖြင့် ပြန်လည်တင်ပို့မည့် စက်ပစ္စည်း';
                     }
                 @endphp
-                <table class="tb_price">
-                    <thead>
-                        <tr class="tr">
-                            <th colspan="8"><b>{{ $titleName }}</b></th>
-                        </tr>
-                        <tr>
-                            <th>စဉ်</th>
-                            <th>အမည်</th>
-                            <th>HS ကုတ်</th>
-                            <th>ရေတွက်ပုံ</th>
-                            <th>အရေအတွက်</th>
-                            <th>တစ်ခုချင်းတန်ဖိုး</th>
-                            <th>စုစုပေါင်းတန်ဖိုး</th>
-                            <th>တင်သွင်းသည့်နိုင်ငံ</th>
-                        </tr>
-                    </thead>
-                    @php
-                        $i = 1;
-                        $total = 0;
-                    @endphp
-                    @if ($application_head->applicationType_id == 23)
-                        @foreach ($items as $val)
-                            @php
-                                $total += $val->TotalPrice;
-                            @endphp
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td>{{ $val->Description }}</td>
-                                <td>{{ $val->hsCode->code }}</td>
-                                <td>{{ $val->Unit }}</td>
-                                <td>{{ $val->Qty }}</td>
-                                <td>{{ $val->UnitPrice }} $</td>
-                                <td>{{ $val->TotalPrice }} $</td>
-                                <td>{{ $val->country != null ? $val->country->CountryName : '-' }}</td>
+                @if ($application_head->applicationType_id == 27)
+                    <div style="margin-top: 80em;margin-bottom: 10px;">
+                        <span style="margin-left:30px;">Ref: {{ $application_head->ReferenceID }}</span>
+                        <span style="margin-left: 39em;">ပူးတွဲ</span>
+                    </div>
+                    <table class="tb_price">
+                        <thead>
+                            <tr class="tr">
+                                <th colspan="8"><b>{{ $titleName }}</b></th>
                             </tr>
-                        @endforeach
-                    @else
+                            <tr>
+                                <th>စဉ်</th>
+                                <th>အမည်</th>
+                                <th>HS ကုတ်</th>
+                                <th>ရေတွက်ပုံ</th>
+                                <th>အရေအတွက်</th>
+                                <th>တစ်ခုချင်းတန်ဖိုး</th>
+                                <th>စုစုပေါင်းတန်ဖိုး</th>
+                                <th>တင်သွင်းသည့်နိုင်ငံ</th>
+                            </tr>
+                        </thead>
+                        @php
+                            $i = 1;
+                            $total = 0;
+                        @endphp
                         @foreach ($items as $val)
                             @php
                                 $total += $val->Qty * $val->drawback->UnitPrice;
@@ -2668,13 +2578,38 @@
                                 <td>{{ $val->country != null ? $val->country->CountryName : '-' }}</td>
                             </tr>
                         @endforeach
-                    @endif
-                    <tr>
-                        <td colspan="6" style="text-align: center;">စုစုပေါင်းတန်ဖိုး</td>
-                        <td colspan="1">{{ $total }} $</td>
-                        <td></td>
-                    </tr>
-                </table>
+                        <tr>
+                            <td colspan="6" style="text-align: center;">စုစုပေါင်းတန်ဖိုး</td>
+                            <td colspan="1">{{ $total }} $</td>
+                            <td></td>
+                        </tr>
+                    </table>
+                @else
+                    @include('admin.reexport-machine-raw-print',[
+                        'referenceID' => $application_head->ReferenceID,
+                        'title' => $titleName,
+                        'name' => 'အမည်',
+                        'qty' => 'Qty',
+                        'price' => 'UnitPrice',
+                        'total' => 'TotalPrice',
+                        'hasCountry' => true,
+                    ])
+                    {{-- @foreach ($items as $val)
+                        @php
+                            $total += $val->TotalPrice;
+                        @endphp
+                        <tr>
+                            <td>{{ $i++ }}</td>
+                            <td>{{ $val->Description }}</td>
+                            <td>{{ $val->hsCode->code }}</td>
+                            <td>{{ $val->Unit }}</td>
+                            <td>{{ $val->Qty }}</td>
+                            <td>{{ $val->UnitPrice }} $</td>
+                            <td>{{ $val->TotalPrice }} $</td>
+                            <td>{{ $val->country != null ? $val->country->CountryName : '-' }}</td>
+                        </tr>
+                    @endforeach --}}
+                @endif
                 <br>
                 {{-- repair and return --}}
             @elseif($application_head->applicationType_id == 25)

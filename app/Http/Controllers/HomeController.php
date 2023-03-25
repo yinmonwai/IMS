@@ -1681,6 +1681,7 @@ class HomeController extends Controller
     {
         $application_head = ApplicationHead::find($id);
         $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
+        $countries = Country::all();
 
         $letter_head = $approveLetter->approve_letter_no->LetterNo;
         $micInfo = MICInformation::first();
@@ -1689,7 +1690,7 @@ class HomeController extends Controller
 
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
 
-        return view('machine.initialRawReplyLetter', compact('application_head', 'letter_head', 'raws', 'invoices', 'micInfo'));
+        return view('machine.initialRawReplyLetter', compact('application_head', 'letter_head', 'raws', 'invoices', 'micInfo','countries'));
     }
 
     // Export
@@ -2193,6 +2194,61 @@ class HomeController extends Controller
             $att->update([
                 'path' => $fileAttach,
                 'FileSize' => $fileattachSize,
+                'status_id' => 1,
+            ]);
+        }
+        $times = $application_head->InvestorApplyTimes;
+         $apply_times = $times + 1;
+         // dd($gg);
+         $application_head->update([
+             'status_id' => 10,
+             'InvestorApplyTimes' => $apply_times,
+             'FinalApplyDate' => now(),
+         ]);
+         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
+         return redirect()->route('home');
+    }
+    public function itemReApply(Request $request,$id){
+        $application_head = ApplicationHead::find($id);
+
+        $reAttaches = ItemAttach::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        $invoices = Invoice::where('applicationHead_id', $id)->where('status_id', 0)->get();
+
+        foreach($reAttaches as $att){
+            // delete existing file
+            $file = public_path().$att->path;
+            File::delete($file);
+
+            $attach = $request->file('attach'.$att->id.'');
+            $upload_path = public_path().'/item_attach/';
+            $name = Str::random(40).'ItemAttach'.time().'.'.$attach->getClientOriginalExtension();
+            $attach->move($upload_path, $name);
+            $fileAttach = '/item_attach/'.$name;
+            $fileattachSize = number_format(File::size(public_path($fileAttach)) / 1048576, 3).' MB';
+
+            $att->update([
+                'path' => $fileAttach,
+                'FileSize' => $fileattachSize,
+                'status_id' => 1,
+            ]);
+        }
+
+        foreach($invoices as $att){
+            // delete existing file
+            $file = public_path().$att->path;
+            File::delete($file);
+
+            $invoice = $request->file('invoice'.$att->id.'');
+            $upload_path = public_path().'/item_attach/';
+            $name = Str::random(40).'ItemAttach'.time().'.'.$invoice->getClientOriginalExtension();
+            $invoice->move($upload_path, $name);
+            $fileAttach = '/item_attach/'.$name;
+            $fileattachSize = number_format(File::size(public_path($fileAttach)) / 1048576, 3).' MB';
+
+            $att->update([
+                'InvoiceAttach' => $fileAttach,
+                'InvoiceFileSize' => $fileattachSize,
                 'status_id' => 1,
             ]);
         }
