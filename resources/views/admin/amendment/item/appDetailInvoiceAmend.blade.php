@@ -696,7 +696,7 @@
                                                         <input type="checkbox" name="attach{{ $attach->id }}"
                                                             class="mr-4" id="des{{ $attach->id }}">
                                                         <label
-                                                            for="des{{ $attach->id }}">{{ $attach->attach_description->name }}</label>
+                                                            for="des{{ $attach->id }}">{{ $attach->attach_description->nameMM }}</label>
                                                     </p>
                                                 </div>
                                                 <div class="col-2">
