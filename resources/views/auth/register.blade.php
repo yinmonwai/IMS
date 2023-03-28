@@ -20,7 +20,7 @@
                         <div class="col-5 d-flex align-items-center justify-content-end">
                             <label class="required" for="registration_no">
                                 <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                <span class="en">Registeration No</span>
+                                <span class="en">Company Registeration No.</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -62,8 +62,8 @@
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
                             <label class="required" for="permit_no">
-                                <span class="mm">ခွင့်ပြုမိန့်အမှတ်</span>
-                                <span class="en">Permit No.</span>
+                                <span class="mm">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်</span>
+                                <span class="en">Permit/Endorsement No.</span>
                             </label>
                         </div>
                         <div class="col-7">
@@ -83,8 +83,8 @@
                     <div class="row">
                         <div class="col-5 d-flex align-items-center justify-content-end">
                             <label class="required" for="permit_type">
-                                <span class="mm">ခွင့်ပြုမိန့်</span>
-                                <span class="en">Permit Type</span>
+                                <span class="mm">ခွင့်ပြုမိန့်/အတည်ပြုမိန့် <br> အမျိုးအစား</span>
+                                <span class="en">Permit/Endorsement Type</span>
                             </label>
                         </div>
                         <div class="col-7">
