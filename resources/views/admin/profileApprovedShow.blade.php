@@ -4666,7 +4666,6 @@
     <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
 
     <script src="{{ asset('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/jointVenture.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
