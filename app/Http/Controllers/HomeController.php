@@ -88,6 +88,7 @@ class HomeController extends Controller
 
     public function applyForms()
     {
+        if (!profile()->freezed) return redirect()->route('profile.index');
         $bo = ApplicationType::where('category_id', 1)
             ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
         foreach ($bo as $key => $item) {
@@ -118,6 +119,7 @@ class HomeController extends Controller
      */
     public function index(Request $request)
     {
+        if (!profile()->freezed) return redirect()->route('profile.index');
         // dd($request->all());
         $applicationType = ApplicationType::all();
         $section = Section::all();

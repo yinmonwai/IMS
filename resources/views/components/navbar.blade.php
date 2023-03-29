@@ -140,86 +140,38 @@
     }
 </style>
 
-{{-- <nav class="bg-green shadow">
-
-    <ul class="nav-items-container d-flex"> --}}
-@php
-    $profile = DB::table('profiles')
-        ->where('user_id', Auth::user()->id)
-        ->where('status', '2')
-        ->count();
-
-    $profileDetail = DB::table('profiles')
-        ->where('user_id', Auth::user()->id)
-        ->first();
-@endphp
-{{-- <li class="nav-item {{ Request::is('home') ? 'active' : '' }}" >
-            <a href="{{url('home')}}">
-                <span class="en">Home</span>
-                <span class="mm">မူလစာမျက်နှာ</span>
-            </a>
-        </li>
-        <li class="nav-item {{ Request::is('profile') ? 'active' : '' }}">
-            <a href="{{url('profile')}}">
-                <span class="en">Profile</span>
-                <span class="mm">ကုမ္ပဏီ အချက်အလက်များ</span>
-            </a>
-        </li>
-        <li class="nav-item {{$profile == 0 ? 'd-none':''}} {{ Request::is('applyForms') ? 'active' : '' }}">
-            <a href="{{ url('applyForms') }}">
-                <span class="en">Apply Forms</span>
-                <span class="mm">လျှောက်လွှာများ</span>
-            </a>
-        </li>
-
-        <li class="ml-auto p-2">
-            a
-        </li>
-
-
-
-    </ul>
-
-
-</nav> --}}
-
 <nav class="navbar p-0 px-2 bg-green shadow">
     <ul class="nav gap-1">
-        @php
-            $profile = DB::table('profiles')
-                ->where('user_id', Auth::user()->id)
-                ->where('status', '2')
-                ->count();
-
-            $profileDetail = DB::table('profiles')
-                ->where('user_id', Auth::user()->id)
-                ->first();
-        @endphp
-        <li class="nav-item {{ Request::is('home') ? 'active' : '' }}">
-            <a href="{{ url('home') }}" class="mx-1">
-                <span class="en">Home</span>
-                <span class="mm">မူလစာမျက်နှာ</span>
-            </a>
-        </li>
-        <li class="nav-item {{ Request::is('profile') ? 'active' : '' }}">
+        @if (profile()->freezed)
+            <li @class(['nav-item', 'active' => Request::is('home')])">
+                <a href="{{ url('home') }}" class="mx-1">
+                    <span class="en">Home</span>
+                    <span class="mm">မူလစာမျက်နှာ</span>
+                </a>
+            </li>
+        @endif
+        <li @class(['nav-item', 'active' => Request::is('profile')])">
             <a href="{{ url('profile') }}">
                 <span class="en">Profile</span>
                 <span class="mm">ကုမ္ပဏီ အချက်အလက်များ</span>
             </a>
         </li>
-        <li class="nav-item {{ $profile == 0 ? 'd-none' : '' }} {{ Request::is('applyForms') ? 'active' : '' }}">
-            <a href="{{ url('applyForms') }}">
-                <span class="en">Apply Forms</span>
-                <span class="mm">လျှောက်လွှာများ</span>
-            </a>
-        </li>
+        @if (profile()->freezed)
+            <li @class(['nav-item', 'active' => Request::is('applyForms')])">
+                <a href="{{ url('applyForms') }}">
+                    <span class="en">Apply Forms</span>
+                    <span class="mm">လျှောက်လွှာများ</span>
+                </a>
+            </li>
+        @endif
 
     </ul>
     <div class="d-flex gap-2 align-items-center">
         <x-lang />
         <div class="dropdown">
             <button onclick="myFunction()" class="dropbtn" style="font-weight: bold;">{{ Auth::user()->name }}&nbsp;<img
-                    src="{{ asset('images/arrow-204-48.png') }}" style="pointer-events: none;" width="15" height="15"></button>
+                    src="{{ asset('images/arrow-204-48.png') }}" style="pointer-events: none;" width="15"
+                    height="15"></button>
             <div id="myDropdown" class="dropdown-content">
                 <a href="{{ route('user.index') }}">
                     <div class="en">Update User Info</div>
