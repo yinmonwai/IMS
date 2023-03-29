@@ -31,9 +31,11 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="modallabel mb-2 required" style="padding:0px;"><span
-                                    class="mm">ခန့်မှန်းဝင်ငွေ</span><span class="en">Expected Income</span></label>
-                            <input min="0" type="number" step="0.001" class="form-control expected_income1" name="expected_income" required>
+                            <label class="modallabel required">
+                                <span id="s_label_eng" class="en"></span>
+                                <span id="s_label_mm" class="mm"></span>
+                            </label>
+                            <input class="form-control Service_Description mt-2" required>
                         </div>
                     </div>
                     <div class="row mt-2">
@@ -52,13 +54,10 @@
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="modallabel required">
-                                <span id="s_label_eng" class="en"></span>
-                                <span id="s_label_mm" class="mm"></span>
-                            </label>
-                            <input class="form-control Service_Description mt-2" required>
+                            <label class="modallabel mb-2 required" style="padding:0px;"><span
+                                    class="mm">ခန့်မှန်းဝင်ငွေ</span><span class="en">Expected Income</span></label>
+                            <input min="0" type="number" step="0.001" class="form-control expected_income1" name="expected_income" required>
                         </div>
-
                         @foreach (range(1, 10) as $year)
                             <div class="row mt-5">
                                 <span style="font-size:20px;font-weight:bold;color:gray" class="py-1">

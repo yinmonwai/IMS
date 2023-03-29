@@ -54,7 +54,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
                                 <th colspan="55" style="text-align:left"><span class="en">Foreign
-                                        Product list(Foreign Export)</span><span
+                                        Product list(Foreign Export As per proposal)</span><span
                                         class="mm">အဆိုပြုချက်ပါမူလထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span></th>
                             </tr>
                             <tr>
@@ -197,7 +197,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
                                 <th colspan="55" style="text-align:left"><span class="en">Foreign
-                                        Product list(Foreign Export)</span><span
+                                        Product list(Foreign Export Extension)</span><span
                                         class="mm">အဆိုပြုချက်ပါထပ်တိုးထုတ်ကုန်စာရင်း(ပြည်ပတင်ပို့)</span></th>
                             </tr>
                             <tr>
@@ -399,7 +399,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
                                 <th colspan="55" style="text-align:left;"><span class="en">Local
-                                        Products(Local Sell)</span><span
+                                        Products(Local Sell As per proposal)</span><span
                                         class="mm">အဆိုပြုချက်ပါမူလထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span>
                                 </th>
                             </tr>
@@ -546,7 +546,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr">
                                 <th colspan="55" style="text-align:left;"><span class="en">Local
-                                        Products(Local Sell)</span><span
+                                        Products(Local Sell Extension)</span><span
                                         class="mm">အဆိုပြုချက်ပါထပ်တိုးထုတ်ကုန်စာရင်း(ပြည်တွင်းရောင်းချ)</span>
                                 </th>
                             </tr>
@@ -792,7 +792,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr" style="text-align:left;">
                                 <th colspan="55">
-                                    <span class="en">Foreign Services</span>
+                                    <span class="en">Foreign Services (As per proposal)</span>
                                     <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်ပ)</span>
                                 </th>
                             </tr>
@@ -992,7 +992,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr" style="text-align:left;">
                                 <th colspan="55">
-                                    <span class="en">Foreign Services</span>
+                                    <span class="en">Foreign Services (Extension)</span>
                                     <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုထပ်တိုးပမာဏ(ပြည်ပ)</span>
                                 </th>
                             </tr>
@@ -1256,7 +1256,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr" style="text-align:left;">
                                 <th colspan="55">
-                                    <span class="en">Local Services</span>
+                                    <span class="en">Local Services (As per proposal)</span>
                                     <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်တွင်း)</span>
                                 </th>
                             </tr>
@@ -1456,7 +1456,7 @@
                         <thead style="vertical-align:middle; text-align:center;">
                             <tr class="tr" style="text-align:left;">
                                 <th colspan="55">
-                                    <span class="en">Local Services</span>
+                                    <span class="en">Local Services (Extension)</span>
                                     <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုထပ်တိုးပမာဏ(ပြည်တွင်း)</span>
                                 </th>
                             </tr>
