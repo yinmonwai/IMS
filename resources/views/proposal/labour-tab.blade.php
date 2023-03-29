@@ -33,15 +33,15 @@
                                     ISCO-08)</span> <span class="en">Employment Classification
                                     <br>(according to ISCO-08)</span>
                             </th>
-                            <th colspan="8" style="text-align:center;" rowspan="1"><span class="en">Maximum
+                            <th colspan="6" style="text-align:center;" rowspan="1"><span class="en">Maximum
                                     Employees in 10 Years </span> <span class="mm">၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့်
                                     စုစုပေါင်းဝန်ထမ်း</span></th>
                         </tr>
                         <tr>
-                            <th colspan="4" style="text-align:center;" rowspan="1">
+                            <th colspan="3" style="text-align:center;" rowspan="1">
                                 <span class="en">Local Staff </span> <span class="mm">မြန်မာနိုင်ငံသား</span>
                             </th>
-                            <th colspan="4" style="text-align:center;" rowspan="1">
+                            <th colspan="3" style="text-align:center;" rowspan="1">
                                 <span class="en">Expatriates</span> <span class="mm">နိုင်ငံခြားသား</span>
                             </th>
                         </tr>
@@ -49,10 +49,6 @@
                             <th style="width: 50px;text-align:center;">
                                 <span class="en">MIC Approved Quantity </span> <span
                                     class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
-                            </th>
-                            <th style="width: 100px;text-align:center;">
-                                <span class="en">Rate of Salary Per Month <br>(MMK)</span> <span
-                                    class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(MMK) </span>
                             </th>
                             <th style="width: 50px;text-align:center;">
                                 <span class="en">Appointed Employees </span> <span
@@ -65,10 +61,6 @@
                             <th style="width: 50px;text-align:center;">
                                 <span class="en">MIC Approved Quantity </span> <span
                                     class="mm">အဆိုပြုချက်ပါအရေအတွက် </span>
-                            </th>
-                            <th style="width: 100px;text-align:center;">
-                                <span class="en">Rate of Salary Per Month <br>(USD)</span> <span
-                                    class="mm">ပျမ်းမျှလစာနှုန်းထား <br>(USD) </span>
                             </th>
                             <th style="width: 50px;text-align:center;">
                                 <span class="en">Appointed Employees </span> <span
@@ -92,12 +84,10 @@
                                 </span> <span class="en">Total </span>
                             </th>
                             <th rowspan="1" colspan="1" style="border-color: white;" class="mmtotal"></th>
-                            <th rowspan="1" colspan="1"></th>
                             <th rowspan="1" colspan="1" class="mmPermit"></th>
                             <th rowspan="1" colspan="1" class="mmIncrease"></th>
 
                             <th rowspan="1" colspan="1" style="border-color: white;" class="forTotal"></th>
-                            <th rowspan="1" colspan="1"></th>
                             <th rowspan="1" colspan="1" class="forPermit"></th>
                             <th rowspan="1" colspan="1" class="forIncrease"></th>
 

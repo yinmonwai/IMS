@@ -32,6 +32,7 @@ $(document).ready(function () {
             totalpercent: $("#totalpercent").val(),
             ultiInvest: $('#ultiInvest').val(),
             ultiCountry: $('.ultiCountry').val(),
+            hasUltimateShareholder: $("input[name=hasUltimateShareholder]:checked").val(),
         };
         console.log(data);
         $.ajaxSetup({
@@ -69,7 +70,7 @@ $(document).ready(function () {
                     $("#errorShareholder").html("");
                     alert(response.message);
                     $("#shareholder_info").modal("hide");
-                    $("#shareholder_info").find("input").val("");
+                    $("#shareholder_info").find("input:not([type=radio])").val("");
                     $("#shareholder_info").find("textarea").val("");
                     $(".shareNationality").val("");
                     $("#currency1").val("");
@@ -89,7 +90,7 @@ $(document).ready(function () {
     $("#shareholder_info").on("hidden.bs.modal",function(){
         $("#errorShareholder").html("");
         $("#InCoGo").val("Individual").trigger("change");
-        $("#shareholder_info").find("input").val("");
+        $("#shareholder_info").find("input:not([type=radio])").val("");
         $("#shareholder_info").find("textarea").val("");
         $(".shareNationality").val("").trigger('change');
         $("#currency1").val("");
@@ -128,19 +129,23 @@ $(document).ready(function () {
                     $("#loan").val(response.loan),
                     $("#ckltotal").val(response.ckltotal),
                     $("#currency2_id").val(response.currency2_id),
-                    $("#totalpercent").val(response.totalpercent),
-                    $('#ultiInvest').val(response.ultiInvest),
-                    $(".ultiCountry")
-                    .select({
-                        theme: "bootstrap-5",
-                        width: $(this).data("width")
-                            ? $(this).data("width")
-                            : $(this).hasClass("w-100")
-                            ? "100%"
-                            : "style",
-                        dropdownParent: "#shareholder_info",
-                    })
-                    .val(response.ultiCountry).trigger("change")
+                    $("#totalpercent").val(response.totalpercent);
+                    if(response.ultiInvest){
+                        $('input[name="hasUltimateShareholder"][value="1"]').prop('checked', true).trigger('change');
+                        $('#ultiInvest').val(response.ultiInvest);
+                        $(".ultiCountry").select({
+                            theme: "bootstrap-5",
+                            width: $(this).data("width")
+                                ? $(this).data("width")
+                                : $(this).hasClass("w-100")
+                                ? "100%"
+                                : "style",
+                            dropdownParent: "#shareholder_info",
+                        }).val(response.ultiCountry).trigger("change");
+
+                    }else{
+                        $('input[name="hasUltimateShareholder"][value="0"]').prop('checked', true).trigger('change');
+                    }
                     $(".shareNationality")
                     .select({
                         theme: "bootstrap-5",
@@ -177,6 +182,8 @@ $(document).ready(function () {
                 if (response.shareholder.length !== 0) {
                     var shareName = "";
                     let profileStatus = response.profile[0].status;
+                    var ultiInvestorName = "";
+                    var ultiCountryName = "";
                     $.each(response.shareholder, function (key, item) {
                         if (item.type == "Individual") {
                             shareName = item.name;
@@ -185,6 +192,8 @@ $(document).ready(function () {
                         } else {
                             shareName = item.GovernmentName;
                         }
+                        ultiInvestorName = item.ultiInvest? item.ultiInvest :"-";
+                        ultiCountryName = item.ultiInvest? item.ulticountry.CompanyName:"-";
                         let sharedata =
                             "<tr>\
                                 <td>" +
@@ -194,10 +203,10 @@ $(document).ready(function () {
                             shareName +
                             "</td>\
                                 <td>" +
-                            item.ultiInvest +
+                            ultiInvestorName +
                             "</td>\
                                 <td>" +
-                            item.ulticountry.CountryName +
+                            ultiCountryName +
                             "</td>\
                                 <td>" +
                             item.qty +

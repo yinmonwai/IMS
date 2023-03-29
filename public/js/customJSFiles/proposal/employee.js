@@ -22,11 +22,9 @@ $(document).ready(function () {
                                 <td>${i + 1}</td>
                                 <td>${p.PositionName}</td>
                                 <td>${p.employee_local.quantity}</td>
-                                <td>${p.employee_local.amount}</td>
                                 <td>${p.employee_local.PermittedList}</td>
                                 <td>${p.employee_inc_local.quantity}</td>
                                 <td>${p.employee_foreign.quantity}</td>
-                                <td>${p.employee_foreign.amount}</td>
                                 <td>${p.employee_foreign.PermittedList}</td>
                                 <td>${p.employee_inc_foreign.quantity}</td>
                             </tr>`;
@@ -132,12 +130,12 @@ $(document).ready(function () {
             id: emp_list.querySelector('form').id.value,
             position: $(".position").val(),
             "Qty[1]": mmQty,
-            "Currency[1]": $(".mmCurrency").val(),
-            "Amount[1]": mmAmount,
+            // "Currency[1]": $(".mmCurrency").val(),
+            // "Amount[1]": mmAmount,
             "PermitList[1]": mmPermitList,
             "Qty[2]": forQty,
-            "Currency[2]": $(".forCurrency").val(),
-            "Amount[2]": forAmount,
+            // "Currency[2]": $(".forCurrency").val(),
+            // "Amount[2]": forAmount,
             "PermitList[2]": forPermitList,
             "IncreaseList[1]": mmIncList,
             "IncreaseList[2]": forIncList,

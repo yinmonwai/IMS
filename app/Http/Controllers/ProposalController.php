@@ -53,10 +53,10 @@ class ProposalController extends Controller
                 },
             ],
             'Qty.*' => 'required|integer',
-            'Amount.*' => 'required|numeric',
-            'Currency.*' => 'required|exists:currencies,id',
             'PermitList.*' => 'required|integer',
             'IncreaseList.*' => 'required|integer',
+            // 'Amount.*' => 'required|numeric',
+            // 'Currency.*' => 'required|exists:currencies,id',
         ]);
 
         $labourType_id = 2;
@@ -67,10 +67,10 @@ class ProposalController extends Controller
                 'user_id' => Auth::user()->id,
             ], [
                 'position_id' => $request->position,
-                'currency_id' => $request->Currency[$i],
                 'quantity' => $request->Qty[$i],
-                'amount' => $request->Amount[$i],
                 'PermittedList' => $request->PermitList[$i],
+                // 'currency_id' => $request->Currency[$i],
+                // 'amount' => $request->Amount[$i],
             ]);
 
             profile()->proposal_labour_inc()->updateOrCreate([

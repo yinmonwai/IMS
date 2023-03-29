@@ -36,8 +36,8 @@
             <div class="col-6 row">
                 <fieldset class="">
                     <label for="exchange_rate" class="form-label">
-                        <span class="mm">ငွေလဲလှယ်မှုနှုန်း</span>
-                        <span class="en">Exchange Rate</span>
+                        <span class="mm">ငွေလဲလှယ်မှုနှုန်း (မူလ) </span>
+                        <span class="en">Exchange Rate (As Per Proposal) </span>
                     </label>
 
                     <input type="number" min="0" step="any" id="exchange_rate" class="form-control" name="exchange_rate"

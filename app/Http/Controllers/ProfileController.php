@@ -1322,8 +1322,8 @@ class ProfileController extends Controller
             'shareGovernmentName' => 'required_if:type,Government',
             'shareGovAddress' => 'required_if:type,Government',
 
-            'ultiInvest' => 'required',
-            'ultiCountry' => 'required',
+            'ultiInvest' => 'required_if:hasUltimateShareholder,1',
+            'ultiCountry' => 'required_if:hasUltimateShareholder,1',
         ])->sometimes(
             ['currency2_id', 'totalpercent', 'incash', 'inkind', 'loan'],
             [
@@ -1358,6 +1358,10 @@ class ProfileController extends Controller
         } else {
             $country = $request->country2;
         }
+
+        $ultiInvest = $request->hasUltimateShareholder == 1 ? $request->ultiInvest : null;
+        $ultiCountry = $request->hasUltimateShareholder == 1 ? $request->ultiCountry : null;
+
         Shareholder::updateOrCreate(['id' => $request->id], [
             'type' => request('type'),
             'country_id' => $country,
@@ -1382,8 +1386,8 @@ class ProfileController extends Controller
             'ckltotal' => request('ckltotal'),
             'currency2_id' => request('currency2_id'),
             'totalpercent' => request('totalpercent'),
-            'ultiInvest' => request('ultiInvest'),
-            'ultiCountry' => request('ultiCountry'),
+            'ultiInvest' => $ultiInvest,
+            'ultiCountry' => $ultiCountry,
 
         ]);
 
@@ -1836,14 +1840,11 @@ class ProfileController extends Controller
             // 'landRentTo' => 'required',
             'landOwnerType' => 'required',
             'landContactName' => 'required',
-            'landContactPosition' => 'required',
             'landRegion' => 'required',
             'landDistrict' => 'required',
             'landTownship' => 'required',
             'landWard' => 'required',
             'landAddress' => 'required',
-            'landContactPhone' => 'required',
-            'landContactEmail' => 'required',
             // 'landArea' => 'required',
             // 'landType' => 'required',
         ];

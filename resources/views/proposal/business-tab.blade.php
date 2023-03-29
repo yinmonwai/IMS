@@ -7,7 +7,7 @@
             <div class="col-12 mt-3">
                 <fieldset class="form-group">
                     <label class="required"><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား </span><span class="en">Type of
-                            Business</span></label> <br>
+                            Business </span></label> <br>
                     <select name="comBusinessType" class="form-select search"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
@@ -19,7 +19,7 @@
                     <div class="row">
                         <div class="col">
                             <label for="" class="modallabel col-md-12 mt-3 required"><span class="en">Business
-                                    System</span><span class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</span></label>
+                                    System </span><span class="mm">လုပ်ငန်းဆောင်ရွက်မှုစနစ် </span></label>
                             <select name="businessSystem" class="form-select mt-1 businessSystem"
                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
                                 <option value="">Select</option>
@@ -37,7 +37,7 @@
                             </select>
                         </div>
                         <div class="col" id="otherBS">
-                            <label class="modallabel col-md-12 mt-3 required" style="padding:0px;"><span
+                            <label class="modallabel col-md-12 mt-3" style="padding:0px;"><span
                                     class="mm">အခြားလုပ်ငန်းဆောင်ရွက်မှုစနစ်</span><span class="en">
                                     Other Business System </span></label>
                             <input name="otherBusinessSystem" value="{{ $profile->other_business_system?->name }}"
@@ -46,7 +46,7 @@
                     </div>
                     <label class="modallabel col-md-12 mt-3 required" style="padding:0px;"><span
                             class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်) </span><span class="en">
-                            Bushiness Type (Detail) </span></label>
+                            Type of Business (Detail) </span></label>
                     <textarea name="businessTypeDes" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->BusinessTypeDes }}</textarea>
                 </fieldset>
             </div>
@@ -80,9 +80,9 @@
     </div> --}}
             <div class="col-md-12 mt-3">
                 <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း <span
-                        class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                        class="text-danger">(သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                 </span>
-                <span class="en">Investment Period<span class="text-danger">(*Including previous
+                <span class="en">Investment Period <span class="text-danger">(Including previous
                         investment period)</span>
                 </span>
                 <br>
@@ -133,9 +133,9 @@
 
             <div class="col-md-12 mt-4">
                 <span class="mm">တည်ဆောက်ရေးကာလ <span
-                        class="text-danger">(*သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                        class="text-danger">(သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                 </span>
-                <span class="en">Construction Period<span class="text-danger">(*Including previous
+                <span class="en">Construction Period <span class="text-danger">(Including previous
                         construction extend)</span>
                 </span>
                 <br>

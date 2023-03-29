@@ -11,7 +11,10 @@ class ProposalEmployee extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'profile_id', 'position_id', 'currency_id', 'quantity', 'amount', 'PermittedList', 'labourType_id'];
+    protected $fillable = ['user_id', 'profile_id', 'position_id', 'quantity', 'PermittedList', 'labourType_id',
+        // 'currency_id',
+        // 'amount',
+    ];
 
     public function position()
     {

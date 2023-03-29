@@ -72,21 +72,21 @@
                     </div>
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label class="required"><span class="mm">အလုပ်အကိုင်
+                            <label><span class="mm">အလုပ်အကိုင်
                                 </span><span class="en">Job</span></label>
                             <input id="landContactPosition" class="form-control mt-2" name="landContactPosition">
                         </fieldset>
                     </div>
                     <div class="col-6 mt-2">
                         <fieldset class="form-group">
-                            <label class="required"><span class="mm">ဖုန်းနံပါတ်
+                            <label><span class="mm">ဖုန်းနံပါတ်
                                 </span><span class="en">Phone Number</span></label>
                             <input id="landContactPhone" class="form-control mt-2" name="landContactPhone">
                         </fieldset>
                     </div>
                     <div class="col-6 mt-2">
                         <fieldset class="form-group">
-                            <label class="required"><span class="mm">အီးမေးလ်လိပ်စာ
+                            <label><span class="mm">အီးမေးလ်လိပ်စာ
                                 </span><span class="en">Email</span></label>
                             <input id="landContactEmail" class="form-control mt-2" name="landContactEmail">
                         </fieldset>
