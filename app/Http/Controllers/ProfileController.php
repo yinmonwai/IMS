@@ -278,6 +278,14 @@ class ProfileController extends Controller
      */
     public function store(Request $request)
     {
+        $upload_max_filesize = env('upload_max_filesize', 1024 * 15);
+        $formatted = ($upload_max_filesize / 1024) . 'MB';
+        validator(request()->allFiles(), [
+            "*" => "size:{$formatted}",
+        ], [
+            'size' => "The attachment :attribute exceed upload file size {$formatted}",
+        ])->validate();
+
         /** @var Profile */
         $profile = Auth::user()->profile;
         $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
