@@ -2,8 +2,8 @@
     <div class="container">
         <div class="mt-3">
             <h3 class="my-4 text-center">
-                <span class="mm">ရင်းနှီးမြှုပ်နှံသူ/ ကမကထပြုသူ သတင်းအချက်အလက်</span>
-                <span class="en">Investor/ Promoter Information</span>
+                <span class="mm">ရင်းနှီးမြှုပ်နှံသူ/ ကမကထပြုသူ သတင်းအချက်အလက် (အဆိုပြုချက်ပါ)</span>
+                <span class="en">Investor/ Promoter Information (As per proposal)</span>
             </h3>
             <div class="row">
                 <div class="col-md-6">
@@ -347,8 +347,8 @@
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
                             <label class="required">
-                                <span class="mm">လိပ်စာ</span>
-                                <span class="en">Address</span>
+                                <span class="mm">အစိုးရဌာနလိပ်စာ</span>
+                                <span class="en">Government Department Address</span>
                             </label>
                             <br />
                             <textarea id="government_field" class="form-control" name="investor_gov_address"
@@ -551,8 +551,8 @@
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
                             <label class="required">
-                                <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
-                                <span class="en">Company Address</span>
+                                    <span class="mm ulti_address_mm"></span>
+                                    <span class="en ulti_address_en"></span>
                             </label>
                             <br />
                             <textarea class="form-control" name="ultimateAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->ultimate_address }}</textarea>
@@ -754,8 +754,8 @@
                     <div class="col-12 mt-3">
                         <fieldset class="form-group">
                             <label class="required">
-                                <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
-                                <span class="en">Company Address</span>
+                                <span class="mm parent_address_mm"></span>
+                                <span class="en parent_address_en"></span>
                             </label>
                             <br />
                             <textarea class="form-control" name="parentAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->parentAddress }}</textarea>
@@ -816,5 +816,944 @@
                 </div>
             </div>
         </div>
+        <x-yes-no class="col-12" name="currentRadio" :value="$profile->hasCurrentInvestor">
+            <x-slot name="title">
+                <span class="mm">လက်ရှိ ရင်းနှီးမြှုပ်နှံသူ အချက်အလက် ရှိပါသလား။</span>
+                <span class="en">Do you have Present Investor Information? </span>
+            </x-slot>
+        </x-yes-no>
+        <div id="currentRadio" @class(['d-none' => !$profile->hasCurrentInvestor]) >
+            <div class="mt-3">
+                <h3 class="my-4 text-center">
+                    <span class="mm">ရင်းနှီးမြှုပ်နှံသူ/ ကမကထပြုသူ သတင်းအချက်အလက် (လက်ရှိ)</span>
+                    <span class="en">Investor/ Promoter Information (Present)</span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="" class="my-2 required">
+                            <span class="mm">ရင်းနှီးမြှုပ်နှံသူအမျိုးအစား</span>
+                            <span class="en">Investor Type</span>
+                        </label>
+                        <select id="current_investor_type" class="form-select" name="current_main_investor_type"
+                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            <option selected value="">Choose Investor Type</option>
+                            <option value="1" @if ($profile->current_main_investor_type == 1) selected @endif>
+                                Individual</option>
+                            <option value="2" @if ($profile->current_main_investor_type == 2) selected @endif>
+                                Company</option>
+                            <option value="3" @if ($profile->current_main_investor_type == 3) selected @endif>
+                                Government</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="current_inv_individual">
+                    <div class="form-check form-check-inline mt-3">
+                        <input id="current_investorLocal" class="form-check-input" type="radio" name="current_investorRadio"
+                            value="1" checked @if ($profile->current_investorType == 'local') checked @endif
+                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                        <label class="form-check-label" for="current_investorLocal">
+                            <span class="en">Myanmar Citizen</span>
+                            <span class="mm">မြန်မာနိုင်ငံသား</span>
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline mt-3">
+                        <input id="current_investorForeign" class="form-check-input" type="radio" name="current_investorRadio"
+                            value="0" @if ($profile->current_investorType == 'foreign') checked @endif
+                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                        <label class="form-check-label" for="current_investorForeign">
+                            <span class="en">Foreign</span>
+                            <span class="mm">နိုင်ငံခြားသား</span>
+                        </label>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ရင်းနှီးမြှုပ်နံသူ/ ကမကထပြုသူ အမည်</span>
+                                    <span class="en">Investor/ Promoter Name</span>
+                                </label>
+                                <input id="current_individual_field" class="form-control" name="current_comInvestorName"
+                                    value="{{ $profile->current_InvestorName }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 current_localInvestor @if ($profile->current_investorType == 'foreign') d-none @endif mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">နိုင်ငံသားစိစစ်ရေးကဒ်ပြားအမှတ်</span>
+                                    <span class="en">NRC No</span>
+                                </label>
+                                <input id="current_individual_field" class="form-control" name="current_localInvestorNRC"
+                                    value="{{ $profile->current_NRC }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 current_localInvestor @if ($profile->current_investorType == 'foreign') d-none @endif mt-3">
+                            <fieldset class="form-group">
+                                <label>
+                                    <span class="mm">ဖက်စ်</span>
+                                    <span class="en">Fax</span>
+                                </label>
+                                <input id="current_individual_field" class="form-control" name="current_investor_individual_local_fax"
+                                    value="{{ $profile->current_investor_individual_local_fax }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 current_localInvestor @if ($profile->current_investorType == 'foreign') d-none @endif mt-3">
+                            <fieldset class="form-group">
+                                <label>
+                                    <span class="mm">အီးမေးလ်လိပ်စာ</span>
+                                    <span class="en">Email Address</span>
+                                </label>
+                                <input id="current_individual_field" class="form-control" name="current_emailLocal"
+                                    value="{{ $profile->current_emailAddress }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 current_localInvestor @if ($profile->current_investorType == 'foreign') d-none @endif mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ဖုန်းနံပါတ်</span>
+                                    <span class="en">Phone No</span>
+                                </label>
+                                <input id="current_individual_field" class="form-control" name="current_phoneNoLocal"
+                                    value="{{ $profile->current_phoneNo }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="current_foreignInvestor @if ($profile->current_investorType == 'local' || $profile->current_investorType == null) d-none @endif">
+                        <div class="row">
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ပါ့စပိုစ်နံပတ်</span>
+                                        <span class="en">Passport No</span>
+                                    </label>
+                                    <input id="current_individual_field" class="form-control" name="current_investorPassport"
+                                        value="{{ $profile->current_InvestorPassport }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">နိုင်ငံသား</span>
+                                        <span class="en">Nationality</span>
+                                    </label>
+                                    <select id="current_individual_field" name="current_investorNationality"
+                                        class="form-control search current_individual_field"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        <option value="">Select</option>
+                                        @foreach ($nationality as $result)
+                                            <option value="{{ $result->id }}"
+                                                {{ $result->id == $profile->current_InvestorNationality_id ? 'selected' : '' }}>
+                                                {{ $result->NationalityName }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">ဖက်စ်</span>
+                                        <span class="en">Fax</span>
+                                    </label>
+                                    <input id="current_individual_field" class="form-control"
+                                        name="current_investor_individual_foreign_fax"
+                                        value="{{ $profile->current_investor_individual_foreign_fax }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">အီးမေးလ်လိပ်စာ</span>
+                                        <span class="en">Emial Address</span>
+                                    </label>
+                                    <input id="current_individual_field" class="form-control" name="current_emailForeign"
+                                        value="{{ $profile->current_emailAddress }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ဖုန်းနံပါတ်</span>
+                                        <span class="en">Phone No</span>
+                                    </label>
+                                    <input id="current_individual_field" class="form-control" name="current_phoneNoForeign"
+                                        value="{{ $profile->current_phoneNo }}" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ပြည်ပလိပ်စာ</span>
+                                    <span class="en"> Address in Foreign</span>
+                                </label>
+                                <br />
+                                <textarea id="current_individual_field" class="form-control" name="current_comIncorporateAddress"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->current_ForeignAddress }}</textarea>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="col-12 mt-3">
+                        <fieldset class="form-group">
+                            <label class="required">
+                                <span class="mm">ပြည်တွင်းလိပ်စာ</span>
+                                <span class="en"> Address in Local</span>
+                            </label>
+                            <br />
+                            <textarea id="current_individual_field" class="form-control" name="current_comLocalAddress"
+                                {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->current_LocalAddress }}</textarea>
+                        </fieldset>
+                    </div>
+                </div>
+                <div id="current_inv_company">
+                    <div class="row mt-3">
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ကုမ္ပဏီအမည်</span>
+                                    <span class="en">Company Name</span>
+                                </label>
+                                <input id="current_company_field" class="form-control" name="current_investor_company_name"
+                                    value="{{ $profile->current_investor_company_name }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                    <span class="en">Company Registration No</span>
+                                </label>
+                                <input id="current_company_field" class="form-control" name="current_investor_company_registration_no"
+                                    value="{{ $profile->current_investor_company_registration_no }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                    <span class="en">Company Registration Date</span>
+                                </label>
+                                <input id="current_company_field" type="date" class="form-control"
+                                    name="current_investor_company_registration_date"
+                                    value="{{ $profile->current_investor_company_registration_date }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">နိုင်ငံ</span>
+                                    <span class="en">Country</span>
+                                </label>
+                                <select name="current_investor_company_country_id" class="form-control company_field search"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <option value="">Select</option>
+                                    @foreach ($countries as $result)
+                                        <option value="{{ $result->id }}"
+                                            {{ $result->id == $profile->current_investor_company_country_id ? 'selected' : '' }}>
+                                            {{ $result->CountryName }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ဖုန်း</span>
+                                    <span class="en">Phone</span>
+                                </label>
+                                <input id="current_company_field" class="form-control" name="current_investor_company_phone"
+                                    value="{{ $profile->current_investor_company_phone }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label>
+                                    <span class="mm">ဖက်စ်</span>
+                                    <span class="en">Fax</span>
+                                </label>
+                                <input id="current_company_field" class="form-control" name="current_investor_company_fax"
+                                    value="{{ $profile->current_investor_company_fax }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label>
+                                    <span class="mm">အီးမေးလ်</span>
+                                    <span class="en">Email</span>
+                                </label>
+                                <input id="current_company_field" class="form-control" name="current_investor_company_email"
+                                    value="{{ $profile->current_investor_company_email }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ကုမ္ပဏီလိပ်စာ</span>
+                                    <span class="en">Company Address</span>
+                                </label>
+                                <br />
+                                <textarea id="current_company_field" class="form-control" name="current_investor_company_address"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->current_investor_company_address }}</textarea>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div id="current_inv_government">
+                    <div class="row mt-3">
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">အစိုးရဌာနအမည်</span>
+                                    <span class="en">Government Department Name</span>
+                                </label>
+                                <input id="current_government_field" class="form-control" name="current_investor_gov_department_name"
+                                    value="{{ $profile->current_investor_gov_department_name }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-6 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                    <span class="en">Ministry Name</span>
+                                </label>
+                                <input id="current_government_field" class="form-control" name="current_investor_gov_ministry_name"
+                                    value="{{ $profile->current_investor_gov_ministry_name }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">ဖုန်း</span>
+                                    <span class="en">Phone</span>
+                                </label>
+                                <input id="current_government_field" class="form-control" name="current_investor_gov_phone"
+                                    value="{{ $profile->current_investor_gov_phone }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label>
+                                    <span class="mm">ဖက်စ်</span>
+                                    <span class="en">Fax</span>
+                                </label>
+                                <input id="current_government_field" class="form-control" name="current_investor_gov_fax"
+                                    value="{{ $profile->current_investor_gov_fax }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-4 mt-3">
+                            <fieldset class="form-group">
+                                <label>
+                                    <span class="mm">အီးမေးလ်</span>
+                                    <span class="en">Email</span>
+                                </label>
+                                <input id="current_government_field" class="form-control" name="current_investor_gov_email"
+                                    value="{{ $profile->current_investor_gov_email }}"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                            </fieldset>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">အစိုးရဌာနလိပ်စာ</span>
+                                    <span class="en">Government Department Address</span>
+                                </label>
+                                <br />
+                                <textarea id="current_government_field" class="form-control" name="current_investor_gov_address"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->current_investor_gov_address }}</textarea>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <x-yes-no class="col-12" name="current_ultimateInfo"
+                    :value="$profile->current_ultimate_organization_type != 0">
+                    <x-slot name="title">
+                        <span class="mm">အဆင့်အမြင့်ဆုံးအဖွဲ့အစည်း</span>
+                        <span class="en">Ultimate Organization</span>
+                    </x-slot>
+                </x-yes-no>
+                <div id="current_ultimateInfo" @class(['d-none' => $profile->current_ultimate_organization_type == 0, "my-3"])>
+                    <div class="row">
+                        <div class="col-6 current_ultimateTypeSelect">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                    <span class="en">Organization Type</span>
+                                </label>
+                                <select class="form-control current_ultimateType" name="current_ultimateType"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <option value="Company"
+                                        {{ $profile->current_ultimate_organization_type == 'Company' ? 'selected' : '' }}>
+                                        Company
+                                    </option>
+                                    <option value="Government"
+                                        {{ $profile->current_ultimate_organization_type == 'Government' ? 'selected' : '' }}>
+                                        Government
+                                    </option>
+                                </select>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div id="current_ultimate_company" class="current_ultimateCom">
+                        <div class="row mt-3">
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ကုမ္ပဏီအမည်</span>
+                                        <span class="en">Company Name</span>
+                                    </label>
+                                    <input id="current_ultimateCompanyName" class="form-control" name="current_ultimateCompanyName"
+                                        value="{{ $profile->current_ultimate_company_name }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                        <span class="en">Company Registration No</span>
+                                    </label>
+                                    <input id="current_ultimateRegistrationNo" class="form-control" name="current_ultimateRegistrationNo"
+                                        value="{{ $profile->current_ultimate_company_registration_no }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                        <span class="en">Company Registration Date</span>
+                                    </label>
+                                    <input id="current_ultimateCompanyRegistrationDate" type="date" class="form-control"
+                                        name="current_ultimate_company_registration_date"
+                                        value="{{ $profile->current_ultimate_company_registration_date }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">နိုင်ငံ</span>
+                                        <span class="en">Country</span>
+                                    </label>
+                                    <select name="current_ultimateCountry"
+                                        class="form-control current_ultimate_company_country current_ultimateCountry search"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        <option value="">Select</option>
+                                        @foreach ($countries as $result)
+                                            <option value="{{ $result->id }}"
+                                                {{ $result->id == $profile->current_ultimate_established_country ? 'selected' : '' }}>
+                                                {{ $result->CountryName }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ဖုန်း</span>
+                                        <span class="en">Phone</span>
+                                    </label>
+                                    <input id="current_ultimateCompanyPhone" class="form-control" name="current_ultimate_company_phone"
+                                        value="{{ $profile->current_ultimate_company_phone }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">ဖက်စ်</span>
+                                        <span class="en">Fax</span>
+                                    </label>
+                                    <input id="current_ultimateCompanyFax" class="form-control" name="current_ultimate_company_fax"
+                                        value="{{ $profile->current_ultimate_company_fax }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">အီးမေးလ်</span>
+                                        <span class="en">Email</span>
+                                    </label>
+                                    <input id="current_ultimateCompanyEmail" class="form-control" name="current_ultimate_company_email"
+                                        value="{{ $profile->current_ultimate_company_email }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="current_government_company" class="current_ultimateGov">
+                        <div class="row mt-3">
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">အစိုးရဌာနအမည်</span>
+                                        <span class="en">Government Department Name</span>
+                                    </label>
+                                    <input id="current_ultimateGovName" class="form-control" name="current_ultimateGovName"
+                                        value="{{ $profile->current_ultimate_gov_name }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                        <span class="en">Ministry Name</span>
+                                    </label>
+                                    <input id="current_ultimateMinistryName" class="form-control" name="current_ultimate_gov_ministry_name"
+                                        value="{{ $profile->current_ultimate_gov_ministry_name }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ဖုန်း</span>
+                                        <span class="en">Phone</span>
+                                    </label>
+                                    <input id="current_ultimateGovPhone" class="form-control" name="current_ultimate_gov_phone"
+                                        value="{{ $profile->current_ultimate_gov_phone }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">ဖက်စ်</span>
+                                        <span class="en">Fax</span>
+                                    </label>
+                                    <input id="current_ultimateGovFax" class="form-control" name="current_ultimate_gov_fax"
+                                        value="{{ $profile->current_ultimate_gov_fax }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">အီးမေးလ်</span>
+                                        <span class="en">Email</span>
+                                    </label>
+                                    <input id="current_ultimateGovEmail" class="form-control" name="current_ultimate_gov_email"
+                                        value="{{ $profile->current_ultimate_gov_email }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                        <span class="mm current_ulti_address_mm"></span>
+                                        <span class="en current_ulti_address_en"></span>
+                                </label>
+                                <br />
+                                <textarea class="form-control" name="current_ultimateAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->current_ultimate_address }}</textarea>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <x-yes-no class="col-12" name="current_parentInfo"
+                    :value="$profile->current_ParentOrganizationType != 0">
+                    <x-slot name="title">
+                        <span class="mm">ပင်မအဖွဲ့အစည်း</span>
+                        <span class="en">Principal Organization</span>
+                    </x-slot>
+                </x-yes-no>
+                <div id="current_parentInfo" @class(['d-none' => $profile->current_ParentOrganizationType == 0, "my-3"])>
+                    <div class="row">
+                        <div class="col-6 current_parentTypeSelect">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
+                                    <span class="en">Organization Type</span>
+                                </label>
+                                <select class="form-control current_parentType" name="current_parentType"
+                                    {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                    <option value="Company"
+                                        {{ $profile->current_ParentOrganizationType == 'Company' ? 'selected' : '' }}>
+                                        Company
+                                    </option>
+                                    <option value="Government"
+                                        {{ $profile->current_ParentOrganizationType == 'Government' ? 'selected' : '' }}>
+                                        Government
+                                    </option>
+                                </select>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div id="current_parent_company" class="current_parentCom">
+                        <div class="row mt-3">
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ကုမ္ပဏီအမည်</span>
+                                        <span class="en">Company Name</span>
+                                    </label>
+                                    <input id="current_parentCompanyName" class="form-control" name="current_parentCompanyName"
+                                        value="{{ $profile->current_ParentCompanyName }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                        <span class="en">Company Registration No</span>
+                                    </label>
+                                    <input id="current_parentRegistrationNo" class="form-control" name="current_ParentRegistrationNo"
+                                        value="{{ $profile->current_ParentRegistrationNo }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                        <span class="en">Company Registration Date</span>
+                                    </label>
+                                    <input id="current_parentCompanyRegistrationDate" type="date" class="form-control"
+                                        name="current_parent_company_registration_date"
+                                        value="{{ $profile->current_parent_company_registration_date }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">နိုင်ငံ</span>
+                                        <span class="en">Country</span>
+                                    </label>
+                                    <select name="current_parentCountry"
+                                        class="form-control current_parent_company_country current_parentCountry search"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                        <option value="">Select</option>
+                                        @foreach ($countries as $result)
+                                            <option value="{{ $result->id }}"
+                                                {{ $result->id == $profile->current_parentEstablishCountry ? 'selected' : '' }}>
+                                                {{ $result->CountryName }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ဖုန်း</span>
+                                        <span class="en">Phone</span>
+                                    </label>
+                                    <input id="current_parentCompanyPhone" class="form-control" name="current_parent_company_phone"
+                                        value="{{ $profile->current_parent_company_phone }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">ဖက်စ်</span>
+                                        <span class="en">Fax</span>
+                                    </label>
+                                    <input id="current_parentCompanyFax" class="form-control" name="current_parent_company_fax"
+                                        value="{{ $profile->current_parent_company_fax }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">အီးမေးလ်</span>
+                                        <span class="en">Email</span>
+                                    </label>
+                                    <input id="current_parentCompanyEmail" class="form-control" name="current_parent_company_email"
+                                        value="{{ $profile->current_parent_company_email }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="current_government_company1" class="current_parentGov">
+                        <div class="row mt-3">
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">အစိုးရဌာနအမည်</span>
+                                        <span class="en">Government Department Name</span>
+                                    </label>
+                                    <input id="current_parentGovName" class="form-control" name="current_parentGovName"
+                                        value="{{ $profile->current_ParentGovName }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-6 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ဝန်ကြီးဌာနအမည်</span>
+                                        <span class="en">Ministry Name</span>
+                                    </label>
+                                    <input id="current_parentMinistryName" class="form-control" name="current_parent_gov_ministry_name"
+                                        value="{{ $profile->current_parent_gov_ministry_name }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label class="required">
+                                        <span class="mm">ဖုန်း</span>
+                                        <span class="en">Phone</span>
+                                    </label>
+                                    <input id="current_parentGovPhone" class="form-control" name="current_parent_gov_phone"
+                                        value="{{ $profile->current_parent_gov_phone }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">ဖက်စ်</span>
+                                        <span class="en">Fax</span>
+                                    </label>
+                                    <input id="current_parentGovFax" class="form-control" name="current_parent_gov_fax"
+                                        value="{{ $profile->current_parent_gov_fax }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                            <div class="col-4 mt-3">
+                                <fieldset class="form-group">
+                                    <label>
+                                        <span class="mm">အီးမေးလ်</span>
+                                        <span class="en">Email</span>
+                                    </label>
+                                    <input id="current_parentGovEmail" class="form-control" name="current_parent_gov_email"
+                                        value="{{ $profile->current_parent_gov_email }}"
+                                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mt-3">
+                            <fieldset class="form-group">
+                                <label class="required">
+                                    <span class="mm current_parent_address_mm"></span>
+                                    <span class="en current_parent_address_en"></span>
+                                </label>
+                                <br />
+                                <textarea class="form-control" name="current_parentAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->current_parentAddress }}</textarea>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
+
+<script>
+    $(document).ready(function() {
+            $('.ultimateType').change(function(e) {
+                e.preventDefault();
+                var select = $(this).val();
+                if (select == 'Company') {
+                    $('.ulti_address_mm').html("ကုမ္ပဏီလိပ်စာ");
+                    $('.ulti_address_en').html("Company Address");
+                } else if (select == 'Government') {
+                    $('.ulti_address_mm').html("အစိုးရဌာနလိပ်စာ");
+                    $('.ulti_address_en').html("Government Department Address");
+                }
+            }).change();
+
+            $('.parentType').change(function(e){
+                var select = $(this).val();
+                if (select == 'Company') {
+                    $('.parent_address_mm').html("ကုမ္ပဏီလိပ်စာ");
+                    $('.parent_address_en').html("Company Address");
+                } else if (select == 'Government') {
+                    $('.parent_address_mm').html("အစိုးရဌာနလိပ်စာ");
+                    $('.parent_address_en').html("Government Department Address");
+                }
+            }).change();
+
+            $('.current_ultimateType').change(function(e) {
+                e.preventDefault();
+                var select = $(this).val();
+                if (select == 'Company') {
+                    $('.current_ulti_address_mm').html("ကုမ္ပဏီလိပ်စာ");
+                    $('.current_ulti_address_en').html("Company Address");
+                } else if (select == 'Government') {
+                    $('.current_ulti_address_mm').html("အစိုးရဌာနလိပ်စာ");
+                    $('.current_ulti_address_en').html("Government Department Address");
+                }
+            }).change();
+
+            $('.current_parentType').change(function(e){
+                var select = $(this).val();
+                if (select == 'Company') {
+                    $('.current_parent_address_mm').html("ကုမ္ပဏီလိပ်စာ");
+                    $('.current_parent_address_en').html("Company Address");
+                } else if (select == 'Government') {
+                    $('.current_parent_address_mm').html("အစိုးရဌာနလိပ်စာ");
+                    $('.current_parent_address_en').html("Government Department Address");
+                }
+            }).change();
+
+            let current_investor_type = "{{ $profile->current_main_investor_type }}";
+            if (current_investor_type == 1) {
+                $('#current_inv_individual').show(800);
+                $('#current_inv_company').hide(1000);
+                $('#current_inv_government').hide(1000);
+            } else if (current_investor_type == 2) {
+                $('#current_inv_company').show(800);
+                $('#current_inv_individual').hide(1000);
+                $('#current_inv_government').hide(1000);
+            } else if (current_investor_type == 3) {
+                $('#current_inv_government').show(800);
+                $('#current_inv_individual').hide(1000);
+                $('#current_inv_company').hide(1000);
+            } else {
+                $('#current_inv_government').hide(1000);
+                $('#current_inv_individual').hide(1000);
+                $('#current_inv_company').hide(1000);
+            }
+            $('#current_investor_type').on('change', function() {
+                let current_inv_type = $(this).val();
+                let current_individual = document.querySelectorAll('#current_individual_field');
+                let current_company = document.querySelectorAll('#current_company_field');
+                let current_government = document.querySelectorAll('#current_government_field');
+
+                current_individual.forEach(ind => {
+                    ind.value = '';
+                });
+                $('.current_individual_field').val(null).trigger('change');
+
+                current_company.forEach(com => {
+                    com.value = '';
+                });
+                $('.current_company_field').val(null).trigger('change');
+
+                current_government.forEach(gov => {
+                    gov.value = '';
+                });
+
+
+                if (current_inv_type == 1) {
+                    $('#current_inv_individual').show(800);
+                    $('#current_inv_company').hide(1000);
+                    $('#current_inv_government').hide(1000);
+                } else if (current_inv_type == 2) {
+                    console.log("com")
+                    $('#current_inv_company').show(800);
+                    $('#current_inv_individual').hide(1000);
+                    $('#current_inv_government').hide(1000);
+                } else if (current_inv_type == 3) {
+                    console.log("gov")
+                    $('#current_inv_government').show(800);
+                    $('#current_inv_individual').hide(1000);
+                    $('#current_inv_company').hide(1000);
+                } else {
+                    $('#current_inv_government').hide(1000);
+                    $('#current_inv_individual').hide(1000);
+                    $('#current_inv_company').hide(1000);
+                }
+            });
+            /**
+         * Choose Individual Type (radio)
+         */
+        $("input[name='current_investorRadio']").click(function() {
+            let current_individual = document.querySelectorAll('#current_individual_field');
+            current_individual.forEach(ind => {
+                ind.value = '';
+            });
+            $('.current_individual_field').val(null).trigger('change');
+
+            if ($("#current_investorForeign").is(":checked")) {
+                $('.current_foreignInvestor').removeClass('d-none');
+                $(".current_foreignInvestor").show(1000);
+                $(".current_localInvestor").hide(1000);
+            } else {
+                $('.current_localInvestor').removeClass('d-none');
+                $(".current_foreignInvestor").hide(1000);
+                $(".current_localInvestor").show(1000);
+            }
+        });
+
+            /**
+                * Choose Parent Organization Type (select)
+            */
+            let current_parent_type = "{{ $profile->current_ParentOrganizationType }}";
+            if (current_parent_type == 'Company') {
+                $('.current_parentCom').show(800);
+                $('.current_parentGov').hide(1000);
+            } else if (current_parent_type == 'Government') {
+                $('.current_parentGov').show(800);
+                $('.current_parentCom').hide(1000);
+            }
+            $('.current_parentType').change(function(e) {
+                e.preventDefault();
+                var select = $(this).val();
+                if (select == 'Company') {
+                    $('.current_parentCom').show(800);
+                    $(".current_parentGov").hide(1000);
+                    $('.current_parentGov').find("input").val("");
+                    $('.current_parentGov').find("textarea").val("");
+                } else if (select == 'Government') {
+                    $('.current_parentGov').show(800);
+                    $('.current_parentCom').hide(1000);
+                    $('.current_parentCom').find("input").val("");
+                    $('.current_parentCom').find("textarea").val("");
+                    $('.current_parent_company_country').val(null).trigger('change');
+                }
+            }).change();
+
+            /**
+                * Choose ultimate Organization Type (select)
+            */
+            let current_ultimate_type = "{{ $profile->current_ultimate_organization_type }}";
+            if (current_ultimate_type == 'Company') {
+                $('.current_ultimateCom').show(800);
+                $('.current_ultimateGov').hide(1000);
+            } else if (current_ultimate_type == 'Government') {
+                $('.current_ultimateGov').show(800);
+                $('.current_ultimateCom').hide(1000);
+            }
+            $('.current_ultimateType').change(function(e) {
+                e.preventDefault();
+                var select = $(this).val();
+                if (select == 'Company') {
+                    $('.current_ultimateCom').show(800);
+                    $(".current_ultimateGov").hide(1000);
+                    $('.current_ultimateGov').find("input").val("");
+                    $('.current_ultimateGov').find("textarea").val("");
+                } else if (select == 'Government') {
+                    $('.current_ultimateGov').show(800);
+                    $('.current_ultimateCom').hide(1000);
+                    $('.current_ultimateCom').find("input").val("");
+                    $('.current_ultimateCom').find("textarea").val("");
+                    $('.current_ultimate_company_country').val(null).trigger('change');
+                }
+            }).change();
+
+        });
+</script>

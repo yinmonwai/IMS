@@ -199,7 +199,7 @@
             <div class="col-6">
                 <fieldset class="form-group">
                     <label class="required">
-                        <span class="mm">ခွင့်ပြုမိန့် /အတည်ပြုမိန့် </span>
+                        <span class="mm">ခွင့်ပြုမိန့် /အတည်ပြုမိန့်အမျိုးအစား </span>
                         <span class="en"> Permit/Endorsement Type</span>
                     </label>
                     <select name="comInvestmentType" class="form-control"
