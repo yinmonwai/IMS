@@ -541,7 +541,7 @@
                                             <fieldset class="form-group">
                                                 <label>
                                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
-                                                    <span class="en">Emial Address</span>
+                                                    <span class="en">Email Address</span>
                                                 </label>
                                                 <input id="individual_field" type="text" class="form-control"
                                                     name="emailForeign" value="{{ $profile->emailAddress }}" disabled

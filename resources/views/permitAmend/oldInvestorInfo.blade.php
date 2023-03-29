@@ -158,7 +158,7 @@
                             <fieldset class="form-group">
                                 <label>
                                     <span class="mm">အီးမေးလ်လိပ်စာ</span>
-                                    <span class="en">Emial Address</span>
+                                    <span class="en">Email Address</span>
                                 </label>
                                 <input id="old_individual_field" class="form-control" name="old_emailForeign"
                                     value="{{ $profile->emailAddress }}"
@@ -545,7 +545,7 @@
                             <fieldset class="form-group">
                                 <label class="required">
                                     <span class="mm">အီးမေးလ်လိပ်စာ </span>
-                                    <span class="en">Emial Address </span>
+                                    <span class="en">Email Address </span>
                                 </label>
                                 <input id="individual_field" class="form-control foreign_inv" name="emailForeign"
                                     value=""
