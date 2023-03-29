@@ -33,8 +33,11 @@
 
         $(document).on('change', 'input[type=radio][name="{{ $name }}"]:checked', function() {
             const value = Boolean(+this.value)
-            $(`#${target_yes}`).toggleClass('d-none', !value).find('input').prop('disabled', !value)
-            $(`#${target_no}`).toggleClass('d-none', value).find('input').prop('disabled', value)
+            $(`#${target_yes}`).toggleClass('d-none', !value).find('input, select, textarea').prop('disabled', !value)
+            $(`#${target_yes}`).find('input[type=radio]').trigger('change')
+            $(`#${target_no}`).toggleClass('d-none', value).find('input, select, textarea').prop('disabled', value)
+            $(`#${target_no}`).find('input[type=radio]').trigger('change')
         })
+        $('input[type=radio][name="{{ $name }}"]').trigger('change')
     </script>
 @endisset
