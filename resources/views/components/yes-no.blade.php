@@ -31,7 +31,7 @@
         const target_yes = @json($attributes['data-yes-target'] ?? $attributes['data-target'] ?? $name);
         const target_no = @json($attributes['data-no-target']);
 
-        $(document).on('change', 'input[type=radio][name="{{ $name }}"]', function() {
+        $(document).on('change', 'input[type=radio][name="{{ $name }}"]:checked', function() {
             const value = Boolean(+this.value)
             $(`#${target_yes}`).toggleClass('d-none', !value).find('input').prop('disabled', !value)
             $(`#${target_no}`).toggleClass('d-none', value).find('input').prop('disabled', value)
