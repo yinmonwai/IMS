@@ -821,8 +821,11 @@
                                 @endunless
                                 <th><span class="en">Information</span><span class="mm">အကြောင်းအရာ</span>
                                 </th>
+
                                 <th><span class="en">Foreign Service Type</span><span
                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                <th><span class="en">Expected Income</span><span class="mm">ခန့်မှန်းဝင်ငွေ</span></th>
+
                                 <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
                                     HS ကုတ်နံပါတ်</span></th>
 
@@ -830,7 +833,6 @@
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                 <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
                                 <th><span class="en">Unit Price</span><span class="mm">ဈေးနှုန်း</span>
                                 </th>
 
@@ -1021,6 +1023,8 @@
                                 </th>
                                 <th><span class="en">Foreign Service Type</span><span
                                         class="mm">ပြည်ပဝန်ဆောင်မှုအမျိုးအစား</span></th>
+                                <th><span class="en">Expected Income</span><span class="mm">ခန့်မှန်းဝင်ငွေ</span></th>
+
                                 <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
                                     HS ကုတ်နံပါတ်</span></th>
                                 <!-- First Year Start -->
@@ -1214,7 +1218,7 @@
                                 <th><span class="en">Qty</span><span class="mm">အရေအတွက်</span></th>
 
                                 <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
-
+                                <th><span class="en">Expected Income</span><span class="mm">ခန့်မှန်းဝင်ငွေ</span></th>
 
                                 <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
                                 </th>
@@ -1284,6 +1288,7 @@
                                 <th><span class="en">Local Service Type</span><span
                                         class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
                                 </th>
+                                <th><span class="en">Expected Income</span><span class="mm">ခန့်မှန်းဝင်ငွေ</span></th>
                                 <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
                                     HS ကုတ်နံပါတ်</span></th>
 
@@ -1483,6 +1488,7 @@
                                 <th><span class="en">Local Service Type</span><span
                                         class="mm">ပြည်တွင်းဝန်ဆောင်မှုအမျိုးအစား</span>
                                 </th>
+                                <th><span class="en">Expected Income</span><span class="mm">ခန့်မှန်းဝင်ငွေ</span></th>
                                 <th><span class="en">Service Name/ HS Code</span><span class="mm">ဝန်ဆောင်မှုအမည်/
                                     HS ကုတ်နံပါတ်</span></th>
 
@@ -1677,7 +1683,7 @@
 
                                 <th><span class="en">Unit</span><span class="mm">ရေတွက်ပုံ</span></th>
 
-
+                                <th><span class="en">Expected Income</span><span class="mm">ခန့်မှန်းဝင်ငွေ</span></th>
                                 <th><span class="en">Total Price</span><span class="mm">တန်ဖိုး</span>
                                 </th>
 

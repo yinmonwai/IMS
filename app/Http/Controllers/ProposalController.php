@@ -385,10 +385,11 @@ class ProposalController extends Controller
         $rules = [
             'Description' => 'required',
             'type' => 'required',
-            'proposalHsCode_id' => 'required',
         ];
         if ($is_product) {
             $rules['Brand'] = 'required';
+        }else{
+            $rules['expected_income'] = 'required';
         }
 
         $request->validate($rules);
@@ -402,6 +403,7 @@ class ProposalController extends Controller
             'Brand' => $request->Brand,
             'Remark' => $request->Remark,
             'IsProposal' => 1,
+            'expected_income' => $request->expected_income,
             'IsActive' => 1,
             'product_type' => $request->product_type,
         ]);
@@ -463,9 +465,8 @@ class ProposalController extends Controller
         ];
         if ($product->product_type == 'product_foreign' || $product->product_type == 'product_local') {
             $rules['Brand'] = 'required';
-            $rules['proposalHsCode_id'] = 'required';
         } elseif ($product->product_type == 'service_foreign' || $product->product_type == 'service_local') {
-            $rules['proposalHsCode_id'] = 'required';
+            $rules['expected_income']='required';
         }
 
         $request->validate($rules);
@@ -475,6 +476,7 @@ class ProposalController extends Controller
             'Description' => $request->Description,
             'proposalHsCode_id' => $request->proposalHsCode_id,
             'Brand' => $request->Brand,
+            'expected_income' => $request->expected_income, //this request is from js data[]
             'Remark' => $request->Remark,
         ]);
 
@@ -520,7 +522,7 @@ class ProposalController extends Controller
             'qty' => 'required|integer|min:1',
             'total' => 'required|numeric|min:1',
             'export_type' => 'required|in:local,foreign',
-            'hs_code_id' => 'required|exists:hs_codes,id',
+            'hs_code_id' => '',
             'currency_id' => 'required|exists:currencies,id',
         ]), [
             'user_id' => Auth::user()->id,
@@ -553,7 +555,7 @@ class ProposalController extends Controller
             'brand' => 'required|string',
             'qty' => 'required|integer|min:1',
             'total' => 'required|numeric|min:1',
-            'hs_code_id' => 'required|exists:hs_codes,id',
+            'hs_code_id' => '',
         ]));
 
         return $id;
@@ -574,8 +576,9 @@ class ProposalController extends Controller
             'qty' => 'required|integer|min:1',
             'total' => 'required|numeric|min:1',
             'export_type' => 'required|in:local,foreign',
-            'hs_code_id' => 'required|exists:hs_codes,id',
+            'hs_code_id' => '',
             'currency_id' => 'required|exists:currencies,id',
+            'expected_income'=>'required',
             'remark' => '',
         ]);
     }

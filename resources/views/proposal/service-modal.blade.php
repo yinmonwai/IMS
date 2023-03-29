@@ -18,8 +18,8 @@
                     <input id="service_currency_id" type="hidden" name="service_currency_id">
                     <div id="errorService"></div>
                     <div class="row mt-2">
-                        <div class="col-md-4">
-                            <label class="required"><span class="mm">ဝန်ဆောင်မှုနှင့်ပတ်သက်သည့်အချက်အလက်
+                        <div class="col-md-6">
+                            <label class="required"><span class="mm">ဝန်ဆောင်မှုအချက်အလက်
                                 </span><span class="en">Information of Service </span>
                             </label>
                             <select id="serviceinfoselect" class="form-control mt-2" name="serviceinfotype">
@@ -30,13 +30,20 @@
                                     Extension</option>
                             </select>
                         </div>
-                        <div class="col-md-4">
-                            <label class="required mb-2">
+                        <div class="col-md-6">
+                            <label class="modallabel mb-2 required" style="padding:0px;"><span
+                                    class="mm">ခန့်မှန်းဝင်ငွေ</span><span class="en">Expected Income</span></label>
+                            <input min="0" type="number" step="0.001" class="form-control expected_income1" name="expected_income" required>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            <label class="mb-2">
                                 <span class="en">HS Code</span>
                                 <span class="mm">HS ကုတ်နံပါတ်</span>
                             </label>
                             <select class="form-control service_proposalHsCode_id product_service"
-                                name="proposalHsCode_id" required autocomplete="off">
+                                name="proposalHsCode_id" autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option id="Scode{{ $code->id }}" value="{{ $code->id }}">
@@ -44,7 +51,7 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <label class="modallabel required">
                                 <span id="s_label_eng" class="en"></span>
                                 <span id="s_label_mm" class="mm"></span>

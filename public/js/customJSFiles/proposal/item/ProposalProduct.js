@@ -652,7 +652,7 @@ async function renderProducts(export_type, tbody) {
     </td>`
                 : ""
         }
-        <td>${item.desc} / ${item.hs_code.code}</td>
+        <td>${item.desc} / ${item.hs_code?.code ?? '-'}</td>
         <td>${item.brand}</td>
         <td>${item.unit}</td>
         <td>${item.qty}</td>

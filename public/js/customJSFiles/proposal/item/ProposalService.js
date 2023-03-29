@@ -74,6 +74,7 @@ $(document).ready(function () {
             Description: $(".Service_Description").val(),
             type: $('#serviceinfoselect').val(),
             proposalHsCode_id: $(".service_proposalHsCode_id").val(),
+            expected_income: $('.expected_income1').val(),
             Remark: $(".Remark").val(),
 
             qty: [
@@ -188,6 +189,7 @@ $(document).ready(function () {
                 }
                 $(".modal-body #product_id").val(res.product.id);
                 $(".Service_Description").val(res.product.Description);
+                $('.expected_income1').val(res.product.expected_income);
                 $("#serviceinfoselect").val(res.product.type);
                 $(".Remark").val(res.product.Remark);
                 // Remove selected value
@@ -225,6 +227,7 @@ $(document).ready(function () {
             product_id: $("#product_id").val(),
             type: $('#serviceinfoselect').val(),
             proposalHsCode_id: $(".service_proposalHsCode_id").val(),
+            expected_income: $(".expected_income1").val(),
             Description: $(".Service_Description").val(),
             Remark: $(".Remark").val(),
 
@@ -367,7 +370,8 @@ $(document).ready(function () {
                                 row += `<td>-</td>`;
                             }
                             row += `<td>${val.Description}</td>`;
-                            row += `<td>${val.Description}<br>${code}</td>`;
+                            row += `<td>${val.expected_income}</td>`;
+                            row += `<td>${val.Description}<br>${code}</td>`
 
                     $.each(res.yearly_products, function (ykey, yval) {
                         if (val.id == yval.product_id) {
@@ -644,9 +648,10 @@ async function renderServices(export_type, tbody) {
                 : ""
         }
         <td>${item.desc}</td>
-        <td>${item.desc} / ${item.hs_code.code}</td>
-        <td>${item.unit}</td>
+        <td>${item.desc} / ${item.hs_code?.code ?? '-'}</td>
         <td>${item.qty}</td>
+        <td>${item.unit}</td>
+        <td>${item.expected_income ?? '-'}</td>
         <td>${item.total}</td>
         <td>${item.currency.type}</td>
         <td>${item.remark || '-'}</td>

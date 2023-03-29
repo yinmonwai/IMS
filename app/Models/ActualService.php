@@ -15,6 +15,7 @@ class ActualService extends Model
         'unit',
         'qty',
         'total',
+        'expected_income',
         'export_type',
         'hs_code_id',
         'currency_id',

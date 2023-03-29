@@ -43,13 +43,13 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label class="modallabel col-md-12 required mb-2">
+                            <label class="modallabel col-md-12 mb-2">
                                 <span class="mm">HS
                                     ကုတ်နံပါတ်</span>
                                 <span class="en">HS Code </span>
                             </label>
                             <select class="form-control proposalHsCode_id product_code" name="proposalHsCode_id"
-                                required autocomplete="off">
+                                autocomplete="off">
                                 <option value="">Select</option>
                                 @foreach ($hsCode as $code)
                                     <option id="Pcode{{ $code->id }}" value="{{ $code->id }}">
