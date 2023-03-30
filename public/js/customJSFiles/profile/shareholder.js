@@ -182,8 +182,6 @@ $(document).ready(function () {
                 if (response.shareholder.length !== 0) {
                     var shareName = "";
                     let profileStatus = response.profile[0].status;
-                    var ultiInvestorName = "";
-                    var ultiCountryName = "";
                     $.each(response.shareholder, function (key, item) {
                         if (item.type == "Individual") {
                             shareName = item.name;
@@ -192,8 +190,6 @@ $(document).ready(function () {
                         } else {
                             shareName = item.GovernmentName;
                         }
-                        ultiInvestorName = item.ultiInvest? item.ultiInvest :"-";
-                        ultiCountryName = item.ultiInvest? item.ulticountry.CompanyName:"-";
                         let sharedata =
                             "<tr>\
                                 <td>" +
@@ -203,10 +199,10 @@ $(document).ready(function () {
                             shareName +
                             "</td>\
                                 <td>" +
-                            ultiInvestorName +
+                            (item.ultiInvest ?? "-") +
                             "</td>\
                                 <td>" +
-                            ultiCountryName +
+                            (item.ulticountry?.CountryName ?? "-") +
                             "</td>\
                                 <td>" +
                             item.qty +

@@ -1359,9 +1359,6 @@ class ProfileController extends Controller
             $country = $request->country2;
         }
 
-        $ultiInvest = $request->hasUltimateShareholder == 1 ? $request->ultiInvest : null;
-        $ultiCountry = $request->hasUltimateShareholder == 1 ? $request->ultiCountry : null;
-
         Shareholder::updateOrCreate(['id' => $request->id], [
             'type' => request('type'),
             'country_id' => $country,
@@ -1386,8 +1383,8 @@ class ProfileController extends Controller
             'ckltotal' => request('ckltotal'),
             'currency2_id' => request('currency2_id'),
             'totalpercent' => request('totalpercent'),
-            'ultiInvest' => $ultiInvest,
-            'ultiCountry' => $ultiCountry,
+            'ultiInvest' =>  $request->hasUltimateShareholder == 1 ? $request->ultiInvest : null,
+            'ultiCountry' => $request->hasUltimateShareholder == 1 ? $request->ultiCountry : null,
 
         ]);
 

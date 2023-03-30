@@ -144,8 +144,8 @@
                                 </div>
                                 <div class="col-6">
                                     <fieldset class="form-group">
-                                        <label>ရာထူး</label>
-                                        <input type="text" value="{{ $land->ContactPosition }}"
+                                        <label>အလုပ်အကိုင်</label>
+                                        <input type="text" value="{{ $land->ContactPosition ?? "-" }}"
                                             class="form-control mt-2" name="landContactPosition"
                                             id="landContactPosition" disabled>
                                     </fieldset>
@@ -153,7 +153,7 @@
                                 <div class="col-6 mt-2">
                                     <fieldset class="form-group">
                                         <label>ဖုန်းနံပါတ်</label>
-                                        <input type="text" value="{{ $land->ContactPhone }}"
+                                        <input type="text" value="{{ $land->ContactPhone ?? "-" }}"
                                             class="form-control mt-2" name="landContactPhone" id="landContactPhone"
                                             disabled>
                                     </fieldset>
@@ -161,7 +161,7 @@
                                 <div class="col-6 mt-2">
                                     <fieldset class="form-group">
                                         <label>အီးမေးလ်လိပ်စာ</label>
-                                        <input type="text" value="{{ $land->ContactEmail }}"
+                                        <input type="text" value="{{ $land->ContactEmail ?? "-" }}"
                                             class="form-control mt-2" name="landContactEmail" id="landContactEmail"
                                             disabled>
                                     </fieldset>

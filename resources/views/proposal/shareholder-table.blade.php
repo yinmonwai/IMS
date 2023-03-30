@@ -18,8 +18,8 @@
                 <span class="en">Ultmate Investor Country</span>
             </th>
             <th>
-                <span class="mm">အရေအတွက်</span>
-                <span class="en">Quantity</span>
+                <span class="mm">ရှယ်ယာအရေအတွက်</span>
+                <span class="en">Number of Share</span>
             </th>
             <th>
                 <span class="mm">တစ်စုနှုန်းထား</span>
@@ -90,7 +90,7 @@
                                 item.ultiInvest +
                                 "</td>\
                                     <td>" +
-                                item.ulticountry.CountryName +
+                                item.ulticountry?.CountryName +
                                 "</td>\
                                     <td>" +
                                 item.qty +

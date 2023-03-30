@@ -2050,8 +2050,8 @@
                             <div class="col-6 row">
                                 <fieldset class="">
                                     <label for="exchange_rate" class="form-label">
-                                        <span class="mm">ငွေလဲလှယ်မှုနှုန်း</span>
-                                        <span class="en">Exchange Rate</span>
+                                        <span class="mm">ငွေလဲလှယ်မှုနှုန်း (မူလ)</span>
+                                        <span class="en">Exchange Rate (As Per Proposal)</span>
                                     </label>
                                     <input type="text" min="0" class="form-control" disabled
                                         value="{{ $profile->capital?->exchange_rate }}"
@@ -2644,16 +2644,16 @@
                                                                 aria-controls="" colspan="1">
                                                                 ဝန်ထမ်းအမျိုးအစား <br> (according to ISCO-08)
                                                             </th>
-                                                            <th colspan="8" style="text-align:center;"
+                                                            <th colspan="6" style="text-align:center;"
                                                                 rowspan="1"> ၁၀နှစ်အတွင်းအများဆုံးခန့်ထားမည့်
                                                                 စုစုပေါင်းဝန်ထမ်း</th>
                                                         </tr>
                                                         <tr>
-                                                            <th colspan="4" style="text-align:center;"
+                                                            <th colspan="3" style="text-align:center;"
                                                                 rowspan="1">
                                                                 မြန်မာနိုင်ငံသား
                                                             </th>
-                                                            <th colspan="4" style="text-align:center;"
+                                                            <th colspan="3" style="text-align:center;"
                                                                 rowspan="1">
                                                                 နိုင်ငံခြားသား
                                                             </th>
@@ -2662,9 +2662,7 @@
                                                             <th style="width: 50px;text-align:center;">
                                                                 အဆိုပြုချက်ပါအရေအတွက်
                                                             </th>
-                                                            <th style="width: 100px;text-align:center;">
-                                                                ပျမ်းမျှလစာနှုန်းထား<br>(MMK)
-                                                            </th>
+
                                                             <th style="width: 50px;text-align:center;">
                                                                 ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်
                                                             </th>
@@ -2674,9 +2672,7 @@
                                                             <th style="width: 50px;text-align:center;">
                                                                 အဆိုပြုချက်ပါအရေအတွက်
                                                             </th>
-                                                            <th style="width: 100px;text-align:center;">
-                                                                ပျမ်းမျှလစာနှုန်းထား<br>(USD)
-                                                            </th>
+
                                                             <th style="width: 50px;text-align:center;">
                                                                 ခန့်ထားပြီး၀န်ထမ်းအရေအတွက်
                                                             </th>
@@ -2713,16 +2709,12 @@
                                                                                 </td>
                                                                                 <td colspan="1">
                                                                                     {{ $local->quantity }}</td>
-                                                                                <td colspan="1">{{ $local->amount }}
-                                                                                </td>
                                                                                 <td colspan="1">
                                                                                     {{ $local->PermittedList }}</td>
                                                                                 <td colspan="1">
                                                                                     {{ $localInc->quantity }}</td>
                                                                                 <td colspan="1">
                                                                                     {{ $foreign->quantity }}</td>
-                                                                                <td colspan="1">
-                                                                                    {{ $foreign->amount }}</td>
                                                                                 <td colspan="1">
                                                                                     {{ $foreign->PermittedList }}</td>
                                                                                 <td colspan="1">
@@ -2753,7 +2745,6 @@
                                                             <th rowspan="1" colspan="1"
                                                                 style="border-color: white;" class=" ">
                                                                 {{ $mmTotal }}</th>
-                                                            <th rowspan="1" colspan="1"></th>
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $mmPermit }}</th>
                                                             <th rowspan="1" colspan="1" class="">
@@ -2761,7 +2752,6 @@
 
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $forTotal }}</th>
-                                                            <th rowspan="1" colspan="1"></th>
                                                             <th rowspan="1" colspan="1" class="">
                                                                 {{ $forPermit }}</th>
                                                             <th rowspan="1" colspan="1" class="">
@@ -4465,7 +4455,7 @@
                     <div class="row mt-3">
                         <div class="col-6">
                             <fieldset class="form-group">
-                                <label><span class="mm">အရေအတွက်</span><span class="en">Number of
+                                <label><span class="mm">ရှယ်ယာအရေအတွက်</span><span class="en">Number of
                                         Share</span></label>
                                 <input id="shareQty" type="number" class="form-control mt-2" disabled>
                             </fieldset>
@@ -4503,7 +4493,13 @@
                             </fieldset>
                         </div>
                     </div>
-                    <div class="row mt-3">
+                    <x-yes-no dynamic class="mt-2" name="hasUltimateShareholderAdmin" data-target="ultimate_shareholder_admin">
+                        <x-slot name="title">
+                            <span class="en">Has Ultimate Investor?</span>
+                            <span class="mm">အဆင့်အမြင့်ဆုံး ရင်းနှီးမြုပ်နှံသူ ရှိပါသလား?</span>
+                        </x-slot>
+                    </x-yes-no>
+                    <div id="ultimate_shareholder_admin" class="row mt-3 d-none">
                         <div class="row mt-3">
                             <div class="col-12 mt-3">
                                 <fieldset class="form-group">
@@ -4517,13 +4513,13 @@
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label class=""><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူအမည်</span><span class="en">Ultimate Investor Name</span></label>
+                                <label><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူအမည်</span><span class="en">Ultimate Investor Name</span></label>
                                 <input id="ultiInvest" type="text" class="form-control ultiInvest" name="ultiInvest" disabled>
                             </fieldset>
                         </div>
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
-                                <label class=""><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူနိုင်ငံ</span><span class="en">Ultmate Investor Country</span></label>
+                                <label><span class="mm">အဆင့်အမြင့်ဆုံးရင်းနှီးမြှုပ်နှံသူနိုင်ငံ</span><span class="en">Ultmate Investor Country</span></label>
                                 <select id="ultiCounty" class="form-control ultiCountry" name="ultiCountry" disabled>
                                 </select>
                             </fieldset>
