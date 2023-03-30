@@ -86,7 +86,7 @@ if (! function_exists('admin')) {
 if (! function_exists('profile')) {
     function profile(): Profile
     {
-        return user()->profile;
+        return user()->profile()->firstOrCreate(['status' => 0]);
     }
 }
 
