@@ -281,6 +281,18 @@
         </div>
     </div>
 </div>
+@push('modal')
+    @include('proposal.investment-period-modal')
+    @include('proposal.construction-period-modal')
+    @include('proposal.director-modal')
+    @include('proposal.shareholder-modal')
+@endpush
+@push('scripts')
+    <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/shareholder.js') }}"></script>
+@endpush
 <script>
     $(document).ready(function() {
         $(".businessSystem").change(function() {

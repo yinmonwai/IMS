@@ -100,4 +100,16 @@
 
     </div>
 </div>
+@push('modal')
+    @include('proposal.land-modal')
+    @include('proposal.land-rent-modal')
+    @include('proposal.land-area-modal')
+    @include('proposal.land-building-modal')
+@endpush
+@push('scripts')
+    <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/landRent.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/landAera.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
+@endpush
 @endsection

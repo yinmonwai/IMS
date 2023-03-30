@@ -184,10 +184,7 @@
                 </form>
             </div>
             @push('modal')
-                @include('proposal.land-modal')
-                @include('proposal.land-rent-modal')
-                @include('proposal.land-area-modal')
-                @include('proposal.land-building-modal')
+
                 @if ($profile->status === 0)
                     @include('proposal.submit-modal')
                 @endif
@@ -215,9 +212,7 @@
     @include('proposal.machine-modal')
     @include('proposal.raw-modal')
     @include('proposal.labour.appointed')
-    @include('proposal.shareholder-modal')
     @include('proposal.shareholder-detail-modal')
-    @include('proposal.director-modal')
     @include('proposal.export-country-modal')
     @include('proposal.transfer-info-modal')
     @include('proposal.loan-info-modal')
@@ -226,8 +221,6 @@
     @include('proposal.product-actual-modal')
     @include('proposal.service-modal')
     @include('proposal.service-actual-modal')
-    @include('proposal.investment-period-modal')
-    @include('proposal.construction-period-modal')
     @include('proposal.appointed-list-modal')
     @include('proposal.reinvestment-modal')
     @include('proposal.transfer-modal')
@@ -533,21 +526,13 @@
     <script src="{{ asset('js/customJSFiles/profile/transferCurrency.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
 
-    <script src="{{ asset('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/shareholder.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/landRent.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/landAera.js') }}"></script>
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
     <!-- Data Tables -->

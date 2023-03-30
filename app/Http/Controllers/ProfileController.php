@@ -786,12 +786,12 @@ class ProfileController extends Controller
             // 'current_ultimate_gov_fax' => $current_ultimate_gov_fax,
             // 'current_ultimate_gov_email' => $current_ultimate_gov_email,
 
-            'local_sale_ratio' => $request->localBusinessRatio,
-            'foreign_sale_ratio' => $request->foreignBusinessRatio,
+            // 'local_sale_ratio' => $request->localBusinessRatio,
+            // 'foreign_sale_ratio' => $request->foreignBusinessRatio,
 
-            'businessActivity_id' => $request->comBusinessType,
-            'BusinessTypeDes' => $request->businessTypeDes,
-            'business_system_id' => $request->businessSystem,
+            // 'businessActivity_id' => $request->comBusinessType,
+            // 'BusinessTypeDes' => $request->businessTypeDes,
+            // 'business_system_id' => $request->businessSystem,
             // 'romc' => $request->romc,
             // 'rofi' => $request->rofi,
 
@@ -799,10 +799,10 @@ class ProfileController extends Controller
             'service_export_type_id' => $request->SexportType,
         ]);
 
-        PermitLand::where('user_id', Auth::user()->id)
-            ->update([
-                'LandName' => $request->permitLand,
-            ]);
+        // PermitLand::where('user_id', Auth::user()->id)
+        //     ->update([
+        //         'LandName' => $request->permitLand,
+        //     ]);
 
         DB::transaction(function () use ($profile) {
             $profile->other_capital()
