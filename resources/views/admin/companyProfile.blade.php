@@ -2232,7 +2232,7 @@
                                         <span class="badge bg-primary">{{ $country->CountryName }}</span>
                                     @endforeach
                                 </td>
-                                <td>{{ $product_foreign->first()?->export?->ExportTypeMM }}</td>
+                                <td>{{ $profile->product_export_type?->ExportTypeMM }}</td>
                             </tr>
                         </table>
                         <!----Start---------------------------- ပြည်ပထုတ်ကုန် ---------------------------->
@@ -2771,7 +2771,7 @@
                                             <span class="badge bg-primary">{{ $country->CountryName }}</span>
                                         @endforeach
                                     </td>
-                                    <td>{{ $service_foreign->first()?->export?->ExportTypeMM }}</td>
+                                    <td>{{ $profile->service_export_type?->ExportTypeMM }}</td>
                                 </tr>
                             </table>
                             <div id="foreignServiceForm" class="table-responsive">
