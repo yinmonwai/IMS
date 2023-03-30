@@ -698,6 +698,13 @@ class ProfileController extends Controller
             'current_investor_company_address' => $current_investor_company_address,
 
             // Investor Government
+            'investor_gov_department_name' => $investor_gov_department_name,
+            'investor_gov_ministry_name' => $investor_gov_ministry_name,
+            'investor_gov_phone' => $investor_gov_phone,
+            'investor_gov_fax' => $investor_gov_fax,
+            'investor_gov_email' => $investor_gov_email,
+            'investor_gov_address' => $investor_gov_address,
+
             'current_investor_gov_department_name' => $current_investor_gov_department_name,
             'current_investor_gov_ministry_name' => $current_investor_gov_ministry_name,
             'current_investor_gov_phone' => $current_investor_gov_phone,
