@@ -254,3 +254,59 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        let investmentFormValueO = $('#investmentForm').val()
+        // console.log(investmentFormValueO);
+        if (investmentFormValueO == 3 || investmentFormValueO == 4) {
+            $("#RomcDiv").show();
+            $("#RofiDiv").show();
+        } else {
+            $("#RomcDiv").hide();
+            $("#RofiDiv").hide();
+        }
+        $(".romcInput").on("input", function() {
+            var total = 100;
+            var local = parseInt($(this).val());
+            $(".rofiInput").val(total - local);
+
+        });
+
+        $(".rofiInput").on("input", function() {
+            var total = 100;
+            var foreign = parseInt($(this).val());
+            $(".romcInput").val(total - foreign);
+        });
+
+        $('#investmentForm').on('change', function() {
+            $('.romcInput').val('');
+            $('.rofiInput').val('');
+            let investmentFormValue = $('#investmentForm').val()
+            console.log(investmentFormValue);
+
+            if (investmentFormValue == 1) {
+                $("#RomcDiv").hide();
+                $("#RofiDiv").hide();
+            }
+            if (investmentFormValue == 2) {
+                $("#RomcDiv").hide();
+                $("#RofiDiv").hide();
+            }
+            if (investmentFormValue == 0) {
+                $("#RomcDiv").hide();
+                $("#RofiDiv").hide();
+            }
+            if (investmentFormValue == 3) {
+                $("#RomcDiv").show();
+                $("#RofiDiv").show();
+            }
+            if (investmentFormValue == 4) {
+                $("#RomcDiv").show();
+                $("#RofiDiv").show();
+            }
+        });
+    });
+</script>
+@endpush
