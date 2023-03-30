@@ -211,7 +211,6 @@
 
     @include('proposal.machine-modal')
     @include('proposal.raw-modal')
-    @include('proposal.labour.appointed')
     @include('proposal.shareholder-detail-modal')
     @include('proposal.export-country-modal')
     @include('proposal.transfer-info-modal')
@@ -221,7 +220,6 @@
     @include('proposal.product-actual-modal')
     @include('proposal.service-modal')
     @include('proposal.service-actual-modal')
-    @include('proposal.appointed-list-modal')
     @include('proposal.reinvestment-modal')
     @include('proposal.transfer-modal')
 
@@ -518,13 +516,11 @@
         }
     </script>
     <!--employee-->
-    <script src="{{ asset('js/customJSFiles/proposal/employee.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/exportCountry.js') }}"></script>
 
     <script src="{{ asset('js/customJSFiles/profile/reinvestment.js') }}"></script>
     {{-- Transfer Currency Js --}}
     <script src="{{ asset('js/customJSFiles/profile/transferCurrency.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
 
     <script src="{{ asset('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>

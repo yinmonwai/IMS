@@ -415,4 +415,12 @@
         <x-files class="col" :item="$files->pull('increased_employment_list_attach')" />
     </div>
 </div>
+@push('modal')
+    @include('proposal.labour.appointed')
+    @include('proposal.appointed-list-modal')
+@endpush
+@push('scripts')
+    <script src="{{ asset('js/customJSFiles/proposal/employee.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
+@endpush
 @endsection
