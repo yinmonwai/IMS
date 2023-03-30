@@ -172,7 +172,7 @@
                                             <td>{{ $result->name }}</td>
                                             <td>{{ $result->phone }}</td>
                                             <td>{{ $result->email }}</td>
-                                            <td>{{ $result->nationality }}</td>
+                                            <td>{{ $result->nationality?->NationalityName }}</td>
                                             <td>{{ $result->nrcandpassport }}</td>
                                             <td>{{ $result->address }}</td>
                                         </tr>
