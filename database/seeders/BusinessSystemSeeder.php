@@ -16,7 +16,8 @@ class BusinessSystemSeeder extends Seeder
     public function run()
     {
         // placeholder `nameMM` from `name`
-        // DB::table('business_systems')->update(['nameMM' => DB::raw('name')]);
+        DB::table('business_systems')->update(['nameMM' => DB::raw('name')]);
+
         BusinessSystem::create([
             'name' => 'Franchise',
             'nameMM' => 'Franchise',
