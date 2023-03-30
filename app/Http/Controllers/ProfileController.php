@@ -712,6 +712,7 @@ class ProfileController extends Controller
             'current_investor_gov_email' => $current_investor_gov_email,
             'current_investor_gov_address' => $current_investor_gov_address,
 
+            'ParentOrganizationType' => $parentType,
             'current_ParentOrganizationType' => $current_parentType,
 
             // Common Fields
