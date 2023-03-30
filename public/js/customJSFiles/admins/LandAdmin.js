@@ -117,15 +117,15 @@ $(document).ready(function () {
                     $("#buildingInfo").append(noDataHTML);
                 }
 
-                $("#landDiv").hide(400);
-                $("#landDiv").show(600);
+                $("#landDiv").hide();
+                $("#landDiv").show();
             },
         });
     });
 
     $("#cancelBtn").click(function () {
-        $("#landDiv").hide(300);
-        $("#landTable").show(600);
-        $("#permitLandDiv").show(600);
+        $("#landDiv").hide();
+        $("#landTable").show();
+        $("#permitLandDiv").show();
     });
 });

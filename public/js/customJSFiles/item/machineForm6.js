@@ -1,5 +1,5 @@
 $(document).ready(function ($) {
-    $("#changeDiv").hide(800); // hide change div for proposal data update
+    $("#changeDiv").hide(); // hide change div for proposal data update
     var modal = $("#MachineModal");
 
     // auto calculate total price

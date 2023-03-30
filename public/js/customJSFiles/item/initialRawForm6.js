@@ -1,5 +1,5 @@
 $(document).ready(function ($) {
-    $("#changeDiv").hide(800); // hide change div for proposal data update
+    $("#changeDiv").hide(); // hide change div for proposal data update
     var modal = $("#RawModal");
     // getRaw();
 
@@ -19,7 +19,7 @@ $(document).ready(function ($) {
 
     // $(document).on("click", ".editRawBtn", function () {
     //     $("#changeNo").prop("checked", true);
-    //     $("#changeDiv").hide(800);
+    //     $("#changeDiv").hide();
     //     $(".hsCode_id option").removeAttr("selected");
     //     $(".country_id option").removeAttr("selected");
     //     $(".isTaxExempt").val();

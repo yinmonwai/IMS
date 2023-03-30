@@ -351,12 +351,12 @@
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
-            $("#alerttext").hide(600);
+            $("#alerttext").hide();
             $("input[name='IsChanged']").click(function() {
                 if ($("#changeYes").is(":checked")) {
-                    $("#alerttext").show(600);
+                    $("#alerttext").show();
                 } else {
-                    $("#alerttext").hide(600);
+                    $("#alerttext").hide();
                 }
             });
         });

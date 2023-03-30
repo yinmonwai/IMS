@@ -337,8 +337,8 @@
         });
 
         function textShow() {
-            // textForPass.show(300);
-            textForPass2.show(300);
+            // textForPass.show();
+            textForPass2.show();
         }
     </script>
 @endsection

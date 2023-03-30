@@ -869,9 +869,9 @@
             $('#landSave').removeClass('d-none');
             $('#buildingNewBtn').removeClass('d-none');
             $('#buildingActionCol').removeClass('d-none');
-            $('#landTable').hide(200);
-            $('#permitLandDiv').hide(200);
-            $('#landDiv').show(600);
+            $('#landTable').hide();
+            $('#permitLandDiv').hide();
+            $('#landDiv').show();
             $('#buildingTable').addClass('d-none');
             $('#otherRental').addClass('d-none');
             $("#otherNo").prop('checked', true);
@@ -888,9 +888,9 @@
             $('#otherNo').prop('checked', true);
         });
         $('#cancelBtn').click(function() {
-            $('#landDiv').hide(300);
-            $('#landTable').show(600);
-            $('#permitLandDiv').show(600);
+            $('#landDiv').hide();
+            $('#landTable').show();
+            $('#permitLandDiv').show();
         })
         $('input[name="otherCheck"]').click(function(event) {
             if ($("#otherYes").is(":checked")) {

@@ -156,8 +156,8 @@ $(document).ready(function () {
                     $("#landError").html("");
                     $("#landError").removeClass("alert alert-danger");
                     $("#landDiv").hide();
-                    $("#landTable").show(600);
-                    $("#permitLandDiv").show(600);
+                    $("#landTable").show();
+                    $("#permitLandDiv").show();
                     fetchLand();
                 }
             },
@@ -313,8 +313,8 @@ $(document).ready(function () {
                     $("#buildingInfo").append(noDataHTML);
                 }
 
-                $("#landDiv").hide(400);
-                $("#landDiv").show(600);
+                $("#landDiv").hide();
+                $("#landDiv").show();
             },
             error: function (res) {
                 console.log(res);

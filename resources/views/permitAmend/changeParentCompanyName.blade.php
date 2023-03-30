@@ -384,10 +384,10 @@
         $("input[name='share']").click(function() {
             if ($("#shareYes").is(":checked")) {
                 $("#shareChange").removeClass('d-none');
-                $("#shareChange").show(1000);
+                $("#shareChange").show();
                 $("#shareChange").find("input").attr("required", 'true');
             } else {
-                $("#shareChange").hide(1000);
+                $("#shareChange").hide();
                 $("#shareChange").find("input").val("");
                 $("#shareChange").find("input").removeAttr("required", 'true');
             }

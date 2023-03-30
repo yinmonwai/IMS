@@ -79,7 +79,7 @@ $(document).ready(function () {
         $("#errorLoan").html("");
         addTransferInfo.reset();
         $("#addTransferInfo").find("select, input").trigger('change');
-        $(".loanAttach").hide(1000);
+        $(".loanAttach").hide();
         $('#loanInformationButton').html('Save');
         $("#attachView").html("");
 
@@ -121,7 +121,7 @@ $(document).ready(function () {
                     alert(response.message);
                     $("#addTransferInfo").get(0).reset();
                     $("#addTransferInfo").find("select, input").trigger('change');
-                    $(".loanAttach").hide(1000);
+                    $(".loanAttach").hide();
                 }
             },
             error: function (response) {

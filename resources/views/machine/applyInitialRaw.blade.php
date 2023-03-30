@@ -467,9 +467,9 @@
     <script type="text/javascript">
         $("input[name='IsChanged']").click(function() {
             if ($("#changeYes").is(":checked")) {
-                $("#changeDiv").show(600);
+                $("#changeDiv").show();
             } else {
-                $("#changeDiv").hide(600);
+                $("#changeDiv").hide();
             }
         });
     </script>

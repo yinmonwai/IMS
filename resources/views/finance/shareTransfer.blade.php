@@ -365,10 +365,10 @@
             $(".parentCom").hide();
             $("input[name='shareType']").click(function() {
                 if ($("#shareYes").is(":checked")) {
-                    $(".parentCom").show(1000);
+                    $(".parentCom").show();
                     $('.comFormOfInvest').attr('required', '');
                 } else {
-                    $(".parentCom").hide(1000);
+                    $(".parentCom").hide();
                     $(".parentCom").find("select").val("");
                 }
             });

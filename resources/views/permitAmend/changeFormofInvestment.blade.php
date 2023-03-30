@@ -196,10 +196,10 @@
             $(".parentCom").hide();
             $("input[name='shareType']").click(function() {
                 if ($("#shareYes").is(":checked")) {
-                    $(".parentCom").show(1000);
+                    $(".parentCom").show();
                     $('.comFormOfInvest').attr('required', '');
                 } else {
-                    $(".parentCom").hide(1000);
+                    $(".parentCom").hide();
                     $(".parentCom").find("select").val("");
                 }
             });
@@ -208,14 +208,14 @@
             let investmentFormValueO = $('#comFormOfInvest').val()
             // console.log(investmentFormValueO);
             if (investmentFormValueO == 3 || investmentFormValueO == 4) {
-                $("#RomcDiv").show(500);
-                $("#RofiDiv").show(500);
+                $("#RomcDiv").show();
+                $("#RofiDiv").show();
                 //add required for investor ratio
                     // $('.inv_ratio').attr('required','true');
 
             } else {
-                $("#RomcDiv").hide(500);
-                $("#RofiDiv").hide(500);
+                $("#RomcDiv").hide();
+                $("#RofiDiv").hide();
 
                 //remove required for investor ratio
                     // $('.inv_ratio').removeAttr('required');
@@ -240,33 +240,33 @@
                 console.log(investmentFormValue);
 
                 if (investmentFormValue == 1) {
-                    $("#RomcDiv").hide(500);
-                    $("#RofiDiv").hide(500);
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
                     //remove required for investor ratio
                         $('.inv_ratio').removeAttr('required');
                 }
                 if (investmentFormValue == 2) {
-                    $("#RomcDiv").hide(500);
-                    $("#RofiDiv").hide(500);
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
                     //remove required for investor ratio
                         $('.inv_ratio').removeAttr('required');
                 }
                 if (investmentFormValue == 0) {
-                    $("#RomcDiv").hide(500);
-                    $("#RofiDiv").hide(500);
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
 
                     //remove required for investor ratio
                         $('.inv_ratio').removeAttr('required');
                 }
                 if (investmentFormValue == 3) {
-                    $("#RomcDiv").show(500);
-                    $("#RofiDiv").show(500);
+                    $("#RomcDiv").show();
+                    $("#RofiDiv").show();
                     //add required for investor ratio
                         $('.inv_ratio').attr('required','true');
                 }
                 if (investmentFormValue == 4) {
-                    $("#RomcDiv").show(500);
-                    $("#RofiDiv").show(500);
+                    $("#RomcDiv").show();
+                    $("#RofiDiv").show();
                     //add required for investor ratio
                         $('.inv_ratio').attr('required','true');
                 }

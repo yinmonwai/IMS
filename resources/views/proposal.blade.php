@@ -229,21 +229,21 @@
             let investor_type = "{{ $profile->main_investor_type }}";
             // console.log(investor_type);
             if (investor_type == 1) {
-                $('#inv_individual').show(800);
-                $('#inv_company').hide(1000);
-                $('#inv_government').hide(1000);
+                $('#inv_individual').show();
+                $('#inv_company').hide();
+                $('#inv_government').hide();
             } else if (investor_type == 2) {
-                $('#inv_company').show(800);
-                $('#inv_individual').hide(1000);
-                $('#inv_government').hide(1000);
+                $('#inv_company').show();
+                $('#inv_individual').hide();
+                $('#inv_government').hide();
             } else if (investor_type == 3) {
-                $('#inv_government').show(800);
-                $('#inv_individual').hide(1000);
-                $('#inv_company').hide(1000);
+                $('#inv_government').show();
+                $('#inv_individual').hide();
+                $('#inv_company').hide();
             } else {
-                $('#inv_government').hide(1000);
-                $('#inv_individual').hide(1000);
-                $('#inv_company').hide(1000);
+                $('#inv_government').hide();
+                $('#inv_individual').hide();
+                $('#inv_company').hide();
             }
             $('#investor_type').on('change', function() {
                 let inv_type = $(this).val();
@@ -268,23 +268,23 @@
 
                 if (inv_type == 1) {
                     console.log("indi")
-                    $('#inv_individual').show(800);
-                    $('#inv_company').hide(1000);
-                    $('#inv_government').hide(1000);
+                    $('#inv_individual').show();
+                    $('#inv_company').hide();
+                    $('#inv_government').hide();
                 } else if (inv_type == 2) {
                     console.log("com")
-                    $('#inv_company').show(800);
-                    $('#inv_individual').hide(1000);
-                    $('#inv_government').hide(1000);
+                    $('#inv_company').show();
+                    $('#inv_individual').hide();
+                    $('#inv_government').hide();
                 } else if (inv_type == 3) {
                     console.log("gov")
-                    $('#inv_government').show(800);
-                    $('#inv_individual').hide(1000);
-                    $('#inv_company').hide(1000);
+                    $('#inv_government').show();
+                    $('#inv_individual').hide();
+                    $('#inv_company').hide();
                 } else {
-                    $('#inv_government').hide(1000);
-                    $('#inv_individual').hide(1000);
-                    $('#inv_company').hide(1000);
+                    $('#inv_government').hide();
+                    $('#inv_individual').hide();
+                    $('#inv_company').hide();
                 }
             });
         })
@@ -302,12 +302,12 @@
 
             if ($("#investorForeign").is(":checked")) {
                 $('.foreignInvestor').removeClass('d-none');
-                $(".foreignInvestor").show(1000);
-                $(".localInvestor").hide(1000);
+                $(".foreignInvestor").show();
+                $(".localInvestor").hide();
             } else {
                 $('.localInvestor').removeClass('d-none');
-                $(".foreignInvestor").hide(1000);
-                $(".localInvestor").show(1000);
+                $(".foreignInvestor").hide();
+                $(".localInvestor").show();
             }
         });
 
@@ -318,14 +318,14 @@
         $("input[name='parentRadio']").click(function() {
             if ($("#parentYes").is(":checked")) {
                 $(".parentInfo").removeClass('d-none');
-                $(".parentInfo").show(1000);
-                $('.parentCom').show(800);
-                $('.parentGov').hide(1000);
+                $(".parentInfo").show();
+                $('.parentCom').show();
+                $('.parentGov').hide();
                 $(".parentTypeSelect").find("select").val("Company");
                 $('.parent_company_country').val(null).trigger('change');
 
             } else {
-                $(".parentInfo").hide(1000);
+                $(".parentInfo").hide();
                 $(".parentInfo").find("input").val("");
                 $(".parentInfo").find("textarea").val("");
                 $(".parentTypeSelect").find("select").val("Company");
@@ -339,23 +339,23 @@
          */
         let parent_type = "{{ $profile->ParentOrganizationType }}";
         if (parent_type == 'Company') {
-            $('.parentCom').show(800);
-            $('.parentGov').hide(1000);
+            $('.parentCom').show();
+            $('.parentGov').hide();
         } else if (parent_type == 'Government') {
-            $('.parentGov').show(800);
-            $('.parentCom').hide(1000);
+            $('.parentGov').show();
+            $('.parentCom').hide();
         }
         $('.parentType').change(function(e) {
             e.preventDefault();
             var select = $(this).val();
             if (select == 'Company') {
-                $('.parentCom').show(800);
-                $(".parentGov").hide(1000);
+                $('.parentCom').show();
+                $(".parentGov").hide();
                 $('.parentGov').find("input").val("");
                 $('.parentGov').find("textarea").val("");
             } else if (select == 'Government') {
-                $('.parentGov').show(800);
-                $('.parentCom').hide(1000);
+                $('.parentGov').show();
+                $('.parentCom').hide();
                 $('.parentCom').find("input").val("");
                 $('.parentCom').find("textarea").val("");
                 $('.parent_company_country').val(null).trigger('change');
@@ -368,14 +368,14 @@
         $("input[name='ultimateRadio']").click(function() {
             if ($("#ultimateYes").is(":checked")) {
                 $(".ultimateInfo").removeClass('d-none');
-                $(".ultimateInfo").show(1000);
-                $('.ultimateCom').show(800);
-                $('.ultimateGov').hide(1000);
+                $(".ultimateInfo").show();
+                $('.ultimateCom').show();
+                $('.ultimateGov').hide();
                 $(".ultimateTypeSelect").find("select").val("Company");
                 $('.ultimate_company_country').val(null).trigger('change');
 
             } else {
-                $(".ultimateInfo").hide(1000);
+                $(".ultimateInfo").hide();
                 $(".ultimateInfo").find("input").val("");
                 $(".ultimateInfo").find("textarea").val("");
                 $(".ultimateTypeSelect").find("select").val("Company");
@@ -389,23 +389,23 @@
          */
         let ultimate_type = "{{ $profile->ultimate_organization_type }}";
         if (ultimate_type == 'Company') {
-            $('.ultimateCom').show(800);
-            $('.ultimateGov').hide(1000);
+            $('.ultimateCom').show();
+            $('.ultimateGov').hide();
         } else if (ultimate_type == 'Government') {
-            $('.ultimateGov').show(800);
-            $('.ultimateCom').hide(1000);
+            $('.ultimateGov').show();
+            $('.ultimateCom').hide();
         }
         $('.ultimateType').change(function(e) {
             e.preventDefault();
             var select = $(this).val();
             if (select == 'Company') {
-                $('.ultimateCom').show(800);
-                $(".ultimateGov").hide(1000);
+                $('.ultimateCom').show();
+                $(".ultimateGov").hide();
                 $('.ultimateGov').find("input").val("");
                 $('.ultimateGov').find("textarea").val("");
             } else if (select == 'Government') {
-                $('.ultimateGov').show(800);
-                $('.ultimateCom').hide(1000);
+                $('.ultimateGov').show();
+                $('.ultimateCom').hide();
                 $('.ultimateCom').find("input").val("");
                 $('.ultimateCom').find("textarea").val("");
                 $('.ultimate_company_country').val(null).trigger('change');
@@ -760,27 +760,27 @@
 
             $("input[name='governmentRadio']").click(function() {
                 if ($("#govYes").is(":checked")) {
-                    $(".governmentInfo").show(1000);
+                    $(".governmentInfo").show();
                 } else {
-                    $(".governmentInfo").hide(1000);
+                    $(".governmentInfo").hide();
                     $(".governmentInfo").find("input").val("");
                 }
             });
 
             $("input[name='reinvestTaxExempt']").change(function() {
                 if ($("#taxYes").is(":checked")) {
-                    $("#taxExemptDiv").show(1000);
+                    $("#taxExemptDiv").show();
                 } else {
-                    $("#taxExemptDiv").hide(1000).find("input").val("");
+                    $("#taxExemptDiv").hide().find("input").val("");
                     $("#taxExemptDiv").find('select').prop('selectedIndex', 0);
 
                 }
             });
             $("input[name='loanRadio']").click(function() {
                 if ($("#loanYes").is(":checked")) {
-                    $(".loanAttach").show(1000);
+                    $(".loanAttach").show();
                 } else {
-                    $(".loanAttach").hide(1000);
+                    $(".loanAttach").hide();
                     $(".loanAttach").find("input").val("");
                 }
             });
@@ -1118,11 +1118,11 @@
             let investmentFormValueO = $('#investmentForm').val()
             // console.log(investmentFormValueO);
             if (investmentFormValueO == 3 || investmentFormValueO == 4) {
-                $("#RomcDiv").show(500);
-                $("#RofiDiv").show(500);
+                $("#RomcDiv").show();
+                $("#RofiDiv").show();
             } else {
-                $("#RomcDiv").hide(500);
-                $("#RofiDiv").hide(500);
+                $("#RomcDiv").hide();
+                $("#RofiDiv").hide();
             }
             $(".romcInput").on("input", function() {
                 var total = 100;
@@ -1144,24 +1144,24 @@
                 console.log(investmentFormValue);
 
                 if (investmentFormValue == 1) {
-                    $("#RomcDiv").hide(500);
-                    $("#RofiDiv").hide(500);
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
                 }
                 if (investmentFormValue == 2) {
-                    $("#RomcDiv").hide(500);
-                    $("#RofiDiv").hide(500);
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
                 }
                 if (investmentFormValue == 0) {
-                    $("#RomcDiv").hide(500);
-                    $("#RofiDiv").hide(500);
+                    $("#RomcDiv").hide();
+                    $("#RofiDiv").hide();
                 }
                 if (investmentFormValue == 3) {
-                    $("#RomcDiv").show(500);
-                    $("#RofiDiv").show(500);
+                    $("#RomcDiv").show();
+                    $("#RofiDiv").show();
                 }
                 if (investmentFormValue == 4) {
-                    $("#RomcDiv").show(500);
-                    $("#RofiDiv").show(500);
+                    $("#RomcDiv").show();
+                    $("#RofiDiv").show();
                 }
             });
         });

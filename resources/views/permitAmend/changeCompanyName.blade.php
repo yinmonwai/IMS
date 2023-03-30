@@ -148,9 +148,9 @@
             $("#shareAtt").hide();
             $("input[name='shareType']").click(function() {
                 if ($("#shareYes").is(":checked")) {
-                    $("#shareAtt").show(1000);
+                    $("#shareAtt").show();
                 } else {
-                    $("#shareAtt").hide(1000);
+                    $("#shareAtt").hide();
                     $("#shareAtt").find("input").val("");
                 }
             });
