@@ -281,6 +281,19 @@
         </div>
     </div>
 </div>
+@endsection
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $(".businessSystem").change(function() {
+            'other' in this.selectedOptions[0].dataset ?
+                $('#otherBS').show() :
+                $('#otherBS').hide();
+        }).change();
+
+    });
+</script>
+@endpush
 @push('modal')
     @include('proposal.investment-period-modal')
     @include('proposal.construction-period-modal')
@@ -293,14 +306,3 @@
     <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/shareholder.js') }}"></script>
 @endpush
-<script>
-    $(document).ready(function() {
-        $(".businessSystem").change(function() {
-            'other' in this.selectedOptions[0].dataset ?
-                $('#otherBS').show() :
-                $('#otherBS').hide();
-        }).change();
-
-    });
-</script>
-@endsection

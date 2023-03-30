@@ -100,6 +100,7 @@
 
     </div>
 </div>
+@endsection
 @push('modal')
     @include('proposal.land-modal')
     @include('proposal.land-rent-modal')
@@ -112,4 +113,3 @@
     <script src="{{ asset('js/customJSFiles/profile/landAera.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
 @endpush
-@endsection
