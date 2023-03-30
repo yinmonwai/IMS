@@ -1,11 +1,8 @@
-<div id="companyProfile" class="border border-2 tabcontentHead pb-5 mb-5">
-    <h3 class="text-center my-3"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">COMPANY
+@extends('proposal')
+@section('form')
+    <div id="companyProfile" class="tabcontent">
+        <h3 class="text-center my-3"><span class="mm">ကုမ္ပဏီအချက်အလက်</span><span class="en">COMPANY
             PROFILE‌</span></h3>
-    <hr>
-    <form id="myForm" class="form-inline container" method="POST" action="{{ route('profile.store') }}"
-        enctype="multipart/form-data">
-        @csrf
-        <!-- --------------------------Profile Start------------------------------------------ -->
         <div class="row">
             <div class="col-4">
                 <fieldset class="form-group">
@@ -255,51 +252,5 @@
                 </fieldset>
             </div>
         </div>
-        <!-- ---------------------------Profile End----------------------------------------------------- -->
-        <hr class="row mt-3">
-
-        <x-tablinks />
-
-        <div class="row">
-            <div class="ms-auto col-auto py-2 d-flex gap-4">
-                <a class="fw-bold fs-5" target="_blank" href="{{ asset(env('ISIC_PATH')) }}">
-                    ISIC Code
-                </a>
-                <a class="fw-bold fs-5" target="_blank" href="{{ asset(env('HSCODE_PATH')) }}">
-                    HS Code
-                </a>
-            </div>
-            <hr />
-        </div>
-
-        <!-- Profile Tab Info Start ---------------------------------------------------------------------------------- -->
-        {{-- {{ $profile }} --}}
-        @include('proposal.profile-tab')
-        @include('proposal.business-tab')
-        @include('proposal.capital-tab')
-        @include('proposal.land-tab')
-        @push('modal')
-            @include('proposal.land-modal')
-            @include('proposal.land-rent-modal')
-            @include('proposal.land-area-modal')
-            @include('proposal.land-building-modal')
-        @endpush
-        @include('proposal.labour-tab')
-        @include('proposal.production-tab')
-        @include('proposal.machine-tab')
-        @include('proposal.raw-tab')
-        @include('proposal.attachment-tab')
-        @if ($profile->status == 0)
-            <div class="d-flex justify-content-end mt-3">
-                <button class="bg-secondary btn btn-green button btnDraft" name="btnDraft" value="1"
-                    type="submit" style="margin-right: 10px;height:40px;!important">Save Draft</button>
-                <button id="btnSubmit" class="bg-success btn btn-green button" type="button"
-                    style="margin-right: 30px;height:40px;!important" data-bs-toggle="modal"
-                    data-bs-target="#submit">Submit</button>
-            </div>
-        @endif
-        @push('modal')
-            @include('proposal.submit-modal')
-        @endpush
-    </form>
-</div>
+    </div>
+@endsection

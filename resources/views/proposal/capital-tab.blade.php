@@ -1,3 +1,5 @@
+@extends('proposal')
+@section('form')
 <div id="capital" class="tabcontent">
     <div class="container mb-5">
         <h3 class="text-center">
@@ -787,3 +789,4 @@
         });
     </script>
 @endpush
+@endsection

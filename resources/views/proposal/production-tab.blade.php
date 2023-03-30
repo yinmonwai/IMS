@@ -1,3 +1,5 @@
+@extends('proposal')
+@section('form')
 <div id="production" class="tabcontent">
     <div class="container">
         <h3 class="text-center"><span class="mm">ထုတ်ကုန်အချက်အလက်</span><span class="en">Production</span></h3>
@@ -1791,3 +1793,4 @@
         restore(serviceCountries, status.value)
     };
 </script>
+@endsection

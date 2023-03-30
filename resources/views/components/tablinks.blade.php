@@ -1,102 +1,68 @@
-<div class="tab row">
-    <div class="col">
-        <a href="#profile" class="tablinks">
+<div {{ $attributes->class(['row']) }}>
+    <div class="col g-0 d-flex flex-wrap gap-1">
+        <a href="{{ route('proposal.index') }}" @class(["tab-link", "current" => Route::is('proposal.index')])>
+            <span class="en">Company Profile</span>
+            <span class="mm">ကုမ္ပဏီ အချက်အလက်</span>
+        </a>
+        <a href="{{ route('proposal.investor.index') }}" @class(["tab-link", "current" => Route::is('proposal.investor.index')])>
             <span class="en">Investor Info</span>
             <span class="mm">ရင်းနှီးမြှုပ်နှံသူ အချက်အလက်</span>
         </a>
-        <a href="#businessData" class="tablinks">
+        <a href="{{ route('proposal.business.index') }}" @class(["tab-link", "current" => Route::is('proposal.business.index')])>
             <span class="en">Business Data</span>
             <span class="mm">စီးပွားရေး အချက်အလက်</span>
         </a>
-        <a href="#land" class="tablinks">
+        <a href="{{ route('proposal.location.index') }}" @class(["tab-link", "current" => Route::is('proposal.location.index')])>
             <span class="en">Investment Location</span>
             <span class="mm">ရင်းနှီးမြှုပ်နှံသည့် အရပ်ဒေသ</span>
         </a>
-        <a href="#capital" class="tablinks">
+        <a href="{{ route('proposal.capital.index') }}" @class(["tab-link", "current" => Route::is('proposal.capital.index')])>
             <span class="en">Capital</span>
             <span class="mm">ငွေကြေးအရင်းအနှီး</span>
         </a>
-        <a href="#Labour" class="tablinks">
+        <a href="{{ route('proposal.labour.index') }}" @class(["tab-link", "current" => Route::is('proposal.labour.index')])>
             <span class="en">Labour</span>
             <span class="mm">အလုပ်သမား</span>
         </a>
-        <a href="#machine" class="tablinks">
+        <a href="{{ route('proposal.machine.index') }}" @class(["tab-link", "current" => Route::is('proposal.machine.index')])>
             <span class="en">Machine</span>
             <span class="mm">စက်ပစ္စည်း</span>
         </a>
-        <a href="#raw" class="tablinks">
+        <a href="{{ route('proposal.raw.index') }}" @class(["tab-link", "current" => Route::is('proposal.raw.index')])>
             <span class="en">Raw</span>
             <span class="mm">ကုန်ကြမ်း</span>
         </a>
-        <a href="#production" class="tablinks">
+        <a href="{{ route('proposal.production.index') }}" @class(["tab-link", "current" => Route::is('proposal.production.index')])>
             <span class="en">Production/Service</span>
             <span class="mm">ထုတ်ကုန်/ဝန်ဆောင်မှု</span>
         </a>
-        <a href="#attachment" class="tablinks">
+        <a href="{{ route('proposal.attachment.index') }}" @class(["tab-link", "current" => Route::is('proposal.attachment.index')])>
             <span class="en">Attachment</span>
             <span class="mm">ဖိုင်တွဲများ</span>
         </a>
     </div>
-    <hr class="m-0" />
 </div>
 <style>
-    .tab {
-        overflow: hidden;
-        /*border: 1px solid #ccc;*/
-        /*background-color: #f1f1f1;*/
-    }
-
-    /* Style the buttons inside the tab */
-    .tablinks {
+    .tab-link {
         text-decoration: none;
         background-color: #9894e5;
         color: white;
         float: left;
-        border: none;
-        outline: none;
-        cursor: pointer;
-        padding: 14px 16px;
-        transition: 0.3s;
+        padding: 8px 16px;
+        transition: 0.2s;
         font-size: 15px;
     }
 
-    /* Change background color of buttons on hover */
-    .tab .tablinks:hover {
+    .tab-link:hover {
         background-color: #7a7acf;
     }
 
-    /* Create an active/current tablink class */
-    .tab .tablinks.current {
+    .tab-link.current {
         background-color: #524bef;
     }
 
-    /* Style the tab content */
     .tabcontent {
-        display: none;
         -webkit-animation: fadeEffect 1s;
         animation: fadeEffect 1s;
     }
-
-    .tabcontent.current {
-        display: block;
-    }
 </style>
-<script>
-    $(window).on('popstate', () => navigate())
-    $(() => navigate())
-
-    function navigate(hash = location.hash || sessionStorage.hash || '#profile') {
-        location.hash = sessionStorage.hash = hash
-        $('.tablinks.current, .tabcontent.current').removeClass('current')
-        $(hash).addClass('current')
-        $('.tablinks').filter((_, v) => $(v).attr('href') === hash)
-            .addClass('current')
-        $(window).trigger('resize')
-    }
-    $('.tablinks').click(function(e) {
-        e.preventDefault()
-        const hash = this.getAttribute('href')
-        history.pushState(null, null, hash)
-        navigate(hash)
-    })
-</script>

@@ -6,7 +6,9 @@ use App\Models\Admin;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\View as FacadesView;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View;
 use NumberFormatter;
 
 class AppServiceProvider extends ServiceProvider

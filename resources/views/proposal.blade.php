@@ -81,15 +81,10 @@
             min-width: 70vw;
             /* New width for default modal */
         }
+
         .modal-header {
-            display: flex;
-            flex-shrink: 0;
-            align-items: center;
-            justify-content: space-between;
-            padding: 6px 6px;
+            padding: 6px 12px;
             border-bottom: 1px solid #00ab46;
-            border-top-left-radius: calc(.3rem - 1px);
-            border-top-right-radius: calc(.3rem - 1px);
         }
 
         /* ---------------------------------------------------------------------------------------------- */
@@ -132,12 +127,6 @@
             animation: button-loading-spinner 1s ease infinite;
         }
 
-        .tabcontent {
-            display: none;
-            -webkit-animation: fadeEffect 1s;
-            animation: fadeEffect 1s;
-        }
-
         .tabcontentHead {
             display: none;
             -webkit-animation: fadeEffect 1s;
@@ -161,30 +150,67 @@
 @endsection
 
 @section('content')
+    <div class="container pb-4">
+        <div class="row">
+            <div class="col d-flex align-items-center gap-2 g-0">
+                @if ($profile->remark)
+                    @includeIf('proposal.remark')
+                @endif
+                @if ($errors->any())
     @include('proposal.errors')
-    <div class="container">
+                @endif
+            </div>
+            <div class="ms-auto col-auto py-2 d-flex gap-4">
+                <a class="fw-bold fs-5" target="_blank" href="{{ asset(env('ISIC_PATH')) }}">
+                    ISIC Code
+                </a>
+                <a class="fw-bold fs-5" target="_blank" href="{{ asset(env('HSCODE_PATH')) }}">
+                    HS Code
+                </a>
+            </div>
+        </div>
+
+        <x-tablinks class="mt-2 bg-light" />
         @if ($profile->status == 1)
             <div style="margin-top: 100px;!important">
                 <h4 class="text-danger mt-4 text-center">Company Profile
                     အားကော်မရှင်သို့တင်ပြထားဆဲဖြစ်ပါသည်။ကော်မရှင်ခွင့်ပြုချက်ကိုစောင့်ဆိုင်းပါ။</h4>
             </div>
         @else
-            <div class="tab">
-                <button id="defaultOpen" class="tablinksHead companyProfile btn btn-primary active"
-                    onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">
-                    <span class="en">Company Profile</span>
-                    <span class="mm">ကုမ္ပဏီ အချက်အလက်</span>
-                </button>
-                <button class="tablinksHead remark btn btn-primary {{ $profile->remark == null ? 'd-none' : '' }}"
-                    onclick="openCityTag(event, 'remark')" style="opacity: 0.8; border-radius:0; margin-left:-6px;">
-                    <span class="en">Remark</span>
-                    <span class="mm">မှတ်ချက်</span>
-                </button>
+            <div class="row">
+                <form id="myForm" class="form-inline container border border-2 py-4" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @yield('form')
+                </form>
             </div>
-            @include('proposal.profile')
-            @include('proposal.remark')
+            @push('modal')
+                @include('proposal.land-modal')
+                @include('proposal.land-rent-modal')
+                @include('proposal.land-area-modal')
+                @include('proposal.land-building-modal')
+                @if ($profile->status === 0)
+                    @include('proposal.submit-modal')
+                @endif
+            @endpush
         @endif
     </div>
+    @if ($profile->status == 0)
+    <div class="container-fluid position-sticky bottom-0 z-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-auto ms-auto justify-content-end gap-2 g-0 bg-primary-subtle p-2">
+                    <button class="bg-secondary btn btn-green button btnDraft" name="btnDraft" value="1" form="myForm">
+                        Save Current Section
+                </button>
+                    <button id="btnSubmit" class="bg-success btn btn-green button" type="button" data-bs-toggle="modal"
+                        data-bs-target="#submit">
+                        Submit
+                </button>
+            </div>
+            </div>
+        </div>
+    </div>
+        @endif
 
     @include('proposal.machine-modal')
     @include('proposal.raw-modal')
@@ -483,23 +509,6 @@
                 $('#Alert').empty();
             }
         }
-    </script>
-    <script type="text/javascript">
-        function openCityTag(evt, cityNameHead) {
-            var i, tabcontentHead, tablinksHead;
-            tabcontentHead = document.getElementsByClassName("tabcontentHead");
-            for (i = 0; i < tabcontentHead.length; i++) {
-                tabcontentHead[i].style.display = "none";
-            }
-            tablinksHead = document.getElementsByClassName("tablinksHead");
-            for (i = 0; i < tablinksHead.length; i++) {
-                tablinksHead[i].className = tablinksHead[i].className.replace(" active", "");
-            }
-            document.getElementById(cityNameHead).style.display = "block";
-            evt.currentTarget.className += " active";
-        }
-
-        document.getElementById("defaultOpen").click();
     </script>
     <script>
         var nationality = @json($nationality);
@@ -803,7 +812,7 @@
                 $(".localBusinessRatio").val(total - foreign);
             });
             //Global Search function
-            function select2(selector){
+            function select2(selector) {
                 $(selector).select2({
                 theme: "bootstrap-5",
                 dropdownParent: $(selector).parent()
@@ -1230,5 +1239,6 @@
     <script>
         var freezed = @js($profile->freezed);
         var canEdit = !freezed;
+        const apply_times = @json(collect(['As Per Proposal'])->merge(collect(range(1, 10))->map(fn ($v) => ucfirst(num_to_word($v)) . ' Amend')));
     </script>
 @endsection

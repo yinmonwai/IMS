@@ -1,3 +1,5 @@
+@extends('proposal')
+@section('form')
 <div id="profile" class="tabcontent">
     <div class="container">
         <div class="mt-3">
@@ -1570,7 +1572,8 @@
         </div>
     </div>
 </div>
-
+@endsection
+@push('scripts')
 <script>
     $(document).ready(function() {
             $('.ultimateType').change(function(e) {
@@ -1757,3 +1760,4 @@
 
         });
 </script>
+@endpush

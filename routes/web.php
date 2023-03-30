@@ -10,6 +10,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\LabourIncreaseOpeningController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Proposal;
 use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\RawController;
 use App\Http\Controllers\ReportingController;
@@ -73,7 +74,19 @@ Route::get('/applyLabour', [App\Http\Controllers\LabourApplicationController::cl
 Route::post('/getKeyGenerate', [App\Http\Controllers\PaymentController::class, 'getKeyGenerate'])->name('getKeyGenerate');
 Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'apiFormShow'])->name('apiFormShow');
 
-Route::resource('profile', ProfileController::class)->only(['index', 'store']);
+Route::prefix('profile')->name('proposal.')->group(function () {
+    Route::resource('/', Proposal\ProfileController::class)->only(['index', 'store']);
+    Route::resource('investor', Proposal\InvestorController::class)->only(['index', 'store']);
+    Route::resource('business', Proposal\BusinessController::class)->only(['index', 'store']);
+    Route::resource('location', Proposal\LocationController::class)->only(['index', 'store']);
+    Route::resource('capital', Proposal\CapitalController::class)->only(['index', 'store']);
+    Route::resource('labour', Proposal\LabourController::class)->only(['index', 'store']);
+    Route::resource('machine', Proposal\MachineController::class)->only(['index', 'store']);
+    Route::resource('raw', Proposal\RawController::class)->only(['index', 'store']);
+    Route::resource('production', Proposal\ProductionController::class)->only(['index', 'store']);
+    Route::resource('attachment', Proposal\AttachmentController::class)->only(['index', 'store']);
+});
+
 Route::controller(ProfileController::class)->group(function () {
     // ajax start
 

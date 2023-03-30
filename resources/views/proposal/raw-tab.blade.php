@@ -1,3 +1,5 @@
+@extends('proposal')
+@section('form')
 <div id="raw" class="tabcontent">
     <p class="text-danger my-2 text-center">
         <span class="en">** Enter the current raw list which are from the current proposal</span>
@@ -41,3 +43,4 @@
         <x-file class="col" :item="$files->pull('balance_raw_list_attach')" />
     </div>
 </div>
+@endsection

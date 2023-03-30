@@ -1,3 +1,5 @@
+@extends('proposal')
+@section('form')
 <div id="Labour" class="tabcontent">
     <h4 class="mt-2 text-center" style="text-transform: uppercase;">
         <span class="mm">
@@ -413,3 +415,4 @@
         <x-files class="col" :item="$files->pull('increased_employment_list_attach')" />
     </div>
 </div>
+@endsection

@@ -13,19 +13,19 @@
         padding-left: 20px;
     }
 
-    .nav-item {
+    nav .nav-item {
         display: flex;
         height: 100%;
         align-items: center;
         position: relative;
     }
 
-    .nav-item:hover {
+    nav .nav-item:hover {
         background: #0B7135;
         cursor: pointer;
     }
 
-    .nav-item>a {
+    nav .nav-item>a {
         color: white;
         text-decoration: none;
         padding: 6px 14px;
@@ -47,7 +47,7 @@
         width: 100%;
     }
 
-    .nav-item:hover>.sub-nav-1 {
+    nav .nav-item:hover>.sub-nav-1 {
         display: block;
     }
 
@@ -88,7 +88,7 @@
         display: block;
     }
 
-    .nav-item.active,
+    nav .nav-item.active,
     .btn:hover {
         background: #0B7135;
         color: white;
@@ -150,7 +150,7 @@
                 </a>
             </li>
         @endif
-        <li @class(['nav-item', 'active' => Request::is('profile')])">
+        <li @class(['nav-item', 'active' => Request::is('profile*')])">
             <a href="{{ url('profile') }}">
                 <span class="en">Profile</span>
                 <span class="mm">ကုမ္ပဏီ အချက်အလက်များ</span>

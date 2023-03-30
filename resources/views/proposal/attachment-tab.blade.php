@@ -1,3 +1,5 @@
+@extends('proposal')
+@section('form')
 <div id="attachment" class="tabcontent">
     <div class="container">
         <h3 class="text-center">
@@ -105,3 +107,4 @@
         </x-additional-attachments>
     </div>
 </div>
+@endsection
