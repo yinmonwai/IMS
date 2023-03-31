@@ -68,6 +68,7 @@ class ProposalRawController extends Controller
             'currency_id',
             'ExchangeRate',
             'Qty',
+            'remark',
             'TotalPrice',
             'ImportQty',
             'ImportPrice',

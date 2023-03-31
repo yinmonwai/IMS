@@ -192,6 +192,7 @@ $(document).ready(function () {
 <td>${getApplyTimes(val)}</td>
 <td>${val.Unit}</td>
 <td>${val.Qty}</td>
+<td>${val.remark ?? '-'}</td>
 ${Array.from(
     { length: 10 },
     (_, i) => `<td>${val.qty_amends_keyed[i + 1]?.qty ?? ""}</td>`
@@ -233,8 +234,8 @@ function footerCallback(row, data) {
         return;
     }
     $(row).show();
-    $(this.DataTable().column(16).footer()).html(
-        data.reduce((p, c) => p + (parseInt(c[16]) || 0), 0) + " $"
+    $(this.DataTable().column(17).footer()).html(
+        data.reduce((p, c) => p + (parseInt(c[17]) || 0), 0) + " $"
     );
 }
 

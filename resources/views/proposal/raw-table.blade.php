@@ -23,6 +23,10 @@
                 <span class="en">Qty</span>
                 <span class="mm">အရေအတွက်</span>
             </th>
+            <th rowspan="2">
+                <span class="en">Remark</span>
+                <span class="mm">မှတ်ချက်</span>
+            </th>
             <th class="text-center" colspan="10">
                 <span class="en">Qty Amends/Time</span>
                 <span class="mm">ပြင်ဆင်ခဲ့သောအရေအတွက်/အကြိမ်</span>
@@ -69,9 +73,9 @@
     <tfoot class="">
         <tr class="">
             <td class=""></td>
-            <td colspan="14"></td>
+            <td colspan="15"></td>
             <td>Subtotal</td>
-            <td class="text-nowrap text-center"></td>
+            <td class="text-nowrap text-center subtotal"></td>
             <td colspan="4"></td>
             @unless ($profile->freezed)
                 <td class="bg-light"></td>

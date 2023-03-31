@@ -166,6 +166,15 @@
 
                     </div>
                 </div>
+                <div class="row mt-2">
+                    <div class="col">
+                        <label class="modallabel mb-2 col-md-12">
+                            <span class="mm">မှတ်ချက်</span>
+                            <span class="en">Remark</span>
+                        </label>
+                        <textarea class="form-control" name="remark"></textarea>
+                    </div>
+                </div>
                 @include('proposal.amends')
                 <div class="row mt-2">
                     <label class="text-danger my-2">

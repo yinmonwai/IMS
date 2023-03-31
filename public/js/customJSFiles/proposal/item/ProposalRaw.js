@@ -168,6 +168,7 @@ $(document).ready(function () {
 <td>${getApplyTimes(val)}</td>
 <td>${val.Unit}</td>
 <td>${val.Qty}</td>
+<td>${val.remark ?? '-'}</td>
 ${Array.from(
     { length: 10 },
     (_, i) => `<td>${val.qty_amends_keyed[i + 1]?.qty ?? ""}</td>`
