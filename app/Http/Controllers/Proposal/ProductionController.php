@@ -7,12 +7,15 @@ use Illuminate\Http\Request;
 
 class ProductionController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.production-tab');
     }
 
-    public function store(Request $request) {
+    public function save(Request $request)
+    {
         $profile = profile();
         $profile->service_countries()->syncWithPivotValues($request->Scountry, ['type' => 'service']);
         $profile->product_countries()->syncWithPivotValues($request->Pcountry, ['type' => 'product']);
@@ -20,7 +23,5 @@ class ProductionController extends Controller
             'product_export_type_id' => $request->PexportType,
             'service_export_type_id' => $request->SexportType,
         ]);
-
-        return back();
     }
 }

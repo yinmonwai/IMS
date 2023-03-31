@@ -7,12 +7,15 @@ use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.profile');
     }
 
-    public function store(Request $request) {
+    public function save(Request $request)
+    {
         profile()->update([
             'CompanyName' => $request->CompanyName,
             'CompanyRegistrationNo' => $request->comRegisterNo,
@@ -32,6 +35,5 @@ class ProfileController extends Controller
             'romc' => $request->romc,
             'rofi' => $request->rofi,
         ]);
-        return back();
     }
 }

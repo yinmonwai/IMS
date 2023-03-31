@@ -3,14 +3,17 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 
 class MachineController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.machine-tab');
     }
 
-    public function store() {}
+    public function store()
+    {
+    }
 }

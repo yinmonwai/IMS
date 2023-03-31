@@ -9,12 +9,15 @@ use Illuminate\Support\Facades\Auth;
 
 class LabourController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.labour-tab');
     }
 
-    public function store(Request $request) {
+    public function save(Request $request)
+    {
         ProposalEmploymentPlan::where('user_id', Auth::user()->id)
             ->update([
                 'localYear1' => $request->yearMM1,
@@ -38,6 +41,5 @@ class LabourController extends Controller
                 'localYear10' => $request->yearMM10,
                 'foreignYear10' => $request->yearFor10,
             ]);
-        return back();
     }
 }

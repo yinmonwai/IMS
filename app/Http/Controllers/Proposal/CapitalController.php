@@ -8,14 +8,32 @@ use Illuminate\Support\Facades\DB;
 
 class CapitalController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.capital-tab');
     }
 
-    public function store(Request $request)
+    public function save(Request $request)
     {
         $profile = profile();
+        $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
+            'cash',
+            'machine',
+            'raw',
+            'construction',
+            'vehicle',
+            'building',
+            'furniture',
+            'intellectual',
+        ]))->merge(request('otherCapital.other'.$t))->sum();
+
+        request()->merge([
+            'totalMMK' => $getTotal('MMK'),
+            'totalUSD' => $getTotal('USD'),
+        ]);
+
         DB::transaction(function () use ($profile) {
             $profile->other_capital()
                 ->whereNotIn('id', request('otherCapital.id', []))
@@ -58,7 +76,5 @@ class CapitalController extends Controller
             'intellectualMMK',      'intellectualUSD',
             'totalMMK',             'totalUSD',
         ]));
-
-        return back();
     }
 }

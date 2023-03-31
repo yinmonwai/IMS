@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Http\Controllers\Proposal;
+
+use App\Models\ProposalCapital;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
+
+trait ProfileValidator
+{
+    public function profileValidator()
+    {
+        /** @var Profile */
+        $profile = profile();
+        /** @var ProposalCapital */
+        $capital = $profile->capital;
+
+        $proposalEmp = $profile->proposal_employees()->foreign()->sum('PermittedList');
+        $appointedLabour = $profile->appointed_labour_openings()->count();
+
+        $local_capital = $capital->sum('cashLocal', 'loanLocal');
+        $foreign_capital = $capital->sum('cashForeign', 'loanForeign');
+
+        $total_capital_in_mmk = $capital->sum('LocalCapitalAmount', 'ForeignCapitalAmount') * $capital->exchange_rate;
+        $total_investment_in_mmk = $capital->TotalInvestmentAmount * ($capital->total_currency_id == 1 ? $capital->exchange_rate : 1);
+
+        $attach_required = fn ($tag) => $profile->profile_attaches()->tag($tag)->doesntExist();
+
+        return validator(
+            [],
+            collect([
+                'permit_attach',
+                // 'investment_plan_attach',
+                'investment_plan_approved_attach',
+                'employment_list_attach',
+                // 'machinery_list_attach',
+                // 'construction_list_attach',
+                // 'raw_list_attach',
+                // 'production_list_attach',
+                // 'service_list_attach',
+
+            ])->mapWithKeys(fn ($v) => [$v => Rule::requiredIf($attach_required($v))])->merge([
+                'exchange_rate' => 'required|numeric|gt:0',
+                'comPermitno' => 'required',
+                'comPermitdate' => 'date|required',
+                'comBusinessType' => ['required', 'exists:business_activities,id'],
+                'businessTypeDes' => 'required',
+                'comCommercialdate' => [$profile->commercialChecked ? 'required' : 'nullable', 'date'],
+                'CommercialDatePre' => [$profile->commercialChecked ? 'nullable' : 'required', 'date'],
+                'commencement_date_attach' => Rule::requiredIf($profile->commercialChecked && $attach_required('commencement_date_attach')),
+            ])->merge(collect([
+
+                'investment_extension_attach',
+                'construction_extension_attach',
+                'appointed_employment_list_attach',
+                'increased_employment_list_attach',
+                // 'amend_machinery_list_attach',
+                'updated_machinery_list_attach',
+                // 'amend_constrction_list_attach',
+                'updated_construction_list_attach',
+                // 'amend_raw_list_attach',
+                'updated_raw_list_attach',
+                'amend_production_list_attach',
+
+            ])->mapWithKeys(fn ($v) => [$v => Rule::requiredIf($profile->{Str::remove('_attach', $v)} && $attach_required($v))]))->toArray()
+        )->after(fn (Validator $v) => $v->errors()
+            ->addIf(
+                $proposalEmp != $appointedLabour,
+                'appointed_labour',
+                'Appointed List must be equal to Foregin Technician List'
+            )->addIf(
+                $capital->LocalCapitalAmount != $local_capital,
+                'LocalCapitalAmount',
+                'Local Capital Contributed does not match Local Capital Amount'
+            )->addIf(
+                $capital->ForeignCapitalAmount != $foreign_capital,
+                'ForeignCapitalAmount',
+                'Foreign Capital Contributed does not match Foreign Capital Amount'
+            )->addIf(
+                $total_investment_in_mmk != $total_capital_in_mmk,
+                'TotalInvestmentAmount',
+                'Total Capital Amount does not match Total Investment Amount'
+            )->addIf(
+                $capital->totalMMK != $local_capital,
+                'totalMMK',
+                'Approved Local Total does not match Local Capital Amount'
+            )->addIf(
+                $capital->totalUSD != $foreign_capital,
+                'totalUSD',
+                'Approved Foreign Total does not match Foreign Capital Amount'
+            )->addIf(
+                // 1 => Wholly Myanmar Citizen Investment
+                $profile->InvestmentType != 1 && ! $profile->proposal_inv_period()->count(),
+                'investment_period',
+                'Investment Period is required'
+            )->addIf(
+                $profile->machines()->where('IsTaxExempted', 1)->sum('ImportAmount') > $profile->machines()->where('IsTaxExempted', 1)->sum('TotalPrice'),
+                'imported_exempt_machine_total',
+                'Total Imported Exempt Machines Amount must be less than or equal to Total Exempt Machines Amount'
+            )
+        );
+    }
+}

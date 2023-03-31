@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 
 class RawController extends Controller
 {
@@ -12,5 +11,7 @@ class RawController extends Controller
         return view('proposal.raw-tab');
     }
 
-    public function store() {}
+    public function store()
+    {
+    }
 }

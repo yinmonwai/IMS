@@ -1,13 +1,15 @@
 <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#errors">
-    <span class="en">View Errors</span>
+    <span class="en">View Last Errors</span>
     <span class="mm">လိုအပ်ချက်များအားကြည့်ရည်</span>
 </button>
 
-<script>
-    $(() => $('#errors').modal('show'))
-</script>
+@if (old('apply'))
+    <script>
+        $(() => $('#errors').modal('show'))
+    </script>
+@endif
 <x-modal id="errors">
-    <x-slot name="title" class="bg-danger">
+    <x-slot name="title" class="bg-danger text-white text-lg">
         <span class="en">Errors</span>
         <span class="mm">လိုအပ်ချက်များ</span>
     </x-slot>

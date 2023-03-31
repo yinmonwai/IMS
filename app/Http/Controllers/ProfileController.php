@@ -181,94 +181,7 @@ class ProfileController extends Controller
         ));
     }
 
-    public function profileValidator()
-    {
-        /** @var Profile */
-        $profile = Auth::user()->profile;
-
-        $proposalEmp = $profile->proposal_employees()->foreign()->sum('PermittedList');
-        $appointedLabour = $profile->appointed_labour_openings()->count();
-
-        $local_capital = request()->collect(['cashLocal', 'loanLocal'])->sum();
-        $foreign_capital = request()->collect(['cashForeign', 'loanForeign'])->sum();
-
-        $total_capital_in_mmk = request('LocalCapitalAmount') + request('ForeignCapitalAmount') * request('exchange_rate');
-        $total_investment_in_mmk = request('TotalInvestmentAmount') * (request('total_currency_id', 1) == 1 ? request('exchange_rate') : 1);
-
-        $required_attach = fn ($tag, $field = true) => Rule::requiredIf(($field === true || request($field)) && $profile->profile_attaches()->tag($tag)->doesntExist());
-
-        return validator(
-            request()->all(),
-            collect([
-                'permit_attach',
-                // 'investment_plan_attach',
-                'investment_plan_approved_attach',
-                'employment_list_attach',
-                // 'machinery_list_attach',
-                // 'construction_list_attach',
-                // 'raw_list_attach',
-                // 'production_list_attach',
-                // 'service_list_attach',
-
-            ])->mapWithKeys(fn ($v) => [$v => $required_attach($v)])->merge([
-                'exchange_rate' => 'required|numeric|gt:0',
-                'comPermitno' => 'required',
-                'comPermitdate' => 'date|required',
-                'comBusinessType' => ['required', 'exists:business_activities,id'],
-                'businessTypeDes' => 'required',
-                'comCommercialdate' => [request('commenced') ? 'required' : 'nullable', 'date'],
-                'CommercialDatePre' => [request('commenced') ? 'nullable' : 'required', 'date'],
-                'commencement_date_attach' => $required_attach('commencement_date_attach', 'commenced'),
-            ])->merge(collect([
-                'investment_extension_attach',
-                'construction_extension_attach',
-                'appointed_employment_list_attach',
-                'increased_employment_list_attach',
-                // 'amend_machinery_list_attach',
-                'updated_machinery_list_attach',
-                // 'amend_constrction_list_attach',
-                'updated_construction_list_attach',
-                // 'amend_raw_list_attach',
-                'updated_raw_list_attach',
-                'amend_production_list_attach',
-            ])->mapWithKeys(fn ($v) => [$v => $required_attach($v, Str::remove('_attach', $v))]))->toArray()
-        )->after(fn (Validator $v) => $v->errors()
-            ->addIf(
-                $proposalEmp != $appointedLabour,
-                'appointed_labour',
-                'Appointed List must be equal to Foregin Technician List'
-            )->addIf(
-                request('LocalCapitalAmount') != $local_capital,
-                'LocalCapitalAmount',
-                'Local Capital Contributed does not match Local Capital Amount'
-            )->addIf(
-                request('ForeignCapitalAmount') != $foreign_capital,
-                'ForeignCapitalAmount',
-                'Foreign Capital Contributed does not match Foreign Capital Amount'
-            )->addIf(
-                $total_investment_in_mmk != $total_capital_in_mmk,
-                'TotalInvestmentAmount',
-                'Total Capital Amount does not match Total Investment Amount'
-            )->addIf(
-                request('totalMMK') != $local_capital,
-                'totalMMK',
-                'Approved Local Total does not match Local Capital Amount'
-            )->addIf(
-                request('totalUSD') != $foreign_capital,
-                'totalUSD',
-                'Approved Foreign Total does not match Foreign Capital Amount'
-            )->addIf(
-                // 1 => Wholly Myanmar Citizen Investment
-                request('comFormOfInvest') != 1 && ! $profile->proposal_inv_period()->count(),
-                'investment_period',
-                'Investment Period is required'
-            )->addIf(
-                profile()->machines()->where('IsTaxExempted', 1)->sum('ImportAmount') > profile()->machines()->where('IsTaxExempted', 1)->sum('TotalPrice'),
-                'imported_exempt_machine_total',
-                'Total Imported Exempt Machines Amount must be less than or equal to Total Exempt Machines Amount'
-            )
-        );
-    }
+    use \App\Http\Controllers\Proposal\ProfileValidator;
 
     /**
      * Store a newly created resource in storage.
@@ -278,31 +191,31 @@ class ProfileController extends Controller
      */
     public function store(Request $request)
     {
-        $upload_max_filesize = env('upload_max_filesize', 1024 * 15);
-        $formatted = ($upload_max_filesize / 1024) . 'MB';
-        validator(request()->allFiles(), [
-            "*.*" => "file|max:{$upload_max_filesize}",
-        ], [
-            'max' => "The attachment :attribute exceed upload file size {$formatted}",
-        ])->validate();
+        // $upload_max_filesize = env('upload_max_filesize', 1024 * 15);
+        // $formatted = ($upload_max_filesize / 1024) . 'MB';
+        // validator(request()->allFiles(), [
+        //     "*.*" => "file|max:{$upload_max_filesize}",
+        // ], [
+        //     'max' => "The attachment :attribute exceed upload file size {$formatted}",
+        // ])->validate();
 
         /** @var Profile */
         $profile = Auth::user()->profile;
-        $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
-            'cash',
-            'machine',
-            'raw',
-            'construction',
-            'vehicle',
-            'building',
-            'furniture',
-            'intellectual',
-        ]))->merge(request('otherCapital.other'.$t))->sum();
+        // $getTotal = fn ($t) => request()->collect(array_map((fn ($k) => $k.$t), [
+        //     'cash',
+        //     'machine',
+        //     'raw',
+        //     'construction',
+        //     'vehicle',
+        //     'building',
+        //     'furniture',
+        //     'intellectual',
+        // ]))->merge(request('otherCapital.other'.$t))->sum();
 
-        request()->merge([
-            'totalMMK' => $getTotal('MMK'),
-            'totalUSD' => $getTotal('USD'),
-        ]);
+        // request()->merge([
+        //     'totalMMK' => $getTotal('MMK'),
+        //     'totalUSD' => $getTotal('USD'),
+        // ]);
 
         // $request->is_phase_construction || profile()->construction_period()->update(['phase' => null]);
 
@@ -874,70 +787,58 @@ class ProfileController extends Controller
         $att = null;
         $fileSize = null;
 
-        $descs = ProfileAttachDescription::all();
-        $profile->profile_attaches()
-            ->whereNotIn(
-                'id',
-                $descs->flatMap(fn ($d) => request($d->tag_name.'_id'))->filter()->toArray()
-            )->delete();
+        // $descs = ProfileAttachDescription::all();
+        // $profile->profile_attaches()
+        //     ->whereNotIn(
+        //         'id',
+        //         $descs->flatMap(fn ($d) => request($d->tag_name.'_id'))->filter()->toArray()
+        //     )->delete();
 
-        foreach ($descs as $desc) {
-            $ids = request($desc->tag_name.'_id', []);
-            foreach ($request->file($desc->tag_name, []) as $index => $file) {
-                $file = $this->storeAttachments($file);
-                $profile->profile_attaches()->updateOrCreate(['id' => $ids[$index]], [
-                    'FilePath' => $file->attachPath,
-                    'FileSize' => $file->fileSize,
-                    'profile_attach_description_id' => $desc->id,
-                ]);
-            }
-        }
+        // foreach ($descs as $desc) {
+        //     $ids = request($desc->tag_name.'_id', []);
+        //     foreach ($request->file($desc->tag_name, []) as $index => $file) {
+        //         $file = $this->storeAttachments($file);
+        //         $profile->profile_attaches()->updateOrCreate(['id' => $ids[$index]], [
+        //             'FilePath' => $file->attachPath,
+        //             'FileSize' => $file->fileSize,
+        //             'profile_attach_description_id' => $desc->id,
+        //         ]);
+        //     }
+        // }
 
-        $groups = collect(['license', 'other', 'contract']);
-        $profile->profile_additional_attaches()
-            ->whereNotIn(
-                'id',
-                $groups->flatMap(fn ($d) => request($d.'_id'))->filter()->toArray()
-            )->delete();
-        foreach ($groups as $group) {
-            $ids = request($group.'_id', []);
-            $descs = request($group.'_desc', []);
-            foreach ($request->file($group, []) as $index => $file) {
-                $file = $this->storeAttachments($file);
-                $profile->profile_additional_attaches()->updateOrCreate(['id' => $ids[$index]], [
-                    'description' => $descs[$index] ?? '',
-                    'user_id' => $profile->user_id,
-                    'file_path' => $file->attachPath,
-                    'file_size' => $file->fileSize,
-                    'group' => $group,
-                ]);
-            }
+        // $groups = collect(['license', 'other', 'contract']);
+        // $profile->profile_additional_attaches()
+        //     ->whereNotIn(
+        //         'id',
+        //         $groups->flatMap(fn ($d) => request($d.'_id'))->filter()->toArray()
+        //     )->delete();
+        // foreach ($groups as $group) {
+        //     $ids = request($group.'_id', []);
+        //     $descs = request($group.'_desc', []);
+        //     foreach ($request->file($group, []) as $index => $file) {
+        //         $file = $this->storeAttachments($file);
+        //         $profile->profile_additional_attaches()->updateOrCreate(['id' => $ids[$index]], [
+        //             'description' => $descs[$index] ?? '',
+        //             'user_id' => $profile->user_id,
+        //             'file_path' => $file->attachPath,
+        //             'file_size' => $file->fileSize,
+        //             'group' => $group,
+        //         ]);
+        //     }
 
-            foreach ($descs as $index => $desc) {
-                ProfileAdditionalAttachment::find($ids[$index])?->update(['description' => $desc ?? '']);
-            }
-        }
+        //     foreach ($descs as $index => $desc) {
+        //         ProfileAdditionalAttachment::find($ids[$index])?->update(['description' => $desc ?? '']);
+        //     }
+        // }
 
-        if ($request->btnApprove) {
-            $v = $this->profileValidator();
-            $v->after(fn (Validator $v) => $v->errors()
-                ->addIf(
-                    profile()->hasDuplicatedConstruction,
-                    'duplicated_construction_period',
-                    'Duplication construction periods'
-                )->addIf(
-                    profile()->phaseMissing,
-                    'phase_construction_period',
-                    'Construction Phase is required for all construction period',
-                )
-            );
-            $v->validate();
-            $profile->update(['status' => 1]);
-        }
+        // if ($request->btnApprove) {
+        //     $this->profileValidator()->validate();
+        //     $profile->update(['status' => 1]);
+        // }
 
-        Alert::success(request('btnDraft') ? 'Your profile/ve been updated' : 'Your profile/ve been submitted');
+        // Alert::success(request('btnDraft') ? 'Your profile/ve been updated' : 'Your profile/ve been submitted');
 
-        return back();
+        // return back();
     }
 
     public function saveOtherAttachments($name, $att, $fileSize, $group, $request, $profile)

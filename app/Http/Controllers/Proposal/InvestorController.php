@@ -7,12 +7,15 @@ use Illuminate\Http\Request;
 
 class InvestorController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.profile-tab');
     }
 
-    public function store(Request $request) {
+    public function save(Request $request)
+    {
         // dd($request->all());
         profile()->update([
             'InvestorPassport' => null,
@@ -325,7 +328,7 @@ class InvestorController extends Controller
             'current_LocalAddress' => $current_investor_individual_local_address,
             'current_phoneNo' => $current_phone,
             'current_emailAddress' => $current_email,
-              // Investor Individual
+            // Investor Individual
             'investorType' => $investorType,
 
             'NRC' => $nrc,
@@ -453,6 +456,5 @@ class InvestorController extends Controller
             'current_ultimate_gov_fax' => $current_ultimate_gov_fax,
             'current_ultimate_gov_email' => $current_ultimate_gov_email,
         ]);
-        return back();
     }
 }

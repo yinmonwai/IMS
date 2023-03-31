@@ -4,16 +4,18 @@ namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class BusinessController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.business-tab');
     }
 
-    public function store(Request $request) {
+    public function save(Request $request)
+    {
         $profile = profile();
         $request->is_phase_construction || profile()->construction_period()->update(['phase' => null]);
 
@@ -36,6 +38,5 @@ class BusinessController extends Controller
             'foreign_sale_ratio' => $request->foreignBusinessRatio,
             'is_phase_construction' => request('is_phase_construction'),
         ]);
-        return back();
     }
 }

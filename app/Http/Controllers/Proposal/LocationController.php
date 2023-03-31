@@ -9,15 +9,17 @@ use Illuminate\Support\Facades\Auth;
 
 class LocationController extends Controller
 {
+    use Submit;
+
     public function index()
     {
         return view('proposal.land-tab');
     }
 
-    public function store(Request $request) {
+    public function save(Request $request)
+    {
         PermitLand::where('user_id', Auth::user()->id)->update([
             'LandName' => $request->permitLand,
         ]);
-        return back();
     }
 }

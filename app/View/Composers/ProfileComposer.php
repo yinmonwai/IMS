@@ -37,7 +37,7 @@ class ProfileComposer
     {
         $user = user();
         /** @var Profile */
-        $profile = $user->profile()->firstOrCreate([], ['status' => 0]);
+        $profile = profile();
         $profile->capital()->firstOrCreate(['user_id' => $user->id], [
             'local_currency_id' => 2, // MMK
             'foreign_currency_id' => 1, // USD
@@ -47,11 +47,7 @@ class ProfileComposer
 
         view()->share([
             'profile' => $profile,
-            'files' => ProfileAttachDescription::whereNotIn('tag_name', [
-                'amend_machinery_list_attach',
-                'amend_constrction_list_attach',
-                'amend_raw_list_attach',
-            ])->get()->keyBy('tag_name'),
+            'files' => ProfileAttachDescription::get()->keyBy('tag_name'),
             'attach' => [$profile, 'attach'],
             'attaches' => [$profile, 'attaches'],
         ]);
