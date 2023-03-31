@@ -281,9 +281,9 @@ class ProfileController extends Controller
         $upload_max_filesize = env('upload_max_filesize', 1024 * 15);
         $formatted = ($upload_max_filesize / 1024) . 'MB';
         validator(request()->allFiles(), [
-            "*" => "size:{$formatted}",
+            "*.*" => "file|max:{$upload_max_filesize}",
         ], [
-            'size' => "The attachment :attribute exceed upload file size {$formatted}",
+            'max' => "The attachment :attribute exceed upload file size {$formatted}",
         ])->validate();
 
         /** @var Profile */
