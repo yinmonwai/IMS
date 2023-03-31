@@ -146,7 +146,7 @@ $(document).ready(function () {
 
     $.ajax({
       type: "GET",
-      url: "getDistrict",
+      url: route("getDistrict"),
       data: data,
       dataType: "JSON",
       success(res) {
@@ -184,7 +184,7 @@ $(document).ready(function () {
 
     $.ajax({
       type: "GET",
-      url: "getTownship",
+      url: route("getTownship"),
       data: data,
       dataType: "JSON",
       success(res) {
@@ -219,7 +219,7 @@ $(document).ready(function () {
     }
 
     const res = await $.get({
-      url: "getSubtownship",
+      url: route("getSubtownship"),
       data: { township_id: this.value },
       dataType: "JSON",
     });
