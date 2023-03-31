@@ -117,3 +117,9 @@
     </div>
 </div>
 @endsection
+@push('modal')
+    @include('proposal.machine-modal')
+@endpush
+@push('scripts')
+    <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
+@endpush

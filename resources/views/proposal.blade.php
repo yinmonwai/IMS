@@ -526,7 +526,13 @@
     <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
-    <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/landRent.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/landAera.js') }}"></script>
+
+    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
     <!-- Data Tables -->
