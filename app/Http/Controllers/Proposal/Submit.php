@@ -14,11 +14,13 @@ trait Submit
         $this->saveUploads();
         $this->save($request);
 
-        $this->profileValidator()->validate();
-
-        request('apply') && profile()->update(['status' => 1]);
-
-        Alert::success(request('apply') ? 'Your profile/ve been submitted' : 'Your profile/ve been updated');
+        if (request('apply')) {
+            $this->profileValidator()->validate();
+            profile()->update(['status' => 1]);
+            Alert::success('Your profile/ve been submitted');
+        } else {
+            Alert::success('Your profile/ve been updated');
+        }
 
         return back()->withInput(['apply']);
     }
