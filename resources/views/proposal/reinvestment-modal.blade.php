@@ -67,7 +67,7 @@
                     </div>
 
                 </div>
-                <div class="row mt-3 d-none taxExemptDiv" id="taxExemptDiv">
+                <div class="row mt-3 taxExemptDiv" id="taxExemptDiv" style="display: none">
                     <div class="col-4">
                         <label class="required"><span class="en">Approved budget year</span><span class="mm">ခွင့်ပြုခဲ့သည့်
                                 ဘဏ္ဍာနှစ်</span></label>
