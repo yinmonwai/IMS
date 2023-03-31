@@ -13,7 +13,7 @@ class MachineController extends Controller
         return view('proposal.machine-tab');
     }
 
-    public function store()
+    public function save()
     {
     }
 }
