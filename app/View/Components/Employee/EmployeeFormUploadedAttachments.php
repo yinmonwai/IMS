@@ -14,7 +14,7 @@ class EmployeeFormUploadedAttachments extends Component
 
     public String $labourPhotoAttachLink;
 
-    public String $companyAgreementAttachLink;
+    public ?String $companyAgreementAttachLink;
 
     public String $pledgeAllegianceAttachLink;
 

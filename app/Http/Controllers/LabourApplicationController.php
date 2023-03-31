@@ -280,6 +280,7 @@ class LabourApplicationController extends Controller
             'appointedListFilesize' => $appointedListFileSize,
             'cvFormAtt' => $cvForm,
             'cvFormFilesize' => $cvFormFileSize,
+            'position_detail' => $request->position_detail,
         ]);
 
         foreach ($request->eduBackground as $key => $eduBackground) {
@@ -403,6 +404,7 @@ class LabourApplicationController extends Controller
             'PermitNo' => $permitNo,
             'PermitDate' => $permitDate,
             'Graduated' => $request->graduated,
+            'position_detail' => $request->position_detail,
         ]);
 
         // Clear all previous data
@@ -667,6 +669,7 @@ class LabourApplicationController extends Controller
                 'CompanyResignFileSize' => $detail->CompanyResignFileSize,
                 'PledgeAllegianceAttach' => $detail->PledgeAllegianceAttach,
                 'PledgeAllegianceFileSize' => $detail->PledgeAllegianceFileSize,
+                'position_detail' => $detail->position_detail,
 
             ]);
 

@@ -161,7 +161,7 @@
 
         <div class="row mt-3">
             <!-- Employee Position -->
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <label for="employeePositon"><span class="en">Labour Position</span><span
                         class="mm">ဝန်ထမ်းရာထူး</span></label>
                 <select class="form-control" name="position_id" id="position" disabled>
@@ -173,7 +173,14 @@
                     @endforeach
                 </select>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
+                <label for="" class="required">
+                    <span class="mm">ရာထူးအသေးစိတ်</span>
+                    <span class="en">Position Detail</span>
+                </label>
+                <input disabled type="text" class="form-control" name="position_detail" value="{{$applicant->position_detail}}" required>
+            </div>
+            <div class="col-md-4">
                 <label for="stayExtentionTime"><span class="en">Current Salary</span><span
                         class="mm">လက်ရှိလစာ</span></label>
                 <div class="row">

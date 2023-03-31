@@ -32,6 +32,7 @@
     $stayExpireDate = $isEdit ? $detail->StayExpireDate : '';
     $stayExtensionTime = $isEdit ? $detail->StayExtensionTime : '';
 
+    $position_detail = $isEdit ? $detail->position_detail : '';
     $currentSalary = $isEdit ? $detail->CurrentSalary : '';
     $currencyID = $isEdit ? $detail->currency_id : '';
 
@@ -307,7 +308,7 @@
 
             {{-- Employee Position Select and Currency --}}
             <x-employee.employee-form-input-fields-layout>
-                <div class="col-md-6">
+                <div class="col-md-4">
                     <label class="required" for="employeePositon"><span class="en">Labour Position </span><span
                             class="mm">ဝန်ထမ်းရာထူး </span></label>
                     <select class="mt-2 form-control" name="position_id" id="position" required>
@@ -318,7 +319,14 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
+                    <label for="" class="required">
+                        <span class="mm">ရာထူးအသေးစိတ်</span>
+                        <span class="en">Position Detail</span>
+                    </label>
+                    <input type="text" class="form-control mt-2" name="position_detail" value="{{$position_detail}}" required>
+                </div>
+                <div class="col-md-4">
                     <label class="required" for=""><span class="en">Current Salary </span><span
                             class="mm">လက်ရှိလစာ </span></label>
                     <div class="mt-2 row">
@@ -491,7 +499,7 @@
                 <div class="row" id="dynamicForm">
                     @if ($isEdit)
                         @foreach ($educations as $key => $edu)
-                        
+
                             <x-employee.employee-form-educations :graduated="$edu->Graduated" :eduBackground="$edu->EducationBackground" :institutionName="$edu->InstitutionName"
                                 :startDate="$edu->StartDate" :endDate="$edu->EndDate" :address="$edu->Address" :id="$key" />
                         @endforeach

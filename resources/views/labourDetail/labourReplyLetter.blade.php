@@ -184,6 +184,7 @@
                             <th>နိုင်ငံခြားသားအမည်</th>
                             <th>နိုင်ငံသား</th>
                             <th>ရာထူး</th>
+                            <th>ရာထူးအသေးစိတ်</th>
                             <th>နိုင်ငံကူးလက်မှတ် </th>
                             <th>ခန့်ထားမည့်ကာလ</th>
                         </tr>
@@ -199,6 +200,7 @@
                                 <td>{{ $ad->LabourName }}</td>
                                 <td>{{ $ad->nationality->NationalityName }}</td>
                                 <td>{{ $ad->position->PositionName }}</td>
+                                <td>{{ $ad->position_detail }}</td>
                                 <td>{{ $ad->PassportNo }}</td>
                                 @if ($application_head->stay_extension != null)
                                     <td>{{ $application_head->stay_extension->StayExtensionMM }} </td>
