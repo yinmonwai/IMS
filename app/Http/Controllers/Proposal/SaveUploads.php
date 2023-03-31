@@ -36,10 +36,13 @@ trait SaveUploads
         $this->validateUploads();
         $profile = profile();
         $descs = ProfileAttachDescription::all();
+        $descsForPage = $descs->filter(fn ($v) => request()->has(Str::remove('_attach', $v->tag_name)));
+
         $profile->profile_attaches()
+            ->tag($descsForPage->pluck('tag_name')->toArray())
             ->whereNotIn(
                 'id',
-                $descs->flatMap(fn ($d) => request($d->tag_name.'_id'))->filter()->toArray()
+                $descsForPage->flatMap(fn ($d) => request($d->tag_name.'_id'))->filter()->toArray()
             )->delete();
 
         foreach ($descs as $desc) {
