@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CapitalController extends Controller
 {
@@ -12,5 +13,52 @@ class CapitalController extends Controller
         return view('proposal.capital-tab');
     }
 
-    public function store() {}
+    public function store(Request $request)
+    {
+        $profile = profile();
+        DB::transaction(function () use ($profile) {
+            $profile->other_capital()
+                ->whereNotIn('id', request('otherCapital.id', []))
+                ->delete();
+
+            foreach (request('otherCapital.description', []) as $index => $description) {
+                $id = request('otherCapital.id.'.$index);
+                $otherMMK = request('otherCapital.otherMMK.'.$index);
+                $otherUSD = request('otherCapital.otherUSD.'.$index);
+                if ($otherMMK || $otherUSD || $description) {
+                    $profile->other_capital()->updateOrCreate(
+                        compact('id'),
+                        array_merge(
+                            compact('otherMMK', 'otherUSD'),
+                            ['description' => $description ?? ''],
+                        ),
+                    );
+                }
+            }
+        });
+
+        $profile->capital()->update($request->only([
+            'exchange_rate',
+            'TotalInvestmentAmount',
+            'total_currency_id',
+
+            'LocalCapitalAmount',   'ForeignCapitalAmount',
+            // 'local_currency_id',    'foreign_currency_id',
+
+            'cashLocal',            'cashForeign',
+            'loanLocal',            'loanForeign',
+
+            'cashMMK',              'cashUSD',
+            'machineMMK',           'machineUSD',
+            'rawMMK',               'rawUSD',
+            'constructionMMK',      'constructionUSD',
+            'vehicleMMK',           'vehicleUSD',
+            'buildingMMK',          'buildingUSD',
+            'furnitureMMK',         'furnitureUSD',
+            'intellectualMMK',      'intellectualUSD',
+            'totalMMK',             'totalUSD',
+        ]));
+
+        return back();
+    }
 }

@@ -9,7 +9,7 @@ const previousSalary = document.getElementById("previousSalary");
 const previousPosition = document.getElementById("previousPosition");
 const previousTerm = document.getElementById("previousTerm");
 const appointedLetterAttach = document.getElementById(
-    "appointed-letter-attach"
+  "appointed-letter-attach",
 );
 const resignedLetterAttach = document.getElementById("resigned-letter-attach");
 const radioBtnYes = document.getElementById("yes");
@@ -23,12 +23,12 @@ const employeeForm = document.getElementById("employee-form");
  * @param {boolean} r - true or false for require
  */
 function setRequired(r) {
-    previousSalary.required = r;
-    previousTerm.required = r;
-    previousCompanyName.required = r;
-    previousPosition.required = r;
-    appointedLetterAttach.required = r;
-    resignedLetterAttach.required = r;
+  previousSalary.required = r;
+  previousTerm.required = r;
+  previousCompanyName.required = r;
+  previousPosition.required = r;
+  appointedLetterAttach.required = r;
+  resignedLetterAttach.required = r;
 }
 
 /**
@@ -44,26 +44,26 @@ function setRequired(r) {
 // }
 
 radioBtnYes.addEventListener("click", function () {
-    inputsDiv.style.display = "block";
-    setRequired(true);
+  inputsDiv.style.display = "block";
+  setRequired(true);
 });
 
 radioBtnNo.addEventListener("click", function () {
-    inputsDiv.style.display = "none";
-    setRequired(false);
-    // clearValues();
+  inputsDiv.style.display = "none";
+  setRequired(false);
+  // clearValues();
 });
 
 /**
  * Education Form Dynamic
  */
 $(document).ready(function () {
-    var i = EDUCATION_LENGTH;
+  var i = EDUCATION_LENGTH;
 
-    $("#add").click(function () {
-        i++;
+  $("#add").click(function () {
+    i++;
 
-        $("#dynamicForm").append(`
+    $("#dynamicForm").append(`
                  <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">
                     <div class="col-md-12 mt-3">
                         <label class="required" for="eduBackground"><span class="en">Educational Background </span><span class="mm">ပညာအရည်အချင်း </span></label>
@@ -111,64 +111,63 @@ $(document).ready(function () {
                  </div>
              `);
 
-        $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).on('input',
-            function () {
-                var year = parseInt(document.getElementById(`year${i}`).value) || 0;
-                var month = parseInt(document.getElementById(`month${i}`).value) || 0;
-                var day = parseInt(document.getElementById(`day${i}`).value) || 0;
-                if(year || month || day){
-                    var noOfmonths = year * 12 + month;
-                    dt = new Date(document.getElementById(`startdate${i}`).value);
-                    dt.setMonth(dt.getMonth() + noOfmonths);
-                    dt.setDate(dt.getDate() + day);
-                    dt.setDate(dt.getDate() - 1);
-                    $(`#enddate${i}`).val(dt.toISOString().split("T")[0]);
-                }
-                else{
-                    $(`#enddate${i}`).val("");
-                }
-            }
-        );
-    });
-
-    document.addEventListener("click", (e) => {
-        if (e.target.classList.contains("remove")) {
-            var formID = e.target.dataset.id;
-            document
-                .getElementById("dynamicForm")
-                .removeChild(
-                    document.getElementById(`education-form-${formID}`)
-                );
+    $(`#startdate${i}, #year${i}, #month${i}, #day${i}`).on(
+      "input",
+      function () {
+        var year = parseInt(document.getElementById(`year${i}`).value) || 0;
+        var month = parseInt(document.getElementById(`month${i}`).value) || 0;
+        var day = parseInt(document.getElementById(`day${i}`).value) || 0;
+        if (year || month || day) {
+          var noOfmonths = year * 12 + month;
+          dt = new Date(document.getElementById(`startdate${i}`).value);
+          dt.setMonth(dt.getMonth() + noOfmonths);
+          dt.setDate(dt.getDate() + day);
+          dt.setDate(dt.getDate() - 1);
+          $(`#enddate${i}`).val(dt.toISOString().split("T")[0]);
+        } else {
+          $(`#enddate${i}`).val("");
         }
-    });
+      },
+    );
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("remove")) {
+      var formID = e.target.dataset.id;
+      document
+        .getElementById("dynamicForm")
+        .removeChild(
+          document.getElementById(`education-form-${formID}`),
+        );
+    }
+  });
 });
 
 /**
  * Check Arrival Date before form submission
  */
 employeeForm.addEventListener("submit", (e) => {
-    if (IS_OPENING) return true;
-    const arrivalDate = new Date(arrivalDateInputField.value);
-    const todayDate = new Date();
-    const lastDate = new Date(
-        arrivalDate.getFullYear(),
-        arrivalDate.getMonth() + 1,
+  if (IS_OPENING) return true;
+  const arrivalDate = new Date(arrivalDateInputField.value);
+  const todayDate = new Date();
+  const lastDate = new Date(
+    arrivalDate.getFullYear(),
+    arrivalDate.getMonth() + 1,
+    arrivalDate.getDate() + 1,
+  );
 
-        arrivalDate.getDate() + 1
+  // IF "Yes" radio btn is checked don't check anything.
+  if (radioBtnYes.checked) return true;
+
+  if (radioBtnNo.checked && todayDate < lastDate) {
+    return true;
+  } else {
+    e.preventDefault();
+    arrivalDateInputField.insertAdjacentHTML(
+      "afterend",
+      "<span class='text-danger'>Need to be more than 1 month.</span>",
     );
-
-    // IF "Yes" radio btn is checked don't check anything.
-    if (radioBtnYes.checked) return true;
-
-    if (radioBtnNo.checked && todayDate < lastDate) {
-        return true;
-    } else {
-        e.preventDefault();
-        arrivalDateInputField.insertAdjacentHTML(
-            "afterend",
-            "<span class='text-danger'>Need to be more than 1 month.</span>"
-        );
-        arrivalDateInputField.scrollIntoView();
-        arrivalDateInputField.focus();
-    }
+    arrivalDateInputField.scrollIntoView();
+    arrivalDateInputField.focus();
+  }
 });

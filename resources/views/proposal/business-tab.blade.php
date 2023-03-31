@@ -306,4 +306,21 @@
     <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/shareholder.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
+    <script>
+        $(() => {
+            $(".localBusinessRatio").on("input", function() {
+                var total = 100;
+                var local = parseInt($(this).val());
+
+                $(".foreignBusinessRatio").val(total - local);
+
+            });
+
+            $(".foreignBusinessRatio").on("input", function() {
+                var total = 100;
+                var foreign = parseInt($(this).val());
+                $(".localBusinessRatio").val(total - foreign);
+            });
+        })
+    </script>
 @endpush

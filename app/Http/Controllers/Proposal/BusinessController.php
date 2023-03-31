@@ -15,6 +15,8 @@ class BusinessController extends Controller
 
     public function store(Request $request) {
         $profile = profile();
+        $request->is_phase_construction || profile()->construction_period()->update(['phase' => null]);
+
         if ($request->businessSystem && ($request->businessSystem == -1 || $profile->other_business_system?->id == $request->businessSystem)) {
             $request->merge([
                 'businessSystem' => $profile->other_business_system()->updateOrCreate([], [
@@ -32,6 +34,7 @@ class BusinessController extends Controller
             'BusinessTypeDes' => $request->businessTypeDes,
             'local_sale_ratio' => $request->localBusinessRatio,
             'foreign_sale_ratio' => $request->foreignBusinessRatio,
+            'is_phase_construction' => request('is_phase_construction'),
         ]);
         return back();
     }

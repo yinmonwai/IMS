@@ -79,3 +79,29 @@
         </div>
     </div>
 </div>
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('#businessLocalCheck').change(function() {
+            if (this.checked) {
+                $("#businessLocal").removeClass('d-none');
+            } else {
+                $("#businessLocal").addClass('d-none');
+                $("#businessLocal").find('input').val('');
+            }
+        });
+        $('#businessForeignCheck').change(function() {
+            if (this.checked) {
+                $("#businessForeign").removeClass('d-none');
+                $("#businessForeignCountry").removeClass('d-none');
+            } else {
+                $("#businessForeign").addClass('d-none');
+                $("#businessForeignCountry").addClass('d-none');
+                $("#businessForeign").find('input').val('');
+                $("#businessForeignCountry").find('select').val('');
+            }
+        });
+
+    });
+</script>
+@endpush

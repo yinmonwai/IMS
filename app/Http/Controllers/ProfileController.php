@@ -304,7 +304,7 @@ class ProfileController extends Controller
             'totalUSD' => $getTotal('USD'),
         ]);
 
-        $request->is_phase_construction || profile()->construction_period()->update(['phase' => null]);
+        // $request->is_phase_construction || profile()->construction_period()->update(['phase' => null]);
 
         // $profile->service_countries()->syncWithPivotValues($request->Scountry, ['type' => 'service']);
         // $profile->product_countries()->syncWithPivotValues($request->Pcountry, ['type' => 'product']);
@@ -609,21 +609,21 @@ class ProfileController extends Controller
         //     $current_ultimate_gov_email = $request->current_ultimate_gov_email;
         // }
 
-        if (
-            $request->businessSystem &&
-            ($request->businessSystem == -1 ||
-                $profile->other_business_system?->id == $request->businessSystem
-            )
-        ) {
-            $request->merge([
-                'businessSystem' => $profile->other_business_system()->updateOrCreate([], [
-                    'name' => request('otherBusinessSystem', ''),
-                    'nameMM' => request('otherBusinessSystem', ''),
-                ])->id,
-            ]);
-        } else {
-            $profile->other_business_system()->delete();
-        }
+        // if (
+        //     $request->businessSystem &&
+        //     ($request->businessSystem == -1 ||
+        //         $profile->other_business_system?->id == $request->businessSystem
+        //     )
+        // ) {
+        //     $request->merge([
+        //         'businessSystem' => $profile->other_business_system()->updateOrCreate([], [
+        //             'name' => request('otherBusinessSystem', ''),
+        //             'nameMM' => request('otherBusinessSystem', ''),
+        //         ])->id,
+        //     ]);
+        // } else {
+        //     $profile->other_business_system()->delete();
+        // }
 
         $profile->update([
             // 'CompanyName' => $request->CompanyName,
@@ -645,7 +645,7 @@ class ProfileController extends Controller
             // 'main_investor_type' => $main_investor_type,
             // 'current_main_investor_type' => $current_main_investor_type,
 
-            'is_phase_construction' => request('is_phase_construction'),
+            // 'is_phase_construction' => request('is_phase_construction'),
 
             // // Common Fileds
             // 'InvestorName' => $investor_individual_name,
@@ -804,48 +804,48 @@ class ProfileController extends Controller
         //         'LandName' => $request->permitLand,
         //     ]);
 
-        DB::transaction(function () use ($profile) {
-            $profile->other_capital()
-                ->whereNotIn('id', request('otherCapital.id', []))
-                ->delete();
+        // DB::transaction(function () use ($profile) {
+        //     $profile->other_capital()
+        //         ->whereNotIn('id', request('otherCapital.id', []))
+        //         ->delete();
 
-            foreach (request('otherCapital.description', []) as $index => $description) {
-                $id = request('otherCapital.id.'.$index);
-                $otherMMK = request('otherCapital.otherMMK.'.$index);
-                $otherUSD = request('otherCapital.otherUSD.'.$index);
-                if ($otherMMK || $otherUSD || $description) {
-                    $profile->other_capital()->updateOrCreate(
-                        compact('id'),
-                        array_merge(
-                            compact('otherMMK', 'otherUSD'),
-                            ['description' => $description ?? ''],
-                        ),
-                    );
-                }
-            }
-        });
+        //     foreach (request('otherCapital.description', []) as $index => $description) {
+        //         $id = request('otherCapital.id.'.$index);
+        //         $otherMMK = request('otherCapital.otherMMK.'.$index);
+        //         $otherUSD = request('otherCapital.otherUSD.'.$index);
+        //         if ($otherMMK || $otherUSD || $description) {
+        //             $profile->other_capital()->updateOrCreate(
+        //                 compact('id'),
+        //                 array_merge(
+        //                     compact('otherMMK', 'otherUSD'),
+        //                     ['description' => $description ?? ''],
+        //                 ),
+        //             );
+        //         }
+        //     }
+        // });
 
-        $profile->capital()->update($request->only([
-            'exchange_rate',
-            'TotalInvestmentAmount',
-            'total_currency_id',
+        // $profile->capital()->update($request->only([
+        //     'exchange_rate',
+        //     'TotalInvestmentAmount',
+        //     'total_currency_id',
 
-            'LocalCapitalAmount',   'ForeignCapitalAmount',
-            // 'local_currency_id',    'foreign_currency_id',
+        //     'LocalCapitalAmount',   'ForeignCapitalAmount',
+        //     // 'local_currency_id',    'foreign_currency_id',
 
-            'cashLocal',            'cashForeign',
-            'loanLocal',            'loanForeign',
+        //     'cashLocal',            'cashForeign',
+        //     'loanLocal',            'loanForeign',
 
-            'cashMMK',              'cashUSD',
-            'machineMMK',           'machineUSD',
-            'rawMMK',               'rawUSD',
-            'constructionMMK',      'constructionUSD',
-            'vehicleMMK',           'vehicleUSD',
-            'buildingMMK',          'buildingUSD',
-            'furnitureMMK',         'furnitureUSD',
-            'intellectualMMK',      'intellectualUSD',
-            'totalMMK',             'totalUSD',
-        ]));
+        //     'cashMMK',              'cashUSD',
+        //     'machineMMK',           'machineUSD',
+        //     'rawMMK',               'rawUSD',
+        //     'constructionMMK',      'constructionUSD',
+        //     'vehicleMMK',           'vehicleUSD',
+        //     'buildingMMK',          'buildingUSD',
+        //     'furnitureMMK',         'furnitureUSD',
+        //     'intellectualMMK',      'intellectualUSD',
+        //     'totalMMK',             'totalUSD',
+        // ]));
 
         // ProposalEmploymentPlan::where('user_id', Auth::user()->id)
         //     ->update([

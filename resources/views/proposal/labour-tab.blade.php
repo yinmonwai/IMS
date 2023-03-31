@@ -423,4 +423,131 @@
 @push('scripts')
     <script src="{{ asset('js/customJSFiles/proposal/employee.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
+    <script async>
+        /**
+         * Appointed Labour's MIC Approve Date From To Base on Work Permit
+         */
+        $('#empWorkPermit').on('change', function() {
+            let work_permit_id = $(this).val();
+            if (work_permit_id == 1) {
+                $('#empMicTo').attr('readonly', true);
+            } else if (work_permit_id == 2) {
+                $('#empMicTo').attr('readonly', true);
+            } else if (work_permit_id == 3) {
+                $('#empMicTo').attr('readonly', true);
+            } else if (work_permit_id == 4) {
+                $('#empMicTo').attr('readonly', true);
+            } else {
+                $('#empMicTo').val('');
+                $('#empMicTo').attr('readonly', false);
+            }
+        })
+
+        function workDurationApproveDate() {
+            let work_permit_id = $('#empWorkPermit').val();
+            let duration;
+            if (work_permit_id == 1) {
+                m = 6;
+                d = 0;
+                duration = m + d;
+            } else if (work_permit_id == 2) {
+                m = 12;
+                d = 0;
+                duration = m + d;
+            } else if (work_permit_id == 3) {
+                m = 18;
+                d = 0;
+                duration = m + d;
+            } else if (work_permit_id == 4) {
+                m = 24;
+                d = 0;
+                duration = m + d;
+            }
+
+            if (duration) {
+                var month = parseInt(m);
+                var day = parseInt(d);
+                dt = new Date(document.getElementById('empMicFrom').value);
+                dt.setMonth(dt.getMonth() + month);
+                dt.setDate(dt.getDate() + day);
+                dt.setDate(dt.getDate() - 1);
+                $('#empMicTo').val(dt.toISOString().split('T')[0]);
+            }
+
+            /**
+             * Check MIC Approve Date and Comission Approve Date equal or not
+             */
+            let comApprove = $('#comission-approval-date').val();
+            let workDurationFrom = $('#empMicFrom').val();
+            var btn = document.getElementById('empSubmit');
+            if (comApprove != workDurationFrom) {
+                $('#Alert').empty();
+                btn.disabled = true;
+                btn.style.background = 'darkgrey';
+                document.getElementById('comission-approval-date').insertAdjacentHTML(
+                    "afterend",
+                    "<span class='text-danger' id='Alert'>Commision Approve date must equal to Work Permit Duration (From) </span>"
+                );
+            } else {
+                btn.disabled = false;
+                btn.style.background = '#00ab46';
+                $('#Alert').empty();
+            }
+        }
+    </script>
+    <script>
+        $(".local").on("input", function() {
+            var sum = 0;
+            var error = '';
+            var local = parseInt($('#localTotal').val());
+            var localArr = [];
+            $('.local').each(function() {
+                sum += Number($(this).val());
+                localArr.push(Number($(this).val()));
+                maxTotalLocal = Math.max.apply(Math, localArr);
+            });
+            // console.log(maxTotalLocal);
+            if (local < maxTotalLocal) {
+                error =
+                    `<span class="text-danger ms-3">* ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်များနေပါသည် ။</span>`;
+                $('.errorMsg').removeClass('d-none');
+                $('.errorMsg').addClass('alert alert-danger');
+                $('.errorMsg').html(error);
+                $('#btnSubmit').attr('disabled', 'disabled');
+                $('.btnDraft').attr('disabled', 'disabled');
+            } else if (local == maxTotalLocal || local > maxTotalLocal) {
+                $('.errorMsg').addClass('d-none');
+                $('#btnSubmit').removeAttr('disabled');
+                $('.btnDraft').removeAttr('disabled');
+            }
+            $("#avgLocal").val(sum / 10);
+        });
+
+        $(".foreign").on("input", function() {
+            var sum = 0;
+            var foreign = parseInt($('#foreignTotal').val());
+            console.log(foreign);
+            var foreignArr = [];
+            $('.foreign').each(function() {
+                sum += Number($(this).val());
+                foreignArr.push(Number($(this).val()));
+                maxTotalForeign = Math.max.apply(Math, foreignArr);
+            });
+            if (foreign < maxTotalForeign) {
+                $('.errorMsg').removeClass('d-none');
+                $('.errorMsg').addClass('alert alert-danger');
+                $('.errorMsg').html(
+                    `<span class="text-danger ms-3"> * ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်ပလူအ‌ရေအတွက်ထက်များနေပါသည် ။</span>`
+                );
+                $('#btnSubmit').attr('disabled', 'disabled');
+                $('.btnDraft').attr('disabled', 'disabled');
+
+            } else if (foreign == maxTotalForeign || foreign > maxTotalForeign) {
+                $('.errorMsg').addClass('d-none');
+                $('#btnSubmit').removeAttr('disabled');
+                $('.btnDraft').removeAttr('disabled');
+            }
+            $("#avgForeign").val(sum / 10);
+        });
+    </script>
 @endpush
