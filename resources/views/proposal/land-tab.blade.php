@@ -222,25 +222,6 @@
         // 	}
         // }
 
-        function calculateInvLastDate() {
-            var year = parseInt(document.getElementById('invYear').value) || 0;
-            var month = parseInt(document.getElementById('invMonth').value) || 0;
-            var day = parseInt(document.getElementById('invDay').value) || 0;
-
-            if (year || month || day) {
-                var noOfmonths = (year * 12) + month;
-                dt = new Date(document.getElementById('investmentStartDate').value);
-                dt.setMonth(dt.getMonth() + noOfmonths);
-                dt.setDate(dt.getDate() + day);
-                dt.setDate(dt.getDate() - 1)
-
-                var inv_endDate = dt.toISOString().split('T')[0];
-                $('#investmentEndDate').val(inv_endDate);
-            } else {
-                $('#investmentEndDate').val("");
-            }
-        }
-
         function getDateDifference(startDate, endDate) {
             if (startDate > endDate) {
                 console.log('Start date must be before end date');
