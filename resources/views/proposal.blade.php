@@ -182,8 +182,8 @@
                     အားကော်မရှင်သို့တင်ပြထားဆဲဖြစ်ပါသည်။ကော်မရှင်ခွင့်ပြုချက်ကိုစောင့်ဆိုင်းပါ။</h4>
             </div>
         @else
-            <div class="row">
-                <form id="myForm" class="form-inline container border border-2 py-4" method="POST"
+            <div class="row border border-2 p-4">
+                <form id="myForm" class="form-inline container pb-4" method="POST"
                     enctype="multipart/form-data">
                     @csrf
                     @yield('form')
