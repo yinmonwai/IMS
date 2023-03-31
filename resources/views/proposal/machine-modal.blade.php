@@ -213,39 +213,3 @@
         </div>
     </div>
 </form>
-
-<script>
-    const getQtyAmendTemplate = ({id, time = 0, qty = 0, price = 0}) => `\
-<div class="row mt-2 qty_amend">
-    <div class="col-3">
-        <select class="form-control" name="time[]">
-            <option value="">Select</option>
-            @foreach (range(1, 10) as $time)
-                <option value="{{ $time }}" ${time == {{$time}} ? 'selected' : '' }>
-                    {{ ucfirst(num_to_word($time)) }} Amend
-                </option>
-            @endforeach
-        </select>
-    </div>
-    <div class="col-2">
-        <div class="mt-auto" aria-label="Action"">
-            <select class="form-control text-center step" name="step[]">
-                <option ${qty > 0 ? 'selected' : ''} value="1">Increased</option>
-                <option ${qty < 0 ? 'selected' : ''} value="-1">Decreased</option>
-            </select>
-        </div>
-    </div>
-    <div class="col-3">
-        <input type="number" class="form-control amend_qty" value="${Math.abs(qty)}" name="amend_qty[]">
-    </div>
-    <div class="col-3">
-        <input type="number" class="form-control amend_price" value="${Math.abs(price)}" name="amend_price[]">
-    </div>
-    <div class="col-auto d-flex">
-        <button type="button" class="btn btn-danger delete_qty_amend">
-            <i class="fa fa-trash"></i>
-        </button>
-    </div>
-</div>
-`;
-</script>

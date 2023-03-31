@@ -1577,6 +1577,7 @@
     @include('proposal.fellow-modal')
 @endpush
 @push('scripts')
+<script src="{{ asset('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
 <script>
     $(document).ready(function() {
         let investor_type = "{{ $profile->main_investor_type }}";

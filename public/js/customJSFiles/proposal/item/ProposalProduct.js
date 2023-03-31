@@ -665,30 +665,3 @@ async function renderProducts(export_type, tbody) {
     tbody.innerHTML = html;
     return data;
 }
-
-function cached(input) {
-    input.hasOwnProperty("_value") && (input.value = input._value);
-    delete input._value;
-}
-
-function refill(form, data) {
-    for (const [k, v] of Object.entries(data)) {
-        for (const input of $(form[Array.isArray(v) ? k + "[]" : k])) {
-            input._value = v;
-            switch (input.type) {
-                case "radio":
-                case "checkbox":
-                    input.checked = input.value == v;
-                    break;
-                default:
-                    $(input).val(v);
-            }
-        }
-    }
-}
-
-function text(root, kv) {
-    Object.entries(kv).forEach(([k, v]) => {
-        root.querySelector(k).innerText = v;
-    });
-}

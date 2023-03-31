@@ -305,4 +305,5 @@
     <script src="{{ asset('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/shareholder.js') }}"></script>
+    <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
 @endpush
