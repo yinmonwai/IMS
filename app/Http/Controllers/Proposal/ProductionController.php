@@ -12,5 +12,15 @@ class ProductionController extends Controller
         return view('proposal.production-tab');
     }
 
-    public function store() {}
+    public function store(Request $request) {
+        $profile = profile();
+        $profile->service_countries()->syncWithPivotValues($request->Scountry, ['type' => 'service']);
+        $profile->product_countries()->syncWithPivotValues($request->Pcountry, ['type' => 'product']);
+        $profile->update([
+            'product_export_type_id' => $request->PexportType,
+            'service_export_type_id' => $request->SexportType,
+        ]);
+
+        return back();
+    }
 }

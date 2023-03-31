@@ -306,8 +306,8 @@ class ProfileController extends Controller
 
         $request->is_phase_construction || profile()->construction_period()->update(['phase' => null]);
 
-        $profile->service_countries()->syncWithPivotValues($request->Scountry, ['type' => 'service']);
-        $profile->product_countries()->syncWithPivotValues($request->Pcountry, ['type' => 'product']);
+        // $profile->service_countries()->syncWithPivotValues($request->Scountry, ['type' => 'service']);
+        // $profile->product_countries()->syncWithPivotValues($request->Pcountry, ['type' => 'product']);
 
         // $profile->update([
             // 'InvestorPassport' => null,
@@ -795,8 +795,8 @@ class ProfileController extends Controller
             // 'romc' => $request->romc,
             // 'rofi' => $request->rofi,
 
-            'product_export_type_id' => $request->PexportType,
-            'service_export_type_id' => $request->SexportType,
+            // 'product_export_type_id' => $request->PexportType,
+            // 'service_export_type_id' => $request->SexportType,
         ]);
 
         // PermitLand::where('user_id', Auth::user()->id)

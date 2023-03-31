@@ -215,10 +215,6 @@
     @include('proposal.transfer-info-modal')
     @include('proposal.loan-info-modal')
     @include('proposal.capital.capital-brought')
-    @include('proposal.product-modal')
-    @include('proposal.product-actual-modal')
-    @include('proposal.service-modal')
-    @include('proposal.service-actual-modal')
     @include('proposal.reinvestment-modal')
     @include('proposal.transfer-modal')
 
@@ -536,8 +532,7 @@
     <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
     <!-- Data Tables -->
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalService.js') }}"></script>
+
 
     <script>
         $(document).ready(function() {
