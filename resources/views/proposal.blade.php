@@ -214,7 +214,6 @@
 
     @include('proposal.machine-modal')
     @include('proposal.raw-modal')
-    @include('proposal.fellow-modal')
     @include('proposal.labour.appointed')
     @include('proposal.shareholder-modal')
     @include('proposal.shareholder-detail-modal')

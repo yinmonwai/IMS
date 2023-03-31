@@ -1573,6 +1573,9 @@
     </div>
 </div>
 @endsection
+@push('modal')
+    @include('proposal.fellow-modal')
+@endpush
 @push('scripts')
 <script>
     $(document).ready(function() {
