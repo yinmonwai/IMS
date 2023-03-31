@@ -210,7 +210,6 @@
         @endif
 
     @include('proposal.machine-modal')
-    @include('proposal.raw-modal')
     @include('proposal.shareholder-detail-modal')
     @include('proposal.export-country-modal')
     @include('proposal.transfer-info-modal')
@@ -528,7 +527,6 @@
     <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
     <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
     <!-- Data Tables -->

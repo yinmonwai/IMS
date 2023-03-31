@@ -44,3 +44,9 @@
     </div>
 </div>
 @endsection
+@push('modal')
+    @include('proposal.raw-modal')
+@endpush
+@push('scripts')
+    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
+@endpush
