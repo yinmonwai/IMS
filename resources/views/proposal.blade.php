@@ -201,7 +201,7 @@
             <div class="container">
                 <div class="row">
                     <div class="col-auto ms-auto justify-content-end gap-2 g-0 bg-primary-subtle p-2">
-                        <button class="bg-secondary btn btn-green button btnDraft" name="btnDraft" value="1"
+                        <button class="bg-secondary btn btn-green button btnDraft bypass-unload" name="btnDraft" value="1"
                             form="myForm">
                             Save Current Section
                         </button>

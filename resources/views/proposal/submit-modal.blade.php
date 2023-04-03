@@ -21,7 +21,7 @@
                 <div class="d-flex gap-3 justify-content-center">
                     <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" form="myForm" name="apply" value="1"
-                        class="btn btn-danger btn-lg px-4">Yes</button>
+                        class="btn btn-danger btn-lg px-4 bypass-unload">Yes</button>
                 </div>
             </div>
         </div>
