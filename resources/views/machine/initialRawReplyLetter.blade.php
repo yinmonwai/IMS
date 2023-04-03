@@ -251,6 +251,7 @@
 
             <a href="{{ route('initialRaw.print', $application_head->id) }}" class="btn btn-primary my-5"
                 style="margin-left:60px;" target="blank">Print</a>
+            <a href="{{url()->previous()}}" class="btn btn-outline-danger" type="button">Back</a>
         </div>
         <div id="ReplyLetter" class="tabcontent mb-5 position-relative p-4">
             @php
