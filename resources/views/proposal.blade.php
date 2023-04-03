@@ -12,6 +12,9 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
+
+    <script type="text/javascript" src="{{ asset('js/beforeunload.js') }}"></script>
+
     <script>
         var freezed = @js($profile->freezed);
         var canEdit = !freezed;
