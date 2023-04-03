@@ -23,13 +23,6 @@ class Profile extends Model
     protected $guarded = [];
     protected $appends = ['hasDuplicatedConstruction', 'phaseMissing'];
 
-    protected static function booted()
-    {
-        self::updated(function (self $self) {
-            $self->commercialChecked || $self->attach('commencement_date_attach')?->delete();
-        });
-    }
-
     public function user()
     {
         return $this->hasOne(User::class);

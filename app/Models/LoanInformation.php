@@ -5,22 +5,28 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\File;
-use Symfony\Component\CssSelector\Node\FunctionNode;
 
 class LoanInformation extends Model
 {
     use HasFactory;
 
+    protected static $file_path = 'LoanAttah';
+
     protected static function booted()
     {
-        static::updating([self::class,  'deleteFile']);
-        static::deleting([self::class,  'deleteFile']);
+        static::updating(function (self $self) {
+            $original = $self->getOriginal(self::$file_path);
+            $self->file_path !== $original && self::deleteFile($original);
+        });
+        static::deleting(function (self $self) {
+            self::deleteFile($self->getOriginal(self::$file_path));
+        });
     }
 
-    public static function deleteFile(self $self)
+    public static function deleteFile($path)
     {
-        $old_file = $self->getOriginal('LoanAttah');
-        File::delete(public_path($old_file));
+        info('deleting '.$path);
+        File::delete(public_path($path));
     }
 
     protected $fillable = [
@@ -39,7 +45,8 @@ class LoanInformation extends Model
         'profile_id',
     ];
 
-    public function profile() {
+    public function profile()
+    {
         return $this->belongsTo(Profile::class);
     }
 
