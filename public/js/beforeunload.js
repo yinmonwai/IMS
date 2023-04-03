@@ -1,6 +1,6 @@
-// setup beforeunload if there was any input event outside of modals
+// setup beforeunload if there was any input event outside of modals or DataTable elements
 $(document).on("input", (e) => {
-    if (e.target.closest(".modal")) return;
+    if (e.target.closest(".modal, .dataTables_length, .dataTables_filter")) return;
     onbeforeunload = () => false;
 });
 // bypass beforeunload for a specific class
