@@ -3,11 +3,17 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Proposal\Traits\Submit;
 use Illuminate\Http\Request;
 
 class InvestorController extends Controller
 {
     use Submit;
+
+    function __construct()
+    {
+        $this->desc_tag_names = [];
+    }
 
     public function index()
     {

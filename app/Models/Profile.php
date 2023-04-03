@@ -128,7 +128,7 @@ class Profile extends Model
         return $this->attaches($tag)->first();
     }
 
-    public function attaches(...$tag)
+    public function attaches($tag)
     {
         return $this->profile_attaches()->tag($tag)->get();
     }

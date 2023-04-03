@@ -1,17 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\Proposal;
+namespace App\Http\Controllers\Proposal\Traits;
 
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 
 trait Submit
 {
-    use ProfileValidator, SaveUploads;
+    use ProfileValidator, HandleUploads;
 
     public function store(Request $request)
     {
-        $this->saveUploads();
+        $this->handleUploads();
         $this->save($request);
 
         if (request('apply')) {

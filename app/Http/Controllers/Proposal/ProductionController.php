@@ -3,11 +3,21 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Proposal\Traits\Submit;
 use Illuminate\Http\Request;
 
 class ProductionController extends Controller
 {
     use Submit;
+
+    public function __construct()
+    {
+        $this->desc_tag_names = [
+            'production_list_attach',
+            'service_list_attach',
+            'amend_production_list_attach',
+        ];
+    }
 
     public function index()
     {

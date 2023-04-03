@@ -3,13 +3,17 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Proposal\Traits\Submit;
+use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttachDescription;
 
 class AttachmentController extends Controller
 {
     use Submit;
 
-    public function index()
+    protected $files;
+
+    public function __construct()
     {
         $except = [
             // these files are pulled from other views
@@ -36,12 +40,42 @@ class AttachmentController extends Controller
             'amend_raw_list_attach',
         ];
 
-        return view('proposal.attachment-tab', [
-            'files' => ProfileAttachDescription::whereNotIn('tag_name', $except)->get()->keyBy('tag_name'),
-        ]);
+        $this->files = ProfileAttachDescription::whereNotIn('tag_name', $except)->get()->keyBy('tag_name');
+        $this->desc_tag_names = $this->files->pluck('tag_name')->toArray();
+    }
+
+    public function index()
+    {
+        return view('proposal.attachment-tab', ['files' => $this->files]);
     }
 
     public function save()
     {
+        $profile = profile();
+        $groups = collect(['license', 'other', 'contract']);
+        $profile->profile_additional_attaches()
+            ->whereNotIn(
+                'id',
+                $groups->flatMap(fn ($d) => request($d.'_id'))->filter()->toArray()
+            )->get()->each->delete(); // required to fire model events https://github.com/laravel/framework/issues/2536
+
+        foreach ($groups as $group) {
+            $ids = request($group.'_id', []);
+            $descs = request($group.'_desc', []);
+            foreach (request()->file($group, []) as $index => $file) {
+                $file = $this->storeAttachments($file);
+                $profile->profile_additional_attaches()->updateOrCreate(['id' => $ids[$index]], [
+                    'description' => $descs[$index] ?? '',
+                    'user_id' => $profile->user_id,
+                    'file_path' => $file->attachPath,
+                    'file_size' => $file->fileSize,
+                    'group' => $group,
+                ]);
+            }
+
+            foreach ($descs as $index => $desc) {
+                ProfileAdditionalAttachment::find($ids[$index])?->update(['description' => $desc ?? '']);
+            }
+        }
     }
 }

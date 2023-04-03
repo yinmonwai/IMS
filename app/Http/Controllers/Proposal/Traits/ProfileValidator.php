@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Proposal;
+namespace App\Http\Controllers\Proposal\Traits;
 
 use App\Models\ProposalCapital;
 use Illuminate\Support\Str;

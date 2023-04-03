@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Proposal\Traits\Submit;
 use App\Models\ProposalEmploymentPlan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -10,6 +11,14 @@ use Illuminate\Support\Facades\Auth;
 class LabourController extends Controller
 {
     use Submit;
+    function __construct()
+    {
+        $this->desc_tag_names = [
+            'employment_list_attach',
+            'appointed_employment_list_attach',
+            'increased_employment_list_attach',
+        ];
+    }
 
     public function index()
     {

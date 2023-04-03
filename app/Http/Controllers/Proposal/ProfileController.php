@@ -3,11 +3,19 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Proposal\Traits\Submit;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
     use Submit;
+
+    public function __construct()
+    {
+        $this->desc_tag_names = [
+            'commencement_date_attach',
+        ];
+    }
 
     public function index()
     {
@@ -16,7 +24,9 @@ class ProfileController extends Controller
 
     public function save(Request $request)
     {
-        profile()->update([
+        $profile = profile();
+
+        $profile->update([
             'CompanyName' => $request->CompanyName,
             'CompanyRegistrationNo' => $request->comRegisterNo,
             'CompanyRegistrationDate' => $request->comRegisterDate,
@@ -35,5 +45,9 @@ class ProfileController extends Controller
             'romc' => $request->romc,
             'rofi' => $request->rofi,
         ]);
+
+        if (! $profile->commercialChecked) {
+            $profile->profile_attaches()->tag('commencement_date_attach')->delete();
+        }
     }
 }

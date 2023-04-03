@@ -181,7 +181,7 @@ class ProfileController extends Controller
         ));
     }
 
-    use \App\Http\Controllers\Proposal\ProfileValidator;
+    use \App\Http\Controllers\Proposal\Traits\ProfileValidator;
 
     /**
      * Store a newly created resource in storage.

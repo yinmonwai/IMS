@@ -3,12 +3,21 @@
 namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\Proposal\Traits\Submit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class CapitalController extends Controller
 {
     use Submit;
+
+    function __construct()
+    {
+        $this->desc_tag_names = [
+            'investment_plan_attach',
+            'investment_plan_approved_attach',
+        ];
+    }
 
     public function index()
     {
