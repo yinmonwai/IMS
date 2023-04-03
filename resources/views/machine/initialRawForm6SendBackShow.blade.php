@@ -50,7 +50,7 @@
 
     <div class="container ">
         <form action="{{ route('itemReApply', $id) }}" method="post" enctype="multipart/form-data">
-            <button type="submit" class="btn btn-primary mt-4" style="margin-top:8px; height:40px; margin-left: 1030px;">
+            <button type="submit" class="btn btn-primary mt-4 mb-2" style="margin-top:8px; height:40px; margin-left: 1030px;">
                 ReApply
             </button>
             @csrf
@@ -98,6 +98,9 @@
                     </div>
                 @endforeach
                 <br><br>
+            </div>
+            <div>
+                <a href="{{url()->previous()}}" type="button" class="btn btn-outline-danger mt-3 mb-5">Back</a>
             </div>
         </form>
     </div>
