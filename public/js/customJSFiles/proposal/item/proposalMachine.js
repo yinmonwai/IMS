@@ -220,17 +220,3 @@ ${getActions(val)}
     $(".imported-machine-alert").toggleClass("d-none", !exceed);
   }
 });
-
-function getApplyTimes(val) {
-  return apply_times[val.apply_times];
-  // return `<span class="mm">${v.mm}</span><span class="en">${v.en}</span>`;
-}
-
-function getActions(val) {
-  return freezed ? `<td class="d-none"></td>` : `<td class="bg-light px-0">
-                <button class="btn btn-warning btn-sm me-1 edit" type="button" value="${val.id}" data-${
-    item_types[val.itemType_id]
-  }><i class="fas fa-edit"></i></button>
-                <button class="btn btn-danger btn-sm delete" type="button" value="${val.id}"><i class="far fa-trash-alt"></i></button>
-            </td>`;
-}

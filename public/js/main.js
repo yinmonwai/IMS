@@ -9,7 +9,9 @@ function makeMachineDataTable(id, opts = {}) {
 $(() => {
     $(document).on("reset", (e) => {
         $(e.target).find("[type=hidden]").val("");
-        setTimeout(() => $(e.target).find(".select2-hidden-accessible").trigger('change'))
+        setTimeout(() =>
+            $(e.target).find(".select2-hidden-accessible").trigger("change")
+        );
     });
 });
 
@@ -58,7 +60,6 @@ function footerCallback(row, data) {
     );
 }
 
-
 $(() => {
     const getCount = (v) => $(v).find("#qty_amends .qty_amend").length;
     $(".qty_amends_header").hide();
@@ -106,7 +107,6 @@ $(() => {
     });
 });
 
-
 function calcTotal(form, modal) {
     const currency_id = form.currency_id.value;
     const amends = modal.find(".qty_amend");
@@ -127,4 +127,25 @@ function calcTotal(form, modal) {
 
     const total = qty * (price / rate);
     form.TotalPrice.value = isNaN(total) ? "" : total.toFixed(4);
+}
+
+// machine/raw
+function getApplyTimes(val) {
+    return apply_times[val.apply_times];
+    // return `<span class="mm">${v.mm}</span><span class="en">${v.en}</span>`;
+}
+
+function getActions(val) {
+    return freezed
+        ? `<td class="d-none"></td>`
+        : `<td class="bg-light px-0">
+                  <button class="btn btn-warning btn-sm me-1 edit" type="button" value="${
+                      val.id
+                  }" data-${
+              item_types[val.itemType_id]
+          }><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-danger btn-sm delete" type="button" value="${
+                      val.id
+                  }"><i class="far fa-trash-alt"></i></button>
+              </td>`;
 }
