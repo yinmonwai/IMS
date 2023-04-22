@@ -3,11 +3,9 @@
     <span class="mm">လိုအပ်ချက်များအားကြည့်ရည်</span>
 </button>
 
-@if (old('apply'))
-    <script>
-        $(() => $('#errors').modal('show'))
-    </script>
-@endif
+<script>
+    $(() => $('#errors').modal('show'))
+</script>
 <x-modal id="errors">
     <x-slot name="title" class="bg-danger text-white text-lg">
         <span class="en">Errors</span>

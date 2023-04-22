@@ -28,7 +28,7 @@ trait HandleUploads
         validator(request()->allFiles(), [
             '*.*' => "file|max:{$upload_max_filesize}",
         ], [
-            'max' => "The attachment :attribute exceed upload file size {$formatted}",
+            '*' => "The attachment :attribute exceed upload file size {$formatted}",
         ])->validate();
     }
 

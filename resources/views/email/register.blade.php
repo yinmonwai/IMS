@@ -1,12 +1,11 @@
 @component('mail::message')
-    # Introduction
+# Hello {{ $name }}
 
-    The body of your message.
+You have successfully register on {{ config('app.name') }}.
+Please click the button below to login.
+@component('mail::button', ['url' => route('login')])
+    Login
+@endcomponent
 
-    @component('mail::button', ['url' => ''])
-        Button Text
-    @endcomponent
-
-    Thanks,<br>
-    {{ config('app.name') }}
+{{ config('app.name') }}
 @endcomponent

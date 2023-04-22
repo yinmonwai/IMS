@@ -2580,8 +2580,22 @@ class ProfileController extends Controller
             'position_id' => 'required',
             'approveLetterNo' => 'required',
             'approveDate' => 'required',
-            'labourPhoto_attach' => 'max:2048',
         ]);
+
+        $upload_max_filesize = env('upload_max_filesize', 1024 * 15);
+        $formatted = ($upload_max_filesize / 1024).'MB';
+
+        $files = collect($request->allFiles());
+        validator($files->filter(fn ($v) => !is_array($v))->toArray(), [
+            '*' => "file|max:{$upload_max_filesize}",
+        ], [
+            'uploaded' => "The attachment :attribute exceed upload file size {$formatted}",
+        ])->validate();
+        validator($files->filter(fn ($v) => is_array($v))->toArray(), [
+            '*.*' => "file|max:{$upload_max_filesize}",
+        ], [
+            'uploaded' => "The attachment :attribute exceed upload file size {$formatted}",
+        ])->validate();
 
         if (is_null($request->labourId)) {
             // save file in folder and store name in db

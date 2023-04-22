@@ -29,6 +29,6 @@ class RegisterMail extends Mailable
      */
     public function build()
     {
-        return $this->view('email.register');
+        return $this->markdown('email.register', $this->data);
     }
 }
