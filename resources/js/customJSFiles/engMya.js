@@ -5,7 +5,7 @@ function changeLang(lang = localStorage[key] ?? "mm") {
   document
     .querySelectorAll(`[data-lang_${lang}]`)
     .forEach((e) => (e.textContent = e.dataset[`lang_${lang}`]));
-    $(window).trigger('resize');
+    window.$?.(window).trigger('resize');
 }
 
 addEventListener("DOMContentLoaded", () => {
