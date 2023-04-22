@@ -712,7 +712,7 @@
                 false
             @endif ;
     </script>
-    <script src="{{ asset('js/customJSFiles/employees/employeeForm.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/employees/employeeForm.js') }}"></script>
     <script>
         @if (!$isOpening)
             $(document).ready(function() {

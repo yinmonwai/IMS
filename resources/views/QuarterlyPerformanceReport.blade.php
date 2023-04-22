@@ -1586,7 +1586,7 @@
 
     </script> --}}
         <script src="js/quarterlyPerformance.js"></script>
-        <script src="{{ asset('js/customJSFiles/report/quarterlyPeriod.js') }}"></script>
+        <script src="{{ mix('js/customJSFiles/report/quarterlyPeriod.js') }}"></script>
         <script>
             $('.comFormOfInvest').change(function(e) {
                 e.preventDefault();

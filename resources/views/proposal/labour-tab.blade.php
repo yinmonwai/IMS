@@ -421,8 +421,8 @@
     @include('proposal.appointed-list-modal')
 @endpush
 @push('scripts')
-    <script src="{{ asset('js/customJSFiles/proposal/employee.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/employee.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/AppointedList.js') }}"></script>
     <script async>
         /**
          * Appointed Labour's MIC Approve Date From To Base on Work Permit

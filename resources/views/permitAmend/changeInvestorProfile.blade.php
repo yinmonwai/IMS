@@ -284,7 +284,7 @@
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('js/customJSFiles/employees/labourAmendment.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/employees/labourAmendment.js') }}"></script>
     <script>
         $(document).ready(function() {
             $('.search').select2({

@@ -4,11 +4,11 @@
 <head>
     {{-- JS File to handle language change --}}
     {{-- load eagerly --}}
-    <script src="{{ asset('js/customJSFiles/util.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/util.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/lang.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <script src="{{ asset('js/customJSFiles/engMya.js') }} "></script>
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engMya.js') }} "></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,7 +43,7 @@
 
     {{-- Font awesome CSS file link --}}
     <link rel="stylesheet" href="{{ asset('fontawesome/css/all.css') }}">
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/11.5.0/sweetalert2.all.js"></script>
     <!-- <blade ___scripts_8___/>
@@ -78,7 +78,7 @@
     {{-- Javascript script tag --}}
 
     @yield('scripts')
-    <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engNumMya.js') }}"></script>
 
     @include('sweetalert::alert')
 </body>

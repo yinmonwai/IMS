@@ -1231,8 +1231,8 @@
 @endsection
 
 @section('scriptsAdmin')
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/admins.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/admins.js') }}"></script>
 
     <script>
         $(document).ready(function() {

@@ -1077,8 +1077,8 @@
     @include('proposal.service-actual-modal')
 @endpush
 @push('scripts')
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalService.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/ProposalService.js') }}"></script>
     <script>
         $(window).on('load', () => {
             $('.PexportType').change(ShowHideForm).trigger('change')

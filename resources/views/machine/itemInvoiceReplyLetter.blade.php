@@ -9,7 +9,7 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
     <style>
         .tabcontent {
             padding: 12px 40px;
@@ -312,12 +312,12 @@
                 if (Request::route()->getName() === 'machineInvoiceReplyLetter') {
                     $item1 = $machineItems;
                     $item2 = $buildingItems;
-                
+
                     $thead1 = 'ပြည်ပမှတင်သွင်းမည့် စက်ပစ္စည်း/လုပ်ငန်းသုံး ပစ္စည်းစာရင်း';
                     $thead2 = 'ပြည်ပမှတင်သွင်းမည့် ဆောက်လုပ်ရေးသုံး ပစ္စည်းစာရင်း';
                 } else {
                     $item1 = $raws;
-                
+
                     $thead1 = 'ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်းစာရင်း';
                 }
             @endphp
@@ -472,10 +472,10 @@
     {
         $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
         $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-    
+
         return str_replace($en, $my, (string) $content);
     }
     ?>
-    <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engNumMya.js') }}"></script>
     <!-- ------------------------------------------------------------------------------------------------------------------------------ -->
 @endsection

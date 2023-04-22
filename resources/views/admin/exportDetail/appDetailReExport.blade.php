@@ -1328,8 +1328,8 @@
 @endsection
 
 @section('scriptsAdmin')
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/admins.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/admins.js') }}"></script>
     <script src="https://unpkg.com/myanmar-num-to-word@latest"></script>
 
     <script>
@@ -1376,7 +1376,7 @@
             });
         });
     </script>
-    <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engNumMya.js') }}"></script>
     <?php
     function en2mmNumber($content)
     {

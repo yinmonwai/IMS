@@ -12,8 +12,8 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/notesheet.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/notesheet.js') }}"></script>
     <title></title>
     <script type="text/javascript">
         window.print();
@@ -2727,7 +2727,7 @@
     ?>
 </body>
 @if ($application_head->applicationType_id == 29)
-    <script src="{{ asset('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
 @endif
 
 </html>

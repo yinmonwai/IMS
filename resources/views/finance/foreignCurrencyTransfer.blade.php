@@ -401,5 +401,5 @@
         var fundInfoGet = "{{ URL::route('fundInfoGet') }}";
         var fundDelete = "{{ URL::route('fundDelete') }}";
     </script>
-    <script src="{{ asset('js/customJSFiles/finance/foreignCurrencyTransfer.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/finance/foreignCurrencyTransfer.js') }}"></script>
 @endsection

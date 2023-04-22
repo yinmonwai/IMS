@@ -440,5 +440,5 @@
             modal.find('.modal-body #seller').val(seller);
         });
     </script>
-    <script src="{{ asset('js/customJSFiles/invoiceAmend.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/invoiceAmend.js') }}"></script>
 @endsection

@@ -32,7 +32,7 @@
 
     {{-- Font awesome CSS file link --}}
     <link rel="stylesheet" href="{{ asset('fontawesome/css/all.css') }}">
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     <link href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.css" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
@@ -81,12 +81,12 @@
 
 
     {{-- JS File to handle language change --}}
-    <script src="{{ asset('js/customJSFiles/engMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engMya.js') }}"></script>
 
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     @yield('scripts')
-    <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engNumMya.js') }}"></script>
 </body>
 
 </html>

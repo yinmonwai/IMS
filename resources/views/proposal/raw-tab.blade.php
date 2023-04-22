@@ -48,5 +48,5 @@
     @include('proposal.raw-modal')
 @endpush
 @push('scripts')
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/ProposalRaw.js') }}"></script>
 @endpush

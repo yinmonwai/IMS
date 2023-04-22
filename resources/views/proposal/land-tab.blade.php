@@ -108,10 +108,10 @@
     @include('proposal.land-building-modal')
 @endpush
 @push('scripts')
-    <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/landRent.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/landAera.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/buildingInformation.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/land.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/landRent.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/landAera.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/buildingInformation.js') }}"></script>
     <script>
         $(document).ready(function() {
             $(".loanAttach").hide();

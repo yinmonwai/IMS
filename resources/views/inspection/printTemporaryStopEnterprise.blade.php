@@ -8,8 +8,8 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
     <title></title>
     <script type="text/javascript">
         window.print();
@@ -299,6 +299,6 @@
             </div>
     </page>
 </body>
-<script src="{{ asset('js/customJSFiles/admins/stopEnterprise.js') }}"></script>
+<script src="{{ mix('js/customJSFiles/admins/stopEnterprise.js') }}"></script>
 
 </html>

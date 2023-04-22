@@ -690,11 +690,11 @@
     @include('proposal.transfer-modal')
 @endpush
 @push('scripts')
-    <script src="{{ asset('js/customJSFiles/profile/reinvestment.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/transferCurrency.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/reinvestment.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/transferCurrency.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/loanInformation.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
     <script>
         function addOtherCapital() {
             const row = $(`<tr>

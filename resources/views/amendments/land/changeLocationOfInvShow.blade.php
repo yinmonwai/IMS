@@ -519,7 +519,7 @@
             {
                 $en = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
                 $my = ['၀', '၁', '၂', '၃', '၄', '၅', '၆', '၇', '၈', '၉'];
-            
+
                 return str_replace($en, $my, (string) $content);
             }
             ?>
@@ -540,5 +540,5 @@
             </div>
         </div>
         <br><br>
-        <script src="{{ asset('js/customJSFiles/amend/changLocOfInvShow.js') }}"></script>
+        <script src="{{ mix('js/customJSFiles/amend/changLocOfInvShow.js') }}"></script>
     @endsection

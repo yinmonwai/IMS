@@ -407,5 +407,5 @@
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('js/customJSFiles/admins/admins.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/admins.js') }}"></script>
 @endsection

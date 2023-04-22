@@ -391,5 +391,5 @@
             dynamicAttachArea3.removeChild(document.getElementById(id));
         }
     </script>
-    <script src="{{ asset('js/customJSFiles/item/rawAmend.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/item/rawAmend.js') }}"></script>
 @endsection

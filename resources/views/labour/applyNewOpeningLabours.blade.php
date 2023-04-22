@@ -363,5 +363,5 @@
 @endsection
 
 @section('scripts')
-    <script src="{{ asset('js/customJSFiles/employees/employeeForm.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/employees/employeeForm.js') }}"></script>
 @endsection

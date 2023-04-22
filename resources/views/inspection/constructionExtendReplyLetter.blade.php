@@ -10,8 +10,8 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/amend/amendReplyLetter.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/constructionPeriod.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/amendReplyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/constructionPeriod.js') }}"></script>
 
     <style>
         .tabcontent {

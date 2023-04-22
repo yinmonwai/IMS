@@ -423,5 +423,5 @@
             dynamicAttachArea2.removeChild(document.getElementById(id));
         }
     </script>
-    <script type="text/javascript" src="{{ asset('js/customJSFiles/amend/changeBusinessSystem.js') }}"></script>
+    <script type="text/javascript" src="{{ mix('js/customJSFiles/amend/changeBusinessSystem.js') }}"></script>
 @endsection

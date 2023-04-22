@@ -19,8 +19,8 @@
 
     <!-- Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/engMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engMya.js') }}"></script>
 </head>
 
 <body>

@@ -456,5 +456,5 @@
             dynamicAttachArea4.removeChild(document.getElementById(id));
         }
     </script>
-    <script src="{{ asset('js/customJSFiles/item/drawbackTIForm.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/item/drawbackTIForm.js') }}"></script>
 @endsection

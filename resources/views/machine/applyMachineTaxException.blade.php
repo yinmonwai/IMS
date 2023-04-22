@@ -365,5 +365,5 @@
             dynamicAttachArea.removeChild(document.getElementById(id));
         }
     </script>
-    <script src="{{ asset('js/customJSFiles/item/machineForm6.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/item/machineForm6.js') }}"></script>
 @endsection

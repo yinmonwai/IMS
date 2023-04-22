@@ -701,6 +701,6 @@
         }
     </script>
     <script type="text/javascript" src="{{ asset('js/multiselect-dropdown.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/item/rawForm6.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/item/specificProduct.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/item/rawForm6.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/item/specificProduct.js') }}"></script>
 @endsection

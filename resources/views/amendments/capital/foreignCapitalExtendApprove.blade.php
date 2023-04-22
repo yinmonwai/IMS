@@ -7,7 +7,7 @@
 
 
 @section('content')
-    <script src="{{ asset('js/customJSFiles/amend/amendReplyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/amendReplyLetter.js') }}"></script>
     <script src="https://unpkg.com/myanmar-num-to-word@latest"></script>
     <script>
         $(document).ready(function() {

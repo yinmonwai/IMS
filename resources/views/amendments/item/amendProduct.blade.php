@@ -720,5 +720,5 @@
         return str_replace($en, $my, (string) $content);
     }
     ?>
-    <script src="{{ asset('js/customJSFiles/amend/productAmend.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/productAmend.js') }}"></script>
 @endsection

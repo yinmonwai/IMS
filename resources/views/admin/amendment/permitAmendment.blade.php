@@ -13,7 +13,7 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/amend/amendReplyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/amendReplyLetter.js') }}"></script>
     <style>
         .tabcontent {
             padding: 6px 12px;
@@ -2526,7 +2526,7 @@
 @endsection
 
 @section('scriptsAdmin')
-    <script src="{{ asset('js/customJSFiles/admins/admins.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/admins.js') }}"></script>
     <script src="{{ asset('js/sweetAlert/sweetAlert.js') }}"></script>
     <script src="https://unpkg.com/myanmar-num-to-word@latest"></script>
 
@@ -2586,6 +2586,6 @@
     }
     ?>
     @if ($increaseInvPeriod)
-        <script src="{{ asset('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
+        <script src="{{ mix('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
     @endif
 @endsection

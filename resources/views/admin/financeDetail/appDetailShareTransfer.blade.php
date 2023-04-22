@@ -238,7 +238,7 @@
                 <div class="mx-2">
                     <h4>
                         <span class="en">Attachments</span>
-                        <span class="mm">ဖိုင်တွဲများ</span> 
+                        <span class="mm">ဖိုင်တွဲများ</span>
                     </h4>
                     @foreach ($attaches as $attach)
                         <div class="row">
@@ -1461,8 +1461,8 @@
 
         });
     </script>
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/admins.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/admins.js') }}"></script>
     <script src="https://unpkg.com/myanmar-num-to-word@latest"></script>
     <script>
         var yy = document.getElementById("meeting_Y").value;

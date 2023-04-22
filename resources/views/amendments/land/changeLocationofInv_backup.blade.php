@@ -821,7 +821,7 @@
             REGION_DISTRICT_TOWNSHIP.push(region);
         @endforeach
     </script>
-    <script src="{{ asset('js/customJSFiles/profile/landRegionDistrictTownship.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/amend/changeLocationInv.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/landRegionDistrictTownship.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/changeLocationInv.js') }}"></script>
     <!-- ----------------------------------------------------------------------------------------------------------------------- -->
 @endsection

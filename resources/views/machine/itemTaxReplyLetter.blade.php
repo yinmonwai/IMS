@@ -9,7 +9,7 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
     <style>
         .tabcontent {
             padding: 12px 40px;
@@ -257,7 +257,7 @@
                 $total_all = 0;
                 if (Request::route()->getName() === 'anRawTaxReplyLetter') {
                     $item1 = $raws;
-                
+
                     $thead1 = 'ပြည်ပမှတင်သွင်းမည့် ကုန်ကြမ်းပစ္စည်းစာရင်း';
                 }
             @endphp
@@ -281,7 +281,7 @@
                     @php
                         $i = 1;
                         $total = 0;
-                        
+
                     @endphp
                     @foreach ($item1 as $val)
                         @php

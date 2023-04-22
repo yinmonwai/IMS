@@ -9,7 +9,7 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
     <style>
         .tabcontent {
             padding: 12px 40px;
@@ -50,7 +50,7 @@
         <!-- <div class="tab">
                 <button class="tablinks notesheet btn btn-primary" onclick="openCity(event, 'NoteSheet')" id="defaultOpen" style="background-color: green; opacity: 0.9; border-radius:0;">Reply Letter</button>
                 <button class="tablinks replyletter btn btn-primary" onclick="openCity(event, 'ReplyLetter')" style="background-color: green; opacity: 0.9; border-radius:0; margin-left:-4px;">
-                    
+
                 </button>
             </div> -->
 

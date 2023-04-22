@@ -589,5 +589,5 @@
             });
         });
     </script>
-    <script src="{{ asset('js/customJSFiles/item/initialRawForm6.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/item/initialRawForm6.js') }}"></script>
 @endsection

@@ -189,5 +189,5 @@
             <a href="{{ URL::previous() }}" class="btn btn-outline-dark">Back</a>
         </div>
         <br><br>
-        <script src="{{ asset('js/customJSFiles/amend/landLeaseContract.js') }}"></script>
+        <script src="{{ mix('js/customJSFiles/amend/landLeaseContract.js') }}"></script>
     @endsection

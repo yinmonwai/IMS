@@ -4,10 +4,10 @@
 <head>
     {{-- JS File to handle language change --}}
     {{-- load eagerly --}}
-    <script src="{{ asset('js/customJSFiles/engMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engMya.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/lang.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <script src="{{ asset('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/myanmarNumToWord.js') }}"></script>
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -61,8 +61,8 @@
     </div>
     {{-- Javascript script tag --}}
     @yield('scriptsAdmin')
-    <script src="{{ asset('js/customJSFiles/adminSlideBar.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/engNumMya.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/adminSlideBar.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/engNumMya.js') }}"></script>
 </body>
 
 </html>

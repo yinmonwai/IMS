@@ -234,7 +234,7 @@
         var investComAmendDel = "{{ URL::route('deleteInvestCompanyAmend') }}";
         var investComDetail = "{{ URL::route('detailInvestCom') }}";
     </script>
-    <script src="{{ asset('js/customJSFiles/profile/amendFormofInvest.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/amendFormofInvest.js') }}"></script>
 
     <script>
         function select2(selector){

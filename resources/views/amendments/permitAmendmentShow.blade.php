@@ -610,6 +610,6 @@
         return str_replace($en, $my, (string) $content);
     }
     ?>
-    <script src="{{ asset('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/increaseInvPeriod.js') }}"></script>
     <!-- ------------------------------------------------------------------------------------------------------------------------------ -->
 @endsection

@@ -4660,31 +4660,31 @@
         }
     </script>
     <!--employee-->
-    <script src="{{ asset('js/customJSFiles/proposal/employee.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/exportCountry.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/employee.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/exportCountry.js') }}"></script>
 
-    <script src="{{ asset('js/customJSFiles/profile/AppointedList.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/AppointedList.js') }}"></script>
 
-    <script src="{{ asset('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/director.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/shareholder_show.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/loanInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/businessInformation.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/land.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/landRightAndArea.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/constructionPeriod.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/director.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/affiliateCompany.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/capitalTransferInformation.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/shareholder_show.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/loanInformation.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/businessInformation.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/land.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/landRightAndArea.js') }}"></script>
     <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/InvPeriod.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/InvPeriod.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
 
 
     <!-- Data Tables -->
-    <script src="{{ asset('js/customJSFiles/proposal/item/ForeignProposalProduct.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/LocalProposalProduct.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/ForeignService.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/proposal/item/LocalService.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/ForeignProposalProduct.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/LocalProposalProduct.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/ForeignService.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/LocalService.js') }}"></script>
 
     <script>
         $(document).ready(function() {

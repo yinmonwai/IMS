@@ -1380,9 +1380,9 @@
 @endsection
 
 @section('scriptsAdmin')
-    <script src="{{ asset('js/customJSFiles/admins/replyLetter.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/admins.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/amend/changLocOfInvShow.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/replyLetter.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/admins.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/amend/changLocOfInvShow.js') }}"></script>
     <script src="https://unpkg.com/myanmar-num-to-word@latest"></script>
 
     <script>

@@ -9,7 +9,7 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-    
+
     <style>
         /* Style the tab */
         .tab {
@@ -3026,7 +3026,7 @@
             });
         });
     </script>
-    <script src="{{ asset('js/customJSFiles/profile/landRegionDistrictTownship.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/profile/officeAddress.js') }}"></script>
-    <script src="{{ asset('js/customJSFiles/admins/LandAdmin.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/landRegionDistrictTownship.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/profile/officeAddress.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/admins/LandAdmin.js') }}"></script>
 @endsection

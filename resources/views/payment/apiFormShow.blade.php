@@ -468,5 +468,5 @@
         var imsPaymentResponse = "{{ URL::route('imsPaymentResponse') }}";
         // var getKeyGenerate = "{{ URL::route('getKeyGenerate') }}";
     </script>
-    <script src="{{ asset('js/customJSFiles/payment/payment.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/payment/payment.js') }}"></script>
 @endsection
