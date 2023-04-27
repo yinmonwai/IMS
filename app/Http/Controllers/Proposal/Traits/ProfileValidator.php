@@ -19,16 +19,19 @@ trait ProfileValidator
         $proposalEmp = $profile->proposal_employees()->foreign()->sum('PermittedList');
         $appointedLabour = $profile->appointed_labour_openings()->count();
 
-        $local_capital = $capital->sum('cashLocal', 'loanLocal');
-        $foreign_capital = $capital->sum('cashForeign', 'loanForeign');
+        $local_capital = $capital->cashLocal + $capital->loanLocal;
+        $foreign_capital = $capital->cashForeign + $capital->loanForeign;
 
-        $total_capital_in_mmk = $capital->sum('LocalCapitalAmount', 'ForeignCapitalAmount') * $capital->exchange_rate;
+        $total_capital_in_mmk = $capital->LocalCapitalAmount + $capital->ForeignCapitalAmount * $capital->exchange_rate;
         $total_investment_in_mmk = $capital->TotalInvestmentAmount * ($capital->total_currency_id == 1 ? $capital->exchange_rate : 1);
 
         $attach_required = fn ($tag) => $profile->profile_attaches()->tag($tag)->doesntExist();
 
         return validator(
-            [],
+            [
+                'exchange_rate' => $capital->exchange_rate,
+                ...$profile->getAttributes()
+            ],
             collect([
                 'permit_attach',
                 // 'investment_plan_attach',
@@ -42,11 +45,11 @@ trait ProfileValidator
 
             ])->mapWithKeys(fn ($v) => [$v => Rule::requiredIf($attach_required($v))])->merge([
                 'exchange_rate' => 'required|numeric|gt:0',
-                'comPermitno' => 'required',
-                'comPermitdate' => 'date|required',
-                'comBusinessType' => ['required', 'exists:business_activities,id'],
-                'businessTypeDes' => 'required',
-                'comCommercialdate' => [$profile->commercialChecked ? 'required' : 'nullable', 'date'],
+                'PermitNo' => 'required',
+                'PermitDate' => 'date|required',
+                'businessActivity_id' => ['required', 'exists:business_activities,id'],
+                'BusinessTypeDes' => 'required',
+                'CommercialDate' => [$profile->commercialChecked ? 'required' : 'nullable', 'date'],
                 'CommercialDatePre' => [$profile->commercialChecked ? 'nullable' : 'required', 'date'],
                 'commencement_date_attach' => Rule::requiredIf($profile->commercialChecked && $attach_required('commencement_date_attach')),
             ])->merge(collect([
