@@ -56,7 +56,7 @@ function footerCallback(row, data) {
     }
     $(row).show();
     $(this.DataTable().column(17).footer()).html(
-        data.reduce((p, c) => p + (parseInt(c[17]) || 0), 0) + " $"
+        data.reduce((p, c) => p + (parseFloat(c[17]) || 0), 0) + " $"
     );
 }
 
