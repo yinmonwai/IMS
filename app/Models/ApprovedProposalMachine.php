@@ -12,6 +12,7 @@ class ApprovedProposalMachine extends Model
 
     // protected $fillable = ['countries_id', 'applicationHead_id', 'status_id', 'user_id', 'profile_id', 'Description', 'proposalHsCode_id', 'firstHsCode_id', 'hsCode_id', 'Unit', 'UnitPrice', 'currency_id', 'ExchangeRate', 'Qty', 'TotalPrice', 'country_id', 'itemType_id', 'IsTaxExempted', 'IsTaxExemptedCO', 'machineType_id', 'IsProposal', 'IsAmendProposal', 'IsActive', 'Action', 'ImportQty', 'ImportPrice', 'ImportAmount', 'total_foreign_wtax_machines'];
     protected $guarded = [];
+    protected $appends = ['UnitPriceExchanged'];
 
     public function country()
     {
@@ -49,5 +50,10 @@ class ApprovedProposalMachine extends Model
 
     public function getCountriesAttribute($v) {
         return Country::whereIn('id', $this->countries_id)->get();
+    }
+
+    public function getUnitPriceExchangedAttribute() {
+        $v = $this->UnitPrice;
+        return $this->currency_id == 2 ? ($v / $this->ExchangeRate) : $v;
     }
 }

@@ -172,7 +172,7 @@ ${Array.from(
     { length: 10 },
     (_, i) => `<td>${val.qty_amends_keyed[i + 1]?.qty ?? ""}</td>`
 )}
-<td>${val.UnitPrice} $</td>
+<td>${val.UnitPriceExchanged} $</td>
 <td>${val.TotalPrice} $</td>
 <td>${countries}</td>
 <td>${type}</td>
