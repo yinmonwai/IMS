@@ -48,6 +48,7 @@
 
         /* Style the tab content */
         .tabcontent {
+            margin-top: 1em;
             display: none;
             -webkit-animation: fadeEffect 1s;
             animation: fadeEffect 1s;
@@ -383,7 +384,7 @@
 
                 <!-- ---------------------------Profile End----------------------------------------------------- -->
                 <hr>
-                <x-tablinks />
+                <x-tablinks-admin />
 
 
                 <div id="profile" class="tabcontent">
@@ -4189,119 +4190,119 @@
                     </div>
                 </div>
 
-                @include('proposal.attachment-tab')
+                @include('proposal.attachment')
+                <div id="machine" class="tabcontent">
+                    <label style="font-weight: bold;">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</label><br>
+                    <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
+                    <label class="text-secondary">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
+                        စက်ကိရိယာများစာရင်း</label><br>
+                    @foreach ($machineTaxExempts->groupBy('machineType_id') as $type => $machines)
+                        <h6 class="fs-5 text-center">{{ $machine_types->find($type)->name_mm }}</h6>
+                        @component('proposal.machine-table-admin', ['items' => $machines])
+                            @foreach ($machines as $val)
+                                @include('admin.machine-row', ['val' => $val])
+                            @endforeach
+                        @endcomponent
+                    @endforeach
+                    <br>
+                    <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
+                    <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </label><br>
+                    @component('proposal.machine-table-admin', ['items' => $machineTax])
+                        @foreach ($machineTax as $val)
+                            @include('admin.machine-row', ['val' => $val])
+                        @endforeach
+                    @endcomponent
+                    <br>
+                    <label class="text-secondary"><span class="en">Local Purchase</span>ပြည်တွင်းဝယ်ယူမှု</span></label><br>
+                    @component('proposal.machine-table-admin', ['items' => $localMachines])
+                        @foreach ($localMachines as $val)
+                            @include('admin.machine-row', ['val' => $val])
+                        @endforeach
+                    @endcomponent
+                    <br>
+                    <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Machine Total - {{ $machineTaxExempts->merge($machineTax)->merge($localMachines)->sum('proposal_total') }} $</span>
+                    <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Tax Exempt Machine Total - {{ $machineTaxExempts->sum('   proposal_total') }} $</span>
+
+                    <x-yes-no-file class="mt-3" name="amend_machinery_list">
+                        <span class="en">Have you ever amended Machinery List?</span>
+                        <span class="mm">စက်ပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+                    </x-yes-no-file>
+
+                    <x-yes-no-file class="mt-3" name="updated_machinery_list">
+                        <span class="en">Have you ever updated Machinery List?</span>
+                        <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် စက်ပစ္စည်းစာရင်းရှိပါသလား</span>
+                    </x-yes-no-file>
+
+                    <div class="row mt-2">
+                        <x-file class="col" :item="$files->pull('machinery_list_attach')" />
+                    </div>
+
+                    <div class="row mt-2">
+                        <x-file class="col" :item="$files->pull('balance_machinery_list_attach')" />
+                    </div>
+
+                    <br>
+
+                    <x-yes-no-file class="mt-3" name="amend_constrction_list">
+                        <span class="en">Have you ever amended Construction Material List?</span>
+                        <span class="mm">ဆောက်လုပ်ရေးပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+                    </x-yes-no-file>
+
+                    <x-yes-no-file class="mt-3" name="updated_construction_list">
+                        <span class="en">Have you ever updated Construction Material List?</span>
+                        <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ဆောက်လုပ်ရေးပစ္စည်းစာရင်းရှိပါသလား</span>
+                    </x-yes-no-file>
+
+                    <div class="row mt-2">
+                        <x-file class="col" :item="$files->pull('construction_list_attach')" />
+                    </div>
+                    <div class="row mt-2">
+                        <x-file class="col" :item="$files->pull('balance_construction_list_attach')" />
+                    </div>
+                </div>
+                {{-- Raw Proposal --}}
+
+                <div id="raw" class="tabcontent">
+                    <label style="font-weight: bold;"><span class="en">Detail Value of Raw Materials</span>ကုန်ကြမ်းပစ္စည်းများ၏
+                        အသေးစိတ်စာရင်း</span></label><br>
+                    <label class="text-secondary"><span class="en">Foreign Purchase</span>ပြည်ပဝယ်ယူမှု</span></label><br>
+
+                    @component('proposal.raw-table-admin', ['items' => $foreignRaws])
+                        @foreach ($foreignRaws as $val)
+                            @include('admin.raw-row', ['val' => $val])
+                        @endforeach
+                    @endcomponent
+
+                    <br>
+                    <label class="text-secondary">ပြည်တွင်းဝယ်ယူမှု</label><br>
+                    @component('proposal.raw-table-admin', ['items' => $localRaws])
+                        @foreach ($localRaws as $val)
+                            @include('admin.raw-row', ['val' => $val])
+                        @endforeach
+                    @endcomponent
+                    <br>
+                    <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Raw Total - {{ $localRaws->merge($foreignRaws)->sum('proposal_total') }} $</span>
+                    <!-- Raw Modal -->
+                    <x-yes-no-file class="mt-3" name="amend_raw_list">
+                        <span class="en">Have you ever amended Raw Material List?</span>
+                        <span class="mm">ကုန်ကြမ်းပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+                    </x-yes-no-file>
+
+                    <x-yes-no-file class="mt-3" name="updated_raw_list">
+                        <span class="en">Have you ever updated Raw Material List?</span>
+                        <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ကုန်ကြမ်းပစ္စည်းစာရင်းရှိပါသလား</span>
+                    </x-yes-no-file>
+
+                    <div class="row mt-2">
+                        <x-file class="col" :item="$files->pull('raw_list_attach')" />
+                        <x-file class="col" :item="$files->pull('balance_raw_list_attach')" />
+                    </div>
+                </div>
         </div>
     </div>
 
     </div>
 
-    <div id="machine" class="tabcontent">
-        <label style="font-weight: bold;">စက်ပစ္စည်းနှင့် စက်ကိရိယာများ၏ အသေးစိတ်စာရင်း</label><br>
-        <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
-        <label class="text-secondary">အခွန်ကင်းလွတ်ခွင့် သက်သာခွင့်ဖြင့် တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့်
-            စက်ကိရိယာများစာရင်း</label><br>
-        @foreach ($machineTaxExempts->groupBy('machineType_id') as $type => $machines)
-            <h6 class="fs-5 text-center">{{ $machine_types->find($type)->name_mm }}</h6>
-            @component('proposal.machine-table-admin', ['items' => $machines])
-                @foreach ($machines as $val)
-                    @include('admin.machine-row', ['val' => $val])
-                @endforeach
-            @endcomponent
-        @endforeach
-        <br>
-        <label class="text-secondary">ပြည်ပဝယ်ယူမှု</label><br>
-        <label class="text-secondary">အခွန်ပေးဆောင်၍ တင်သွင်းလိုသည့် စက်ပစ္စည်းနှင့် စက်ကိရိယာများစာရင်း </label><br>
-        @component('proposal.machine-table-admin', ['items' => $machineTax])
-            @foreach ($machineTax as $val)
-                @include('admin.machine-row', ['val' => $val])
-            @endforeach
-        @endcomponent
-        <br>
-        <label class="text-secondary"><span class="en">Local Purchase</span>ပြည်တွင်းဝယ်ယူမှု</span></label><br>
-        @component('proposal.machine-table-admin', ['items' => $localMachines])
-            @foreach ($localMachines as $val)
-                @include('admin.machine-row', ['val' => $val])
-            @endforeach
-        @endcomponent
-        <br>
-        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Machine Total - {{ $machineTaxExempts->merge($machineTax)->merge($localMachines)->sum('proposal_total') }} $</span>
-        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Tax Exempt Machine Total - {{ $machineTaxExempts->sum('   proposal_total') }} $</span>
-
-        <x-yes-no-file class="mt-3" name="amend_machinery_list">
-            <span class="en">Have you ever amended Machinery List?</span>
-            <span class="mm">စက်ပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
-        </x-yes-no-file>
-
-        <x-yes-no-file class="mt-3" name="updated_machinery_list">
-            <span class="en">Have you ever updated Machinery List?</span>
-            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် စက်ပစ္စည်းစာရင်းရှိပါသလား</span>
-        </x-yes-no-file>
-
-        <div class="row mt-2">
-            <x-file class="col" :item="$files->pull('machinery_list_attach')" />
-        </div>
-
-        <div class="row mt-2">
-            <x-file class="col" :item="$files->pull('balance_machinery_list_attach')" />
-        </div>
-
-        <br>
-
-        <x-yes-no-file class="mt-3" name="amend_constrction_list">
-            <span class="en">Have you ever amended Construction Material List?</span>
-            <span class="mm">ဆောက်လုပ်ရေးပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
-        </x-yes-no-file>
-
-        <x-yes-no-file class="mt-3" name="updated_construction_list">
-            <span class="en">Have you ever updated Construction Material List?</span>
-            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ဆောက်လုပ်ရေးပစ္စည်းစာရင်းရှိပါသလား</span>
-        </x-yes-no-file>
-
-        <div class="row mt-2">
-            <x-file class="col" :item="$files->pull('construction_list_attach')" />
-        </div>
-        <div class="row mt-2">
-            <x-file class="col" :item="$files->pull('balance_construction_list_attach')" />
-        </div>
-    </div>
-    {{-- Raw Proposal --}}
-
-    <div id="raw" class="tabcontent">
-        <label style="font-weight: bold;"><span class="en">Detail Value of Raw Materials</span>ကုန်ကြမ်းပစ္စည်းများ၏
-            အသေးစိတ်စာရင်း</span></label><br>
-        <label class="text-secondary"><span class="en">Foreign Purchase</span>ပြည်ပဝယ်ယူမှု</span></label><br>
-
-        @component('proposal.raw-table-admin', ['items' => $foreignRaws])
-            @foreach ($foreignRaws as $val)
-                @include('admin.raw-row', ['val' => $val])
-            @endforeach
-        @endcomponent
-
-        <br>
-        <label class="text-secondary">ပြည်တွင်းဝယ်ယူမှု</label><br>
-        @component('proposal.raw-table-admin', ['items' => $localRaws])
-            @foreach ($localRaws as $val)
-                @include('admin.raw-row', ['val' => $val])
-            @endforeach
-        @endcomponent
-        <br>
-        <span class="badge bg-info p-2 my-3" style="font-size: 16px;">Raw Total - {{ $localRaws->merge($foreignRaws)->sum('proposal_total') }} $</span>
-        <!-- Raw Modal -->
-        <x-yes-no-file class="mt-3" name="amend_raw_list">
-            <span class="en">Have you ever amended Raw Material List?</span>
-            <span class="mm">ကုန်ကြမ်းပစ္စည်းစာရင်းအား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
-        </x-yes-no-file>
-
-        <x-yes-no-file class="mt-3" name="updated_raw_list">
-            <span class="en">Have you ever updated Raw Material List?</span>
-            <span class="mm">နောက်ဆုံးပြင်ဆင်ခွင့်ပြုခဲ့သည့် ကုန်ကြမ်းပစ္စည်းစာရင်းရှိပါသလား</span>
-        </x-yes-no-file>
-
-        <div class="row mt-2">
-            <x-file class="col" :item="$files->pull('raw_list_attach')" />
-            <x-file class="col" :item="$files->pull('balance_raw_list_attach')" />
-        </div>
-    </div>
 
     <div class="mt-3 d-flex justify-content-left ms-4 mb-4 gap-2">
 
@@ -5271,16 +5272,10 @@
     <script src="{{ mix('js/customJSFiles/profile/loanInformation.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/businessInformation.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/land.js') }}"></script>
-    <script src="{{ mix('js/customJSFiles/profile/landRightAndArea.js') }}"></script>
-    <script src="{{ url('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
+    <script src="{{ mix('js/customJSFiles/proposal/item/proposalMachine.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/proposal/item/ProposalProduct.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/InvPeriod.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/profile/foreignCapitalBrought.js') }}"></script>
-
-
-    <!-- Data Tables -->
-    <script src="{{ mix('js/customJSFiles/proposal/item/ForeignProposalProduct.js') }}"></script>
-    <script src="{{ mix('js/customJSFiles/proposal/item/LocalProposalProduct.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/proposal/item/ForeignService.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/proposal/item/LocalService.js') }}"></script>
 
