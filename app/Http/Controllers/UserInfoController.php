@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -31,7 +32,7 @@ class UserInfoController extends Controller
 
         $password = request('password') ? ['password' => Hash::make(request('password'))] : [];
 
-        user()->update(request()->only('name', 'email', 'secondary_email') + $password);
+        user()->update(array_merge(Arr::except($validated, 'password'), $password));
 
         return back()->withInput()->with('message', 'User Information successfully updated.');
     }
