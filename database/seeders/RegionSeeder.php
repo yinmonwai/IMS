@@ -29,10 +29,9 @@ class RegionSeeder extends Seeder
 
         $all = getcsv(__DIR__.'/regions.csv');
         array_shift($all);
-        $translations = collect(['regions', 'districts', 'townships', 'subtownships'])
-            ->flatMap(fn ($n) => getcsv(__DIR__.'/'.$n.'_translation.csv'))
-            ->mapWithKeys(fn ($k) => [$k[0] => $k[1]]);
-        $t = fn ($k, $r = '') => Str::of($translations->get($k))->remove($r, false)->trim();
+        $get = fn ($n) => collect(getcsv(__DIR__.'/'.$n.'_translation.csv'))->mapWithKeys(fn ($v) => [$v[0] => $v[1]]);
+        $translations = collect(['regions', 'districts', 'townships', 'subtownships'])->mapWithKeys(fn ($n) => [$n => $get($n)]);
+        $t = fn ($k, $r) => Str::of($translations->get($r)->get($k))->trim() ?? $k;
 
         $keyed_zones = json_decode(file_get_contents(__DIR__.'/business_zones.json'));
 
@@ -43,40 +42,40 @@ class RegionSeeder extends Seeder
                 if (! $region_name) {
                     continue;
                 }
-                $region = Region::firstOrCreate(
-                    ['RegionName' => $t($region_name)],
+                $region = Region::updateOrCreate(
                     ['RegionNameMM' => $region_name],
+                    ['RegionName' => $t($region_name, 'regions')],
                 );
 
                 foreach ($keyed_zones?->$region_name ?? [] as $zone) {
-                    $region->business_zones()->firstOrCreate(
-                        ['name' => $zone->name],
+                    $region->business_zones()->updateOrCreate(
                         ['nameMM' => $zone->nameMM],
+                        ['name' => $zone->name],
                     );
                 }
 
                 if (! $district_name) {
                     continue;
                 }
-                $district = $region->districts()->firstOrCreate(
-                    ['DistrictName' => $t($district_name, 'district')],
+                $district = $region->districts()->updateOrCreate(
                     ['DistrictNameMM' => $district_name],
+                    ['DistrictName' => $t($district_name, 'districts')],
                 );
 
                 if (! $township_name) {
                     continue;
                 }
-                $township = $district->townships()->firstOrCreate(
+                $township = $district->townships()->updateOrCreate(
                     ['TownshipName' => $township_name],
-                    ['TownshipNameEN' => $t($township_name, 'township')],
+                    ['TownshipNameEN' => $t($township_name, 'townships')],
                 );
 
                 if (! $subtownship_name) {
                     continue;
                 }
-                $township->subtownships()->firstOrCreate([
-                    'subtownship_name' => $t($subtownship_name, 'subtownship'),
+                $township->subtownships()->updateOrCreate([
                     'subtownship_name_mm' => $subtownship_name,
+                    'subtownship_name' => $t($subtownship_name, 'subtownships'),
                 ]);
             }
         });
