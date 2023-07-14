@@ -1,3 +1,5 @@
+import { landrenttable } from "./landrenttable";
+
 $(document).ready(function () {
   const noDataHTML =
     '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
