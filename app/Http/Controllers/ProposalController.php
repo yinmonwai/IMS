@@ -118,7 +118,9 @@ class ProposalController extends Controller
 
         $map = function ($k) {
             $sum = fn ($o, $k, $c) => $o->$k()->sum($c);
-
+            //map function
+            //$sum($o, $k, $c)
+            //$map('local') = $map('k')
             $proposal = $sum(profile()->proposal_employees(), $k, 'quantity');
             $permitted = $sum(profile()->proposal_employees(), $k, 'PermittedList');
             $increased = $sum(profile()->proposal_labour_inc(), $k, 'quantity');

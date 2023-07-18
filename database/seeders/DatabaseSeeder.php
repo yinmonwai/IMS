@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
             NationalitySeeder::class,
 
             PermitEndorsementTypeSeeder::class,
+            EducationBackgroundSeeder::class,
         ]);
     }
 }

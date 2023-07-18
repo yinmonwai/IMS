@@ -41,13 +41,13 @@
             <label for="quarterYes" style="margin-right: 20px;">
                 Yes
             </label>
-            <input type="radio" id="quarterNo" name="quarter" value="1">
+            <input type="radio" checked id="quarterNo" name="quarter" value="1">
             <label for="quarterNo">
                 No
             </label>
         </div>
-        <p class="fst-italic d-none" style="color: red;" id="quarterAlert">Note: You can submit the Quarterly Report online
-            in the Reporting section of the Investor Portal <a href="{{ route('quarterlyReportList') }}">here</a> .</p>
+        {{-- <p class="fst-italic d-none" style="color: red;" id="quarterAlert">Note: You can submit the Quarterly Report online
+            in the Reporting section of the Investor Portal <a href="{{ route('quarterlyReportList') }}">here</a> .</p> --}}
     </div>
     <div id="buttons-section" class="mt-5 mx-auto d-flex justify-content-end" style="width: 80%; max-width:1200px;">
         {{-- Backend Modify -

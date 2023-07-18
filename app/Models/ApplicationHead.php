@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class ApplicationHead extends Model
 {
+    const PAYMENT_REQUIRED = 11;
+    const PAYMENT_COMPLETED = 1;
     use HasFactory;
 
     protected $fillable = ['applicationType_id', 'section_id', 'user_id', 'profile_id', 'status_id', 'Year', 'reRegisterStatus', 'InvestorApplyTimes', 'ReferenceID', 'CompanyName', 'PermitNo', 'PermitDate', 'CompanyRegistrationNo', 'CommercialDate', 'InvestmentType',  'LocalAddress', 'businessActivity_id', 'subject', 'FirstApplyDate', 'FinalApplyDate', 'ApprovedDate', 'approveLetter_id', 'ApprovedLetterNo', 'stayExtension_id', 'AnnualRawStartDate', 'AnnualRawEndDate', 'RejectDate', 'RejectComment', 'reason', 'meetingDate', 'meetingTimes', 'rejectAdmin_id', 'rejectRank_id', 'SendBackDate', 'SendBackComment', 'sendbackAdmin_id', 'sendbackRank_id', 'requestAdmin_id', 'requestAdminRank_id', 'caseAssignOfficer_id', 'caseAssignOfficerRank_id', 'caseOfficer_id', 'caseOfficerRank_id', 'assign_mgs', 'approvedAdmin_id', 'approvedAdminRank_id', 'paymentRemark', 'AmendApproveDate', 'AmmendType', 'IsIncreaseInv', 'permitType_id'];

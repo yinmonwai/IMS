@@ -88,15 +88,27 @@ class HomeController extends Controller
 
     public function applyForms()
     {
+        // if (!profile()->freezed) return redirect()->route('proposal.index');
+        // $bo = ApplicationType::where('category_id', 1)->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
         if (!profile()->freezed) return redirect()->route('proposal.index');
-        $bo = ApplicationType::where('category_id', 1)
-            ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
+        $bo = ApplicationType::where('category_id', 1)->whereIn('formNo', ['BO16', 'BO17'])->orderBy('formNo')->get()->toArray();
         foreach ($bo as $key => $item) {
             $bo[$key]['sortNumber'] = trim($item['formNo'], 'BO');
         }
         $sortNumbers = array_column($bo, 'sortNumber');
         array_multisort($sortNumbers, SORT_ASC, $bo);
 
+        // $ia = ApplicationType::where('category_id', 2)
+        //     ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
+
+        // $oi = ApplicationType::where('category_id', 3)
+        //     ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
+
+        // $ir = ApplicationType::where('category_id', 4)
+        //     ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
+
+        // $ic = ApplicationType::where('category_id', 5)
+        //     ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
         $ia = ApplicationType::where('category_id', 2)
             ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
 
@@ -104,7 +116,7 @@ class HomeController extends Controller
             ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
 
         $ir = ApplicationType::where('category_id', 4)
-            ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();
+            ->where('formNo', 'IR1')->orderBy('formNo')->get()->toArray();
 
         $ic = ApplicationType::where('category_id', 5)
             ->where('formNo', '<>', null)->orderBy('formNo')->get()->toArray();

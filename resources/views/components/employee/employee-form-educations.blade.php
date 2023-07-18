@@ -6,12 +6,34 @@
     <div class="col-md-12 mt-3">
         <label class="required" for="eduBackground"><span class="en">Educational Background </span><span
                 class="mm">ပညာအရည်အချင်း </span></label>
-        <input required type="text" name="eduBackground[]" class="mt-3 form-control" value="{{ $eduBackground }}">
+        <select class="form-control mt-3" required name="eduBackground[]">
+            <option value="">Select an option</option>
+            @foreach ($edubackgrounds as $edubackground)
+                <option @if ($edubg == $edubackground->id) selected @endif value="{{$edubackground->id}}">{{$edubackground->edubackground}}</option>
+            @endforeach
+        </select>
     </div>
-
+    <div class="col-md-12 mt-4">
+        <label class="required" for="degreeName"><span class="en">Degree Name</span><span
+                class="mm">ဘွဲ့အမည်</span></label>
+        <input required type="text" name="degreeName[]" class="mt-3 form-control"
+            value="{{ $degreeName }}">
+    </div>
+    <div class="col-md-12 mt-4">
+        <label class="required" for="major"><span class="en">Major</span><span
+                class="mm">အထူးပြုဘာသာရပ်</span></label>
+        <input required type="text" name="major[]" class="mt-3 form-control"
+            value="{{ $major }}">
+    </div>
+    <div class="col-md-12 mt-4">
+        <label class="required" for="certificateNo"><span class="en">Certificate Number</span><span
+                class="mm">ဆရာအတတ်သင်လက်မှတ်</span></label>
+        <input required type="text" name="certificateNo[]" class="mt-3 form-control"
+            value="{{ $certificateNo }}">
+    </div>
     <div class="col-md-12 mt-4">
         <label class="required" for="institutionName"><span class="en">Institution Name </span><span
-                class="mm">အဖွဲ့အစည်းအမည် </span></label>
+                class="mm">ကျောင်း/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
         <input required type="text" name="institutionName[]" class="mt-3 form-control"
             value="{{ $institutionName }}">
     </div>

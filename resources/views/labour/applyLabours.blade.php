@@ -53,15 +53,30 @@
             <label for="quarterYes" style="margin-right: 20px;">
                 Yes
             </label>
-            <input checked type="radio" id="quarterNo" name="quarter" value="1">
+            <input checked type="radio" id="quarterNo" name="quarter" value="0">
             <label for="quarterNo">
                 No
             </label>
         </div>
-        <label class="fst-italic d-none" style="color: red;" id="quarterAlert">
+        {{-- <label class="fst-italic d-none" style="color: red;" id="quarterAlert">
             Note: You can submit the Quarterly Report online in the Reporting section of the Investor Portal
             <a href="{{ route('quarterlyReportList') }}">here</a>
-        </label>
+        </label> --}}
+        <div style="padding-left:20px;" class="mt-2">
+            <p class="mb-1 fw-bold text-secondary">
+                <span class="en"></span>
+                <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
+            </p>
+
+            <input type="radio" id="finalYes" name="final" value="1">
+            <label for="finalYes" style="margin-right: 20px;">
+                Yes
+            </label>
+            <input checked type="radio" id="finalNo" name="final" value="0">
+            <label for="finalNo">
+                No
+            </label>
+        </div>
     </div>
     <div class="text-center mt-3  {{ $totalProposal != $totalNow ? 'd-none' : '' }}">
         <label
@@ -206,10 +221,8 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
-
             $("input[name='quarter']").click(function() {
                 if ($("#quarterYes").is(":checked")) {
-                    console.log('abc');
                     $("#quarterAlert").addClass('d-none');
                 } else {
                     $("#quarterAlert").removeClass('d-none');

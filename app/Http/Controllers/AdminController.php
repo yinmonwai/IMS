@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\AdminForeignLabourExport;
 use App\Models\ActualProduct;
 use App\Models\ActualService;
 use App\Models\Admin;
@@ -144,12 +145,14 @@ use App\Models\Township;
 use App\Models\TypeofBusinessAmendHistory;
 use App\Models\YearlyProduct;
 use Carbon\Carbon;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 use RealRashid\SweetAlert\Facades\Alert;
 
 class AdminController extends Controller
@@ -498,10 +501,12 @@ class AdminController extends Controller
 
             return view('admin.showApplication', compact('application_heads', 'id'));
         } elseif ($id == 9) {
-            // should be report page
-            // was previously using for profiles
-            // now moved to separate method
-            return 'unimplemented';
+            $i = 1;
+            $reports = [
+                '1' => 'Foreign Labour Information Report',
+                '2' => 'Example',
+            ];
+            return view('admin.showAdminReport', compact('i', 'reports', 'id'));
         }
         // assign
         elseif ($id == 2) {
@@ -528,7 +533,62 @@ class AdminController extends Controller
             return view('admin.showApplication', compact('app_head_assign', 'id'));
         }
     }
+    public function showAdminReport($key){
+        $i = 1;
+        if ($key == 1) {
+            $companies = DB::table('application_detail_labours')
+                ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
+                ->join('profiles', 'application_heads.profile_id', 'profiles.id')
+                ->join('countries', 'countries.id', 'country_id')
+                ->join('positions', 'positions.id', 'position_id')
+                ->join('education', 'labourDetail_id', 'application_detail_labours.id')
+                ->select(
+                    'application_detail_labours.id',
+                    'profiles.id AS profile_id',
+                    'labourname',
+                    'profiles.companyname',
+                    'countries.CountryName',
+                    'gender',
+                    'PassportNo',
+                    'positions.PositionName',
+                    'education.EducationBackground',
+                    'education.InstitutionName',
+                    'PassportExpireDate',
+                    'StayExpireDate',
+                    'ArrivalDate',
+                    'application_heads.FirstApplyDate',
+                )
+                ->get();
+                $proposal_local_labours = [];
+                $proposal_foreign_labours = [];
+                $actual_local_labours = [];
+                $actual_foreign_labours = [];
+                foreach ($companies as $company) {
+                    $proposal_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
+                        ->where('profile_id', $company->profile_id)
+                        ->sum('quantity');
 
+                    $proposal_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
+                        ->where('profile_id', $company->profile_id)
+                        ->sum('quantity');
+                    $actual_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
+                        ->where('profile_id', $company->profile_id)
+                        ->sum('PermittedList');
+
+                    $actual_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
+                        ->where('profile_id', $company->profile_id)
+                        ->sum('PermittedList');
+                }
+            return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours', 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key'));
+        }else if ($key == 2){
+            dd('this is 2');
+        }
+    }
+    public function exportReport($key){
+        if($key == 1){
+            return Excel::download(new AdminForeignLabourExport, 'admin-foreign-labour.xlsx');
+        }
+    }
     public function profiles()
     {
         $status = request('status', 'applied');

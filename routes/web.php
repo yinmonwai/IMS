@@ -847,7 +847,8 @@ Route::get('/quarterlyReportAdmin/{id}', [App\Http\Controllers\AdminController::
 
 // show application (admin | inbox, outbox, ..)
 Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class, 'showApplication'])->name('showApplication');
-
+Route::get('/showAdminReport/{key}', [App\Http\Controllers\AdminController::class, 'showAdminReport'])->name('showAdminReport');
+Route::get('/export_excel/{key}', [App\Http\Controllers\AdminController::class, 'exportReport'])->name('export-excel');
 Route::prefix('profiles')->name('profiles.')->group(function () {
     Route::get('/', [AdminController::class, 'profiles'])->name('index');
     Route::get('/{id}', [AdminController::class, 'profile'])->name('show');

@@ -69,13 +69,31 @@ $(document).ready(function () {
                         <label class="required" for="eduBackground"><span class="en">Educational Background </span><span class="mm">ပညာအရည်အချင်း </span></label>
                         <input required type="text" name="eduBackground[]" class="mt-3 form-control" value="">
                     </div>
-
-                     <div class="col-md-12 mt-3">
-                         <label class="required" for="institutionName"><span class="en">Institution Name </span><span class="mm">အဖွဲ့အစည်းအမည် </span></label>
-                         <input required type="text" name="institutionName[]" class="form-control">
-                     </div>
-
-                     <div class="row mt-4">
+                    <div class="col-md-12 mt-4">
+                        <label class="required" for="degreeName"><span class="en">Degree Name</span><span
+                                class="mm">ဘွဲ့အမည်</span></label>
+                        <input required type="text" name="degreeName[]" class="mt-3 form-control"
+                            value="">
+                    </div>
+                    <div class="col-md-12 mt-4">
+                        <label class="required" for="major"><span class="en">Major</span><span
+                                class="mm">အထူးပြုဘာသာရပ်</span></label>
+                        <input required type="text" name="major[]" class="mt-3 form-control"
+                            value="">
+                    </div>
+                    <div class="col-md-12 mt-4">
+                        <label class="required" for="certificateNo"><span class="en">Certificate Number</span><span
+                                class="mm">ဆရာအတတ်သင်လက်မှတ်</span></label>
+                        <input required type="text" name="certificateNo[]" class="mt-3 form-control"
+                            value="">
+                    </div>
+                    <div class="col-md-12 mt-4">
+                        <label class="required" for="institutionName"><span class="en">Institution Name </span><span
+                                class="mm">ကျောင်း/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
+                        <input required type="text" name="institutionName[]" class="mt-3 form-control"
+                            value="">
+                    </div>
+                    <div class="row mt-4">
                         <div class="col-md-6">
                             <label class="required" for="courseStartDate"><span class="en">Start Date </span><span class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ) </span></label>
                             <input required type="date" class="mt-3 form-control" name="courseStartDate[]" id="startdate${i}">
@@ -100,14 +118,10 @@ $(document).ready(function () {
                             <label><span class="mm"></span><span class="en">Day</span><span>ရက်</span></label>
                             <input type="number" class="mt-1 form-control" name="impeduDay" id="day${i}">
                         </div>
-
-                     </div>
-
-
-                     <div class="d-flex mt-3 pe-3 justify-content-end">
-                         <button type="button" data-id="${i}" class="btn btn-danger remove"><i data-id="${i}" class="far fa-trash-alt text-white remove"></i></button></td></tr>
-                     </div>
-
+                    </div>
+                    <div class="d-flex mt-3 pe-3 justify-content-end">
+                        <button type="button" data-id="${i}" class="btn btn-danger remove"><i data-id="${i}" class="far fa-trash-alt text-white remove"></i></button></td></tr>
+                    </div>
                  </div>
              `);
 

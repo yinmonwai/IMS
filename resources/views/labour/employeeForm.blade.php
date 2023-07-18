@@ -499,9 +499,18 @@
                 <div class="row" id="dynamicForm">
                     @if ($isEdit)
                         @foreach ($educations as $key => $edu)
-
-                            <x-employee.employee-form-educations :graduated="$edu->Graduated" :eduBackground="$edu->EducationBackground" :institutionName="$edu->InstitutionName"
-                                :startDate="$edu->StartDate" :endDate="$edu->EndDate" :address="$edu->Address" :id="$key" />
+                            <x-employee.employee-form-educations
+                            :graduated="$edu->Graduated"
+                            :edubg="$edubg"
+                            :edubackgrounds="$edubackgrounds"
+                            :institutionName="$edu->InstitutionName"
+                            :startDate="$edu->StartDate"
+                            :endDate="$edu->EndDate"
+                            :address="$edu->Address"
+                            :id="$key"
+                            :degreeName="$edu->degreeName"
+                            :major="$edu->major"
+                            :certificateNo="$edu->certificateNo" />
                         @endforeach
                     @else
                         <x-employee.employee-form-educations />
@@ -596,7 +605,7 @@
                 </x-employee.employee-form-input-fields-layout>
 
                 {{-- Note Toe --}}
-                <x-employee.employee-form-input-fields-layout>
+                {{-- <x-employee.employee-form-input-fields-layout>
                     <x-employee.employee-form-input-field labelEng="List of employment (as per proposal)"
                         labelMM="အဆိုပြုချက်ပါ ပြည်တွင်း/ပြည်ပဝန်ထမ်းအင်အားစာရင်းမိတ္တူ" type="file"
                         accept="application/pdf" id="list_employment" name="list_employment" :required="$isEdit ? false : true" />
@@ -604,16 +613,16 @@
                         labelMM="လက်ရှိခန့်ထားပြီး ပြည်တွင်း/ပြည်ပ ဝန်ထမ်းအင်အားစာရင်း" type="file"
                         accept="application/pdf" id="appointed_employment" name="appointed_employment"
                         :required="$isEdit ? false : true" />
-                </x-employee.employee-form-input-fields-layout>
+                </x-employee.employee-form-input-fields-layout> --}}
 
                 <x-employee.employee-form-input-fields-layout>
                     <x-employee.employee-form-input-field
                         labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment"
                         labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား"
                         type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true" />
-                    <x-employee.employee-form-input-field style="margin-top: 5rem;" labelEng="CV Form"
+                    {{-- <x-employee.employee-form-input-field style="margin-top: 5rem;" labelEng="CV Form"
                         labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း" type="file" accept="application/pdf" id="cv_form"
-                        name="cv_form" :required="$isEdit ? false : true" />
+                        name="cv_form" :required="$isEdit ? false : true" /> --}}
                 </x-employee.employee-form-input-fields-layout>
             @endif
             @if ($isOpening)

@@ -2,7 +2,7 @@
 
 
 @section('content')
-<link href="{{ asset('backend/css/lib/themify-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('backend/css/lib/themify-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('backend/css/lib/owl.carousel.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('backend/css/lib/owl.theme.default.min.css') }}" rel="stylesheet" />
     <link href="{{ asset('backend/css/lib/weather-icons.css') }}" rel="stylesheet" />
@@ -18,6 +18,7 @@
     <h1 class="mb-4"> {{ $id == 6 ? 'Approve' : '' }}</h1>
     <h1 class="mb-4"> {{ $id == 7 ? 'Send Back' : '' }}</h1>
     {{-- <h1 class="mb-4"> {{$id == 8 ? 'Payment': ''}}</h1> --}}
+
 
     <div class="mb-5">
 
@@ -647,9 +648,6 @@
             </tbody>
         </table>
     </div>
-
-
-
 @endsection
 
 @section('scriptsAdmin')

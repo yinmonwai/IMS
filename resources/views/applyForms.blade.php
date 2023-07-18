@@ -138,10 +138,10 @@
                                                                 }
                                                             @endphp
                                                             <td>
-                                                                @if ($item['routeName'])
+                                                                {{-- @if ($item['routeName'])
                                                                     <a href="{{ $formRoute }}"
                                                                         class="btn btn-sm btn-success">Apply</a>
-                                                                @endif
+                                                                @endif --}}
                                                             </td>
                                                         </tr>
                                                     @endforeach
@@ -313,10 +313,10 @@
                                                                 }
                                                             @endphp
                                                             <td>
-                                                                @if ($item['routeName'])
+                                                                {{-- @if ($item['routeName'])
                                                                     <a href="{{ $formRoute }}"
                                                                         class="btn btn-sm btn-success">Apply</a>
-                                                                @endif
+                                                                @endif --}}
                                                             </td>
                                                         </tr>
                                                     @endforeach
@@ -487,10 +487,10 @@
                                                                 }
                                                             @endphp
                                                             <td>
-                                                                @if ($item['routeName'])
+                                                                {{-- @if ($item['routeName'])
                                                                     <a href="{{ $formRoute }}"
                                                                         class="btn btn-sm btn-success">Apply</a>
-                                                                @endif
+                                                                @endif --}}
                                                             </td>
                                                         </tr>
                                                     @endforeach

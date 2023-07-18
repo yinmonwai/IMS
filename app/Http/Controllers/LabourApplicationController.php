@@ -9,6 +9,7 @@ use App\Models\ApplicationType;
 use App\Models\AppointedLabourOpening;
 use App\Models\Country;
 use App\Models\Education;
+use App\Models\EducationBackground;
 use App\Models\EducationDraft;
 use App\Models\LabourIncreaseOpening;
 use App\Models\Nationality;
@@ -156,23 +157,23 @@ class LabourApplicationController extends Controller
         $file7->move($upload_path7, $name7);
         $TaxReturns = '/tax_returns_attach/'.$name7;
 
-        $file9 = $request->file('list_employment');
-        $upload_path9 = public_path().'/tax_returns_attach/';
-        $name9 = Str::random(40).'listEmploymentAtt'.time().'.'.$file9->getClientOriginalExtension();
-        $file9->move($upload_path9, $name9);
-        $ListEmployment = '/tax_returns_attach/'.$name9;
+        // $file9 = $request->file('list_employment');
+        // $upload_path9 = public_path().'/tax_returns_attach/';
+        // $name9 = Str::random(40).'listEmploymentAtt'.time().'.'.$file9->getClientOriginalExtension();
+        // $file9->move($upload_path9, $name9);
+        // $ListEmployment = '/tax_returns_attach/'.$name9;
 
-        $file10 = $request->file('appointed_employment');
-        $upload_path10 = public_path().'/tax_returns_attach/';
-        $name10 = Str::random(40).'appointedListAtt'.time().'.'.$file10->getClientOriginalExtension();
-        $file10->move($upload_path10, $name10);
-        $appointedList = '/tax_returns_attach/'.$name10;
+        // $file10 = $request->file('appointed_employment');
+        // $upload_path10 = public_path().'/tax_returns_attach/';
+        // $name10 = Str::random(40).'appointedListAtt'.time().'.'.$file10->getClientOriginalExtension();
+        // $file10->move($upload_path10, $name10);
+        // $appointedList = '/tax_returns_attach/'.$name10;
 
-        $file11 = $request->file('cv_form');
-        $upload_path11 = public_path().'/tax_returns_attach/';
-        $name11 = Str::random(40).'cvFormAtt'.time().'.'.$file11->getClientOriginalExtension();
-        $file11->move($upload_path11, $name11);
-        $cvForm = '/tax_returns_attach/'.$name11;
+        // $file11 = $request->file('cv_form');
+        // $upload_path11 = public_path().'/tax_returns_attach/';
+        // $name11 = Str::random(40).'cvFormAtt'.time().'.'.$file11->getClientOriginalExtension();
+        // $file11->move($upload_path11, $name11);
+        // $cvForm = '/tax_returns_attach/'.$name11;
         // dd($ListEmployment);
 
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
@@ -181,9 +182,9 @@ class LabourApplicationController extends Controller
         $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
         $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3).' MB';
         $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
-        $ListEmploymentFileSize = number_format(File::size(public_path($ListEmployment)) / 1048576, 3).' MB';
-        $appointedListFileSize = number_format(File::size(public_path($appointedList)) / 1048576, 3).' MB';
-        $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
+        // $ListEmploymentFileSize = number_format(File::size(public_path($ListEmployment)) / 1048576, 3).' MB';
+        // $appointedListFileSize = number_format(File::size(public_path($appointedList)) / 1048576, 3).' MB';
+        // $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
 
         $appointed_letter = null;
         $appointed_letterSize = null;
@@ -274,12 +275,12 @@ class LabourApplicationController extends Controller
             'CompanyAgreementFileSize' => $agreementSize,
             'PledgeAllegianceAttach' => $PledgeAllegiance,
             'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
-            'listEmploymentAtt' => $ListEmployment,
-            'listEmployFilesize' => $ListEmploymentFileSize,
-            'appointedListAtt' => $appointedList,
-            'appointedListFilesize' => $appointedListFileSize,
-            'cvFormAtt' => $cvForm,
-            'cvFormFilesize' => $cvFormFileSize,
+            // 'listEmploymentAtt' => $ListEmployment,
+            // 'listEmployFilesize' => $ListEmploymentFileSize,
+            // 'appointedListAtt' => $appointedList,
+            // 'appointedListFilesize' => $appointedListFileSize,
+            // 'cvFormAtt' => $cvForm,
+            // 'cvFormFilesize' => $cvFormFileSize,
             'position_detail' => $request->position_detail,
         ]);
 
@@ -290,7 +291,10 @@ class LabourApplicationController extends Controller
             ]);
             EducationDraft::create([
                 'labourDetailDraft_id' => $labourDetailDraft->id,
-                'EducationBackground' => $eduBackground,
+                'education_background_id' => $eduBackground,
+                'degreeName' => $request->degreeName[$key],
+                'major' => $request->major[$key],
+                'certificateNo' => $request->certificateNo[$key],
                 'InstitutionName' => $request->institutionName[$key],
                 'StartDate' => $request->courseStartDate[$key],
                 'EndDate' => $request->courseEndDate[$key],
@@ -310,13 +314,14 @@ class LabourApplicationController extends Controller
         $nationalities = Nationality::all();
         $positions = Position::all();
         $countries = Country::all();
-
+        $edubackgrounds = EducationBackground::all();
+        $edubg = EducationDraft::where('labourDetailDraft_id', $detail->id)->value('education_background_id');
         $appHeads = ApplicationHead::where('user_id', Auth::user()->id)
             ->where('applicationType_id', 1)
             ->where('status_id', '!=', 9)
             ->get();
 
-        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads'));
+        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads', 'edubackgrounds', 'edubg'));
     }
 
     public function update($id, Request $request)
@@ -414,7 +419,10 @@ class LabourApplicationController extends Controller
         foreach ($request->eduBackground as $key => $eduBackground) {
             EducationDraft::create([
                 'labourDetailDraft_id' => $labourDetailDraft->id,
-                'EducationBackground' => $eduBackground,
+                'education_background_id' => $eduBackground,
+                'degreeName' => $request->degreeName[$key],
+                'major' => $request->major[$key],
+                'certificateNo' => $request->certificateNo[$key],
                 'InstitutionName' => $request->institutionName[$key],
                 'StartDate' => $request->courseStartDate[$key],
                 'EndDate' => $request->courseEndDate[$key],
@@ -564,7 +572,7 @@ class LabourApplicationController extends Controller
     }
 
     // Store all form in application_head and labour_app_detail
-    public function storeAllForm($id)
+    public function storeAllForm($id, Request $request)
     {
         function number_convert($string)
         {
@@ -609,7 +617,8 @@ class LabourApplicationController extends Controller
             'permitType_id' => $permitType_id,
             'applicationType_id' => $id,
             'section_id' => $section_id,
-            'status_id' => 11,
+            // 'status_id' => ApplicationHead::PAYMENT_REQUIRED, //Payment Required status
+            'status_id' => ApplicationHead::PAYMENT_COMPLETED, //Skip payment
             'InvestorApplyTimes' => 1,
             'ReferenceID' => (string) $rId,
             'user_id' => $user_id,
@@ -670,14 +679,17 @@ class LabourApplicationController extends Controller
                 'PledgeAllegianceAttach' => $detail->PledgeAllegianceAttach,
                 'PledgeAllegianceFileSize' => $detail->PledgeAllegianceFileSize,
                 'position_detail' => $detail->position_detail,
-
+                'final' => $request->final,
             ]);
 
             $educations = EducationDraft::where('labourDetailDraft_id', $detail->id)->get();
             foreach ($educations as $edu) {
                 Education::create([
                     'labourDetail_id' => $app_detail->id,
-                    'EducationBackground' => $edu->EducationBackground,
+                    'education_background_id' => $edu->education_background_id,
+                    'degreeName' => $edu->degreeName,
+                    'major' => $edu->major,
+                    'certificateNo' => $edu->certificateNo,
                     'InstitutionName' => $edu->InstitutionName,
                     'StartDate' => $edu->StartDate,
                     'EndDate' => $edu->EndDate,

@@ -2,24 +2,34 @@
 
 namespace App\View\Components\Employee;
 
+use App\Models\EducationBackground;
 use Illuminate\View\Component;
 
 class EmployeeFormEducations extends Component
 {
-    public String $eduBackground;
-
+    public String $edubg;
+    public string $degreeName;
+    public string $major;
+    public string $certificateNo;
     public String $institutionName;
-
     public String $startDate;
-
     public String $endDate;
-
-    //public String $address;
     public int $id;
 
-    public function __construct($eduBackground = '', $institutionName = '', $startDate = '', $endDate = '', $id = 0)
+    public function __construct(
+        $edubg = '',
+        $degreeName = '',
+        $major = '',
+        $certificateNo = '',
+        $institutionName = '',
+        $startDate = '',
+        $endDate = '',
+        $id = 0)
     {
-        $this->eduBackground = $eduBackground;
+        $this->edubg = $edubg;
+        $this->degreeName = $degreeName;
+        $this->major = $major;
+        $this->certificateNo = $certificateNo;
         $this->institutionName = $institutionName;
         $this->startDate = $startDate;
         $this->endDate = $endDate;
@@ -33,6 +43,9 @@ class EmployeeFormEducations extends Component
      */
     public function render()
     {
-        return view('components.employee.employee-form-educations');
+        $edubackgrounds = EducationBackground::all();
+        return view('components.employee.employee-form-educations', [
+            'edubackgrounds' => $edubackgrounds,
+        ]);
     }
 }
