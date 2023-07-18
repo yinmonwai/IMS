@@ -282,6 +282,8 @@ class LabourApplicationController extends Controller
             // 'cvFormAtt' => $cvForm,
             // 'cvFormFilesize' => $cvFormFileSize,
             'position_detail' => $request->position_detail,
+            'working_year' => $request->impyear,
+            'working_month' => $request->impmonth,
         ]);
 
         foreach ($request->eduBackground as $key => $eduBackground) {
@@ -410,6 +412,8 @@ class LabourApplicationController extends Controller
             'PermitDate' => $permitDate,
             'Graduated' => $request->graduated,
             'position_detail' => $request->position_detail,
+            'working_year' => $request->impyear,
+            'working_month' => $request->impmonth,
         ]);
 
         // Clear all previous data
@@ -680,6 +684,8 @@ class LabourApplicationController extends Controller
                 'PledgeAllegianceFileSize' => $detail->PledgeAllegianceFileSize,
                 'position_detail' => $detail->position_detail,
                 'final' => $request->final,
+                'working_year' => $detail->working_year,
+                'working_month' => $detail->working_month
             ]);
 
             $educations = EducationDraft::where('labourDetailDraft_id', $detail->id)->get();
