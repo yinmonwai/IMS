@@ -387,7 +387,7 @@
                             <span class="en">Labour Position</span>
                         </th>
                         <th>
-                            <span class="mm">အလုပ်လုပ်ခွင့်ကာလ</span>
+                            <span class="mm">ကော်မရှင်ခန့်ထားခွင့်ပြုသည့်ကာလ</span>
                             <span class="en">Work Permit</span>
                         </th>
 

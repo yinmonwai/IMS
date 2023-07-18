@@ -64,7 +64,7 @@
                         </div>
                         <div class="col-md-6">
                             <label for="empWorkPermit" class="en required"> Work Permit </label> <label for="empWorkPermit"
-                                class="mm required"> အလုပ်လုပ်ခွင့်ကာလ </label>
+                                class="mm required"> ကော်မရှင်ခန့်ထားခွင့်ပြုသည့်ကာလ </label>
                             <select required id="empWorkPermit" onchange="workDurationApproveDate()"
                                 class="form-control mt-2" name="workPermit">
                                 <option value="">Choose</option>
