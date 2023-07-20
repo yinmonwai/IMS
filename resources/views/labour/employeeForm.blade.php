@@ -78,6 +78,8 @@
     $labourPhotoAttach = $isEdit ? $detail->LabourPhotoAttach : '';
     $companyAgreementAttach = $isEdit ? $detail->CompanyAgreementAttach : '';
     $pledgeAllegianceAttach = $isEdit ? $detail->PledgeAllegianceAttach : '';
+    $taxReturnAttach = $isEdit ? $detail->TaxReturnsAttach : '';
+    $lastQuarterlyReportAttach = $isEdit ? $detail->LastQuarterlyReportAttach : '';
     $permitAttach = $isEdit ? $detail->MICPermitAttach : '';
     $resignAttach = $isEdit ? $detail->CompanyResignAttach : '';
 
@@ -294,8 +296,8 @@
                         name="stayExpireDate" :value="$stayExpireDate" />
 
                     <div class="col-md-6">
-                        <label class="required" for="Work Duration"><span class="en">Work Duration </span><span
-                                class="mm">ခန့်ထားမည့်ကာလ </span></label>
+                        <label class="required" for="Work Duration"><span class="en">Stay Extension Time </span><span
+                                class="mm">နေထိုင်ခွင့်သက်တမ်းတိုးကာလ </span></label>
                         <select required class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
                             <option value="">Choose</option>
                             <option value="၆လ" data-lang_en="6-months" data-lang_mm="၆လ" @if ('၆လ' === $stayExtensionTime) selected @endif>6-months</option>
@@ -431,7 +433,7 @@
 
                     {{-- Previous Salary and Term --}}
                     <x-employee.employee-form-input-fields-layout>
-                        <x-employee.employee-form-input-field labelEng="Salary/Wage" labelMM="လစာ" type="text"
+                        <x-employee.employee-form-input-field labelEng="Salary/Wage" labelMM="လစာ" type="number"
                             id="previousSalary" name="previousSalary" :value="$previousSalary" :required="$workInMyanmar === '1'" />
                         <x-employee.employee-form-input-field labelEng="Term" labelMM="ကာလ" type="text"
                             id="previousTerm" name="workDuration" :value="$previousTerm" :required="$workInMyanmar === '1'" />
@@ -534,8 +536,15 @@
 
             @if ($isEdit && !$isOpening)
                 {{-- Display Uploaded Employee Attachments --}}
-                <x-employee.employee-form-uploaded-attachments :passportCopyAttachLink="$passportCopyAttach" :degreeCertificateAttachLink="$degreeCertificateAttach" :notryAttachLink="$notryAttach"
-                    :labourPhotoAttachLink="$labourPhotoAttach" :companyAgreementAttachLink="$companyAgreementAttach" :pledgeAllegianceAttachLink="$pledgeAllegianceAttach" />
+                <x-employee.employee-form-uploaded-attachments
+                :passportCopyAttachLink="$passportCopyAttach"
+                :degreeCertificateAttachLink="$degreeCertificateAttach"
+                :notryAttachLink="$notryAttach"
+                :labourPhotoAttachLink="$labourPhotoAttach"
+                :companyAgreementAttachLink="$companyAgreementAttach"
+                :pledgeAllegianceAttachLink="$pledgeAllegianceAttach"
+                :taxReturnAttachLink="$taxReturnAttach"
+                :lastQuarterlyReportAttachLink="$lastQuarterlyReportAttach"/>
                 <p class="mt-5" style="color:red;"><b>***</b>
                     <span class="en">If you want to update your current attached files, Please reupload..</span>
                     <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
@@ -547,6 +556,8 @@
                 <input type="hidden" name="oldLabourPhoto" value="{{ $labourPhotoAttach }}">
                 <input type="hidden" name="oldCompanyAgreement" value="{{ $companyAgreementAttach }}">
                 <input type="hidden" name="oldPledgeAllegiance" value="{{ $pledgeAllegianceAttach }}">
+                <input type="hidden" name="oldTaxReturns" value="{{ $taxReturnAttach }}">
+                <input type="hidden" name="oldLastQuarterlyReport" value="{{$lastQuarterlyReportAttach}}">
             @endif
             @if ($isOpening && $isEdit)
                 <div class="row">
@@ -622,6 +633,10 @@
                         labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment"
                         labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား"
                         type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true" />
+                    <x-employee.employee-form-input-field
+                        labelEng="Last Quarterly Report"
+                        labelMM="နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်စာရင်း"
+                        type="file" accept="application/pdf" id="last_quarter" name="LastQuarter" :required="$isEdit ? false : true" />
                     {{-- <x-employee.employee-form-input-field style="margin-top: 5rem;" labelEng="CV Form"
                         labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း" type="file" accept="application/pdf" id="cv_form"
                         name="cv_form" :required="$isEdit ? false : true" /> --}}

@@ -62,21 +62,6 @@
             Note: You can submit the Quarterly Report online in the Reporting section of the Investor Portal
             <a href="{{ route('quarterlyReportList') }}">here</a>
         </label> --}}
-        <div style="padding-left:20px;" class="mt-2">
-            <p class="mb-1 fw-bold text-secondary">
-                <span class="en"></span>
-                <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
-            </p>
-
-            <input type="radio" id="finalYes" name="final" value="1">
-            <label for="finalYes" style="margin-right: 20px;">
-                Yes
-            </label>
-            <input checked type="radio" id="finalNo" name="final" value="0">
-            <label for="finalNo">
-                No
-            </label>
-        </div>
     </div>
     <div class="text-center mt-3  {{ $totalProposal != $totalNow ? 'd-none' : '' }}">
         <label
@@ -168,6 +153,21 @@
                 <form action="{{ route('applyLabour.storeAllForm', $application_type) }}">
                     @csrf
                     <div class="modal-body">
+                        <div class="mt-2 mb-4">
+                            <p class="mb-1 fw-bold text-secondary">
+                                <span class="en"></span>
+                                <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
+                            </p>
+
+                            <input type="radio" id="finalYes" name="final" value="1">
+                            <label for="finalYes" style="margin-right: 20px;">
+                                Yes
+                            </label>
+                            <input checked type="radio" id="finalNo" name="final" value="0">
+                            <label for="finalNo">
+                                No
+                            </label>
+                        </div>
                         <h6><span class="mm">လျှောက်ထားသည့် နိုင်ငံခြားသားများနှင့် စပ်လျဉ်း၍ရင်းနှီးမြုပ်နှံသူမှ အောက်ပါအတိုင်း
                             ဝန်ခံကတိပြုပါသည်။</span>
                             <span class="en">In relation to foreign nationals applying, the investor undertakes the following.</span>

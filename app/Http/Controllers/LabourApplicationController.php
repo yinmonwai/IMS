@@ -157,6 +157,11 @@ class LabourApplicationController extends Controller
         $file7->move($upload_path7, $name7);
         $TaxReturns = '/tax_returns_attach/'.$name7;
 
+        $file8 = $request->file('LastQuarter');
+        $upload_path8 = public_path().'/last_quarter_attach/';
+        $name8 = Str::random(40).'LastQuarterlyReportAttach'.time().'.'.$file8->getClientOriginalExtension();
+        $file8->move($upload_path8, $name8);
+        $LastQuarterlyReport = '/last_quarter_attach/'.$name8;
         // $file9 = $request->file('list_employment');
         // $upload_path9 = public_path().'/tax_returns_attach/';
         // $name9 = Str::random(40).'listEmploymentAtt'.time().'.'.$file9->getClientOriginalExtension();
@@ -182,6 +187,8 @@ class LabourApplicationController extends Controller
         $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
         $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3).' MB';
         $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
+        $TaxReturnsFileSize = number_format(File::size(public_path($TaxReturns)) / 1048576, 3).' MB';
+        $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
         // $ListEmploymentFileSize = number_format(File::size(public_path($ListEmployment)) / 1048576, 3).' MB';
         // $appointedListFileSize = number_format(File::size(public_path($appointedList)) / 1048576, 3).' MB';
         // $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
@@ -275,6 +282,10 @@ class LabourApplicationController extends Controller
             'CompanyAgreementFileSize' => $agreementSize,
             'PledgeAllegianceAttach' => $PledgeAllegiance,
             'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
+            'TaxReturnsAttach' => $TaxReturns,
+            'TaxReturnsFileSize' => $TaxReturnsFileSize,
+            'LastQuarterlyReportAttach' => $LastQuarterlyReport,
+            'LastQuarterlyReportFileSize' => $LastQuarterlyReportFileSize,
             // 'listEmploymentAtt' => $ListEmployment,
             // 'listEmployFilesize' => $ListEmploymentFileSize,
             // 'appointedListAtt' => $appointedList,
@@ -313,6 +324,7 @@ class LabourApplicationController extends Controller
     public function edit($id)
     {
         $detail = ApplicationDetailLabourDraft::findOrFail($id);
+        // dd($detail);
         $nationalities = Nationality::all();
         $positions = Position::all();
         $countries = Country::all();
@@ -473,42 +485,68 @@ class LabourApplicationController extends Controller
         }
 
         if ($request->hasfile('labourPhoto_attach')) {
-            $filePath5 = public_path().$labourDetailDraft->LabourPhotoAttach;
-            File::delete($filePath5);
+            $filePath4 = public_path().$labourDetailDraft->LabourPhotoAttach;
+            File::delete($filePath4);
 
-            $file5 = $request->file('labourPhoto_attach');
-            $upload_path5 = public_path().'/apply_labour_attach/';
-            $name5 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file5->getClientOriginalExtension();
-            $file5->move($upload_path5, $name5);
-            $labourPhoto = '/apply_labour_attach/'.$name5;
+            $file4 = $request->file('labourPhoto_attach');
+            $upload_path4 = public_path().'/apply_labour_attach/';
+            $name4 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file4->getClientOriginalExtension();
+            $file4->move($upload_path4, $name4);
+            $labourPhoto = '/apply_labour_attach/'.$name4;
         } else {
             $labourPhoto = $request->oldLabourPhoto;
         }
 
         if ($request->hasfile('company_agreement')) {
-            $filePath6 = public_path().$labourDetailDraft->CompanyAgreementAttach;
-            File::delete($filePath6);
+            $filePath5 = public_path().$labourDetailDraft->CompanyAgreementAttach;
+            File::delete($filePath5);
 
-            $file6 = $request->file('company_agreement');
-            $upload_path6 = public_path().'/apply_labour_attach/';
-            $name6 = Str::random(40).'CompanyAgreementAttach'.time().'.'.$file6->getClientOriginalExtension();
-            $file6->move($upload_path6, $name6);
-            $agreement = '/apply_labour_attach/'.$name6;
+            $file5 = $request->file('company_agreement');
+            $upload_path5 = public_path().'/apply_labour_attach/';
+            $name5 = Str::random(40).'CompanyAgreementAttach'.time().'.'.$file5->getClientOriginalExtension();
+            $file5->move($upload_path5, $name5);
+            $agreement = '/apply_labour_attach/'.$name5;
         } else {
             $agreement = $request->oldCompanyAgreement;
         }
 
         if ($request->hasfile('PledgeAllegiance')) {
-            $filePath7 = public_path().$labourDetailDraft->PledgeAllegianceAttach;
-            File::delete($filePath7);
+            $filePath6 = public_path().$labourDetailDraft->PledgeAllegianceAttach;
+            File::delete($filePath6);
 
-            $file7 = $request->file('PledgeAllegiance');
-            $upload_path7 = public_path().'/pledge_of_allegiance_attach/';
-            $name7 = Str::random(40).'CompanyAgreementAttach'.time().'.'.$file7->getClientOriginalExtension();
-            $file7->move($upload_path7, $name7);
-            $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name7;
+            $file6 = $request->file('PledgeAllegiance');
+            $upload_path6 = public_path().'/pledge_of_allegiance_attach/';
+            $name6 = Str::random(40).'PledgeAllegianceAttach'.time().'.'.$file6->getClientOriginalExtension();
+            $file6->move($upload_path6, $name6);
+            $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name6;
         } else {
             $PledgeAllegiance = $request->oldPledgeAllegiance;
+        }
+
+        if ($request->hasfile('TaxReturns')) {
+            $filePath7 = public_path().$labourDetailDraft->TaxReturnsAttach;
+            File::delete($filePath7);
+
+            $file7 = $request->file('TaxReturns');
+            $upload_path7 = public_path().'/tax_returns_attach/';
+            $name7 = Str::random(40).'TaxReturnsAttach'.time().'.'.$file7->getClientOriginalExtension();
+            $file7->move($upload_path7, $name7);
+            $TaxReturns = '/tax_returns_attach/'.$name7;
+        } else {
+            $TaxReturns = $request->oldTaxReturns;
+        }
+
+        if ($request->hasfile('LastQuarter')) {
+            $filePath8 = public_path().$labourDetailDraft->LastQuarterlyReportAttach;
+            File::delete($filePath8);
+
+            $file8 = $request->file('LastQuarter');
+            $upload_path8 = public_path().'/last_quarter_attach/';
+            $name8 = Str::random(40).'LastQuarterlyReportAttach'.time().'.'.$file8->getClientOriginalExtension();
+            $file8->move($upload_path8, $name8);
+            $LastQuarterlyReport = '/last_quarter_attach/'.$name8;
+        } else {
+            $LastQuarterlyReport = $request->oldLastQuarterlyReport;
         }
 
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
@@ -517,6 +555,8 @@ class LabourApplicationController extends Controller
         $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
         $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3).' MB';
         $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
+        $TaxReturnsFileSize = number_format(File::size(public_path($TaxReturns)) / 1048576, 3).' MB';
+        $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
 
         $labourDetailDraft->update([
             'PassportCopyAttach' => $passport,
@@ -535,6 +575,10 @@ class LabourApplicationController extends Controller
             'CompanyAgreementFileSize' => $agreementSize,
             'PledgeAllegianceAttach' => $PledgeAllegiance,
             'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
+            'TaxReturnsAttach' => $TaxReturns,
+            'TaxReturnsFileSize' => $TaxReturnsFileSize,
+            'LastQuarterlyReportAttach' => $LastQuarterlyReport,
+            'LastQuarterlyReportFileSize' => $LastQuarterlyReportFileSize,
         ]);
 
         Alert::success('Congrats', 'You\'ve Successfully Updated.');
@@ -557,6 +601,15 @@ class LabourApplicationController extends Controller
 
         $notry = public_path().$labourDetailDraft->NotryAttach;
         File::delete($notry);
+
+        $pledgeAllegiance = public_path().$labourDetailDraft->PledgeAllegianceAttach;
+        File::delete($pledgeAllegiance);
+
+        $taxReturns = public_path().$labourDetailDraft->TaxReturnsAttach;
+        File::delete($taxReturns);
+
+        $lastQuarter = public_path().$labourDetailDraft->LastQuarterlyReportAttach;
+        File::delete($lastQuarter);
 
         $labourPhoto = public_path().$labourDetailDraft->LabourPhotoAttach;
         File::delete($labourPhoto);
@@ -602,7 +655,7 @@ class LabourApplicationController extends Controller
         $count = number_convert($labourDetailDraft->count());
         //dd($count);
 
-        $subject = $count;
+        $subject = 'နိုင်ငံခြားသား ကျွမ်းကျင်သူ ('. $count .') ဦး အလုပ်လုပ်ခွင့်လျှောက်ထားခြင်း';
 
         //dd($subject);
         // $app_type = ApplicationType::find($id);
@@ -633,7 +686,7 @@ class LabourApplicationController extends Controller
         ]);
 
         foreach ($labourDetailDraft as $detail) {
-            // dd($detail);
+            // dd($request->final);
             $app_detail = ApplicationDetailLabour::create([
                 'applicationHead_id' => $application_head->id,
                 'status_id' => 1,
@@ -682,6 +735,10 @@ class LabourApplicationController extends Controller
                 'CompanyResignFileSize' => $detail->CompanyResignFileSize,
                 'PledgeAllegianceAttach' => $detail->PledgeAllegianceAttach,
                 'PledgeAllegianceFileSize' => $detail->PledgeAllegianceFileSize,
+                'TaxReturnsAttach' => $detail->TaxReturnsAttach,
+                'TaxReturnsFileSize' => $detail->TaxReturnsFileSize,
+                'LastQuarterlyReportAttach' => $detail->LastQuarterlyReportAttach,
+                'LastQuarterlyReportFileSize' => $detail->LastQuarterlyReportFileSize,
                 'position_detail' => $detail->position_detail,
                 'final' => $request->final,
                 'working_year' => $detail->working_year,

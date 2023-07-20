@@ -78,8 +78,8 @@
                     <div class="col-md-10">
                         <span style="line-height:200%;">
                             <strong>
-                                <span class="mm">နိုင်ငံခြားသား ကျွမ်းကျင်သူ ({{ $application_head->subject }}) ဦး အလုပ်လုပ်ခွင့်လျှောက်ထားခြင်း</span>
-                                <span class="en">Foreign expert ({{ $application_head->subject }}) application for work permit </span>
+                                <span class="mm">{{ $application_head->subject }}</span>
+                                <span class="en">{{ $application_head->subject }}</span>
                             </strong>
                         </span>
                     </div>
@@ -197,9 +197,12 @@
                                     <td><span class="mm">{{ formatDateMM($ad->StayExpireDate) }}</span><span class="en">{{ formatDateEN($ad->StayExpireDate) }}</span></td>
                                     <td>
                                         @foreach ($ad->education as $edu)
-                                            {{ $edu->EducationBackground }}
+                                            {{ $edu->education_background->edubackground}},
+                                            {{$edu->degreeName}},
+                                            {{$edu->major}}, <br>
+                                            {{$edu->certificateNo}},
+                                            {{$edu->InstitutionName}}
                                         @endforeach
-
                                     </td>
                                     <td><span class="mm">{{ formatDateMM($ad->ArrivalDate) }}</span> <span class="en">{{ formatDateEN($ad->ArrivalDate) }}</span></td>
                                     <td><span class="mm">{{ formatDateMM($ad->FirstApplyDate) }}</span> <span class="en">{{ formatDateEN($ad->FirstApplyDate) }}</span></td>
