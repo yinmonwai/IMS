@@ -71,7 +71,7 @@
     </div>
 
     <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
-        <table class="table">
+        <table class="table table-bordered table-sm" style="text-align:center;">
             <thead>
                 <tr>
                     <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
@@ -99,7 +99,7 @@
                         <td>{{ $result->labour_type->name }}</td>
                         <td>{{ $result->quantity }}</td>
                         <td>
-                            <button class="btn btn-green rounded-pill action-button" type="button" id="btn_"
+                            <button class="btn btn-green rounded-pill action-button d-inline-flex align-items-center justify-content-center" type="button" id="btn_"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-ellipsis-h"></i>
                             </button>
@@ -124,7 +124,7 @@
             </tbody>
         </table>
         <div class="container">
-            <button type="button" onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
+            <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
         </div>
         <br>
         <br>
@@ -151,7 +151,7 @@
                             <div class="form-check">
                                 {{-- Backend Modify - * Add name and value for foregin check box  --}}
                                 <input class="form-check-input" type="radio" name="labourtype" required
-                                    id="flexRadioDefault{{ $result->id }}" value="{{ $result->id }}">
+                                    id="flexRadioDefault{{ $result->id }}" value="{{ $result->id }}" checked>
                                 <label class="form-check-label" for="flexRadioDefault{{ $result->id }}">
                                     {{ $result->name }}
                                 </label>
@@ -307,7 +307,7 @@
                         </div>
                         <div>
                             <input name="add-more-attach" onclick="return showHideMoreAttach(false)" id="more-attach-no"
-                                type="radio">
+                                type="radio" checked>
                             <label for="">No</label>
                         </div>
                     </div>

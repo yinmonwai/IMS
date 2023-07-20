@@ -53,7 +53,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </p>
         @endif
-        <table class="table">
+        <table class="table table-bordered table-sm" style="text-align:center;">
             <thead>
                 <tr>
                     <th scope="col" style="width: 10%;"><span class="en">No.</span><span class="mm">စဉ်</span>
@@ -78,7 +78,7 @@
                         <th scope="row">{{ $result->position->PositionName }}</th>
                         <th scope="row">{{ $result->nationality->NationalityName }}</th>
                         <td>
-                            <button class="btn btn-green rounded-pill action-button" type="button" id="btn_"
+                            <button class="btn btn-green rounded-pill action-button d-inline-flex align-items-center justify-content-center" type="button" id="btn_"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-ellipsis-h"></i>
                             </button>

@@ -103,7 +103,7 @@
                         <td>{{ $detail->PassportNo }}</td>
                         <td>{{ $detail->nationality->NationalityName }}</td>
                         <td>
-                            <button class="btn btn-green rounded-pill action-button" type="button" id="btn_"
+                            <button class="btn btn-green rounded-pill action-button d-inline-flex align-items-center justify-content-center" type="button" id="btn_"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 <i class="fas fa-ellipsis-h"></i>
                             </button>

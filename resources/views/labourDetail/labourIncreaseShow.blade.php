@@ -240,7 +240,7 @@
             </div>
         </div>
         <div class="container mb-5">
-            <button type="button" onclick="history.back();" class="btn btn-outline-danger">Cancel</button>
+            <a href="{{ route('home') }}" class="btn btn-outline-danger">Cancel</a>
         </div>
     </div>
 
