@@ -80,16 +80,19 @@
                     </tbody>
                     <tfoot>
                         <tr>
-                            <th colspan="3" rowspan="1" class="text-center">
+                        @php
+                          $colspanValue = ($profile->status == 2) ? 2 : 3;
+                        @endphp
+                            <th colspan="{{ $colspanValue }}" rowspan="1" class="text-center">
                                 <span class="mm">
                                     စုစုပေါင်း
                                 </span> <span class="en">Total </span>
                             </th>
-                            <th rowspan="1" colspan="1" style="border-color: white;" class="mmtotal"></th>
+                            <th rowspan="1" colspan="1"  class="mmtotal"></th>
                             <th rowspan="1" colspan="1" class="mmPermit"></th>
                             <th rowspan="1" colspan="1" class="mmIncrease"></th>
 
-                            <th rowspan="1" colspan="1" style="border-color: white;" class="forTotal"></th>
+                            <th rowspan="1" colspan="1"  class="forTotal"></th>
                             <th rowspan="1" colspan="1" class="forPermit"></th>
                             <th rowspan="1" colspan="1" class="forIncrease"></th>
 
