@@ -24,7 +24,7 @@
     </div>
     <div class="mt-4 row">
         <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
-            <p><span class="en">Company Agreement Contracte</span><span class="mm">ကုမ္ပဏီသဘောတူစာချုပ်</span>
+            <p><span class="en">Employee Contract</span><span class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)</span>
             </p>
             <a href="{{ asset($companyAgreementAttachLink) }}" class="btn btn-outline-green">View</a>
         </div>
