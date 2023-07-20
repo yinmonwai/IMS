@@ -15,6 +15,8 @@ class AddColumnsToApplicationDetailLabours extends Migration
     {
         Schema::table('application_detail_labours', function (Blueprint $table) {
             $table->boolean('final')->nullable();
+            $table->string('working_year')->nullable();
+            $table->string('working_month')->nullable();
         });
     }
 
@@ -27,6 +29,8 @@ class AddColumnsToApplicationDetailLabours extends Migration
     {
         Schema::table('application_detail_labours', function (Blueprint $table) {
             $table->dropColumn('final');
+            $table->dropColumn('working_year');
+            $table->dropColumn('working_month');
         });
     }
 }

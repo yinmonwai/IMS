@@ -41,6 +41,8 @@
 
     $startWorkingDate = $isEdit ? $detail->StartWorkingDate : '';
     $endWorkingDate = $isEdit ? $detail->EndWorkingDate : '';
+    $working_year = $isEdit ? $detail->working_year : '';
+    $working_month = $isEdit ? $detail->working_month : '';
     $positionName = $isEdit ? $detail->position->PositionName : '';
     $occupation = $isEdit ? $detail->occupation : '';
 
@@ -238,18 +240,18 @@
                         labelMM="အလုပ်လုပ်ကိုင်မည့်ကာလ (အထိ)" style="background-color: var(--bs-form-control-disabled-bg); opacity:1;" readonly type="date" id="workDurationTo" name="endWorkingDate"
                         :value="$endWorkingDate" />
                 @endif
-                <div class="col-4 mt-3">
+                <div class="col-6 mt-3">
                     <label for=""><span class="mm">နှစ်</span><span class="en">Year</span></label>
-                    <input type="number" name="impyear" class="form-control" id="impYear" >
+                    <input type="number" name="impyear" class="form-control" id="impYear" value="{{$working_year}}">
                 </div>
-                <div class="col-4 mt-3">
+                <div class="col-6 mt-3">
                     <label for=""><span class="mm">လ</span><span class="en">Month</span></label>
-                    <input type="number" name="impmonth" class="form-control" id="impMonth">
+                    <input type="number" name="impmonth" class="form-control" id="impMonth" value="{{$working_month}}">
                 </div>
-                <div class="col-4 mt-3">
+                {{-- <div class="col-4 mt-3">
                     <label for=""><span class="mm">ရက်</span><span class="en">Day</span></label>
                     <input type="number" name="impday" class="form-control" id="impDay">
-                </div>
+                </div> --}}
             </x-employee.employee-form-input-fields-layout>
             {{-- Marital Status Select and Country of Passport Issue Select --}}
             <x-employee.employee-form-input-fields-layout>
@@ -485,7 +487,7 @@
                     </div>
                     <div class="mt-3">
                         <input id="undergrad" name="graduated" type="radio" value="0"
-                            @if ($graduated === '0') checked @endif>
+                            @if ($graduated === '0') checked @elseif ($graduated == null) checked @endif>
                         <label for="undergrad">
                             <span class="en">Undergraduated</span>
                             <span class="mm">ဘွဲ့ကြို</span>
@@ -762,10 +764,10 @@
 
     <script>
         $(document).ready(function() {
-            $("#workDurationFrom, #impYear, #impMonth, #impDay").on('input',function() {
+            $("#workDurationFrom, #impYear, #impMonth").on('input',function() {
                 var year = parseInt(document.getElementById('impYear').value)|| 0;
                 var month = parseInt(document.getElementById('impMonth').value) || 0;
-                var day = parseInt(document.getElementById('impDay').value) || 0;
+                // var day = parseInt(document.getElementById('impDay').value) || 0;
                 if (year || month || day) {
                      // console.log(year, month, day);
                     var noOfmonths = (year * 12) + month;
@@ -773,8 +775,8 @@
                     dt = new Date(document.getElementById('workDurationFrom').value);
                     console.log(dt);
                     dt.setMonth(dt.getMonth() + noOfmonths);
-                    dt.setDate(dt.getDate() + day);
-                    dt.setDate(dt.getDate() - 1)
+                    // dt.setDate(dt.getDate() + day);
+                    // dt.setDate(dt.getDate() - 1)
                     console.log(dt);
                     $('#workDurationTo').val(dt.toISOString().split('T')[0]);
                 }else{
