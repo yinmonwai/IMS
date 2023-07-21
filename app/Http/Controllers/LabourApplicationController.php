@@ -100,8 +100,8 @@ class LabourApplicationController extends Controller
             ->where('applicationType_id', 1)
             ->where('status_id', '!=', 9)
             ->get();
-
-        return view('labour.employeeForm', compact('nationalities', 'positions', 'countries', 'appHeads'));
+        $edubackgrounds = EducationBackground::all();
+        return view('labour.employeeForm', compact('nationalities', 'positions', 'countries', 'appHeads', 'edubackgrounds'));
     }
 
     public function storeDraft(Request $request)
@@ -329,13 +329,14 @@ class LabourApplicationController extends Controller
         $positions = Position::all();
         $countries = Country::all();
         $edubackgrounds = EducationBackground::all();
-        $edubg = EducationDraft::where('labourDetailDraft_id', $detail->id)->value('education_background_id');
+        // $edubg = EducationDraft::where('labourDetailDraft_id', $detail->id)->get();
+        // dd($edubg);
         $appHeads = ApplicationHead::where('user_id', Auth::user()->id)
             ->where('applicationType_id', 1)
             ->where('status_id', '!=', 9)
             ->get();
 
-        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads', 'edubackgrounds', 'edubg'));
+        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads', 'edubackgrounds'));
     }
 
     public function update($id, Request $request)
@@ -807,8 +808,8 @@ class LabourApplicationController extends Controller
         $nationalities = Nationality::all();
         $positions = Position::all();
         $countries = Country::all();
-
-        return view('labour.employeeForm', compact('nationalities', 'positions', 'countries', 'stayExtension'));
+        $edubackgrounds = EducationBackground::all();
+        return view('labour.employeeForm', compact('nationalities', 'positions', 'countries', 'stayExtension', 'edubackgrounds'));
     }
 
     public function openingStore(Request $request)
@@ -942,9 +943,9 @@ class LabourApplicationController extends Controller
         $positions = Position::all();
         $countries = Country::all();
         $stayExtension = StayExtension::all();
-
+        $edubackgrounds = EducationBackground::all();
         // dd($detail->appointed_education);
-        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'stayExtension'));
+        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'stayExtension', 'edubackgrounds'));
     }
 
     public function updateOpeningLabour($id, Request $request)

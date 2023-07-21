@@ -64,16 +64,18 @@ $(document).ready(function () {
     i++;
 
     $("#dynamicForm").append(`
-                 <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">
-                    <div class="col-md-12 mt-3">
-                        <label class="required" for="eduBackground"><span class="en">Educational Background </span><span class="mm">ပညာအရည်အချင်း </span></label>
-                        <select class="form-control mt-3" required name="eduBackground[]" id="eduBackground${i}">
+                    <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">
+                        <div class="col-md-12 mt-3">
+                            <label class="required" for="eduBackground"><span class="en">Educational Background </span><span class="mm">ပညာအရည်အချင်း </span></label>
+                            <select class="form-control mt-3" required name="eduBackground[]" id="eduBackground${i}">
                             <option value="">Select an option</option>
-                            @foreach ($edubackgrounds as $edubackground)
-                                <option @if ($edubg == $edubackground->id) selected @endif value="{{$edubackground->id}}">{{$edubackground->edubackground}}</option>
-                            @endforeach
-                        </select>
-                    </div>
+                            ${
+                                edubgjson.map(edubackground => `
+                                    <option value="${edubackground.id}">${edubackground.edubackground}</option>
+                                `).join('')
+                            }
+                            </select>
+                        </div>
                     <div class="col-md-12 mt-4">
                         <label class="required" for="degreeName"><span class="en">Degree Name</span><span
                                 class="mm">ဘွဲ့အမည်</span></label>

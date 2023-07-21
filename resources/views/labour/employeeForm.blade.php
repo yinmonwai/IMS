@@ -500,12 +500,13 @@
 
 
                 {{-- $detail->education_drafts --}}
+                <input type="hidden" value="{{ json_encode($edubackgrounds) }}" id="edubackground"/>
                 <div class="row" id="dynamicForm">
                     @if ($isEdit)
                         @foreach ($educations as $key => $edu)
                             <x-employee.employee-form-educations
                             :graduated="$edu->Graduated"
-                            :edubg="$edubg"
+                            :edubg="$edu->education_background_id"
                             :edubackgrounds="$edubackgrounds"
                             :institutionName="$edu->InstitutionName"
                             :startDate="$edu->StartDate"
@@ -532,7 +533,6 @@
             {{-- Attachments Section --}}
             <h5 class="text-secondary"><span class="en">Labour's Attachments</span><span
                     class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h5>
-
 
             @if ($isEdit && !$isOpening)
                 {{-- Display Uploaded Employee Attachments --}}
@@ -737,6 +737,8 @@
             @else
                 false
             @endif ;
+            var edubgs = document.getElementById('edubackground').value;
+            var edubgjson = JSON.parse(edubgs);
     </script>
     <script src="{{ mix('js/customJSFiles/employees/employeeForm.js') }}"></script>
     <script>
