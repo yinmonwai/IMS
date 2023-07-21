@@ -728,7 +728,8 @@ class LabourApplicationController extends Controller
                 'NotryFileSize' => $detail->NotryFileSize,
                 'LabourPhotoAttach' => $detail->LabourPhotoAttach,
                 'LabourPhotoFileSize' => $detail->LabourPhotoFileSize,
-
+                'CompanyAgreementAttach' => $detail->CompanyAgreementAttach,
+                'CompanyAgreementFileSize' => $detail->CompanyAgreementFileSize,
                 'MICPermitAttach' => $detail->MICPermitAttach,
                 'MICPermitFileSize' => $detail->MICPermitFileSize,
                 'CompanyResignAttach' => $detail->CompanyResignAttach,

@@ -51,6 +51,11 @@
                             class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်စာ</span></p>
                     <input class="form-control" type="file" name="resign_attach" required />
                 </div>
+                <div class="row mt-3">
+                    <p class="col-6"><span class="en">Airline Ticket</span><span
+                            class="mm">လေယာဉ် လက်မှတ်</span></p>
+                    <input class="form-control" type="file" name="airlineticket" required />
+                </div>
                 <div class="mt-5 mb-3 d-flex justify-content-around">
                     <a href="{{ route('appointedLabour.index') }}" class="btn btn-outline-danger">Back</a>
                     <button type="submit" class="btn btn-success">Done</button>

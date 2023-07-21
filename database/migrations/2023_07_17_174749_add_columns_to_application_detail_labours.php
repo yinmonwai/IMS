@@ -18,6 +18,8 @@ class AddColumnsToApplicationDetailLabours extends Migration
             $table->string('TaxReturnsFileSize')->nullable();
             $table->text('LastQuarterlyReportAttach')->nullable();
             $table->string('LastQuarterlyReportFileSize')->nullable();
+            $table->text('AirlineTicket')->nullable();
+            $table->string('AirlineTicketFileSize')->nullable();
             $table->boolean('final')->nullable();
             $table->string('working_year')->nullable();
             $table->string('working_month')->nullable();
@@ -36,6 +38,8 @@ class AddColumnsToApplicationDetailLabours extends Migration
             $table->dropColumn('TaxReturnsFileSize');
             $table->dropColumn('LastQuarterlyReportAttach');
             $table->dropColumn('LastQuarterlyReportFileSize');
+            $table->dropColumn('AirlineTicket');
+            $table->dropColumn('AirlineTicketFileSize');
             $table->dropColumn('final');
             $table->dropColumn('working_year');
             $table->dropColumn('working_month');

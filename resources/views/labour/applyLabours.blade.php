@@ -155,7 +155,7 @@
                     <div class="modal-body">
                         <div class="mt-2 mb-4">
                             <p class="mb-1 fw-bold text-secondary">
-                                <span class="en"></span>
+                                <span class="en">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
                                 <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
                             </p>
 

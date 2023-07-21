@@ -298,6 +298,8 @@ class AppointedLabourOpeningController extends Controller
         $att = null;
         $ResignFileSize = null;
         $att1 = null;
+        $airlineTicketFileSize = null;
+        $att2 = null;
         $MICResignFileSize = null;
 
         if ($request->file('resign_attach')) {
@@ -318,6 +320,15 @@ class AppointedLabourOpeningController extends Controller
             $att1 = '/apply_labour_attach/'.$name1;
             $MICResignFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
         }
+        if ($request->file('airlineticket')) {
+            $airlineAtt = $request->file('airlineticket');
+
+            $upload_path = public_path().'/airline_ticket/';
+            $name = Str::random(40).'increasePermitAttach'.time().'.'.$resignAtt->getClientOriginalExtension();
+            $airlineAtt->move($upload_path, $name);
+            $att2 = '/airline_ticket/'.$name;
+            $airlineTicketFileSize = number_format(File::size(public_path($att2)) / 1048576, 3).' MB';
+        }
 
         $approveLabour->update(['ResignStatus' => 'yes',
             'CompanyResignDate' => $request->resign_date,
@@ -326,6 +337,8 @@ class AppointedLabourOpeningController extends Controller
             'SystemResignFileSize' => $ResignFileSize,
             'MICPermitResign' => $att1,
             'MICResignFileSize' => $MICResignFileSize,
+            'AirlineTicket' => $att2,
+            'AirlineTicketFileSize' => $airlineTicketFileSize,
         ]);
         Alert::success('Congrats', 'You\'ve Successfully Resigned');
 
@@ -339,6 +352,8 @@ class AppointedLabourOpeningController extends Controller
 
         $att = null;
         $ResignFileSize = null;
+        $att2 = null;
+        $airlineTicketFileSize = null;
 
         if ($request->file('resign_attach')) {
             $resignAtt = $request->file('resign_attach');
@@ -349,13 +364,23 @@ class AppointedLabourOpeningController extends Controller
             $att = '/apply_labour_attach/'.$name;
             $ResignFileSize = number_format(File::size(public_path($att)) / 1048576, 3).' MB';
         }
+        if ($request->file('airlineticket')) {
+            $airlineAtt = $request->file('airlineticket');
 
+            $upload_path = public_path().'/airline_ticket/';
+            $name = Str::random(40).'increasePermitAttach'.time().'.'.$resignAtt->getClientOriginalExtension();
+            $airlineAtt->move($upload_path, $name);
+            $att2 = '/airline_ticket/'.$name;
+            $airlineTicketFileSize = number_format(File::size(public_path($att2)) / 1048576, 3).' MB';
+        }
         $appointLabourOpening->update([
             'ResignStatus' => 'yes',
             'CompanyResignDate' => $request->resign_date,
             'SystemResignDate' => now(),
             'SystemResignAttach' => $att,
             'SystemResignFileSize' => $ResignFileSize,
+            'AirlineTicket' => $att2,
+            'AirlineTicketFileSize' => $airlineTicketFileSize,
         ]);
 
         Alert::success('Congrats', 'You\'ve Successfully Resigned');

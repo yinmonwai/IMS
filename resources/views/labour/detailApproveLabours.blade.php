@@ -322,7 +322,7 @@
                 သို့မဟုတ် ဘွဲ့ သို့မဟုတ် ဒီပလိုမာများ)</span>
         </h4>
         <div class="mt-3">
-            <input id="graduate" name="graduated" value="1" type="radio"
+            <input id="graduate" name="graduated" value="1" type="radio" disabled
                 @if ($appointLabourOpening->Graduated === '1') checked @endif>
             <label for="graduate">
                 <span class="en">Graduated</span>
@@ -330,7 +330,7 @@
             </label>
         </div>
         <div class="mt-3">
-            <input id="undergrad" name="graduated" type="radio" value="0"
+            <input id="undergrad" name="graduated" type="radio" value="0" disabled
                 @if ($appointLabourOpening->Graduated === '0') checked @endif>
             <label for="undergrad">
                 <span class="en">Undergraduated</span>
@@ -346,7 +346,7 @@
                     <label for="courseName"><span class="en">Educational Background</span><span
                             class="mm">ပညာအရည်အချင်း</span></label>
                     <input type="text" class="form-control" name="eduBackground{{ $i }}"
-                        id="eduBackground" value="{{ $edu->EducationBackground }}" disabled>
+                        id="eduBackground" value="{{ $edu->education_background?->edubackground }}" disabled>
                 </div>
 
                 <div class="col-md-12 mt-3">
@@ -384,7 +384,7 @@
                         မိတ္တူ</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $appointLabourOpening->PassportCopyAttach) }}"
+                <a href="{{ asset($appointLabourOpening->PassportCopyAttach) }}"
                     class="btn btn-sm btn-info">View</a>
             </div>
             <div class="col-md-3">
@@ -392,7 +392,7 @@
                         သို့မဟုတ် လက်မှတ်</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $appointLabourOpening->CertificateAttach) }}"
+                <a href="{{ asset($appointLabourOpening->CertificateAttach) }}"
                     class="btn btn-sm btn-info">View</a>
             </div>
         </div>
@@ -403,7 +403,7 @@
                         class="mm">နိုတြီ (ဘွဲ့ သို့မဟုတ် လက်မှတ်)</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $appointLabourOpening->NotryAttach) }}"
+                <a href="{{ asset($appointLabourOpening->NotryAttach) }}"
                     class="btn btn-sm btn-info">View</a>
             </div>
             <div class="col-md-3">
@@ -411,13 +411,49 @@
                         class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $appointLabourOpening->LabourPhotoAttach) }}"
+                <a href="{{ asset($appointLabourOpening->LabourPhotoAttach) }}"
                     class="btn btn-sm btn-info">View</a>
             </div>
         </div>
         <hr>
-
-
+        <div class="row mt-5">
+            <div class="col-md-3">
+                <label for=""><span class="en">Employee Contract</span><span
+                        class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset($appointLabourOpening->CompanyAgreementAttach) }}"
+                    class="btn btn-sm btn-info">View</a>
+            </div>
+            <div class="col-md-3">
+                <label for=""><span class="en">Pledge of Allegiance</span><span
+                        class="mm">ကတိဝန်ခံချက်</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset($appointLabourOpening->PledgeAllegianceAttach) }}"
+                    class="btn btn-sm btn-info">View</a>
+            </div>
+        </div>
+        <hr>
+        <div class="row mt-5">
+            <div class="col-md-3">
+                <label for=""><span class="en">Tax returns (or) Audit reports (or) Proof of prior income tax payment</span><span
+                        class="mm">အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset($appointLabourOpening->TaxReturnsAttach) }}"
+                    class="btn btn-sm btn-info">View</a>
+            </div>
+            <div class="col-md-3">
+                <label for=""><span class="en">Last Quarterly Report</span><span
+                        class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်စာရင်း</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset($appointLabourOpening->LastQuarterlyReportAttach) }}"
+                    class="btn btn-sm btn-info">View</a>
+            </div>
+        </div>
+        <hr>
         <div style="float:right;" class="my-5">
             <a href="{{ url()->previous() }}" class="btn btn-danger">Back</a>
         </div>

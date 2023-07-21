@@ -827,40 +827,20 @@
         @endif
     </script>
     <script>
-        $('#arrivalDate').on('input', function() {
+       $('#arrivalDate').on('input', function() {
             let inputDate = $('#arrivalDate').val();
-            // console.log(inputDate);
-            var arriveDate = new Date($('#arrivalDate').val());
-            let limitedDate = arriveDate.setDate(arriveDate.getDate() + 30);
-            let limitedDateOver = arriveDate.toISOString().split('T')[0]
-            // console.log("imput date",arriveDate);
-            console.log('plut 30 date', limitedDateOver);
+            var selectedDate = new Date($('#arrivalDate').val());
+            let currentDate = new Date();
 
-
-            var d = new Date();
-            var currentMonth = d.getMonth();
-            // console.log(currentMonth);
-            var currentMonth = String(d.getMonth() + 1).padStart(2, '0');
-            var currentDay = String(d.getDate()).padStart(2, '0');
-
-            var currentYear = d.getFullYear();
-            var currentDate = currentYear + '-' + currentMonth + '-' + currentDay;
-            console.log("current date", currentDate);
-
-            if (currentDate < inputDate || currentDate > limitedDateOver) {
-                // console.log("");
-                let largerText = "Current date can't be more then limited date.";
-                $('#date_vili').html(largerText);
+            if (selectedDate > currentDate) {
+                let errorMessage = "Selected date must be today or a past date.";
+                $('#date_vili').html(errorMessage);
                 $('#submitBtn').prop('disabled', true);
-
             } else {
-                console.log('smaller than the current date');
+                console.log('Valid date');
                 $('#date_vili').html('');
+                $('#submitBtn').prop('disabled', false); // Enable submit button if date is valid
             }
-
-
-
-
-        })
+        });
     </script>
 @endsection
