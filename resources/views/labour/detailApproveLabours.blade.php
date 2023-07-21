@@ -348,7 +348,24 @@
                     <input type="text" class="form-control" name="eduBackground{{ $i }}"
                         id="eduBackground" value="{{ $edu->education_background?->edubackground }}" disabled>
                 </div>
-
+                <div class="col-md-12 mt-3">
+                    <label for="degreeName"><span class="en">Degree Name</span><span
+                            class="mm">ဘွဲ့အမည်</span></label>
+                    <input type="text" name="degreeName{{ $i }}" id="degreeName"
+                        class="form-control" value="{{ $edu->degreeName }}" disabled>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label for="major"><span class="en">Major</span><span
+                            class="mm">အထူးပြုဘာသာရပ်</span></label>
+                    <input type="text" name="major{{ $i }}" id="major"
+                        class="form-control" value="{{ $edu->major }}" disabled>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label for="certificateNo"><span class="en">Certificate Number</span><span
+                            class="mm">ဆရာအတတ်သင်လက်မှတ်</span></label>
+                    <input type="text" name="certificateNo{{ $i }}" id="certificateNo"
+                        class="form-control" value="{{ $edu->certificateNo }}" disabled>
+                </div>
                 <div class="col-md-12 mt-3">
                     <label for="institutionName"><span class="en">Institution Name</span><span
                             class="mm">အဖွဲ့အစည်းအမည်</span></label>

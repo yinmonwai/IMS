@@ -10,7 +10,7 @@
     <div class="container ">
         <div class="row mt-3">
             <!-- name -->
-            <h1 align="center">User Detail</h1>
+            <h1 align="center">Applicant Detail</h1>
             <div class="col-md-6">
                 <label for="name"><span class="en">Name</span><span class="mm">နာမည်</span></label>
                 <input type="text" class="form-control" placeholder="Name" id="name" name="name"
@@ -258,16 +258,20 @@
         <hr>
         <div class="row mt-3">
             @forelse ($appointLabourOpening->media as $m)
-            <div class="col-md-3 mt-3">
-                <label for=""><span class="en">{{$m->name}}</span><span
-                        class="mm">{{$m->name}}</span></label>
+                <div class="col-md-3 mt-3">
+                    <label for=""><span class="en">{{ $m->name }}</span><span class="mm">{{ $m->name }}</span></label>
                 </div>
                 <div class="col-md-3 mt-3">
-                    <a href="{{ $m->getFullUrl() }}" class="btn btn-sm btn-info">View</a>
+                    @php
+                        $url = str_replace('//storage', '/storage', $m->getFullUrl());
+                    @endphp
+                    <a href="{{ $url }}" class="btn btn-sm btn-info">View</a>
                 </div>
             @empty
+                <p>No media files found.</p>
             @endforelse
         </div>
+
         <div style="float:right;" class="my-5">
             <a href="{{ route('appointedLabour.index') }}" class="btn btn-danger">Back</a>
         </div>
