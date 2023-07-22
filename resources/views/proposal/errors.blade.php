@@ -1,6 +1,6 @@
 <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#errors">
     <span class="en">View Last Errors</span>
-    <span class="mm">လိုအပ်ချက်များအားကြည့်ရည်</span>
+    <span class="mm">လိုအပ်ချက်များအားကြည့်ရန်</span>
 </button>
 
 <script>
