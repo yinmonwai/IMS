@@ -102,7 +102,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span class="mm">ပြည်တွင်းဝန်ထမ်း</span><span class="en">Local Employee</span></td>
+                                <td><span class="mm">နိုင်ငံခြားသားဝန်ထမ်း</span><span class="en">Foreign Employee</span></td>
                                 <td>
                                     @if($proposalForeign == 0)
                                         -
@@ -133,7 +133,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td><span class="mm">နိုင်ငံခြားသားဝန်ထမ်း</span><span class="en">Foreign Employee</span></td>
+                                <td><span class="mm">ပြည်တွင်းဝန်ထမ်း</span><span class="en">Local Employee</span></td>
                                 <td>
                                     @if($proposalLocal == 0)
                                         -
