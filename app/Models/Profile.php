@@ -200,7 +200,8 @@ class Profile extends Model
     public function approvable()
     {
         return $this->profile_remark()->where('submitted_section_id', 1)->exists()
-        || $this->profile_remark()->count() === 4;
+        || $this->profile_remark()->count() > 0;
+        // || $this->profile_remark()->count() === 4; original condition
     }
 
     public function getHasDuplicatedConstructionAttribute() {

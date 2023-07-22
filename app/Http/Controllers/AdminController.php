@@ -598,7 +598,8 @@ class AdminController extends Controller
             ->when($status == 'applied', function ($q) use ($director) {
                 $q->where('status', 1);
                 if ($director) {
-                    $q->has('profile_remark', 4)
+                    // $q->has('profile_remark', 4) original condition
+                    $q->has('profile_remark')
                         ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
                 } else {
                     $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));

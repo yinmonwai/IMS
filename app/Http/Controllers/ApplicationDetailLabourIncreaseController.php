@@ -187,7 +187,7 @@ class ApplicationDetailLabourIncreaseController extends Controller
             'permitType_id' => $permitType_id,
             'applicationType_id' => $id,
             'section_id' => $section_id,
-            'status_id' => 1,
+            'status_id' => ApplicationHead::PAYMENT_COMPLETED,
             'InvestorApplyTimes' => 1,
             'ReferenceID' => (string) $rId,
             'user_id' => Auth::user()->id,
