@@ -258,7 +258,7 @@
                 </tr>
             </table>
 
-            <table style="margin-left: 90px; text-align:left;" class="list_table">
+            <table style="margin-left: 70px; text-align:left;" class="list_table">
                 <tr class="list_table">
                     <th style="width: 50px;" class="list_table">စဉ်</th>
                     <th style="width: 120px;" class="list_table">နိုင်ငံခြားသားအမည်</th>
