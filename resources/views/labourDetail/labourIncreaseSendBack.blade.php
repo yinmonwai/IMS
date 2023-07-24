@@ -6,6 +6,7 @@
 
 @section('content')
     <div id="headers-section" class="mx-auto" style="width: 90%;">
+        <h4 class="text-secondary"><span class="mm">ဝန်ထမ်းတိုးမြှင့်မှု ပြန်လည်လျှောက်ထားခြင်း</span></h4>
         <h4 class="text-secondary"><span class="en">ReApply Labour Increase</span></h4>
         {{-- Backend Modify - * Add dynamic value to '12' --}}
 
