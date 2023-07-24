@@ -65,6 +65,7 @@ use App\Models\OtherInvestmentPlanChange;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\AppDetailChangeBusinessSystem;
 use App\Models\ChangeBusinessSystemHistory;
+use App\Models\EducationBackground;
 use App\Models\InvestmentCapitalChange;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -455,8 +456,8 @@ class HomeController extends Controller
         $nationalities = Nationality::all();
         $positions = Position::all();
         $countries = Country::all();
-
-        // dd($detail);
+        $edubackgrounds = EducationBackground::all();
+        // dd($detail->education);
 
         $appHeads = ApplicationHead::where('user_id', Auth::user()->id)
             ->where('applicationType_id', 1)
@@ -464,7 +465,7 @@ class HomeController extends Controller
             ->get();
 
         // return view('labourDetail.labourSendBackEdit', compact('detail', 'nationalities', 'positions', 'countries'));
-        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads'));
+        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads', 'edubackgrounds'));
     }
 
     //labour send back update
@@ -508,7 +509,10 @@ class HomeController extends Controller
         foreach ($request->eduBackground as $key => $eduBackground) {
             Education::create([
                 'labourDetail_id' => $labourDetail->id,
-                'EducationBackground' => $eduBackground,
+                'education_background_id' => $eduBackground,
+                'degreeName' => $request->degreeName[$key],
+                'major' => $request->major[$key],
+                'certificateNo' => $request->certificateNo[$key],
                 'InstitutionName' => $request->institutionName[$key],
                 'StartDate' => $request->courseStartDate[$key],
                 'EndDate' => $request->courseEndDate[$key],
@@ -555,22 +559,78 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('labourPhoto_attach')) {
-            $filePath5 = public_path().$labourDetail->LabourPhotoAttach;
-            File::delete($filePath5);
+            $filePath4 = public_path().$labourDetail->LabourPhotoAttach;
+            File::delete($filePath4);
 
-            $file5 = $request->file('labourPhoto_attach');
-            $upload_path5 = public_path().'/apply_labour_attach/';
-            $name5 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file5->getClientOriginalExtension();
-            $file5->move($upload_path5, $name5);
-            $labourPhoto = '/apply_labour_attach/'.$name5;
+            $file4 = $request->file('labourPhoto_attach');
+            $upload_path4 = public_path().'/apply_labour_attach/';
+            $name4 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file4->getClientOriginalExtension();
+            $file4->move($upload_path4, $name4);
+            $labourPhoto = '/apply_labour_attach/'.$name4;
         } else {
             $labourPhoto = $request->oldLabourPhoto;
+        }
+
+        if ($request->hasfile('company_agreement')) {
+            $filePath5 = public_path().$labourDetail->CompanyAgreementAttach;
+            File::delete($filePath5);
+
+            $file5 = $request->file('company_agreement');
+            $upload_path5 = public_path().'/apply_labour_attach/';
+            $name5 = Str::random(40).'CompanyAgreementAttach'.time().'.'.$file5->getClientOriginalExtension();
+            $file5->move($upload_path5, $name5);
+            $agreement = '/apply_labour_attach/'.$name5;
+        } else {
+            $agreement = $request->oldCompanyAgreement;
+        }
+
+        if ($request->hasfile('PledgeAllegiance')) {
+            $filePath6 = public_path().$labourDetail->PledgeAllegianceAttach;
+            File::delete($filePath6);
+
+            $file6 = $request->file('PledgeAllegiance');
+            $upload_path6 = public_path().'/pledge_of_allegiance_attach/';
+            $name6 = Str::random(40).'PledgeAllegianceAttach'.time().'.'.$file6->getClientOriginalExtension();
+            $file6->move($upload_path6, $name6);
+            $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name6;
+        } else {
+            $PledgeAllegiance = $request->oldPledgeAllegiance;
+        }
+
+        if ($request->hasfile('TaxReturns')) {
+            $filePath7 = public_path().$labourDetail->TaxReturnsAttach;
+            File::delete($filePath7);
+
+            $file7 = $request->file('TaxReturns');
+            $upload_path7 = public_path().'/tax_returns_attach/';
+            $name7 = Str::random(40).'TaxReturnsAttach'.time().'.'.$file7->getClientOriginalExtension();
+            $file7->move($upload_path7, $name7);
+            $TaxReturns = '/tax_returns_attach/'.$name7;
+        } else {
+            $TaxReturns = $request->oldTaxReturns;
+        }
+
+        if ($request->hasfile('LastQuarter')) {
+            $filePath8 = public_path().$labourDetail->LastQuarterlyReportAttach;
+            File::delete($filePath8);
+
+            $file8 = $request->file('LastQuarter');
+            $upload_path8 = public_path().'/last_quarter_attach/';
+            $name8 = Str::random(40).'LastQuarterlyReportAttach'.time().'.'.$file8->getClientOriginalExtension();
+            $file8->move($upload_path8, $name8);
+            $LastQuarterlyReport = '/last_quarter_attach/'.$name8;
+        } else {
+            $LastQuarterlyReport = $request->oldLastQuarterlyReport;
         }
 
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size(public_path($certificate)) / 1048576, 3).' MB';
         $notrySize = number_format(File::size(public_path($notry)) / 1048576, 3).' MB';
         $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
+        $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3).' MB';
+        $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
+        $TaxReturnsFileSize = number_format(File::size(public_path($TaxReturns)) / 1048576, 3).' MB';
+        $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
 
         if ($request->hasfile('appointed_letter')) {
             $appointed_letter = public_path().$labourDetail->MICPermitAttach;
@@ -610,6 +670,14 @@ class HomeController extends Controller
             'NotryFileSize' => $notrySize,
             'LabourPhotoAttach' => $labourPhoto,
             'LabourPhotoFileSize' => $labourPhotoSize,
+            'CompanyAgreementAttach' => $agreement,
+            'CompanyAgreementFileSize' => $agreementSize,
+            'PledgeAllegianceAttach' => $PledgeAllegiance,
+            'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
+            'TaxReturnsAttach' => $TaxReturns,
+            'TaxReturnsFileSize' => $TaxReturnsFileSize,
+            'LastQuarterlyReportAttach' => $LastQuarterlyReport,
+            'LastQuarterlyReportFileSize' => $LastQuarterlyReportFileSize,
             'MICPermitAttach' => $appointed_letter,
             'MICPermitFileSize' => $appointed_letterSize,
             'CompanyResignAttach' => $resigned_letter,
