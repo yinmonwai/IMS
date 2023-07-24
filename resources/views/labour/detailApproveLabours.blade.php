@@ -70,7 +70,7 @@
             <!-- Date of Birth -->
             <div class="col-md-6">
                 <label for="dateOfBirth"><span class="en">Date of Birth</span><span class="mm">မွေးသက္ကရာဇ်
-                        (လရက်နှစ်) </span></label>
+                        (လ၊ရက်၊နှစ်) </span></label>
                 <input type="date" class="form-control" placeholder="Date of Birth" id="dateOfBirth" name="dateOfBirth"
                     value="{{ $appointLabourOpening->DateOfBirth }}" disabled>
             </div>
@@ -97,7 +97,7 @@
             <!-- Marital Status -->
             <div class="col-md-3">
                 <label for="maritalStatus"><span class="en">Marital Status</span><span class="mm">အိမ်ထောင်
-                        ရှိ/မရှိ</span></label>
+                        ရှိ/မရှိ<br><span> <br></span></span></label>
                 <select name="maritalStatus" id="maritalStatus" class="form-control" disabled>
                     <option value="">Choose</option>
                     <option value="0" {{ $appointLabourOpening->MaritalStatus == '0' ? 'selected' : '' }}>Married
@@ -112,7 +112,7 @@
             <!-- Country of Passport Issue Date -->
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Country of Passport Issue</span><span
-                        class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ</span></label>
+                        class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ<br><span> <br></span></span></label>
                 <select class="form-control" name="country_id" disabled>
                     <option value="">Choose</option>
                     @foreach ($countries as $c)
@@ -124,13 +124,13 @@
             </div>
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Issue/Date</span><span
-                        class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်ရက်စွဲ</span></label>
+                        class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်ရက်စွဲ<br><span> <br></span></span></label>
                 <input type="date" class="form-control" placeholder="Country of Passport Issue/Date" name="issueDate"
                     id="issueDate" value="{{ $appointLabourOpening->PassportIssueDate }}" disabled>
             </div>
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Passport Expire Date</span><span
-                        class="mm">နိုင်ငံကူးလက်မှတ်သက်တမ်းကုန်ဆုံးမည့်နေ့ရက်</span></label>
+                        class="mm">နိုင်ငံကူးလက်မှတ်သက်တမ်းကုန်ဆုံးမည့်<br>နေ့ရက်</span></label>
                 <input type="date" class="form-control" placeholder="Password Expire Date" name="passportExpireDate"
                     id="issueDate" value="{{ $appointLabourOpening->PassportExpireDate }}" disabled>
             </div>
@@ -217,7 +217,7 @@
                 <textarea class="form-control" name="localAddress" required disabled>{{ $appointLabourOpening->LocalAddress }}</textarea>
             </div>
             <div class="col-md-6">
-                <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="en"> Address in Local</span></label>
+                <label><span class="mm">ပြည်ပလိပ်စာ</span><span class="en"> Address in Local</span></label>
                 <br />
                 <textarea class="form-control" name="foreignAddress" required disabled>{{ $appointLabourOpening->ForeignAddress }}</textarea>
             </div>
