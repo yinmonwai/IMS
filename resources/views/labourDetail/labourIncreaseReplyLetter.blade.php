@@ -135,7 +135,7 @@
                         <p style="margin-left:20px;">(ဂ) ရင်းနှီးမြှုပ်နှံမှုပုံစံ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->InvestmentType }}</p>
+                        <p> {{ $application_head->profile->investment_type->descriptionNameMM }}</p>
                     </div>
 
                     <div class="col-md-3">
@@ -171,18 +171,26 @@
                         <tr>
                             <td>(က)</td>
                             <td>ပြည်တွင်း</td>
-                            <td id="localProposal"></td>
-                            <td id="localPreviouseIncrease"></td>
-                            <td id="localIncrease"></td>
-                            <td id="localTotal"></td>
+                            <td class="mm">{{$proposalLocal ? en2mm($proposalLocal).' ဦး' : '-'}}</td>
+                            <td class="en">{{$proposalLocal ? $proposalLocal.' people' : '-'}}</td>
+                            <td class="mm">{{$totalLocalInc ? en2mm($totalLocalInc).' ဦး' : '-'}}</td>
+                            <td class="en">{{$totalLocalInc ? $totalLocalInc.' people' : '-'}}</td>
+                            <td class="mm">{{$localIncreaseNow ? en2mm($localIncreaseNow).' ဦး' : '-'}}</td>
+                            <td class="en">{{$localIncreaseNow ? $localIncreaseNow.' people' : '-'}}</td>
+                            <td class="mm">{{$totalLocal ? en2mm($totalLocal).' ဦး' : '-'}}</td>
+                            <td class="en">{{$totalLocal ? $totalLocal.' people' : '-'}}</td>
                         </tr>
                         <tr>
                             <td>(ခ)</td>
                             <td>ပြည်ပ</td>
-                            <td id="foreignProposal"></td>
-                            <td id="foreignPreviouseIncrease"></td>
-                            <td id="foreignIncrease"></td>
-                            <td id="foreignTotal"></td>
+                            <td class="mm">{{$proposalForeign ? en2mm($proposalForeign).' ဦး' : '-'}}</td>
+                            <td class="en">{{$proposalForeign ? $proposalForeign.' people' : '-'}}</td>
+                            <td class="mm">{{$totalForeignInc ? en2mm($totalForeignInc).' ဦး' : '-'}}</td>
+                            <td class="en">{{$totalForeignInc ? $totalForeignInc.' people' : '-'}}</td>
+                            <td class="mm">{{$foreignIncreaseNow ? en2mm($foreignIncreaseNow).' ဦး' : '-'}}</td>
+                            <td class="en">{{$foreignIncreaseNow ? $foreignIncreaseNow.' people' : '-'}}</td>
+                            <td class="mm">{{$totalForeign ? en2mm($totalForeign).' ဦး' : '-'}}</td>
+                            <td class="en">{{$totalForeign ? $totalForeign.' people' : '-'}}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -235,45 +243,65 @@
     <!-- ------------------------------------------------------------------------------------------------------------------------------ -->
 @endsection
 @section('scripts')
-    <script>
+    {{-- <script>
         $(document).ready(function() {
-
+            //proposal
+            let proposalForeign = {{$proposalForeign}}
+            let proposalLocal = {{$proposalLocal}};
+            let totalForeign = {{$totalForeign}};
+            let totalLocal = {{$totalLocal}};
+            //amend
             let foreignIncreaseNow = {{ $foreignIncreaseNow }};
             let localIncreaseNow = {{ $localIncreaseNow }};
-
             let totalLocalInc = {{ $totalLocalInc }};
             let totalForeignInc = {{ $totalForeignInc }};
+
             if (foreignIncreaseNow == 0) {
                 $('#foreignIncrease').text('-');
             } else {
-                $('#foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $foreignIncreaseNow }}) +
-                    ' ဦး');
+                $('#foreignIncrease').text({{ $foreignIncreaseNow }} + ' ဦး');
             }
             if (localIncreaseNow == 0) {
                 $('#localIncrease').text('-');
             } else {
-                $('#localIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $localIncreaseNow }}) + ' ဦး');
+                $('#localIncrease').text({{ $localIncreaseNow }} + ' ဦး');
             }
 
             if (totalLocalInc == 0) {
                 $('#localPreviouseIncrease').text('-');
             } else {
-                $('#localPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocalInc }}) +
-                    ' ဦး');
-
+                $('#localPreviouseIncrease').text({{ $totalLocalInc }} + ' ဦး');
             }
+
             if (totalForeignInc == 0) {
                 $('#foreignPreviouseIncrease').text('-');
             } else {
-                $('#foreignPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber(
-                    {{ $totalForeignInc }}) + ' ဦး');
+                $('#foreignPreviouseIncrease').text({{ $totalForeignInc }} + ' ဦး');
             }
 
-            $('#foreignProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalForeign }}) + ' ဦး');
-            $('#foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }}) + ' ဦး');
+            if (proposalForeign == 0) {
+                $('#foreignProposal').text('-');
+            } else {
+                $('#foreignProposal').text({{ $proposalForeign }} + ' ဦး');
+            }
 
-            $('#localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }}) + ' ဦး');
-            $('#localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
+            if (proposalLocal == 0) {
+                $('#localProposal').text('-');
+            } else {
+                $('#localProposal').text({{ $proposalLocal }} + ' ဦး');
+            }
+
+            if (totalForeign == 0) {
+                $('#foreignTotal').text('-');
+            } else {
+                $('#foreignTotal').text({{ $totalForeign }} + ' ဦး');
+            }
+
+            if (totalLocal == 0) {
+                $('#localTotal').text('-');
+            } else {
+                $('#localTotal').text({{ $totalLocal }} + ' ဦး');
+            }
         });
-    </script>
+    </script> --}}
 @endsection
