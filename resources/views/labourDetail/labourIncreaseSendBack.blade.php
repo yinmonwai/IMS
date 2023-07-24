@@ -21,7 +21,8 @@
     <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
         <div class="row border ">
             <div class="col-md-12 ">
-                <p class=" mt-2"> <b>မူလ၀န်ထမ်းတိုးမြှင့်ရသည့်အကြောင်းအရင်း</b> </p>
+                <p class=" mt-2 mm"> <b>မူလ၀န်ထမ်းတိုးမြှင့်ရသည့်အကြောင်းအရင်း</b> </p>
+                <p class="mt-2 en"><b>The reason for the proposal employee increase</b></p>
             </div>
             <div class="col-md-12">
                 <p class="ms-2"> {{ $application_head->increase_attachment->reason }}</p>
@@ -32,31 +33,112 @@
             <thead>
                 <tr>
                 <tr>
-                    <th>စဉ်</th>
-                    <th>ဝန်ထမ်း</th>
-                    <th>မူလအဆိုပြု</th>
-                    <th>တိုးမြှင့်ခွင့်ပြုပြီး</th>
-                    <th>ယခုတိုးမြှင့်</th>
-                    <th>စုစုပေါင်း</th>
+                    <th><span class="mm">စဉ်</span>
+                        <span class="en">No.</span></th>
+                    <th><span class="mm">ဝန်ထမ်း</span>
+                        <span class="en">Employee</span></th>
+                    <th><span class="mm">မူလအဆိုပြု</span>
+                        <span class="en">As per proposal</span></th>
+                    <th><span class="mm">တိုးမြှင့်ခွင့်ပြုပြီး</span>
+                        <span class="en">
+                            Allowed to increase</span></th>
+                    <th><span class="mm">ယခုတိုးမြှင့်</span>
+                        <span class="en">Current increase</span></th>
+                    <th><span class="mm">စုစုပေါင်း</span>
+                        <span class="en">Total</span></th>
                 </tr>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>၁</td>
-                    <td>ပြည်ပ</td>
-                    <td id="foreignProposal"></td>
+                    {{-- <td>၁</td>
+                    <td>ပြည်ပ</td> --}}
+                    {{-- <td id="foreignProposal"></td>
                     <td id="foreignPreviouseIncrease"></td>
                     <td id="foreignIncrease"></td>
-                    <td id="foreignTotal"></td>
+                    <td id="foreignTotal"></td> --}}
+                    <td>1</td>
+                    <td>
+                        <span class="mm">ပြည်ပ</span>
+                        <span class="en">Foreign</span>
+                    </td>
+                    <td>
+                        @if ($proposalForeign == 0)
+                            -
+                        @else
+                            <span class="mm">{{en2mm($proposalForeign)}} ဦး</span>
+                            <span class="en">{{$proposalForeign}} people</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if ($totalForeignInc == 0)
+                            -
+                        @else
+                            <span class="mm">{{en2mm($totalForeignInc)}} ဦး</span>
+                            <span class="en">{{$totalForeignInc}} people</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if ($foreignIncreaseNow == 0)
+                            -
+                        @else
+                            <span class="mm">{{en2mm($foreignIncreaseNow)}} ဦး</span>
+                            <span class="en">{{$foreignIncreaseNow}} people</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if ($totalForeign == 0)
+                        -
+                        @else
+                            <span class="mm">{{en2mm($totalForeign)}} ဦး</span>
+                            <span class="en">{{$totalForeign}} people</span>
+                        @endif
+                    </td>
                 </tr>
                 <tr>
-                    <td>၂</td>
-                    <td>ပြည်တွင်း</td>
-                    <td id="localProposal"></td>
+                    {{-- <td>၂</td>
+                    <td>ပြည်တွင်း</td> --}}
+                    {{-- <td id="localProposal"></td>
                     <td id="localPreviouseIncrease"></td>
                     <td id="localIncrease"></td>
-                    <td id="localTotal"></td>
+                    <td id="localTotal"></td> --}}
+                    <td>2</td>
+                    <td>
+                        <span class="mm">ပြည်တွင်း</span>
+                        <span class="en">Local</span>
+                    </td>
+                    <td>
+                        @if ($proposalLocal == 0)
+                        -
+                        @else
+                            <span class="mm">{{en2mm($proposalLocal)}} ဦး</span>
+                            <span class="en">{{$proposalLocal}} people</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if ($totalLocalInc == 0)
+                        -
+                        @else
+                            <span class="mm">{{en2mm($totalLocalInc)}} ဦး</span>
+                            <span class="en">{{$totalLocalInc}} people</span>
+                        @endif
+                    </td>
+                    <td>
+                        @if ($localIncreaseNow == 0)
+                        -
+                        @else
+                            <span class="mm">{{en2mm($localIncreaseNow)}} ဦး</span>
+                            <span class="en">{{$localIncreaseNow}} people</span>
+                        @endif
+                        </td>
+                    <td>
+                        @if ($totalLocal == 0)
+                        -
+                        @else
+                            <span class="mm">{{en2mm($totalLocal)}} ဦး</span>
+                            <span class="en">{{$totalLocal}} people</span>
+                        @endif
+                    </td>
 
                 </tr>
 
@@ -76,7 +158,9 @@
                     <th class="en">Position</th>
                     <th class="mm">ရာထူး</th>
                     <th class="en">Local / Foreign</th>
-                    <th class="m">ပြည်တွင်း / ပြည်ပ</th>
+                    <th class="mm">ပြည်တွင်း / ပြည်ပ</th>
+                    <th class="en">Total</th>
+                    <th class="mm">စုစုပေါင်း</th>
                 </tr>
                 </tr>
             </thead>
@@ -126,7 +210,7 @@
 @endsection
 
 @section('scripts')
-    <script>
+    {{-- <script>
         $(document).ready(function() {
             let foreignIncreaseNow = {{ $foreignIncreaseNow }};
             let localIncreaseNow = {{ $localIncreaseNow }};
@@ -165,7 +249,7 @@
             $('#localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }}) + ' ဦး');
             $('#localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
         });
-    </script>
+    </script> --}}
 
     {{-- <script>
         $(document).ready(function () {
