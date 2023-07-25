@@ -103,26 +103,38 @@
                             <tr>
                                 <td>၁</td>
                                 <td>ပြည်ပ</td>
-                                <td class="foreignProposal"></td>
-                                <td class="foreignPreviouseIncrease"></td>
-                                <td class="foreignIncrease"></td>
-                                <td class="foreignTotal"></td>
+                                <td>{{ $proposalForeign ? en2mm($proposalForeign).' ဦး' : '-' }}</td>
+                                <td>{{ $totalForeignInc ? en2mm($totalForeignInc).' ဦး' : '-' }}</td>
+                                <td>{{ $foreignIncreaseNow ? en2mm($foreignIncreaseNow).' ဦး' : '-' }}</td>
+                                <td>{{ $totalForeign ? en2mm($totalForeign).' ဦး' : '-' }}</td>
                                 <td> <a href="" id="foreignAppointed" data-bs-toggle="modal"
-                                        data-bs-target="#modal-appointed"></a></td>
-                                <td id="foreignAppointedLeft"></td>
-                                <td id="foreignRatio"></td>
+                                        data-bs-target="#modal-appointed">{{ $finishLabour ? en2mm($finishLabour).' ဦး' : '-' }}</a></td>
+                                <td>{{ $totalForeign || $finishLabour ? en2mm($totalForeign - $finishLabour).' ဦး' : '-' }}</td>
+                                <td>
+                                    @php
+                                        $total = $finishLabour + $permitList;
+                                        $foreignRatio = round(($finishLabour / $total) * 100)
+                                    @endphp
+                                        {{$foreignRatio ? en2mm($foreignRatio).' %' : '-'}}
+                                </td>
                             </tr>
                             <tr>
                                 <td>၂</td>
                                 <td>ပြည်တွင်း</td>
-                                <td class="localProposal"></td>
-                                <td class="localPreviouseIncrease"></td>
-                                <td class="localIncrease"></td>
-                                <td class="localTotal"></td>
+                                <td>{{ $proposalLocal ? en2mm($proposalLocal).' ဦး' : '-' }}</td>
+                                <td>{{ $totalLocalInc ? en2mm($totalLocalInc).' ဦး' : '-' }}</td>
+                                <td>{{ $localIncreaseNow ? en2mm($localIncreaseNow).' ဦး' : '-' }}</td>
+                                <td>{{ $totalLocal ? en2mm($totalLocal).' ဦး' : '-' }}</td>
                                 <td><a href="" id="localAppointed" data-bs-toggle="modal"
-                                        data-bs-target="#local-modal-appointed"></a></td>
-                                <td id="localAppointedLeft"></td>
-                                <td id="localRatio"></td>
+                                        data-bs-target="#local-modal-appointed">{{ $permitList ? en2mm($permitList).' ဦး' : '-' }}</a></td>
+                                <td>{{ $totalLocal || $permitList ? en2mm($totalLocal - $permitList).' ဦး' : '-' }}</td>
+                                <td>
+                                    @php
+                                        $total = $finishLabour + $permitList;
+                                        $localRatio = round(($permitList / $total) * 100)
+                                    @endphp
+                                    {{$localRatio ? en2mm($localRatio).' %' : '-'}}
+                                </td>
                             </tr>
 
                         </tbody>
@@ -176,18 +188,18 @@
                 <div class="mt-4 row">
                     <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                         <p><span class="">Company Letter</span>{{-- <span class="mm">ကုမ္ပဏီ တင်ပြစာ</span> --}}</p>
-                        <a href="{{ URL::to('/public' . $application_head->increase_attachment->companyLetterPath) }}"
+                        <a href="{{ URL::to($application_head->increase_attachment->companyLetterPath) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
                         <p><span class="">BOD Resolution</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ URL::to('/public' . $application_head->increase_attachment->BODPermitPath) }}"
+                        <a href="{{ URL::to($application_head->increase_attachment->BODPermitPath) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IncreasePermitPath == null) d-none @endif">
                         <p><span class="">Previous MIC Increase</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ URL::to('/public' . $application_head->increase_attachment->IncreasePermitPath) }}"
+                        <a href="{{ URL::to($application_head->increase_attachment->IncreasePermitPath) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     @if ($application_head->attachments)
@@ -206,7 +218,7 @@
                     @csrf
                     <input type="hidden" name="application_head_id" value="{{ $application_head->id }}">
                     {{-- Check List | only show for assign and reapply state(case officer) --}}
-                    <div class="mt-3 {{ Auth::user()->id == $application_head->caseOfficer_id ? '' : 'd-none' }}"
+                    {{-- <div class="mt-3 {{ Auth::user()->id == $application_head->caseOfficer_id ? '' : 'd-none' }}"
                         style="margin-top: 5px;">
                         @foreach ($checklists as $cl)
                             <input type="checkbox" id="check{{ $cl->id }}" name="checkList{{ $cl->id }}"
@@ -216,7 +228,7 @@
                             </label>
                             <br>
                         @endforeach
-                    </div>
+                    </div> --}}
                     {{-- Selected Check List --}}
                     {{-- hide from assign and reapply state --}}
                     <div class="mt-3 {{ $application_head->status_id <= 2 || $application_head->status_id == 10 ? 'd-none' : '' }}"
@@ -946,19 +958,19 @@
                     <tr>
                         <td>(က)</td>
                         <td>ပြည်ပ</td>
-                        <td class="foreignProposal"></td>
-                        <td class="foreignPreviouseIncrease"></td>
-                        <td class="foreignIncrease"></td>
-                        <td class="foreignTotal"></td>
+                        <td>{{ $proposalForeign ? en2mm($proposalForeign).' ဦး' : '-' }}</td>
+                        <td>{{ $totalForeignInc ? en2mm($totalForeignInc).' ဦး' : '-' }}</td>
+                        <td>{{ $foreignIncreaseNow ? en2mm($foreignIncreaseNow).' ဦး' : '-' }}</td>
+                        <td>{{ $totalForeign ? en2mm($totalForeign).' ဦး' : '-' }}</td>
 
                     </tr>
                     <tr>
                         <td>(ခ)</td>
                         <td>ပြည်တွင်း</td>
-                        <td class="localProposal"></td>
-                        <td class="localPreviouseIncrease"></td>
-                        <td class="localIncrease"></td>
-                        <td class="localTotal"></td>
+                        <td>{{ $proposalLocal ? en2mm($proposalLocal).' ဦး' : '-' }}</td>
+                        <td>{{ $totalLocalInc ? en2mm($totalLocalInc).' ဦး' : '-' }}</td>
+                        <td>{{ $localIncreaseNow ? en2mm($localIncreaseNow).' ဦး' : '-' }}</td>
+                        <td>{{ $totalLocal ? en2mm($totalLocal).' ဦး' : '-' }}</td>
                     </tr>
 
                 </tbody>
@@ -1081,66 +1093,66 @@
         </div>
     </div>
     <script>
-        $(document).ready(function() {
+        // $(document).ready(function() {
 
-            let finishLabour = {{ $finishLabour }};
-            let permitList = {{ $permitList }};
-            let total = finishLabour + permitList;
+        //     let finishLabour = {{ $finishLabour }};
+        //     let permitList = {{ $permitList }};
+        //     let total = finishLabour + permitList;
 
-            let foreignIncreaseNow = {{ $foreignIncreaseNow }};
-            let localIncreaseNow = {{ $localIncreaseNow }};
+        //     let foreignIncreaseNow = {{ $foreignIncreaseNow }};
+        //     let localIncreaseNow = {{ $localIncreaseNow }};
 
-            let totalLocalInc = {{ $totalLocalInc }};
-            let totalForeignInc = {{ $totalForeignInc }};
+        //     let totalLocalInc = {{ $totalLocalInc }};
+        //     let totalForeignInc = {{ $totalForeignInc }};
 
-            let forRatio = ((finishLabour / total) * 100).toFixed(0);
-            let localRatio = ((permitList / total) * 100).toFixed(0);
-            localRatio = myanmarNumToWord.convertToBurmeseNumber(localRatio) + '%';
-            forRatio = myanmarNumToWord.convertToBurmeseNumber(forRatio) + '%';
+        //     let forRatio = ((finishLabour / total) * 100).toFixed(0);
+        //     let localRatio = ((permitList / total) * 100).toFixed(0);
+        //     localRatio = myanmarNumToWord.convertToBurmeseNumber(localRatio) + '%';
+        //     forRatio = myanmarNumToWord.convertToBurmeseNumber(forRatio) + '%';
 
-            if (foreignIncreaseNow == 0) {
-                $('.foreignIncrease').text('-');
-            } else {
-                $('.foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $foreignIncreaseNow }}) +
-                    ' ဦး');
-            }
-            if (localIncreaseNow == 0) {
-                $('.localIncrease').text('-');
-            } else {
-                $('.localIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $localIncreaseNow }}) +
-                    ' ဦး');
-            }
+        //     if (foreignIncreaseNow == 0) {
+        //         $('.foreignIncrease').text('-');
+        //     } else {
+        //         $('.foreignIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $foreignIncreaseNow }}) +
+        //             ' ဦး');
+        //     }
+        //     if (localIncreaseNow == 0) {
+        //         $('.localIncrease').text('-');
+        //     } else {
+        //         $('.localIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $localIncreaseNow }}) +
+        //             ' ဦး');
+        //     }
 
-            if (totalLocalInc == 0) {
-                $('.localPreviouseIncrease').text('-');
-            } else {
-                $('.localPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocalInc }}) +
-                    ' ဦး');
+        //     if (totalLocalInc == 0) {
+        //         $('.localPreviouseIncrease').text('-');
+        //     } else {
+        //         $('.localPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocalInc }}) +
+        //             ' ဦး');
 
-            }
-            if (totalForeignInc == 0) {
-                $('.foreignPreviouseIncrease').text('-');
-            } else {
-                $('.foreignPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber(
-                    {{ $totalForeignInc }}) + ' ဦး');
-            }
+        //     }
+        //     if (totalForeignInc == 0) {
+        //         $('.foreignPreviouseIncrease').text('-');
+        //     } else {
+        //         $('.foreignPreviouseIncrease').text(myanmarNumToWord.convertToBurmeseNumber(
+        //             {{ $totalForeignInc }}) + ' ဦး');
+        //     }
 
 
-            $('#foreignAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $finishLabour }}) + ' ဦး ');
-            $('#foreignAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }} -
-                {{ $finishLabour }}) + ' ဦး');
-            $('#foreignRatio').text(myanmarNumToWord.convertToBurmeseNumber(forRatio));
+        //     $('#foreignAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $finishLabour }}) + ' ဦး ');
+        //     $('#foreignAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }} -
+        //         {{ $finishLabour }}) + ' ဦး');
+        //     $('#foreignRatio').text(myanmarNumToWord.convertToBurmeseNumber(forRatio));
 
-            $('#localAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $permitList }}) + ' ဦး ');
-            $('#localAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }} -
-                {{ $permitList }}) + ' ဦး');
-            $('#localRatio').text(myanmarNumToWord.convertToBurmeseNumber(localRatio));
+        //     $('#localAppointed').text(myanmarNumToWord.convertToBurmeseNumber({{ $permitList }}) + ' ဦး ');
+        //     $('#localAppointedLeft').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }} -
+        //         {{ $permitList }}) + ' ဦး');
+        //     $('#localRatio').text(myanmarNumToWord.convertToBurmeseNumber(localRatio));
 
-            $('.foreignProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalForeign }}) + ' ဦး');
-            $('.foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }}) + ' ဦး');
-            $('.localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }}) + ' ဦး');
-            $('.localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
-        });
+        //     $('.foreignProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalForeign }}) + ' ဦး');
+        //     $('.foreignTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalForeign }}) + ' ဦး');
+        //     $('.localProposal').text(myanmarNumToWord.convertToBurmeseNumber({{ $proposalLocal }}) + ' ဦး');
+        //     $('.localTotal').text(myanmarNumToWord.convertToBurmeseNumber({{ $totalLocal }}) + ' ဦး');
+        // });
     </script>
     <script>
         var toname = "{{ URL::route('toAdminName') }}";

@@ -206,7 +206,7 @@
                         {{ $application_head->profile->investment_type->descriptionNameMM }} <br>
                         @foreach ($application_head->profile->share_holder as $result)
                             @if ($result->type == 'Individual')
-                                {{ $result->name }} ({{ $result->country->CountryName }}) ( {{ $result->ratio }}%)
+                                {{ $result->name }} ({{ $result->nationality->NationalityName }}) ( {{ $result->ratio }}%)
                             @elseif($result->type == 'Company')
                                 {{ $result->CompanyName }} ({{ $result->country->CountryName }})
                                 ({{ $result->ratio }}%)
