@@ -99,10 +99,10 @@
         @if ($isOpening)
             <h2 class="mb-5">Appointed Labour</h2>
         @else
-            <h2 class="mb-5 fw-bold text-secondary">
+            <h4 class="mb-5 fw-bold text-secondary">
                 <span class="en">Curriculum Vitae for Employee</span>
                 <span class="mm">လျှောက်ထားသည့်နိုင်ငံခြားသား၏ အချက်အလက်များ</span>
-            </h2>
+            </h4>
         @endif
 
         <span id="applyAlert" class="d-none text-danger"> ** ယခုလျှောက်ထားသူသည် လျှောက်ထားဆဲဖြစ်နေပါသဖြင့်
