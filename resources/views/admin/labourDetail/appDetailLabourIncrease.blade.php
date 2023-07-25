@@ -206,7 +206,7 @@
                         @foreach ($application_head->attachments as $result)
                             <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
                                 <p><span class="">{{ $result->description }}</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                                <a href="{{ URL::to('/public' . $result->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ URL::to($result->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         @endforeach
                     @endif

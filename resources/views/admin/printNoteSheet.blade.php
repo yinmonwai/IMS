@@ -133,22 +133,22 @@
         <div class="pad_left" style="position: relative; ">
 
             <div style="margin-left:30px;padding-top:20px;">
-                <p>(ရုံးအတွင်းစာအကျဉ်းချုပ် </p>
-                <p>(သို့မဟုတ်) စာကြမ်းရေးရန်အတွက်)</p>
+                <p>ရုံးအတွင်းစာအကျဉ်းချုပ် </p>
+                (သို့မဟုတ်) စာကြမ်းရေးရန်အတွက်</p>
             </div>
 
-            <input type="text" hidden id="date_Y" value="{{ \Carbon\Carbon::parse(now())->format('Y') }}" />
+            {{-- <input type="text" hidden id="date_Y" value="{{ \Carbon\Carbon::parse(now())->format('Y') }}" />
             <input type="text" hidden id="date_M" value="{{ \Carbon\Carbon::parse(now())->format('m') }}" />
-            <input type="text" hidden id="date_D" value="{{ \Carbon\Carbon::parse(now())->format('d') }}" />
+            <input type="text" hidden id="date_D" value="{{ \Carbon\Carbon::parse(now())->format('d') }}" /> --}}
 
-            <input type="text" hidden id="permit_Y"
+            {{-- <input type="text" hidden id="permit_Y"
                 value="{{ \Carbon\Carbon::parse($application_head->profile->PermitDate)->format('Y') }}" />
             <input type="text" hidden id="permit_M"
                 value="{{ \Carbon\Carbon::parse($application_head->profile->PermitDate)->format('m') }}" />
             <input type="text" hidden id="permit_D"
-                value="{{ \Carbon\Carbon::parse($application_head->profile->PermitDate)->format('d') }}" />
+                value="{{ \Carbon\Carbon::parse($application_head->profile->PermitDate)->format('d') }}" /> --}}
 
-            <input type="text" hidden id="construct_from_Y"
+            {{-- <input type="text" hidden id="construct_from_Y"
                 value="{{ \Carbon\Carbon::parse($date->construction_date_from)->format('Y') }}" />
             <input type="text" hidden id="construct_from_M"
                 value="{{ \Carbon\Carbon::parse($date->construction_date_from)->format('m') }}" />
@@ -174,17 +174,17 @@
             <input type="text" hidden id="inv_to_M"
                 value="{{ \Carbon\Carbon::parse($invPeriodDateTo->InvestmentEndDate)->format('m') }}" />
             <input type="text" hidden id="inv_to_D"
-                value="{{ \Carbon\Carbon::parse($invPeriodDateTo->InvestmentEndDate)->format('d') }}" />
+                value="{{ \Carbon\Carbon::parse($invPeriodDateTo->InvestmentEndDate)->format('d') }}" /> --}}
 
 
-            <input type="text" hidden id="commercial_to_Y"
+            {{-- <input type="text" hidden id="commercial_to_Y"
                 value="{{ \Carbon\Carbon::parse($application_head->profile->CommercialDate)->format('Y') }}" />
             <input type="text" hidden id="commercial_to_M"
                 value="{{ \Carbon\Carbon::parse($application_head->profile->CommercialDate)->format('m') }}" />
             <input type="text" hidden id="commercial_to_D"
-                value="{{ \Carbon\Carbon::parse($application_head->profile->CommercialDate)->format('d') }}" />
+                value="{{ \Carbon\Carbon::parse($application_head->profile->CommercialDate)->format('d') }}" /> --}}
 
-            <p style="width: 97%;text-align:right;">ရက်စွဲ၊ <span id="dateYmd"></span></p>
+            <p style="width: 97%;text-align:right;">ရက်စွဲ၊ <span id="dateYmd">{{formatDateMM(now())}}</span></p>
 
             <table>
                 <tr>
@@ -226,7 +226,7 @@
                 <tr>
                     <td style="width: 50px; vertical-align:top">၃။</td>
                     <td style="width: 250px; vertical-align:top">အတည်ပြုမိန့်အမှတ် -</td>
-                    <td>({{ $application_head->profile->PermitNo }} ) <span id="PermitDate"></span></td>
+                    <td>({{ $application_head->profile->PermitNo }} ) <span id="PermitDate">{{formatDateMM($application_head->profile->PermitDate)}}</span></td>
                 </tr>
                 <tr>
                     <td style="width: 50px; vertical-align:top">၄။</td>
@@ -285,11 +285,11 @@
                             }
                         }
                     @endphp
-                    <td>{{ $construction }} ( <span id="fromDate"></span> မှ <span id="toDate"></span>အထိ)</td>
+                    <td>{{ $construction }} ( <span id="fromDate">{{formatDateMM($constructionStartDate->construction_date_from)}}</span> မှ <span id="toDate">{{formatDateMM($constructionEndDate->construction_date_to)}}</span>အထိ)</td>
                 </tr>
                 <tr>
                     <td style="width: 50px; vertical-align:top">၇။</td>
-                    <td style="width: 250px; vertical-align:top">ရင်းနှီးမြှုပ်နှံမှုခွင့်ပြုသည့်သက်တမ်း </td>
+                    <td style="width: 250px; vertical-align:top">ရင်းနှီးမြှုပ်နှံမှုခွင့်ပြုသည့်သက်တမ်း - </td>
                     @php
                         $investmentPeriod = '';
                         $i = 0;
@@ -335,7 +335,7 @@
                         }
                     @endphp
 
-                    <td>{{ $investmentPeriod }} ( <span id="invFromDate"></span> မှ <span id="invToDate"></span>အထိ)
+                    <td>{{ $investmentPeriod }} ( <span id="invFromDate">{{formatDateMM($invPeriodDateFrom->InvestmentStartDate)}}</span> မှ <span id="invToDate">{{formatDateMM($invPeriodDateTo->InvestmentEndDate)}}</span>အထိ)
                     </td>
                 </tr>
                 <tr>
@@ -343,7 +343,7 @@
                     <td style="width: 250px; vertical-align:top">စီးပွားဖြစ်စတင်သောနေ့ -</td>
                     <td>
                         @if ($application_head->profile->CommercialDate == null)
-                        <span>စီးပွားဖြစ်စတင်နိုင်ခြင်းမရှိသေးပါ </span> @else<span id="commercialDate"></span>
+                        <span>စီးပွားဖြစ်စတင်နိုင်ခြင်းမရှိသေးပါ </span> @else<span id="commercialDate">{{formatDateMM($application_head->profile->CommercialDate)}}</span>
                         @endif
                     </td>
                 </tr>

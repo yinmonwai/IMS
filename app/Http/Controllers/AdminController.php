@@ -4344,9 +4344,11 @@ class AdminController extends Controller
         }
         $notesheet = NotesheetHistory::where('applicationHead_id', $id)->first();
         $constructionPeriod = ConstructionPeriodInformation::where('profile_id', $profile->id)->orderBy('ApplyTimes', 'asc')->get();
+        $constructionStartDate = ConstructionPeriodInformation::where('profile_id', $profile->id)->orderBy('ApplyTimes', 'asc')->orderBy('construction_date_from', 'asc')->first();
+        $constructionEndDate = ConstructionPeriodInformation::where('profile_id', $profile->id)->orderBy('ApplyTimes', 'desc')->orderBy('construction_date_to', 'desc')->first();
         $invPeriod = ProposalInvPeriod::where('profile_id', $profile->id)->get();
-        $invPeriodDateFrom = ProposalInvPeriod::where('profile_id', $profile->id)->orderBy('id', 'asc')->first();
-        $invPeriodDateTo = ProposalInvPeriod::where('profile_id', $profile->id)->orderBy('id', 'desc')->first();
+        $invPeriodDateFrom = ProposalInvPeriod::where('profile_id', $profile->id)->orderBy('ApplyTimes', 'asc')->orderBy('InvestmentStartDate', 'asc')->first();
+        $invPeriodDateTo = ProposalInvPeriod::where('profile_id', $profile->id)->orderBy('ApplyTimes', 'desc')->orderBy('InvestmentEndDate', 'desc')->first();
         $date = ConstructionPeriodInformation::where('profile_id', $profile->id)
             ->orderBy('ApplyTimes', 'desc')->first();
 
@@ -4364,7 +4366,7 @@ class AdminController extends Controller
 
             $investorAmendHistory = InvestorAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'investorAmend', 'investorAmendHistory', 'originalInvestor', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'investorAmend', 'investorAmendHistory', 'originalInvestor', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         //company amend
         elseif ($application_head->applicationType_id == 8) {
@@ -4378,7 +4380,7 @@ class AdminController extends Controller
             $companyAmend = CompanyAmendment::where('applicationHead_id', $application_head->id)->first();
             $companyAmendHistory = CompanyAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'companyAmend', 'companyAmendHistory', 'originalCompanyName', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'companyAmend', 'companyAmendHistory', 'originalCompanyName', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         //parent company amend
         elseif ($application_head->applicationType_id == 14) {
@@ -4395,14 +4397,14 @@ class AdminController extends Controller
                 ->first();
             $parentComAmendHistory = ParentCompanyAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'parentComAmend', 'parentComAmendHistory', 'originalParentCom', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'parentComAmend', 'parentComAmendHistory', 'originalParentCom', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         //sale ratio
         elseif ($application_head->applicationType_id == 28) {
             $saleRatioAmend = SaleRatioAmendment::where('applicationHead_id', $application_head->id)->first();
             $saleRatioHistory = SaleRatioAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'saleRatioAmend', 'saleRatioHistory', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'saleRatioAmend', 'saleRatioHistory', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         //app detail labour increase
         elseif ($application_head->applicationType_id == 2) {
@@ -4453,7 +4455,7 @@ class AdminController extends Controller
             $detailLabourIncreaseForeign = ApplicationHead::IndividualLabour($id, 1);
             $detailLabourIncreaseLocal = ApplicationHead::IndividualLabour($id, 2);
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'totalLocalInc',
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'totalLocalInc',
                 'totalForeignInc', 'totalForeign', 'totalLocal', 'localIncreaseNow', 'foreignIncreaseNow', 'proposalForeign', 'proposalLocal', 'permitList', 'finishLabour', 'detailLabourIncreaseForeign', 'detailLabourIncreaseLocal', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         // foreign capital brought
@@ -4487,7 +4489,7 @@ class AdminController extends Controller
                 }
             }
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'foreignCapital', 'foreignCapitalHistory', 'capitalDate', 'year', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'foreignCapital', 'foreignCapitalHistory', 'capitalDate', 'year', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         // increase inv period
         elseif ($application_head->applicationType_id == 29) {
@@ -4495,7 +4497,7 @@ class AdminController extends Controller
             $amend = AppDetailIncreaseInvPeriod::where('applicationHead_id', $id)->first();
             $land = ProposalLand::where('user_id', $application_head->user_id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'history', 'amend', 'land', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'history', 'amend', 'land', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         // change type of business
         elseif ($application_head->applicationType_id == 30) {
@@ -4509,7 +4511,7 @@ class AdminController extends Controller
             $amendRaws = AppDetailProductAmendIncreaseRaw::where('applicationHead_id', $id)->get();
             $question = AskQuestion::where('applicationHead_id', $id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'history', 'amend', 'historyProducts', 'amendProducts', 'addProducts', 'amendRaws', 'question'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'history', 'amend', 'historyProducts', 'amendProducts', 'addProducts', 'amendRaws', 'question'));
         }
         // change business system
         elseif ($application_head->applicationType_id == 42) {
@@ -4518,14 +4520,14 @@ class AdminController extends Controller
             $products = SpecificProduct::where('user_id', $application_head->user_id)
                 ->where('IsActive', '!=', 0)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'history', 'amend', 'products', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'history', 'amend', 'products', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         //loan approval
         elseif ($application_head->applicationType_id == 38) {
             $loanApproval = LoanApproval::where('applicationHead_id', $id)->first();
             $loanApprovalHistory = LoanApprovalHistory::where('applicationHead_id', $id)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'loanApprovalHistory', 'loanApproval', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'loanApprovalHistory', 'loanApproval', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         // amend or increase product
         elseif ($application_head->applicationType_id == 41) {
@@ -4541,14 +4543,14 @@ class AdminController extends Controller
             $amendCount = AppDetailProductAmend::where('applicationHead_id', $id)->count();
             $question = AskQuestion::where('applicationHead_id', $id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'historyProducts', 'amendProducts', 'addProducts', 'amendRaws', 'historyCount', 'amendCount', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'historyProducts', 'amendProducts', 'addProducts', 'amendRaws', 'historyCount', 'amendCount', 'question', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         // share transfer
         elseif ($application_head->applicationType_id == 43) {
             $shareTransfer = ShareTransfer::where('applicationHead_id', $application_head->id)->get();
             $shareTransferHistory = ShareTransferHistory::where('applicationHead_id', $application_head->id)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'shareTransferHistory', 'shareTransfer', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'shareTransferHistory', 'shareTransfer', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         } elseif ($application_head->applicationType_id == 31) {
             $oldLands = ChangeLocationofInvAmendHistory::where('applicationHead_id', $id)->get();
             $newLands = AppDetailChangeLocationofInv::where('applicationHead_id', $id)->get();
@@ -4559,7 +4561,7 @@ class AdminController extends Controller
             $oldPermitLand = PermitLandOld::where('applicationHead_id', $id)->first();
             $newPermitLand = PermitLandNew::where('applicationHead_id', $id)->first();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'oldLands', 'newLands', 'unEditedLands', 'deletedLands', 'oldPermitLand', 'newPermitLand', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'oldLands', 'newLands', 'unEditedLands', 'deletedLands', 'oldPermitLand', 'newPermitLand', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
         }
         // raw form6/ tax
         elseif ($application_head->applicationType_id == 5 || $application_head->applicationType_id == 9) {
@@ -4573,7 +4575,7 @@ class AdminController extends Controller
             $products = AppDetailAnnualRawProduct::where('applicationHead_id', $id)
                 ->where('IsActive', '!=', 0)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws', 'rawHistories', 'taxexempted', 'tax', 'products'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws', 'rawHistories', 'taxexempted', 'tax', 'products'));
         }
         // machine form6/ tax
         elseif ($application_head->applicationType_id == 3 || $application_head->applicationType_id == 50) {
@@ -4594,7 +4596,7 @@ class AdminController extends Controller
                 ->where('machineType_id', '=', 2)
                 ->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machineItems', 'buildingItems'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machineItems', 'buildingItems'));
         }
         // machine invoice(tax exempt/tax)
         elseif ($application_head->applicationType_id == 4 || $application_head->applicationType_id == 49) {
@@ -4615,7 +4617,7 @@ class AdminController extends Controller
                 ->where('am.machineType_id', 2)
                 ->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machineItems', 'buildingItems'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machineItems', 'buildingItems'));
         }
         // raw invoice(tax exempt/tax)
         elseif ($application_head->applicationType_id == 6 || $application_head->applicationType_id == 10) {
@@ -4627,7 +4629,7 @@ class AdminController extends Controller
                 ->where('ad.applicationHead_id', $id)
                 ->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws'));
         }
         // return machine
         elseif ($application_head->applicationType_id == 15) {
@@ -4640,7 +4642,7 @@ class AdminController extends Controller
                 ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'am.Unit')
                 ->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // return raw
         elseif ($application_head->applicationType_id == 16) {
@@ -4653,7 +4655,7 @@ class AdminController extends Controller
                 ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'am.Unit')
                 ->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // reexport machine
         elseif ($application_head->applicationType_id == 12) {
@@ -4666,7 +4668,7 @@ class AdminController extends Controller
                 ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
                 ->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // reexport raw
         elseif ($application_head->applicationType_id == 13) {
@@ -4679,52 +4681,52 @@ class AdminController extends Controller
                 ->select('ar.*', 'am.Description', 'am.Qty', 'sec_hs_code_gps.code', 'ad.ImportQty', 'ah.ApprovedDate', 'am.Unit')
                 ->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // initial raw
         elseif ($application_head->applicationType_id == 11) {
             $raws = ApplicationDetailInitialRaw::where('applicationHead_id', $id)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'raws'));
         }
         // drawback import
         elseif ($application_head->applicationType_id == 23) {
             $items = ApplicationDetailDrawbackTI::where('applicationHead_id', $id)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // drawback export
         elseif ($application_head->applicationType_id == 27) {
             $items = DrawbackTIExport::where('applicationHead_id', $id)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'items'));
         }
         // repair and return
         elseif ($application_head->applicationType_id == 25) {
             $machines = ApplicationDetailReturnAndRepair::where('applicationHead_id', $id)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machines'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'machines'));
         }
         // raw amend (tax exempt/tax)
         elseif ($application_head->applicationType_id == 21 || $application_head->applicationType_id == 51) {
             $amends = AppDetailRawAmend::where('applicationHead_id', $id)
                 ->where('IsActive', '!=', 0)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends'));
         }
         // machine amend(proposal/approved amend)
         elseif ($application_head->applicationType_id == 20 || $application_head->applicationType_id == 52) {
             $amends = ApplicationDetailMachineAmend::where('applicationHead_id', $id)
                 ->where('IsActive', '!=', 0)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends'));
         }
         // invoice amend
         elseif ($application_head->applicationType_id == 24) {
             $histories = InvoiceAmendHistory::where('applicationHead_id', $id)->get();
             $amends = ApplicationDetailInvoiceAmend::where('applicationHead_id', $id)->get();
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends', 'histories'));
+            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo', 'amends', 'histories'));
         }
     }
 

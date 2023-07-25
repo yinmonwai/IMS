@@ -15,7 +15,7 @@
                             <th scope="col">ခန့်အပ်ပြီး၀န်ထမ်းအမည်</th>
                             <th scope="col">နိုင်ငံသား</th>
                             <th scope="col">ခန့်အပ်ထားသည့်ရာထူး</th>
-                            <th scope="col">ခန့်အပ်ထားသည့်ကာလ</th>
+                            <th scope="col">ခန့်အပ်ထားသည့်ကာလ/နေထိုင်ခွင့်သက်တမ်းတိုး</th>
                             <th scope="col">ကော်မရှင်ခွင့်ပြုစာအမှတ်/ရက်စွဲ</th>
                         </tr>
                     </thead>
@@ -55,7 +55,6 @@
         if (appLabour > 0) {
             var appList = ``;
             $.each(appointed, function(key, result) {
-                // console.log(appointed[key]['LabourName']);
                 appList += `<tr>
                         <td>` + uniConvert(i++) + `။</td>
                         <td> ${appointed[key]['LabourName']}</td>
@@ -63,7 +62,7 @@
                         <td> ${appointed[key]['PositionName']}</td>
                         <td> ` + uniConvert(appointed[key]['StartWorkingDate']) + ' မှ ' + uniConvert(appointed[key][
                     'EndWorkingDate'
-                ]) + ' အထိ / </br>(' + uniConvert(appointed[key]['StayExtensionMM']) + ')' + `</td>
+                ]) + ' အထိ / (' + uniConvert(appointed[key]['StayExtensionMM']) + ')' + `</td>
                         <td> ` + uniConvert(appointed[key]['ApproveLetterNo']) + ' / ' + uniConvert(appointed[key][
                     'ApproveDate'
                 ]) + `</td>
