@@ -64,9 +64,11 @@ use App\Models\ApplicationDetailDrawbackTI;
 use App\Models\OtherInvestmentPlanChange;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\AppDetailChangeBusinessSystem;
+use App\Models\ApplicationLabourOtherAttachment;
 use App\Models\ChangeBusinessSystemHistory;
 use App\Models\EducationBackground;
 use App\Models\InvestmentCapitalChange;
+use App\Models\LabourType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -419,12 +421,11 @@ class HomeController extends Controller
         }
 
         // dd($totalOpeningLocal);
-
         $application_head = ApplicationHead::find($id);
-
         $application_details = $application_head->application_detail_labours;
-
-        return view('labourDetail.labourShow', compact('application_head', 'application_details', 'finishLabour', 'proposalLocal', 'proposalForeign', 'totalLocalInc', 'totalForeignInc', 'totalForeign', 'totalLocal', 'permitList'));
+        $labourDetail = ApplicationDetailLabour::where('applicationHead_id', $id)->first();
+        $otherAttachment = ApplicationLabourOtherAttachment::where('labour_id', $labourDetail->id)->get();
+        return view('labourDetail.labourShow', compact('application_head', 'application_details', 'finishLabour', 'proposalLocal', 'proposalForeign', 'totalLocalInc', 'totalForeignInc', 'totalForeign', 'totalLocal', 'permitList', 'otherAttachment'));
     }
     public function changeBusinessSystemShow($id){
         $amend = AppDetailChangeBusinessSystem::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->first();
@@ -452,11 +453,13 @@ class HomeController extends Controller
     //labour sendback edit
     public function labourSendBackEdit($id)
     {
+        $currencies = Currency::all();
         $detail = ApplicationDetailLabour::findOrFail($id);
         $nationalities = Nationality::all();
         $positions = Position::all();
         $countries = Country::all();
         $edubackgrounds = EducationBackground::all();
+        $other_attachments = ApplicationLabourOtherAttachment::where('labour_id', $id)->get();
         // dd($detail->education);
 
         $appHeads = ApplicationHead::where('user_id', Auth::user()->id)
@@ -465,7 +468,7 @@ class HomeController extends Controller
             ->get();
 
         // return view('labourDetail.labourSendBackEdit', compact('detail', 'nationalities', 'positions', 'countries'));
-        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads', 'edubackgrounds'));
+        return view('labour.employeeForm', compact('detail', 'nationalities', 'positions', 'countries', 'appHeads', 'edubackgrounds', 'currencies', 'other_attachments'));
     }
 
     //labour send back update
@@ -1064,8 +1067,9 @@ class HomeController extends Controller
         $totalForeignInc = $foreign + $labourIncreaseForeign;
         $totalForeign = $totalForeignInc + $foreignIncreaseNow + $proposalForeign;
         $totalLocal = $totalLocalInc + $localIncreaseNow + $proposalLocal;
-
-        return view('labourDetail.labourIncreaseSendBack', compact('application_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign'));
+        $labourType = LabourType::All();
+        $position = Position::All();
+        return view('labourDetail.labourIncreaseSendBack', compact('application_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'labourType', 'position'));
     }
 
     public function labourIncreaseApprove($id)
@@ -1212,18 +1216,33 @@ class HomeController extends Controller
 
         return view('labourDetail.labourIncreaseReplyLetter', compact('app_labourInc', 'application_head', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'micInfo'));
     }
-
+    public function labourIncreaseSendbackEdit($id){
+        $increaseLabour = ApplicationDetailLabourIncrease::find($id);
+        if ($increaseLabour) {
+            return response()->json([
+                'increaseLabour' => $increaseLabour,
+            ]);
+        }
+    }
     public function labourIncreaseSendBackUpdate(Request $request)
     {
-        $increaseLabour = ApplicationDetailLabourIncrease::find($request->editId);
-        $increaseLabour->update(['labourType_id' => $request->labourtype]);
-        $increaseLabour->update(['position_id' => $request->position]);
-        $increaseLabour->update(['quantity' => $request->qty]);
+        $increaseLabour = ApplicationDetailLabourIncrease::findOrFail($request->editId);
+        $increaseLabour->update([
+            'labourType_id' => $request->labourtype,
+            'position_id' => $request->position,
+            'quantity' => $request->qty,
+        ]);
         Alert::success('Congrats', 'You\'ve Successfully Updated.');
 
         return redirect()->back();
     }
+    public function labourIncreaseSendbackDestroy($id){
+        $labourIncrease = ApplicationDetailLabourIncrease::find($id);
+        $labourIncrease->delete();
+        Alert::success('Congrats', 'You\'ve Successfully Deleted.');
 
+        return redirect()->back();
+    }
     // machine form 6 show for inprocess
     public function machineForm6Show($id)
     {

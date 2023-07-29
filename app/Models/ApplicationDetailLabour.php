@@ -9,7 +9,7 @@ class ApplicationDetailLabour extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['applicationHead_id', 'status_id', 'LabourName', 'PassportNo', 'phone', 'email', 'nationality_id', 'DateOfBirth', 'gender', 'MaritalStatus', 'CurrentSalary', 'currency_id', 'country_id', 'PassportIssueDate', 'PassportExpireDate', 'ArrivalDate', 'StayExpireDate', 'StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate', 'EndWorkingDate', 'position_id', 'workInMyanmar', 'PreviousCompanyName', 'previous_position_id', 'PermitNo', 'PermitDate', 'salary', 'WorkDuration', 'Graduated', 'ResignStatus', 'CompanyResignDate', 'SystemResignDate', 'MICPermitAttach', 'MICPermitFileSize', 'CompanyResignAttach', 'CompanyResignFileSize', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize', 'SystemResignFileSize', 'SystemResignAttach', 'MICPermitResign', 'MICResignFileSize', 'CompanyAgreementAttach', 'CompanyAgreementFileSize', 'PledgeAllegianceAttach', 'PledgeAllegianceFileSize', 'TaxReturnsAttach', 'TaxReturnsFileSize', 'LastQuarterlyReportAttach', 'LastQuarterlyReportFileSize', 'position_detail', 'final', 'working_year', 'working_month', 'AirlineTicket', 'AirlineTicketFileSize'];
+    protected $fillable = ['applicationHead_id', 'status_id', 'LabourName', 'PassportNo', 'phone', 'email', 'nationality_id', 'DateOfBirth', 'gender', 'MaritalStatus', 'CurrentSalary', 'currency_id', 'country_id', 'PassportIssueDate', 'PassportExpireDate', 'ArrivalDate', 'StayExpireDate', 'StayExtensionTime', 'LocalAddress', 'ForeignAddress', 'StartWorkingDate', 'EndWorkingDate', 'position_id', 'workInMyanmar', 'PreviousCompanyName', 'previous_position_id', 'PermitNo', 'PermitDate', 'salary', 'previous_currency_id', 'WorkDuration', 'Graduated', 'ResignStatus', 'CompanyResignDate', 'SystemResignDate', 'MICPermitAttach', 'MICPermitFileSize', 'CompanyResignAttach', 'CompanyResignFileSize', 'PassportCopyAttach', 'PassportCopyFileSize', 'CertificateAttach', 'CertificateFileSize', 'NotryAttach', 'NotryFileSize', 'LabourPhotoAttach', 'LabourPhotoFileSize', 'SystemResignFileSize', 'SystemResignAttach', 'MICPermitResign', 'MICResignFileSize', 'CompanyAgreementAttach', 'CompanyAgreementFileSize', 'PledgeAllegianceAttach', 'PledgeAllegianceFileSize', 'TaxReturnsAttach', 'TaxReturnsFileSize', 'LastQuarterlyReportAttach', 'LastQuarterlyReportFileSize', 'CompanyExtractAttach', 'CompanyExtractFileSize', 'position_detail', 'final', 'working_year', 'working_month', 'AirlineTicket', 'AirlineTicketFileSize', 'cvFormAtt', 'cvFormFilesize', 'visa_type'];
 
     public function nationality()
     {
@@ -34,5 +34,10 @@ class ApplicationDetailLabour extends Model
     public function application_head()
     {
         return $this->belongsTo(ApplicationHead::class, 'applicationHead_id', '');
+    }
+
+    public function other_attachment()
+    {
+        return $this->hasMany(ApplicationLabourOtherAttachment::class, 'labour_id', 'id');
     }
 }

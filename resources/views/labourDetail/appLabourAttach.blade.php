@@ -82,5 +82,46 @@
                 </td>
             </tr>
         @endif
+        @if ($detail->CompanyExtractAttach != '')
+            <tr>
+                <td>11</td>
+                <td>
+                    <span class="en">Company Extract Attachment</span>
+                    <span class="mm">ကုမ္ပဏီ ပူးတွဲပါဖိုင်</span>
+                </td>
+                <td> <a href="{{ asset($detail->CompanyExtractAttach) }}"
+                        class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+        @endif
+        @if ($detail->cvFormAtt != '')
+            <tr>
+                <td>12</td>
+                <td>
+                    <span class="en">Cv Form</span>
+                    <span class="mm">ကိုယ်ရေးအချက်အလက်အကျဉ်း</span>
+                </td>
+                <td> <a href="{{ asset($detail->cvFormAtt) }}"
+                        class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+        @endif
+        @if ($detail->other_attachment)
+            @php
+                $index = 13
+            @endphp
+            @foreach ($detail->other_attachment as $other)
+                <tr>
+                    <td>{{$index++}}</td>
+                    <td>
+                        <span class="en">{{$other->title}}</span>
+                        <span class="mm">{{$other->title}}</span>
+                    </td>
+                    <td> <a href="{{ asset($other->attachment) }}"
+                            class="btn btn-sm btn-info">View</a>
+                    </td>
+                </tr>
+            @endforeach
+        @endif
     </tbody>
 </table>

@@ -254,6 +254,7 @@ Route::get('/applyNewLabours', [App\Http\Controllers\LabourApplicationController
 Route::post('/applyNewLabours/draft', [App\Http\Controllers\LabourApplicationController::class, 'storeDraft'])->name('applyNewLabours.storeDraft');
 Route::get('/applyLabour/edit/{id}', [App\Http\Controllers\LabourApplicationController::class, 'edit'])->name('applyLabour.edit');
 Route::post('/applyLabour/update/{id}', [App\Http\Controllers\LabourApplicationController::class, 'update'])->name('applyLabour.update');
+Route::delete('/delete-other-attachment', [App\Http\Controllers\LabourApplicationController::class, 'other_attach_delete'])->name('applyLabour.otherattachdelete');
 Route::delete('/applyLabour/delete/{id}', [App\Http\Controllers\LabourApplicationController::class, 'delete'])->name('applyLabour.delete');
 Route::get('/applyLabour/storeAllForm/{id}', [App\Http\Controllers\LabourApplicationController::class, 'storeAllForm'])->name('applyLabour.storeAllForm');
 Route::delete('applyLabour/education/{id}', [App\Http\Controllers\LabourApplicationController::class, 'educationDelete'])->name('education.delete');
@@ -312,7 +313,9 @@ Route::post('proposal/store', [App\Http\Controllers\ProposalController::class, '
 
 Route::get('labourIncreaseShow/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseShow'])->name('labourIncreaseShow');
 Route::get('increaseLabourSendBack/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseSendback'])->name('increaseLabourSendBack');
+Route::get('labourIncreaseSendBack/edit/{id}',[App\Http\Controllers\HomeController::class, 'labourIncreaseSendbackEdit'])->name('labourIncreaseSendBack.edit');
 Route::post('labourIncreaseSendBack/update', [App\Http\Controllers\HomeController::class, 'labourIncreaseSendBackUpdate'])->name('labourIncreaseSendBack.update');
+Route::delete('labourIncreaseSendBack/delete/{id}',[App\Http\Controllers\HomeController::class, 'labourIncreaseSendbackDestroy'])->name('labourIncreaseSendBack.destory');
 Route::get('labourIncreaseApprove/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseApprove'])->name('labourIncrease.approve');
 Route::post('labourIncreaseSendBack/reapply/{id}', [App\Http\Controllers\HomeController::class, 'labourIncreaseSendBackReapply'])->name('labourIncreaseSendBack.reapply');
 Route::get('printLabourIncreaseReply/{id}', [App\Http\Controllers\FormController::class, 'printLabourIncreaseReply'])->name('labourIncrease.print');

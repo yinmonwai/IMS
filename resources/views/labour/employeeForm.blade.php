@@ -21,6 +21,7 @@
     $phoneNumber = $isEdit ? $detail->phone : '';
     $email = $isEdit ? $detail->email : '';
     $passportNo = $isEdit ? $detail->PassportNo : '';
+    $visa_type = $isEdit ? $detail->visa_type : '';
     $nationality = $isEdit ? $detail->nationality->NationalityName : '';
     $arrivalDate = $isEdit ? $detail->ArrivalDate : '';
     $dateOfBirth = $isEdit ? $detail->DateOfBirth : '';
@@ -35,6 +36,7 @@
     $position_detail = $isEdit ? $detail->position_detail : '';
     $currentSalary = $isEdit ? $detail->CurrentSalary : '';
     $currencyID = $isEdit ? $detail->currency_id : '';
+    $previous_currencyID = $isEdit ? $detail->previous_currency_id : '';
 
     $foreignAddress = $isEdit ? $detail->ForeignAddress : '';
     $localAddress = $isEdit ? $detail->LocalAddress : '';
@@ -80,8 +82,12 @@
     $pledgeAllegianceAttach = $isEdit ? $detail->PledgeAllegianceAttach : '';
     $taxReturnAttach = $isEdit ? $detail->TaxReturnsAttach : '';
     $lastQuarterlyReportAttach = $isEdit ? $detail->LastQuarterlyReportAttach : '';
+    $companyExtractAttach = $isEdit ? $detail->CompanyExtractAttach : '';
+    $cvFormAttach = $isEdit ? $detail->cvFormAtt : '';
     $permitAttach = $isEdit ? $detail->MICPermitAttach : '';
     $resignAttach = $isEdit ? $detail->CompanyResignAttach : '';
+    $detaildraft = null;
+
 
 @endphp
 
@@ -104,7 +110,12 @@
                 <span class="mm">လျှောက်ထားသည့်နိုင်ငံခြားသား၏ အချက်အလက်များ</span>
             </h4>
         @endif
-
+        @if ($detaildraft)
+            <input type="hidden" class="oldpass" value="{{json_encode($detaildraft)}}">
+        @endif
+        @error('passportNo')
+            <div class="alert alert-danger">{{ $message }}</div>
+        @enderror
         <span id="applyAlert" class="d-none text-danger"> ** ယခုလျှောက်ထားသူသည် လျှောက်ထားဆဲဖြစ်နေပါသဖြင့်
             ထပ်မံလျှောက်ထား၍မရပါ။ **</span>
         <form id="employee-form" class="pb-5" method="POST" action="{{ $postURL }}" enctype="multipart/form-data">
@@ -128,11 +139,19 @@
                 <x-employee.employee-form-input-field labelEng="Email" labelMM="အီးမေးလ်" type="email" id="email"
                     name="email" :value="$email" />
                 {{-- <x-employee.employee-form-input-field labelEng="Passport No." labelMM="နိုင်ငံကူးလက်မှတ်အမှတ်" type="text" id="passportNo" name="passportNo" :value="$passportNo" /> --}}
-                <div class="col-md-6">
+                <div class="col-md-3">
                     <label class="required" for="passportNo"><span class="en">Passport No </span><span
                             class="mm">နိုင်ငံကူးလက်မှတ်အမှတ် </span></label>
+                    <input type="hidden" value="{{$passportNo}}" id="previouspassport">
                     <input type="text" class="form-control mt-2" id="passportNo" name="passportNo"
                         value="{{ $passportNo }}" onchange="checkApplicant('name', 'dateOfBirth', 'passportNo')" required>
+                    <div class="alert alert-danger d-none" id="passportunique">Passport Already Exists!</div>
+                </div>
+                <div class="col-md-3">
+                    <label class="required" for="visa_type"><span class="en">Type of Visa</span><span
+                            class="mm">ဗီဇာအမျိုးအစား</span></label>
+                    <input type="text" class="form-control mt-2" id="visa_type" name="visa_type"
+                        value="{{ $visa_type }}" required>
                 </div>
             </x-employee.employee-form-input-fields-layout>
 
@@ -296,11 +315,13 @@
                         name="stayExpireDate" :value="$stayExpireDate" />
 
                     <div class="col-md-6">
-                        <label class="required" for="Work Duration"><span class="en">Stay Extension Time </span><span
+                        <label for="Work Duration"><span class="en">Stay Extension Time </span><span
                                 class="mm">နေထိုင်ခွင့်သက်တမ်းတိုးကာလ </span></label>
-                        <select required class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
+                        <select class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
                             <option value="">Choose</option>
                             <option value="၆လ" data-lang_en="6-months" data-lang_mm="၆လ" @if ('၆လ' === $stayExtensionTime) selected @endif>6-months</option>
+                            <option value="၁နှစ်" data-lang_en="1-year" data-lang_mm="၁နှစ်" @if ('၁နှစ်' === $stayExtensionTime) selected @endif>1-year</option>
+                            <option value="၁နှစ်ခွဲ" data-lang_en="1 & half year" data-lang_mm="၁နှစ်ခွဲ" @if ('၁နှစ်ခွဲ' === $stayExtensionTime) selected @endif>1 & half year</option>
                         </select>
                     </div>
                 </x-employee.employee-form-input-fields-layout>
@@ -435,8 +456,23 @@
                     <x-employee.employee-form-input-fields-layout>
                         <x-employee.employee-form-input-field labelEng="Salary/Wage" labelMM="လစာ" type="number"
                             id="previousSalary" name="previousSalary" :value="$previousSalary" :required="$workInMyanmar === '1'" />
-                        <x-employee.employee-form-input-field labelEng="Term" labelMM="ကာလ" type="text"
-                            id="previousTerm" name="workDuration" :value="$previousTerm" :required="$workInMyanmar === '1'" />
+                        <div class="col-md-2">
+                            <label class="required" for="previous_currency"><span class="en">Currency</span><span
+                                class="mm">ငွေကြေး</span></label>
+                            <select class="form-control mt-2" id ="previous_currency" name="previous_currency_id" >
+                                @foreach ($currencies as $currency)
+                                    <option value="{{ $currency->id }}" {{ $previous_currencyID == $currency->id ? 'selected' : '' }}>
+                                        {{ $currency->type }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="required" for="previousTerm"><span class="en">Term</span><span
+                                    class="mm">ကာလ</span></label>
+                            <input type="text" class="form-control mt-2" id="previousTerm" name="workDuration"
+                                value="{{ $previousTerm }}" @if ($workInMyanmar === '1') required @endif>
+                        </div>
                     </x-employee.employee-form-input-fields-layout>
 
 
@@ -544,7 +580,9 @@
                 :companyAgreementAttachLink="$companyAgreementAttach"
                 :pledgeAllegianceAttachLink="$pledgeAllegianceAttach"
                 :taxReturnAttachLink="$taxReturnAttach"
-                :lastQuarterlyReportAttachLink="$lastQuarterlyReportAttach"/>
+                :lastQuarterlyReportAttachLink="$lastQuarterlyReportAttach"
+                :companyExtractAttachLink="$companyExtractAttach"
+                :cvFormAttachLink="$cvFormAttach"/>
                 <p class="mt-5" style="color:red;"><b>***</b>
                     <span class="en">If you want to update your current attached files, Please reupload..</span>
                     <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
@@ -558,6 +596,8 @@
                 <input type="hidden" name="oldPledgeAllegiance" value="{{ $pledgeAllegianceAttach }}">
                 <input type="hidden" name="oldTaxReturns" value="{{ $taxReturnAttach }}">
                 <input type="hidden" name="oldLastQuarterlyReport" value="{{$lastQuarterlyReportAttach}}">
+                <input type="hidden" name="oldCompanyExtract" value="{{$companyExtractAttach}}">
+                <input type="hidden" name="oldCvForm" value="{{$cvFormAttach}}">
             @endif
             @if ($isOpening && $isEdit)
                 <div class="row">
@@ -612,7 +652,7 @@
                     <x-employee.employee-form-input-field labelEng="Employee Contract"
                         labelMM="အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)" type="file" accept="application/pdf"
                         id="company_agreement" name="company_agreement" :required="$isEdit ? false : true" />
-                    <x-employee.employee-form-input-field labelEng="Pledge of Allegiance" labelMM="ကတိဝန်ခံချက်"
+                    <x-employee.employee-form-input-field labelEng="Pledge of Allegiance" labelMM="ကတိဝန်ခံချက်(အမည်မည်းစာရင်းနှင့်နိုင်ငံရေးကင်းရှင်းကြောင်း)"
                         type="file" accept="application/pdf" id="pledge_allegiance" name="PledgeAllegiance"
                         :required="$isEdit ? false : true" />
                 </x-employee.employee-form-input-fields-layout>
@@ -635,11 +675,23 @@
                         type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true" />
                     <x-employee.employee-form-input-field
                         labelEng="Last Quarterly Report"
-                        labelMM="နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်စာရင်း"
+                        labelMM="နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ"
                         type="file" accept="application/pdf" id="last_quarter" name="LastQuarter" :required="$isEdit ? false : true" />
-                    {{-- <x-employee.employee-form-input-field style="margin-top: 5rem;" labelEng="CV Form"
-                        labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း" type="file" accept="application/pdf" id="cv_form"
-                        name="cv_form" :required="$isEdit ? false : true" /> --}}
+                </x-employee.employee-form-input-fields-layout>
+                <x-employee.employee-form-input-fields-layout>
+                    <x-employee.employee-form-input-field
+                        labelEng="CV Form"
+                        labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း"
+                        type="file" accept="application/pdf" id="cv_form" name="cv_form" :required="$isEdit ? false : true" />
+
+                    <x-employee.employee-form-input-field
+                        labelEng="Company Extract Attachment"
+                        labelMM="ကုမ္ပဏီ ပူးတွဲပါဖိုင်"
+                        type="file" accept="application/pdf" id="company_extract" name="CompanyExtract" :required="$isEdit ? false : true" />
+                    <a class="fw-bold" style="font-size: 14px; color: red;" target="_blank" href="{{ asset(env('CVFORM_PATH')) }}">
+                        <span class="en">(Cv-form Format Example)</span>
+                        <span class="mm">(ကိုယ်‌‌ရေးအချက်အလက်အကျဥ်း နမူနာ)</span>
+                    </a>
                 </x-employee.employee-form-input-fields-layout>
             @endif
             @if ($isOpening)
@@ -657,6 +709,39 @@
                         accept="application/pdf" id="passport-attach" name="passport_attach" :required="$isEdit ? false : true" />
                 </x-employee.employee-form-input-fields-layout>
             @endif
+            <div id="more-attachments" class="mt-3">
+                <div id="more-attachments-append-area">
+                    <p class="fs-5">
+                        <span class="en">Additional Attachments</span>
+                        <span class="mm">အခြားပူးတွဲပါဖိုင်များ</span>
+                    </p>
+                    @if ($isEdit)
+                        @if ($other_attachments)
+                            @foreach ($other_attachments as $other)
+                                <div class="col-md-12 form-previous-row">
+                                    <input type="hidden" name="other_attach_id[{{$loop->index}}]" value="{{$other->id}}">
+                                    <div class="attachment-field d-flex justify-content-between mb-3">
+                                        <div class="col-md-4" style="margin-right: 20px;">
+                                            <input type="text" name="edit_titles[{{ $loop->index }}]" class="form-control" value="{{$other->title}}" required>
+                                        </div>
+                                        <div class="col-md-5" style="margin-right: 20px;">
+                                            <input type="file" name="edit_attachments[{{ $loop->index }}]" class="form-control file">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <a href="{{ asset($other->attachment) }}" class="btn btn-outline-green">View</a>
+                                            <button type="button" onclick="removePreviousAttachment(this)" data-attach-id={{$other->id}} data-labour-id={{$other->labourDraft_id}}  class="btn btn-danger btn-md">Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        @endif
+                    @endif
+                </div>
+                <div id="add-more-attachs-btn" class="d-flex justify-content-center mt-3">
+                    <button type="button" onclick="addMoreAttach()"
+                        class="btn btn-outline-green btn-sm">+ Add New Attachment</button>
+                </div>
+            </div>
 
             <div class="mt-5 d-flex justify-content-end">
                 <button type="submit" class="btn btn-green" id="submitBtn">Save Draft</button>
@@ -668,7 +753,58 @@
 
 
     </div>
+    <script>
+        var i = 0;
+        function addMoreAttach() {
+            var attachmentFields = `
+                <div class="col-md-12 form-row">
+                    <div class="attachment-field d-flex justify-content-between mb-3">
+                        <div class="col-md-4" style="margin-right: 20px;">
+                            <input type="text" name="titles[${i}]" class="form-control" required>
+                        </div>
+                        <div class="col-md-5" style="margin-right: 20px;">
+                            <input type="file" name="attachments[${i}]" class="form-control file" required>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="button" onclick="removeAttachment(this)" class="btn btn-danger btn-md">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `;
 
+            // Increment i for the next attachment fields
+            i++;
+
+            // Append the attachment fields to the attachments-container
+            $("#more-attachments-append-area").append(attachmentFields);
+        }
+
+        function removeAttachment(button) {
+            $(button).closest(".form-row").remove();
+        }
+        $(document).ready(function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        });
+        function removePreviousAttachment(button){
+            var attachmentId = $(button).data('attach-id');
+            var labourDraftId = $(button).data('labour-id');
+            $.ajax({
+                url: '/delete-other-attachment/?attachId=' + attachmentId + '&labourDraftId=' + labourDraftId,
+                method: 'DELETE',
+                success: function (response) {
+                    $(button).closest(".form-previous-row").remove();
+                    console.log(response.message);
+                },
+                error: function (xhr, status, error) {
+                    alert('Error deleting attachment: ' + xhr.responseJSON.error);
+                }
+            });
+        }
+    </script>
     <script type="text/javascript">
         // check passport expire date no more than today date
         $('#passport-expire-date').change(function(event) {
@@ -829,19 +965,40 @@
         @endif
     </script>
     <script>
-       $('#arrivalDate').on('input', function() {
+        $('#arrivalDate').on('input', function() {
             let inputDate = $('#arrivalDate').val();
-            var selectedDate = new Date($('#arrivalDate').val());
+            var selectedDate = new Date(inputDate);
             let currentDate = new Date();
+            let maxDate = new Date(selectedDate);
+            maxDate.setDate(selectedDate.getDate() + 30); // Set max date to be 30 days from the selected date
 
-            if (selectedDate > currentDate) {
-                let errorMessage = "Selected date must be today or a past date.";
+            if (selectedDate > currentDate || maxDate < currentDate) {
+                let errorMessage = "Selected date must be within 30 days from the chosen date.";
                 $('#date_vili').html(errorMessage);
                 $('#submitBtn').prop('disabled', true);
             } else {
                 console.log('Valid date');
                 $('#date_vili').html('');
                 $('#submitBtn').prop('disabled', false); // Enable submit button if date is valid
+            }
+        });
+        $('#passportNo').on('input', function(){
+            let newPassport = $(this).val();
+            let oldPassport = JSON.parse($('.oldpass').val());
+            let selectedPassport = $('#previouspassport').val();
+
+            if (newPassport === selectedPassport) {
+                console.log('Editing the current passport');
+                $('#passportunique').addClass('d-none');
+                $('#submitBtn').removeClass('d-none');
+            } else {
+                if (oldPassport.includes(newPassport)) {
+                    $('#passportunique').removeClass('d-none');
+                    $('#submitBtn').addClass('d-none');
+                } else {
+                    $('#passportunique').addClass('d-none');
+                    $('#submitBtn').removeClass('d-none');
+                }
             }
         });
     </script>
