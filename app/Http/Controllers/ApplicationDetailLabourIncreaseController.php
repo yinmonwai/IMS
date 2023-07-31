@@ -228,6 +228,7 @@ class ApplicationDetailLabourIncreaseController extends Controller
         $att2 = '/apply_labour_increase_attach/'.$name2;
         $BODfileSize = number_format(File::size(public_path($att2)) / 1048576, 3).' MB';
 
+
         $att3 = null;
         $incPermitFileSize = null;
         if ($request->file('increasePermit')) {
@@ -239,6 +240,16 @@ class ApplicationDetailLabourIncreaseController extends Controller
             $att3 = '/apply_labour_increase_attach/'.$name3;
             $incPermitFileSize = number_format(File::size(public_path($att3)) / 1048576, 3).' MB';
         }
+        $att4 = null;
+        $issuedCapitalFileSize=null;
+        if ($request->file('issued_capital')) {
+            $issuedCapital = $request->file('issued_capital');
+            $upload_path4 = public_path().'/issued_capital_attach/';
+            $name4 = Str::random(40).'issuedCapitalAttach'.time().'.'.$incPermit->getClientOriginalExtension();
+            $issuedCapital->move($upload_path4, $name4);
+            $att4 = '/issued_capital_attach/'.$name4;
+            $issuedCapitalFileSize = number_format(File::size(public_path($att4)) / 1048576, 4).' MB';
+        }
         LabourIncreaseAttachment::create([
             'applicationHead_id' => $application_head->id,
             'reason' => $request->reason,
@@ -248,6 +259,8 @@ class ApplicationDetailLabourIncreaseController extends Controller
             'BODPermitFileSize' => $BODfileSize,
             'IncreasePermitPath' => $att3,
             'IncreasePermitFileSize' => $incPermitFileSize,
+            'IssuedCapitalPath' => $att4,
+            'IssuedCapitalFileSize' => $issuedCapitalFileSize,
         ]);
 
         $i = 0;

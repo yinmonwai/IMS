@@ -26,9 +26,9 @@
             value="{{ $major }}">
     </div>
     <div class="col-md-12 mt-4">
-        <label class="required" for="certificateNo"><span class="en">Certificate Number</span><span
-                class="mm">ဆရာအတတ်သင်လက်မှတ်</span></label>
-        <input required type="text" name="certificateNo[]" class="mt-3 form-control"
+        <label for="certificateNo"><span class="en">Certificate Number</span><span
+                class="mm">ဆရာအတတ်သင်လက်မှတ်(ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
+        <input type="text" name="certificateNo[]" class="mt-3 form-control"
             value="{{ $certificateNo }}">
     </div>
     <div class="col-md-12 mt-4">

@@ -197,7 +197,7 @@
                         <div class="form-check mt-3">
                             <input class="form-check-input" type="checkbox" value="" id="investLaaw" required>
                             <label class="form-check-label" for="investLaaw">
-                                <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုနည်းဥပဒေပါပြဌာန်းချက်များကို လေးစားလိုက်နာပါမည်။</span>
+                                <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေပုဒ်မ(၆၅)ပါပြဌာန်းချက်များကို လေးစားလိုက်နာပါမည်။</span>
                                 <span class="en">We will respect the provisions of the Myanmar Investment Law.</span>
                             </label>
                         </div>

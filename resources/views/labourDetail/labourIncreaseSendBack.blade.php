@@ -162,6 +162,8 @@
                     <th class="mm">ပြည်တွင်း / ပြည်ပ</th>
                     <th class="en">Total</th>
                     <th class="mm">စုစုပေါင်း</th>
+                    <th class="en">Action</th>
+                    <th class="mm">လုပ်ဆောင်ချက်</th>
                 </tr>
                 </tr>
             </thead>
@@ -175,12 +177,83 @@
                         <td>{{ $result->position->PositionName }}</td>
                         <td>{{ $result->labourtype->name }}</td>
                         <td>{{ $result->quantity }}</td>
-
+                        <td>
+                            <button class="btn btn-green rounded-pill action-button d-inline-flex align-items-center justify-content-center" type="button" id="btn_"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-ellipsis-h"></i>
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="btn_">
+                                <li><button value="{{ $result->id }}" class="dropdown-item edit-increaseOpeningLabour"
+                                        data-bs-toggle="modal" data-bs-target="#editIncreaseEmpSendback">Edit</button></li>
+                                <li>
+                                    <form action="{{ route('labourIncreaseSendBack.destory', $result->id) }}" method="post"
+                                        class="dropdown-item">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="p-0 text-danger"
+                                            style="border:none;background:transparent;"
+                                            onclick="return confirm('Are you sure to delete?');">Delete</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </td>
                     </tr>
                 @endforeach
 
             </tbody>
         </table>
+        <form action="{{ route('labourIncreaseSendBack.update') }}" method="POST" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="editIncreaseEmpSendback"
+        tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            @csrf
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Update</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="text" id="editId" name="editId" hidden>
+                        <div>
+                            <p>Local Employee or Foregin Employee ?</p>
+                            @foreach ($labourType as $result)
+                                <div class="form-check">
+                                    {{-- Backend Modify - * Add name and value for foregin check box  --}}
+                                    <input class="form-check-input" type="radio" name="labourtype"
+                                        id="radio-{{ $result->id }}" value="{{ $result->id }}">
+                                    <label class="form-check-label" for="flexRadioDefault{{ $result->id }}">
+                                        {{ $result->name }}
+                                    </label>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="mt-4">
+                            <p>Apply Position</p>
+                            {{-- Backend Modify - * Add name for Position Select Box  --}}
+                            <select class="form-select" aria-label="Default select example" name="position">
+                                @foreach ($position as $result)
+                                    <option id="position-{{ $result->id }}" value="{{ $result->id }}">
+                                        {{ $result->PositionName }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="basic-url" class="form-label">Total Employee</label>
+                            {{-- Backend Modify - * Add name for Total Employee Input Box  --}}
+                            <div class="input-group mb-3">
+                                <input type="number" class="form-control" id="edit_qty" aria-describedby="basic-addon3"
+                                    name="qty">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="w-100 btn btn-green">Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
         <form action="{{ route('labourIncreaseSendBack.reapply', $application_head->id) }}" method="POST"
             class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" id="editIncreaseReApply" tabindex="-1" aria-labelledby="exampleModalLabel"
             aria-hidden="true">
@@ -252,34 +325,23 @@
         });
     </script> --}}
 
-    {{-- <script>
+    <script>
         $(document).ready(function () {
             $(document).on('click','.edit-increaseOpeningLabour', function (e) {
                 e.preventDefault();
                 var openLabour_id=$(this).val();
-
                 // console.log(openLabour_id);
                 $.ajax({
-                    type: "GET",
+                    method: "GET",
                     url: "/labourIncreaseSendBack/edit/"+openLabour_id,
-                    dataType: "json",
                     success: function (response) {
-                         console.log(response);
-                        if(response.status == 404){
-                            $('#success_message').html("");
-                            $('#success_message').addClass( 'alert alert-danger');
-                            $('#success_message').text(response.message);
-                        }else{
-                            // console.log(response); position_id
                             document.getElementById(`position-${response.increaseLabour.position_id}`).selected = true;
                             document.getElementById(`radio-${response.increaseLabour.labourType_id}`).checked = true;
                             $("#edit_qty").val(response.increaseLabour.quantity);
                             $("#editId").val(response.increaseLabour.id);
-
-                        }
                     }
                 });
             });
         });
-    </script> --}}
+    </script>
 @endsection

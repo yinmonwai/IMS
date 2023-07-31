@@ -295,7 +295,28 @@
                         </label>
                         <input required class="mt-2 form-control" id="bod-permit" type="file" name="increasePermit" />
                     </div>
-
+                    <div class="mt-3">
+                        <p>
+                            <span class="mm">မတည်ငွေရင်းတိုးမြှင့်ထားခြင်း ရှိ/မရှိ</span>
+                            <span class="en">Issued capital (Yes/No)</span>
+                        </p>
+                        <div>
+                            <input name="add-issued-capital" onclick="return showHideIssuedCapital(true)" type="radio">
+                            <label for="">Yes</label>
+                        </div>
+                        <div>
+                            <input name="add-issued-capital" onclick="return showHideIssuedCapital(false)" id="issued-capital"
+                                type="radio" checked>
+                            <label for="">No</label>
+                        </div>
+                        <div class="d-none mt-3" id="issued_capital_div">
+                            <label class="required" for="issued_capital">
+                                <span class="en">Issued capital Attachment </span>
+                                <span class="mm">မတည်ငွေရင်းတိုးမြှင့်ထားခြင်း ဖိုင်တွဲ </span>
+                            </label>
+                            <input class="mt-2 form-control" id="issued_capital" type="file" name="issued_capital" />
+                        </div>
+                    </div>
                     <div class="mt-3">
                         <p>
                             <span class="en">Any Additional Attachments ?</span>
@@ -352,6 +373,16 @@
             } else {
                 $('.addattachdesc,.addattach').prop('required',false);
                 moreAttach.classList.add("d-none");
+            }
+        }
+        function showHideIssuedCapital(open) {
+            if (open) {
+                $('#issued_capital').prop('required',true);
+                $('#issued_capital_div').removeClass("d-none");
+                $('#issued_capital_div').scrollIntoView();
+            } else {
+                $('#issued_capital').prop('required',false);
+                $('#issued_capital_div').addClass("d-none");
             }
         }
 
