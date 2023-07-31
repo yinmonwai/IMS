@@ -291,7 +291,7 @@
                     <div class="mt-3">
                         <label class="required" for="bod-permit">
                             <span class="en">Previous Increase Permit </span>
-                            <span class="mm">ယခင်ခွင့်ပြုမိန့်တိုးမြင့်မှု </span>
+                            <span class="mm">ယခင်ဝန်ထမ်းတိုးမြှင်ခွင့်ပြုစာ </span>
                         </label>
                         <input required class="mt-2 form-control" id="bod-permit" type="file" name="increasePermit" />
                     </div>

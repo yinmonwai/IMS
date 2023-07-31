@@ -151,14 +151,14 @@
                     <td style="width: 500px;padding-left:30px;">တယ်လီဖုန်း&nbsp;-{{ $micInfo->phone }}</td>
                     <!-- <p style="margin-right:50px;">စာအမှတ်၊ <span id="ApproveLetterNo"></span></p> -->
 
-                    <td style="width: 500px;text-align:right;">စာအမှတ်၊ <span id="ApproveLetterNo"
+                    <td style="width: 500px;padding-left:90px">စာအမှတ်၊ <span id="ApproveLetterNo"
                             style="padding-right:40px;"></span></td>
                 </tr>
 
                 <tr class=" ">
                     <td style="width: 500px;padding-left:30px;">
                         ဖက်(စ်)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-{{ $micInfo->fax }}</td>
-                    <td style="text-align: right;padding-right:40px;">ရက်စွဲ၊ <span id="ApproveDate"></span></td>
+                    <td style="width: 500px;padding-left:90px">ရက်စွဲ၊ <span id="ApproveDate"></span></td>
                 </tr>
             </table>
             <p style="margin-left: 30px;margin-bottom: 0px;">သို့</p>
