@@ -717,9 +717,15 @@ class LabourApplicationController extends Controller
 
     public function other_attach_delete(Request $request){
         $attachId = $request->attachId;
-        $labourDraftId = $request->labourDraftId;
-        $attachment = LabourOtherAttachmentDraft::where('labourDraft_id', $labourDraftId)->where('id', $attachId)->first();
-        if ($attachment) {
+        $labourId = $request->labourId;
+        $attachmentDraft = LabourOtherAttachmentDraft::where('labourDraft_id', $labourId)->where('id', $attachId)->first();
+        $attachment = ApplicationLabourOtherAttachment::where('labour_id', $labourId)->where('id', $attachId)->first();
+        if ($attachmentDraft) {
+            $attachmentDraftPath = public_path().$attachmentDraft->attachmentDraft;
+            File::delete($attachmentDraftPath);
+            $attachmentDraft->delete();
+        }
+        else if ($attachment) {
             $attachmentPath = public_path().$attachment->attachment;
             File::delete($attachmentPath);
             $attachment->delete();

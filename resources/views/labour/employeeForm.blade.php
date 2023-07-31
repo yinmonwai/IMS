@@ -729,7 +729,7 @@
                                         </div>
                                         <div class="col-md-3">
                                             <a href="{{ asset($other->attachment) }}" class="btn btn-outline-green">View</a>
-                                            <button type="button" onclick="removePreviousAttachment(this)" data-attach-id={{$other->id}} data-labour-id={{$other->labourDraft_id}}  class="btn btn-danger btn-md">Delete</button>
+                                            <button class="btn btn-danger" type="button" onclick="removePreviousAttachment(this)" data-attach-id={{$other->id}} data-labour-id={{$other->labourDraft_id ?? $other->labour_id}}>Delete</button>
                                         </div>
                                     </div>
                                 </div>
@@ -791,9 +791,9 @@
         });
         function removePreviousAttachment(button){
             var attachmentId = $(button).data('attach-id');
-            var labourDraftId = $(button).data('labour-id');
+            var labourId = $(button).data('labour-id');
             $.ajax({
-                url: '/delete-other-attachment/?attachId=' + attachmentId + '&labourDraftId=' + labourDraftId,
+                url: '/delete-other-attachment/?attachId=' + attachmentId + '&labourId=' + labourId,
                 method: 'DELETE',
                 success: function (response) {
                     $(button).closest(".form-previous-row").remove();

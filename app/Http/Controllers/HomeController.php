@@ -501,8 +501,13 @@ class HomeController extends Controller
             'PreviousCompanyName' => $request->previousCompanyName,
             'previous_position_id' => $request->previous_position_id,
             'salary' => $request->previousSalary,
+            'previous_currency_id' => $request->previous_currency_id,
             'WorkDuration' => $request->workDuration,
             'Graduated' => $request->graduated,
+            'position_detail' => $request->position_detail,
+            'working_year' => $request->impyear,
+            'working_month' => $request->impmonth,
+            'visa_type' => $request->visa_type,
         ]);
 
         // Clear all previous data
@@ -520,6 +525,58 @@ class HomeController extends Controller
                 'StartDate' => $request->courseStartDate[$key],
                 'EndDate' => $request->courseEndDate[$key],
             ]);
+        }
+
+        if ($request->hasFile('edit_attachments')) {
+            foreach ($request->other_attach_id as $key => $attachmentId) {
+                $otherAttachment = ApplicationLabourOtherAttachment::find($attachmentId);
+                $file = $request->file("edit_attachments.$key");
+                if ($file && $file->isValid()) {
+                    $upload_path = public_path().'/other_attachment/';
+                    $name = Str::random(40)."OtherAttachment[$key]".time().'.'.$file->getClientOriginalExtension();
+                    $file->move($upload_path, $name);
+                    $otherFile = '/other_attachment/'.$name;
+
+                    if ($otherAttachment && file_exists(public_path($otherAttachment->attachment))) {
+                        File::delete(public_path($otherAttachment->attachment));
+                    }
+
+                    $otherAttachment->update([
+                        'labour_id' => $labourDetail->id,
+                        'title' => $request->edit_titles[$key],
+                        'attachment' => $otherFile,
+                        'attachmentSize' => number_format(File::size(public_path($otherFile)) / 1048576, 3).' MB',
+                    ]);
+                }
+            }
+        } elseif (!$request->hasFile('edit_attachments') && $request->has('edit_titles')) {
+            foreach ($request->other_attach_id as $key => $attachmentId) {
+                $otherAttachment = ApplicationLabourOtherAttachment::find($attachmentId);
+                    $otherAttachment->update([
+                        'labour_id' => $labourDetail->id,
+                        'title' => $request->edit_titles[$key],
+                    ]);
+            }
+        }
+        if ($request->has('titles') && $request->has('attachments')) {
+            foreach ($request->attachments as $index => $file) {
+                if (!$file || !$request->titles[$index]) {
+                    continue;
+                }
+                if ($file && $file->isValid()) {
+                    $upload_path = public_path().'/other_attachment/';
+                    $name = Str::random(40)."OtherAttachment[$index]".time().'.'.$file->getClientOriginalExtension();
+                    $file->move($upload_path, $name);
+                    $OtherAttachment = '/other_attachment/'.$name;
+
+                    ApplicationLabourOtherAttachment::create([
+                        'labour_id' => $labourDetail->id,
+                        'title' => $request->titles[$index],
+                        'attachment' => $OtherAttachment,
+                        'attachmentSize' => number_format(File::size(public_path($OtherAttachment)) / 1048576, 3).' MB',
+                    ]);
+                }
+            }
         }
 
         if ($request->hasfile('passport_attach')) {
@@ -626,6 +683,32 @@ class HomeController extends Controller
             $LastQuarterlyReport = $request->oldLastQuarterlyReport;
         }
 
+        if ($request->hasfile('CompanyExtract')) {
+            $filePath9 = public_path().$labourDetail->CompanyExtractAttach;
+            File::delete($filePath9);
+
+            $file9 = $request->file('CompanyExtract');
+            $upload_path9 = public_path().'/company_extract_attach/';
+            $name9 = Str::random(40).'CompanyExtractAttach'.time().'.'.$file9->getClientOriginalExtension();
+            $file9->move($upload_path9, $name9);
+            $CompanyExtract = '/company_extract_attach/'.$name9;
+        } else {
+            $CompanyExtract = $request->oldCompanyExtract;
+        }
+
+        if ($request->hasfile('cv_form')) {
+            $filePath10 = public_path().$labourDetail->cvFormAtt;
+            File::delete($filePath10);
+
+            $file10 = $request->file('cv_form');
+            $upload_path10 = public_path().'/cv_form_attach/';
+            $name10 = Str::random(40).'CvFormAtt'.time().'.'.$file10->getClientOriginalExtension();
+            $file10->move($upload_path10, $name10);
+            $cvForm = '/cv_form_attach/'.$name10;
+        } else {
+            $cvForm = $request->oldCvForm;
+        }
+
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size(public_path($certificate)) / 1048576, 3).' MB';
         $notrySize = number_format(File::size(public_path($notry)) / 1048576, 3).' MB';
@@ -634,6 +717,8 @@ class HomeController extends Controller
         $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
         $TaxReturnsFileSize = number_format(File::size(public_path($TaxReturns)) / 1048576, 3).' MB';
         $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
+        $CompanyExtractFileSize = number_format(File::size(public_path($CompanyExtract)) / 1048576, 3).' MB';
+        $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
 
         if ($request->hasfile('appointed_letter')) {
             $appointed_letter = public_path().$labourDetail->MICPermitAttach;
@@ -685,6 +770,10 @@ class HomeController extends Controller
             'MICPermitFileSize' => $appointed_letterSize,
             'CompanyResignAttach' => $resigned_letter,
             'CompanyResignFileSize' => $resigned_letterSize,
+            'CompanyExtractAttach' => $CompanyExtract,
+            'CompanyExtractFileSize' => $CompanyExtractFileSize,
+            'cvFormAtt' => $cvForm,
+            'cvFormFilesize' => $cvFormFileSize,
         ]);
 
         Alert::success('Congrats', 'You\'ve Successfully Updated.');
@@ -709,6 +798,21 @@ class HomeController extends Controller
         $notry = public_path().$labourDetail->NotryAttach;
         File::delete($notry);
 
+        $pledgeAllegiance = public_path().$labourDetail->PledgeAllegianceAttach;
+        File::delete($pledgeAllegiance);
+
+        $taxReturns = public_path().$labourDetail->TaxReturnsAttach;
+        File::delete($taxReturns);
+
+        $lastQuarter = public_path().$labourDetail->LastQuarterlyReportAttach;
+        File::delete($lastQuarter);
+
+        $companyExtract = public_path().$labourDetail->CompanyExtractAttach;
+        File::delete($companyExtract);
+
+        $cvForm = public_path().$labourDetail->cvFormAtt;
+        File::delete($cvForm);
+
         $labourPhoto = public_path().$labourDetail->LabourPhotoAttach;
         File::delete($labourPhoto);
 
@@ -717,6 +821,14 @@ class HomeController extends Controller
 
         $resigned_letter = public_path().$labourDetail->CompanyResignAttach;
         File::delete($resigned_letter);
+
+        if ($labourDetail->other_attachment) {
+            foreach ($labourDetail->other_attachment as $other) {
+                $attachmentPath = public_path().$other->attachment;
+                File::delete($attachmentPath);
+            }
+            $labourDetail->other_attachment_drafts()->delete();
+        }
 
         DB::table('education')->where('labourDetail_id', '=', $id)->delete();
         DB::table('application_detail_labours')->where('id', '=', $id)->delete();
