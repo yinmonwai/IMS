@@ -28,11 +28,17 @@
             </div>
 
             <!-- Email Address -->
-            <div class="col-md-6">
+            <div class="col-md-3">
                 <label for="passportNo"><span class="en">Passport No</span><span
                         class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
                 <input type="text" class="form-control" placeholder="Passport No" id="passportNo" name="passportNo"
                     value="{{ $applicant->PassportNo }}" disabled>
+            </div>
+            <div class="col-md-3">
+                <label for="passportNo"><span class="en">Type of Visa</span><span
+                        class="mm">ဗီဇာအမျိုးအစား</span></label>
+                <input type="text" class="form-control" placeholder="Type of Visa" id="visa_type" name="visa_type"
+                    value="{{ $applicant->visa_type }}" disabled>
             </div>
         </div>
 
@@ -160,6 +166,24 @@
         </div>
 
         <div class="row mt-3">
+            <!-- Work Duration(Form) -->
+            <div class="col-md-6">
+                <label for="workYear"><span class="en">Work Year</span><span
+                        class="mm">နှစ်</span></label>
+                <input type="number" class="form-control" name="impYear" id="impYear"
+                    value="{{ $applicant->working_year }}" disabled>
+            </div>
+
+            <!-- Work Duration(To) -->
+            <div class="col-md-6">
+                <label for="workMonth"><span class="en">Work Month</span><span
+                        class="mm">လ</span></label>
+                <input type="number" class="form-control" name="impMonth" id="impMonth"
+                    value="{{ $applicant->working_month }}" disabled>
+            </div>
+        </div>
+
+        <div class="row mt-3">
             <!-- Employee Position -->
             <div class="col-md-4">
                 <label for="employeePositon"><span class="en">Labour Position</span><span
@@ -208,7 +232,7 @@
                 <textarea class="form-control" name="localAddress" required disabled>{{ $applicant->LocalAddress }}</textarea>
             </div>
             <div class="col-md-6">
-                <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="en"> Address in Local</span></label>
+                <label><span class="mm">ပြည်ပလိပ်စာ</span><span class="en"> Address in Local</span></label>
                 <br />
                 <textarea class="form-control" name="foreignAddress" required disabled>{{ $applicant->ForeignAddress }}</textarea>
             </div>
@@ -266,7 +290,7 @@
                 <div class="col-md-6">
                     <label><span class="mm">ခွင့်ပြုရက်စွဲ</span><span class="en"> Permit Date</span></label>
                     <br />
-                    <textarea class="form-control" name="foreignAddress" required disabled>{{ $applicant->PermitDate }}</textarea>
+                    <textarea class="form-control" name="foreignAddress" required disabled type="date">{{ $applicant->PermitDate }}</textarea>
                 </div>
             </div>
             <div class="row mt-3">
@@ -274,8 +298,20 @@
                 <div class="col-md-6">
                     <label for="previousSalary"><span class="en">Salary/Wage</span><span
                             class="mm">လစာ</span></label>
-                    <input type="text" class="form-control" name="previousSalary" id="previousSalary"
-                        value="{{ $applicant->salary }}" disabled>
+                    <div class="row">
+                        <div class="col-9">
+                            <input type="text" class="form-control" name="previousSalary" id="previousSalary"
+                                value="{{ $applicant->salary }}" disabled>
+                        </div>
+                        <div class="col-3">
+                            <span>
+                                <select class="form-control text-center" name="currency_id" disabled>
+                                    <option value="1" {{ $applicant->currency_id == '1' ? 'selected' : '' }}>$</option>
+                                    <option value="2" {{ $applicant->currency_id == '2' ? 'selected' : '' }}>MMK</option>
+                                </select>
+                            </span>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-md-6">
                     <!-- previousTerm -->
@@ -292,14 +328,14 @@
                             ခန့်အပ်စာ</span></label>
                 </div>
                 <div class="col-md-3">
-                    <a href="{{ asset('public/' . $applicant->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
+                    <a href="{{ asset( $applicant->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
                 </div>
                 <div class="col-md-3">
                     <label for=""><span class="en">Resign Letter</span><span
                             class="mm">နှုတ်ထွက်စာ</span></label>
                 </div>
                 <div class="col-md-3">
-                    <a href="{{ asset('public/' . $applicant->CompanyResignAttach) }}"
+                    <a href="{{ asset( $applicant->CompanyResignAttach) }}"
                         class="btn btn-sm btn-info">View</a>
                 </div>
             </div>
@@ -326,11 +362,32 @@
         @endphp
         @foreach ($applicant->education as $edu)
             <div class="row mt-3" id="dynamicForm">
-                <div class="col-md-12">
+                <div class="col-md-6">
                     <label for="courseName"><span class="en">Educational Background</span><span
                             class="mm">ပညာအရည်အချင်း</span></label>
                     <input type="text" class="form-control" name="eduBackground{{ $i }}"
-                        id="eduBackground" value="{{ $edu->EducationBackground }}" disabled>
+                        id="eduBackground" value="{{ $edu->education_background->edubackground }}" disabled>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="degreeName"><span class="en">Degree Name</span><span
+                            class="mm">ဘွဲ့အမည်</span></label>
+                    <input type="text" class="form-control" name="degreeName{{ $i }}"
+                        id="eduBackground" value="{{ $edu->degreeName }}" disabled>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="major"><span class="en">Major</span><span
+                            class="mm">အထူးပြုဘာသာရပ်</span></label>
+                    <input type="text" class="form-control" name="major{{ $i }}"
+                        id="eduBackground" value="{{ $edu->major }}" disabled>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="certificateNo"><span class="en">Certificate Number</span><span
+                            class="mm">ဆရာအတတ်သင်လက်မှတ်(ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
+                    <input type="text" class="form-control" name="certificateNo{{ $i }}"
+                        id="eduBackground" value="{{ $edu->certificateNo }}" disabled>
                 </div>
 
                 <div class="col-md-12 mt-3">
@@ -368,14 +425,14 @@
                         မိတ္တူ</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $applicant->PassportCopyAttach) }}" class="btn btn-sm btn-info">View</a>
+                <a href="{{ asset( $applicant->PassportCopyAttach) }}" class="btn btn-sm btn-info">View</a>
             </div>
             <div class="col-md-3">
                 <label for=""><span class="en">Degree or Certificate</span><span class="mm">ဘွဲ့
                         သို့မဟုတ် လက်မှတ်</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>
+                <a href="{{ asset( $applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>
             </div>
         </div>
         <hr>
@@ -385,17 +442,87 @@
                         class="mm">နိုတြီ (ဘွဲ့ သို့မဟုတ် လက်မှတ်)</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $applicant->NotryAttach) }} " class="btn btn-sm btn-info">View</a>
+                <a href="{{ asset( $applicant->NotryAttach) }} " class="btn btn-sm btn-info">View</a>
             </div>
             <div class="col-md-3">
                 <label for=""><span class="en">Labour's Photo</span><span
                         class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></label>
             </div>
             <div class="col-md-3">
-                <a href="{{ asset('public/' . $applicant->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
+                <a href="{{ asset( $applicant->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
             </div>
         </div>
         <hr>
+        <div class="row mt-5">
+            <div class="col-md-3">
+                <label for=""><span class="en">Employee Contract</span><span
+                        class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset( $applicant->CompanyAgreementAttach) }} " class="btn btn-sm btn-info">View</a>
+            </div>
+            <div class="col-md-3">
+                <label for=""><span class="en">Pledge of Allegiance</span><span
+                        class="mm">ကတိဝန်ခံချက်(အမည်မည်းစာရင်းနှင့်နိုင်ငံရေးကင်းရှင်းကြောင်း)</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset( $applicant->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
+            </div>
+        </div>
+        <hr>
+        <div class="row mt-5">
+            <div class="col-md-3">
+                <label for=""><span class="en">Tax returns (or) Audit reports (or) Proof of prior income tax payment </span><span
+                        class="mm">အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား </span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset( $applicant->TaxReturnsAttach) }} " class="btn btn-sm btn-info">View</a>
+            </div>
+            <div class="col-md-3">
+                <label for=""><span class="en">Last Quarterly Report</span><span
+                        class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset( $applicant->LastQuarterlyReportAttach) }}" class="btn btn-sm btn-info">View</a>
+            </div>
+        </div>
+        <hr>
+        <div class="row mt-5">
+            <div class="col-md-3">
+                <label for=""><span class="en">CV Form </span><span
+                        class="mm">ကိုယ်ရေးအချက်အလက်အကျဉ်း</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset( $applicant->cvFormAtt) }} " class="btn btn-sm btn-info">View</a>
+            </div>
+            <div class="col-md-3">
+                <label for=""><span class="en">Company Extract Attachment</span><span
+                        class="mm">ကုမ္ပဏီ ပူးတွဲပါဖိုင်</span></label>
+            </div>
+            <div class="col-md-3">
+                <a href="{{ asset( $applicant->CompanyExtractAttach) }}" class="btn btn-sm btn-info">View</a>
+            </div>
+        </div>
+        <hr>
+
+        @if ($applicant->other_attachment)
+        <div class="row  ">
+                @foreach ($applicant->other_attachment as $add)
+
+
+                        <div class="col-md-3 mt-4">
+                           {{ $add->title }}
+                        </div>
+
+                        <div class="col-md-3 mt-4">
+                            <a href="{{ asset( $add->attachment) }}" class="btn btn-sm btn-info">View</a>
+                        </div>
+
+
+                @endforeach
+            </div>
+            <hr>
+        @endif
 
 
         <div style="float:right;" class="my-5">

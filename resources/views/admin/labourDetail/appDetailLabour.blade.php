@@ -236,7 +236,7 @@
 
                     {{-- Check List | only show for assign and reapply state(case officer) --}}
                     {{-- <div class="{{($formId > 1) ? 'd-none':''}}"> --}}
-                    <div class="mt-3 {{ Auth::user()->id == $application_head->caseOfficer_id ? '' : 'd-none' }}"
+                    {{-- <div class="mt-3 {{ Auth::user()->id == $application_head->caseOfficer_id ? '' : 'd-none' }}"
                         style="margin-top: 5px;">
                         @foreach ($checklists as $cl)
                             <input type="checkbox" id="check{{ $cl->id }}" name="checkList{{ $cl->id }}"
@@ -246,7 +246,7 @@
                             </label>
                             <br>
                         @endforeach
-                    </div>
+                    </div> --}}
                     {{-- </div> --}}
 
                     {{-- Selected Check List --}}
@@ -947,7 +947,8 @@
                         <p style="margin-left:20px;">(ဃ) လုပ်ငန်းတည်နေရာ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->profile->LocalAddress }}</p>
+                        {{-- <p> {{ $application_head->profile->OfficeAddress }}</p> --}}
+                        <p> {{ $application_head->profile->LocalAddress }}
                     </div>
 
                     <div class="col-md-3">
@@ -955,7 +956,8 @@
                     </div>
                     <div class="col-md-9">
                         <!-- changed -->
-                        <p> {{ $application_head->profile->business_activity ? $application_head->profile->business_activity->nameMM : '' }}
+                        {{-- <p> {{ $application_head->profile->business_activity ? $application_head->profile->business_activity->nameMM : '' }} --}}
+                            <p>{{ $application_head->profile->businessActivity->nameMM }}</p>
                         </p>
                     </div>
                 </div>

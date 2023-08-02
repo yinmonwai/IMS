@@ -202,6 +202,12 @@
                         <a href="{{ URL::to($application_head->increase_attachment->IncreasePermitPath) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
+                    <div
+                        class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IncreasePermitPath == null) d-none @endif">
+                        <p><span class="">Issued capital Attachment</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
+                        <a href="{{ URL::to($application_head->increase_attachment->IssuedCapitalPath) }}"
+                            class="btn btn-outline-green">View</a>
+                    </div>
                     @if ($application_head->attachments)
                         @foreach ($application_head->attachments as $result)
                             <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
