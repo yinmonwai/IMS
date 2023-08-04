@@ -2,158 +2,159 @@
 
 namespace App\Http\Controllers;
 
-use App\Exports\AdminForeignLabourExport;
-use App\Models\ActualProduct;
-use App\Models\ActualService;
+use DateTime;
+use Carbon\Carbon;
+use App\Models\User;
 use App\Models\Admin;
-use App\Models\AffiliateInvestCompany;
-use App\Models\AmendAttachment;
-use App\Models\AmendBalanceAmt;
-use App\Models\AppDetailAmendContract;
-use App\Models\AppDetailAnnualRawBalance;
-use App\Models\AppDetailAnnualRawProduct;
-use App\Models\AppDetailChangeBusinessSystem;
-use App\Models\AppDetailChangeLocationofInv;
-use App\Models\AppDetailCommercialDate;
-use App\Models\AppDetailIncreaseInvPeriod;
-use App\Models\AppDetailItemInvoiceHistory;
-use App\Models\AppDetailLandLeaseContract;
-use App\Models\AppDetailProductAmend;
-use App\Models\AppDetailProductAmendIncreaseRaw;
-use App\Models\AppDetailRawAmend;
-use App\Models\AppDetailRawAmendHistory;
-use App\Models\AppDetailReinvestmentAmount;
-use App\Models\AppDetailStopEnterprise;
-use App\Models\AppDetailTypeofBusinessAmend;
-use App\Models\ApplicationDetailAnnualRawForm6;
-use App\Models\ApplicationDetailDrawbackTI;
-use App\Models\ApplicationDetailInitialRaw;
-use App\Models\ApplicationDetailInvoiceAmend;
-use App\Models\ApplicationDetailLabour;
-use App\Models\ApplicationDetailLabourIncrease;
-use App\Models\ApplicationDetailMachine;
-use App\Models\ApplicationDetailMachineAmend;
-use App\Models\ApplicationDetailRaw;
-use App\Models\ApplicationDetailReturnAndRepair;
-use App\Models\ApplicationHead;
-use App\Models\ApplicationType;
-use App\Models\ApplyItemData;
-use App\Models\AppointedLabourOpening;
-use App\Models\ApprovedProposalItemHistory;
-use App\Models\ApprovedProposalMachine;
-use App\Models\ApprovedProposalRaw;
-use App\Models\AppTypeChecklist;
-use App\Models\AskQuestion;
-use App\Models\Attachment;
-use App\Models\BudgetInformation;
-use App\Models\BuildingInformation;
-use App\Models\BusinessActivity;
-use App\Models\BusinessZone;
-use App\Models\CapitalTransferInformation;
-use App\Models\ChangeBuildingofLocation;
-use App\Models\ChangeBusinessSystemHistory;
-use App\Models\ChangeLocationofInvAmendHistory;
-use App\Models\CompanyAmendment;
-use App\Models\CompanyAmendmentHistory;
-use App\Models\CompanyStatus;
-use App\Models\CompanyType;
-use App\Models\ConstructionPeriodExtend;
-use App\Models\ConstructionPeriodExtendHistory;
-use App\Models\ConstructionPeriodInformation;
-use App\Models\ConstructionPeriodRenew;
-use App\Models\ConstructionPeriodRenewHistory;
-use App\Models\Country;
-use App\Models\Currency;
-use App\Models\DirectorProfile;
-use App\Models\District;
-use App\Models\DrawbackTIExport;
-use App\Models\ExportCountry;
-use App\Models\ForeignCapitalBroughtExtend;
-use App\Models\ForeignCapitalBroughtExtendHistory;
-use App\Models\ForeignCapitalBroughtInfo;
-use App\Models\ForeignCurrencyTransfer;
-use App\Models\FormOfInvestment;
-use App\Models\FundRepatriationInformation;
-use App\Models\IncreaseInvPeriodAmendHistory;
-use App\Models\InvestmentCapitalChange;
-use App\Models\InvestmentCapitalChangeHistory;
-use App\Models\InvestmentFormAmendment;
-use App\Models\InvestmentFormAmendmentHistory;
-use App\Models\InvestmentPlanChange;
-use App\Models\InvestmentPlanChangeHistory;
-use App\Models\InvestorAmendment;
-use App\Models\InvestorAmendmentHistory;
-use App\Models\Invoice;
-use App\Models\InvoiceAmendHistory;
-use App\Models\ItemAttach;
-use App\Models\LabourIncreaseOpening;
-use App\Models\LandLeaseContractHistory;
-use App\Models\LandType;
-use App\Models\LoanApproval;
-use App\Models\LoanApprovalHistory;
-use App\Models\LoanInformation;
-use App\Models\MachineAmendHistory;
-use App\Models\MachineType;
-use App\Models\MicApproveLetter;
-use App\Models\MICInformation;
-use App\Models\Nationality;
-use App\Models\NotesheetHistory;
-use App\Models\OtherInvestmentPlanChange;
-use App\Models\OtherInvestmentPlanChangeHistory;
-use App\Models\OtherProposalCapital;
-use App\Models\OwnerType;
-use App\Models\ParentCompanyAmendment;
-use App\Models\ParentCompanyAmendmentHistory;
-use App\Models\PermitEndorsementType;
-use App\Models\PermitLand;
-use App\Models\PermitLandNew;
-use App\Models\PermitLandOld;
-use App\Models\Position;
-use App\Models\ProductAmendHistory;
-use App\Models\ProductSaleRatioHistory;
-use App\Models\Profile;
-use App\Models\ProfileAttachDescription;
-use App\Models\ProfileRemark;
-use App\Models\ProfileRemarkHistory;
-use App\Models\ProfitTransfer;
-use App\Models\ProposalAmount;
-use App\Models\ProposalCapital;
-use App\Models\ProposalEmployee;
-use App\Models\ProposalInvPeriod;
-use App\Models\ProposalLand;
-use App\Models\ProposalLandArea;
-use App\Models\ProposalLandLease;
-use App\Models\ProposalMachineEditHistory;
-use App\Models\ProposalRawEditHistory;
-use App\Models\QuarterlyPeriodReport;
 use App\Models\Region;
 use App\Models\Remark;
-use App\Models\RemarkAttachment;
-use App\Models\ReplyLetterReceiver;
-use App\Models\SaleRatioAmendment;
-use App\Models\SaleRatioAmendmentHistory;
+use App\Models\Country;
+use App\Models\Invoice;
+use App\Models\Profile;
 use App\Models\Section;
-use App\Models\SelectedChecklist;
-use App\Models\SendBackHistory;
-use App\Models\Shareholder;
-use App\Models\ShareTransfer;
-use App\Models\ShareTransferHistory;
-use App\Models\SpecificProduct;
-use App\Models\SpecificProductHistory;
-use App\Models\StayExtension;
+use App\Models\Currency;
+use App\Models\District;
+use App\Models\LandType;
+use App\Models\Position;
 use App\Models\Township;
-use App\Models\TypeofBusinessAmendHistory;
-use App\Models\YearlyProduct;
-use Carbon\Carbon;
-use DateTime;
+use App\Models\OwnerType;
+use App\Models\Attachment;
+use App\Models\ItemAttach;
+use App\Models\PermitLand;
+use App\Models\AskQuestion;
+use App\Models\CompanyType;
+use App\Models\MachineType;
+use App\Models\Nationality;
+use App\Models\Shareholder;
+use Illuminate\Support\Str;
+use App\Models\BusinessZone;
+use App\Models\LoanApproval;
+use App\Models\ProposalLand;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\ActualProduct;
+use App\Models\ActualService;
+use App\Models\ApplyItemData;
+use App\Models\CompanyStatus;
+use App\Models\ExportCountry;
+use App\Models\PermitLandNew;
+use App\Models\PermitLandOld;
+use App\Models\ProfileRemark;
+use App\Models\ShareTransfer;
+use App\Models\StayExtension;
+use App\Models\YearlyProduct;
+use App\Models\MICInformation;
+use App\Models\ProfitTransfer;
+use App\Models\ProposalAmount;
+use App\Models\AmendAttachment;
+use App\Models\AmendBalanceAmt;
+use App\Models\ApplicationHead;
+use App\Models\ApplicationType;
+use App\Models\DirectorProfile;
+use App\Models\LoanInformation;
+use App\Models\ProposalCapital;
+use App\Models\SendBackHistory;
+use App\Models\SpecificProduct;
+use App\Models\AppTypeChecklist;
+use App\Models\BusinessActivity;
+use App\Models\CompanyAmendment;
+use App\Models\DrawbackTIExport;
+use App\Models\FormOfInvestment;
+use App\Models\MicApproveLetter;
+use App\Models\NotesheetHistory;
+use App\Models\ProposalEmployee;
+use App\Models\ProposalLandArea;
+use App\Models\RemarkAttachment;
+use App\Models\AppDetailRawAmend;
+use App\Models\BudgetInformation;
+use App\Models\InvestorAmendment;
+use App\Models\ProposalInvPeriod;
+use App\Models\ProposalLandLease;
+use App\Models\SelectedChecklist;
+use App\Models\SaleRatioAmendment;
 use Illuminate\Support\Facades\DB;
+use App\Models\ApprovedProposalRaw;
+use App\Models\BuildingInformation;
+use App\Models\InvoiceAmendHistory;
+use App\Models\LoanApprovalHistory;
+use App\Models\MachineAmendHistory;
+use App\Models\ProductAmendHistory;
+use App\Models\ReplyLetterReceiver;
+use App\Models\ApplicationDetailRaw;
+use App\Models\InvestmentPlanChange;
+use App\Models\OtherProposalCapital;
+use App\Models\ProfileRemarkHistory;
+use App\Models\ShareTransferHistory;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\View;
-use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Models\AppDetailProductAmend;
+use App\Models\LabourIncreaseOpening;
+use App\Models\PermitEndorsementType;
+use App\Models\QuarterlyPeriodReport;
+use App\Models\AffiliateInvestCompany;
+use App\Models\AppDetailAmendContract;
+use App\Models\AppointedLabourOpening;
+use App\Models\ParentCompanyAmendment;
+use App\Models\ProposalRawEditHistory;
+use App\Models\SpecificProductHistory;
+use App\Models\AppDetailCommercialDate;
+use App\Models\AppDetailStopEnterprise;
+use App\Models\ApplicationDetailLabour;
+use App\Models\ApprovedProposalMachine;
+use App\Models\CompanyAmendmentHistory;
+use App\Models\ConstructionPeriodRenew;
+use App\Models\ForeignCurrencyTransfer;
+use App\Models\InvestmentCapitalChange;
+use App\Models\InvestmentFormAmendment;
+use App\Models\ProductSaleRatioHistory;
+use App\Models\AppDetailRawAmendHistory;
+use App\Models\ApplicationDetailMachine;
+use App\Models\ChangeBuildingofLocation;
+use App\Models\ConstructionPeriodExtend;
+use App\Models\InvestorAmendmentHistory;
+use App\Models\LandLeaseContractHistory;
+use App\Models\ProfileAttachDescription;
 use RealRashid\SweetAlert\Facades\Alert;
+use App\Exports\AdminForeignLabourExport;
+use App\Models\AppDetailAnnualRawBalance;
+use App\Models\AppDetailAnnualRawProduct;
+use App\Models\ForeignCapitalBroughtInfo;
+use App\Models\OtherInvestmentPlanChange;
+use App\Models\SaleRatioAmendmentHistory;
+use App\Models\AppDetailIncreaseInvPeriod;
+use App\Models\AppDetailLandLeaseContract;
+use App\Models\CapitalTransferInformation;
+use App\Models\ProposalMachineEditHistory;
+use App\Models\TypeofBusinessAmendHistory;
+use App\Models\AppDetailItemInvoiceHistory;
+use App\Models\AppDetailReinvestmentAmount;
+use App\Models\ApplicationDetailDrawbackTI;
+use App\Models\ApplicationDetailInitialRaw;
+use App\Models\ApprovedProposalItemHistory;
+use App\Models\ChangeBusinessSystemHistory;
+use App\Models\ForeignCapitalBroughtExtend;
+use App\Models\FundRepatriationInformation;
+use App\Models\InvestmentPlanChangeHistory;
+use App\Models\AppDetailChangeLocationofInv;
+use App\Models\AppDetailTypeofBusinessAmend;
+use App\Models\AppDetailChangeBusinessSystem;
+use App\Models\ApplicationDetailInvoiceAmend;
+use App\Models\ApplicationDetailMachineAmend;
+use App\Models\ConstructionPeriodInformation;
+use App\Models\IncreaseInvPeriodAmendHistory;
+use App\Models\ParentCompanyAmendmentHistory;
+use App\Models\ConstructionPeriodRenewHistory;
+use App\Models\InvestmentCapitalChangeHistory;
+use App\Models\InvestmentFormAmendmentHistory;
+use App\Models\ApplicationDetailAnnualRawForm6;
+use App\Models\ApplicationDetailLabourIncrease;
+use App\Models\ChangeLocationofInvAmendHistory;
+use App\Models\ConstructionPeriodExtendHistory;
+use App\Models\AppDetailProductAmendIncreaseRaw;
+use App\Models\ApplicationDetailReturnAndRepair;
+use App\Models\OtherInvestmentPlanChangeHistory;
+use App\Models\ForeignCapitalBroughtExtendHistory;
 
 class AdminController extends Controller
 {
@@ -720,12 +721,61 @@ class AdminController extends Controller
             'countries' => $countries,
         ]);
 
-        return view('admin.companyProfile', compact('profile', 'companyType', 'companyStatus', 'formOfInvest', 'permitType', 'currencies', 'nationality', 'countries', 'businessType', 'reinvest', 'transfer', 'transfers', 'investPeriod', 'constPeriod', 'directors', 'affiliate', 'capitalTransfer', 'capitalTransfer', 'exportCountry', 'shareHolders', 'foreignEmp', 'localEmp', 'foreignIncrease',
-            'localIncrease', 'proposalLands', 'ownerTypes', 'region', 'district', 'township', 'reinvests', 'machineTaxExempts',
-            'machineTax', 'localMachines', 'foreignRaws', 'localRaws', 'products', 'appointedEmployee',
-            'more_attaches', 'machine_types',
-            'yearlyProducts', 'product_foreign', 'product_local', 'actual_products', 'service_foreign', 'service_local', 'actual_services', 'product_countries', 'service_countries',
-            'lands', 'landRents', 'landAreas', 'landTypes', 'zones'));
+        return view('admin.companyProfile', compact(
+            'profile',
+            'companyType',
+            'companyStatus',
+            'formOfInvest',
+            'permitType',
+            'currencies',
+            'nationality',
+            'countries',
+            'businessType',
+            'reinvest',
+            'transfer',
+            'transfers',
+            'investPeriod',
+            'constPeriod',
+            'directors',
+            'affiliate',
+            'capitalTransfer',
+            'capitalTransfer',
+            'exportCountry',
+            'shareHolders',
+            'foreignEmp',
+            'localEmp',
+            'foreignIncrease',
+            'localIncrease',
+            'proposalLands',
+            'ownerTypes',
+            'region',
+            'district',
+            'township',
+            'reinvests',
+            'machineTaxExempts',
+            'machineTax',
+            'localMachines',
+            'foreignRaws',
+            'localRaws',
+            'products',
+            'appointedEmployee',
+            'more_attaches',
+            'machine_types',
+            'yearlyProducts',
+            'product_foreign',
+            'product_local',
+            'actual_products',
+            'service_foreign',
+            'service_local',
+            'actual_services',
+            'product_countries',
+            'service_countries',
+            'lands',
+            'landRents',
+            'landAreas',
+            'landTypes',
+            'zones'
+        ));
     }
 
     public function profileRemarkStore(Request $request)
@@ -784,6 +834,64 @@ class AdminController extends Controller
         $letter_head = '';
 
         $application_head = ApplicationHead::find($id);
+
+        // max construction period
+        $maxConstructionDate = $application_head->profile->construction_period->max('construction_date_to');
+        $constructionDateTime = DateTime::createFromFormat('Y-m-d', $maxConstructionDate);
+        $formattedConstructionDate = $constructionDateTime->format('d-m-Y');
+
+        // sum construction period
+        $totalConstructionPeriod = $application_head->profile->construction_period->toArray();
+        $totalYears = 0;
+        $totalMonths = 0;
+        $totalDays = 0;
+
+        foreach ($totalConstructionPeriod as $item) {
+            $totalYears += $item['ConstructionYear'] ?? 0;
+            $totalMonths += $item['ConstructionMonth'] ?? 0;
+            $totalDays += $item['ConstructionDay'] ?? 0;
+        }
+        // Convert excess months to years and excess days to months
+        $totalMonths += floor($totalDays / 30);
+        $totalDays = $totalDays % 30;
+
+        // Convert excess years to months
+        $totalMonths += $totalYears * 12;
+        $totalYears = 0;
+
+        // Calculate the final result in years, months, and days
+        $finalYears = floor($totalMonths / 12);
+        $finalMonths = $totalMonths % 12;
+
+        // max investment period
+        $investmentPeriod = $application_head->profile->proposal_inv_period->toArray();
+        $maxInvestmentDate = $application_head->profile->proposal_inv_period->max('InvestmentEndDate');
+        $chgInvestmentDateTime = DateTime::createFromFormat('Y-m-d', $maxInvestmentDate);
+        $formattedInvestmentDate = $chgInvestmentDateTime->format('d-m-Y');
+
+        // sum investment period
+        $invYears = 0;
+        $invMonths = 0;
+        $invDays = 0;
+
+        foreach ($investmentPeriod as $item) {
+            $invYears += $item['InvYear'] ?? 0;
+            $invMonths += $item['InvMonth'] ?? 0;
+            $invDays += $item['InvDay'] ?? 0;
+        }
+        // Convert excess months to years and excess days to months
+        $invMonths += floor($invDays / 30);
+        $invDays = $invDays % 30;
+
+        // Convert excess years to months
+        $invMonths += $invYears * 12;
+        $invYears = 0;
+
+        // Calculate the final result in years, months, and days
+        $finalInvYears = floor($invMonths / 12);
+        $finalInvMonths = $invMonths % 12;
+
+        $labourDetail = ApplicationDetailLabour::where('applicationHead_id', $id)->first();
 
         $stay_extensions = StayExtension::all();
 
@@ -863,9 +971,17 @@ class AdminController extends Controller
             ->join('positions', 'appLabour.position_id', '=', 'positions.id')
             ->join('nationalities', 'appLabour.nationality_id', '=', 'nationalities.id')
             ->join('stay_extensions', 'stay_extensions.id', '=', 'appHead.stayExtension_id')
-            ->select('appLabour.LabourName as LabourName', 'appLabour.id as id', 'positions.PositionName as PositionName', 'nationalities.NationalityName as NationalityName',
-                'appHead.ApprovedLetterNo as ApproveLetterNo', 'appHead.ApprovedDate as ApproveDate',
-                'appLabour.StartWorkingDate as StartWorkingDate', 'appLabour.EndWorkingDate as EndWorkingDate', 'stay_extensions.StayExtensionMM as StayExtensionMM')
+            ->select(
+                'appLabour.LabourName as LabourName',
+                'appLabour.id as id',
+                'positions.PositionName as PositionName',
+                'nationalities.NationalityName as NationalityName',
+                'appHead.ApprovedLetterNo as ApproveLetterNo',
+                'appHead.ApprovedDate as ApproveDate',
+                'appLabour.StartWorkingDate as StartWorkingDate',
+                'appLabour.EndWorkingDate as EndWorkingDate',
+                'stay_extensions.StayExtensionMM as StayExtensionMM'
+            )
             ->where('appHead.profile_id', $application_head->profile_id)
             ->where('appHead.status_id', 9)
             ->where('appLabour.ResignStatus', 'no')
@@ -879,7 +995,7 @@ class AdminController extends Controller
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
-        return view('admin.labourDetail.appDetailLabour', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'proposalForeign', 'proposalLocal', 'labourIncreaseForeign', 'labourIncreaseLocal', 'finishLabour', 'stay_extensions', 'totalForeign', 'totalLocal', 'permitList', 'totalForeignInc', 'totalLocalInc', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'micInfo'));
+        return view('admin.labourDetail.appDetailLabour', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'proposalForeign', 'proposalLocal', 'labourIncreaseForeign', 'labourIncreaseLocal', 'finishLabour', 'stay_extensions', 'totalForeign', 'totalLocal', 'permitList', 'totalForeignInc', 'totalLocalInc', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'micInfo', 'labourDetail', 'formattedConstructionDate', 'totalDays', 'finalMonths', 'finalYears', 'finalInvMonths', 'finalInvYears', 'invDays', 'formattedInvestmentDate'));
     }
 
     // detail attach
@@ -966,9 +1082,16 @@ class AdminController extends Controller
             ->join('positions', 'app.position_id', '=', 'positions.id')
             ->join('nationalities', 'app.nationality_id', '=', 'nationalities.id')
             ->join('stay_extensions', 'stay_extensions.id', '=', 'app.stayExtension_id')
-            ->select('app.LabourName as LabourName', 'positions.PositionName as PositionName', 'nationalities.NationalityName as NationalityName',
-                'app.ApproveLetterNo as ApproveLetterNo', 'app.ApproveDate as ApproveDate',
-                'app.StartWorkingDate as StartWorkingDate', 'app.EndWorkingDate as EndWorkingDate', 'stay_extensions.StayExtensionMM as StayExtensionMM')
+            ->select(
+                'app.LabourName as LabourName',
+                'positions.PositionName as PositionName',
+                'nationalities.NationalityName as NationalityName',
+                'app.ApproveLetterNo as ApproveLetterNo',
+                'app.ApproveDate as ApproveDate',
+                'app.StartWorkingDate as StartWorkingDate',
+                'app.EndWorkingDate as EndWorkingDate',
+                'stay_extensions.StayExtensionMM as StayExtensionMM'
+            )
             ->where('app.profile_id', $application_head->profile_id)
             ->where('app.ResignStatus', 'no')
             ->where('app.finish', 'yes')
@@ -979,9 +1102,17 @@ class AdminController extends Controller
             ->join('positions', 'appLabour.position_id', '=', 'positions.id')
             ->join('nationalities', 'appLabour.nationality_id', '=', 'nationalities.id')
             ->join('stay_extensions', 'stay_extensions.id', '=', 'appHead.stayExtension_id')
-            ->select('appLabour.LabourName as LabourName', 'appLabour.id as id', 'positions.PositionName as PositionName', 'nationalities.NationalityName as NationalityName',
-                'appHead.ApprovedLetterNo as ApproveLetterNo', 'appHead.ApprovedDate as ApproveDate',
-                'appLabour.StartWorkingDate as StartWorkingDate', 'appLabour.EndWorkingDate as EndWorkingDate', 'stay_extensions.StayExtensionMM as StayExtensionMM')
+            ->select(
+                'appLabour.LabourName as LabourName',
+                'appLabour.id as id',
+                'positions.PositionName as PositionName',
+                'nationalities.NationalityName as NationalityName',
+                'appHead.ApprovedLetterNo as ApproveLetterNo',
+                'appHead.ApprovedDate as ApproveDate',
+                'appLabour.StartWorkingDate as StartWorkingDate',
+                'appLabour.EndWorkingDate as EndWorkingDate',
+                'stay_extensions.StayExtensionMM as StayExtensionMM'
+            )
             ->where('appHead.profile_id', $application_head->profile_id)
             ->where('appHead.status_id', 9)
             ->where('appLabour.ResignStatus', 'no')
@@ -1539,7 +1670,7 @@ class AdminController extends Controller
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
-        return view('admin.itemDetail.appDetailInitialRawForm6', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'raws', 'attaches', 'invoices', 'micInfo', 'receiver', 'notesheet', 'adminPerson','countries'));
+        return view('admin.itemDetail.appDetailInitialRawForm6', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'raws', 'attaches', 'invoices', 'micInfo', 'receiver', 'notesheet', 'adminPerson', 'countries'));
     }
 
     // invoice amend
@@ -3338,7 +3469,7 @@ class AdminController extends Controller
         // apply labour
         if ($app_head->applicationType_id == 1) {
             foreach ($app_head->application_detail_labours as $key => $ad) {
-                if ($request->has('applicant'.$ad->id)) {
+                if ($request->has('applicant' . $ad->id)) {
                     $ad->update(['status_id' => 0]);
                 }
             }
@@ -3347,7 +3478,7 @@ class AdminController extends Controller
         elseif ($app_head->applicationType_id == 3 || $app_head->applicationType_id == 50 || $app_head->applicationType_id == 5 || $app_head->applicationType_id == 9 || $app_head->applicationType_id == 4 || $app_head->applicationType_id == 49 || $app_head->applicationType_id == 6 || $app_head->applicationType_id == 10 || $app_head->applicationType_id == 15 || $app_head->applicationType_id == 16 || $app_head->applicationType_id == 12 || $app_head->applicationType_id == 13 || $app_head->applicationType_id == 11 || $app_head->applicationType_id == 23 || $app_head->applicationType_id == 27 || $app_head->applicationType_id == 25) {
             $attaches = ItemAttach::where('applicationHead_id', $id)->get();
             foreach ($attaches as $attach) {
-                if ($request->has('attach'.$attach->id)) {
+                if ($request->has('attach' . $attach->id)) {
                     $attach->update([
                         'status_id' => 0,
                     ]);
@@ -3355,7 +3486,7 @@ class AdminController extends Controller
             }
             $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
             foreach ($micLetters as $val) {
-                if ($request->has('letter'.$val->id)) {
+                if ($request->has('letter' . $val->id)) {
                     $val->update([
                         'status_id' => 0,
                     ]);
@@ -3363,7 +3494,7 @@ class AdminController extends Controller
             }
             $invoices = Invoice::where('applicationHead_id', $id)->get();
             foreach ($invoices as $val) {
-                if ($request->has('invoice'.$val->id)) {
+                if ($request->has('invoice' . $val->id)) {
                     $val->update([
                         'status_id' => 0,
                     ]);
@@ -3377,19 +3508,19 @@ class AdminController extends Controller
             $micLetters = MicApproveLetter::where('applicationHead_id', $id)->get();
 
             foreach ($attaches as $attach) {
-                if ($request->has('attach'.$attach->id)) {
+                if ($request->has('attach' . $attach->id)) {
                     $attach->update(['status_id' => 0]);
                 }
             }
             foreach ($micLetters as $val) {
-                if ($request->has('letter'.$val->id)) {
+                if ($request->has('letter' . $val->id)) {
                     $val->update(['status_id' => 0]);
                 }
             }
             if ($app_head->applicationType_id == 24) {
                 $amends = ApplicationDetailInvoiceAmend::where('applicationHead_id', $id)->get();
                 foreach ($amends as $val) {
-                    if ($request->has('amend'.$val->id)) {
+                    if ($request->has('amend' . $val->id)) {
                         $val->update(['status_id' => 0]);
                     }
                 }
@@ -3401,7 +3532,7 @@ class AdminController extends Controller
             $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
             foreach ($attaches as $attach) {
                 // update status 0 in item_attaches
-                if ($request->has('attach'.$attach->id)) {
+                if ($request->has('attach' . $attach->id)) {
                     $attach->update([
                         'status_id' => 0,
                     ]);
@@ -3419,7 +3550,7 @@ class AdminController extends Controller
         elseif ($app_head->applicationType_id == 8) {
             $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
             foreach ($attaches as $attach) {
-                if ($request->has('attach'.$attach->id)) {
+                if ($request->has('attach' . $attach->id)) {
                     $attach->update([
                         'status_id' => 0,
                     ]);
@@ -3858,8 +3989,22 @@ class AdminController extends Controller
 
         $micInfo = MICInformation::first();
 
-        return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'companyAmend', 'profile', 'companyAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo', 'question'));
+        return view('admin.amendment.permitAmendment', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'companyAmend',
+            'profile',
+            'companyAmendHistory',
+            'attaches',
+            'notesheet',
+            'adminPerson',
+            'micInfo',
+            'question'
+        ));
     }
 
     //Parent Company Amend
@@ -3905,8 +4050,23 @@ class AdminController extends Controller
             })->get();
         $micInfo = MICInformation::first();
 
-        return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'parentComAmend', 'profile', 'parentComAmendHistory', 'attaches', 'notesheet', 'adminPerson', 'micInfo', 'question','country'));
+        return view('admin.amendment.permitAmendment', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'parentComAmend',
+            'profile',
+            'parentComAmendHistory',
+            'attaches',
+            'notesheet',
+            'adminPerson',
+            'micInfo',
+            'question',
+            'country'
+        ));
     }
 
     //form of investment amend
@@ -3950,8 +4110,22 @@ class AdminController extends Controller
 
         $investorAmendHistory = InvestorAmendmentHistory::where('applicationHead_id', $application_head->id)->first();
 
-        return view('admin.amendment.permitAmendment', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'profile', 'investForm', 'investFormHistory', 'attaches', 'micInfo', 'notesheet', 'adminPerson','investorAmendHistory'));
+        return view('admin.amendment.permitAmendment', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'profile',
+            'investForm',
+            'investFormHistory',
+            'attaches',
+            'micInfo',
+            'notesheet',
+            'adminPerson',
+            'investorAmendHistory'
+        ));
     }
 
      //Parent Company Amend
@@ -3993,9 +4167,22 @@ class AdminController extends Controller
                      ->orwhereNull('s.section_id');
              })->get();
 
-         return view('admin.amendment.saleRatioAmendment', compact('application_head', 'admins', 'formId', 'checklists',
-             'selectedLists', 'letter_head', 'saleRatioAmend', 'profile', 'saleRatioHistory', 'receiver', 'adminPerson', 'micInfo', 'notesheet'));
-     }
+        return view('admin.amendment.saleRatioAmendment', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'saleRatioAmend',
+            'profile',
+            'saleRatioHistory',
+            'receiver',
+            'adminPerson',
+            'micInfo',
+            'notesheet'
+        ));
+    }
 
     //construction period extend
     public function constructionPeriodExtend($id, $formId)
@@ -4039,8 +4226,22 @@ class AdminController extends Controller
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
         $micInfo = MICInformation::first();
 
-        return view('admin.inspectionDetail.appDetailConstructionExtend', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'constructionPeriod', 'profile', 'attaches', 'constructionPeriodAdmin', 'dateFrom', 'dateTo', 'history', 'micInfo'));
+        return view('admin.inspectionDetail.appDetailConstructionExtend', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'constructionPeriod',
+            'profile',
+            'attaches',
+            'constructionPeriodAdmin',
+            'dateFrom',
+            'dateTo',
+            'history',
+            'micInfo'
+        ));
     }
 
     public function constructionPeriodStore(Request $request)
@@ -4236,8 +4437,25 @@ class AdminController extends Controller
                     ->orwhereNull('s.section_id');
             })->get();
 
-        return view('admin.amendment.appDetailForeginCapitalExtend', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'foreignCapital', 'profile', 'attaches', 'foreignCapitalHistory', 'year', 'date', 'permit', 'additionalAtt', 'micInfo', 'notesheet', 'adminPerson'));
+        return view('admin.amendment.appDetailForeginCapitalExtend', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'foreignCapital',
+            'profile',
+            'attaches',
+            'foreignCapitalHistory',
+            'year',
+            'date',
+            'permit',
+            'additionalAtt',
+            'micInfo',
+            'notesheet',
+            'adminPerson'
+        ));
     }
 
     public function appDetailInvestmentCapitalChange($id, $formId)
@@ -4269,8 +4487,21 @@ class AdminController extends Controller
         $otherCapitalHistory = OtherInvestmentPlanChangeHistory::where('applicationHead_id', $id)->get();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
 
-        return view('admin.amendment.appDetailInvestmentCapitalChange', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'investmentCapital', 'profile', 'attaches', 'investmentCapitalHistory', 'otherCapital', 'otherCapitalHistory', 'micInfo'));
+        return view('admin.amendment.appDetailInvestmentCapitalChange', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'investmentCapital',
+            'profile',
+            'attaches',
+            'investmentCapitalHistory',
+            'otherCapital',
+            'otherCapitalHistory',
+            'micInfo'
+        ));
     }
 
     public function appDetailConstructionPeriodRenew($id, $formId)
@@ -4300,8 +4531,19 @@ class AdminController extends Controller
         $constructionPeriodHistory = ConstructionPeriodRenewHistory::where('applicationHead_id', $id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
 
-        return view('admin.inspectionDetail.appDetailConstructionPeriodRenew', compact('application_head', 'admins', 'formId', 'checklists',
-            'selectedLists', 'letter_head', 'constructionPeriodHistory', 'profile', 'attaches', 'constructionPeriod', 'micInfo'));
+        return view('admin.inspectionDetail.appDetailConstructionPeriodRenew', compact(
+            'application_head',
+            'admins',
+            'formId',
+            'checklists',
+            'selectedLists',
+            'letter_head',
+            'constructionPeriodHistory',
+            'profile',
+            'attaches',
+            'constructionPeriod',
+            'micInfo'
+        ));
     }
 
     // company name amend note sheet print
@@ -4455,8 +4697,31 @@ class AdminController extends Controller
             $detailLabourIncreaseForeign = ApplicationHead::IndividualLabour($id, 1);
             $detailLabourIncreaseLocal = ApplicationHead::IndividualLabour($id, 2);
 
-            return view('admin.printNoteSheet', compact('application_head', 'comment', 'profile', 'date', 'constructionPeriod', 'constructionStartDate', 'constructionEndDate', 'notesheet', 'totalLocalInc',
-                'totalForeignInc', 'totalForeign', 'totalLocal', 'localIncreaseNow', 'foreignIncreaseNow', 'proposalForeign', 'proposalLocal', 'permitList', 'finishLabour', 'detailLabourIncreaseForeign', 'detailLabourIncreaseLocal', 'invPeriod', 'invPeriodDateFrom', 'invPeriodDateTo'));
+            return view('admin.printNoteSheet', compact(
+                'application_head',
+                'comment',
+                'profile',
+                'date',
+                'constructionPeriod',
+                'constructionStartDate',
+                'constructionEndDate',
+                'notesheet',
+                'totalLocalInc',
+                'totalForeignInc',
+                'totalForeign',
+                'totalLocal',
+                'localIncreaseNow',
+                'foreignIncreaseNow',
+                'proposalForeign',
+                'proposalLocal',
+                'permitList',
+                'finishLabour',
+                'detailLabourIncreaseForeign',
+                'detailLabourIncreaseLocal',
+                'invPeriod',
+                'invPeriodDateFrom',
+                'invPeriodDateTo'
+            ));
         }
         // foreign capital brought
         elseif ($application_head->applicationType_id == 34) {
