@@ -151,14 +151,14 @@
                     <td style="width: 500px;padding-left:30px;">တယ်လီဖုန်း&nbsp;-{{ $micInfo->phone }}</td>
                     <!-- <p style="margin-right:50px;">စာအမှတ်၊ <span id="ApproveLetterNo"></span></p> -->
 
-                    <td style="width: 500px;padding-left:90px">စာအမှတ်၊ <span id="ApproveLetterNo"
+                    <td style="width: 500px;padding-left:150px">စာအမှတ်၊ <span id="ApproveLetterNo"
                             style="padding-right:40px;"></span></td>
                 </tr>
 
                 <tr class=" ">
                     <td style="width: 500px;padding-left:30px;">
                         ဖက်(စ်)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-{{ $micInfo->fax }}</td>
-                    <td style="width: 500px;padding-left:90px">ရက်စွဲ၊ <span id="ApproveDate"></span></td>
+                    <td style="width: 500px;padding-left:150px">ရက်စွဲ၊ <span id="ApproveDate"></span></td>
                 </tr>
             </table>
             <p style="margin-left: 30px;margin-bottom: 0px;">သို့</p>
@@ -278,10 +278,10 @@
                         <td style="width: 120px;" class="list_table">{{ $ad->nationality->NationalityName }}</td>
                         <td style="width: 120px;" class="list_table">{{ $ad->position->PositionName }}</td>
                         <td style="width: 120px;" class="list_table">{{ $ad->PassportNo }}</td>
-                        @if ($application_head->status_id == 9)
+                        {{-- @if ($application_head->status_id == 9) --}}
                             <td style="width: 120px;" class="list_table">
-                                {{ $application_head->stay_extension->StayExtensionMM }}</td>
-                        @endif
+                                {{ $ad->StayExtensionTime }}</td>
+                        {{-- @endif --}}
                         <script type="text/javascript">
                             var i = <?php echo $i; ?>;
                             $('#no' + i + '').text(MMWord(i));

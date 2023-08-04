@@ -832,64 +832,71 @@ class AdminController extends Controller
     {
         // dd($id);
         $letter_head = '';
-
         $application_head = ApplicationHead::find($id);
-
+        $formattedConstructionDate = null;
+        $totalYears = null;
+        $totalMonths = null;
+        $totalDays = null;
+        $finalYears = null;
+        $finalMonths = null;
         // max construction period
-        $maxConstructionDate = $application_head->profile->construction_period->max('construction_date_to');
-        $constructionDateTime = DateTime::createFromFormat('Y-m-d', $maxConstructionDate);
-        $formattedConstructionDate = $constructionDateTime->format('d-m-Y');
+        if($application_head->profile->construction_period->max('construction_date_to')){
+            $maxConstructionDate = $application_head->profile->construction_period->max('construction_date_to');
+            $constructionDateTime = DateTime::createFromFormat('Y-m-d', $maxConstructionDate);
+            $formattedConstructionDate = $constructionDateTime->format('d-m-Y');
+            // sum construction period
+            $totalConstructionPeriod = $application_head->profile->construction_period->toArray();
 
-        // sum construction period
-        $totalConstructionPeriod = $application_head->profile->construction_period->toArray();
-        $totalYears = 0;
-        $totalMonths = 0;
-        $totalDays = 0;
+            foreach ($totalConstructionPeriod as $item) {
+                $totalYears += $item['ConstructionYear'] ?? 0;
+                $totalMonths += $item['ConstructionMonth'] ?? 0;
+                $totalDays += $item['ConstructionDay'] ?? 0;
+            }
+            // Convert excess months to years and excess days to months
+            $totalMonths += floor($totalDays / 30);
+            $totalDays = $totalDays % 30;
 
-        foreach ($totalConstructionPeriod as $item) {
-            $totalYears += $item['ConstructionYear'] ?? 0;
-            $totalMonths += $item['ConstructionMonth'] ?? 0;
-            $totalDays += $item['ConstructionDay'] ?? 0;
+            // Convert excess years to months
+            $totalMonths += $totalYears * 12;
+            $totalYears = 0;
+
+            // Calculate the final result in years, months, and days
+            $finalYears = floor($totalMonths / 12);
+            $finalMonths = $totalMonths % 12;
         }
-        // Convert excess months to years and excess days to months
-        $totalMonths += floor($totalDays / 30);
-        $totalDays = $totalDays % 30;
+        $formattedInvestmentDate = null;
+        $invYears = null;
+        $invMonths = null;
+        $invDays = null;
+        $finalInvYears = null;
+        $finalInvMonths = null;
+        if($application_head->profile->proposal_inv_period->max('InvestmentEndDate')){
+            // max investment period
+            $investmentPeriod = $application_head->profile->proposal_inv_period->toArray();
+            $maxInvestmentDate = $application_head->profile->proposal_inv_period->max('InvestmentEndDate');
+            $chgInvestmentDateTime = DateTime::createFromFormat('Y-m-d', $maxInvestmentDate);
+            $formattedInvestmentDate = $chgInvestmentDateTime->format('d-m-Y');
 
-        // Convert excess years to months
-        $totalMonths += $totalYears * 12;
-        $totalYears = 0;
+            // sum investment period
 
-        // Calculate the final result in years, months, and days
-        $finalYears = floor($totalMonths / 12);
-        $finalMonths = $totalMonths % 12;
+            foreach ($investmentPeriod as $item) {
+                $invYears += $item['InvYear'] ?? 0;
+                $invMonths += $item['InvMonth'] ?? 0;
+                $invDays += $item['InvDay'] ?? 0;
+            }
+            // Convert excess months to years and excess days to months
+            $invMonths += floor($invDays / 30);
+            $invDays = $invDays % 30;
 
-        // max investment period
-        $investmentPeriod = $application_head->profile->proposal_inv_period->toArray();
-        $maxInvestmentDate = $application_head->profile->proposal_inv_period->max('InvestmentEndDate');
-        $chgInvestmentDateTime = DateTime::createFromFormat('Y-m-d', $maxInvestmentDate);
-        $formattedInvestmentDate = $chgInvestmentDateTime->format('d-m-Y');
+            // Convert excess years to months
+            $invMonths += $invYears * 12;
+            $invYears = 0;
 
-        // sum investment period
-        $invYears = 0;
-        $invMonths = 0;
-        $invDays = 0;
-
-        foreach ($investmentPeriod as $item) {
-            $invYears += $item['InvYear'] ?? 0;
-            $invMonths += $item['InvMonth'] ?? 0;
-            $invDays += $item['InvDay'] ?? 0;
+            // Calculate the final result in years, months, and days
+            $finalInvYears = floor($invMonths / 12);
+            $finalInvMonths = $invMonths % 12;
         }
-        // Convert excess months to years and excess days to months
-        $invMonths += floor($invDays / 30);
-        $invDays = $invDays % 30;
 
-        // Convert excess years to months
-        $invMonths += $invYears * 12;
-        $invYears = 0;
-
-        // Calculate the final result in years, months, and days
-        $finalInvYears = floor($invMonths / 12);
-        $finalInvMonths = $invMonths % 12;
 
         $labourDetail = ApplicationDetailLabour::where('applicationHead_id', $id)->first();
 
