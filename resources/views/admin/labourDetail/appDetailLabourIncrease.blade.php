@@ -934,7 +934,8 @@
                         <p style="margin-left:20px;">(ဃ) လုပ်ငန်းတည်နေရာ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->profile->LocalAddress }}</p>
+                        {{-- <p> {{ $application_head->profile->LocalAddress }}</p> --}}
+                        <p>{{ $application_head->profile->permit_land->LandName }}</p>
                     </div>
 
                     <div class="col-md-3">

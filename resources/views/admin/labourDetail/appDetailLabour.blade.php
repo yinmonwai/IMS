@@ -1041,8 +1041,8 @@
                         <p style="margin-left:20px;">(ဃ) လုပ်ငန်းတည်နေရာ</p>
                     </div>
                     <div class="col-md-9">
-                        {{-- <p> {{ $application_head->profile->OfficeAddress }}</p> --}}
-                        <p> {{ $application_head->profile->LocalAddress }}
+                        <p> {{ $application_head->profile->permit_land->LandName }}</p>
+                        {{-- <p> {{ $application_head->profile->LocalAddress }}</p> --}}
                     </div>
 
                     <div class="col-md-3">
@@ -1051,8 +1051,7 @@
                     <div class="col-md-9">
                         <!-- changed -->
                         {{-- <p> {{ $application_head->profile->business_activity ? $application_head->profile->business_activity->nameMM : '' }} --}}
-                            <p>{{ $application_head->profile->businessActivity->nameMM }}</p>
-                        </p>
+                        <p>{{ $application_head->profile->businessActivity->nameMM }}</p>
                     </div>
                 </div>
             @endif
@@ -1096,9 +1095,10 @@
                             <td>{{ $ad->nationality->NationalityName }}</td>
                             <td>{{ $ad->position->PositionName }}</td>
                             <td>{{ $ad->PassportNo }}</td>
-                            @if ($application_head->stay_extension != null)
+                            {{-- @if ($application_head->stay_extension != null)
                                 <td>{{ $application_head->stay_extension->StayExtensionMM }} </td>
-                            @endif
+                            @endif --}}
+                            <td>{{ $ad->StayExtensionTime }}</td>
                             <script type="text/javascript">
                                 var i = <?php echo $i; ?>;
                                 $('#no' + i + '').text(MMWord(i));

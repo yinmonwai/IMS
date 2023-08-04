@@ -237,7 +237,8 @@
                     </tr>
                     <tr>
                         <td style="width: 200px;">(ဃ) လုပ်ငန်းတည်နေရာ</td>
-                        <td>{{ $application_head->profile->LocalAddress }}</td>
+                        {{-- <td>{{ $application_head->profile->LocalAddress }}</td> --}}
+                        <td>{{ $application_head->profile->permit_land->LandName }}</td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(င) လုပ်ငန်းအမျိုးအစား</td>
