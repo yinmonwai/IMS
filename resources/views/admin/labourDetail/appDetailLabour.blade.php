@@ -89,33 +89,33 @@
                                     <td>၁။</td>
                                     <td> ကုမ္ပဏီအမည်</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span>{{ $application_head->profile->CompanyName }}</td>
+                                              class="pe-3">-</span> {{ $application_head->profile->CompanyName }}</td>
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၂။</td>
                                     <td>လုပ်ငန်းအမျိုးအစား</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span>{{ $application_head->profile->BusinessTypeDes }}</td>
+                                              class="pe-3">-</span> {{ $application_head->profile->BusinessTypeDes }}</td>
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၃။</td>
                                     <td>အတည်ပြုအမိန့်</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span>{{ $application_head->profile->PermitNo }}</td>
+                                              class="pe-3">-</span> {{ $application_head->profile->PermitNo }}</td>
                                 </tr>
 
                                 <tr class="lh-lg">
                                     <td>၄။</td>
                                     <td>တည်နေရာ</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span>{{ $application_head->permit_land->LandName }}</td>
+                                              class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၅။</td>
                                     <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
                                     <td class="ps-4">
                                         <span
-                                              class="pe-3">-</span>{{ $application_head->profile->capital->TotalInvestmentAmount }}
+                                              class="pe-3">-</span> {{ $application_head->profile->capital->TotalInvestmentAmount }}
                                         {{ $application_head->profile->capital->total_currency_id == 2 ? 'MMK' : 'USD' }}
                                     </td>
                                 </tr>
@@ -124,8 +124,22 @@
                                     <td>တည်ဆောက်ရေးကာလ</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
-                                        {{ $finalYears }}နှစ်၊ {{ $finalMonths }}လ၊ {{ $totalDays }}ရက်
-                                        ({{ $formattedConstructionDate }} အထိ)
+                                        @if ($finalYears == null && $finalMonths == null && $totalDays == null)
+                                            မရှိသေးပါ။
+                                        @else
+                                            @if ($finalMonths != 0)
+                                                {{ $finalYears }}နှစ်၊
+                                            @else
+                                                {{ $finalYears }}နှစ်
+                                            @endif
+                                            @if ($finalMonths != 0)
+                                                {{ $finalMonths }}လ၊
+                                            @endif
+                                            @if ($totalDays != 0)
+                                                {{ $totalDays }}ရက်
+                                            @endif
+                                            ({{ $formattedConstructionDate }} အထိ)
+                                        @endif
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
@@ -133,7 +147,7 @@
                                     <td>စီးပွားဖြစ်စတင်သောနေ့</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
-                                        {{ $application_head->user->profile->CommercialDatePre ? $application_head->user->profile->CommercialDatePre : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
+                                         {{ $application_head->user->profile->CommercialDate ? $application_head->user->profile->CommercialDate : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
@@ -141,26 +155,40 @@
                                     <td>ရင်းနှီးမြုပ်နှံမှုသက်တမ်း</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
-                                        {{ $finalInvYears }}နှစ်၊ {{ $finalInvMonths }}လ၊ {{ $invDays }}ရက်
-                                        ({{ $formattedInvestmentDate }} အထိ)
+                                        @if ($finalInvYears == null && $finalInvMonths == null && $invDays == null)
+                                            မရှိသေးပါ။
+                                        @else
+                                            @if ($finalInvMonths != 0)
+                                                {{ $finalInvYears }}နှစ်၊
+                                            @else
+                                                {{ $finalInvYears }}နှစ်
+                                            @endif
+                                            @if ($finalInvMonths != 0)
+                                                {{ $finalInvMonths }}လ၊
+                                            @endif
+                                            @if ($invDays != 0)
+                                                {{ $invDays }}ရက်
+                                            @endif
+                                            ({{ $formattedInvestmentDate }} အထိ)
+                                        @endif
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၉။</td>
                                     <td>သုံးလပတ်တင်ပြခြင်း (ရှိ/မရှိ)</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span>{{ $application_head->profile->BusinessTypeDes }}</td>
+                                              class="pe-3">-</span> ရှိပါသည်။</td>
                                 </tr>
                                 <tr class="lh-lg">
                                     <td>၁၀။</td>
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
                                     @if ($labourDetail->final == 0)
                                         <td class="ps-4">
-                                            <span class="pe-3">-</span>မရှိပါ။
+                                            <span class="pe-3">-</span> မရှိပါ။
                                         </td>
                                     @else
                                         <td class="ps-4">
-                                            <span class="pe-3">-</span>ရှိပါသည်။
+                                            <span class="pe-3">-</span> ရှိပါသည်။
                                         </td>
                                     @endif
                                 </tr>
@@ -168,9 +196,7 @@
                         </table>
                     </div>
                 </div>
-
                 <br>
-
 
                 <div class="main">
                     <p class="mt-1" style="font-weight: bold;">စိစစ်တင်ပြချက်</p>

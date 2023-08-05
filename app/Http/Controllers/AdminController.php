@@ -830,17 +830,18 @@ class AdminController extends Controller
     // show appliction detail labour
     public function appDetailLabour($id, $formId)
     {
-        // dd($id);
         $letter_head = '';
         $application_head = ApplicationHead::find($id);
+
         $formattedConstructionDate = null;
         $totalYears = null;
         $totalMonths = null;
         $totalDays = null;
         $finalYears = null;
         $finalMonths = null;
+
         // max construction period
-        if($application_head->profile->construction_period->max('construction_date_to')){
+        if ($application_head->profile->construction_period->max('construction_date_to')){
             $maxConstructionDate = $application_head->profile->construction_period->max('construction_date_to');
             $constructionDateTime = DateTime::createFromFormat('Y-m-d', $maxConstructionDate);
             $formattedConstructionDate = $constructionDateTime->format('d-m-Y');
@@ -864,12 +865,14 @@ class AdminController extends Controller
             $finalYears = floor($totalMonths / 12);
             $finalMonths = $totalMonths % 12;
         }
+
         $formattedInvestmentDate = null;
         $invYears = null;
         $invMonths = null;
         $invDays = null;
         $finalInvYears = null;
         $finalInvMonths = null;
+
         if($application_head->profile->proposal_inv_period->max('InvestmentEndDate')){
             // max investment period
             $investmentPeriod = $application_head->profile->proposal_inv_period->toArray();
@@ -878,7 +881,6 @@ class AdminController extends Controller
             $formattedInvestmentDate = $chgInvestmentDateTime->format('d-m-Y');
 
             // sum investment period
-
             foreach ($investmentPeriod as $item) {
                 $invYears += $item['InvYear'] ?? 0;
                 $invMonths += $item['InvMonth'] ?? 0;
@@ -896,7 +898,6 @@ class AdminController extends Controller
             $finalInvYears = floor($invMonths / 12);
             $finalInvMonths = $invMonths % 12;
         }
-
 
         $labourDetail = ApplicationDetailLabour::where('applicationHead_id', $id)->first();
 
@@ -1027,7 +1028,6 @@ class AdminController extends Controller
     // application detail labour increase
     public function appDetailLabourIncrease($id, $formId)
     {
-        //dd($id);
         $remarks = '';
         $letter_head = '';
 
@@ -1038,6 +1038,76 @@ class AdminController extends Controller
 
             $letter_head = $approveLetter->approve_letter_no->LetterNo;
         }
+
+        $finalYears = null;
+        $finalMonths = null;
+        $formattedConstructionDate = null;
+        $totalDays = null;
+        $totalYears = null;
+        $totalMonths = null;
+
+        // max construction period
+        if ($application_head->profile->construction_period->max('construction_date_to')) {
+            $maxConstructionDate = $application_head->profile->construction_period->max('construction_date_to');
+            $constructionDateTime = DateTime::createFromFormat('Y-m-d', $maxConstructionDate);
+            $formattedConstructionDate = $constructionDateTime->format('d-m-Y');
+
+            // sum construction period
+            $totalConstructionPeriod = $application_head->profile->construction_period->toArray();
+
+            foreach ($totalConstructionPeriod as $item) {
+                $totalYears += $item['ConstructionYear'] ?? 0;
+                $totalMonths += $item['ConstructionMonth'] ?? 0;
+                $totalDays += $item['ConstructionDay'] ?? 0;
+            }
+            // Convert excess months to years and excess days to months
+            $totalMonths += floor($totalDays / 30);
+            $totalDays = $totalDays % 30;
+
+            // Convert excess years to months
+            $totalMonths += $totalYears * 12;
+            $totalYears = 0;
+
+            // Calculate the final result in years, months, and days
+            $finalYears = floor($totalMonths / 12);
+            $finalMonths = $totalMonths % 12;
+        }
+
+        $invYears = null;
+        $invMonths = null;
+        $invDays = null;
+        $formattedInvestmentDate = null;
+        $finalInvYears = null;
+        $finalInvMonths = null;
+
+        if ($application_head->profile->proposal_inv_period->max('InvestmentEndDate')) {
+            // max investment period
+            $investmentPeriod = $application_head->profile->proposal_inv_period->toArray();
+            $maxInvestmentDate = $application_head->profile->proposal_inv_period->max   ('InvestmentEndDate');
+            $chgInvestmentDateTime = DateTime::createFromFormat('Y-m-d', $maxInvestmentDate);
+            $formattedInvestmentDate = $chgInvestmentDateTime->format('d-m-Y');
+
+            // sum investment period
+            foreach ($investmentPeriod as $item) {
+                $invYears += $item['InvYear'] ?? 0;
+                $invMonths += $item['InvMonth'] ?? 0;
+                $invDays += $item['InvDay'] ?? 0;
+            }
+            // Convert excess months to years and excess days to months
+            $invMonths += floor($invDays / 30);
+            $invDays = $invDays % 30;
+
+            // Convert excess years to months
+            $invMonths += $invYears * 12;
+            $invYears = 0;
+
+            // Calculate the final result in years, months, and days
+            $finalInvYears = floor($invMonths / 12);
+            $finalInvMonths = $invMonths % 12;
+        }
+
+        $labourDetail = ApplicationDetailLabour::where('applicationHead_id', $id)->first();
+
         // checklists
         $checklists = AppTypeChecklist::where('applicationType_id', $application_head->applicationType_id)->get();
         $selectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
@@ -1142,7 +1212,7 @@ class AdminController extends Controller
                     ->orwhereNull('s.section_id');
             })->get();
 
-        return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson'));
+        return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson', 'finalYears', 'finalMonths', 'totalDays', 'formattedConstructionDate', 'finalInvYears', 'finalInvMonths', 'invDays', 'formattedInvestmentDate', 'labourDetail'));
     }
 
     // applicaton detail machine form 6
