@@ -26,7 +26,7 @@ class AddColumnToEducations extends Migration
     public function down()
     {
         Schema::table('education', function (Blueprint $table) {
-            $table->string('certificateNumber')->nullable();
+            $table->dropColumn('certificateNumber');
         });
     }
 }
