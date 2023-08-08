@@ -153,6 +153,7 @@ use App\Models\ChangeLocationofInvAmendHistory;
 use App\Models\ConstructionPeriodExtendHistory;
 use App\Models\AppDetailProductAmendIncreaseRaw;
 use App\Models\ApplicationDetailReturnAndRepair;
+use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\ForeignCapitalBroughtExtendHistory;
 
@@ -428,7 +429,6 @@ class AdminController extends Controller
                 $application_heads = $heads->orderBy('created_at', 'desc')
                     ->paginate(20);
             }
-            // dd($application_heads);
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
 

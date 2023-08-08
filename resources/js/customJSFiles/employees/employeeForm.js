@@ -65,7 +65,7 @@ $(document).ready(function () {
 
     $("#dynamicForm").append(`
                     <div id="education-form-${i}" class="px-3 py-4 mt-4 rounded" id="education-container" style="background-color: rgb(241, 241, 241);">
-                        <div class="col-md-12 mt-3">
+                        <div class="col-md-12 mt-4">
                             <label class="required" for="eduBackground"><span class="en">Educational Background </span><span class="mm">ပညာအရည်အချင်း </span></label>
                             <select class="form-control mt-3" required name="eduBackground[]" id="eduBackground${i}">
                             <option value="">Select an option</option>
@@ -83,13 +83,19 @@ $(document).ready(function () {
                             value="" id="degreeName${i}">
                     </div>
                     <div class="col-md-12 mt-4">
+                        <label class="required" for="certificateNumber"><span class="en">Certificate Number</span><span
+                                class="mm">ဘွဲ့လက်မှတ်အမှတ်စဉ်</span></label>
+                        <input required type="text" name="certificateNumber[]" class="mt-3 form-control"
+                            value="" id="certificateNumber${i}">
+                    </div>
+                    <div class="col-md-12 mt-4">
                         <label class="required" for="major"><span class="en">Major</span><span
                                 class="mm">အထူးပြုဘာသာရပ်</span></label>
                         <input required type="text" name="major[]" class="mt-3 form-control"
                             value="" id="major${i}">
                     </div>
                     <div class="col-md-12 mt-4">
-                        <label class="required" for="certificateNo"><span class="en">Certificate Number</span><span
+                        <label class="required" for="certificateNo"><span class="en">Teacher Training Certificate</span><span
                                 class="mm">ဆရာအတတ်သင်လက်မှတ်</span></label>
                         <input required type="text" name="certificateNo[]" class="mt-3 form-control"
                             value="" id="certificateNo${i}">

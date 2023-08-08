@@ -13,12 +13,12 @@
             <h2 align="center" class="my-3">Applicant Detail</h2>
             <div class="col-md-6">
                 <label for="name"><span class="en">Name</span><span class="mm">နာမည်</span></label>
-                <input type="text" class="form-control" placeholder="Name" id="name" name="name"
+                <input type="text" class="form-control mt-2" placeholder="Name" id="name" name="name"
                     value="{{ $appointLabourOpening->LabourName }}" disabled>
             </div>
             <div class="col-md-6">
                 <label for="phoneNo"><span class="en">Phone No</span><span class="mm">ဖုန်းနံပါတ်</span></label>
-                <input type="text" class="form-control" placeholder="Phone No" id="phoneNo" name="phone"
+                <input type="text" class="form-control mt-2" placeholder="Phone No" id="phoneNo" name="phone"
                     value="{{ $appointLabourOpening->phone }}" disabled>
             </div>
 
@@ -29,7 +29,7 @@
             <div class="col-md-6">
                 <label for="emailAddress"><span class="en">Email Address</span><span
                         class="mm">အီးမေးလ်လိပ်စာ</span></label>
-                <input type="email" class="form-control" placeholder="Email Address" id="emailAddress" name="email"
+                <input type="email" class="form-control mt-2" placeholder="Email Address" id="emailAddress" name="email"
                     value="{{ $appointLabourOpening->email }}" disabled>
             </div>
 
@@ -37,7 +37,7 @@
             <div class="col-md-6">
                 <label for="passportNo"><span class="en">Passport No</span><span
                         class="mm">နိုင်ငံကူးလက်မှတ်အမှတ်</span></label>
-                <input type="text" class="form-control" placeholder="Passport No" id="passportNo" name="passportNo"
+                <input type="text" class="form-control mt-2" placeholder="Passport No" id="passportNo" name="passportNo"
                     value="{{ $appointLabourOpening->PassportNo }}" disabled>
             </div>
         </div>
@@ -47,7 +47,7 @@
             <div class="col-md-6">
                 <label for="nationality"><span class="en">Nationality</span><span
                         class="mm">နိုင်ငံသား</span></label>
-                <select class="form-control" name="nationality_id" id="nationality" disabled>
+                <select class="form-control mt-2" name="nationality_id" id="nationality" disabled>
                     <option value="">Choose</option>
                     @foreach ($nationalities as $n)
                         <option value="{{ $n->id }}"
@@ -61,7 +61,7 @@
             <div class="col-md-6">
                 <label for="arrivalDate"><span class="en">Arrival Date</span><span
                         class="mm">မြန်မာနိုင်ငံသို့ရောက်ရှိသည့်နေ့</span></label>
-                <input type="date" class="form-control" placeholder="Arrival Date" id="arrivalDate" name="arrivalDate"
+                <input type="date" class="form-control mt-2" placeholder="Arrival Date" id="arrivalDate" name="arrivalDate"
                     value="{{ $appointLabourOpening->ArrivalDate }}" disabled>
             </div>
         </div>
@@ -71,14 +71,14 @@
             <div class="col-md-6">
                 <label for="dateOfBirth"><span class="en">Date of Birth</span><span class="mm">မွေးသက္ကရာဇ်
                         (လ၊ရက်၊နှစ်) </span></label>
-                <input type="date" class="form-control" placeholder="Date of Birth" id="dateOfBirth" name="dateOfBirth"
+                <input type="date" class="form-control mt-2" placeholder="Date of Birth" id="dateOfBirth" name="dateOfBirth"
                     value="{{ $appointLabourOpening->DateOfBirth }}" disabled>
             </div>
 
             <!-- Gender -->
             <div class="col-md-6">
                 <label for="gender"><span class="en">Gender</span><span class="mm">ကျား/မ</span></label>
-                <select id="gender" class="form-control" name="gender" id="gender" disabled>
+                <select id="gender" class="form-control mt-2" name="gender" id="gender" disabled>
                     <option value="">Choose</option>
                     <option value="0" {{ $appointLabourOpening->gender == '0' ? 'selected' : '' }}>Male</option>
                     <option value="1" {{ $appointLabourOpening->gender == '1' ? 'selected' : '' }}>Female</option>
@@ -98,7 +98,7 @@
             <div class="col-md-3">
                 <label for="maritalStatus"><span class="en">Marital Status</span><span class="mm">အိမ်ထောင်
                         ရှိ/မရှိ<br><span> <br></span></span></label>
-                <select name="maritalStatus" id="maritalStatus" class="form-control" disabled>
+                <select name="maritalStatus" id="maritalStatus" class="form-control mt-2" disabled>
                     <option value="">Choose</option>
                     <option value="0" {{ $appointLabourOpening->MaritalStatus == '0' ? 'selected' : '' }}>Married
                     </option>
@@ -113,7 +113,7 @@
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Country of Passport Issue</span><span
                         class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်နိုင်ငံ<br><span> <br></span></span></label>
-                <select class="form-control" name="country_id" disabled>
+                <select class="form-control mt-2" name="country_id" disabled>
                     <option value="">Choose</option>
                     @foreach ($countries as $c)
                         <option value="{{ $c->id }}"
@@ -125,31 +125,38 @@
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Issue/Date</span><span
                         class="mm">နိုင်ငံကူးလက်မှတ်ထုတ်ပေးသည့်ရက်စွဲ<br><span> <br></span></span></label>
-                <input type="date" class="form-control" placeholder="Country of Passport Issue/Date" name="issueDate"
+                <input type="date" class="form-control mt-2" placeholder="Country of Passport Issue/Date" name="issueDate"
                     id="issueDate" value="{{ $appointLabourOpening->PassportIssueDate }}" disabled>
             </div>
             <div class="col-md-3">
                 <label for="issueDate"><span class="en">Passport Expire Date</span><span
                         class="mm">နိုင်ငံကူးလက်မှတ်သက်တမ်းကုန်ဆုံးမည့်<br>နေ့ရက်</span></label>
-                <input type="date" class="form-control" placeholder="Password Expire Date" name="passportExpireDate"
+                <input type="date" class="form-control mt-2" placeholder="Password Expire Date" name="passportExpireDate"
                     id="issueDate" value="{{ $appointLabourOpening->PassportExpireDate }}" disabled>
             </div>
         </div>
 
         <div class="row mt-3">
+            {{-- Duration of Stay --}}
+            <div class="col-md-12 mb-3">
+                <label for="stayDuration"><span class="en">Duration Of Stay</span><span
+                        class="mm">နေထိုင်ခွင့် သက်တမ်း</span></label>
+                <input type="text" class="form-control mt-2" name="stayDuration" id="stayDuration"
+                    value="{{ $appointLabourOpening->stay_duration }}" disabled>
+            </div>
             <!-- Stay Expire Date -->
             <div class="col-md-6">
                 <label for="stayExpireDate"><span class="en">Stay Expire Date</span><span
                         class="mm">နေထိုင်ခွင့်သက်တမ်းကုန်ဆုံးရက်</span></label>
-                <input type="date" class="form-control" name="stayExpireDate" id="stayExpireDate"
+                <input type="date" class="form-control mt-2" name="stayExpireDate" id="stayExpireDate"
                     value="{{ $appointLabourOpening->StayExpireDate }}" disabled>
             </div>
             <!-- Stay Extention Time -->
             <div class="col-md-6">
-                <label for="stayExtentionTime"><span class="en">Stay Extention Time</span><span
-                        class="mm">နေထိုင်ခွင့်သက်တမ်းတိုးအကြိမ်ရေ</span></label>
-                <input type="text" class="form-control" name="stayExtentionTime" id="stayExtentionTime"
-                    value="{{ $appointLabourOpening->StayExtensionTime }}" disabled>
+                <label for="stayExtentionTime"><span class="en">Entry</span><span
+                        class="mm">ပြည်ဝင်ခွင့်</span></label>
+                <input type="text" class="form-control mt-2" name="stayExtentionTime" id="stayExtentionTime"
+                    value="{{ $appointLabourOpening->entry }}" disabled>
             </div>
 
         </div>
@@ -159,7 +166,7 @@
             <div class="col-md-6">
                 <label for="workDurationFrom"><span class="en">Work Duration(From)</span><span
                         class="mm">အလုပ်လုပ်ကိုင်မည့်ကာလ(မှ)</span></label>
-                <input type="date" class="form-control" name="startWorkingDate" id="workDurationFrom"
+                <input type="date" class="form-control mt-2" name="startWorkingDate" id="workDurationFrom"
                     value="{{ $appointLabourOpening->StartWorkingDate }}" disabled>
             </div>
 
@@ -167,7 +174,7 @@
             <div class="col-md-6">
                 <label for="workDurationTo"><span class="en">Work Duration(To)</span><span
                         class="mm">အလုပ်လုပ်ကိုင်မည့်ကာလ(အထိ)</span></label>
-                <input type="date" class="form-control" name="endWorkingDate" id="workDurationTo"
+                <input type="date" class="form-control mt-2" name="endWorkingDate" id="workDurationTo"
                     value="{{ $appointLabourOpening->EndWorkingDate }}" disabled>
             </div>
         </div>
@@ -177,7 +184,7 @@
             <div class="col-md-6">
                 <label for="employeePositon"><span class="en">Labour Position</span><span
                         class="mm">ဝန်ထမ်းရာထူး</span></label>
-                <select class="form-control" name="position_id" id="position" disabled>
+                <select class="form-control mt-2" name="position_id" id="position" disabled>
                     <option value="">Choose</option>
                     @foreach ($positions as $p)
                         <option value="{{ $p->id }}"
@@ -191,12 +198,12 @@
                         class="mm">လက်ရှိလစာ</span></label>
                 <div class="row">
                     <div class="col-9">
-                        <input type="number" class="form-control"
+                        <input type="number" class="form-control mt-2"
                             name="currentSalary"value="{{ $appointLabourOpening->CurrentSalary }}" disabled>
                     </div>
                     <div class="col-3">
                         <span>
-                            <select class="form-control text-center" name="currency_id" disabled>
+                            <select class="form-control text-center mt-2" name="currency_id" disabled>
                                 <option value="1" {{ $appointLabourOpening->currency_id == '1' ? 'selected' : '' }}>$
                                 </option>
                                 <option value="2" {{ $appointLabourOpening->currency_id == '2' ? 'selected' : '' }}>
@@ -214,12 +221,12 @@
             <div class="col-md-6">
                 <label><span class="mm">ပြည်တွင်းလိပ်စာ</span><span class="en"> Address in Local</span></label>
                 <br />
-                <textarea class="form-control" name="localAddress" required disabled>{{ $appointLabourOpening->LocalAddress }}</textarea>
+                <textarea class="form-control mt-2" name="localAddress" required disabled>{{ $appointLabourOpening->LocalAddress }}</textarea>
             </div>
             <div class="col-md-6">
                 <label><span class="mm">ပြည်ပလိပ်စာ</span><span class="en"> Address in Local</span></label>
                 <br />
-                <textarea class="form-control" name="foreignAddress" required disabled>{{ $appointLabourOpening->ForeignAddress }}</textarea>
+                <textarea class="form-control mt-2" name="foreignAddress" required disabled>{{ $appointLabourOpening->ForeignAddress }}</textarea>
             </div>
         </div>
 
@@ -345,45 +352,51 @@
                 <div class="col-md-12">
                     <label for="courseName"><span class="en">Educational Background</span><span
                             class="mm">ပညာအရည်အချင်း</span></label>
-                    <input type="text" class="form-control" name="eduBackground{{ $i }}"
+                    <input type="text" class="form-control mt-2" name="eduBackground{{ $i }}"
                         id="eduBackground" value="{{ $edu->education_background?->edubackground }}" disabled>
                 </div>
                 <div class="col-md-12 mt-3">
                     <label for="degreeName"><span class="en">Degree Name</span><span
                             class="mm">ဘွဲ့အမည်</span></label>
                     <input type="text" name="degreeName{{ $i }}" id="degreeName"
-                        class="form-control" value="{{ $edu->degreeName }}" disabled>
+                        class="form-control mt-2" value="{{ $edu->degreeName }}" disabled>
+                </div>
+                <div class="col-md-12 mt-3">
+                    <label for="certiicateNumber"><span class="en">Certificate Number</span><span
+                            class="mm">ဘွဲ့လက်မှတ် အမှတ်စဉ်</span></label>
+                    <input type="text" class="form-control mt-2" name="certificateNumber{{ $i }}"
+                        id="certificateNumber" value="{{ $edu->certificateNumber }}" disabled>
                 </div>
                 <div class="col-md-12 mt-3">
                     <label for="major"><span class="en">Major</span><span
                             class="mm">အထူးပြုဘာသာရပ်</span></label>
                     <input type="text" name="major{{ $i }}" id="major"
-                        class="form-control" value="{{ $edu->major }}" disabled>
+                        class="form-control mt-2" value="{{ $edu->major }}" disabled>
                 </div>
                 <div class="col-md-12 mt-3">
-                    <label for="certificateNo"><span class="en">Certificate Number</span><span
+                    <label for="certificateNo"><span class="en">Teacher Training Certificate</span><span
                             class="mm">ဆရာအတတ်သင်လက်မှတ်</span></label>
                     <input type="text" name="certificateNo{{ $i }}" id="certificateNo"
-                        class="form-control" value="{{ $edu->certificateNo }}" disabled>
+                        class="form-control mt-2" value="{{ $edu->certificateNo }}" disabled>
                 </div>
                 <div class="col-md-12 mt-3">
                     <label for="institutionName"><span class="en">Institution Name</span><span
                             class="mm">အဖွဲ့အစည်းအမည်</span></label>
                     <input type="text" name="institutionName{{ $i }}" id="institutionName_0"
-                        class="form-control" value="{{ $edu->InstitutionName }}" disabled>
+                        class="form-control mt-2" value="{{ $edu->InstitutionName }}" disabled>
                 </div>
 
                 <div class="col-md-6 mt-3">
                     <label for="courseStartDate"><span class="en">Start Date</span><span
                             class="mm">စရက်</span></label>
-                    <input type="text" class="form-control" name="courseStartDate{{ $i }}"
+                    <input type="text" class="form-control mt-2" name="courseStartDate{{ $i }}"
                         id="courseStartDate_0" value="{{ $edu->StartDate }}" disabled>
                 </div>
 
                 <div class="col-md-6 mt-3">
                     <label for="courseEndDate"><span class="en">End Date</span><span
                             class="mm">ဆုံးရက်</span></label>
-                    <input type="text" class="form-control" name="courseEndDate{{ $i }}"
+                    <input type="text" class="form-control mt-2" name="courseEndDate{{ $i }}"
                         id="courseEndDate_0" value="{{ $edu->EndDate }}" disabled>
                 </div>
 
@@ -396,81 +409,150 @@
         @endforeach
         <h4><span class="en">Labour's Attachment</span><span class="mm">ဝန်ထမ်း၏ပူးတွဲဖိုင်များ</span></h4>
         <div class="row mt-5">
-            <div class="col-md-3">
-                <label for=""><span class="en">Passport Copy</span><span class="mm">နိုင်ငံကူးလက်မှတ်
-                        မိတ္တူ</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->PassportCopyAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
-            </div>
-            <div class="col-md-3">
-                <label for=""><span class="en">Degree or Certificate</span><span class="mm">ဘွဲ့
-                        သို့မဟုတ် လက်မှတ်</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->CertificateAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Passport Copy</span><span class="mm">နိုင်ငံကူးလက်မှတ်
+                                    မိတ္တူ</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->PassportCopyAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Degree or Certificate</span><span class="mm">ဘွဲ့
+                                    သို့မဟုတ် လက်မှတ်</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->CertificateAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Notry of Degree or Certificate</span><span
+                                        class="mm">နိုတြီ (ဘွဲ့ သို့မဟုတ် လက်မှတ်)</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->NotryAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Labour's Photo</span><span
+                                        class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->LabourPhotoAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Employee Contract</span><span
+                                        class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->CompanyAgreementAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Pledge of Allegiance</span><span
+                                        class="mm">ကတိဝန်ခံချက်</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->PledgeAllegianceAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Tax returns (or) Audit reports (or) Proof of prior income tax payment</span><span
+                                    class="mm">အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->TaxReturnsAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Last Quarterly Report</span><span
+                                    class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်စာရင်း</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->LastQuarterlyReportAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">CV Form</span><span
+                                    class="mm">ကိုယ်ရေးအချက်အလက်အကျဉ်း</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->cvFormAtt) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Company Extract Attachment</span><span
+                                    class="mm">ကုမ္မဏီ အချက်အလက် အကျဉ်းချုပ်</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->CompanyExtractAttach) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 pb-4 border-bottom my-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                    <label for=""><span class="en">Receipt</span><span
+                                        class="mm">ငွေသွင်းချလန်</span></label>
+                            </div>
+                            <div class="col-md-4">
+                                <a href="{{ asset($appointLabourOpening->receipt) }}"
+                                    class="btn btn-sm btn-info">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <hr>
-        <div class="row mt-5">
-            <div class="col-md-3">
-                <label for=""><span class="en">Notry of Degree or Certificate</span><span
-                        class="mm">နိုတြီ (ဘွဲ့ သို့မဟုတ် လက်မှတ်)</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->NotryAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
-            </div>
-            <div class="col-md-3">
-                <label for=""><span class="en">Labour's Photo</span><span
-                        class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->LabourPhotoAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
-            </div>
-        </div>
-        <hr>
-        <div class="row mt-5">
-            <div class="col-md-3">
-                <label for=""><span class="en">Employee Contract</span><span
-                        class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->CompanyAgreementAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
-            </div>
-            <div class="col-md-3">
-                <label for=""><span class="en">Pledge of Allegiance</span><span
-                        class="mm">ကတိဝန်ခံချက်</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->PledgeAllegianceAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
-            </div>
-        </div>
-        <hr>
-        <div class="row mt-5">
-            <div class="col-md-3">
-                <label for=""><span class="en">Tax returns (or) Audit reports (or) Proof of prior income tax payment</span><span
-                        class="mm">အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->TaxReturnsAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
-            </div>
-            <div class="col-md-3">
-                <label for=""><span class="en">Last Quarterly Report</span><span
-                        class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်စာရင်း</span></label>
-            </div>
-            <div class="col-md-3">
-                <a href="{{ asset($appointLabourOpening->LastQuarterlyReportAttach) }}"
-                    class="btn btn-sm btn-info">View</a>
-            </div>
-        </div>
-        <hr>
         <div style="float:right;" class="my-5">
             <a href="{{ url()->previous() }}" class="btn btn-danger">Back</a>
         </div>

@@ -52,7 +52,7 @@
     <div class="mt-4 row">
         <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
             <p><span class="en">Company Extract Attachment</span>
-                <span class="mm">ကုမ္ပဏီ ပူးတွဲပါဖိုင်</span>
+                <span class="mm">ကုမ္ပဏီအချက်အလက်အကျဉ်းချုပ်</span>
             </p>
             <a href="{{ asset($companyExtractAttachLink) }}" class="btn btn-outline-green">View</a>
         </div>
@@ -64,4 +64,14 @@
         </div>
     </div>
 
+    <div class="mt-4 row">
+        <div class="col-5">
+            <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
+                <p><span class="en">Receipt</span>
+                <span class="mm">ငွေသွင်းချလန်</span>
+                </p>
+                <a href="{{ asset($receiptFormAttachLink) }}" class="btn btn-outline-green me-2">View</a>
+            </div>
+        </div>
+    </div>
 </div>

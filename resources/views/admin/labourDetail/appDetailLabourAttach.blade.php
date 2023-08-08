@@ -97,9 +97,17 @@
                 </td>
             </tr>
         @endif
+        @if ($detail->receipt != '')
+            <tr>
+                <td>13</td>
+                <td>Receipt</td>
+                <td> <a href="{{ asset( $detail->receipt) }}" class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+        @endif
         @if ($detail->other_attachment())
         @php
-            $index = 13;
+            $index = 14;
         @endphp
             @foreach ($detail->other_attachment as $item)
                 <tr>

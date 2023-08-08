@@ -11,5 +11,5 @@ class EducationDraft extends Model
 
     protected $table = 'education_drafts';
 
-    protected $fillable = ['labourDetailDraft_id', 'education_background_id', 'degreeName', 'major', 'certificateNo', 'InstitutionName', 'StartDate', 'EndDate'];
+    protected $fillable = ['labourDetailDraft_id', 'education_background_id', 'degreeName', 'major', 'certificateNo', 'InstitutionName', 'StartDate', 'EndDate', 'certificateNumber'];
 }

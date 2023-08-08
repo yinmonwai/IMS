@@ -14,6 +14,7 @@ class EmployeeFormEducations extends Component
     public String $institutionName;
     public String $startDate;
     public String $endDate;
+    public string $certificateNum;
     public int $id;
 
     public function __construct(
@@ -24,6 +25,7 @@ class EmployeeFormEducations extends Component
         $institutionName = '',
         $startDate = '',
         $endDate = '',
+        $certificateNum = '',
         $id = 0)
     {
         $this->edubg = $edubg;
@@ -34,6 +36,7 @@ class EmployeeFormEducations extends Component
         $this->startDate = $startDate;
         $this->endDate = $endDate;
         $this->id = $id;
+        $this->certificateNum = $certificateNum;
     }
 
     /**
