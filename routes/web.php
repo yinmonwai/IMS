@@ -846,10 +846,14 @@ Route::post('/login/admin', [App\Http\Controllers\AuthAdmin\LoginController::cla
 Route::get('/admin/logout', [App\Http\Controllers\AuthAdmin\LoginController::class, 'logout'])->name('admin.logout');
 
 Route::get('/dashboard', [App\Http\Controllers\AdminController::class, 'dashboard'])->name('dashboard');
+Route::get('/notificationCount', [App\Http\Controllers\AdminController::class, 'notificationCount'])->name('notificationCount');
 Route::get('/quarterlyReportAdmin/{id}', [App\Http\Controllers\AdminController::class, 'quarterlyReportAdmin'])->name('quarterlyReportAdmin');
 
 // show application (admin | inbox, outbox, ..)
 Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class, 'showApplication'])->name('showApplication');
+
+Route::get('/relatedAssign', [App\Http\Controllers\AdminController::class, 'relatedAssign'])->name('relatedAssign');
+
 Route::get('/showAdminReport/{key}', [App\Http\Controllers\AdminController::class, 'showAdminReport'])->name('showAdminReport');
 Route::get('/export_excel/{key}', [App\Http\Controllers\AdminController::class, 'exportReport'])->name('export-excel');
 Route::prefix('profiles')->name('profiles.')->group(function () {
