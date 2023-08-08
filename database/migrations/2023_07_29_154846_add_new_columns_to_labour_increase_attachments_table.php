@@ -16,6 +16,9 @@ class AddNewColumnsToLabourIncreaseAttachmentsTable extends Migration
         Schema::table('labour_increase_attachments', function (Blueprint $table) {
             $table->text('IssuedCapitalPath')->nullable();
             $table->string('IssuedCapitalFileSize')->nullable();
+            $table->text('LastQuarterlyReportAttach')->nullable();
+            $table->string('LastQuarterlyReportFileSize')->nullable();
+            $table->boolean('final')->nullable();
         });
     }
 
@@ -29,6 +32,9 @@ class AddNewColumnsToLabourIncreaseAttachmentsTable extends Migration
         Schema::table('labour_increase_attachments', function (Blueprint $table) {
             $table->dropColumn('IssuedCapitalPath');
             $table->dropColumn('IssuedCapitalFileSize');
+            $table->dropColumn('LastQuarterlyReportAttach');
+            $table->dropColumn('LastQuarterlyReportFileSize');
+            $table->dropColumn('final');
         });
     }
 }

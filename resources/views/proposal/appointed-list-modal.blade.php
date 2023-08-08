@@ -207,6 +207,12 @@
                             <input required type="file" id="pledge-allegiance-attach" accept="application/pdf""
                                 class="form-control mt-2" name="PledgeAllegianceAttach" required>
                         </div>
+                        <div class="col-md-12 mt-2">
+                            <label for="pledge-allegiance-attach"><span class="en">Labour Card</span>
+                                <span class="mm">အလုပ်သမားမှတ်ပုံတင်ကဒ်ပြုလုပ်ပြီးပါက</span></label>
+                            <input type="file" id="labour_card_attach" accept="application/pdf"
+                                class="form-control mt-2" name="labourCardAttach">
+                        </div>
                         <input id="labourId" name="labourId" class="form-control mt-2" hidden>
                         <div id="more-attach" class="mt-3">
                             <div id="more-attach-append-area">

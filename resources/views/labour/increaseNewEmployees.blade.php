@@ -37,14 +37,31 @@
                 <span class="mm">နောက်ဆုံးသုံးလပတ် အစီရင်ခံစာ တင်ပြထားခြင်း ရှိ/မရှိ။</span>
             </p>
 
-            <input type="radio" id="quarterYes" name="quarter" value="1">
+            <input type="radio" checked id="quarterYes" name="quarter" value="1" onclick="return showHideQuarter(true)">
             <label for="quarterYes" style="margin-right: 20px;">
                 Yes
             </label>
-            <input type="radio" checked id="quarterNo" name="quarter" value="1">
+            <input type="radio" id="quarterNo" name="quarter" value="0" checked onclick="return showHideQuarter(false)">
             <label for="quarterNo">
                 No
             </label>
+            <p style="color: red;" class="mt-1 mb-2" id="quarterlyMsg">သုံးလပတ်အစီရင်ခံစာတင်ပါ။</p>
+        </div>
+
+        <div class="mt-2">
+            <p class="mb-1 fw-bold text-secondary">
+                <span class="en">Government Partner?</span>
+                <span class="mm">အစိုးရနှင့်ဖက်စပ်ဆောင်ရွက်ထားခြင်းဟုတ်/မဟုတ်</span>
+            </p>
+
+            <div>
+                <input name="add-government_partner" onclick="return showHideGovernmentPartner(false)" type="radio">
+                <label for="governmentYes" style="margin-right:20px">Yes</label>
+
+                <input name="add-government_partner" onclick="return showHideGovernmentPartner(true)" id="government_partner"
+                    type="radio" checked>
+                <label for="governmentNo">No</label>
+            </div>
         </div>
         {{-- <p class="fst-italic d-none" style="color: red;" id="quarterAlert">Note: You can submit the Quarterly Report online
             in the Reporting section of the Investor Portal <a href="{{ route('quarterlyReportList') }}">here</a> .</p> --}}
@@ -60,7 +77,7 @@
             <button class="btn btn-green {{$labourIncreaseDraft->count() == 0 ? 'd-none':''}}" >Confirm All</button>
         </form> --}}
 
-        <button class="btn btn-green  {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " data-bs-toggle="modal"
+        <button class="btn btn-green d-none {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " id="BO17_apply" data-bs-toggle="modal"
             data-bs-target="#increaseAtt">Apply</button>
         {{-- Backend Modify - * Add url to to employee form --}}
         <button data-bs-toggle="modal" data-bs-target="#increaseEmp" class="btn btn-outline-green "
@@ -127,6 +144,15 @@
             <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
         </div>
         <br>
+        <br>
+        <br>
+        <br>
+    </div>
+    <div id="partner_warning" class="d-none" >
+        <p class="mx-auto my-5 text-center text-danger fw-bold fs-4" style="width: 80%; max-width:1200px;">သက်ဆိုင်ရာဝန်ကြီးဌာနမှတဆင့် စာဖြင့်တင်ပြရန်ဖြစ်ပါသည်။</p>
+        <div class="container">
+            <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
+        </div>
         <br>
         <br>
         <br>
@@ -259,6 +285,21 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <div class="mt-2 mb-4">
+                        <p class="mb-1 fw-bold text-secondary">
+                            <span class="en">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
+                            <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
+                        </p>
+
+                        <input type="radio" id="Bo17FinalYes" name="final" value="1">
+                        <label for="finalYes" style="margin-right: 20px;">
+                            Yes
+                        </label>
+                        <input checked type="radio" id="Bo17FinalNo" name="final" value="0">
+                        <label for="finalNo">
+                            No
+                        </label>
+                    </div>
                     <div>
                         <label for="basic-url" class="form-label required">
                             <span class="en">Labour Increase Reason </span>
@@ -288,12 +329,43 @@
                         <input class="mt-2 form-control" id="bod-permit" type="file" name="BODPermit" required />
                     </div>
 
-                    <div class="mt-3">
-                        <label class="required" for="bod-permit">
+                    {{-- <div class="mt-3">
+                        <label class="required" for="bod-permit" >
                             <span class="en">Previous Increase Permit </span>
                             <span class="mm">ယခင်ဝန်ထမ်းတိုးမြှင်ခွင့်ပြုစာ </span>
                         </label>
                         <input required class="mt-2 form-control" id="bod-permit" type="file" name="increasePermit" />
+                    </div> --}}
+
+                    <div class="mt-3">
+                        <p>
+                            <span class="mm">ယခင်ဝန်ထမ်းတိုးမြှင့်ထားခြင်း ရှိ/မရှိ</span>
+                            <span class="en">Previous Increase Labour (Yes/No)</span>
+                        </p>
+                        <div>
+                            <input name="add-increase_permit" onclick="return showHideIncreasePermit(true)" type="radio">
+                            <label for="">Yes</label>
+                        </div>
+                        <div>
+                            <input name="add-increase_permit" onclick="return showHideIncreasePermit(false)" id="increase_permit"
+                                type="radio" checked>
+                            <label for="">No</label>
+                        </div>
+                        <div class="d-none mt-3" id="increase_permit_div">
+                            <label class="required" for="increase_permit">
+                                <span class="en">Previous Increase Labour Attachment </span>
+                                <span class="mm">ယခင်ဝန်ထမ်းတိုးမြှင့်ထားခြင်း ဖိုင်တွဲ </span>
+                            </label>
+                            <input class="mt-2 form-control" id="increase_permit" type="file" name="increasePermit" />
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <label class="required" for="last-quarter">
+                            <span class="en">Last Quarterly Report</span>
+                            <span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့်သုံးလပတ်အစီရင်ခံစာ </span>
+                        </label>
+                        <input required class="mt-2 form-control" id="last-quarter" type="file" name="lastQuarterlyReport" />
                     </div>
                     <div class="mt-3">
                         <p>
@@ -383,6 +455,42 @@
             } else {
                 $('#issued_capital').prop('required',false);
                 $('#issued_capital_div').addClass("d-none");
+            }
+        }
+
+        function showHideIncreasePermit(open) {
+            if (open) {
+                $('#increase_permit').prop('required',true);
+                $('#increase_permit_div').removeClass("d-none");
+                $('#increase_permit_div').scrollIntoView();
+            } else {
+                $('#increase_permit').prop('required',false);
+                $('#increase_permit_div').addClass("d-none");
+            }
+        }
+
+        function showHideGovernmentPartner(open) {
+            if (open) {
+                $('#government_partner').prop('required',true);
+                $('#buttons-section').removeClass("d-none");
+                $('#data-table-section').removeClass("d-none");
+                $('#partner_warning').addClass("d-none");
+            } else {
+                $('#government_partner').prop('required',false);
+                $('#buttons-section').addClass("d-none");
+                $('#data-table-section').addClass("d-none");
+                $('#partner_warning').removeClass("d-none");
+            }
+        }
+
+        function showHideQuarter(open){
+            if(open){
+                $('#BO17_apply').removeClass("d-none");
+                $('#quarterlyMsg').addClass('d-none');
+            }
+            else{
+                $('#BO17_apply').addClass("d-none");
+                $('#quarterlyMsg').removeClass('d-none');
             }
         }
 

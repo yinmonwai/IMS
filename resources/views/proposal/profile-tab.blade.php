@@ -216,7 +216,7 @@
                     <div class="col-6 mt-3">
                         <fieldset class="form-group">
                             <label class="required">
-                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                 <span class="en">Company Registration Date</span>
                             </label>
                             <input id="company_field" type="date" class="form-control"
@@ -427,7 +427,7 @@
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label class="required">
-                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                     <span class="en">Company Registration Date</span>
                                 </label>
                                 <input id="ultimateCompanyRegistrationDate" type="date" class="form-control"
@@ -630,7 +630,7 @@
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label class="required">
-                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                     <span class="en">Company Registration Date</span>
                                 </label>
                                 <input id="parentCompanyRegistrationDate" type="date" class="form-control"
@@ -1039,7 +1039,7 @@
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label class="required">
-                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                     <span class="en">Company Registration Date</span>
                                 </label>
                                 <input id="current_company_field" type="date" class="form-control"
@@ -1240,7 +1240,7 @@
                             <div class="col-6 mt-3">
                                 <fieldset class="form-group">
                                     <label class="required">
-                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                         <span class="en">Company Registration Date</span>
                                     </label>
                                     <input id="current_ultimateCompanyRegistrationDate" type="date" class="form-control"
@@ -1433,7 +1433,7 @@
                             <div class="col-6 mt-3">
                                 <fieldset class="form-group">
                                     <label class="required">
-                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                         <span class="en">Company Registration Date</span>
                                     </label>
                                     <input id="current_parentCompanyRegistrationDate" type="date" class="form-control"

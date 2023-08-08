@@ -8,6 +8,7 @@ use App\Models\AppointedLabourOpening;
 use App\Models\BuildingInformation;
 use App\Models\BusinessActivity;
 use App\Models\BusinessInformation;
+use App\Models\BusinessSector;
 use App\Models\BusinessSystem;
 use App\Models\BusinessTypeBySector;
 use App\Models\BusinessZone;
@@ -122,6 +123,9 @@ class ProfileController extends Controller
         $termranges = TermRange::all();
         $loanType = LoanType::all();
         $ownerTypes = OwnerType::all();
+        $businessSectors=BusinessSector::all();
+
+        // dd($businessSectors);
 
         View::share([
             'profile' => $profile,
@@ -174,6 +178,7 @@ class ProfileController extends Controller
             'machine_types',
             'creditorRelations',
             'termranges',
+            'businessSectors',
         ));
     }
 
@@ -997,9 +1002,9 @@ class ProfileController extends Controller
     {
         $validator = validator($request->all(), [
             'name' => 'required|max:191',
-            'email' => 'required|email|max:191',
-            'phone' => 'required|max:191',
-            'address' => 'required',
+            // 'email' => 'required|email|max:191',
+            // 'phone' => 'required|max:191',
+            // 'address' => 'required',
             'nationality_id' => 'required|exists:nationalities,id',
             'nrcandpassport' => 'required',
         ]);
@@ -2646,6 +2651,18 @@ class ProfileController extends Controller
                 $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
             }
 
+            $file9=null;
+            $LabourCardAttach=null;
+            $LabourCardFileSize=null;
+            if($request->file('labourCardAttach')) {
+                $file9 = $request->file('labourCardAttach');
+                $upload_path9 = public_path().'/labour_card_attach/';
+                $name9 = Str::random(40).'LabourCard'.time().'.'.$file9->getClientOriginalExtension();
+                $file9->move($upload_path9, $name9);
+                $LabourCardAttach = '/labour_card_attach/'.$name9;
+                $LabourCardFileSize = number_format(File::size(public_path($LabourCardAttach)) / 1048576, 3).' MB';
+            }
+
             $profile = Profile::where('user_id', Auth::user()->id)->first();
 
             $appointedLabour = AppointedLabourOpening::create([
@@ -2681,6 +2698,8 @@ class ProfileController extends Controller
                 'MICPermitFileSize' => $appointed_letterSize,
                 'PledgeAllegianceAttach' => $PledgeAllegiance,
                 'PledgeAllegianceFileSize' => $PledgeAllegianceSize,
+                'LabourCardAttach'=>$LabourCardAttach,
+                'LabourCardFileSize'=>$LabourCardFileSize,
             ]);
         } else {
             $appointedLabour = AppointedLabourOpening::find($request->labourId);
@@ -2743,6 +2762,22 @@ class ProfileController extends Controller
                 $PledgeAllegianceSize = $appointedLabour->PledgeAllegianceFileSize;
             }
 
+            if ($request->hasfile('labourCardAttach')) {
+                $filePath5 = public_path().$appointedLabour->LabourCardAttach;
+                File::delete($filePath5);
+
+                $file5 = $request->file('labourCardAttach');
+                $upload_path5 = public_path().'/labour_card_attach/';
+                $name5 = Str::random(40).'LabourCard'.time().'.'.$file5->getClientOriginalExtension();
+                $file5->move($upload_path5, $name5);
+                $LabourCardAttach = '/labour_card_attach/'.$name5;
+                $LabourCardFileSize = number_format(File::size(public_path($LabourCardAttach)) / 1048576, 3).' MB';
+            } else {
+                $LabourCardAttach = $appointedLabour->LabourCardAttach;
+                $LabourCardFileSize = $appointedLabour->LabourCardFileSize;
+            }
+
+
             $appointedLabour->update([
                 'LabourName' => $request->name,
                 'phone' => $request->phone,
@@ -2772,6 +2807,8 @@ class ProfileController extends Controller
                 'MICPermitFileSize' => $appointed_letterSize,
                 'PledgeAllegianceAttach' => $PledgeAllegiance,
                 'PledgeAllegianceFileSize' => $PledgeAllegianceSize,
+                'LabourCardAttach'=>$LabourCardAttach,
+                'LabourCardFileSize'=>$LabourCardFileSize,
             ]);
         }
 

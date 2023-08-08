@@ -18,13 +18,13 @@
                 </div>
                 <div class="col-4 form-group">
                     <fieldset class="form-group">
-                        <label class="required"><span class="mm">ဖုန်း</span><span class="en">Phone Number </span></label>
+                        <label><span class="mm">ဖုန်း</span><span class="en">Phone Number </span></label>
                         <input class="form-control directorPhone" name="directorPhone">
                     </fieldset>
                 </div>
                 <div class="col-4 form-group">
                     <fieldset class="form-group">
-                        <label class="required"><span class="mm">အီးမေး</span><span class="en">Email </span></label>
+                        <label><span class="mm">အီးမေး</span><span class="en">Email </span></label>
                         <input type="email" class="form-control directorEmail" name="directorEmail">
                     </fieldset>
                 </div>
@@ -49,7 +49,7 @@
                 </div>
                 <div class="col-12 form-group mt-3">
                     <fieldset class="form-group">
-                        <label class="required"><span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာအပြည့်အစုံ </span><span class="en">
+                        <label><span class="mm">ပြည်တွင်း/ပြည်ပလိပ်စာအပြည့်အစုံ </span><span class="en">
                                 Address In Details </span></label>
                         <textarea class="form-control directorAddress" name="‌address"></textarea>
                     </fieldset>

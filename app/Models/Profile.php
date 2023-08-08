@@ -33,6 +33,11 @@ class Profile extends Model
         return $this->belongsTo(BusinessActivity::class, 'businessActivity_id', 'id');
     }
 
+    public function businessSector()
+    {
+        return $this->hasOne(BusinessSector::class, 'id', 'business_sector_id');
+    }
+
     public function business_system()
     {
         return $this->belongsTo(BusinessSystem::class);

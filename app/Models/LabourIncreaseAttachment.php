@@ -9,5 +9,5 @@ class LabourIncreaseAttachment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['reason', 'companyLetterPath', 'companyLetterFileSize', 'BODPermitPath', 'BODPermitFileSize', 'applicationHead_id', 'IncreasePermitPath', 'IncreasePermitFileSize', 'IssuedCapitalPath', 'IssuedCapitalFileSize'];
+    protected $fillable = ['reason', 'companyLetterPath', 'companyLetterFileSize', 'BODPermitPath', 'BODPermitFileSize', 'applicationHead_id', 'IncreasePermitPath', 'IncreasePermitFileSize', 'IssuedCapitalPath', 'IssuedCapitalFileSize','final','LastQuarterlyReportAttach','LastQuarterlyReportFileSize'];
 }

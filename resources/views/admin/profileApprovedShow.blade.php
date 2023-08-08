@@ -1229,7 +1229,7 @@
 
                                 <div class="col-12 mt-3">
                                     <fieldset class="form-group">
-                                        <label>လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား</label> <br>
+                                        <label>ISIC Codeအရလုပ်ငန်းအမျိုးအစား</label> <br>
                                         <select name="comBusinessType" class="form-select investmentDiv" disabled>
                                             <option value="">Select</option>
                                             @foreach ($businessType as $result)

@@ -26,7 +26,7 @@
             </div>
             <div class="col-4">
                 <fieldset class="form-group">
-                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</span><span
+                    <label class="required"><span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span><span
                             class="en">
                             Registered Date</span></label>
                     <input type="date" class="form-control" value="{{ $profile->CompanyRegistrationDate }}"
@@ -171,13 +171,17 @@
         <div class="row mt-3">
             <h5><span class="mm">ရင်းနှီးမြှုပ်နှံမှုဆိုင်ရာအချက်အလက်များ <span class="en"> Investment
                         Information</span></h5>
+            <br>
+        </div>
+        <div class="row mt-3">
+            <p class="mm text-danger">တိုင်းဒေသကြီး/ပြည်နယ် ရင်းနှီးမြှုပ်နှံမှုကော်မတီများမှ အတည်ပြုမိန့်ရရှိထားပြီးဖြစ်ပါက နံပါတ်ရှေ့တွင်ပါဝင်သော အတိုကောက်စကားလုံးကိုပါဖြည့်သွင်းရန်(ဥပမာ-<br>ရန်ကုန်တိုင်း-ရကတ)</p>
         </div>
         <div class="row mt-3">
             <div class="col-6">
                 <fieldset class="form-group">
                     <label class="required">
-                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</span>
-                        <span class="en">Permit / Endorsement No. </span>
+                        <span class="mm">ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ် (မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)</span>
+                        <span class="en">Permit / Endorsement No. (Please Fill with Myanmar Language) </span>
                     </label>
                     <input class="form-control" value="{{ $profile->PermitNo ?? $user->permit_no }}"
                         name="comPermitno" {{ $profile->status == 2 ? 'disabled' : '' }}>

@@ -199,7 +199,7 @@
                     </div>
                     <div class="col-4">
                         <fieldset class="form-group">
-                            <label>ကုမ္ပဏီမှတ်ပုံတင်ရသည့်ရက်စွဲ</label>
+                            <label>ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</label>
                             <input type="date" class="form-control" value="{{ $profile->CompanyRegistrationDate }}"
                                 name="comRegisterDate"disabled>
                         </fieldset>
@@ -312,7 +312,7 @@
                 <div class="row mt-3">
                     <div class="col-6">
                         <fieldset class="form-group">
-                            <label>ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ်</label>
+                            <label>ခွင့်ပြုမိန့် (သို့မဟုတ်) အတည်ပြုမိန့်အမှတ် (မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)</label>
                             <input type="text" class="form-control" value="{{ $profile->PermitNo }}"
                                 name="comPermitno" disabled>
                         </fieldset>
@@ -615,7 +615,7 @@
                                     <div class="col-6 mt-3">
                                         <fieldset class="form-group">
                                             <label>
-                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                                 <span class="en">Company Registration Date</span>
                                             </label>
                                             <input id="company_field" type="date" class="form-control" disabled
@@ -838,7 +838,7 @@
                                         <div class="col-6 mt-3">
                                             <fieldset class="form-group">
                                                 <label>
-                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                                     <span class="en">Company Registration Date</span>
                                                 </label>
                                                 <input id="ultimateCompanyRegistrationDate" disabled type="date"
@@ -1054,7 +1054,7 @@
                                         <div class="col-6 mt-3">
                                             <fieldset class="form-group">
                                                 <label>
-                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                                     <span class="en">Company Registration Date</span>
                                                 </label>
                                                 <input id="company_field" type="date" class="form-control"
@@ -1460,7 +1460,7 @@
                                             <div class="col-6 mt-3">
                                                 <fieldset class="form-group">
                                                     <label class="">
-                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                                         <span class="en">Company Registration Date</span>
                                                     </label>
                                                     <input disabled id="current_company_field" type="date" class="form-control"
@@ -1663,7 +1663,7 @@
                                                 <div class="col-6 mt-3">
                                                     <fieldset class="form-group">
                                                         <label class="">
-                                                            <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                            <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                                             <span class="en">Company Registration Date</span>
                                                         </label>
                                                         <input disabled id="current_ultimateCompanyRegistrationDate" type="date" class="form-control"
@@ -1864,7 +1864,7 @@
                                                 <div class="col-6 mt-3">
                                                     <fieldset class="form-group">
                                                         <label class="">
-                                                            <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထုတ်သည့်ရက်စွဲ</span>
+                                                            <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
                                                             <span class="en">Company Registration Date</span>
                                                         </label>
                                                         <input disabled id="current_parentCompanyRegistrationDate" type="date" class="form-control"
@@ -2926,6 +2926,7 @@
                                         <th>ဝန်ထမ်းဓာတ်ပုံ</th>
                                         <th>နိုင်ငံကူးလက်မှတ် မိတ္တူ</th>
                                         <th>ကတိဝန်ခံချက် </th>
+                                        <th>အလုပ်သမားမှတ်ပုံတင်ကဒ်</th>
                                         <th>Additional Attachments</th>
                                     </tr>
                                 </thead>
@@ -2962,6 +2963,14 @@
                                                     class="btn btn-primary ">View</a></td>
                                             <td><a href="{{ asset($result->PledgeAllegianceAttach) }}" target="_blank"
                                                     class="btn btn-primary ">View</a></td>
+                                            <td>
+                                            @if ($result->LabourCardAttach)
+                                                <a href="{{ asset($result->LabourCardAttach) }}" target="_blank"
+                                                    class="btn btn-primary ">View</a>
+                                            @else
+                                                -
+                                            @endif
+                                            </td>
                                             <td>
                                                 @forelse ($result->media as $m)
                                                     <a href="{{ $m->getFullUrl() }}" target="_blank"

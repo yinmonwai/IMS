@@ -174,19 +174,32 @@
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> ရှိပါသည်။</td>
                                 </tr>
-                                {{-- <tr class="lh-lg">
+                                <tr class="lh-lg">
                                     <td>၁၀။</td>
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
-                                    @if ($labourDetail->final == 0)
+                                    @if ($application_head->increase_attachment->final == 0)
                                         <td class="ps-4">
-                                            <span class="pe-3">-</span>မရှိပါ။
+                                            <span class="pe-3">-</span> မရှိပါ။
                                         </td>
                                     @else
                                         <td class="ps-4">
-                                            <span class="pe-3">-</span>ရှိပါသည်။
+                                            <span class="pe-3">-</span> ရှိပါသည်။
                                         </td>
                                     @endif
-                                </tr> --}}
+                                </tr>
+                                <tr class="lh-lg">
+                                    <td>၁၁။</td>
+                                    <td>ယခင်ဝန်ထမ်းတိုးမြှင့်ထားခြင်း(ရှိ/မရှိ)</td>
+                                    @if ($application_head->increase_attachment->IncreasePermitPath==0)
+                                        <td class="ps-4">
+                                            <span class="pe-3">-</span> မရှိပါ။
+                                        </td>
+                                    @else
+                                        <td class="ps-4">
+                                            <span class="pe-3">-</span> ရှိပါသည်။
+                                        </td>
+                                    @endif
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -316,9 +329,15 @@
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div
-                        class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IncreasePermitPath == null) d-none @endif">
+                        class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IssuedCapitalPath == null) d-none @endif">
                         <p><span class="">Issued capital Attachment</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
                         <a href="{{ URL::to($application_head->increase_attachment->IssuedCapitalPath) }}"
+                            class="btn btn-outline-green">View</a>
+                    </div>
+                    <div
+                        class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->LastQuarterlyReportAttach == null) d-none @endif">
+                        <p><span class="">Last Quarterly Report</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
+                        <a href="{{ URL::to($application_head->increase_attachment->LastQuarterlyReportAttach) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     @if ($application_head->attachments)

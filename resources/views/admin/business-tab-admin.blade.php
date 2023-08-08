@@ -5,7 +5,10 @@
 
             <div class="col-12 mt-3">
                 <fieldset class="form-group">
-                    <label>လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား</label> <br>
+                    <label for=""
+                    class="modallabel col-md-12 mt-3 mb-2">လုပ်ငန်းကဏ္ဍ</label>
+                    <input class="form-control mb-3" disabled value="{{ $profile->businessSector?->name }}">
+                    <label class="mb-2" >ISIC Codeအရလုပ်ငန်းအမျိုးအစား</label> <br>
                     <select name="comBusinessType" class="form-select investmentDiv" disabled>
                         <option value="">Select</option>
                         @foreach ($businessType as $result)
@@ -15,10 +18,9 @@
                         @endforeach
                     </select>
                     <label for=""
-                        class="modallabel col-md-12 mt-3">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</label>
+                        class="modallabel col-md-12 mt-3 mb-2">လုပ်ငန်းဆောင်ရွက်မှုစနစ်</label>
                     <input class="form-control" disabled value="{{ $profile->business_system?->name }}">
-                    <label class="modallabel col-md-12 mt-3" style="padding:0px;">လုပ်ငန်းအမျိုးအစား
-                        (အသေးစိတ်)</label>
+                    <label class="modallabel col-md-12 mt-3" style="padding:0px;">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါ လုပ်ငန်းအမျိုးအစား</label>
                     <input type="text" name="businessTypeDes" class="form-control mt-2"
                         value="{{ $profile->BusinessTypeDes }}" disabled>
                 </fieldset>
@@ -170,11 +172,11 @@
                                     @foreach ($directors as $result)
                                         <tr>
                                             <td>{{ $result->name }}</td>
-                                            <td>{{ $result->phone }}</td>
-                                            <td>{{ $result->email }}</td>
+                                            <td>{{ $result->phone ?? '-' }}</td>
+                                            <td>{{ $result->email ?? '-' }}</td>
                                             <td>{{ $result->nationality?->NationalityName }}</td>
                                             <td>{{ $result->nrcandpassport }}</td>
-                                            <td>{{ $result->address }}</td>
+                                            <td>{{ $result->address ?? '-' }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>

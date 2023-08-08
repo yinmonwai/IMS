@@ -4,6 +4,7 @@ namespace App\View\Composers;
 
 use App\Models\AppDetailReinvestmentAmount;
 use App\Models\BusinessActivity;
+use App\Models\BusinessSector;
 use App\Models\BusinessSystem;
 use App\Models\BusinessTypeBySector;
 use App\Models\CompanyStatus;
@@ -83,6 +84,7 @@ class ProfileComposer
             'companyStatus' => CompanyStatus::all(),
             'ISICBtype' => BusinessTypeBySector::all(),
             'businessType' => BusinessActivity::all(),
+            'businessSectors'=>BusinessSector::all(),
 
             'investDiv' => DB::table('profiles')
                 ->join('business_activities', 'business_activities.id', '=', 'profiles.businessActivity_id')

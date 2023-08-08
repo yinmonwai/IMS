@@ -18,24 +18,13 @@ $(document).ready(function () {
           let foreignAddress = "";
           $.each(response.director, function (key, item) {
             let directorData = "<tr>\
-								<td>" +
-              item.name +
-"</td>\
-								<td>" +
-              item.phone +
-"</td>\
-								<td>" +
-              item.email +
-"</td>\
-								<td>" +
-              item.nationality?.NationalityName +
-"</td>\
-								<td>" +
-              item.nrcandpassport +
-"</td>\
-								<td>" +
-              item.address +
-              "</td>";
+            <td>" + (item.name ?? '-') + "</td>\
+            <td>" + (item.phone ?? '-') + "</td>\
+            <td>" + (item.email ?? '-') + "</td>\
+            <td>" + (item.nationality?.NationalityName ?? '-') + "</td>\
+            <td>" + (item.nrcandpassport ?? '-') + "</td>\
+            <td>" + (item.address ?? '-') + "</td>\
+          </tr>";
 
             if (profileStatus != 2) {
               directorData +=

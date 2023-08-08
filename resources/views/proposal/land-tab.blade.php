@@ -64,14 +64,14 @@
             <div id="permitLandDiv" class="row p-3">
                 <label>
                     <span class="mm">
-                        Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ်
+                        Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ်(မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)
                         <small class="text-danger">
                             ** မြေကွက်တစ်ကွက်ထက်ပိုပါက မြေကွက်အမှတ်အား အစဉ်လိုက် ပေါင်းရေးပေးပါရန် **
                         </small>
                     </span>
                     <span class="en">
                         Detail Information of Place(s) of Investment Project that will be described on the
-                        Permit/ Endorsement
+                        Permit/ Endorsement(Please Fill with Myanmar Language)<br>
                         <small class="text-danger">
                             ** If the place(s) of Investment project is carried out on more than one plot,
                             please describe all the plot numbers in order **

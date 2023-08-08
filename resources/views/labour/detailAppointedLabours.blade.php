@@ -253,9 +253,19 @@
             <div class="col-md-3">
                 <a href="{{ URL::to($appointLabourOpening->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
             </div>
-
         </div>
         <hr>
+        @if($appointLabourOpening->LabourCardAttach)
+            <div class="row mt-5">
+                <div class="col-md-3">
+                    <label for=""><span class="en">Labour Card</span><span
+                            class="mm">အလုပ်သမားမှတ်ပုံတင်ကဒ်</span></label>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ URL::to($appointLabourOpening->LabourCardAttach) }}" class="btn btn-sm btn-info">View</a>
+                </div>
+            </div>
+        @endif
         <div class="row mt-3">
             @forelse ($appointLabourOpening->media as $m)
                 <div class="col-md-3 mt-3">

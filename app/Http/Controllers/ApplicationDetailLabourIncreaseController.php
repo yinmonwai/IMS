@@ -250,6 +250,17 @@ class ApplicationDetailLabourIncreaseController extends Controller
             $att4 = '/issued_capital_attach/'.$name4;
             $issuedCapitalFileSize = number_format(File::size(public_path($att4)) / 1048576, 4).' MB';
         }
+        $att5 = null;
+        $LastQuarterlyReportFileSize=null;
+        if ($request->file('lastQuarterlyReport')) {
+            $LastQuarterlyReportAttach = $request->file('lastQuarterlyReport');
+            $upload_path5 = public_path().'/last_quarterly_report_attach/';
+            $name5 = Str::random(40).'lastQuarterlyReport'.time().'.'.$LastQuarterlyReportAttach->getClientOriginalExtension();
+            $LastQuarterlyReportAttach->move($upload_path5, $name5);
+            $att5 = '/last_quarterly_report_attach/'.$name5;
+            $LastQuarterlyReportFileSize = number_format(File::size(public_path($att5)) / 1048576, 5).' MB';
+        }
+
         LabourIncreaseAttachment::create([
             'applicationHead_id' => $application_head->id,
             'reason' => $request->reason,
@@ -261,6 +272,10 @@ class ApplicationDetailLabourIncreaseController extends Controller
             'IncreasePermitFileSize' => $incPermitFileSize,
             'IssuedCapitalPath' => $att4,
             'IssuedCapitalFileSize' => $issuedCapitalFileSize,
+            'final'=>$request->final,
+            'LastQuarterlyReportAttach'=>$att5,
+            'LastQuarterlyReportFileSize'=>$LastQuarterlyReportFileSize,
+
         ]);
 
         $i = 0;

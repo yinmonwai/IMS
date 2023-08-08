@@ -12,6 +12,7 @@ $(document).ready(function () {
     $("#labour-notry-attach").prop("required", true);
     $("#passportAtt").prop("required", true);
     $("#pledge-allegiance-attach").prop("required", true);
+
     moreAttachAppendArea.innerHTML = "";
   });
 
@@ -22,7 +23,7 @@ $(document).ready(function () {
       url: route("getAppointedEmployee"),
       dataType: "json",
       success: function (response) {
-        //  console.log(response.director)
+        //  console.log('hello',response.director)
         if (response.appointedLabours.length !== 0) {
           let profileStatus = response.profile[0].status;
           $("#appointedListTable").html("");
@@ -104,6 +105,7 @@ $(document).ready(function () {
         $("#labour-notry-attach").prop("required", false);
         $("#passportAtt").prop("required", false);
         $("#pledge-allegiance-attach").prop("required", false);
+        $("#labour_card_attach").prop("required",false);
 
         $("#empName").val(item.LabourName);
         $("#phoneNo").val(item.phone);
@@ -165,55 +167,70 @@ $(document).ready(function () {
           item.StayExtensionTime,
         );
 
-        labour_attachment = `<div class="border p-3">
-                                            <div class="row">
-                                                <div class="col-6">
-                                                    <div class="row">
-                                                        <div class="col-md-9">
-                                                            <label for=""><span class="en">Appointed Letter (MIC Permit)
-                                                            </span><span class="mm"> MIC မှ ခန့်အပ်စာ </span></label>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <a href="${item.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-6">
-                                                    <div class="row">
-                                                        <div class="col-md-9">
-                                                            <label for=""><span class="en"> Labour's Photo </span><span
-                                                            class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <a href="${item.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="row mt-3">
-                                                <div class="col-6">
-                                                    <div class="row">
-                                                        <div class="col-md-9">
-                                                            <label for=""><span class="en"> Passport Copy </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ </span></label>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <a href="${item.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="col-6">
-                                                    <div class="row">
-                                                        <div class="col-md-9">
-                                                            <label for=""><span class="en">Pledge of
-                                                            Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
-                                                        </div>
-                                                        <div class="col-md-3">
-                                                            <a href="${item.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            </div>`;
+        labour_attachment =
+        `<div class="border p-3">
+            <div class="row">
+                <div class="col-6">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <label for=""><span class="en">Appointed Letter (MIC Permit)
+                            </span><span class="mm"> MIC မှ ခန့်အပ်စာ </span></label>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="${item.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <label for=""><span class="en"> Labour's Photo </span><span
+                            class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="${item.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-6">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <label for=""><span class="en"> Passport Copy </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ </span></label>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="${item.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <label for=""><span class="en">Pledge of
+                            Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="${item.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>
+                        </div>
+                    </div>
+                </div>`
+                if (item.LabourCardAttach){
+                    labour_attachment +=
+                    `<div class="col-6 mt-3">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <label for=""><span class="en">Labour Card</span>
+                                <span class="mm">အလုပ်သမားမှတ်ပုံတင်ကဒ်ပြုလုပ်ပြီးပါက</span></label>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="${item.LabourCardAttach}" class="btn btn-primary " target="_blank">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }
+            labour_attachment += '</div>';
         $("#labourAttachment").html("");
         $("#labourAttachment").append(labour_attachment);
       },

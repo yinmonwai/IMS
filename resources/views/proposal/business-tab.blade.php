@@ -7,9 +7,24 @@
         <div class="row">
 
             <div class="col-12 mt-3">
+                <div class="col mb-3">
+                    <label for="" class="modallabel col-md-12 mt-3 required"><span class="en">Business
+                            Sectors </span><span class="mm">လုပ်ငန်းကဏ္ဍ </span></label>
+                    <select name="businessSectors" class="form-select mt-1 businessSectors"
+                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                        <option value="">Select</option>
+                        @foreach ($businessSectors as $sec)
+                            <option data-profile="{{ $sec->profile_id }}" value="{{ $sec->id }}"
+                                data-lang_en="{{ $sec->name }}" data-lang_mm="{{ $sec->nameMM }}"
+                                {{ $sec->id == $profile->business_sector_id ? 'selected' : '' }}>
+                                {{ $sec->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
                 <fieldset class="form-group">
-                    <label class="required"><span class="mm">လုပ်ငန်းဆောင်ရွက်မှု အမျိုးအစား </span><span class="en">Type of
-                            Business </span></label> <br>
+                    <label class="required"><span class="mm">ISIC Codeအရလုပ်ငန်းအမျိုးအစား </span><span class="en">Type of
+                            Business (ISIC Code) </span></label> <br>
                     <select name="comBusinessType" class="form-select search"
                         {{ $profile->status == 2 ? 'disabled' : '' }}>
                         <option value="">Select</option>
@@ -47,8 +62,8 @@
                         </div>
                     </div>
                     <label class="modallabel col-md-12 mt-3 required" style="padding:0px;"><span
-                            class="mm">လုပ်ငန်းအမျိုးအစား (အသေးစိတ်) </span><span class="en">
-                            Type of Business (Detail) </span></label>
+                            class="mm">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်ပါ လုပ်ငန်းအမျိုးအစား</span><span class="en">
+                            Type of Business (As Per Proposal) </span></label>
                     <textarea name="businessTypeDes" class="form-control mt-2" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->BusinessTypeDes }}</textarea>
                 </fieldset>
             </div>

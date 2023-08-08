@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Proposal\Traits\Submit;
+use App\Models\BusinessSector;
 use Illuminate\Http\Request;
 
 class BusinessController extends Controller
@@ -46,6 +47,7 @@ class BusinessController extends Controller
             'local_sale_ratio' => $request->localBusinessRatio,
             'foreign_sale_ratio' => $request->foreignBusinessRatio,
             'is_phase_construction' => request('is_phase_construction'),
+            'business_sector_id'=>$request->businessSectors,
         ]);
     }
 }

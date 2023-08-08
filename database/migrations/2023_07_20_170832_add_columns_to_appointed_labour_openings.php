@@ -16,6 +16,8 @@ class AddColumnsToAppointedLabourOpenings extends Migration
         Schema::table('appointed_labour_openings', function (Blueprint $table) {
             $table->text('AirlineTicket')->nullable();
             $table->string('AirlineTicketFileSize')->nullable();
+            $table->text('LabourCardAttach')->nullable();
+            $table->string('LabourCardFileSize')->nullable();
         });
     }
 
@@ -29,6 +31,8 @@ class AddColumnsToAppointedLabourOpenings extends Migration
         Schema::table('appointed_labour_openings', function (Blueprint $table) {
             $table->dropColumn('AirlineTicket');
             $table->dropColumn('AirlineTicketFileSize');
+            $table->dropColumn('LabourCardAttach');
+            $table->dropColumn('LabourCardFileSize');
         });
     }
 }
