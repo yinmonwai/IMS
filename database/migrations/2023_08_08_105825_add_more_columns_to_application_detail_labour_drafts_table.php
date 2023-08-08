@@ -14,6 +14,7 @@ class AddMoreColumnsToApplicationDetailLabourDraftsTable extends Migration
     public function up()
     {
         Schema::table('application_detail_labour_drafts', function (Blueprint $table) {
+            $table->string('stay_duration')->nullable();
             $table->string('entry')->nullable();
             $table->text('receipt')->nullable();
             $table->string('receiptFileSize')->nullable();
@@ -28,6 +29,7 @@ class AddMoreColumnsToApplicationDetailLabourDraftsTable extends Migration
     public function down()
     {
         Schema::table('application_detail_labour_drafts', function (Blueprint $table) {
+            $table->dropColumn('stay_duration');
             $table->dropColumn('entry');
             $table->dropColumn('receipt');
             $table->dropColumn('receiptFileSize');

@@ -81,7 +81,7 @@
                                     style="object-fit: cover; border-radius:100%;">
                             </div>
                             <div class="row">
-                                <p class="col-6"><span class="en">Name</span><span class="mm">နာမည်</span></p>
+                                <p class="col-6"><span class="en">Name</span><span class="mm">နာမည် </span></p>
                                 {{-- Backend Modify - * Add Employee name --}}
                                 <p class="col-6 text-center">{{ $appointLabourOpening->LabourName }}</p>
                             </div>

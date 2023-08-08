@@ -270,7 +270,7 @@ class LabourApplicationController extends Controller
             'PassportExpireDate' => $request->passportExpireDate,
             'ArrivalDate' => $request->arrivalDate,
             'StayExpireDate' => $request->stayExpireDate,
-            // 'StayExtensionTime' => $request->stayExtentionTime,
+            'StayExtensionTime' => '',
             'LocalAddress' => $request->localAddress,
             'ForeignAddress' => $request->foreignAddress,
             'StartWorkingDate' => $request->startWorkingDate,
@@ -465,7 +465,7 @@ class LabourApplicationController extends Controller
             'PassportExpireDate' => $request->passportExpireDate,
             'ArrivalDate' => $request->arrivalDate,
             'StayExpireDate' => $request->stayExpireDate,
-            // 'StayExtensionTime' => $request->stayExtentionTime,
+            'StayExtensionTime' => '',
             'LocalAddress' => $request->localAddress,
             'ForeignAddress' => $request->foreignAddress,
             'StartWorkingDate' => $request->startWorkingDate,
@@ -902,7 +902,7 @@ class LabourApplicationController extends Controller
                 'PassportExpireDate' => $detail->PassportExpireDate,
                 'ArrivalDate' => $detail->ArrivalDate,
                 'StayExpireDate' => $detail->StayExpireDate,
-                // 'StayExtensionTime' => $detail->StayExtensionTime,
+                'StayExtensionTime' => '',
                 'LocalAddress' => $detail->LocalAddress,
                 'ForeignAddress' => $detail->ForeignAddress,
                 'StartWorkingDate' => $detail->StartWorkingDate,
@@ -1086,7 +1086,7 @@ class LabourApplicationController extends Controller
             'PassportExpireDate' => null,
             'ArrivalDate' => null,
             'StayExpireDate' => null,
-            // 'StayExtensionTime' => $request->stayExtentionTime,
+            'StayExtensionTime' => '',
             'stayExtension_id' => $request->workPermit,
             'LocalAddress' => $request->localAddress,
             'ForeignAddress' => $request->foreignAddress,
@@ -1182,7 +1182,7 @@ class LabourApplicationController extends Controller
         $appointedLabourOpening->update(['CurrentSalary' => $request->currentSalary]);
         $appointedLabourOpening->update(['currency_id' => $request->currency_id]);
         $appointedLabourOpening->update(['country_id' => $request->country_id]);
-        // $appointedLabourOpening->update(['StayExtensionTime' => $request->stayExtentionTime]);
+        $appointedLabourOpening->update(['StayExtensionTime' => $request->stayExtentionTime]);
 
         $appointedLabourOpening->update(['stayExtension_id' => $request->workPermit]);
         $appointedLabourOpening->update(['StartWorkingDate' => $request->startWorkingDate]);
