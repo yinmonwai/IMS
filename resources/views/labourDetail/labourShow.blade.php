@@ -197,11 +197,12 @@
                                     <td><span class="mm">{{ formatDateMM($ad->StayExpireDate) }}</span><span class="en">{{ formatDateEN($ad->StayExpireDate) }}</span></td>
                                     <td>
                                         @foreach ($ad->education as $edu)
-                                            {{ $edu->education_background->edubackground}},
+                                            | {{ $edu->education_background->edubackground}},
+                                            {{ $edu->certificateNumber }},
                                             {{$edu->degreeName}},
-                                            {{$edu->major}}, <br>
+                                            {{$edu->major}},
                                             {{$edu->certificateNo}},
-                                            {{$edu->InstitutionName}}
+                                            {{$edu->InstitutionName}}<br>
                                         @endforeach
                                     </td>
                                     <td><span class="mm">{{ formatDateMM($ad->ArrivalDate) }}</span> <span class="en">{{ formatDateEN($ad->ArrivalDate) }}</span></td>

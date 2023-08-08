@@ -248,9 +248,7 @@ class AppointedLabourOpeningController extends Controller
 
     public function editApproveLabour($id)
     {
-        // dd($id);
         $appointLabourOpening = ApplicationDetailLabour::find($id);
-        // dd($appointLabourOpening);
         $nationalities = Nationality::all();
         $positions = Position::all();
         $countries = Country::all();

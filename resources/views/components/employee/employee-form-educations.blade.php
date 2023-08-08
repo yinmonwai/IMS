@@ -3,68 +3,76 @@
 
 {{-- Education Form --}}
 <div class="px-3 py-4 rounded mt-4" id="education-form-{{ $id }}" style="background-color: rgb(241, 241, 241);">
-    <div class="col-md-12 mt-3">
-        <label class="required" for="eduBackground"><span class="en">Educational Background </span><span
-                class="mm">ပညာအရည်အချင်း </span></label>
+    <div class="row">
+        <div class="col-md-6 mt-4">
+            <label class="required" for="eduBackground"><span class="en">Educational Background </span><span
+                      class="mm">ပညာအရည်အချင်း </span></label>
         <select class="form-control mt-3" required name="eduBackground[]">
-            <option value="">Select an option</option>
-            @foreach ($edubackgrounds as $edubackground)
-                <option @if ($edubg == $edubackground->id) selected @endif value="{{$edubackground->id}}">{{$edubackground->edubackground}}</option>
-            @endforeach
-        </select>
-    </div>
-    <div class="col-md-12 mt-4">
-        <label class="required" for="degreeName"><span class="en">Degree Name</span><span
-                class="mm">ဘွဲ့အမည်</span></label>
-        <input required type="text" name="degreeName[]" class="mt-3 form-control"
-            value="{{ $degreeName }}">
-    </div>
-    <div class="col-md-12 mt-4">
-        <label class="required" for="major"><span class="en">Major</span><span
-                class="mm">အထူးပြုဘာသာရပ်</span></label>
-        <input required type="text" name="major[]" class="mt-3 form-control"
-            value="{{ $major }}">
-    </div>
-    <div class="col-md-12 mt-4">
-        <label for="certificateNo"><span class="en">Certificate Number</span><span
-                class="mm">ဆရာအတတ်သင်လက်မှတ်(ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
-        <input type="text" name="certificateNo[]" class="mt-3 form-control"
-            value="{{ $certificateNo }}">
-    </div>
-    <div class="col-md-12 mt-4">
-        <label class="required" for="institutionName"><span class="en">Institution Name </span><span
-                class="mm">ကျောင်း/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
-        <input required type="text" name="institutionName[]" class="mt-3 form-control"
-            value="{{ $institutionName }}">
+                <option value="">Select an option</option>
+                @foreach ($edubackgrounds as $edubackground)
+                    <option value="{{ $edubackground->id }}" @if ($edubg == $edubackground->id) selected @endif>
+                        {{ $edubackground->edubackground }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-6 mt-4">
+            <label class="required" for="degreeName"><span class="en">Degree Name</span><span
+                      class="mm">ဘွဲ့အမည်</span></label>
+            <input class="mt-3 form-control" name="degreeName[]" type="text" value="{{ $degreeName }}" required>
+        </div>
+        <div class="col-md-6 mt-4">
+            <label class="required" for="certificateNumber"><span class="en">Certificate Number</span><span
+                      class="mm">ဘွဲ့လက်မှတ်အမှတ်စဉ်</span></label>
+            <input class="mt-3 form-control" id="certificateNumber" name="certificateNumber[]" type="text"
+                   value="{{ $certificateNum }}" required>
+        </div>
+        <div class="col-md-6 mt-4">
+            <label class="required" for="major"><span class="en">Major</span><span
+                      class="mm">အထူးပြုဘာသာရပ်</span></label>
+            <input class="mt-3 form-control" name="major[]" type="text" value="{{ $major }}" required>
+        </div>
+        <div class="col-md-6 mt-4">
+            <label class="required" for="certificateNo"><span class="en">Teacher Training Certificate</span><span
+                      class="mm">ဆရာအတတ်သင်လက်မှတ် (ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
+            <input class="mt-3 form-control" name="certificateNo[]" type="text" value="{{ $certificateNo }}">
+        </div>
+        <div class="col-md-6 mt-4">
+            <label class="required" for="institutionName"><span class="en">Institution Name </span><span
+                      class="mm">ကျောင်း/အစိုးရအဖွဲ့အစည်းအမည် </span></label>
+            <input class="mt-3 form-control" name="institutionName[]" type="text" value="{{ $institutionName }}"
+                   required>
+        </div>
     </div>
 
     <div class="row mt-4">
         <div class="col-md-6">
             <label class="required" for="courseStartDate"><span class="en">Start Date </span><span
-                    class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ) </span></label>
-            <input required type="date" class="mt-3 form-control" id="impeduFrom" oninput="impEduLastDate()"
-                name="courseStartDate[]" value="{{ $startDate }}">
+                      class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ) </span></label>
+            <input class="mt-3 form-control" id="impeduFrom" name="courseStartDate[]" type="date"
+                   value="{{ $startDate }}" required oninput="impEduLastDate()">
         </div>
 
         <div class="col-md-6">
             <label class="required" for="courseEndDate"><span class="en">End Date </span><span
-                    class="mm">တက်ရောက်ခဲ့သည့်ကာလ(အထိ) </span></label>
-            <input style="background-color:var(--bs-form-control-disabled-bg); opacity:1;" required type="date" class="mt-3 form-control" id="impeduTo" readonly name="courseEndDate[]"
-                value="{{ $endDate }}">
+                      class="mm">တက်ရောက်ခဲ့သည့်ကာလ(အထိ) </span></label>
+            <input class="mt-3 form-control" id="impeduTo" name="courseEndDate[]" type="date"
+                   value="{{ $endDate }}" style="background-color:var(--bs-form-control-disabled-bg); opacity:1;"
+                   required readonly>
         </div>
         <div class="col-md-4 mt-3">
             <label><span class="mm">နှစ်</span><span class="en">Year</span></label>
-            <input type="number" class="mt-1 form-control" oninput="impEduLastDate()" name="impeduYear"
-                id="impeduYear">
+            <input class="mt-1 form-control" id="impeduYear" name="impeduYear" type="number"
+                   oninput="impEduLastDate()">
         </div>
         <div class="col-md-4 mt-3">
             <label><span class="mm">လ</span><span class="en">Month</span></label>
-            <input type="number" class="mt-1 form-control" oninput="impEduLastDate()" name="impeduMonth"
-                id="impeduMonth">
+            <input class="mt-1 form-control" id="impeduMonth" name="impeduMonth" type="number"
+                   oninput="impEduLastDate()">
         </div>
         <div class="col-md-4 mt-3">
             <label><span class="mm">ရက်</span><span class="en">Day</span></label>
-            <input type="number" class="mt-1 form-control" oninput="impEduLastDate()" name="impeduDay" id="impeduDay">
+            <input class="mt-1 form-control" id="impeduDay" name="impeduDay" type="number"
+                   oninput="impEduLastDate()">
         </div>
     </div>
 
@@ -75,8 +83,8 @@
 
     @if ($id !== 0)
         <div class="d-flex mt-3 pe-3 justify-content-end">
-            <button type="button" data-id="{{ $id }}" class="btn btn-danger remove"><i
-                    data-id="{{ $id }}" class="far fa-trash-alt text-white remove"></i></button></td>
+            <button class="btn btn-danger remove" data-id="{{ $id }}" type="button"><i
+                    class="far fa-trash-alt text-white remove" data-id="{{ $id }}"></i></button></td>
             </tr>
         </div>
     @endif
@@ -96,15 +104,14 @@
             var year = parseInt(document.getElementById('impeduYear').value) || 0;
             var month = parseInt(document.getElementById('impeduMonth').value) || 0;
             var day = parseInt(document.getElementById('impeduDay').value) || 0;
-            if(year || month || day){
+            if (year || month || day) {
                 var noOfmonths = (year * 12) + month;
                 dt = new Date(document.getElementById('impeduFrom').value);
                 dt.setMonth(dt.getMonth() + noOfmonths);
                 dt.setDate(dt.getDate() + day);
                 dt.setDate(dt.getDate() - 1)
                 $('#impeduTo').val(dt.toISOString().split('T')[0]);
-            }
-            else{
+            } else {
                 $('#impeduTo').val("");
             }
         }

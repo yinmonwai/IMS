@@ -105,7 +105,7 @@ class LabourApplicationController extends Controller
             ->where('status_id', '!=', 9)
             ->get();
         $edubackgrounds = EducationBackground::all();
-        return view('labour.employeeForm', compact('nationalities', 'currencies', 'positions', 'detaildraft', 'countries', 'appHeads', 'edubackgrounds'));
+        return view('labour.employeeForm', compact('nationalities', 'currencies', 'positions', 'detaildraft', 'countries', 'appHeads', 'edubackgrounds', 'detaildraft'));
     }
 
     public function storeDraft(Request $request)
@@ -191,6 +191,11 @@ class LabourApplicationController extends Controller
         $file10->move($upload_path10, $name10);
         $cvForm = '/cv_form_attach/'.$name10;
         // dd($ListEmployment);
+        $file11 = $request->file('receipt');
+        $upload_path11 = public_path().'/receipt/';
+        $name11 = Str::random(40).'Receipt'.time().'.'.$file11->getClientOriginalExtension();
+        $file11->move($upload_path11, $name11);
+        $receipt = '/receipt/'.$name11;
 
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size(public_path($certificate)) / 1048576, 3).' MB';
@@ -202,6 +207,7 @@ class LabourApplicationController extends Controller
         $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
         $CompanyExtractFileSize = number_format(File::size(public_path($CompanyExtract)) / 1048576, 3). 'MB';
         $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
+        $receiptFileSize = number_format(File::size(public_path($receipt)) / 1048576, 3). ' MB';
         // $ListEmploymentFileSize = number_format(File::size(public_path($ListEmployment)) / 1048576, 3).' MB';
         // $appointedListFileSize = number_format(File::size(public_path($appointedList)) / 1048576, 3).' MB';
 
@@ -264,7 +270,7 @@ class LabourApplicationController extends Controller
             'PassportExpireDate' => $request->passportExpireDate,
             'ArrivalDate' => $request->arrivalDate,
             'StayExpireDate' => $request->stayExpireDate,
-            'StayExtensionTime' => $request->stayExtentionTime,
+            // 'StayExtensionTime' => $request->stayExtentionTime,
             'LocalAddress' => $request->localAddress,
             'ForeignAddress' => $request->foreignAddress,
             'StartWorkingDate' => $request->startWorkingDate,
@@ -312,6 +318,10 @@ class LabourApplicationController extends Controller
             'working_year' => $request->impyear,
             'working_month' => $request->impmonth,
             'visa_type' => $request->visa_type,
+            'stay_duration' => $request->stayDuration,
+            'entry' => $request->entry,
+            'receipt' => $receipt,
+            'receiptFileSize' => $receiptFileSize
         ]);
 
         foreach ($request->eduBackground as $key => $eduBackground) {
@@ -319,10 +329,12 @@ class LabourApplicationController extends Controller
                 'courseStartDate.*' => 'required|min:1|date',
                 'courseEndDate.*' => 'required|min:1|date|after_or_equal:StartDate'
             ]);
-            EducationDraft::create([
+            // dd($request->certificateNumber[$key]);
+            $education = EducationDraft::create([
                 'labourDetailDraft_id' => $labourDetailDraft->id,
                 'education_background_id' => $eduBackground,
                 'degreeName' => $request->degreeName[$key],
+                'certificateNumber' => $request->certificateNumber[$key],
                 'major' => $request->major[$key],
                 'certificateNo' => $request->certificateNo[$key],
                 'InstitutionName' => $request->institutionName[$key],
@@ -358,7 +370,6 @@ class LabourApplicationController extends Controller
     public function edit($id)
     {
         $detail = ApplicationDetailLabourDraft::findOrFail($id);
-        // dd($detail);
         $detaildraft = ApplicationDetailLabourDraft::where('user_id', Auth::user()->id)->pluck('PassportNo');
         $nationalities = Nationality::all();
         $positions = Position::all();
@@ -373,6 +384,7 @@ class LabourApplicationController extends Controller
             ->where('status_id', '!=', 9)
             ->get();
 
+
         return view('labour.employeeForm', compact('detail', 'nationalities', 'currencies', 'detaildraft', 'positions', 'countries', 'appHeads', 'edubackgrounds', 'other_attachments'));
     }
 
@@ -382,7 +394,6 @@ class LabourApplicationController extends Controller
             'passportNo' => 'required|sometimes|unique:application_detail_labour_drafts,PassportNo,' . $id
         ]);
         $labourDetailDraft = ApplicationDetailLabourDraft::find($id);
-        //dd($labourDetailDraft);
 
         $appointed_letter = null;
         $appointed_letterSize = null;
@@ -432,6 +443,8 @@ class LabourApplicationController extends Controller
                 $resigned_letter = $request->oldResign;
             }
 
+            // dd($request->hasFile('receipt'));
+
             $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
             $resigned_letterSize = number_format(File::size(public_path($resigned_letter)) / 1048576, 3).' MB';
         }
@@ -452,7 +465,7 @@ class LabourApplicationController extends Controller
             'PassportExpireDate' => $request->passportExpireDate,
             'ArrivalDate' => $request->arrivalDate,
             'StayExpireDate' => $request->stayExpireDate,
-            'StayExtensionTime' => $request->stayExtentionTime,
+            // 'StayExtensionTime' => $request->stayExtentionTime,
             'LocalAddress' => $request->localAddress,
             'ForeignAddress' => $request->foreignAddress,
             'StartWorkingDate' => $request->startWorkingDate,
@@ -471,16 +484,21 @@ class LabourApplicationController extends Controller
             'working_year' => $request->impyear,
             'working_month' => $request->impmonth,
             'visa_type' => $request->visa_type,
+            'stay_duration' => $request->stayDuration,
+            'entry' => $request->entry,
         ]);
+
 
         // Clear all previous data
         EducationDraft::where('labourDetailDraft_id', '=', $id)->delete();
+
         // Add new updated data
         foreach ($request->eduBackground as $key => $eduBackground) {
             EducationDraft::create([
                 'labourDetailDraft_id' => $labourDetailDraft->id,
                 'education_background_id' => $eduBackground,
                 'degreeName' => $request->degreeName[$key],
+                'certificateNumber' => $request->certificateNumber[$key],
                 'major' => $request->major[$key],
                 'certificateNo' => $request->certificateNo[$key],
                 'InstitutionName' => $request->institutionName[$key],
@@ -670,6 +688,19 @@ class LabourApplicationController extends Controller
             $cvForm = $request->oldCvForm;
         }
 
+        if ($request->hasFile('receipt')) {
+                $receipt = public_path().$labourDetailDraft->receipt;
+                File::delete($receipt);
+
+                $file11 = $request->file('receipt');
+                $upload_path11 = public_path().'/receipt/';
+                $name11 = Str::random(40).'Receipt'.time().'.'.$file11->getClientOriginalExtension();
+                $file11->move($upload_path11, $name11);
+                $receipt = '/receipt/'.$name11;
+        } else {
+                $receipt = $labourDetailDraft->receipt;
+        }
+
         $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
         $certificateSize = number_format(File::size(public_path($certificate)) / 1048576, 3).' MB';
         $notrySize = number_format(File::size(public_path($notry)) / 1048576, 3).' MB';
@@ -680,6 +711,7 @@ class LabourApplicationController extends Controller
         $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
         $CompanyExtractFileSize = number_format(File::size(public_path($CompanyExtract)) / 1048576, 3).' MB';
         $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
+        $receipt_fileSize = number_format(File::size(public_path($receipt)) / 1048576, 3).' MB';
 
         $labourDetailDraft->update([
             'PassportCopyAttach' => $passport,
@@ -706,7 +738,11 @@ class LabourApplicationController extends Controller
             'CompanyExtractFileSize' => $CompanyExtractFileSize,
             'cvFormAtt' => $cvForm,
             'cvFormFilesize' => $cvFormFileSize,
+            'receipt' => $receipt,
+            'receiptFileSize' => $receipt_fileSize
         ]);
+
+        // dd($labourDetailDraft);
 
         Alert::success('Congrats', 'You\'ve Successfully Updated.');
 
@@ -769,6 +805,9 @@ class LabourApplicationController extends Controller
 
         $resigned_letter = public_path().$labourDetailDraft->CompanyResignAttach;
         File::delete($resigned_letter);
+
+        $receipt = public_path().$labourDetailDraft->receipt;
+        File::delete($receipt);
 
         if ($labourDetailDraft->other_attachment_drafts) {
             foreach ($labourDetailDraft->other_attachment_drafts as $other) {
@@ -863,7 +902,7 @@ class LabourApplicationController extends Controller
                 'PassportExpireDate' => $detail->PassportExpireDate,
                 'ArrivalDate' => $detail->ArrivalDate,
                 'StayExpireDate' => $detail->StayExpireDate,
-                'StayExtensionTime' => $detail->StayExtensionTime,
+                // 'StayExtensionTime' => $detail->StayExtensionTime,
                 'LocalAddress' => $detail->LocalAddress,
                 'ForeignAddress' => $detail->ForeignAddress,
                 'StartWorkingDate' => $detail->StartWorkingDate,
@@ -908,6 +947,10 @@ class LabourApplicationController extends Controller
                 'working_year' => $detail->working_year,
                 'working_month' => $detail->working_month,
                 'visa_type' => $detail->visa_type,
+                'stay_duration' => $detail->stay_duration,
+                'entry' => $detail->entry,
+                'receipt' => $detail->receipt,
+                'receiptFileSize' => $detail->receiptFileSize
             ]);
 
             $educations = EducationDraft::where('labourDetailDraft_id', $detail->id)->get();
@@ -918,6 +961,7 @@ class LabourApplicationController extends Controller
                     'degreeName' => $edu->degreeName,
                     'major' => $edu->major,
                     'certificateNo' => $edu->certificateNo,
+                    'certificateNumber' => $edu->certificateNumber,
                     'InstitutionName' => $edu->InstitutionName,
                     'StartDate' => $edu->StartDate,
                     'EndDate' => $edu->EndDate,
@@ -1042,7 +1086,7 @@ class LabourApplicationController extends Controller
             'PassportExpireDate' => null,
             'ArrivalDate' => null,
             'StayExpireDate' => null,
-            'StayExtensionTime' => $request->stayExtentionTime,
+            // 'StayExtensionTime' => $request->stayExtentionTime,
             'stayExtension_id' => $request->workPermit,
             'LocalAddress' => $request->localAddress,
             'ForeignAddress' => $request->foreignAddress,
@@ -1138,7 +1182,7 @@ class LabourApplicationController extends Controller
         $appointedLabourOpening->update(['CurrentSalary' => $request->currentSalary]);
         $appointedLabourOpening->update(['currency_id' => $request->currency_id]);
         $appointedLabourOpening->update(['country_id' => $request->country_id]);
-        $appointedLabourOpening->update(['StayExtensionTime' => $request->stayExtentionTime]);
+        // $appointedLabourOpening->update(['StayExtensionTime' => $request->stayExtentionTime]);
 
         $appointedLabourOpening->update(['stayExtension_id' => $request->workPermit]);
         $appointedLabourOpening->update(['StartWorkingDate' => $request->startWorkingDate]);

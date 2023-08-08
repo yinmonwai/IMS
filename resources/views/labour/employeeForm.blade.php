@@ -63,6 +63,8 @@
 
     $graduated = $isEdit ? $detail->Graduated : '';
 
+    $stayDuration = $isEdit ? $detail->stay_duration : '';
+
     if ($isOpening) {
         $educationLength = $isEdit ? count($detail->appointed_education) : 1;
         $educations = $isEdit ? $detail->appointed_education : [];
@@ -308,13 +310,29 @@
                         name="passportExpireDate" :value="$passportExpireDate" />
                 </x-employee.employee-form-input-fields-layout>
 
+
+                <div class="col-12" style="margin-top: 40px">
+                    <label for="stayDuration" class="required mb-2">
+                        <span class="en">Duration Of Stay</span>
+                        <span class="mm">နေထိုင်ခွင့်သက်တမ်း</span>
+                    </label>
+                    <div class="form-group">
+                        <input type="text" value="{{ $stayDuration }}" class="form-control"     id="stayDuration" name="stayDuration" required>
+                    </div>
+                </div>
+
                 {{-- Stay Expire Date and Stay Extension Time --}}
                 <x-employee.employee-form-input-fields-layout>
                     <x-employee.employee-form-input-field labelEng="Stay Expire Date"
                         labelMM="နေထိုင်ခွင့်သက်တမ်းကုန်ဆုံးရက်" type="date" id="stayExpireDate"
                         name="stayExpireDate" :value="$stayExpireDate" />
 
-                    <div class="col-md-6">
+                    <x-employee.employee-form-input-field labelEng="Entry"
+                        labelMM="ပြည်ဝင်ခွင့်" type="text" id="entry"
+                        name="entry" :value="$stayExpireDate" />
+
+
+                    {{-- <div class="col-md-6">
                         <label for="Work Duration"><span class="en">Stay Extension Time </span><span
                                 class="mm">နေထိုင်ခွင့်သက်တမ်းတိုးကာလ </span></label>
                         <select class="mt-2 form-control" name="stayExtentionTime" id="stayExtentionTime">
@@ -323,13 +341,27 @@
                             <option value="၁နှစ်" data-lang_en="1-year" data-lang_mm="၁နှစ်" @if ('၁နှစ်' === $stayExtensionTime) selected @endif>1-year</option>
                             <option value="၁နှစ်ခွဲ" data-lang_en="1 & half year" data-lang_mm="၁နှစ်ခွဲ" @if ('၁နှစ်ခွဲ' === $stayExtensionTime) selected @endif>1 & half year</option>
                         </select>
-                    </div>
+                    </div> --}}
+
+                    {{-- <div class="col-md-6">
+                        <label for="entry">
+                            <span class="en">Entry</span>
+                            <span class="mm">ပြည်ဝင်ခွင့်</span>
+                        </label>
+                        <span style="font: 18px bold; color: red;">*</span>
+
+                        <div class="form-group mt-2">
+                            @if ($status == 1)
+                                <input type="text" name="entry" id="entry" class="form-control"
+                                required>
+                            @else
+                                <input type="text" name="entry" id="entry" class="form-control" value="{{ $detail->entry }}">
+                            @endif
+                        </div>
+                    </div> --}}
                 </x-employee.employee-form-input-fields-layout>
             @endif
             {{-- Work Duration From Date and Work Duration To Date --}}
-
-
-
 
             {{-- Employee Position Select and Currency --}}
             <x-employee.employee-form-input-fields-layout>
@@ -551,7 +583,8 @@
                             :id="$key"
                             :degreeName="$edu->degreeName"
                             :major="$edu->major"
-                            :certificateNo="$edu->certificateNo" />
+                            :certificateNo="$edu->certificateNo"
+                            :certificateNum="$edu->certificateNumber"/>
                         @endforeach
                     @else
                         <x-employee.employee-form-educations />
@@ -582,7 +615,10 @@
                 :taxReturnAttachLink="$taxReturnAttach"
                 :lastQuarterlyReportAttachLink="$lastQuarterlyReportAttach"
                 :companyExtractAttachLink="$companyExtractAttach"
-                :cvFormAttachLink="$cvFormAttach"/>
+                :cvFormAttachLink="$cvFormAttach"
+                :receiptFormAttachLink="$detail->receipt"
+                />
+
                 <p class="mt-5" style="color:red;"><b>***</b>
                     <span class="en">If you want to update your current attached files, Please reupload..</span>
                     <span class="mm">လက်ရှိ ပူးတွဲပါဖိုင်များကို အပ်ဒိတ်လုပ်လိုပါက ကျေးဇူးပြု၍ ပြန်တင်ပါ။</span>
@@ -686,12 +722,19 @@
 
                     <x-employee.employee-form-input-field
                         labelEng="Company Extract Attachment"
-                        labelMM="ကုမ္ပဏီ ပူးတွဲပါဖိုင်"
+                        labelMM="ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်"
                         type="file" accept="application/pdf" id="company_extract" name="CompanyExtract" :required="$isEdit ? false : true" />
                     <a class="fw-bold" style="font-size: 14px; color: red;" target="_blank" href="{{ asset(env('CVFORM_PATH')) }}">
                         <span class="en">(Cv-form Format Example)</span>
                         <span class="mm">(ကိုယ်‌‌ရေးအချက်အလက်အကျဥ်း နမူနာ)</span>
                     </a>
+                </x-employee.employee-form-input-fields-layout>
+
+                <x-employee.employee-form-input-fields-layout>
+                        <x-employee.employee-form-input-field
+                        labelEng="Receipt"
+                        labelMM="ငွေသွင်းချလန်"
+                        type="file" accept="application/pdf" id="receipt" name="receipt" :required="$isEdit ? false : true" />
                 </x-employee.employee-form-input-fields-layout>
             @endif
             @if ($isOpening)

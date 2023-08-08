@@ -153,6 +153,7 @@ use App\Models\ChangeLocationofInvAmendHistory;
 use App\Models\ConstructionPeriodExtendHistory;
 use App\Models\AppDetailProductAmendIncreaseRaw;
 use App\Models\ApplicationDetailReturnAndRepair;
+use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\ForeignCapitalBroughtExtendHistory;
 
@@ -162,6 +163,122 @@ class AdminController extends Controller
     {
         $this->middleware('auth:admin');
         // $this->middleware(['auth:admin','superadmin']);
+    }
+
+    public function notificationQuery($status){
+        $sections = Section::all();
+        $section = collect(Auth::user()->sections);
+        // $admin_id = Auth::user()->id;
+        return DB::table('application_types')
+                ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', $status)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+    }
+
+    public function notificationCount(){
+        $section = collect(Auth::user()->sections);
+        $admin_id = Auth::user()->id;
+
+        if (Auth::user()->sections->isEmpty()) {
+            $newcase = ApplicationHead::where('status_id', 1)->count();
+            $assign = ApplicationHead::where('status_id', 2)->count();
+            $inprocess = ApplicationHead::where('status_id', 3)->count();
+            $approve = ApplicationHead::where('status_id', 9)->count();
+            $reject = ApplicationHead::where('status_id', 8)->count();
+            $sendback = ApplicationHead::where('status_id', 7)->count();
+
+            $inbox = DB::table('remarks')
+                ->join('application_heads', 'remarks.applicationHead_id', '=', 'application_heads.id')
+                ->where([
+                    ['remarks.toAdmin_id', '=', $admin_id],
+                    ['application_heads.status_id', '>=', 3],
+                    ['application_heads.status_id', '<=', 6],
+                    ['remarks.SubmittedStatus', '0'],
+                ])->count();
+
+            $outbox = DB::table('remarks')
+                ->join('application_heads', 'remarks.applicationHead_id', '=', 'application_heads.id')
+                ->where([
+                    ['remarks.toAdmin_id', '=', $admin_id],
+                    ['application_heads.status_id', '>=', 3],
+                    ['application_heads.status_id', '<=', 5],
+                    ['remarks.SubmittedStatus', '0'],
+                ])->count();
+        }else{
+            $newcase = $this->notificationQuery(1);
+            $inprocess = $this->notificationQuery(3);
+            $sendback = $this->notificationQuery(7);
+            $approve = $this->notificationQuery(9);
+            $reject = $this->notificationQuery(8);
+
+            $assign1 = DB::table('application_types')
+                ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', 2)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where('application_heads.caseOfficer_id', '=', $admin_id)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+            $assign2 = DB::table('application_types')
+                ->join('application_heads', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', 2)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where('application_heads.caseAssignOfficer_id', '=', $admin_id)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+
+            $assign = $assign1 + $assign2;
+
+            $inbox1 = DB::table('remarks')
+                ->join('application_heads', 'remarks.applicationHead_id', '=', 'application_heads.id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where([
+                    ['remarks.toAdmin_id', '=', $admin_id],
+                    ['application_heads.status_id', '>=', 3],
+                    ['application_heads.status_id', '<=', 6],
+                    ['remarks.SubmittedStatus', '0'],
+                ])
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+
+            $inbox2 = DB::table('application_heads')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.status_id', '=', 10)
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where('application_heads.caseOfficer_id', '=', $admin_id)
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+
+            $inbox = $inbox1 + $inbox2;
+
+            $outbox = DB::table('application_heads')
+                ->join('remarks', 'application_heads.id', '=', 'remarks.applicationHead_id')
+                ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+                ->where([
+                    ['remarks.fromAdmin_id', '=', $admin_id],
+                    ['application_heads.status_id', '>=', 3],
+                    ['application_heads.status_id', '<=', 5],
+                ])
+                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+        }
+
+        $newcase = $newcase !=0 ? $newcase :'';
+        $assign = $assign !=0 ? $assign :'';
+        $inbox = $inbox !=0 ? $inbox :'';
+        $outbox = $outbox !=0 ? $outbox :'';
+        $inprocess = $inprocess !=0 ? $inprocess :'';
+        $approve = $approve !=0 ? $approve :'';
+        $reject = $reject !=0 ? $reject :'';
+        $sendback = $sendback !=0 ? $sendback :'';
+
+        return response()->json([
+            'newcase'=>$newcase,
+            'assign'=>$assign,
+            'inbox'=>$inbox,
+            'outbox'=>$outbox,
+            'inprocess'=>$inprocess,
+            'approve'=>$approve,
+            'reject'=>$reject,
+            'sendback'=>$sendback,
+        ]);
     }
 
     public function dashboard()
@@ -245,6 +362,45 @@ class AdminController extends Controller
 
         return view('admin.dashboard', compact('newcase', 'inprocess', 'approve', 'reject', 'labourInprocess', 'labourApprove', 'labourReject', 'itemInprocess', 'itemApprove', 'itemReject', 'financeInprocess', 'financeApprove', 'financeReject', 'labourNewCase', 'itemNewCase', 'financeNewCase'));
     }
+    public function relatedAssign(Request $request){
+        $id = $request->id;
+        $sections = Section::all();
+        $admin_id = Auth::user()->id;
+        $section = collect(Auth::user()->sections);
+
+        if($id == 0){
+            $heads1 = $this->appAssignQuery(1);//assigned to other
+            $heads2 = $this->appAssignQuery(2);// assinged by other
+
+            // AD, DD, SO, DSO with section
+            if (! Auth::user()->sections->isEmpty()) {
+                $heads1->whereIn('application_heads.section_id', $section->pluck('id')->all());
+                $heads2->whereIn('application_heads.section_id', $section->pluck('id')->all());
+            }
+            $app_head_assign1 = $heads1->orderBy('created_at', 'desc')->get();
+            $app_head_assign2 = $heads2->orderBy('created_at', 'desc')->get();
+            // dd($app_head_assign1);
+            $app_head_assign = [...$app_head_assign1,...$app_head_assign2];
+
+            return compact('app_head_assign');
+
+        }else{
+            if($id == 1){//assigned to other - can check to applicationSend() function
+                $heads = $this->appAssignQuery(1);
+            }else{ // assigned by other
+                $heads = $this->appAssignQuery(2);
+            }
+                // ->where('application_heads.caseOfficer_id', '=', $admin_id);
+            // AD, DD, SO, DSO with section
+            if (! Auth::user()->sections->isEmpty()) {
+                $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+            }
+
+            $app_head_assign = $heads->orderBy('created_at', 'desc')->get();
+            // dd($app_head_assign);
+            return compact('app_head_assign');
+        }
+    }
 
     // show application form
     public function showApplication($id)
@@ -273,7 +429,6 @@ class AdminController extends Controller
                 $application_heads = $heads->orderBy('created_at', 'desc')
                     ->paginate(20);
             }
-            // dd($application_heads);
             return view('admin.showApplication', compact('application_heads', 'id'));
         }
 
@@ -511,7 +666,42 @@ class AdminController extends Controller
         }
         // assign
         elseif ($id == 2) {
-            $heads = DB::table('application_heads')
+            // 'caseAssignOfficer_id' => Auth::user()->id,
+
+            // $heads = DB::table('application_heads')
+            //     ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+            //     ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+            //     ->join('sections', 'application_types.section_id', '=', 'sections.id')
+            //     ->join('status', 'application_heads.status_id', '=', 'status.id')
+            //     ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+            //     ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+            //     ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+            //     ->where('application_heads.status_id', '=', 2)
+            //     ->where('application_heads.permitType_id', Auth::user()->permitType_id)
+            //     // ->where('application_heads.caseOfficer_id', '=', $admin_id);
+            //     ->where('application_heads.caseAssignOfficer_id', '=', $admin_id);
+
+            $heads1 = $this->appAssignQuery(1);//assigned to other
+            $heads2 = $this->appAssignQuery(2);// assinged by other
+
+            // AD, DD, SO, DSO with section
+            if (! Auth::user()->sections->isEmpty()) {
+                $heads1->whereIn('application_heads.section_id', $section->pluck('id')->all());
+                $heads2->whereIn('application_heads.section_id', $section->pluck('id')->all());
+            }
+            $app_head_assign1 = $heads1->orderBy('created_at', 'desc')->get();
+            $app_head_assign2 = $heads2->orderBy('created_at', 'desc')->get();
+            $app_head_assign = [...$app_head_assign1,...$app_head_assign2];
+
+            // $app_head_assign = $heads->orderBy('created_at', 'desc')
+            //     ->paginate(20);
+            //dd($app_head_assign);
+            return view('admin.showApplication', compact('app_head_assign', 'id'));
+        }
+    }
+    public function appAssignQuery($id){
+        $admin_id = Auth::user()->id;
+        $heads = DB::table('application_heads')
                 ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
                 ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
                 ->join('sections', 'application_types.section_id', '=', 'sections.id')
@@ -520,18 +710,12 @@ class AdminController extends Controller
                 ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
                 ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
                 ->where('application_heads.status_id', '=', 2)
-                ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-                ->where('application_heads.caseOfficer_id', '=', $admin_id);
-
-            // AD, DD, SO, DSO with section
-            if (! Auth::user()->sections->isEmpty()) {
-                $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
-            }
-
-            $app_head_assign = $heads->orderBy('created_at', 'desc')
-                ->paginate(20);
-            //dd($app_head_assign);
-            return view('admin.showApplication', compact('app_head_assign', 'id'));
+                ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+                // ->where('application_heads.caseOfficer_id', '=', $admin_id);
+        if($id == 1){
+            return $heads->where('application_heads.caseAssignOfficer_id', '=', $admin_id);
+        }else{
+            return $heads->where('application_heads.caseOfficer_id', '=', $admin_id);
         }
     }
     public function showAdminReport($key){

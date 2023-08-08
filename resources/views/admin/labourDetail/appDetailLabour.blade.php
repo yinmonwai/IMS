@@ -182,14 +182,20 @@
                                 <tr class="lh-lg">
                                     <td>၁၀။</td>
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
-                                    @if ($labourDetail->final == 0)
+                                    @if (!$labourDetail)
                                         <td class="ps-4">
-                                            <span class="pe-3">-</span> မရှိပါ။
+                                            <span class="pe-3">-</span> <span class="text-danger"> အချက်အလက်မရှိပါ။</span>
                                         </td>
                                     @else
-                                        <td class="ps-4">
-                                            <span class="pe-3">-</span> ရှိပါသည်။
-                                        </td>
+                                        @if ($labourDetail->final == 0)
+                                            <td class="ps-4">
+                                                <span class="pe-3">-</span> မရှိပါ။
+                                            </td>
+                                        @else
+                                            <td class="ps-4">
+                                                <span class="pe-3">-</span> ရှိပါသည်။
+                                            </td>
+                                        @endif
                                     @endif
                                 </tr>
                             </tbody>
@@ -240,8 +246,16 @@
                                             <td class="col">
                                                 {{ \Carbon\Carbon::parse($ad->StayExpireDate)->format('d-m-Y') }}</td>
                                             <td class="col">
-                                                @foreach ($ad->education as $edu)
-                                                    {{ $edu->EducationBackground }} /{{ $edu->InstitutionName }}
+                                                {{-- <span>{{ $ad->education->education_background }}</span> --}}
+                                                @foreach ($ad->education as $education)
+                                                        {{ $education->education_background->edubackground }},
+                                                        {{ $education->degreeName }},
+                                                        {{ $education->certificateNumber }},
+                                                        {{ $education->major }},
+                                                        {{ $education->certificateNo }}
+                                                        @if ($loop->iteration < count($ad->education))
+                                                            <hr>
+                                                        @endif
                                                 @endforeach
                                             </td>
                                             @php

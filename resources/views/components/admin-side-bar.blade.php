@@ -84,7 +84,7 @@
                         <a href="{{ route('showApplication', 0) }}"
                             class="nav_link @if ($routeID === '0') active @endif">
                             <i class='bx bxs-box nav_icon'></i>
-                            <span class="nav_name">New Cases</span>
+                            <span class="case_style">New Cases<span class="badge bg-danger" id="new_case_count"></span></span>
                         </a>
                     @endif
 
@@ -92,7 +92,7 @@
                         <a href="{{ route('showApplication', 2) }}"
                             class="nav_link @if ($routeID === '2') active @endif">
                             <i class='bx bxs-inbox nav_icon'></i>
-                            <span class="nav_name">Assign</span>
+                            <span class="case_style">Assign <span class="badge bg-danger" id="assign_count"></span></span>
                         </a>
                     @endif
 
@@ -100,17 +100,17 @@
                     <a href="{{ route('showApplication', 1) }}"
                         class="nav_link @if ($routeID === '1') active @endif">
                         <i class='bx bxs-inbox nav_icon'></i>
-                        <span class="nav_name">Inbox</span>
+                        <span class="case_style">Inbox <span class="badge bg-danger" id="inbox_count"></span></span>
                     </a>
                     <a href="{{ route('showApplication', 3) }}"
                         class="nav_link @if ($routeID === '3') active @endif">
                         <i class='bx bxs-archive-out nav_icon'></i>
-                        <span class="nav_name">Outbox</span>
+                        <span class="case_style">Outbox <span class="badge bg-danger" id="outbox_count"></span></span>
                     </a>
                     <a href="{{ route('showApplication', 4) }}"
                         class="nav_link @if ($routeID === '4') active @endif">
                         <i class='bx bxs-time'></i>
-                        <span class="nav_name">In Process</span>
+                        <span class="case_style">In Process <span class="badge bg-danger" id="in_process_count"></span></span>
                     </a>
                     {{-- <a href="{{ route('showApplication',8) }}" class="nav_link @if ($routeID === '8') active @endif">
                         <i class='bx bx-dollar-circle'></i>
@@ -123,18 +123,18 @@
                     <a href="{{ route('showApplication', 6) }}"
                         class="nav_link @if ($routeID === '6') active @endif">
                         <i class='bx bxs-check-square'></i>
-                        <span class="nav_name">Approved</span>
+                        <span class="case_style">Approved <span class="badge bg-danger" id="approve_count"></span></span>
                     </a>
                     <a href="{{ route('showApplication', 5) }}"
                         class="nav_link @if ($routeID === '5') active @endif">
                         <i class='bx bxs-message-square-x'></i>
-                        <span class="nav_name">Rejected</span>
+                        <span class="case_style">Rejected <span class="badge bg-danger" id="reject_count"></span></span>
                     </a>
 
                     <a href="{{ route('showApplication', 7) }}"
                         class="nav_link @if ($routeID === '7') active @endif">
                         <i class='bx bxs-chevron-left-square'></i>
-                        <span class="nav_name">Send Back</span>
+                        <span class="case_style">Send Back <span class="badge bg-danger" id="sendback_count"></span></span>
                     </a>
 
                     <!-- Admin Profile  -->
@@ -160,3 +160,31 @@
         </div>
     </nav>
 </div>
+<style>
+    .case_style{
+        display: flex;
+        justify-content: space-between; /* Distribute space evenly between content and badge */
+        align-items: center; /* Align items vertically */
+        width: 150px; /* Adjust the desired fixed width */
+    }
+</style>
+<script>
+    $(document).ready(function(){
+        $.ajax({
+            type: "GET",
+            url: route('notificationCount'),
+            dataType: "json",
+            success: function(response){
+                console.log('New Cases Count',response);
+                console.log(response.newcase);
+                $('#new_case_count').append(response.newcase);
+                $('#assign_count').append(response.assign);
+                $('#inbox_count').append(response.inbox);
+                $('#outbox_count').append(response.outbox);
+                $('#in_process_count').append(response.inprocess);
+                $('#approve_count').append(response.approve);
+                $('#reject_count').append(response.reject);
+                $('#sendback_count').append(response.sendback);
+        }});
+    });
+</script>

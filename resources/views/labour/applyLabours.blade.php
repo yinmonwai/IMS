@@ -57,7 +57,13 @@
             <label for="quarterNo">
                 No
             </label>
+
+            <div id="reportStatus" class="mt-1">
+                <small class="text-danger">သုံးလပတ်အစီရင်ခံစာတင်ပေးပါ။</small>
+            </div>
         </div>
+
+
         {{-- <label class="fst-italic d-none" style="color: red;" id="quarterAlert">
             Note: You can submit the Quarterly Report online in the Reporting section of the Investor Portal
             <a href="{{ route('quarterlyReportList') }}">here</a>
@@ -68,8 +74,8 @@
             class="text-danger">မူလအဆိုပြုချက်တွင်ဖော်ပြထားသောလူအရေအတွက်ကျော်လွန်၍မရပါ။ထက်မံလျှောက်ထားလိုပါကလူအရေအတွက်တိုးမြှင့်ပြီးမှသာပြန်လည်လျှောက်ထားပါရန်။</label>
     </div>
     <div id="buttons-section" class="mt-5 d-flex mx-auto justify-content-end" style="width: 80%; max-width:1200px;">
-        <div class="me-3 d-inline">
-            <a href="" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
+        <div class="me-3 d-inline hideApplyBo16">
+            <a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
                 data-bs-target="#applyForm">Apply</a>
         </div>
         {{-- Backend Modify - * Add url to to employee form --}}
@@ -221,13 +227,21 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
+            $("#reportStatus").hide();
+
             $("input[name='quarter']").click(function() {
                 if ($("#quarterYes").is(":checked")) {
                     $("#quarterAlert").addClass('d-none');
+                    $(".hideApplyBo16").html(`<a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
+                data-bs-target="#applyForm">Apply</a>`);
+
+                    $("#reportStatus").hide();
                 } else {
                     $("#quarterAlert").removeClass('d-none');
+                    $(".hideApplyBo16").html("");
+                    $("#reportStatus").show();
                 }
-            });
+            }).click();
         });
     </script>
 @endsection
