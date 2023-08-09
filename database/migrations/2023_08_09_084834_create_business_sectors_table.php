@@ -15,8 +15,9 @@ class CreateBusinessSectorsTable extends Migration
     {
         Schema::create('business_sectors', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->nullable();
-            $table->string('nameMM')->nullable();
+            $table->engine = 'InnoDB';
+            $table->text('name')->nullable();
+            $table->text('nameMM')->nullable();
             $table->timestamps();
         });
     }
