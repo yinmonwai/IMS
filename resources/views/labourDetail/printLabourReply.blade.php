@@ -111,7 +111,7 @@
                 </tr>
             </table>
 
-            <input type="text" hidden id="approveLetterNo" value="{{ $letter_head }}" />
+            {{-- <input type="text" hidden id="approveLetterNo" value="{{ $letter_head }}" />
             <input type="text" hidden id="approveLetterNo_sourceID"
                 value="{{ $application_head->ApprovedLetterNo }}" />
 
@@ -120,45 +120,45 @@
             <input type="text" hidden id="approveDate_M"
                 value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
             <input type="text" hidden id="approveDate_D"
-                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" /> --}}
 
-            <input type="text" hidden id="permit_Y"
+            {{-- <input type="text" hidden id="permit_Y"
                 value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('Y') }}" />
             <input type="text" hidden id="permit_M"
                 value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('m') }}" />
             <input type="text" hidden id="permit_D"
-                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" />
+                value="{{ \Carbon\Carbon::parse($application_head->PermitDate)->format('d') }}" /> --}}
 
-            <input type="text" hidden id="applicantCount" value="{{ $application_details->count() }}" />
+            {{-- <input type="text" hidden id="applicantCount" value="{{ $application_details->count() }}" /> --}}
 
-            <input type="text" hidden id="final_Y"
+            {{-- <input type="text" hidden id="final_Y"
                 value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('Y') }}" />
             <input type="text" hidden id="final_M"
                 value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('m') }}" />
             <input type="text" hidden id="final_D"
-                value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('d') }}" />
+                value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('d') }}" /> --}}
 
-            <script type="text/javascript">
+            {{-- <script type="text/javascript">
                 $(document).ready(function() {
                     var count = document.getElementById("applicantCount").value;
                     document.getElementById("count").innerHTML = uniConvert(count);
                 });
-            </script>
+            </script> --}}
 
             <table class="" id="pad_left">
 
                 <tr class=" ">
-                    <td style="width: 500px;padding-left:30px;">တယ်လီဖုန်း&nbsp;-{{ $micInfo->phone }}</td>
+                    <td style="width: 500px;padding-left:20px;">တယ်လီဖုန်း&nbsp;-{{ $micInfo->phone }}</td>
                     <!-- <p style="margin-right:50px;">စာအမှတ်၊ <span id="ApproveLetterNo"></span></p> -->
 
-                    <td style="width: 500px;padding-left:150px">စာအမှတ်၊ <span id="ApproveLetterNo"
-                            style="padding-right:40px;"></span></td>
+                    <td style="width: 500px;text-align:right;">စာအမှတ်၊ <span id="ApproveLetterNo"
+                            style="padding-right:40px;">{{$letter_head}}{{en2mm($application_head->ApprovedLetterNo) }}</span></td>
                 </tr>
 
                 <tr class=" ">
-                    <td style="width: 500px;padding-left:30px;">
+                    <td style="width: 500px;padding-left:20px;">
                         ဖက်(စ်)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-{{ $micInfo->fax }}</td>
-                    <td style="width: 500px;padding-left:150px">ရက်စွဲ၊ <span id="ApproveDate"></span></td>
+                    <td style="text-align: right;padding-right:40px;">ရက်စွဲ၊ <span id="ApproveDate">{{ formatDateMM($application_head->ApprovedDate) }}</span></td>
                 </tr>
             </table>
             <p style="margin-left: 30px;margin-bottom: 0px;">သို့</p>
@@ -170,7 +170,7 @@
             <p>
                 <span style="margin-left: 30px;">အကြောင်းအရာ။</span>
                 <span style="margin-left: 30px; text-align: justify; text-justify: inter-word;">
-                    <b>နိုင်ငံခြားသားကျွမ်းကျင်သူ <span id="count"></span> ဦး ခန့်အပ်ခွင့်ပြုကြောင်း
+                    <b>နိုင်ငံခြားသားကျွမ်းကျင်သူ <span id="count">{{ en2mm($application_details->count()) }}</span> ဦး ခန့်အပ်ခွင့်ပြုကြောင်း
                         အကြောင်းကြားခြင်း</b>
                 </span>
             </p>
@@ -178,7 +178,7 @@
             <p>
                 <span style="margin-left: 30px;">ရည် ညွှန်း ချက် ။ </span>
                 <span style="margin-left: 30px; text-align: justify; text-justify: inter-word;">
-                    ကုမ္ပဏီ၏ <span class="finalApplyDate"></span> ရက်စွဲပါစာအမှတ် {{ $application_head->ReferenceID }}
+                    ကုမ္ပဏီ၏ <span class="finalApplyDate"></span> ရက်စွဲပါစာအမှတ် {{ en2mm($application_head->ReferenceID) }}
                 </span>
             </p>
 
@@ -198,7 +198,8 @@
                         <td style="width: 200px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့်
                             <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ်နှင့် ရက်စွဲ
                         </td>
-                        <td>{{ $application_head->PermitNo }} <span id="PermitDate"></span></td>
+                        <td>{{ $application_head->PermitNo }} <span id="PermitDate">(
+                            {{formatDateMM($application_head->PermitDate)}} )</span></td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(ဂ) ရင်းနှီးမြှုပ်နှံမှုပုံစံ</td>
@@ -264,8 +265,8 @@
                     <th style="width: 50px;" class="list_table">စဉ်</th>
                     <th style="width: 120px;" class="list_table">နိုင်ငံခြားသားအမည်</th>
                     <th style="width: 120px;" class="list_table">နိုင်ငံသား</th>
-                    <th style="width: 120px;" class="list_table">ရာထူး</th>
                     <th style="width: 120px;" class="list_table">နိုင်ငံကူး လက်မှတ် </th>
+                    <th style="width: 120px;" class="list_table">ရာထူး</th>
                     <th style="width: 120px;" class="list_table">ခန့်ထားမည့်ကာလ</th>
                 </tr>
                 @php
@@ -276,8 +277,8 @@
                         <td style="width: 50px;" id="no{{ $i }}">(က)</td>
                         <td style="width: 120px;" class="list_table">{{ $ad->LabourName }}</td>
                         <td style="width: 120px;" class="list_table">{{ $ad->nationality->NationalityName }}</td>
-                        <td style="width: 120px;" class="list_table">{{ $ad->position->PositionName }}</td>
                         <td style="width: 120px;" class="list_table">{{ $ad->PassportNo }}</td>
+                        <td style="width: 120px;" class="list_table">{{ $ad->position->PositionName }}</td>
                         {{-- @if ($application_head->status_id == 9) --}}
                             <td style="width: 120px;" class="list_table">
                                 {{ $ad->StayExtensionTime }}</td>

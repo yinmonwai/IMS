@@ -856,6 +856,7 @@ Route::get('/relatedAssign', [App\Http\Controllers\AdminController::class, 'rela
 
 Route::get('/showAdminReport/{key}', [App\Http\Controllers\AdminController::class, 'showAdminReport'])->name('showAdminReport');
 Route::get('/export_excel/{key}', [App\Http\Controllers\AdminController::class, 'exportReport'])->name('export-excel');
+Route::get('/foreign_labour_filter', [App\Http\Controllers\AdminController::class, 'foreign_labour_filter'])->name('foreign_labour_filter');
 Route::prefix('profiles')->name('profiles.')->group(function () {
     Route::get('/', [AdminController::class, 'profiles'])->name('index');
     Route::get('/{id}', [AdminController::class, 'profile'])->name('show');
@@ -971,6 +972,7 @@ Route::controller(AdminController::class)->group(function () {
     Route::post('/profileRemarkStore', 'profileRemarkStore')->name('profileRemarkStore');
     Route::get('/companyProfileApprove/{profileId}', 'companyProfileApprove')->name('companyProfileApprove');
     Route::post('/companyProfileSendback/{profileId}', 'companyProfileSendback')->name('companyProfileSendback');
+    Route::post('/companyProfileReject/{profileId}', 'companyProfileReject')->name('companyProfileReject');
 
     // land admin
     Route::get('/fetchLandAdmin', 'fetchLandAdmin')->name('fetchLandAdmin');

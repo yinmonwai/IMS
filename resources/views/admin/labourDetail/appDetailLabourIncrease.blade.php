@@ -991,7 +991,7 @@
                     <p style="display:inline-block;">ရည် ညွှန်း ချက်။</p>
 
                     <p style="display:inline-block;margin-left:50px;">ကုမ္ပဏီ၏ <span class="finalApplyDate"></span>
-                        ရက်စွဲပါစာအမှတ် {{ $application_head->ReferenceID }}</p>
+                        ရက်စွဲပါစာအမှတ် {{ en2mm($application_head->ReferenceID) }}</p>
                 </div>
             </div>
 
@@ -1033,7 +1033,7 @@
                         <p style="margin-left:20px;">(င) လုပ်ငန်းအမျိုးအစား</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->status_id == 9 ? $application_head->business_activity->nameMM : '' }}
+                        <p> {{ $application_head->status_id == 9 ? $application_head->profile->BusinessTypeDes : '' }}
                         </p>
                     </div>
                 </div>
@@ -1074,7 +1074,7 @@
                         <p style="margin-left:20px;">(င) လုပ်ငန်းအမျိုးအစား</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->profile->businessActivity->nameMM }}</p>
+                        <p> {{ $application_head->profile->BusinessTypeDes }}</p>
                     </div>
                 </div>
             @endif

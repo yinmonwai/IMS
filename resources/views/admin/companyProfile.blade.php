@@ -4330,6 +4330,9 @@
             <button class="btn btn-warning" type="button" data-bs-toggle="modal" data-bs-target="#sendbackModal">
                 Send Back
             </button>
+            <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#rejectModal">
+                Reject
+            </button>
         @endif
 
         <a class="btn btn-outline-danger" href="{{ URL::previous() }}">Back</a>
@@ -4441,7 +4444,35 @@
             </div>
         </div>
     </div>
-
+    <div id="rejectModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="exampleModalLabel" class="modal-title"> မှတ်ချက်ရေးသွင်းရန်</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('companyProfileReject', $profile->id) }}" method="post"
+                    enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body ">
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <label>မှတ်ချက်</label>
+                                <br />
+                                <textarea class="form-control mt-2" name="remark" style="height: 300px;" placeholder="မှတ်ချက်ရေးပါ ...."
+                                    ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success ">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     {{-- share holder information show --}}
     <div id="shareholderDetail" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false"
         tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

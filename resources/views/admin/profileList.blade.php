@@ -17,6 +17,9 @@
             <a class="nav-link  @if ( request('status') === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
         </li>
         <li class="nav-item">
+            <a class="nav-link  @if ( request('status') === 'sendback' ) active @endif" href="{{ route('profiles.index', ['status' => 'sendback']) }}">Sendback</a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link  @if ( request('status') === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
         </li>
     </ul>
@@ -46,6 +49,9 @@
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'approved' )
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'sendback' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'rejected' )

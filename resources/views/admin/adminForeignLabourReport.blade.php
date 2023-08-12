@@ -8,13 +8,33 @@
     <link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
     <div class="d-flex justify-content-between align-items-center">
         <h1 class="mb-4">Foreign Labour Information Report</h1>
-        <div>
-            <a href="{{route('export-excel', $key)}}" class="btn btn-primary">Export</a>
-            <a href="{{ url()->previous() }}" class="btn btn-danger">Back</a>
-        </div>
     </div>
 
-    <div class="mb-5">
+    <div class="mb-1">
+        <div>
+            <input type="hidden" value="{{$key}}" id="export_key">
+            <button type="button" class="btn btn-primary export_btn">Export</button>
+            <a href="{{ url()->previous() }}" class="btn btn-danger">Back</a>
+        </div>
+        <form>
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text">Start Apply Date</span>
+                        <input type="date" class="form-control" id="start_date" name="start_date">
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text">End Apply Date</span>
+                        <input type="date" class="form-control" id="end_date" name="end_date">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" id="filter_button" class="btn btn-success" disabled>Filter</button>
+                </div>
+            </div>
+        </form>
         <table class="table w-100 table-bordered text-center" id="adminForeignLabour">
             <thead class="text-center">
                 <tr>
@@ -31,50 +51,42 @@
                     <th scope="col">Stay Duration</th>
                     <th scope="col">Arrival Date to Myanmar</th>
                     <th scope="col">Apply Date</th>
-                    <th scope="col" colspan="2">Proposal Appointed Labours</th>
-                    <th scope="col" colspan="2">Actual Appointed Labours</th>
-                </tr>
-                <tr>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col"></th>
-                    <th scope="col">Local</th>
-                    <th scope="col">Foreign</th>
-                    <th scope="col">Local</th>
-                    <th scope="col">Foreign</th>
+                    <th scope="col">Proposal Appointed Local Labours</th>
+                    <th scope="col">Proposal Appointed Foreign Labours</th>
+                    <th scope="col">Actual Appointed Local Labours</th>
+                    <th scope="col">Actual Appointed Foreign Labours</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach ($companies as $company)
                 <tr>
                     <th scope="row">{{ $i++ }}</th>
-                    <td>{{$company->companyname}}</td>
-                    <td>{{$company->labourname}}</td>
-                    <td>{{$company->CountryName}}</td>
+                    <td class="com_name">{{$company->companyname}}</td>
+                    <td class="labour_name">{{$company->labourname}}</td>
+                    <td class="country_name">{{$company->CountryName}}</td>
 
-                    <td>{{$company->gender == 0 ? 'Male' : 'Female' }}</td>
-                    <td>{{$company->PassportNo}}</td>
-                    <td>{{$company->PositionName}}</td>
-                    <td></td>
-                    <td>{{$company->EducationBackground}}<br>{{$company->InstitutionName}}</td>
-                    <td>{{$company->PassportExpireDate}}အထိ</td>
-                    <td>{{$company->StayExpireDate}}အထိ</td>
-                    <td>{{$company->ArrivalDate}}</td>
-                    <td>{{$company->FirstApplyDate}}</td>
-                    <td>{{$proposal_local_labours[$company->profile_id]}}</td>
-                    <td>{{$proposal_foreign_labours[$company->profile_id]}}</td>
-                    <td>{{$actual_local_labours[$company->profile_id]}}</td>
-                    <td>{{$actual_foreign_labours[$company->profile_id]}}</td>
+                    <td class="gender">{{$company->gender == 0 ? 'Male' : 'Female' }}</td>
+                    <td class="passport">{{$company->PassportNo}}</td>
+                    <td class="position">{{$company->PositionName}}</td>
+                    <td class="work_duration">
+                        {{$company->working_year ? $company->working_year.' နှစ် ' : ''}}
+                        {{$company->working_month? $company->working_month.' လ' : ''}}
+                    </td>
+                    <td class="education">
+                        {{$company->edubackground ? $company->edubackground. ', ' : ''}}
+                        {{$company->degreeName ? $company->degreeName. ', ' : ''}}
+                        {{$company->major ? $company->major. ', ' : ''}}<br>
+                        {{$company->certificateNo ? $company->certificateNo. ', ' : ''}}
+                        {{$company->InstitutionName  ? $company->InstitutionName : ''}}
+                    </td>
+                    <td class="passportdate">{{$company->PassportExpireDate.' အထိ'}}</td>
+                    <td class="stay">{{$company->StayExpireDate.' အထိ'}}</td>
+                    <td class="arrive">{{$company->ArrivalDate}}</td>
+                    <td class="first_apply">{{$company->FirstApplyDate}}</td>
+                    <td class="local">{{$proposal_local_labours[$company->profile_id]}}</td>
+                    <td class="foreign">{{$proposal_foreign_labours[$company->profile_id]}}</td>
+                    <td class="a_local">{{$actual_local_labours[$company->profile_id]}}</td>
+                    <td class="a_foreign">{{$actual_foreign_labours[$company->profile_id]}}</td>
                 </tr>
                 @endforeach
             </tbody>
@@ -85,7 +97,88 @@
 @section('scriptsAdmin')
     <script>
         $(document).ready(function() {
-            $('#adminForeignLabour').DataTable();
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            var adminForeignLabourTable = $('#adminForeignLabour').DataTable();
+            $(document).on('click', '#filter_button', function (e) {
+                e.preventDefault();
+                let end_date = $('#end_date').val();
+                let start_date = $('#start_date').val();
+                $.ajax({
+                    method: 'GET',
+                    url: '/foreign_labour_filter',
+                    data: {'start_date': start_date, 'end_date': end_date},
+                    success:function(res){
+                        adminForeignLabourTable.clear().destroy();
+                        adminForeignLabourTable = $('#adminForeignLabour').DataTable();
+                        console.log('Those are companies',res.companies);
+                        var table = $.each(res.companies, function(index, company) {
+                            adminForeignLabourTable.row.add([
+                                index + 1,
+                                company.companyname,
+                                company.labourname,
+                                company.CountryName,
+                                company.gender == 0 ? 'Male' : 'Female',
+                                company.PassportNo,
+                                company.PositionName,
+                                `${company.working_year + ' နှစ်' || ''} ${company.working_month + ' လ' || ''}`,
+                                `${company.edubackground + ', ' || ''} ${company.degreeName + ', ' || ''} ${company.major + ', ' || ''} ${company.certificateNo + ', ' || ''} ${company.InstitutionName + '.' || ''}`,
+                                company.PassportExpireDate,
+                                company.StayExpireDate,
+                                company.ArrivalDate,
+                                company.FirstApplyDate,
+                                res.proposal_local_labours[company.profile_id],
+                                res.proposal_foreign_labours[company.profile_id],
+                                res.actual_local_labours[company.profile_id],
+                                res.actual_foreign_labours[company.profile_id],
+                            ]);
+                        });
+                        adminForeignLabourTable.draw();
+                    }
+                })
+            });
+            $(document).on('click', '.export_btn', function (e) {
+                e.preventDefault();
+                let end_date = $('#end_date').val();
+                let start_date = $('#start_date').val();
+                let key = $('#export_key').val();
+                $.ajax({
+                    method: 'GET',
+                    url: '/export_excel/'+ key,
+                    data: {'start_date': start_date, 'end_date': end_date},
+                    xhrFields: {
+                        responseType: 'blob'
+                    },
+                    success: function (blob) {
+                        var url = URL.createObjectURL(blob);
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'admin-foreign-labour.xlsx';
+                        a.style.display = 'none';
+                        document.body.appendChild(a);
+                        a.click();
+                        URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                    },
+                })
+            });
+            function DateFilter() {
+                let end_date = $('#end_date').val();
+                let start_date = $('#start_date').val();
+                if (start_date && end_date) {
+                    $('#filter_button').attr('disabled', false);
+                    $('.export_btn').attr('disabled', false);
+                } else if (!start_date && !end_date){
+                    $('.export_btn').attr('disabled', false);
+                } else  {
+                    $('#filter_button').attr('disabled', true);
+                    $('.export_btn').attr('disabled', true);
+                }
+            }
+            $('#start_date, #end_date').on('input', DateFilter);
         });
     </script>
 @endsection

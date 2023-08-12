@@ -1007,7 +1007,7 @@
                     <p style="display:inline-block;">ရည် ညွှန်း ချက်။</p>
 
                     <p style="display:inline-block;margin-left:40px;">ကုမ္ပဏီ၏ <span class="finalApplyDate"></span>
-                        ရက်စွဲပါစာအမှတ် {{ $application_head->ReferenceID }}</p>
+                        ရက်စွဲပါစာအမှတ် {{ en2mm($application_head->ReferenceID) }}</p>
                 </div>
             </div>
 
@@ -1039,7 +1039,7 @@
                     </div>
 
                     <div class="col-md-3">
-                        <p style="margin-left:20px;">(ဃ) လုပ်ငန်းတည်နေရာ</p>
+                        <p style="margin-left:20px;">(ဃ) ရင်းနှီးမြှုပ်နှံသည့်အရပ်‌ဒေသ</p>
                     </div>
                     <div class="col-md-9">
                         <p> {{ $application_head->LocalAddress }}</p>
@@ -1049,7 +1049,7 @@
                         <p style="margin-left:20px;">(င) လုပ်ငန်းအမျိုးအစား</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->status_id == 9 ? $application_head->business_activity->nameMM : '' }}</p>
+                        <p> {{ $application_head->status_id == 9 ? $application_head->profile->BusinessTypeDes : '' }}</p>
                     </div>
                 </div>
             @else
@@ -1078,7 +1078,7 @@
                     </div>
 
                     <div class="col-md-3">
-                        <p style="margin-left:20px;">(ဃ) လုပ်ငန်းတည်နေရာ</p>
+                        <p style="margin-left:20px;">(ဃ) ရင်းနှီးမြှုပ်နှံသည့် <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အရပ်‌ဒေသ</p>
                     </div>
                     <div class="col-md-9">
                         <p> {{ $application_head->profile->permit_land->LandName }}</p>
@@ -1091,7 +1091,7 @@
                     <div class="col-md-9">
                         <!-- changed -->
                         {{-- <p> {{ $application_head->profile->business_activity ? $application_head->profile->business_activity->nameMM : '' }} --}}
-                        <p>{{ $application_head->profile->businessActivity->nameMM }}</p>
+                        <p>{{ $application_head->profile->BusinessTypeDes }}</p>
                     </div>
                 </div>
             @endif
@@ -1118,8 +1118,8 @@
                         <th>စဉ်</th>
                         <th>နိုင်ငံခြားသားအမည်</th>
                         <th>နိုင်ငံသား</th>
-                        <th>ရာထူး</th>
                         <th>နိုင်ငံကူးလက်မှတ် </th>
+                        <th>ရာထူး</th>
                         <th>ခန့်ထားမည့်ကာလ</th>
                     </tr>
                 </thead>
@@ -1133,8 +1133,8 @@
                             <td id="no{{ $i }}"></td>
                             <td>{{ $ad->LabourName }}</td>
                             <td>{{ $ad->nationality->NationalityName }}</td>
-                            <td>{{ $ad->position->PositionName }}</td>
                             <td>{{ $ad->PassportNo }}</td>
+                            <td>{{ $ad->position->PositionName }}</td>
                             {{-- @if ($application_head->stay_extension != null)
                                 <td>{{ $application_head->stay_extension->StayExtensionMM }} </td>
                             @endif --}}

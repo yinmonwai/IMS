@@ -408,6 +408,7 @@ class AdminController extends Controller
         $sections = Section::all();
         $admin_id = Auth::user()->id;
         $section = collect(Auth::user()->sections);
+        $application_heads = [];
         // new case
         if ($id == 0) {
             //dd(Auth::user()->rank->IsCaseAssignmentOfficer);
@@ -727,23 +728,30 @@ class AdminController extends Controller
                 ->join('countries', 'countries.id', 'country_id')
                 ->join('positions', 'positions.id', 'position_id')
                 ->join('education', 'labourDetail_id', 'application_detail_labours.id')
+                ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
                 ->select(
                     'application_detail_labours.id',
-                    'profiles.id AS profile_id',
-                    'labourname',
                     'profiles.companyname',
+                    'labourname',
                     'countries.CountryName',
                     'gender',
                     'PassportNo',
                     'positions.PositionName',
-                    'education.EducationBackground',
+                    'application_detail_labours.working_year',
+                    'application_detail_labours.working_month',
+                    'education_backgrounds.edubackground',
+                    'education.degreeName',
+                    'education.major',
+                    'education.certificateNo',
                     'education.InstitutionName',
                     'PassportExpireDate',
                     'StayExpireDate',
                     'ArrivalDate',
                     'application_heads.FirstApplyDate',
+                    'profiles.id AS profile_id',
                 )
                 ->get();
+                // dd($companies);
                 $proposal_local_labours = [];
                 $proposal_foreign_labours = [];
                 $actual_local_labours = [];
@@ -769,11 +777,113 @@ class AdminController extends Controller
             dd('this is 2');
         }
     }
-    public function exportReport($key){
+    public function exportReport($key, Request $request){
         if($key == 1){
-            return Excel::download(new AdminForeignLabourExport, 'admin-foreign-labour.xlsx');
+            $companies = null;
+            if ($request->start_date || $request->end_date) {
+                $startDate = $request->start_date;
+                $endDate = $request->end_date;
+
+                $companies = DB::table('application_detail_labours')
+                    ->join('application_heads', 'application_heads.id', '=', 'application_detail_labours.applicationHead_id')
+                    ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+                    ->join('countries', 'countries.id', '=', 'country_id')
+                    ->join('positions', 'positions.id', '=', 'position_id')
+                    ->join('education', 'labourDetail_id', '=', 'application_detail_labours.id')
+                    ->join('education_backgrounds', 'education.education_background_id', '=', 'education_backgrounds.id')
+                    ->select(
+                        'application_detail_labours.id',
+                        'profiles.companyname',
+                        'labourname',
+                        'countries.CountryName',
+                        'gender',
+                        'PassportNo',
+                        'positions.PositionName',
+                        'application_detail_labours.working_year',
+                        'application_detail_labours.working_month',
+                        'education_backgrounds.edubackground',
+                        'education.degreeName',
+                        'education.major',
+                        'education.certificateNo',
+                        'education.InstitutionName',
+                        'PassportExpireDate',
+                        'StayExpireDate',
+                        'ArrivalDate',
+                        'application_heads.FirstApplyDate',
+                        'profiles.id AS profile_id',
+                    )
+                    ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
+                    ->get();
+            }
+            return Excel::download(new AdminForeignLabourExport($companies), 'admin-foreign-labour.xlsx');
         }
     }
+
+    public function foreign_labour_filter(Request $request) {
+        $startDate = $request->start_date;
+        $endDate = $request->end_date;
+
+        $companies = DB::table('application_detail_labours')
+            ->join('application_heads', 'application_heads.id', '=', 'application_detail_labours.applicationHead_id')
+            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+            ->join('countries', 'countries.id', '=', 'country_id')
+            ->join('positions', 'positions.id', '=', 'position_id')
+            ->join('education', 'labourDetail_id', '=', 'application_detail_labours.id')
+            ->join('education_backgrounds', 'education.education_background_id', '=', 'education_backgrounds.id')
+            ->select(
+                'application_detail_labours.id',
+                'profiles.companyname',
+                'labourname',
+                'countries.CountryName',
+                'gender',
+                'PassportNo',
+                'positions.PositionName',
+                'application_detail_labours.working_year',
+                'application_detail_labours.working_month',
+                'education_backgrounds.edubackground',
+                'education.degreeName',
+                'education.major',
+                'education.certificateNo',
+                'education.InstitutionName',
+                'PassportExpireDate',
+                'StayExpireDate',
+                'ArrivalDate',
+                'application_heads.FirstApplyDate',
+                'profiles.id AS profile_id',
+            )
+            ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
+            ->get();
+            $proposal_local_labours = [];
+            $proposal_foreign_labours = [];
+            $actual_local_labours = [];
+            $actual_foreign_labours = [];
+            foreach ($companies as $company) {
+                $proposal_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
+                    ->where('profile_id', $company->profile_id)
+                    ->sum('quantity');
+
+                $proposal_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
+                    ->where('profile_id', $company->profile_id)
+                    ->sum('quantity');
+                $actual_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
+                    ->where('profile_id', $company->profile_id)
+                    ->sum('PermittedList');
+
+                $actual_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
+                    ->where('profile_id', $company->profile_id)
+                    ->sum('PermittedList');
+            }
+
+        return response()->json([
+            'companies' => $companies,
+            'proposal_local_labours' => $proposal_local_labours,
+            'proposal_foreign_labours' => $proposal_foreign_labours,
+            'actual_local_labours' => $actual_local_labours,
+            'actual_foreign_labours' => $actual_foreign_labours
+        ]);
+    }
+
+
     public function profiles()
     {
         $status = request('status', 'applied');
@@ -800,8 +910,12 @@ class AdminController extends Controller
                     $q->whereHas('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
                 }
             })
-            ->when($status == 'rejected', function ($q) {
+            ->when($status == 'sendback', function ($q) {
                 $q->where('status', 0)
+                    ->whereNotNull('remark');
+            })
+            ->when($status == 'rejected', function ($q) {
+                $q->where('status', 3)
                     ->whereNotNull('remark');
             })
             ->when($status == 'approved', function ($q) {
@@ -992,6 +1106,30 @@ class AdminController extends Controller
         $profile = Profile::where('id', $id)
             ->update([
                 'status' => 0,
+                'remark' => $request->remark,
+            ]);
+
+        $profileRemark = ProfileRemark::where('profile_id', $id);
+        $remark = $profileRemark->get();
+        foreach ($remark as $result) {
+            ProfileRemarkHistory::create([
+                'profile_id' => $result->profile_id,
+                'status' => $result->status,
+                'remark' => $result->remark,
+                'submitted_by' => $result->submitted_by,
+                'submitted_section_id' => $result->submitted_section_id,
+            ]);
+        }
+        $profileRemark->delete();
+
+        return redirect()->route('profiles.index');
+    }
+
+    public function companyProfileReject(Request $request, $id)
+    {
+        $profile = Profile::where('id', $id)
+            ->update([
+                'status' => 3,
                 'remark' => $request->remark,
             ]);
 

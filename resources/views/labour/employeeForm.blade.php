@@ -1013,7 +1013,7 @@
             var selectedDate = new Date(inputDate);
             let currentDate = new Date();
             let maxDate = new Date(selectedDate);
-            maxDate.setDate(selectedDate.getDate() + 30); // Set max date to be 30 days from the selected date
+            maxDate.setDate(selectedDate.getDate() + 31); // Set max date to be 30 days from the selected date
 
             if (selectedDate > currentDate || maxDate < currentDate) {
                 let errorMessage = "Selected date must be within 30 days from the chosen date.";
