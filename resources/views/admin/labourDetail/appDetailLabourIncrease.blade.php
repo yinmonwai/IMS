@@ -4,7 +4,7 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-
+    <script src="{{ asset('js/tinymce/js/tinymce/tinymce.min.js') }}"></script>
     <style>
         .tabcontent {
             padding: 6px 12px;
@@ -32,6 +32,9 @@
             color: white;
             border: none;
             margin-bottom: 5px;
+        }
+        .tox-promotion-link {
+            display: none !important;
         }
     </style>
     <div class="" style="margin-top: 100px;">
@@ -304,6 +307,18 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="mt-4" style="width: full; margin-left: auto;">
+                    @foreach ($custom_remarks as $custom_remark)
+                        <div class="d-flex">
+                            <div class="me-2 d-inline mb-auto">
+                                <p style="color: green; display: inline;">{{ $custom_remark->admin->UserName }}</p>
+                                <p style="color: blue; display: inline;">({{ formatDateMM($custom_remark->date) }})</p>
+                                {!! $custom_remark->remark !!}
+                            </div>
+                        </div>
+                        <hr>
+                    @endforeach
+                </div>
                 <div class="row mt-3">
                     <div class="col-md-12">
                         <p class="text-danger">၀န်ထမ်းတိုးမြှင့်ရသည့်အကြောင်းအရင်း - {{ $application_head->reason }}</p>
@@ -354,6 +369,10 @@
                 {{-- form Id (outbox, inprocess, turndown, reject) not allow to show  --}}
                 <form action="{{ route('applicationSend') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    <div class="w-full">
+                        <h6 class="mb-3" style="font-weight: bold;">စိစစ်တင်ပြချက် ထပ်တိုး</h6>
+                        <textarea id="custom_remark" name="custom_remark"></textarea>
+                    </div>
                     <input type="hidden" name="application_head_id" value="{{ $application_head->id }}">
                     {{-- Check List | only show for assign and reapply state(case officer) --}}
                     {{-- <div class="mt-3 {{ Auth::user()->id == $application_head->caseOfficer_id ? '' : 'd-none' }}"
@@ -369,7 +388,7 @@
                     </div> --}}
                     {{-- Selected Check List --}}
                     {{-- hide from assign and reapply state --}}
-                    <div class="mt-3 {{ $application_head->status_id <= 2 || $application_head->status_id == 10 ? 'd-none' : '' }}"
+                    {{-- <div class="mt-3 {{ $application_head->status_id <= 2 || $application_head->status_id == 10 ? 'd-none' : '' }}"
                         style="margin-top: 5px;">
                         @foreach ($selectedLists as $sl)
                             @if ($sl->isChecked == 1)
@@ -386,7 +405,7 @@
                                 <br>
                             @endif
                         @endforeach
-                    </div>
+                    </div> --}}
                     {{-- Remark --}}
                     <div class="container-fluid mt-5" style="border-bottom: 1px solid lightgrey;">
                         @for ($i = 1; $i <= $application_head->InvestorApplyTimes; $i++)
@@ -1295,6 +1314,12 @@
     </script>
     <script>
         var toname = "{{ URL::route('toAdminName') }}";
+    </script>
+    <script>
+        tinymce.init({
+            selector: '#custom_remark',
+            branding: false,
+        });
     </script>
     <script>
         $(document).ready(function() {

@@ -154,6 +154,7 @@ use App\Models\ChangeLocationofInvAmendHistory;
 use App\Models\ConstructionPeriodExtendHistory;
 use App\Models\AppDetailProductAmendIncreaseRaw;
 use App\Models\ApplicationDetailReturnAndRepair;
+use App\Models\CustomRemark;
 use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\ForeignCapitalBroughtExtendHistory;
@@ -1273,7 +1274,8 @@ class AdminController extends Controller
     {
         $letter_head = '';
         $application_head = ApplicationHead::find($id);
-
+        $custom_remarks = [];
+        $custom_remarks = CustomRemark::where('application_head_id', $application_head->id)->get();
         $formattedConstructionDate = null;
         $totalYears = null;
         $totalMonths = null;
@@ -1444,7 +1446,7 @@ class AdminController extends Controller
         // helper fun (Admin())
         $admins = $this->Admin($application_head);
 
-        return view('admin.labourDetail.appDetailLabour', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'proposalForeign', 'proposalLocal', 'labourIncreaseForeign', 'labourIncreaseLocal', 'finishLabour', 'stay_extensions', 'totalForeign', 'totalLocal', 'permitList', 'totalForeignInc', 'totalLocalInc', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'micInfo', 'labourDetail', 'formattedConstructionDate', 'totalDays', 'finalMonths', 'finalYears', 'finalInvMonths', 'finalInvYears', 'invDays', 'formattedInvestmentDate'));
+        return view('admin.labourDetail.appDetailLabour', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'proposalForeign', 'proposalLocal', 'labourIncreaseForeign', 'labourIncreaseLocal', 'finishLabour', 'stay_extensions', 'totalForeign', 'totalLocal', 'permitList', 'totalForeignInc', 'totalLocalInc', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'micInfo', 'labourDetail', 'formattedConstructionDate', 'totalDays', 'finalMonths', 'finalYears', 'finalInvMonths', 'finalInvYears', 'invDays', 'formattedInvestmentDate', 'custom_remarks'));
     }
 
     // detail attach
@@ -1471,8 +1473,9 @@ class AdminController extends Controller
     {
         $remarks = '';
         $letter_head = '';
-
         $application_head = ApplicationHead::find($id);
+        $custom_remarks = [];
+        $custom_remarks = CustomRemark::where('application_head_id', $application_head->id)->get();
         $receiver = ReplyLetterReceiver::where('applicationHead_id', $id)->first();
         if ($application_head->status_id == 9) {
             $approveLetter = ApplicationType::where('id', $application_head->applicationType_id)->first();
@@ -1653,7 +1656,7 @@ class AdminController extends Controller
                     ->orwhereNull('s.section_id');
             })->get();
 
-        return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson', 'finalYears', 'finalMonths', 'totalDays', 'formattedConstructionDate', 'finalInvYears', 'finalInvMonths', 'invDays', 'formattedInvestmentDate', 'labourDetail'));
+        return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson', 'finalYears', 'finalMonths', 'totalDays', 'formattedConstructionDate', 'finalInvYears', 'finalInvMonths', 'invDays', 'formattedInvestmentDate', 'labourDetail', 'custom_remarks'));
     }
 
     // applicaton detail machine form 6
@@ -2236,7 +2239,6 @@ class AdminController extends Controller
         $application_head = ApplicationHead::find($request->application_head_id);
 
         $apply_times = $application_head->InvestorApplyTimes;
-
         if ($request->saveDraft) {
             if ($application_head->applicationType_id == 3) {
                 $items = ApprovedProposalMachine::where('applicationHead_id', $application_head->id)
@@ -2267,7 +2269,6 @@ class AdminController extends Controller
         if ($request->assign) {
             $toAdminID = $request->ToAdminID;
             $admin = Admin::find($toAdminID);
-
             $ToRankID = $admin->rank->id;
             //dd($ToRankID);
 
@@ -2280,7 +2281,13 @@ class AdminController extends Controller
                 'caseOfficer_id' => $toAdminID,
                 'caseOfficerRank_id' => $ToRankID,
             ]);
-
+            $custom_remark = CustomRemark::create([
+                'application_head_id' => $request->application_head_id,
+                'remark' => $request->custom_remark,
+                'admin_id' => Auth::user()->id,
+                'rank_id' => Auth::user()->rank->id,
+                'date' => now(),
+            ]);
             // redirect newcase blade
             $id = 0;
 
@@ -2289,8 +2296,6 @@ class AdminController extends Controller
 
         // btnsubmit
         elseif ($request->submit) {
-            //dd($request->submit);
-
             // machine and annual raw with form 6 (case officer)
             if (($application_head->applicationType_id == 3 || $application_head->applicationType_id == 5) && (Auth::user()->rank->IsCaseOfficer == 1)) {
                 if ($application_head->applicationType_id == 3) {
@@ -2316,13 +2321,14 @@ class AdminController extends Controller
                     }
                 }
             }
+
             // Assign State(2), btnsumbit
             if ($application_head->status_id == 2) {
                 $admin = Admin::find($request->ToAdminID);
                 $ToRankID = $admin->rank->id;
 
                 $application_head = ApplicationHead::find($request->application_head_id);
-                //dd($application_head);
+                // dd($application_head);
 
                 // checklist
                 $selected = '';
@@ -2330,7 +2336,6 @@ class AdminController extends Controller
 
                 // check selected list already exist (for second time apply | caseofficer)
                 $hasSelectedLists = SelectedChecklist::where('applicationHead_id', $application_head->id)->get();
-
                 // delete old selected list
                 if (! is_null($hasSelectedLists)) {
                     SelectedChecklist::where('applicationHead_id', $application_head->id)->delete();
@@ -2353,7 +2358,6 @@ class AdminController extends Controller
                     }
                 }
                 //dd($selected);
-
                 // update status in-process
                 $application_head->update(['status_id' => 3]);
 
@@ -2361,7 +2365,6 @@ class AdminController extends Controller
                 $remark = Remark::where('applicationHead_id', $application_head->id);
 
                 $remark->update(['SubmittedStatus' => 1]);
-
                 // start to add new record to remarks with submitted status 0
                 if ($request->Remark == 'option1') {
                     $remark = Remark::create([
@@ -2388,7 +2391,13 @@ class AdminController extends Controller
                         'SubmittedStatus' => 0,
                     ]);
                 }
-
+                $custom_remark = CustomRemark::create([
+                    'application_head_id' => $request->application_head_id,
+                    'remark' => $request->custom_remark,
+                    'admin_id' => Auth::user()->id,
+                    'rank_id' => Auth::user()->rank->id,
+                    'date' => now(),
+                ]);
                 // remark attach
                 if ($request->hasfile('addatt')) {
                     $i = 0;
@@ -2526,7 +2535,13 @@ class AdminController extends Controller
                         }
                     }
                 }
-
+                $custom_remark = CustomRemark::create([
+                    'application_head_id' => $request->application_head_id,
+                    'remark' => $request->custom_remark,
+                    'admin_id' => Auth::user()->id,
+                    'rank_id' => Auth::user()->rank->id,
+                    'date' => now(),
+                ]);
                 // redirect inbox blade
                 $id = 1;
 
@@ -2633,7 +2648,13 @@ class AdminController extends Controller
                         }
                     }
                 }
-
+                $custom_remark = CustomRemark::create([
+                    'application_head_id' => $request->application_head_id,
+                    'remark' => $request->custom_remark,
+                    'admin_id' => Auth::user()->id,
+                    'rank_id' => Auth::user()->rank->id,
+                    'date' => now(),
+                ]);
                 // redirect inbox blade
                 $id = 1;
 
@@ -4297,7 +4318,6 @@ class AdminController extends Controller
             'toRank_id' => 8,
             'SubmittedStatus' => 0,
         ]);
-
         // redirect inbox blade
         $id = 1;
 

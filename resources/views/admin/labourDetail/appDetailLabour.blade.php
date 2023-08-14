@@ -3,7 +3,7 @@
     <script type="text/javascript" src="{{ asset('wintouni/tlsDebug.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverter.js') }}"></script>
     <script type="text/javascript" src="{{ asset('wintouni/tlsMyanmarConverterData.js') }}"></script>
-
+    <script src="{{ asset('js/tinymce/js/tinymce/tinymce.min.js') }}"></script>
     <style>
         .tabcontent {
             padding: 6px 12px;
@@ -37,6 +37,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+        .tox-promotion-link {
+            display: none !important;
         }
     </style>
     <div class="" style="margin-top: 100px;">
@@ -335,6 +338,16 @@
                                 ဆန့်ကျင်ဘက်သတင်းစောင့်ကြည့်လေ့လာရေး အဖွဲ့မှ စီစစ်ပြီးဖြစ်ပါကြောင်းနှင့်
                                 ပြည်ထောင်စုဝန်ကြီးရုံးသို့ စိစစ်တင်ပြခဲ့ရာ ဆက်လက်ဆောင်ရွက်ရန် မှတ်ချက်ပြုထားပါသည်။</p>
                         </div>
+                        @foreach ($custom_remarks as $custom_remark)
+                        <div class="d-flex">
+                            <div class="me-2 d-inline mb-auto">
+                                <p style="color: green; display: inline;">{{ $custom_remark->admin->UserName }}</p>
+                                <p style="color: blue; display: inline;">({{ formatDateMM($custom_remark->date) }})</p>
+                                {!! $custom_remark->remark !!}
+                            </div>
+                        </div>
+                        <hr>
+                        @endforeach
                     </div>
                 </div>
 
@@ -364,7 +377,10 @@
                 {{-- form Id (outbox, inprocess, turndown, reject) not allow to show  --}}
                 <form action="{{ route('applicationSend') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-
+                    <div class="w-full">
+                        <h6 class="mb-3" style="font-weight: bold;">စိစစ်တင်ပြချက် ထပ်တိုး</h6>
+                        <textarea id="custom_remark" name="custom_remark"></textarea>
+                    </div>
                     <input type="hidden" name="application_head_id" value="{{ $application_head->id }}">
 
 
@@ -385,7 +401,7 @@
 
                     {{-- Selected Check List --}}
                     {{-- hide from assign and reapply state --}}
-                    <div class="mt-3 {{ $application_head->status_id <= 2 || $application_head->status_id == 10 ? 'd-none' : '' }}"
+                    {{-- <div class="mt-3 {{ $application_head->status_id <= 2 || $application_head->status_id == 10 ? 'd-none' : '' }}"
                         style="margin-top: 5px;">
 
                         @foreach ($selectedLists as $sl)
@@ -403,7 +419,7 @@
                                 <br>
                             @endif
                         @endforeach
-                    </div>
+                    </div> --}}
 
                     <div class="container-fluid mt-5" style="border-bottom: 1px solid lightgrey;">
 
@@ -1221,7 +1237,12 @@
         <a href="{{ route('labour.print', $application_head->id) }}" class="btn btn-primary my-5 "
             style="margin-left:60px;" target="blank">Print</a>
     </div>
-
+    <script>
+        tinymce.init({
+            selector: '#custom_remark',
+            branding: false,
+        });
+    </script>
     <script>
         var toname = "{{ URL::route('toAdminName') }}";
     </script>
