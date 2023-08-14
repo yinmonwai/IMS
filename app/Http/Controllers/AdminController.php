@@ -117,6 +117,7 @@ use App\Models\LandLeaseContractHistory;
 use App\Models\ProfileAttachDescription;
 use RealRashid\SweetAlert\Facades\Alert;
 use App\Exports\AdminForeignLabourExport;
+use App\Exports\AdminResignReport;
 use App\Models\AppDetailAnnualRawBalance;
 use App\Models\AppDetailAnnualRawProduct;
 use App\Models\ForeignCapitalBroughtInfo;
@@ -661,7 +662,7 @@ class AdminController extends Controller
             $i = 1;
             $reports = [
                 '1' => 'Foreign Labour Information Report',
-                '2' => 'Example',
+                '2' => 'Resign Report',
             ];
             return view('admin.showAdminReport', compact('i', 'reports', 'id'));
         }
@@ -774,13 +775,78 @@ class AdminController extends Controller
                 }
             return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours', 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key'));
         }else if ($key == 2){
-            dd('this is 2');
+            $resign1 = DB::table('appointed_labour_openings as alo')
+                ->select('*')
+                ->selectRaw('alo.id as resignId,? as tbl',['openingLabour'])
+                ->join('profiles as p','p.id','=','alo.profile_id')
+                ->where('ResignStatus','yes')
+
+                ->get();
+            $resign2 = DB::table('application_detail_labours as adl')
+                ->select('*')
+                ->selectRaw('adl.id as resignId,? as tbl',['detailLabour'])
+                ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
+                ->join('profiles as p','p.id','=','ah.profile_id')
+                ->where('ResignStatus','yes')
+                ->get()
+                ;
+            $startDate = '';
+            $endDate = '';
+
+            $resigns = [...$resign1,...$resign2];
+            return view('admin.adminResignReport',compact('resigns','startDate','endDate','key'));
         }
+    }
+    public function adminResignSearch(Request $request){
+        $key = 2;
+        $startDate = request()->startDate;
+        $endDate = request()->endDate;
+        $resign1 = DB::table('appointed_labour_openings as alo')->where('ResignStatus','yes')
+            ->when($startDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','>=',$date);
+                })
+            ->when($endDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','<=',$date);
+                })
+            ->select('*')
+            ->selectRaw('alo.id as resignId,? as tbl',['openingLabour'])
+            ->join('profiles as p','p.id','=','alo.profile_id')->get()
+            ;
+
+        $resign2 = DB::table('application_detail_labours as adl')->where('ResignStatus','yes')
+            ->when($startDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','>=',$date);
+                })
+            ->when($endDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','<=',$date);
+                })
+            ->select('*')
+            ->selectRaw('adl.id as resignId,? as tbl',['detailLabour'])
+            ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
+            ->join('profiles as p','p.id','=','ah.profile_id')
+            ->get();
+            $resigns = [...$resign1,...$resign2];
+
+        return view('admin.adminResignReport',compact('resigns','startDate','endDate','key'));
+    }
+    // resign attachment
+    public function resignAttach($id, $tbl)
+    {
+        if($tbl =='detailLabour'){
+            $detail = ApplicationDetailLabour::find($id);
+        }else{
+            $detail = AppointedLabourOpening::find($id);
+        }
+        return view('admin.attachment.resignAttach', compact('detail'));
     }
     public function exportReport($key, Request $request){
         if($key == 1){
             $companies = null;
-            if ($request->start_date || $request->end_date) {
+            // if ($request->start_date || $request->end_date) {
                 $startDate = $request->start_date;
                 $endDate = $request->end_date;
 
@@ -812,10 +878,57 @@ class AdminController extends Controller
                         'application_heads.FirstApplyDate',
                         'profiles.id AS profile_id',
                     )
-                    ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
+                    ->when($startDate,function($q,$date){
+                        $q->where('application_heads.FirstApplyDate','>=',$date);
+                    })
+                    ->when($endDate,function($q,$date){
+                        $q->where('application_heads.FirstApplyDate','<=',$date);
+                    })
+                    // ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
                     ->get();
-            }
+            // }
             return Excel::download(new AdminForeignLabourExport($companies), 'admin-foreign-labour.xlsx');
+        }
+        // resign report download
+        if($key == 2){
+            $resigns = null;
+            $startDate = $request->start_date;
+            $endDate = $request->end_date;
+            // dd($startDate,$endDate);
+            $resign1 = DB::table('appointed_labour_openings as alo')->where('ResignStatus','yes')
+                ->when($startDate,
+                    function($q,$date){
+                        $q->where('SystemResignDate','>=',$date);
+                    })
+                ->when($endDate,
+                    function($q,$date){
+                        $q->where('SystemResignDate','<=',$date);
+                    })
+                ->select('*')
+                ->selectRaw('alo.id as resignId,? as tbl',['openingLabour'])
+                ->join('profiles as p','p.id','=','alo.profile_id')->get()
+                ;
+
+            $resign2 = DB::table('application_detail_labours as adl')->where('ResignStatus','yes')
+                ->when($startDate,
+                    function($q,$date){
+                        $q->where('SystemResignDate','>=',$date);
+                    })
+                ->when($endDate,
+                    function($q,$date){
+                        $q->where('SystemResignDate','<=',$date);
+                    })
+                ->select('*')
+                ->selectRaw('adl.id as resignId,? as tbl',['detailLabour'])
+                ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
+                ->join('profiles as p','p.id','=','ah.profile_id')
+                ->get();
+            $resigns = [...$resign1,...$resign2];
+
+            // dd($resigns);
+
+            return Excel::download(new AdminResignReport($resigns),'admin-resign-report.xlsx');
+
         }
     }
 
@@ -851,7 +964,13 @@ class AdminController extends Controller
                 'application_heads.FirstApplyDate',
                 'profiles.id AS profile_id',
             )
-            ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
+            ->when($startDate,function($q,$date){
+                $q->where('application_heads.FirstApplyDate','>=',$date);
+            })
+            ->when($endDate,function($q,$date){
+                $q->where('application_heads.FirstApplyDate','<=',$date);
+            })
+            // ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
             ->get();
             $proposal_local_labours = [];
             $proposal_foreign_labours = [];

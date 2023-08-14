@@ -350,6 +350,8 @@ class AppointedLabourOpeningController extends Controller
 
         $att = null;
         $ResignFileSize = null;
+        $att1 = null;
+        $MICResignFileSize = null;
         $att2 = null;
         $airlineTicketFileSize = null;
 
@@ -362,6 +364,16 @@ class AppointedLabourOpeningController extends Controller
             $att = '/apply_labour_attach/'.$name;
             $ResignFileSize = number_format(File::size(public_path($att)) / 1048576, 3).' MB';
         }
+        
+        if ($request->file('permit_attach')) {
+            $MICResignAtt = $request->file('permit_attach');
+
+            $upload_path = public_path().'/apply_labour_attach/';
+            $name = Str::random(40).'increasePermitAttach'.time().'.'.$MICResignAtt->getClientOriginalExtension();
+            $MICResignAtt->move($upload_path, $name);
+            $att1 = '/apply_labour_attach/'.$name;
+            $MICResignFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
+        }
         if ($request->file('airlineticket')) {
             $airlineAtt = $request->file('airlineticket');
 
@@ -371,12 +383,15 @@ class AppointedLabourOpeningController extends Controller
             $att2 = '/airline_ticket/'.$name;
             $airlineTicketFileSize = number_format(File::size(public_path($att2)) / 1048576, 3).' MB';
         }
+
         $appointLabourOpening->update([
             'ResignStatus' => 'yes',
             'CompanyResignDate' => $request->resign_date,
             'SystemResignDate' => now(),
             'SystemResignAttach' => $att,
             'SystemResignFileSize' => $ResignFileSize,
+            'MICPermitResign' => $att1,
+            'MICResignFileSize' => $MICResignFileSize,
             'AirlineTicket' => $att2,
             'AirlineTicketFileSize' => $airlineTicketFileSize,
         ]);

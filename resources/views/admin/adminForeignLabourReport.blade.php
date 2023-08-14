@@ -31,7 +31,7 @@
                     </div>
                 </div>
                 <div class="col-md-2">
-                    <button type="button" id="filter_button" class="btn btn-success" disabled>Filter</button>
+                    <button type="button" id="filter_button" class="btn btn-success">Filter</button>
                 </div>
             </div>
         </form>
@@ -178,7 +178,7 @@
                     $('.export_btn').attr('disabled', true);
                 }
             }
-            $('#start_date, #end_date').on('input', DateFilter);
+            // $('#start_date, #end_date').on('input', DateFilter);
         });
     </script>
 @endsection

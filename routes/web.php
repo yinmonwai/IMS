@@ -855,6 +855,12 @@ Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class
 Route::get('/relatedAssign', [App\Http\Controllers\AdminController::class, 'relatedAssign'])->name('relatedAssign');
 
 Route::get('/showAdminReport/{key}', [App\Http\Controllers\AdminController::class, 'showAdminReport'])->name('showAdminReport');
+
+// resignSearch route
+Route::post('/adminResignSearch', [App\Http\Controllers\AdminController::class, 'adminResignSearch'])->name('adminResignSearch');
+
+Route::get('/resignAttach/{id}/{tbl}', [App\Http\Controllers\AdminController::class, 'resignAttach'])->name('resignAttach');
+
 Route::get('/export_excel/{key}', [App\Http\Controllers\AdminController::class, 'exportReport'])->name('export-excel');
 Route::get('/foreign_labour_filter', [App\Http\Controllers\AdminController::class, 'foreign_labour_filter'])->name('foreign_labour_filter');
 Route::prefix('profiles')->name('profiles.')->group(function () {
