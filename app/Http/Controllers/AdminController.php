@@ -258,8 +258,14 @@ class AdminController extends Controller
                     ['remarks.fromAdmin_id', '=', $admin_id],
                     ['application_heads.status_id', '>=', 3],
                     ['application_heads.status_id', '<=', 5],
-                ])
-                ->whereIn('application_types.section_id', $section->pluck('id')->all())->count();
+                ]);
+                // ->whereIn('application_types.section_id', $section->pluck('id')->all())
+                // ->count();
+
+            if (! Auth::user()->sections->isEmpty()) {
+                $outbox->whereIn('application_heads.section_id', $section->pluck('id')->all());
+            }
+            $outbox = $outbox->count();
         }
 
         $newcase = $newcase !=0 ? $newcase :'';

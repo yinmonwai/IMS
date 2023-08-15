@@ -519,27 +519,27 @@
                             data-bs-target="#returnModal">Return Instruction</a>
 
                         <button type="submit"
-                            class="btn btn-primary {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 ? 'd-none' : '' }}"
+                            class="btn btn-primary {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                             style="font-weight: lighter; font-size: 15px; width: 80px;" name="submit"
                             value="submit">Submit
                         </button>
 
                         @if (Auth::user()->rank_id >= 2)
                             <a href="" data-bs-toggle="modal" data-bs-target="#approveModal"
-                                class="btn btn-success ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 7 || $application_head->status_id == 9 ? 'd-none' : '' }}"
+                                class="btn btn-success ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 7 || $application_head->status_id == 9 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                                 style="font-weight: lighter; font-size: 15px;">Approve</a>
                         @endif
 
                         @if (Auth::user()->rank_id >= 2)
                             <a href=""
-                                class="btn btn-warning ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 ? 'd-none' : '' }}"
+                                class="btn btn-warning ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                                 data-bs-toggle="modal" data-bs-target="#sendBackModal"
                                 style="font-weight: lighter; font-size: 15px;">Send Back</a>
                         @endif
 
                         @if (Auth::user()->rank_id >= 2)
                             <a href=""
-                                class="btn btn-danger ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 ? 'd-none' : '' }}"
+                                class="btn btn-danger ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                                 data-bs-toggle="modal" data-bs-target="#rejectModal"
                                 style="font-weight: lighter; font-size: 15px;">Reject</a>
                         @endif

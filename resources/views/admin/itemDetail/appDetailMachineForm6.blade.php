@@ -581,7 +581,7 @@
                         style="font-weight: lighter; font-size: 16px; width: 160px;" data-bs-toggle="modal"
                         data-bs-target="#returnModal">Return Instruction</a>
 
-                    @if ($formId == 1 || $formId == 2)
+                    @if ($formId == 1 || ($formId == 2 && $application_head->caseOfficer_id == Auth::user()->id ))
 
                         <button type="submit"
                             class="btn btn-primary {{ $application_head->status_id == 1 || $application_head->status_id == 5 ? 'd-none' : '' }}"
