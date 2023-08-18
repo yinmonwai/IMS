@@ -29,10 +29,12 @@ class AddMoreColumnsToApplicationDetailLaboursTable extends Migration
     public function down()
     {
         Schema::table('application_detail_labours', function (Blueprint $table) {
-            $table->dropColumn('stay_duration');
-            $table->dropColumn('entry');
-            $table->dropColumn('receipt');
-            $table->dropColumn('receiptFileSize');
+            $table->dropColumn([
+                'stay_duration',
+                'entry',
+                'receipt',
+                'receiptFileSize',
+            ]);
         });
     }
 }

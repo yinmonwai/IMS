@@ -7,6 +7,7 @@
     <link href="{{ asset('backend/css/lib/helper.css') }}" rel="stylesheet">
     <link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
     <div>
+        <h2>Resign Report</h2>
         {{-- {{ route('resignSearch') }} --}}
         <form action="{{ route('adminResignSearch') }}" method="post" enctype="multipart/form-data">
             @csrf
@@ -37,10 +38,6 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-4">
-                    <div style="display:flex;justify-content:end;" class="mt-4">
-                    </div>
-                </div>
             </div>
         </form>
 
@@ -49,11 +46,17 @@
         <thead>
             <th>No</th>
             <th>Company Name</th>
-            <th>Labour Name</th>
+            <th>Permit or Endorsement No./ Permit Date </th>
+            <th>Name</th>
+            <th>Nationality</th>
             <th>Passport Number</th>
-            <th>Email</th>
-            <th>Company Resign Date</th>
-            <th>System Resign Date</th>
+            <th>Position</th>
+            <th>Work Duration</th>
+            <th>Approve Letter and Date</th>
+            <th>Stay Extension Time</th>
+            <th>Stay Expired Date</th>
+            <th>Resign Date</th>
+            <th>Departure Date to Abroad</th>
             <th>Attachments</th>
         </thead>
         <tbody>
@@ -61,11 +64,20 @@
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $resign->CompanyName }}</td>
+                    <td>{{ $resign->PermitNo }} / {{ $resign->PermitDate }}</td>
                     <td>{{ $resign->LabourName }}</td>
+                    <td>{{ $resign->NationalityName }}</td>
                     <td>{{ $resign->PassportNo }}</td>
-                    <td>{{ $resign->email }}</td>
+                    <td>{{ $resign->PositionName }}</td>
+                    <td>
+                        {{$resign->working_year ? $resign->working_year.' နှစ် ' : ''}}
+                        {{$resign->working_month? $resign->working_month.' လ' : ''}}
+                    </td>
+                    <td>{{ $resign->approvedLetterNo }} and {{ $resign->approvedDate }}</td>
+                    <td>{{ $resign->StayExtensionTime? $resign->StayExtensionTime : '-'}}</td>
+                    <td>{{ $resign->stayExpireDate }}</td>
                     <td>{{ $resign->CompanyResignDate }}</td>
-                    <td>{{ $resign->SystemResignDate }}</td>
+                    <td>{{ $resign->departure_date }}</td>
                     <td class="text-center">
                         <a data-toggle="modal" id="attachBtn" data-target="#attachModal"
                             data-attr="{{ route('resignAttach',['id'=>$resign->resignId,'tbl'=>$resign->tbl]) }}" title="show"

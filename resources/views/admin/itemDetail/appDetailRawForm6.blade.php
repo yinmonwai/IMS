@@ -1069,7 +1069,7 @@
                     </div>
 
                     <div class="col-md-3">
-                        <p style="margin-left:20px;">(ဃ) လုပ်ငန်းတည်နေရာ</p>
+                        <p style="margin-left:20px;">(ဃ) ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</p>
                     </div>
                     <div class="col-md-9">
                         <p> {{ $application_head->permit_land->LandName }}</p>

@@ -47,6 +47,14 @@
                 </div>
 
                 <div class="row mt-3">
+                    <p class="col-6">
+                        <span class="en">Departure Date</span>
+                        <span class="mm">ပြည်ပသို့ ထွက်ခွာမည့်နေ့</span>
+                    </p>
+                    <input required type="date" class="col-6 form-control" name="departure_date">
+                </div>
+
+                <div class="row mt-3">
                     <p class="col-6"><span class="en">Resign Attach</span><span
                             class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်စာ</span></p>
                     <input class="form-control" type="file" name="resign_attach" required />
@@ -113,6 +121,15 @@
                                 {{-- Backend Modify - * Add Employee Position --}}
                                 <input class="col-6 form-control" type="date" name="resign_date">
                             </div>
+
+                            <div class="row mt-3">
+                                <p class="col-6">
+                                    <span class="en">Departure Date</span>
+                                    <span class="mm">ပြည်ပသို့ ထွက်ခွာမည့်နေ့</span>
+                                </p>
+                                <input required type="date" class="col-6 form-control" name="departure_date">
+                            </div>
+
                             <div class="row mt-3">
                                 <p class="col-6"><span class="en">Resign Attach</span><span
                                         class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်စာ</span></p>

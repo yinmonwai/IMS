@@ -17,7 +17,7 @@
                 <section id="main-content">
                     <div class="row">
                         <div class="col-lg-3">
-                            <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 0) }}">
+                            {{-- <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 0) }}"> --}}
                                 <div class="card" style="padding: 15px;text-align: center;">
                                     <div class="stat-widget-one">
                                         <div class="stat-icon dib"><i class="ti-notepad  color-danger border-danger"></i>
@@ -29,10 +29,10 @@
                                         </div>
                                     </div>
                                 </div>
-                            </a>
+                            {{-- </a> --}}
                         </div>
                         <div class="col-lg-3">
-                            <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 3) }}">
+                            {{-- <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 3) }}"> --}}
                                 <div class="card" style="padding: 15px;text-align: center;">
                                     <div class="stat-widget-one">
                                         <div class="stat-icon dib"><i
@@ -45,10 +45,10 @@
                                         </div>
                                     </div>
                                 </div>
-                            </a>
+                            {{-- </a> --}}
                         </div>
                         <div class="col-lg-3">
-                            <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 6) }}">
+                            {{-- <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 6) }}"> --}}
                                 <div class="card" style="padding: 15px;text-align: center;">
                                     <div class="stat-widget-one">
                                         <div class="stat-icon dib"><i class="ti-stamp color-success border-success"></i>
@@ -60,10 +60,10 @@
                                         </div>
                                     </div>
                                 </div>
-                            </a>
+                            {{-- </a> --}}
                         </div>
                         <div class="col-lg-3">
-                            <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 5) }}">
+                            {{-- <a href="{{ admin()->can('approve') ? '#' : route('showApplication', 5) }}"> --}}
                                 <div class="card" style="padding: 15px;text-align: center;">
                                     <div class="stat-widget-one">
                                         <div class="stat-icon dib"><i class="ti-na color-warning border-warning "></i></div>
@@ -74,7 +74,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </a>
+                            {{-- </a> --}}
                         </div>
                     </div>
 

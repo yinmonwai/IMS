@@ -854,7 +854,7 @@ Route::get('/showApplication/{id}', [App\Http\Controllers\AdminController::class
 
 Route::get('/relatedAssign', [App\Http\Controllers\AdminController::class, 'relatedAssign'])->name('relatedAssign');
 
-Route::get('/showAdminReport/{key}', [App\Http\Controllers\AdminController::class, 'showAdminReport'])->name('showAdminReport');
+Route::get('/showAdminReport/{key}/{status}', [App\Http\Controllers\AdminController::class, 'showAdminReport'])->name('showAdminReport');
 
 // resignSearch route
 Route::post('/adminResignSearch', [App\Http\Controllers\AdminController::class, 'adminResignSearch'])->name('adminResignSearch');

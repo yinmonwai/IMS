@@ -109,7 +109,7 @@
 
                                 <tr class="lh-lg">
                                     <td>၄။</td>
-                                    <td>တည်နေရာ</td>
+                                    <td>ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</td>
                                     <td class="ps-4"><span
                                               class="pe-3">-</span> {{ $application_head->permit_land->LandName }}</td>
                                 </tr>

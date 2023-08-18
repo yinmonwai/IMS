@@ -230,7 +230,7 @@
                 </tr>
                 <tr>
                     <td style="width: 50px; vertical-align:top">၄။</td>
-                    <td style="width: 250px; vertical-align:top">တည်နေရာ -</td>
+                    <td style="width: 250px; vertical-align:top">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ -</td>
                     <td>{{ $application_head->permit_land->LandName }}</td>
                 </tr>
                 <tr>

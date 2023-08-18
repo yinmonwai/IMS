@@ -665,30 +665,19 @@ class AdminController extends Controller
                 ->paginate(20);
 
             return view('admin.showApplication', compact('application_heads', 'id'));
-        } elseif ($id == 9) {
+        }
+        //report
+        elseif ($id == 9) {
             $i = 1;
             $reports = [
                 '1' => 'Foreign Labour Information Report',
                 '2' => 'Resign Report',
+                '3' => 'Education Report'
             ];
             return view('admin.showAdminReport', compact('i', 'reports', 'id'));
         }
         // assign
         elseif ($id == 2) {
-            // 'caseAssignOfficer_id' => Auth::user()->id,
-
-            // $heads = DB::table('application_heads')
-            //     ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-            //     ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
-            //     ->join('sections', 'application_types.section_id', '=', 'sections.id')
-            //     ->join('status', 'application_heads.status_id', '=', 'status.id')
-            //     ->join('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
-            //     ->join('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
-            //     ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
-            //     ->where('application_heads.status_id', '=', 2)
-            //     ->where('application_heads.permitType_id', Auth::user()->permitType_id)
-            //     // ->where('application_heads.caseOfficer_id', '=', $admin_id);
-            //     ->where('application_heads.caseAssignOfficer_id', '=', $admin_id);
 
             $heads1 = $this->appAssignQuery(1);//assigned to other
             $heads2 = $this->appAssignQuery(2);// assinged by other
@@ -727,19 +716,31 @@ class AdminController extends Controller
             return $heads->where('application_heads.caseOfficer_id', '=', $admin_id);
         }
     }
-    public function showAdminReport($key){
+    public function showAdminReport($key,$status){
         $i = 1;
+        // Foreign Labour Information Report is key 1
+        // dd($initial);
         if ($key == 1) {
             $companies = DB::table('application_detail_labours')
                 ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
                 ->join('profiles', 'application_heads.profile_id', 'profiles.id')
+                ->join('business_activities as ba','ba.id','=','profiles.businessActivity_id')
+                ->join('permit_lands as pl','pl.profile_id','=','profiles.id')
                 ->join('countries', 'countries.id', 'country_id')
                 ->join('positions', 'positions.id', 'position_id')
                 ->join('education', 'labourDetail_id', 'application_detail_labours.id')
                 ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
+                // ->select('*')
                 ->select(
                     'application_detail_labours.id',
                     'profiles.companyname',
+                    'application_detail_labours.PermitNo',
+                    'application_detail_labours.PermitDate',
+                    'ba.name as businessType',
+                    'pl.LandName',
+                    'application_heads.ApprovedLetterNo',
+                    'application_heads.ApprovedDate',
+
                     'labourname',
                     'countries.CountryName',
                     'gender',
@@ -780,75 +781,111 @@ class AdminController extends Controller
                         ->where('profile_id', $company->profile_id)
                         ->sum('PermittedList');
                 }
-            return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours', 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key'));
-        }else if ($key == 2){
+            if($status == 'initial'){
+                return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours', 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key'));
+            }else{
+                // dd($status);
+                return response()->json([
+                    'companies' => $companies,
+                    'i' => $i,
+                    'proposal_local_labours' => $proposal_local_labours,
+                    'proposal_foreign_labours' => $proposal_foreign_labours,
+                    'actual_local_labours' => $actual_local_labours,
+                    'actual_foreign_labours' => $actual_foreign_labours,
+                    'key' => $key
+                ]);
+            }
+        }
+        // Resign Report is key 2
+        else if ($key == 2){
+            // table from re-register
             $resign1 = DB::table('appointed_labour_openings as alo')
-                ->select('*')
-                ->selectRaw('alo.id as resignId,? as tbl',['openingLabour'])
+                // ->select('*')
+                ->selectRaw('
+                    p.CompanyName,
+                    p.PermitNo,
+                    p.PermitDate,
+                    alo.LabourName,
+                    NationalityName,
+                    PassportNo,
+                    PositionName,
+                    TIMESTAMPDIFF(YEAR, StartWorkingDate, EndWorkingDate) AS working_year,
+                    TIMESTAMPDIFF(MONTH, StartWorkingDate, EndWorkingDate) % 12 AS working_month,
+                    alo.ApproveLetterNo as approvedLetterNo,
+                    alo.ApproveDate as approvedDate,
+                    StayExtensionTime,
+                    StayExpireDate as stayExpireDate,
+                    CompanyResignDate,
+                    departure_date,
+                    alo.id as resignId,
+                    ? as tbl
+                ',['openingLabour'])
                 ->join('profiles as p','p.id','=','alo.profile_id')
+                ->join('nationalities as n','n.id','=','alo.nationality_id')
+                ->join('positions as pst','pst.id','=','alo.position_id')
                 ->where('ResignStatus','yes')
 
-                ->get();
-            $resign2 = DB::table('application_detail_labours as adl')
-                ->select('*')
-                ->selectRaw('adl.id as resignId,? as tbl',['detailLabour'])
+                ->get()
+            ;
+            // table from applyForms
+            $resign2 = DB::table('application_detail_labours as adl')->selectRaw('
+                    p.CompanyName,
+                    p.PermitNo,
+                    p.PermitDate,
+                    adl.LabourName,
+                    NationalityName,
+                    PassportNo,
+                    PositionName,
+                    working_year,
+                    working_month,
+                    ah.ApprovedLetterNo as approvedLetterNo,
+                    ah.ApprovedDate as approvedDate,
+                    StayExtensionTime,
+                    StayExpireDate as stayExpireDate,
+                    CompanyResignDate,
+                    departure_date,
+                    adl.id as resignId,
+                    ? as tbl
+                ',['detailLabour'])
                 ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
                 ->join('profiles as p','p.id','=','ah.profile_id')
+                ->join('nationalities as n','n.id','=','adl.nationality_id')
+                ->join('positions as pst','pst.id','=','adl.position_id')
                 ->where('ResignStatus','yes')
                 ->get()
-                ;
+            ;
             $startDate = '';
             $endDate = '';
 
             $resigns = [...$resign1,...$resign2];
-            return view('admin.adminResignReport',compact('resigns','startDate','endDate','key'));
+            // dd($resigns);
+            return view('admin.reports.adminResignReport',compact('resigns','startDate','endDate','key'));
+        }
+        // Education Report is key 3
+        else if($key == 3){
+            $data = 'hello';
+            $educationLabour = DB::table('application_detail_labours as adl')
+                ->selectRaw(['*','e.education_background_id'])
+                ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
+                ->join('education as e','e.labourDetail_id','=','adl.id')
+                ->where('ah.status_id','=',9)
+                ->groupBy('e.education_background_id')
+            ;
+            // $educationLabour->groupBy('education_background_id')->get();
+
+            // dd($educationLabour);
+
+            $startDate = '';
+            $endDate = '';
+            return view('admin.reports.adminEducationReport',compact('data','startDate','endDate','key'));
         }
     }
     public function adminResignSearch(Request $request){
         $key = 2;
         $startDate = request()->startDate;
         $endDate = request()->endDate;
-        $resign1 = DB::table('appointed_labour_openings as alo')->where('ResignStatus','yes')
-            ->when($startDate,
-                function($q,$date){
-                    $q->where('SystemResignDate','>=',$date);
-                })
-            ->when($endDate,
-                function($q,$date){
-                    $q->where('SystemResignDate','<=',$date);
-                })
-            ->select('*')
-            ->selectRaw('alo.id as resignId,? as tbl',['openingLabour'])
-            ->join('profiles as p','p.id','=','alo.profile_id')->get()
-            ;
-
-        $resign2 = DB::table('application_detail_labours as adl')->where('ResignStatus','yes')
-            ->when($startDate,
-                function($q,$date){
-                    $q->where('SystemResignDate','>=',$date);
-                })
-            ->when($endDate,
-                function($q,$date){
-                    $q->where('SystemResignDate','<=',$date);
-                })
-            ->select('*')
-            ->selectRaw('adl.id as resignId,? as tbl',['detailLabour'])
-            ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
-            ->join('profiles as p','p.id','=','ah.profile_id')
-            ->get();
-            $resigns = [...$resign1,...$resign2];
-
-        return view('admin.adminResignReport',compact('resigns','startDate','endDate','key'));
-    }
-    // resign attachment
-    public function resignAttach($id, $tbl)
-    {
-        if($tbl =='detailLabour'){
-            $detail = ApplicationDetailLabour::find($id);
-        }else{
-            $detail = AppointedLabourOpening::find($id);
-        }
-        return view('admin.attachment.resignAttach', compact('detail'));
+        $resigns = $this->resignQuery($startDate,$endDate);
+        return view('admin.reports.adminResignReport',compact('resigns','startDate','endDate','key'));
     }
     public function exportReport($key, Request $request){
         if($key == 1){
@@ -899,44 +936,94 @@ class AdminController extends Controller
         // resign report download
         if($key == 2){
             $resigns = null;
-            $startDate = $request->start_date;
-            $endDate = $request->end_date;
-            // dd($startDate,$endDate);
-            $resign1 = DB::table('appointed_labour_openings as alo')->where('ResignStatus','yes')
-                ->when($startDate,
-                    function($q,$date){
-                        $q->where('SystemResignDate','>=',$date);
-                    })
-                ->when($endDate,
-                    function($q,$date){
-                        $q->where('SystemResignDate','<=',$date);
-                    })
-                ->select('*')
-                ->selectRaw('alo.id as resignId,? as tbl',['openingLabour'])
-                ->join('profiles as p','p.id','=','alo.profile_id')->get()
-                ;
-
-            $resign2 = DB::table('application_detail_labours as adl')->where('ResignStatus','yes')
-                ->when($startDate,
-                    function($q,$date){
-                        $q->where('SystemResignDate','>=',$date);
-                    })
-                ->when($endDate,
-                    function($q,$date){
-                        $q->where('SystemResignDate','<=',$date);
-                    })
-                ->select('*')
-                ->selectRaw('adl.id as resignId,? as tbl',['detailLabour'])
-                ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
-                ->join('profiles as p','p.id','=','ah.profile_id')
-                ->get();
-            $resigns = [...$resign1,...$resign2];
-
+            $resigns = $this->resignQuery($request->start_date,$request->end_date);
             // dd($resigns);
-
             return Excel::download(new AdminResignReport($resigns),'admin-resign-report.xlsx');
-
         }
+    }
+    // resign attachment
+    public function resignAttach($id, $tbl)
+    {
+        if($tbl =='detailLabour'){
+            $detail = ApplicationDetailLabour::find($id);
+        }else{
+            $detail = AppointedLabourOpening::find($id);
+        }
+        return view('admin.attachment.resignAttach', compact('detail'));
+    }
+    // resign query for excel export and search
+    public function resignQuery($startDate,$endDate){
+        $resign1 = DB::table('appointed_labour_openings as alo')->where('ResignStatus','yes')
+            ->when($startDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','>=',$date);
+                })
+            ->when($endDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','<=',$date);
+                })
+            // ->select('*')
+            ->selectRaw('
+                p.CompanyName,
+                p.PermitNo,
+                p.PermitDate,
+                alo.LabourName,
+                NationalityName,
+                PassportNo,
+                PositionName,
+                TIMESTAMPDIFF(YEAR, StartWorkingDate, EndWorkingDate) AS working_year,
+                TIMESTAMPDIFF(MONTH, StartWorkingDate, EndWorkingDate) % 12 AS working_month,
+                alo.ApproveLetterNo as approvedLetterNo,
+                alo.ApproveDate as approvedDate,
+                StayExtensionTime,
+                StayExpireDate as stayExpireDate,
+                CompanyResignDate,
+                departure_date,
+                alo.id as resignId,
+                ? as tbl
+            ',['openingLabour'])
+            ->join('profiles as p','p.id','=','alo.profile_id')
+            ->join('nationalities as n','n.id','=','alo.nationality_id')
+            ->join('positions as pst','pst.id','=','alo.position_id')
+            ->get()
+            ;
+
+        $resign2 = DB::table('application_detail_labours as adl')->where('ResignStatus','yes')
+            ->when($startDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','>=',$date);
+                })
+            ->when($endDate,
+                function($q,$date){
+                    $q->where('SystemResignDate','<=',$date);
+                })
+            // ->select('*')
+            ->selectRaw('
+                p.CompanyName,
+                p.PermitNo,
+                p.PermitDate,
+                adl.LabourName,
+                NationalityName,
+                PassportNo,
+                PositionName,
+                working_year,
+                working_month,
+                ah.ApprovedLetterNo as approvedLetterNo,
+                ah.ApprovedDate as approvedDate,
+                StayExtensionTime,
+                StayExpireDate as stayExpireDate,
+                CompanyResignDate,
+                departure_date,
+                adl.id as resignId,
+                ? as tbl
+            ',['detailLabour'])
+            ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
+            ->join('profiles as p','p.id','=','ah.profile_id')
+            ->join('nationalities as n','n.id','=','adl.nationality_id')
+            ->join('positions as pst','pst.id','=','adl.position_id')
+            ->get();
+
+        return [...$resign1,...$resign2];
     }
 
     public function foreign_labour_filter(Request $request) {

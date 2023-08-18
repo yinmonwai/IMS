@@ -330,6 +330,7 @@ class AppointedLabourOpeningController extends Controller
 
         $approveLabour->update(['ResignStatus' => 'yes',
             'CompanyResignDate' => $request->resign_date,
+            'departure_date' => $request->departure_date,
             'SystemResignDate' => now(),
             'SystemResignAttach' => $att,
             'SystemResignFileSize' => $ResignFileSize,
@@ -364,7 +365,7 @@ class AppointedLabourOpeningController extends Controller
             $att = '/apply_labour_attach/'.$name;
             $ResignFileSize = number_format(File::size(public_path($att)) / 1048576, 3).' MB';
         }
-        
+
         if ($request->file('permit_attach')) {
             $MICResignAtt = $request->file('permit_attach');
 
@@ -387,6 +388,7 @@ class AppointedLabourOpeningController extends Controller
         $appointLabourOpening->update([
             'ResignStatus' => 'yes',
             'CompanyResignDate' => $request->resign_date,
+            'departure_date' => $request->departure_date,
             'SystemResignDate' => now(),
             'SystemResignAttach' => $att,
             'SystemResignFileSize' => $ResignFileSize,

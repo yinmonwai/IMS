@@ -278,7 +278,7 @@
                         <td>{{ $application_head->profile->investment_type->descriptionNameMM }}</td>
                     </tr>
                     <tr>
-                        <td style="width: 200px;">(ဃ) လုပ်ငန်းတည်နေရာ</td>
+                        <td style="width: 200px;">(ဃ) ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ</td>
                         <td>{{ $application_head->permit_land->LandName }}</td>
                     </tr>
                     <tr>
