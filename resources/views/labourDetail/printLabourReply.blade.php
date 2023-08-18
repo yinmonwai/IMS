@@ -281,7 +281,7 @@
                         <td style="width: 120px;" class="list_table">{{ $ad->position->PositionName }}</td>
                         {{-- @if ($application_head->status_id == 9) --}}
                             <td style="width: 120px;" class="list_table">
-                                {{ $ad->StayExtensionTime }}</td>
+                                {{ $ad->application_head->stay_extension->StayExtensionMM }}</td>
                         {{-- @endif --}}
                         <script type="text/javascript">
                             var i = <?php echo $i; ?>;

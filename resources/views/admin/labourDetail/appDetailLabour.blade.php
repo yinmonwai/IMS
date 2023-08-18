@@ -1154,7 +1154,7 @@
                             {{-- @if ($application_head->stay_extension != null)
                                 <td>{{ $application_head->stay_extension->StayExtensionMM }} </td>
                             @endif --}}
-                            <td>{{ $ad->StayExtensionTime }}</td>
+                            <td>{{ $ad->application_head->stay_extension->StayExtensionMM }}</td>
                             <script type="text/javascript">
                                 var i = <?php echo $i; ?>;
                                 $('#no' + i + '').text(MMWord(i));
