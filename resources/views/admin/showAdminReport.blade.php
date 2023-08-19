@@ -22,7 +22,7 @@
                 <tr>
                     <th scope="row" class="text-center">{{ $i++ }}</th>
                     <td class="text-center">{{$report}}</td>
-                    <td class="text-center"><a class="btn btn-success" href="{{ route('showAdminReport', [$key,'initial']) }}" role="button">Show</a></td>
+                    <td class="text-center"><a class="btn btn-success" href="{{ route('showAdminReport', $key) }}" role="button">Show</a></td>
                 </tr>
                 @endforeach
             </tbody>
