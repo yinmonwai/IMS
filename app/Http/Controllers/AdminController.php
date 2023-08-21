@@ -1261,9 +1261,11 @@ class AdminController extends Controller
             // dd($year,$month);
             $data = $this->reportOneQuery($year,$month);
             // dd($data['approvedCompanies']);
+            $month_abbr = $this->convertMonthToAbbreviation($month,1);//change to english
+            // dd($m);
             return response()->json([
                 'year' => $year,
-                'month'=> $month,
+                'month'=> $month_abbr,
                 'appliedLabours' => $data['appliedLabours'],
                 'appliedCompanies' => $data['appliedCompanies'],
                 'approvedLabours' => $data['approvedLabours'],
@@ -1276,9 +1278,11 @@ class AdminController extends Controller
             // $year_month = $request->year_month;
             $data = $this->reportTwoQuery($year,$month);
             // dd($mergeNationalityLabours,$wholeCount);
+            $month_abbr = $this->convertMonthToAbbreviation($month,1);//change to english
+
             return response()->json([
                 'year' => $year,
-                'month'=> $month,
+                'month'=> $month_abbr,
                 'approvedNationalityLabours' => $data['mergeNationalityLabours'],
                 'wholeCount' => $data['wholeCount']
             ]);
@@ -1287,15 +1291,50 @@ class AdminController extends Controller
             // $year_month = $request->year_month;
             $data = $this->reportThreeQuery($year,$month);
 
-            // dd($mergeCompanyLabours);
+            $month_abbr = $this->convertMonthToAbbreviation($month,1);//change to english
+
             return response()->json([
                 'year' => $year,
-                'month'=> $month,
+                'month'=> $month_abbr,
                 'approvedCompanyLabours' => $data['mergeCompanyLabours']
             ]);
         }
     }
+    public function convertMonthToAbbreviation($monthNumber,$status) {
 
+        if($status== 1){
+            $months = [
+                '01' => 'Jan',
+                '02' => 'Feb',
+                '03' => 'Mar',
+                '04' => 'Apr',
+                '05' => 'May',
+                '06' => 'Jun',
+                '07' => 'Jul',
+                '08' => 'Aug',
+                '09' => 'Sep',
+                '10' => 'Oct',
+                '11' => 'Nov',
+                '12' => 'Dec'
+            ];
+        }else{
+            $months = [
+                '01' => 'ဇန်နဝါရီ',
+                '02' => 'ဖေဖဝါရီ',
+                '03' => 'မတ်',
+                '04' => 'အေပရယ်',
+                '05' => 'မေ',
+                '06' => 'ဇွန်',
+                '07' => 'ဇူလှိုင်',
+                '08' => 'သြ‌ၐုတ်',
+                '09' => 'စက်တင်ဘာ',
+                '10' => 'အောက်တိုဘာ',
+                '11' => 'နိုဝင်ဘာ',
+                '12' => 'ဒီဇင်ဘာ'
+            ];
+        }    
+        return isset($months[$monthNumber]) ? $months[$monthNumber] : 'Invalid Month';
+    }
 
     public function profiles()
     {
