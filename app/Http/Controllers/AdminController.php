@@ -722,80 +722,17 @@ class AdminController extends Controller
         // Foreign Labour Information Report is key 1
         // dd($initial);
         if ($key == 1) {
-            $companies = DB::table('application_detail_labours')
-                ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
-                ->join('profiles', 'application_heads.profile_id', 'profiles.id')
-                ->join('business_activities as ba','ba.id','=','profiles.businessActivity_id')
-                ->join('permit_lands as pl','pl.profile_id','=','profiles.id')
-                ->join('countries', 'countries.id', 'country_id')
-                ->join('positions', 'positions.id', 'position_id')
-                ->join('education', 'labourDetail_id', 'application_detail_labours.id')
-                ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
-                // ->select('*')
-                ->select(
-                    'application_detail_labours.id',
-                    'profiles.companyname',
-                    'application_detail_labours.PermitNo',
-                    'application_detail_labours.PermitDate',
-                    'ba.name as businessType',
-                    'pl.LandName',
-                    'application_heads.ApprovedLetterNo',
-                    'application_heads.ApprovedDate',
+            $startDate = null;
+            $endDate = null;
+            $data = $this->reportZeroQuery($startDate,$endDate);
 
-                    'labourname',
-                    'countries.CountryName',
-                    'gender',
-                    'PassportNo',
-                    'positions.PositionName',
-                    'application_detail_labours.working_year',
-                    'application_detail_labours.working_month',
-                    'education_backgrounds.edubackground',
-                    'education.degreeName',
-                    'education.major',
-                    'education.certificateNo',
-                    'education.InstitutionName',
-                    'PassportExpireDate',
-                    'StayExpireDate',
-                    'ArrivalDate',
-                    'application_heads.FirstApplyDate',
-                    'profiles.id AS profile_id',
-                )
-                ->get();
-                // dd($companies);
-                $proposal_local_labours = [];
-                $proposal_foreign_labours = [];
-                $actual_local_labours = [];
-                $actual_foreign_labours = [];
-                foreach ($companies as $company) {
-                    $proposal_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('quantity');
+            $companies = $data['companies'];
+            $proposal_local_labours = $data['proposal_local_labours'];
+            $proposal_foreign_labours = $data['proposal_foreign_labours'];
+            $actual_local_labours = $data['actual_local_labours'];
+            $actual_foreign_labours = $data['actual_foreign_labours'];
 
-                    $proposal_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('quantity');
-                    $actual_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('PermittedList');
-
-                    $actual_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('PermittedList');
-                }
-                return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours', 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key'));
-            // if($status == 'initial'){
-            // }else{
-            //     // dd($status);
-            //     return response()->json([
-            //         'companies' => $companies,
-            //         'i' => $i,
-            //         'proposal_local_labours' => $proposal_local_labours,
-            //         'proposal_foreign_labours' => $proposal_foreign_labours,
-            //         'actual_local_labours' => $actual_local_labours,
-            //         'actual_foreign_labours' => $actual_foreign_labours,
-            //         'key' => $key
-            //     ]);
-            // }
+            return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours', 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key'));
         }
         // Resign Report is key 2
         else if ($key == 2){
@@ -900,49 +837,47 @@ class AdminController extends Controller
 
     public function exportReport($key, Request $request){
         if($key == 1){
-            $companies = null;
-            // if ($request->start_date || $request->end_date) {
-                $startDate = $request->start_date;
-                $endDate = $request->end_date;
+            list($year,$month) = explode("-", $request->year_month);
+            $report_no = $request->report_no;
 
-                $companies = DB::table('application_detail_labours')
-                    ->join('application_heads', 'application_heads.id', '=', 'application_detail_labours.applicationHead_id')
-                    ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                    ->join('countries', 'countries.id', '=', 'country_id')
-                    ->join('positions', 'positions.id', '=', 'position_id')
-                    ->join('education', 'labourDetail_id', '=', 'application_detail_labours.id')
-                    ->join('education_backgrounds', 'education.education_background_id', '=', 'education_backgrounds.id')
-                    ->select(
-                        'application_detail_labours.id',
-                        'profiles.companyname',
-                        'labourname',
-                        'countries.CountryName',
-                        'gender',
-                        'PassportNo',
-                        'positions.PositionName',
-                        'application_detail_labours.working_year',
-                        'application_detail_labours.working_month',
-                        'education_backgrounds.edubackground',
-                        'education.degreeName',
-                        'education.major',
-                        'education.certificateNo',
-                        'education.InstitutionName',
-                        'PassportExpireDate',
-                        'StayExpireDate',
-                        'ArrivalDate',
-                        'application_heads.FirstApplyDate',
-                        'profiles.id AS profile_id',
-                    )
-                    ->when($startDate,function($q,$date){
-                        $q->where('application_heads.FirstApplyDate','>=',$date);
-                    })
-                    ->when($endDate,function($q,$date){
-                        $q->where('application_heads.FirstApplyDate','<=',$date);
-                    })
-                    // ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
-                    ->get();
-            // }
-            return Excel::download(new AdminForeignLabourExport($companies), 'admin-foreign-labour.xlsx');
+            if($report_no == 0){
+                // $companies = null;
+
+                // $startDate = $request->start_date;
+                // $endDate = $request->end_date;
+                $startDate = null;
+                $endDate = null;
+
+                $data = $this->reportZeroQuery($startDate,$endDate);
+                // return Excel::download(new AdminForeignLabourExport($companies), 'admin-foreign-labour.xlsx');
+                return Excel::download(new AdminForeignLabourExport($year,$month,$report_no,$data),'admin-foreign-labour.xlsx');
+            }
+            if($report_no == 1){
+                $data = $this->reportOneQuery($year,$month);
+                // dd($data['approvedCompanies']);
+                return Excel::download(new AdminForeignLabourExport(
+                    $year,
+                    $month,
+                    $report_no,
+                    $data
+                ),'general.xlsx');
+            }
+            if($report_no == 2){
+                $data = $this->reportTwoQuery($year,$month);
+                return Excel::download(new AdminForeignLabourExport(
+                    $year,
+                    $month,
+                    $report_no,
+                    $data),'natinality.xlsx');
+            }
+            if($report_no == 3){
+                $data = $this->reportThreeQuery($year,$month);
+                return Excel::download(new AdminForeignLabourExport(
+                    $year,
+                    $month,
+                    $report_no,
+                    $data),'companies.xlsx');
+            }
         }
         // resign report download
         if($key == 2){
@@ -1075,137 +1010,116 @@ class AdminController extends Controller
             ->whereMonth($columnName,'=', $month)
         ;
     }
+    public function reportZeroQuery($startDate,$endDate){
 
-    public function foreign_labour_filter(Request $request) {
-        // dd($request->report_no);
-        $report_no = $request->report_no;
-        if($report_no != '0'){
-            list($year,$month) = explode("-", $request->year_month);
+        $companies = DB::table('application_detail_labours')
+            ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
+            ->join('profiles', 'application_heads.profile_id', 'profiles.id')
+            ->join('business_activities as ba','ba.id','=','profiles.businessActivity_id')
+            ->join('permit_lands as pl','pl.profile_id','=','profiles.id')
+            ->join('countries', 'countries.id', 'country_id')
+            ->join('positions', 'positions.id', 'position_id')
+            ->join('education', 'labourDetail_id', 'application_detail_labours.id')
+            ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
+            // ->select('*')
+            ->select(
+                'application_detail_labours.id',
+                'profiles.companyname',
+                'application_detail_labours.PermitNo',
+                'application_detail_labours.PermitDate',
+                'ba.name as businessType',
+                'pl.LandName',
+                'application_heads.ApprovedLetterNo',
+                'application_heads.ApprovedDate',
+
+                'labourname',
+                'countries.CountryName',
+                'gender',
+                'PassportNo',
+                'positions.PositionName',
+                'application_detail_labours.working_year',
+                'application_detail_labours.working_month',
+                'education_backgrounds.edubackground',
+                'education.degreeName',
+                'education.major',
+                'education.certificateNo',
+                'education.InstitutionName',
+                'PassportExpireDate',
+                'StayExpireDate',
+                'ArrivalDate',
+                'application_heads.FirstApplyDate',
+                'profiles.id AS profile_id',
+            )
+        ->get();
+            // dd($companies);
+        $proposal_local_labours = [];
+        $proposal_foreign_labours = [];
+        $actual_local_labours = [];
+        $actual_foreign_labours = [];
+        foreach ($companies as $company) {
+            $proposal_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
+                ->where('profile_id', $company->profile_id)
+                ->sum('quantity');
+
+            $proposal_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
+                ->where('profile_id', $company->profile_id)
+                ->sum('quantity');
+            $actual_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
+                ->where('profile_id', $company->profile_id)
+                ->sum('PermittedList');
+
+            $actual_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
+                ->where('profile_id', $company->profile_id)
+                ->sum('PermittedList');
         }
 
-        if($report_no == '0'){
-            $startDate = $request->start_date;
-            $endDate = $request->end_date;
+        return [
+            'companies' => $companies,
+            'proposal_local_labours' => $proposal_local_labours,
+            'proposal_foreign_labours' => $proposal_foreign_labours,
+            'actual_local_labours' => $actual_local_labours,
+            'actual_foreign_labours' => $actual_foreign_labours
+        ];
+    }
+    public function reportOneQuery($year,$month){
 
-            $companies = DB::table('application_detail_labours')
-                ->join('application_heads', 'application_heads.id', '=', 'application_detail_labours.applicationHead_id')
-                ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
-                ->join('countries', 'countries.id', '=', 'country_id')
-                ->join('positions', 'positions.id', '=', 'position_id')
-                ->join('education', 'labourDetail_id', '=', 'application_detail_labours.id')
-                ->join('education_backgrounds', 'education.education_background_id', '=', 'education_backgrounds.id')
-                ->select(
-                    'application_detail_labours.id',
-                    'profiles.companyname',
-                    'labourname',
-                    'countries.CountryName',
-                    'gender',
-                    'PassportNo',
-                    'positions.PositionName',
-                    'application_detail_labours.working_year',
-                    'application_detail_labours.working_month',
-                    'education_backgrounds.edubackground',
-                    'education.degreeName',
-                    'education.major',
-                    'education.certificateNo',
-                    'education.InstitutionName',
-                    'PassportExpireDate',
-                    'StayExpireDate',
-                    'ArrivalDate',
-                    'application_heads.FirstApplyDate',
-                    'profiles.id AS profile_id',
-                )
-                ->when($startDate,function($q,$date){
-                    $q->where('application_heads.FirstApplyDate','>=',$date);
-                })
-                ->when($endDate,function($q,$date){
-                    $q->where('application_heads.FirstApplyDate','<=',$date);
-                })
-                // ->whereBetween('application_heads.FirstApplyDate', [$startDate, $endDate])
-                ->get();
-                $proposal_local_labours = [];
-                $proposal_foreign_labours = [];
-                $actual_local_labours = [];
-                $actual_foreign_labours = [];
-                foreach ($companies as $company) {
-                    $proposal_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('quantity');
+        $appliedLabour1 = $this->labourCountQuery(1,'FirstApplyDate',$year,$month)->groupBy('profile_id')->get();
+        $appliedLabour2 = $this->labourCountQuery(1,'FirstApplyDate',$year,$month)->get();
 
-                    $proposal_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('quantity');
-                    $actual_local_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 2)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('PermittedList');
+        $approvedLabour1 = DB::table('appointed_labour_openings')
+            ->select('profile_id')
+            ->whereYear('ApproveDate',$year)
+            ->whereMonth('ApproveDate',$month)
+        ;
+        $approvedLabour2 = $this->labourCountQuery(9,'ApprovedDate',$year,$month);
+        // dd($approvedLabour2->groupBy('profile_id')->get()->count());
 
-                    $actual_foreign_labours[$company->profile_id] = ProposalEmployee::where('labourType_id', 1)
-                        ->where('profile_id', $company->profile_id)
-                        ->sum('PermittedList');
-                }
+        $approvedCompany1 = $approvedLabour1->groupBy('profile_id')->get()->count();
+        $approvedCompany2 = $approvedLabour2->groupBy('profile_id')->get()->count();
+        // dd($approvedCompany2->count());
 
-            return response()->json([
-                'companies' => $companies,
-                'proposal_local_labours' => $proposal_local_labours,
-                'proposal_foreign_labours' => $proposal_foreign_labours,
-                'actual_local_labours' => $actual_local_labours,
-                'actual_foreign_labours' => $actual_foreign_labours
-            ]);
-        }
-        if($report_no == '1'){
-            // $year_month = $request->year_month;
-            // dd($year,$month);
+        $rejects = $this->labourCountQuery(8,'RejectDate',$year,$month);
 
-            // $appliedLabour1 = DB::table('application_detail_labours')
-            //     ->join('application_heads as ah', 'ah.id', '=', 'application_detail_labours.applicationHead_id')
-            //     ->select('profile_id', DB::raw('COUNT(*) as count')) // Select the profile_id and use COUNT as an example
-            //     ->where('ah.status_id', 1)
-            //     ->groupBy('profile_id')
-            //     ->get();
+        $appliedCompanies = $appliedLabour1->count();
+        $appliedLabours = $appliedLabour2->count();
 
-            $appliedLabour1 = $this->labourCountQuery(1,'FirstApplyDate',$year,$month)->groupBy('profile_id')->get();
-            $appliedLabour2 = $this->labourCountQuery(1,'FirstApplyDate',$year,$month)->get();
+        $approvedCompanies = $approvedCompany1 + $approvedCompany2;
+        $approvedLabours = $approvedLabour1->count() + $approvedLabour2->count();
 
-            $approvedLabour1 = DB::table('appointed_labour_openings')
-                ->select('profile_id')
-                ->whereYear('ApproveDate',$year)
-                ->whereMonth('ApproveDate',$month)
-            ;
-            $approvedLabour2 = $this->labourCountQuery(9,'ApprovedDate',$year,$month);
-            // dd($approvedLabour2->groupBy('profile_id')->get()->count());
+        $rejectedCompanies = $rejects->groupBy('profile_id')->get()->count();
+        $rejectedLabours = $rejects->get()->count();
 
-            $approvedCompany1 = $approvedLabour1->groupBy('profile_id')->get()->count();
-            $approvedCompany2 = $approvedLabour2->groupBy('profile_id')->get()->count();
-
-            // dd($approvedCompany2->count());
-
-            $rejects = $this->labourCountQuery(8,'RejectDate',$year,$month);
-
-            $appliedCompanies = $appliedLabour1->count();
-            $appliedLabours = $appliedLabour2->count();
-
-            $approvedLabours = $approvedLabour1->count() + $approvedLabour2->count();
-            $approvedCompanies = $approvedCompany1 + $approvedCompany2;
-
-            $rejectedLabours = $rejects->get()->count();
-            $rejectedCompanies = $rejects->groupBy('profile_id')->get()->count();
-
-            // dd($approvedCompanies);
-
-            return response()->json([
-                'year' => $year,
-                'month'=> $month,
-                'appliedLabours' => $appliedLabours,
-                'appliedCompanies' => $appliedCompanies,
-                'approvedLabours' => $approvedLabours,
-                'approvedCompanies' => $approvedCompanies,
-                'rejectedLabours' => $rejectedLabours,
-                'rejectedCompanies' => $rejectedCompanies
-            ]);
-        }
-        if($report_no == '2'){
-            // $year_month = $request->year_month;
-            $approvedNationalityLabour1 = DB::table('appointed_labour_openings as alo')
+        return [
+            'appliedCompanies' =>$appliedCompanies,
+            'appliedLabours' =>$appliedLabours,
+            'approvedCompanies' =>$approvedCompanies,
+            'approvedLabours' =>$approvedLabours,
+            'rejectedCompanies' =>$rejectedCompanies,
+            'rejectedLabours' =>$rejectedLabours
+        ];
+    }
+    public function reportTwoQuery($year,$month){
+        $approvedNationalityLabour1 = DB::table('appointed_labour_openings as alo')
                 ->join('nationalities as n','n.id','=','alo.nationality_id')
                 ->select('nationality_id','n.NationalityName',DB::raw('COUNT(*) as count'))
                 ->whereYear('alo.ApproveDate',$year)
@@ -1244,66 +1158,119 @@ class AdminController extends Controller
             }
             $mergeNationalityLabours = array_values($mergeNationalityLabours);
 
+        return [
+            'mergeNationalityLabours' =>$mergeNationalityLabours,
+            'wholeCount' =>$wholeCount
+        ];
+    }
+    public function reportThreeQuery($year,$month){
+        $approvedCompanyLabour1 = DB::table('appointed_labour_openings as alo')
+            ->join('profiles as p','p.id','=','alo.profile_id')
+            ->select(
+                'profile_id',
+                'CompanyName',
+                'p.PermitNo as PermitNo',
+                'p.PermitDate as PermitDate',
+                DB::raw('COUNT(*) as count')
+            )
+            ->whereYear('alo.ApproveDate',$year)
+            ->whereMonth('alo.ApproveDate',$month)
+            ->groupBy('profile_id','CompanyName','p.PermitNo','p.PermitDate')
+            ->get()
+        ;
+        $approvedCompanyLabour2 = DB::table('application_detail_labours as adl')
+            ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
+            ->select(
+                'profile_id',
+                'CompanyName',
+                'ah.PermitNo as PermitNo',
+                'ah.PermitDate as PermitDate',
+                DB::raw('COUNT(*) as count')
+            )
+            ->where('ah.status_id',9)
+            ->whereYear('ApprovedDate',$year)
+            ->whereMonth('ApprovedDate',$month)
+            ->groupBy('profile_id','CompanyName','ah.PermitNo','ah.PermitDate')
+            ->get()
+        ;
+        $approvedCompanyLabours = [...$approvedCompanyLabour1,...$approvedCompanyLabour2];
+        // dd($approvedCompanyLabours);
+        $mergeCompanyLabours = [];
+
+        foreach ($approvedCompanyLabours as $item) {
+            $profileId = $item->profile_id;
+
+            if (array_key_exists($profileId, $mergeCompanyLabours)) {
+
+                $mergeCompanyLabours[$profileId]->count += $item->count;
+
+            } else {
+                $mergeCompanyLabours[$profileId] = $item;
+            }
+        }
+        $mergeCompanyLabours = array_values($mergeCompanyLabours);
+
+        return [
+            'mergeCompanyLabours' => $mergeCompanyLabours
+        ];
+    }
+
+    public function foreign_labour_filter(Request $request) {
+        // dd($request->report_no);
+        $report_no = $request->report_no;
+        if($report_no != '0'){
+            list($year,$month) = explode("-", $request->year_month);
+        }
+
+        if($report_no == '0'){
+            $startDate = $request->start_date;
+            $endDate = $request->end_date;
+
+            $data = $this->reportZeroQuery($startDate,$endDate);
+
+            return response()->json([
+                'companies' => $data['companies'],
+                'proposal_local_labours' => $data['proposal_local_labours'],
+                'proposal_foreign_labours' => $data['proposal_foreign_labours'],
+                'actual_local_labours' => $data['actual_local_labours'],
+                'actual_foreign_labours' => $data['actual_foreign_labours']
+            ]);
+        }
+        if($report_no == '1'){
+            // dd($year,$month);
+            $data = $this->reportOneQuery($year,$month);
+            // dd($data['approvedCompanies']);
+            return response()->json([
+                'year' => $year,
+                'month'=> $month,
+                'appliedLabours' => $data['appliedLabours'],
+                'appliedCompanies' => $data['appliedCompanies'],
+                'approvedLabours' => $data['approvedLabours'],
+                'approvedCompanies' => $data['approvedCompanies'],
+                'rejectedLabours' => $data['rejectedLabours'],
+                'rejectedCompanies' => $data['rejectedCompanies']
+            ]);
+        }
+        if($report_no == '2'){
+            // $year_month = $request->year_month;
+            $data = $this->reportTwoQuery($year,$month);
             // dd($mergeNationalityLabours,$wholeCount);
             return response()->json([
                 'year' => $year,
                 'month'=> $month,
-                'approvedNationalityLabours' => $mergeNationalityLabours,
-                'wholeCount' => $wholeCount
+                'approvedNationalityLabours' => $data['mergeNationalityLabours'],
+                'wholeCount' => $data['wholeCount']
             ]);
         }
         if($report_no == '3'){
             // $year_month = $request->year_month;
-            $approvedCompanyLabour1 = DB::table('appointed_labour_openings as alo')
-                ->join('profiles as p','p.id','=','alo.profile_id')
-                ->select(
-                    'profile_id',
-                    'CompanyName',
-                    'p.PermitNo as PermitNo',
-                    'p.PermitDate as PermitDate',
-                    DB::raw('COUNT(*) as count')
-                )
-                ->whereYear('alo.ApproveDate',$year)
-                ->whereMonth('alo.ApproveDate',$month)
-                ->groupBy('profile_id','CompanyName','p.PermitNo','p.PermitDate')
-                ->get()
-            ;
-            $approvedCompanyLabour2 = DB::table('application_detail_labours as adl')
-                ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
-                ->select(
-                    'profile_id',
-                    'CompanyName',
-                    'ah.PermitNo as PermitNo',
-                    'ah.PermitDate as PermitDate',
-                    DB::raw('COUNT(*) as count')
-                )
-                ->where('ah.status_id',9)
-                ->whereYear('ApprovedDate',$year)
-                ->whereMonth('ApprovedDate',$month)
-                ->groupBy('profile_id','CompanyName','ah.PermitNo','ah.PermitDate')
-                ->get()
-            ;
-            $approvedCompanyLabours = [...$approvedCompanyLabour1,...$approvedCompanyLabour2];
-            // dd($approvedCompanyLabours);
-            $mergeCompanyLabours = [];
+            $data = $this->reportThreeQuery($year,$month);
 
-            foreach ($approvedCompanyLabours as $item) {
-                $profileId = $item->profile_id;
-
-                if (array_key_exists($profileId, $mergeCompanyLabours)) {
-
-                    $mergeCompanyLabours[$profileId]->count += $item->count;
-
-                } else {
-                    $mergeCompanyLabours[$profileId] = $item;
-                }
-            }
-            $mergeCompanyLabours = array_values($mergeCompanyLabours);
             // dd($mergeCompanyLabours);
             return response()->json([
                 'year' => $year,
                 'month'=> $month,
-                'approvedCompanyLabours' => $mergeCompanyLabours
+                'approvedCompanyLabours' => $data['mergeCompanyLabours']
             ]);
         }
     }
