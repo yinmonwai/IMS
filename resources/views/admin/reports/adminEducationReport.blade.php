@@ -58,8 +58,8 @@
             <tr>
                 <th>{{ $loop->iteration }}</th>
                 <th>{{ $edu->edubackground }}</th>
-                <th>{{ $edu->count }}</th>
-                <th>-</th>
+                <th>{{ $edu->total }}</th>
+                <th>{{ $edu->edu_total ? $edu->edu_total : '-' }}</th>
             </tr>
             @endforeach
         </tbody>

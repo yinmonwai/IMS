@@ -864,18 +864,39 @@ class AdminController extends Controller
         }
         // Education Report is key 3
         else if($key == 3){
-            $educationLabour = DB::table('application_detail_labours as adl')
-            ->join('application_heads as ah', 'ah.id', '=', 'adl.applicationHead_id')
-            ->join('education as e', 'e.labourDetail_id', '=', 'adl.id')
-            ->join('education_backgrounds as eb', 'eb.id', '=', 'e.education_background_id')
-            ->join('profiles as p','p.id','=','ah.profile_id')
-            ->select('eb.id','eb.edubackground',DB::raw('COUNT(*) as count'))
-            ->where('ah.status_id', '=', 9)
-            ->groupBy('eb.id','eb.edubackground')
-            ->get();
-            // dd($educationLabour);
-            // $educationLabour->groupBy('education_background_id')->get();
 
+            $educationLabour = DB::select('select a.edubackground, a.total, b.edu_total
+                from
+                (
+                select b.edubackground, count(b.edubackground) total
+                from application_heads h join application_detail_labours d
+                on h.id = d.applicationHead_id
+                join education e
+                on d.id = e.labourDetail_id
+                join education_backgrounds b
+                on b.id = e.education_background_id
+                where h.status_id = 9
+                group by b.edubackground
+                ) as a
+                left join
+                (
+                select b.edubackground, count(b.edubackground) edu_total
+                from application_heads h join application_detail_labours d
+                on h.id = d.applicationHead_id
+                join education e
+                on d.id = e.labourDetail_id
+                join education_backgrounds b
+                on b.id = e.education_background_id
+                join profiles p
+                on p.id = h.profile_id
+                where h.status_id = 9
+                and p.business_sector_id = 12
+                group by b.edubackground
+                ) as b
+                on a.edubackground = b.edubackground
+            ');
+
+            // dd($educationLabour);
 
             $startDate = '';
             $endDate = '';
