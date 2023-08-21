@@ -18,10 +18,10 @@
     </div>
     <div id="headers-section" class="mx-auto d-flex align-items-center justify-content-around" style="width: 90%;">
 
-        <div>
+        {{-- <div> --}}
 
             {{-- Backend Modify - * Add dynamic value to '12' --}}
-            <p class="mt-3">
+            {{-- <p class="mt-3">
 
                 <span class="en">Proposal Foregin Employees {{ $proposalForeign }} and Local Employees
                     {{ $proposalLocal }}</span><span class="mm">အဆိုပြုချက်ပါပြည်ပ ၀န်ထမ်း {{ $proposalForeign }}
@@ -30,29 +30,96 @@
                 <span class="en"> Foregin Employees {{ $totalForeignInc }} Increased and Local Employees
                     {{ $totalLocalInc }} Increased </span><span class="mm"> ပြည်ပ၀န်ထမ်း{{ $totalForeignInc }} ဦး နှင့်
                     ပြည်တွင်း၀န်ထမ်း {{ $totalLocalInc }} ဦး တိုးမြင့်ခဲ့သည်</span>
-                <br>
-                <span class="en"> {{ $totalForeign - $finishLabour }} foreign employees and
+                <br> --}}
+                {{-- <span class="en"> {{ $totalForeign - $finishLabour }} foreign employees and
                     {{ $totalLocal - $permitList }}
                     local employees left to apply </span><span class="mm">
                     ပြည်ပ၀န်ထမ်း{{ $totalForeign - $finishLabour }} ဦး နှင့် ပြည်တွင်း၀န်ထမ်း
                     {{ $totalLocal - $permitList }}
-                    ဦး ခန့်ရန်ကျန်သည် ။</span>
-            </p>
-        </div>
+                    ဦး ခန့်ရန်ကျန်သည် ။</span> --}}
+            {{-- </p> --}}
+        {{-- </div> --}}
 
         <p class="border border-3 p-3 text-danger text-center">
             <span class="en">Employees have only to resign after 6 months of service.</span>
             <span class="mm">ဝန်ထမ်းများအား လုပ်သက် ၆လကျော်မှသာ Resign ပေးလုပ်ပါမည်။</span>
         </p>
     </div>
-
-    <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
-        @if (Session('resign_error'))
-            <p class="alert alert-danger alert-dismissible fade show" role="alert">
+            @if (Session('resign_error'))
+            <p class="alert alert-danger alert-dismissible fade show" style="width:50%; margin:0 auto;" role="alert">
                 {{ Session('resign_error') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </p>
         @endif
+
+    <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
+
+            <table class="table table-bordered table-responsive" id="TableHeader" style="text-align:center;">
+                <thead>
+                    <tr>
+                    <tr>
+                        <th><span class="mm">ဝန်ထမ်း</span>
+                            <span class="en">Employee</span></th>
+                        <th><span class="mm">မူလအဆိုပြု</span>
+                            <span class="en">As per proposal</span></th>
+                        <th><span class="mm">ယခင်တိုးမြှင့်</span>
+                            <span class="en">Previous increase</span></th>
+                        <th><span class="mm">ခန့်ရန်ကျန်</span>
+                            <span class="en">Permit List</span></th>
+                        <th><span class="mm">နှုတ်ထွက်ဝန်ထမ်း</span>
+                            <span class="en">Resign Employee</span></th>
+                    </tr>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="mm">ပြည်ပ</span>
+                            <span class="en">Foreign</span>
+                        </td>
+                        <td>
+                            @if ($proposalForeign == 0)
+                                -
+                            @else
+                                <span class="mm">{{en2mm($proposalForeign)}} ဦး</span>
+                                <span class="en">{{$proposalForeign}} people</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if ($totalForeignInc == 0)
+                                -
+                            @else
+                                <span class="mm">{{en2mm($totalForeignInc)}} ဦး</span>
+                                <span class="en">{{$totalForeignInc}} people</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if ($totalForeign - $finishLabour  == 0)
+                                -
+                            @else
+                                <span class="mm">{{en2mm($totalForeign - $finishLabour)}} ဦး</span>
+                                <span class="en">{{$totalForeign - $finishLabour}} people</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if ($resignLabour  == 0)
+                                -
+                            @else
+                                <span class="mm">{{ $resignLabour}} ဦး</span>
+                                <span class="en">{{ $resignLabour}} people</span>
+                            @endif
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        {{-- @if (Session('resign_error'))
+            <p class="alert alert-danger alert-dismissible fade show" role="alert">
+                {{ Session('resign_error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </p>
+        @endif --}}
         <table class="table table-bordered table-sm" style="text-align:center;">
             <thead>
                 <tr>

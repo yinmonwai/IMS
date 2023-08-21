@@ -32,7 +32,7 @@
             <input class="mt-3 form-control" name="major[]" type="text" value="{{ $major }}" required>
         </div>
         <div class="col-md-6 mt-4">
-            <label class="required" for="certificateNo"><span class="en">Teacher Training Certificate</span><span
+            <label class="required" for="certificateNo"><span class="en">Teacher Training Certificate (If it is an education service business)</span><span
                       class="mm">ဆရာအတတ်သင်လက်မှတ် (ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
             <input class="mt-3 form-control" name="certificateNo[]" type="text" value="{{ $certificateNo }}">
         </div>
@@ -46,8 +46,8 @@
 
     <div class="row mt-4">
         <div class="col-md-6">
-            <label class="required" for="courseStartDate"><span class="en">Start Date </span><span
-                      class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ) </span></label>
+            <label class="required" for="courseStartDate"><span class="en">Start Date (Fill the closest date) </span><span
+                      class="mm">တက်ရောက်ခဲ့သည့်ကာလ(မှ) <span style="color: red;">(အနီးစပ်ဆုံးရွေးချယ်ဖြည့်သွင်းရန်)</span> </span></label>
             <input class="mt-3 form-control" id="impeduFrom" name="courseStartDate[]" type="date"
                    value="{{ $startDate }}" required oninput="impEduLastDate()">
         </div>

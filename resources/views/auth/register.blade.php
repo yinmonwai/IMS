@@ -12,6 +12,9 @@
             Registration
             <x-lang class="ms-auto" />
         </h1>
+
+                <p class="mm text-danger text-center">တိုင်းဒေသကြီး/ပြည်နယ် ရင်းနှီးမြှုပ်နှံမှုကော်မတီများမှ အတည်ပြုမိန့်ရရှိထားပြီးဖြစ်ပါက နံပါတ်ရှေ့တွင်ပါဝင်သော အတိုကောက်စကားလုံးကိုပါဖြည့်သွင်းရန် (ဥပမာ-ရန်ကုန်တိုင်း-ရကတ)</p>
+
         <form class="px-3 py-1" method="POST" action="{{ route('register') }}" style="font-size: 0.9rem;">
             @csrf
             <div class="row space-y">

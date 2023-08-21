@@ -349,41 +349,43 @@
         @endphp
         @foreach ($appointLabourOpening->education as $edu)
             <div class="row mt-3" id="dynamicForm">
-                <div class="col-md-12">
-                    <label for="courseName"><span class="en">Educational Background</span><span
-                            class="mm">ပညာအရည်အချင်း</span></label>
-                    <input type="text" class="form-control mt-2" name="eduBackground{{ $i }}"
-                        id="eduBackground" value="{{ $edu->education_background?->edubackground }}" disabled>
-                </div>
-                <div class="col-md-12 mt-3">
-                    <label for="degreeName"><span class="en">Degree Name</span><span
-                            class="mm">ဘွဲ့အမည်</span></label>
-                    <input type="text" name="degreeName{{ $i }}" id="degreeName"
-                        class="form-control mt-2" value="{{ $edu->degreeName }}" disabled>
-                </div>
-                <div class="col-md-12 mt-3">
-                    <label for="certiicateNumber"><span class="en">Certificate Number</span><span
-                            class="mm">ဘွဲ့လက်မှတ် အမှတ်စဉ်</span></label>
-                    <input type="text" class="form-control mt-2" name="certificateNumber{{ $i }}"
-                        id="certificateNumber" value="{{ $edu->certificateNumber }}" disabled>
-                </div>
-                <div class="col-md-12 mt-3">
-                    <label for="major"><span class="en">Major</span><span
-                            class="mm">အထူးပြုဘာသာရပ်</span></label>
-                    <input type="text" name="major{{ $i }}" id="major"
-                        class="form-control mt-2" value="{{ $edu->major }}" disabled>
-                </div>
-                <div class="col-md-12 mt-3">
-                    <label for="certificateNo"><span class="en">Teacher Training Certificate</span><span
-                            class="mm">ဆရာအတတ်သင်လက်မှတ်</span></label>
-                    <input type="text" name="certificateNo{{ $i }}" id="certificateNo"
-                        class="form-control mt-2" value="{{ $edu->certificateNo }}" disabled>
-                </div>
-                <div class="col-md-12 mt-3">
-                    <label for="institutionName"><span class="en">Institution Name</span><span
-                            class="mm">အဖွဲ့အစည်းအမည်</span></label>
-                    <input type="text" name="institutionName{{ $i }}" id="institutionName_0"
-                        class="form-control mt-2" value="{{ $edu->InstitutionName }}" disabled>
+                <div class="row">
+                    <div class="col-md-6 mt-3">
+                        <label for="courseName"><span class="en">Educational Background</span><span
+                                class="mm">ပညာအရည်အချင်း</span></label>
+                        <input type="text" class="form-control mt-2" name="eduBackground{{ $i }}"
+                            id="eduBackground" value="{{ $edu->education_background?->edubackground }}" disabled>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="degreeName"><span class="en">Degree Name</span><span
+                                class="mm">ဘွဲ့အမည်</span></label>
+                        <input type="text" name="degreeName{{ $i }}" id="degreeName"
+                            class="form-control mt-2" value="{{ $edu->degreeName }}" disabled>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="certiicateNumber"><span class="en">Certificate Number</span><span
+                                class="mm">ဘွဲ့လက်မှတ် အမှတ်စဉ်</span></label>
+                        <input type="text" class="form-control mt-2" name="certificateNumber{{ $i }}"
+                            id="certificateNumber" value="{{ $edu->certificateNumber }}" disabled>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="major"><span class="en">Major</span><span
+                                class="mm">အထူးပြုဘာသာရပ်</span></label>
+                        <input type="text" name="major{{ $i }}" id="major"
+                            class="form-control mt-2" value="{{ $edu->major }}" disabled>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="certificateNo"><span class="en">Teacher Training Certificate (If it is an education service business)</span><span
+                                class="mm">ဆရာအတတ်သင်လက်မှတ် (ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
+                        <input type="text" name="certificateNo{{ $i }}" id="certificateNo"
+                            class="form-control mt-2" value="{{ $edu->certificateNo }}" disabled>
+                    </div>
+                    <div class="col-md-6 mt-3">
+                        <label for="institutionName"><span class="en">Institution Name</span><span
+                                class="mm">အဖွဲ့အစည်းအမည်</span></label>
+                        <input type="text" name="institutionName{{ $i }}" id="institutionName_0"
+                            class="form-control mt-2" value="{{ $edu->InstitutionName }}" disabled>
+                    </div>
                 </div>
 
                 <div class="col-md-6 mt-3">

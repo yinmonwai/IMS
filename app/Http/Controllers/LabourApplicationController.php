@@ -943,7 +943,7 @@ class LabourApplicationController extends Controller
                 'cvFormAtt' => $detail->cvFormAtt,
                 'cvFormFilesize' => $detail->cvFormFilesize,
                 'position_detail' => $detail->position_detail,
-                'final' => $request->final,
+                'final' => 0,
                 'working_year' => $detail->working_year,
                 'working_month' => $detail->working_month,
                 'visa_type' => $detail->visa_type,

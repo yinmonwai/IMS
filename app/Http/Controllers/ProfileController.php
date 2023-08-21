@@ -2841,6 +2841,7 @@ class ProfileController extends Controller
         $appointedLabours = AppointedLabourOpening::with(['nationality', 'stay_extension', 'position'])
             ->where('user_id', Auth::user()->id)
             ->where('finish', 'no')
+            ->where('ResignStatus', 'no')
             ->get();
 
         $profile = Profile::where('user_id', Auth::user()->id)->get();

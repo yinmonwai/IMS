@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\AdminEducationReport;
 use DateTime;
 use Carbon\Carbon;
 use App\Models\User;
@@ -863,21 +864,22 @@ class AdminController extends Controller
         }
         // Education Report is key 3
         else if($key == 3){
-            $data = 'hello';
             $educationLabour = DB::table('application_detail_labours as adl')
-                ->selectRaw(['*','e.education_background_id'])
-                ->join('application_heads as ah','ah.id','=','adl.applicationHead_id')
-                ->join('education as e','e.labourDetail_id','=','adl.id')
-                ->where('ah.status_id','=',9)
-                ->groupBy('e.education_background_id')
-            ;
+            ->join('application_heads as ah', 'ah.id', '=', 'adl.applicationHead_id')
+            ->join('education as e', 'e.labourDetail_id', '=', 'adl.id')
+            ->join('education_backgrounds as eb', 'eb.id', '=', 'e.education_background_id')
+            ->join('profiles as p','p.id','=','ah.profile_id')
+            ->select('eb.id','eb.edubackground',DB::raw('COUNT(*) as count'))
+            ->where('ah.status_id', '=', 9)
+            ->groupBy('eb.id','eb.edubackground')
+            ->get();
+            // dd($educationLabour);
             // $educationLabour->groupBy('education_background_id')->get();
 
-            // dd($educationLabour);
 
             $startDate = '';
             $endDate = '';
-            return view('admin.reports.adminEducationReport',compact('data','startDate','endDate','key'));
+            return view('admin.reports.adminEducationReport',compact('startDate','endDate','key','educationLabour'));
         }
     }
     public function adminResignSearch(Request $request){
@@ -887,6 +889,15 @@ class AdminController extends Controller
         $resigns = $this->resignQuery($startDate,$endDate);
         return view('admin.reports.adminResignReport',compact('resigns','startDate','endDate','key'));
     }
+    public function adminEducationSearch(Request $request){
+        $key =3;
+        $startDate = request()->startDate;
+        $endDate = request()->endDate;
+        $educationLabour = $this->educationQuary($startDate,$endDate);
+        return view('admin.reports.adminEducationReport',compact('educationLabour','startDate','endDate','key'));
+
+    }
+
     public function exportReport($key, Request $request){
         if($key == 1){
             $companies = null;
@@ -939,6 +950,13 @@ class AdminController extends Controller
             $resigns = $this->resignQuery($request->start_date,$request->end_date);
             // dd($resigns);
             return Excel::download(new AdminResignReport($resigns),'admin-resign-report.xlsx');
+        }
+
+        if($key == 3){
+            $educationLabour = null;
+            $educationLabour = $this->educationQuary($request->start_date,$request->end_date);
+            // dd($educationLabour);
+            return Excel::download(new AdminEducationReport($educationLabour),'admin-education-report.xlsx');
         }
     }
     // resign attachment
@@ -1024,6 +1042,27 @@ class AdminController extends Controller
             ->get();
 
         return [...$resign1,...$resign2];
+    }
+
+    public function educationQuary($startDate,$endDate){
+        $educationLabour = DB::table('application_detail_labours as adl')
+        ->when($startDate,
+                function($q,$date){
+                    $q->where('ah.ApprovedDate','>=',$date);
+                })
+        ->when($endDate,
+                function($q,$date){
+                    $q->where('ah.ApprovedDate','<=',$date);
+                })
+        ->join('application_heads as ah', 'ah.id', '=', 'adl.applicationHead_id')
+        ->join('education as e', 'e.labourDetail_id', '=', 'adl.id')
+        ->join('education_backgrounds as eb', 'eb.id', '=', 'e.education_background_id')
+        ->join('profiles as p','p.id','=','ah.profile_id')
+        ->select('eb.id','eb.edubackground',DB::raw('COUNT(*) as count'))
+        ->where('ah.status_id', '=', 9)
+        ->groupBy('eb.id','eb.edubackground')
+        ->get();
+        return $educationLabour;
     }
     public function labourCountQuery($status_id,$columnName,$year,$month){
 
@@ -1697,7 +1736,7 @@ class AdminController extends Controller
                 'appHead.ApprovedDate as ApproveDate',
                 'appLabour.StartWorkingDate as StartWorkingDate',
                 'appLabour.EndWorkingDate as EndWorkingDate',
-                'stay_extensions.StayExtensionMM as StayExtensionMM'
+                'stay_extensions.StayExtensionMM as StayExtensionMM',
             )
             ->where('appHead.profile_id', $application_head->profile_id)
             ->where('appHead.status_id', 9)
@@ -1817,6 +1856,7 @@ class AdminController extends Controller
         }
 
         $labourDetail = ApplicationDetailLabour::where('applicationHead_id', $id)->first();
+
 
         // checklists
         $checklists = AppTypeChecklist::where('applicationType_id', $application_head->applicationType_id)->get();
@@ -2547,13 +2587,15 @@ class AdminController extends Controller
                 'caseOfficer_id' => $toAdminID,
                 'caseOfficerRank_id' => $ToRankID,
             ]);
-            $custom_remark = CustomRemark::create([
-                'application_head_id' => $request->application_head_id,
-                'remark' => $request->custom_remark,
-                'admin_id' => Auth::user()->id,
-                'rank_id' => Auth::user()->rank->id,
-                'date' => now(),
-            ]);
+            if ($request->custom_remark) {
+                $custom_remark = CustomRemark::create([
+                    'application_head_id' => $request->application_head_id,
+                    'remark' => $request->custom_remark,
+                    'admin_id' => Auth::user()->id,
+                    'rank_id' => Auth::user()->rank->id,
+                    'date' => now(),
+                ]);
+            }
             // redirect newcase blade
             $id = 0;
 
@@ -2657,13 +2699,15 @@ class AdminController extends Controller
                         'SubmittedStatus' => 0,
                     ]);
                 }
-                $custom_remark = CustomRemark::create([
-                    'application_head_id' => $request->application_head_id,
-                    'remark' => $request->custom_remark,
-                    'admin_id' => Auth::user()->id,
-                    'rank_id' => Auth::user()->rank->id,
-                    'date' => now(),
-                ]);
+                if ($request->custom_remark) {
+                    $custom_remark = CustomRemark::create([
+                        'application_head_id' => $request->application_head_id,
+                        'remark' => $request->custom_remark,
+                        'admin_id' => Auth::user()->id,
+                        'rank_id' => Auth::user()->rank->id,
+                        'date' => now(),
+                    ]);
+                }
                 // remark attach
                 if ($request->hasfile('addatt')) {
                     $i = 0;
@@ -2801,13 +2845,15 @@ class AdminController extends Controller
                         }
                     }
                 }
-                $custom_remark = CustomRemark::create([
-                    'application_head_id' => $request->application_head_id,
-                    'remark' => $request->custom_remark,
-                    'admin_id' => Auth::user()->id,
-                    'rank_id' => Auth::user()->rank->id,
-                    'date' => now(),
-                ]);
+                if ($request->custom_remark) {
+                    $custom_remark = CustomRemark::create([
+                        'application_head_id' => $request->application_head_id,
+                        'remark' => $request->custom_remark,
+                        'admin_id' => Auth::user()->id,
+                        'rank_id' => Auth::user()->rank->id,
+                        'date' => now(),
+                    ]);
+                }
                 // redirect inbox blade
                 $id = 1;
 
@@ -2914,13 +2960,15 @@ class AdminController extends Controller
                         }
                     }
                 }
-                $custom_remark = CustomRemark::create([
-                    'application_head_id' => $request->application_head_id,
-                    'remark' => $request->custom_remark,
-                    'admin_id' => Auth::user()->id,
-                    'rank_id' => Auth::user()->rank->id,
-                    'date' => now(),
-                ]);
+                if ($request->custom_remark) {
+                    $custom_remark = CustomRemark::create([
+                        'application_head_id' => $request->application_head_id,
+                        'remark' => $request->custom_remark,
+                        'admin_id' => Auth::user()->id,
+                        'rank_id' => Auth::user()->rank->id,
+                        'date' => now(),
+                    ]);
+                }
                 // redirect inbox blade
                 $id = 1;
 

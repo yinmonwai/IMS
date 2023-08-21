@@ -272,7 +272,7 @@ class ApplicationDetailLabourIncreaseController extends Controller
             'IncreasePermitFileSize' => $incPermitFileSize,
             'IssuedCapitalPath' => $att4,
             'IssuedCapitalFileSize' => $issuedCapitalFileSize,
-            'final'=>$request->final,
+            'final'=>0,
             'LastQuarterlyReportAttach'=>$att5,
             'LastQuarterlyReportFileSize'=>$LastQuarterlyReportFileSize,
 

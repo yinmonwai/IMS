@@ -409,7 +409,7 @@
                 </div>
 
                 <div class="col-md-6 my-2">
-                    <label for="certificateNo"><span class="en">Teacher Training Certificate</span><span
+                    <label for="certificateNo"><span class="en">Teacher Training Certificate (If it is an education service business)</span><span
                             class="mm">ဆရာအတတ်သင်လက်မှတ်(ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
                     <input type="text" class="form-control mt-2" name="certificateNo{{ $i }}"
                         id="certificateNo" value="{{ $edu->certificateNo }}" disabled>

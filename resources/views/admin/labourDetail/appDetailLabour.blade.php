@@ -183,7 +183,7 @@
                                               class="pe-3">-</span> ရှိပါသည်။</td>
                                 </tr>
                                 <tr class="lh-lg">
-                                    <td>၁၀။</td>
+                                    <td>၁၀။</td>applicationHead
                                     <td>ယာယီရပ်/ အပြီးရပ် တင်ပြထားခြင်း (ရှိ/မရှိ)</td>
                                     @if (!$labourDetail)
                                         <td class="ps-4">
@@ -200,6 +200,15 @@
                                             </td>
                                         @endif
                                     @endif
+                                    {{-- @if($applicationHead->application_detail_labours->final==0)
+                                        <td class="ps-4">
+                                            <span class="pe-3">-</span> မရှိပါ။
+                                        </td>
+                                    @else
+                                        <td class="ps-4">
+                                            <span class="pe-3">-</span> ရှိပါသည်။
+                                        </td>
+                                    @endif --}}
                                 </tr>
                             </tbody>
                         </table>
@@ -1154,7 +1163,7 @@
                             {{-- @if ($application_head->stay_extension != null)
                                 <td>{{ $application_head->stay_extension->StayExtensionMM }} </td>
                             @endif --}}
-                            <td>{{ $ad->application_head->stay_extension->StayExtensionMM }}</td>
+                            <td>{{ $ad->application_head->stay_extension?->StayExtensionMM }}</td>
                             <script type="text/javascript">
                                 var i = <?php echo $i; ?>;
                                 $('#no' + i + '').text(MMWord(i));

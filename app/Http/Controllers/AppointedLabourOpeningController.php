@@ -166,8 +166,20 @@ class AppointedLabourOpeningController extends Controller
             ->get();
         // dd($applicationHead);
 
+        // $resignLabour=ApplicationDetailLabour::where('ResignStatus','yes')->count();
+        $resignBO16 = DB::table('application_heads as appHead')
+                        ->join('application_detail_labours as appLabour', 'appHead.id', '=', 'appLabour.applicationHead_id')
+                        ->select('appLabour.ResignStatus')
+                        ->where('appHead.user_id',Auth::user()->id)
+                        ->where('appLabour.ResignStatus','yes')
+                        ->count();
+        $resign=AppointedLabourOpening::where('user_id', Auth::user()->id)
+                ->where('ResignStatus','yes')
+                ->count();
+        $resignLabour=$resignBO16+$resign;
+
         return view('labour.appointedEmployees', compact('appointedLabourOpening', 'applicationHead', 'proposalLocal',
-            'proposalForeign', 'totalLocalInc', 'totalForeignInc', 'finishLabour', 'permitList', 'totalForeign', 'totalLocal'));
+            'proposalForeign', 'totalLocalInc', 'totalForeignInc', 'finishLabour', 'permitList', 'totalForeign', 'totalLocal','resignLabour'));
     }
 
     /**

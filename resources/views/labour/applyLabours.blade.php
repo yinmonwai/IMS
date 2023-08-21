@@ -61,6 +61,21 @@
             <div id="reportStatus" class="mt-1">
                 <small class="text-danger">သုံးလပတ်အစီရင်ခံစာတင်ပေးပါ။</small>
             </div>
+            <div class="mt-2 mb-4">
+                <p class="mb-1 fw-bold text-secondary">
+                    <span class="en">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ/မရှိ။</span>
+                    <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ/မရှိ။</span>
+                </p>
+
+                <input type="radio" id="finalYes" name="final" value="1">
+                <label for="finalYes" style="margin-right: 20px;">
+                    Yes
+                </label>
+                <input checked type="radio" id="finalNo" name="final" value="0">
+                <label for="finalNo">
+                    No
+                </label>
+            </div>
         </div>
 
 
@@ -74,7 +89,7 @@
             class="text-danger">မူလအဆိုပြုချက်တွင်ဖော်ပြထားသောလူအရေအတွက်ကျော်လွန်၍မရပါ။ထက်မံလျှောက်ထားလိုပါကလူအရေအတွက်တိုးမြှင့်ပြီးမှသာပြန်လည်လျှောက်ထားပါရန်။</label>
     </div>
     <div id="buttons-section" class="mt-5 d-flex mx-auto justify-content-end" style="width: 80%; max-width:1200px;">
-        <div class="me-3 d-inline hideApplyBo16">
+        <div class="me-3 d-inline hideApplyBo16" id="hideApplyBo16">
             <a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
                 data-bs-target="#applyForm">Apply</a>
         </div>
@@ -159,7 +174,7 @@
                 <form action="{{ route('applyLabour.storeAllForm', $application_type) }}">
                     @csrf
                     <div class="modal-body">
-                        <div class="mt-2 mb-4">
+                        {{-- <div class="mt-2 mb-4">
                             <p class="mb-1 fw-bold text-secondary">
                                 <span class="en">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
                                 <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
@@ -173,7 +188,7 @@
                             <label for="finalNo">
                                 No
                             </label>
-                        </div>
+                        </div> --}}
                         <h6><span class="mm">လျှောက်ထားသည့် နိုင်ငံခြားသားများနှင့် စပ်လျဉ်း၍ရင်းနှီးမြုပ်နှံသူမှ အောက်ပါအတိုင်း
                             ဝန်ခံကတိပြုပါသည်။</span>
                             <span class="en">In relation to foreign nationals applying, the investor undertakes the following.</span>
@@ -242,6 +257,18 @@
                     $("#reportStatus").show();
                 }
             }).click();
+
+            // $('#finalNo').click(function(){
+            //     $('#hideApplyBo16').removeClass('d-none');
+            // });
+            // $('#finalYes').click(function(){
+            //     $('#hideApplyBo16').addClass('d-none');
+            // });
+            const hideApplyBo16 = $('#hideApplyBo16');
+            $('input[name="final"]').click(function() {
+                hideApplyBo16.toggleClass('d-none', this.id === 'finalYes');
+            });
+
         });
     </script>
 @endsection

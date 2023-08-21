@@ -37,11 +37,11 @@
                 <span class="mm">နောက်ဆုံးသုံးလပတ် အစီရင်ခံစာ တင်ပြထားခြင်း ရှိ/မရှိ။</span>
             </p>
 
-            <input type="radio" checked id="quarterYes" name="quarter" value="1" onclick="return showHideQuarter(true)">
+            <input type="radio" checked id="quarterYes" name="quarter" value="1" >
             <label for="quarterYes" style="margin-right: 20px;">
                 Yes
             </label>
-            <input type="radio" id="quarterNo" name="quarter" value="0" checked onclick="return showHideQuarter(false)">
+            <input type="radio" id="quarterNo" name="quarter" value="0" checked >
             <label for="quarterNo">
                 No
             </label>
@@ -63,6 +63,22 @@
                 <label for="governmentNo">No</label>
             </div>
         </div>
+
+        <div class="mt-2 mb-4">
+            <p class="mb-1 fw-bold text-secondary">
+                <span class="en">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ/မရှိ။</span>
+                <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ/မရှိ။</span>
+            </p>
+
+            <input type="radio" id="Bo17FinalYes" name="final" value="1" type="radio">
+            <label for="finalYes" style="margin-right: 20px;">
+                Yes
+            </label>
+            <input checked type="radio" id="Bo17FinalNo" name="final" value="0" type="radio">
+            <label for="finalNo">
+                No
+            </label>
+        </div>
         {{-- <p class="fst-italic d-none" style="color: red;" id="quarterAlert">Note: You can submit the Quarterly Report online
             in the Reporting section of the Investor Portal <a href="{{ route('quarterlyReportList') }}">here</a> .</p> --}}
     </div>
@@ -77,8 +93,10 @@
             <button class="btn btn-green {{$labourIncreaseDraft->count() == 0 ? 'd-none':''}}" >Confirm All</button>
         </form> --}}
 
-        <button class="btn btn-green d-none {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " id="BO17_apply" data-bs-toggle="modal"
-            data-bs-target="#increaseAtt">Apply</button>
+        <div id="BO17">
+            <a href="" class="btn btn-green d-none {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " id="BO17_apply" data-bs-toggle="modal"
+            data-bs-target="#increaseAtt">Apply</a>
+        </div>
         {{-- Backend Modify - * Add url to to employee form --}}
         <button data-bs-toggle="modal" data-bs-target="#increaseEmp" class="btn btn-outline-green "
             style="margin-left: 10px">Add</button>
@@ -285,21 +303,6 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="mt-2 mb-4">
-                        <p class="mb-1 fw-bold text-secondary">
-                            <span class="en">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
-                            <span class="mm">ယာယီရပ်/အပြီးရပ် တင်ပြထားခြင်းရှိ မရှိ။</span>
-                        </p>
-
-                        <input type="radio" id="Bo17FinalYes" name="final" value="1">
-                        <label for="finalYes" style="margin-right: 20px;">
-                            Yes
-                        </label>
-                        <input checked type="radio" id="Bo17FinalNo" name="final" value="0">
-                        <label for="finalNo">
-                            No
-                        </label>
-                    </div>
                     <div>
                         <label for="basic-url" class="form-label required">
                             <span class="en">Labour Increase Reason </span>
@@ -483,16 +486,26 @@
             }
         }
 
-        function showHideQuarter(open){
-            if(open){
-                $('#BO17_apply').removeClass("d-none");
-                $('#quarterlyMsg').addClass('d-none');
-            }
-            else{
-                $('#BO17_apply').addClass("d-none");
-                $('#quarterlyMsg').removeClass('d-none');
-            }
-        }
+        // function showHideQuarter(open){
+        //     if(open){
+        //         $('#BO17_apply').removeClass("d-none");
+        //         $('#quarterlyMsg').addClass('d-none');
+        //     }
+        //     else{
+        //         $('#BO17_apply').addClass("d-none");
+        //         $('#quarterlyMsg').removeClass('d-none');
+        //     }
+        // }
+
+        // function showHideFinal(open){
+        //     if(open){
+        //         $('#BO17_apply').addClass("d-none");
+        //     }
+        //     else{
+        //         $('#BO17_apply').removeClass("d-none");
+        //     }
+        // }
+
 
         function addMoreAttachment() {
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
@@ -546,12 +559,33 @@
                     }
                 });
             });
+            // $("input[name='quarter']").click(function() {
+            //     if ($("#quarterYes").is(":checked")) {
+            //         $("#quarterAlert").addClass('d-none');
+            //     } else {
+            //         $("#quarterAlert").removeClass('d-none');
+            //     }
+            // });
+
+            $("#quarterlyMsg").hide();
+
             $("input[name='quarter']").click(function() {
                 if ($("#quarterYes").is(":checked")) {
                     $("#quarterAlert").addClass('d-none');
+                    $("#BO17").html(`<a href="" class="btn btn-green {{ $labourIncreaseDraft->count() == 0 ? 'd-none' : '' }} " id="BO17_apply" data-bs-toggle="modal"
+            data-bs-target="#increaseAtt">Apply</a>`);
+
+                    $("#quarterlyMsg").hide();
                 } else {
                     $("#quarterAlert").removeClass('d-none');
+                    $("#BO17").html("");
+                    $("#quarterlyMsg").show();
                 }
+            }).click();
+
+            const hideApplyBo17 = $('#BO17');
+            $('input[name="final"]').click(function() {
+                hideApplyBo17.toggleClass('d-none', this.id === 'Bo17FinalYes');
             });
         });
     </script>

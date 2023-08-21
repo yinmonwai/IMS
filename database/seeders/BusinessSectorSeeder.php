@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\BusinessSector;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class BusinessSectorSeeder extends Seeder
@@ -19,6 +20,8 @@ class BusinessSectorSeeder extends Seeder
         BusinessSector::truncate();
         Schema::enableForeignKeyConstraints();
 
+        DB::table('business_sectors')->update(['nameMM' => DB::raw('name')]);
+
         BusinessSector::create([
             'name' => 'Construction',
             'nameMM' => 'ဆောက်လုပ်ရေး ကဏ္ဍ',
@@ -27,11 +30,6 @@ class BusinessSectorSeeder extends Seeder
         BusinessSector::create([
             'name' => 'Manufacturing',
             'nameMM' => 'စက်မှုကဏ္ဍ',
-        ]);
-
-        BusinessSector::create([
-            'name' => 'Other Services',
-            'nameMM' => 'ဝန်ဆောင်မှုကဏ္ဍ',
         ]);
 
         BusinessSector::create([
@@ -77,6 +75,16 @@ class BusinessSectorSeeder extends Seeder
         BusinessSector::create([
             'name' => 'Industrial Estate',
             'nameMM' => 'စက်မှုဇုန် တည်ဆောက်မှုကဏ္ဍ',
+        ]);
+
+        BusinessSector::create([
+            'name'  => 'Education Services',
+            'nameMM' => 'ပညာရေးဝန်ဆောင်မှုကဏ္ဍ',
+        ]);
+
+        BusinessSector::create([
+            'name' => 'Other Services',
+            'nameMM' => 'အခြားဝန်ဆောင်မှုကဏ္ဍ',
         ]);
     }
 }

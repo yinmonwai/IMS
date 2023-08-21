@@ -27,8 +27,8 @@ class BusinessSystemSeeder extends Seeder
         //     'nameMM' => 'Franchise',
         // ]);
         BusinessSystem::firstOrCreate([
-            'name' => 'CMP(Compact Manufacturing)',
-            'nameMM' => 'CMP(Compact Manufacturing)',
+            'name' => 'CMP(Contract, Manufacturing, Process)',
+            'nameMM' => 'CMP(Contract, Manufacturing, Process)',
         ]);
     }
 }

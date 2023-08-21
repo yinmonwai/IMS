@@ -9,7 +9,7 @@
     <div>
         <h2>Education Report</h2>
         {{-- {{ route('resignSearch') }} --}}
-        <form action="" method="post" enctype="multipart/form-data">
+        <form action="{{ route('adminEducationSearch') }}" method="post" enctype="multipart/form-data">
             @csrf
             <div class="form-group row">
                 <div class="col-8" class="text-right">
@@ -54,6 +54,14 @@
             <th>Number of Education's Job</th>
         </thead>
         <tbody>
+            @foreach ($educationLabour as $edu)
+            <tr>
+                <th>{{ $loop->iteration }}</th>
+                <th>{{ $edu->edubackground }}</th>
+                <th>{{ $edu->count }}</th>
+                <th>-</th>
+            </tr>
+            @endforeach
         </tbody>
     </table>
 @endsection
@@ -61,6 +69,32 @@
     <script>
         $(document).ready(function() {
             $('#adminResignReport').DataTable();
+
+            $(document).on('click','#excelReport', function(e){
+                e.preventDefault();
+                let start_date = $('#startDate').val();
+                let end_date = $('#endDate').val();
+                let key = $('#export_key').val();
+                $.ajax({
+                    method: 'GET',
+                    url: '/export_excel/'+ key,
+                    data: {'start_date': start_date, 'end_date': end_date},
+                    xhrFields: {
+                        responseType: 'blob'
+                    },
+                    success: function (blob) {
+                        var url = URL.createObjectURL(blob);
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'admin-education-report.xlsx';
+                        a.style.display = 'none';
+                        document.body.appendChild(a);
+                        a.click();
+                        URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                    },
+                });
+            });
         });
     </script>
 @endsection
