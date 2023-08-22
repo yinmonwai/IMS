@@ -1016,7 +1016,7 @@
             maxDate.setDate(selectedDate.getDate() + 31); // Set max date to be 30 days from the selected date
 
             if (selectedDate > currentDate || maxDate < currentDate) {
-                let errorMessage = "Selected date must be within 30 days from the chosen date.";
+                let errorMessage = "Selected date must be within 30 days from the current date.";
                 $('#date_vili').html(errorMessage);
                 $('#submitBtn').prop('disabled', true);
             } else {
