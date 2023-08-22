@@ -16,11 +16,11 @@ class BusinessSystemSeeder extends Seeder
      */
     public function run()
     {
-        Schema::disableForeignKeyConstraints();
-        BusinessSystem::whereIn('id',[9,10])->delete();
-        Schema::enableForeignKeyConstraints();
+        // Schema::disableForeignKeyConstraints();
+        // BusinessSystem::whereIn('id',[9,10])->delete();
+        // Schema::enableForeignKeyConstraints();
         // placeholder `nameMM` from `name`
-        DB::table('business_systems')->update(['nameMM' => DB::raw('name')]);
+        // DB::table('business_systems')->update(['nameMM' => DB::raw('name')]);
 
         // BusinessSystem::firstOrCreate([
         //     'name' => 'Franchise',

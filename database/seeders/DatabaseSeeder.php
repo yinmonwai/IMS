@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
 
             PermitEndorsementTypeSeeder::class,
             EducationBackgroundSeeder::class,
-            BusinessSector::class,
+            BusinessSectorSeeder::class,
         ]);
     }
 }
