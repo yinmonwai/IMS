@@ -851,7 +851,7 @@ class AdminController extends Controller
         $key =3;
         $startDate = request()->startDate;
         $endDate = request()->endDate;
-        $educationLabour = $this->educationQuary($startDate,$endDate);
+        $educationLabour = $this->educationQuery($startDate,$endDate);
         return view('admin.reports.adminEducationReport',compact('educationLabour','startDate','endDate','key'));
 
     }
@@ -910,7 +910,7 @@ class AdminController extends Controller
 
         if($key == 3){
             $educationLabour = null;
-            $educationLabour = $this->educationQuary($request->start_date,$request->end_date);
+            $educationLabour = $this->educationQuery($request->start_date,$request->end_date);
             // dd($educationLabour);
             return Excel::download(new AdminEducationReport($educationLabour),'admin-education-report.xlsx');
         }
@@ -1000,24 +1000,39 @@ class AdminController extends Controller
         return [...$resign1,...$resign2];
     }
 
-    public function educationQuary($startDate,$endDate){
-        $educationLabour = DB::table('application_detail_labours as adl')
-        ->when($startDate,
-                function($q,$date){
-                    $q->where('ah.ApprovedDate','>=',$date);
-                })
-        ->when($endDate,
-                function($q,$date){
-                    $q->where('ah.ApprovedDate','<=',$date);
-                })
-        ->join('application_heads as ah', 'ah.id', '=', 'adl.applicationHead_id')
-        ->join('education as e', 'e.labourDetail_id', '=', 'adl.id')
-        ->join('education_backgrounds as eb', 'eb.id', '=', 'e.education_background_id')
-        ->join('profiles as p','p.id','=','ah.profile_id')
-        ->select('eb.id','eb.edubackground',DB::raw('COUNT(*) as count'))
-        ->where('ah.status_id', '=', 9)
-        ->groupBy('eb.id','eb.edubackground')
-        ->get();
+    public function educationQuery($startDate,$endDate){
+        // and (h.ApprovedDate IS NULL OR h.ApprovedDate >= ?)
+        // and (h.ApprovedDate IS NULL OR h.ApprovedDate <= ?)
+        $educationLabour = DB::select('select a.edubackground, a.total, b.edu_total
+                from
+                (
+                select b.edubackground, count(b.edubackground) total
+                from application_heads h join application_detail_labours d
+                on h.id = d.applicationHead_id
+                join education e
+                on d.id = e.labourDetail_id
+                join education_backgrounds b
+                on b.id = e.education_background_id
+                where h.status_id = 9
+                group by b.edubackground
+                ) as a
+                left join
+                (
+                select b.edubackground, count(b.edubackground) edu_total
+                from application_heads h join application_detail_labours d
+                on h.id = d.applicationHead_id
+                join education e
+                on d.id = e.labourDetail_id
+                join education_backgrounds b
+                on b.id = e.education_background_id
+                join profiles p
+                on p.id = h.profile_id
+                where h.status_id = 9
+                and p.business_sector_id = 12
+                group by b.edubackground
+                ) as b
+                on a.edubackground = b.edubackground
+            ');
         return $educationLabour;
     }
     public function labourCountQuery($status_id,$columnName,$year,$month){
@@ -1261,11 +1276,9 @@ class AdminController extends Controller
             // dd($year,$month);
             $data = $this->reportOneQuery($year,$month);
             // dd($data['approvedCompanies']);
-            $month_abbr = $this->convertMonthToAbbreviation($month,1);//change to english
-            // dd($m);
             return response()->json([
                 'year' => $year,
-                'month'=> $month_abbr,
+                'month'=> $month,
                 'appliedLabours' => $data['appliedLabours'],
                 'appliedCompanies' => $data['appliedCompanies'],
                 'approvedLabours' => $data['approvedLabours'],
@@ -1278,11 +1291,9 @@ class AdminController extends Controller
             // $year_month = $request->year_month;
             $data = $this->reportTwoQuery($year,$month);
             // dd($mergeNationalityLabours,$wholeCount);
-            $month_abbr = $this->convertMonthToAbbreviation($month,1);//change to english
-
             return response()->json([
                 'year' => $year,
-                'month'=> $month_abbr,
+                'month'=> $month,
                 'approvedNationalityLabours' => $data['mergeNationalityLabours'],
                 'wholeCount' => $data['wholeCount']
             ]);
@@ -1291,50 +1302,15 @@ class AdminController extends Controller
             // $year_month = $request->year_month;
             $data = $this->reportThreeQuery($year,$month);
 
-            $month_abbr = $this->convertMonthToAbbreviation($month,1);//change to english
-
+            // dd($mergeCompanyLabours);
             return response()->json([
                 'year' => $year,
-                'month'=> $month_abbr,
+                'month'=> $month,
                 'approvedCompanyLabours' => $data['mergeCompanyLabours']
             ]);
         }
     }
-    public function convertMonthToAbbreviation($monthNumber,$status) {
 
-        if($status== 1){
-            $months = [
-                '01' => 'Jan',
-                '02' => 'Feb',
-                '03' => 'Mar',
-                '04' => 'Apr',
-                '05' => 'May',
-                '06' => 'Jun',
-                '07' => 'Jul',
-                '08' => 'Aug',
-                '09' => 'Sep',
-                '10' => 'Oct',
-                '11' => 'Nov',
-                '12' => 'Dec'
-            ];
-        }else{
-            $months = [
-                '01' => 'ဇန်နဝါရီ',
-                '02' => 'ဖေဖဝါရီ',
-                '03' => 'မတ်',
-                '04' => 'အေပရယ်',
-                '05' => 'မေ',
-                '06' => 'ဇွန်',
-                '07' => 'ဇူလှိုင်',
-                '08' => 'သြ‌ၐုတ်',
-                '09' => 'စက်တင်ဘာ',
-                '10' => 'အောက်တိုဘာ',
-                '11' => 'နိုဝင်ဘာ',
-                '12' => 'ဒီဇင်ဘာ'
-            ];
-        }    
-        return isset($months[$monthNumber]) ? $months[$monthNumber] : 'Invalid Month';
-    }
 
     public function profiles()
     {

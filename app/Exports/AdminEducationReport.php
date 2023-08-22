@@ -22,9 +22,9 @@ class AdminEducationReport implements FromCollection,WithHeadings,WithStyles
     {
         return[
             'စဉ်',
-            'ပညာအရည်အချင်း',
-            'အရေအတွက်',
-            'အလုပ်အကိုင်'
+            'အကြောင်းအရာ',
+            'အရေအတွက်(ဦးရေ)',
+            'ပညာရေးလုပ်ငန်း(ဦးရေ)'
         ];
     }
     public function collection()
@@ -34,8 +34,8 @@ class AdminEducationReport implements FromCollection,WithHeadings,WithStyles
             $report->push([
                 ++$index,
                 $data->edubackground,
-                $data->count,
-                "-",
+                $data->total,
+                $data->edu_total ? $data->edu_total : '-',
             ]);
         }
         return $report;
