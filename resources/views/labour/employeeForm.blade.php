@@ -677,7 +677,7 @@
                 <x-employee.employee-form-input-fields-layout>
                     <x-employee.employee-form-input-field labelEng="Notary of Degree or Certificate"
                         labelMM="နိုတြီ (ဘွဲ့လက်မှတ် သို့မဟုတ် အစိုးရအသိအမှတ်ပြုသင်တန်းဆင်းလက်မှတ်)" type="file"
-                        accept="pdf/*" id="labour-notry-attach" name="notry_attach" :required="$isEdit ? false : true" />
+                        accept="application/pdf" id="labour-notry-attach" name="notry_attach" :required="$isEdit ? false : true" />
                     <x-employee.employee-form-input-field labelEng="Labour's Photo" labelMM="ဝန်ထမ်းဓာတ်ပုံ"
                         type="file" accept="image/*" id="labour-notry-attach" name="labourPhoto_attach"
                         :required="$isEdit ? false : true" />

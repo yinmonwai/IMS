@@ -32,7 +32,7 @@
             <input class="mt-3 form-control" name="major[]" type="text" value="{{ $major }}" required>
         </div>
         <div class="col-md-6 mt-4">
-            <label class="required" for="certificateNo"><span class="en">Teacher Training Certificate (If it is an education service business)</span><span
+            <label for="certificateNo"><span class="en">Teacher Training Certificate (If it is an education service business)</span><span
                       class="mm">ဆရာအတတ်သင်လက်မှတ် (ပညာရေး၀န်ဆောင်မှုလုပ်ငန်းဖြစ်ပါက)</span></label>
             <input class="mt-3 form-control" name="certificateNo[]" type="text" value="{{ $certificateNo }}">
         </div>
