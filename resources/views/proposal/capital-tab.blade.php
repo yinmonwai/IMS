@@ -3,7 +3,7 @@
 <div id="capital" class="tabcontent">
     <div class="container mb-5">
         <h3 class="text-center">
-            <span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက်</span>
+            <span class="mm">ငွေကြေးဆိုင်ရာအချက်အလက် (လက်ရှိ)</span>
             <span class="en">Capital</span>
         </h3>
         <h5 class="my-4">

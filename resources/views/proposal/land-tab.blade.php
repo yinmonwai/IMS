@@ -2,7 +2,7 @@
 @section('form')
     <div id="land" class="tabcontent">
         <div class="container mb-5">
-            <h3 class="my-4 text-center"><span class="mm">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ(လုပ်ငန်းတည်နေရာ)</span><span
+            <h3 class="my-4 text-center"><span class="mm">ရင်းနှီးမြှုပ်နှံသည့်အရပ်ဒေသ (လက်ရှိလုပ်ငန်းတည်နေရာ)</span><span
                     class="en">Land Data</span></h3>
 
             @unless($profile->status == 2)

@@ -248,7 +248,7 @@
                     </div>
                     <div class="col-3">
                         <fieldset class="form-group">
-                            <label class="required"><span class="mm">ရပ်ကွက်
+                            <label><span class="mm">ရပ်ကွက်
                                 </span><span class="en">Ward</span></label>
                             <input id="landWard" class="form-control" name="landWard">
                         </fieldset>

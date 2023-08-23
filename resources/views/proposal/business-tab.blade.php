@@ -2,7 +2,7 @@
 @section('form')
 <div id="businessData" class="tabcontent">
     <div class="container mb-5">
-        <h3 class="mt-4 text-center"><span class="mm">စီးပွားရေးဆိုင်ရာအချက်အလက်များ</span><span
+        <h3 class="mt-4 text-center"><span class="mm">စီးပွားရေးဆိုင်ရာအချက်အလက်များ (လက်ရှိ)</span><span
                 class="en">Business Data</span></h3>
         <div class="row">
 

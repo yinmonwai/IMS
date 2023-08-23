@@ -2,7 +2,7 @@
 @section('form')
     <div id="production" class="tabcontent">
         <div class="container">
-            <h3 class="text-center"><span class="mm">ထုတ်ကုန်အချက်အလက်</span><span class="en">Production</span></h3>
+            <h3 class="text-center"><span class="mm">ထုတ်ကုန်အချက်အလက် (လက်ရှိ)</span><span class="en">Production</span></h3>
             <div class="row mt-5">
                 <div class="col-md-3">
                     <label class="modallabel col-md-12 mb-1" style="padding:0px;"><span
