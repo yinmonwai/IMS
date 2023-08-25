@@ -17,13 +17,15 @@ class AdminForeignLabourExport implements FromView,WithStyles
     public $month;
     public $report_no;
     public $data;
+    public $headers;
 
-    public function __construct($year,$month,$report_no,$data)
+    public function __construct($year,$month,$report_no,$data,$headers)
     {
         $this->report_no = $report_no;
         $this->year = $year;
         $this->month = $month;
         $this->data = $data;
+        $this->headers = $headers;
     }
 
     public function view(): View
@@ -32,7 +34,8 @@ class AdminForeignLabourExport implements FromView,WithStyles
             'year' => $this->year,
             'month' => $this->month,
             'report_no' => $this->report_no,
-            'data' => $this->data
+            'data' => $this->data,
+            'headers' => $this->headers
         ]);
     }
     public function styles(Worksheet $sheet)

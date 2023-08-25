@@ -16,7 +16,7 @@
                     <a href="/showApplication/9" class="btn" style="background: gray;color:white;">Back</a>
                     <button id="excelReport" class="btn btn-success"><i class="fa fa-solid fa-download"></i>  Export Excel</button>
                     <input type="hidden" value="{{$key}}" id="export_key">
-                    {{-- <div class="d-flex flex-row bd-highlight mb-3">
+                    <div class="d-flex flex-row bd-highlight mb-3">
                         <div class="p-2 bd-highlight mt-2">
                             <label for="">Start Date</label>
                         </div>
@@ -36,7 +36,7 @@
                                 <i class="fa fa-solid fa-search"></i> Search
                             </button>
                         </div>
-                    </div> --}}
+                    </div>
                 </div>
                 <div class="col-4">
                     <div style="display:flex;justify-content:end;" class="mt-4">
@@ -48,10 +48,10 @@
     </div>
     <table class="table w-100 table-bordered text-center" id="adminResignReport">
         <thead>
-            <th>No</th>
-            <th>Content</th>
-            <th>Number of Person</th>
-            <th>Number of Education's Job</th>
+            <th class="text-center">No</th>
+            <th class="text-center">Content</th>
+            <th class="text-center">Number of Person</th>
+            <th class="text-center">Number of Education's Job</th>
         </thead>
         <tbody>
             @foreach ($educationLabour as $edu)

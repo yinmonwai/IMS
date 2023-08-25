@@ -724,7 +724,8 @@ class AdminController extends Controller
         if ($key == 1) {
             $startDate = null;
             $endDate = null;
-            $data = $this->reportZeroQuery($startDate,$endDate);
+            $search = '';
+            $data = $this->reportZeroQuery($startDate,$endDate,$search);
 
             $companies = $data['companies'];
             $proposal_local_labours = $data['proposal_local_labours'];
@@ -794,10 +795,11 @@ class AdminController extends Controller
             ;
             $startDate = '';
             $endDate = '';
+            $resignSearch = '';
 
             $resigns = [...$resign1,...$resign2];
             // dd($resigns);
-            return view('admin.reports.adminResignReport',compact('resigns','startDate','endDate','key'));
+            return view('admin.reports.adminResignReport',compact('resigns','startDate','endDate','key','resignSearch'));
         }
         // Education Report is key 3
         else if($key == 3){
@@ -812,7 +814,7 @@ class AdminController extends Controller
                 on d.id = e.labourDetail_id
                 join education_backgrounds b
                 on b.id = e.education_background_id
-                where h.status_id = 9
+                where h.status_id = 1
                 group by b.edubackground
                 ) as a
                 left join
@@ -826,7 +828,7 @@ class AdminController extends Controller
                 on b.id = e.education_background_id
                 join profiles p
                 on p.id = h.profile_id
-                where h.status_id = 9
+                where h.status_id = 1
                 and p.business_sector_id = 12
                 group by b.edubackground
                 ) as b
@@ -844,8 +846,10 @@ class AdminController extends Controller
         $key = 2;
         $startDate = request()->startDate;
         $endDate = request()->endDate;
-        $resigns = $this->resignQuery($startDate,$endDate);
-        return view('admin.reports.adminResignReport',compact('resigns','startDate','endDate','key'));
+        $resignSearch = request()->resignSearch;
+
+        $resigns = $this->resignQuery($startDate,$endDate,$resignSearch);
+        return view('admin.reports.adminResignReport',compact('resigns','startDate','endDate','key','resignSearch'));
     }
     public function adminEducationSearch(Request $request){
         $key =3;
@@ -858,30 +862,33 @@ class AdminController extends Controller
 
     public function exportReport($key, Request $request){
         if($key == 1){
-            list($year,$month) = explode("-", $request->year_month);
             $report_no = $request->report_no;
+            if($report_no != '0'){
+                list($year,$month) = explode("-", $request->year_month);
+            }
 
             if($report_no == 0){
-                // $companies = null;
 
-                // $startDate = $request->start_date;
-                // $endDate = $request->end_date;
-                $startDate = null;
-                $endDate = null;
+                $startDate = $request->fromDate;
+                $endDate = $request->toDate;
+                $search = $request->search;
+                $year = '';
+                $month = '';
+                $columns = $request->columns;
+                // dd($columns);
 
-                $data = $this->reportZeroQuery($startDate,$endDate);
-                // return Excel::download(new AdminForeignLabourExport($companies), 'admin-foreign-labour.xlsx');
-                return Excel::download(new AdminForeignLabourExport($year,$month,$report_no,$data),'admin-foreign-labour.xlsx');
+                $data = $this->reportZeroQuery($startDate,$endDate,$search);
+                return Excel::download(new AdminForeignLabourExport($year,$month,$report_no,$data,$columns),'admin-foreign-labour.xlsx');
             }
             if($report_no == 1){
                 $data = $this->reportOneQuery($year,$month);
-                // dd($data['approvedCompanies']);
                 $month_abbr = $this->convertMonthToAbbreviation($month,0);
                 return Excel::download(new AdminForeignLabourExport(
                     $year,
                     $month_abbr,
                     $report_no,
-                    $data
+                    $data,
+                    ''
                 ),'general.xlsx');
             }
             if($report_no == 2){
@@ -891,7 +898,9 @@ class AdminController extends Controller
                     $year,
                     $month_abbr,
                     $report_no,
-                    $data),'natinality.xlsx');
+                    $data,
+                    ''
+                ),'natinality.xlsx');
             }
             if($report_no == 3){
                 $data = $this->reportThreeQuery($year,$month);
@@ -900,13 +909,15 @@ class AdminController extends Controller
                     $year,
                     $month_abbr,
                     $report_no,
-                    $data),'companies.xlsx');
+                    $data,
+                    ''
+                ),'companies.xlsx');
             }
         }
         // resign report download
         if($key == 2){
             $resigns = null;
-            $resigns = $this->resignQuery($request->start_date,$request->end_date);
+            $resigns = $this->resignQuery($request->start_date,$request->end_date,$request->resignSearch);
             // dd($resigns);
             return Excel::download(new AdminResignReport($resigns),'admin-resign-report.xlsx');
         }
@@ -929,7 +940,7 @@ class AdminController extends Controller
         return view('admin.attachment.resignAttach', compact('detail'));
     }
     // resign query for excel export and search
-    public function resignQuery($startDate,$endDate){
+    public function resignQuery($startDate,$endDate,$resignSearch){
         $resign1 = DB::table('appointed_labour_openings as alo')->where('ResignStatus','yes')
             ->when($startDate,
                 function($q,$date){
@@ -939,6 +950,9 @@ class AdminController extends Controller
                 function($q,$date){
                     $q->where('SystemResignDate','<=',$date);
                 })
+            ->when($resignSearch,function($q,$s){
+                $q->where('alo.LabourName','like','%'.$s.'%');
+            })
             // ->select('*')
             ->selectRaw('
                 p.CompanyName,
@@ -973,6 +987,9 @@ class AdminController extends Controller
             ->when($endDate,
                 function($q,$date){
                     $q->where('SystemResignDate','<=',$date);
+                })
+            ->when($resignSearch,function($q,$s){
+                    $q->where('adl.LabourName','like','%'.$s.'%');
                 })
             // ->select('*')
             ->selectRaw('
@@ -1016,7 +1033,7 @@ class AdminController extends Controller
                 on d.id = e.labourDetail_id
                 join education_backgrounds b
                 on b.id = e.education_background_id
-                where h.status_id = 9
+                where h.status_id = 1
                 group by b.edubackground
                 ) as a
                 left join
@@ -1030,7 +1047,7 @@ class AdminController extends Controller
                 on b.id = e.education_background_id
                 join profiles p
                 on p.id = h.profile_id
-                where h.status_id = 9
+                where h.status_id = 1
                 and p.business_sector_id = 12
                 group by b.edubackground
                 ) as b
@@ -1049,7 +1066,8 @@ class AdminController extends Controller
             ->whereMonth($columnName,'=', $month)
         ;
     }
-    public function reportZeroQuery($startDate,$endDate){
+    public function reportZeroQuery($startDate,$endDate,$search){
+        // dd(request()->all());
 
         $companies = DB::table('application_detail_labours')
             ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
@@ -1058,6 +1076,10 @@ class AdminController extends Controller
             ->join('permit_lands as pl','pl.profile_id','=','profiles.id')
             ->join('countries', 'countries.id', 'country_id')
             ->join('positions', 'positions.id', 'position_id')
+            ->join('business_sectors as bs','bs.id','=','profiles.business_sector_id')
+            ->join('proposal_lands as proland','proland.profile_id','profiles.id')
+            ->join('business_zones as bz','bz.id','=','proland.businessZone_id')
+            ->join('investment_form_amendments as invFormAm','invFormAm.applicationHead_id','=','application_detail_labours.applicationHead_id')
             ->join('education', 'labourDetail_id', 'application_detail_labours.id')
             ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
             // ->select('*')
@@ -1070,7 +1092,9 @@ class AdminController extends Controller
                 'pl.LandName',
                 'application_heads.ApprovedLetterNo',
                 'application_heads.ApprovedDate',
-
+                'bs.name as sectorName',
+                'bz.name as businessZone',
+                'invFormAm.InvestmentType',
                 'labourname',
                 'countries.CountryName',
                 'gender',
@@ -1089,8 +1113,21 @@ class AdminController extends Controller
                 'application_heads.FirstApplyDate',
                 'profiles.id AS profile_id',
             )
+            ->when($startDate,function($q,$date){
+                $q->where('application_heads.ApprovedDate','>=',$date);
+            })
+            ->when($endDate,function($q,$date){
+                $q->where('application_heads.ApprovedDate','<=',$date);
+            })
+            ->when($search, function($q, $s) {
+                $q->where(function($query) use ($s) {
+                    $query->where('profiles.companyname', 'like', '%' . $s . '%')
+                        ->orWhere('bs.name', 'like', '%' . $s . '%')
+                        ;
+                });
+            })
         ->get();
-            // dd($companies);
+        // dd($companies);
         $proposal_local_labours = [];
         $proposal_foreign_labours = [];
         $actual_local_labours = [];
@@ -1262,10 +1299,14 @@ class AdminController extends Controller
         }
 
         if($report_no == '0'){
-            $startDate = $request->start_date;
-            $endDate = $request->end_date;
 
-            $data = $this->reportZeroQuery($startDate,$endDate);
+            $startDate = $request->fromDate;
+            $endDate = $request->toDate;
+            $search = $request->search;
+
+            // dd($request->all());
+
+            $data = $this->reportZeroQuery($startDate,$endDate,$search);
 
             return response()->json([
                 'companies' => $data['companies'],
@@ -1292,9 +1333,7 @@ class AdminController extends Controller
             ]);
         }
         if($report_no == '2'){
-            // $year_month = $request->year_month;
             $data = $this->reportTwoQuery($year,$month);
-            // dd($mergeNationalityLabours,$wholeCount);
             $month_abbr = $this->convertMonthToAbbreviation($month,1);
             return response()->json([
                 'year' => $year,
@@ -1304,9 +1343,7 @@ class AdminController extends Controller
             ]);
         }
         if($report_no == '3'){
-            // $year_month = $request->year_month;
             $data = $this->reportThreeQuery($year,$month);
-            // dd($mergeCompanyLabours);
             $month_abbr = $this->convertMonthToAbbreviation($month,1);
             return response()->json([
                 'year' => $year,

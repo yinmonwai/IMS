@@ -83,7 +83,7 @@ class AdminResignReport implements FromCollection,WithHeadings,WithStyles
         }
 
         // Apply styling to specific cells in the body
-        $columnsToCenter = ['A','F','H','J','K','L','M'];
+        $columnsToCenter = ['A','C','F','H','I','J','K','L','M'];
         $alignmentStyle = ['alignment' => ['horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER]];
 
         foreach ($columnsToCenter as $column) {

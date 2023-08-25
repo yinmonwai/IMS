@@ -12,24 +12,29 @@
         <form action="{{ route('adminResignSearch') }}" method="post" enctype="multipart/form-data">
             @csrf
             <div class="form-group row">
-                <div class="col-8" class="text-right">
+                <div class="col" class="text-right">
                     <a href="/showApplication/9" class="btn" style="background: gray;color:white;">Back</a>
                     <button id="excelReport" class="btn btn-success"><i class="fa fa-solid fa-download"></i>  Export Excel</button>
                     <input type="hidden" value="{{$key}}" id="export_key">
-                    <div class="d-flex flex-row bd-highlight mb-3">
-                        <div class="p-2 bd-highlight mt-2">
+                    <div class="d-flex flex-row mb-3">
+                        <div class="p-2 mt-2">
                             <label for="">Start Date</label>
                         </div>
-                        <div class="p-2 bd-highlight">
+                        <div class="p-2">
                             <input type="date" class="form-control" id="startDate" name="startDate" @if ($startDate)
                                 value="{{ $startDate }}"
                             @endif/>
                         </div>
-                        <div class="p-2 bd-highlight mt-2"><label for="">End Date</label></div>
-                        <div class="p-2 bd-highlight">
+                        <div class="p-2 mt-2"><label for="">End Date</label></div>
+                        <div class="p-2">
                             <input type="date" class="form-control" id="endDate" name="endDate" @if ($endDate)
                                 value="{{ $endDate }}"
                             @endif />
+                        </div>
+                        <div class="m-2">
+                            <input type="text" class="form-control" id="resignSearch" name="resignSearch" placeholder="Search by Name" style="border-radius: 5px;" @if ($resignSearch)
+                            value="{{ $resignSearch }}"
+                        @endif>
                         </div>
                         <div class="col-md mt-2">
                             <button type="submit" class="btn btn-primary">
@@ -140,11 +145,16 @@
                 e.preventDefault();
                 let start_date = $('#startDate').val();
                 let end_date = $('#endDate').val();
+                let resignSearch = $('#resignSearch').val();
                 let key = $('#export_key').val();
                 $.ajax({
                     method: 'GET',
                     url: '/export_excel/'+ key,
-                    data: {'start_date': start_date, 'end_date': end_date},
+                    data: {
+                        'start_date': start_date,
+                        'end_date': end_date,
+                        'resignSearch':resignSearch
+                    },
                     xhrFields: {
                         responseType: 'blob'
                     },
