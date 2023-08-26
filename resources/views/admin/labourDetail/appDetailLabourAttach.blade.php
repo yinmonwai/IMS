@@ -31,27 +31,9 @@
             <td> <a href="{{ asset( $detail->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
             </td>
         </tr>
-
-        @if ($detail->MICPermitAttach != '')
-            <tr>
-                <td>5</td>
-                <td>MIC Permit</td>
-                <td> <a href="{{ asset( $detail->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
-                </td>
-            </tr>
-        @endif
-        @if ($detail->CompanyResignAttach != '')
-            <tr>
-                <td>6</td>
-                <td>Company Resign Letter</td>
-                <td> <a href="{{ asset( $detail->CompanyResignAttach) }}"
-                        class="btn btn-sm btn-info">View</a>
-                </td>
-            </tr>
-        @endif
         @if ($detail->CompanyAgreementAttach != '')
             <tr>
-                <td>7</td>
+                <td>5</td>
                 <td>Employee Contract</td>
                 <td> <a href="{{ asset( $detail->CompanyAgreementAttach) }}" class="btn btn-sm btn-info">View</a>
                 </td>
@@ -59,7 +41,7 @@
         @endif
         @if ($detail->PledgeAllegianceAttach != '')
             <tr>
-                <td>8</td>
+                <td>6</td>
                 <td>Pledge of Allegiance</td>
                 <td> <a href="{{ asset( $detail->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
                 </td>
@@ -67,47 +49,72 @@
         @endif
         @if ($detail->TaxReturnsAttach != '')
             <tr>
-                <td>9</td>
+                <td>7</td>
                 <td>Tax returns (or) Audit reports (or) Proof of prior income tax payment</td>
                 <td> <a href="{{ asset( $detail->TaxReturnsAttach) }}" class="btn btn-sm btn-info">View</a>
                 </td>
             </tr>
         @endif
-        @if ($detail->LastQuarterlyReportAttach != '')
+        {{-- @if ($detail->LastQuarterlyReportAttach != '')
             <tr>
                 <td>10</td>
                 <td>Last Quarterly Report</td>
                 <td> <a href="{{ asset( $detail->LastQuarterlyReportAttach) }}" class="btn btn-sm btn-info">View</a>
                 </td>
             </tr>
-        @endif
+        @endif --}}
         @if ($detail->cvFormAtt != '')
             <tr>
-                <td>11</td>
+                <td>8</td>
                 <td>CV Form</td>
                 <td> <a href="{{ asset( $detail->cvFormAtt) }}" class="btn btn-sm btn-info">View</a>
                 </td>
             </tr>
         @endif
-        @if ($detail->CompanyExtractAttach != '')
+        {{-- @if ($detail->CompanyExtractAttach != '')
             <tr>
                 <td>12</td>
                 <td>Company Extract Attachment</td>
                 <td> <a href="{{ asset( $detail->CompanyExtractAttach) }}" class="btn btn-sm btn-info">View</a>
                 </td>
             </tr>
-        @endif
-        @if ($detail->receipt != '')
+        @endif --}}
+        {{-- @if ($detail->CurrentAppointedLabourLocal != '')
             <tr>
                 <td>13</td>
+                <td>Current Appointed Labour Local Attachment</td>
+                <td> <a href="{{ asset( $detail->CurrentAppointedLabourLocal) }}" class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+        @endif --}}
+        @if ($detail->receipt != '')
+            <tr>
+                <td>9</td>
                 <td>Receipt</td>
                 <td> <a href="{{ asset( $detail->receipt) }}" class="btn btn-sm btn-info">View</a>
                 </td>
             </tr>
         @endif
+        @if ($detail->MICPermitAttach != '')
+        <tr>
+            <td>10</td>
+            <td>MIC Permit</td>
+            <td> <a href="{{ asset( $detail->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
+            </td>
+        </tr>
+        @endif
+        @if ($detail->CompanyResignAttach != '')
+            <tr>
+                <td>11</td>
+                <td>Company Resign Letter</td>
+                <td> <a href="{{ asset( $detail->CompanyResignAttach) }}"
+                        class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+        @endif
         @if ($detail->other_attachment())
         @php
-            $index = 14;
+            $index = 12;
         @endphp
             @foreach ($detail->other_attachment as $item)
                 <tr>

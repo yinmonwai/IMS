@@ -20,15 +20,11 @@ class EmployeeFormUploadedAttachments extends Component
 
     public string $taxReturnAttachLink;
 
-    public string $lastQuarterlyReportAttachLink;
-
-    public string $companyExtractAttachLink;
-
     public string $cvFormAttachLink;
 
     public string $receiptFormAttachLink;
 
-    public function __construct($passportCopyAttachLink, $degreeCertificateAttachLink, $notryAttachLink, $labourPhotoAttachLink, $companyAgreementAttachLink, $pledgeAllegianceAttachLink, $taxReturnAttachLink, $lastQuarterlyReportAttachLink, $companyExtractAttachLink, $cvFormAttachLink, $receiptFormAttachLink)
+    public function __construct($passportCopyAttachLink, $degreeCertificateAttachLink, $notryAttachLink, $labourPhotoAttachLink, $companyAgreementAttachLink, $pledgeAllegianceAttachLink, $taxReturnAttachLink, $cvFormAttachLink, $receiptFormAttachLink)
     {
         $this->passportCopyAttachLink = $passportCopyAttachLink;
         $this->degreeCertificateAttachLink = $degreeCertificateAttachLink;
@@ -37,8 +33,6 @@ class EmployeeFormUploadedAttachments extends Component
         $this->companyAgreementAttachLink = $companyAgreementAttachLink;
         $this->pledgeAllegianceAttachLink = $pledgeAllegianceAttachLink;
         $this->taxReturnAttachLink = $taxReturnAttachLink;
-        $this->lastQuarterlyReportAttachLink = $lastQuarterlyReportAttachLink;
-        $this->companyExtractAttachLink = $companyExtractAttachLink;
         $this->cvFormAttachLink = $cvFormAttachLink;
         $this->receiptFormAttachLink = $receiptFormAttachLink;
     }

@@ -143,13 +143,23 @@
                     <td style="width: 500px;text-align:right;">စာအမှတ်၊ <span id="ApproveLetterNo"
                             style="padding-right:40px;">{{ $letter_head }}{{en2mm($application_head->ApprovedLetterNo) }}</span></td>
                 </tr>
-
+                <input type="text" hidden id="approveDate_Y"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y') }}" />
+                <input type="text" hidden id="approveDate_M"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('m') }}" />
+                <input type="text" hidden id="approveDate_D"
+                value="{{ \Carbon\Carbon::parse($application_head->ApprovedDate)->format('d') }}" />
                 <tr class=" ">
                     <td style="width: 500px;padding-left:20px;">
                         ဖက်(စ်)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-{{ $micInfo->fax }}</td>
-                    <td style="text-align: right;padding-right:40px;">ရက်စွဲ၊
-                        <span id="ApproveDate">
-                            {{ formatDateMM($application_head->ApprovedDate) }}
+                    <td style="width: 500px;text-align:right;">ရက်စွဲ၊
+                        @php
+                            $year = en2mm(\Carbon\Carbon::parse($application_head->ApprovedDate)->format('Y'));
+                            $month = formatMonth(\Carbon\Carbon::parse($application_head->ApprovedDate)->format('m'));
+                            $day = en2mm(\Carbon\Carbon::parse($application_head->ApprovedDate)->format('d'));
+                        @endphp
+                        <span style="padding-right:44px;">
+                            {{ $application_head->ApprovedDate ? $year.' ခုနှစ်၊ '.$month.' '.$day.'ရက်' : '' }}
                         </span>
                     </td>
                 </tr>

@@ -256,7 +256,7 @@ Route::get('/applyLabour/edit/{id}', [App\Http\Controllers\LabourApplicationCont
 Route::post('/applyLabour/update/{id}', [App\Http\Controllers\LabourApplicationController::class, 'update'])->name('applyLabour.update');
 Route::delete('/delete-other-attachment', [App\Http\Controllers\LabourApplicationController::class, 'other_attach_delete'])->name('applyLabour.otherattachdelete');
 Route::delete('/applyLabour/delete/{id}', [App\Http\Controllers\LabourApplicationController::class, 'delete'])->name('applyLabour.delete');
-Route::get('/applyLabour/storeAllForm/{id}', [App\Http\Controllers\LabourApplicationController::class, 'storeAllForm'])->name('applyLabour.storeAllForm');
+Route::post('/applyLabour/storeAllForm/{id}', [App\Http\Controllers\LabourApplicationController::class, 'storeAllForm'])->name('applyLabour.storeAllForm');
 Route::delete('applyLabour/education/{id}', [App\Http\Controllers\LabourApplicationController::class, 'educationDelete'])->name('education.delete');
 
 Route::get('/applyOpeningLabour', [App\Http\Controllers\LabourApplicationController::class, 'applyOpeningLabour'])->name('applyOpeningLabour');

@@ -83,8 +83,8 @@
     $companyAgreementAttach = $isEdit ? $detail->CompanyAgreementAttach : '';
     $pledgeAllegianceAttach = $isEdit ? $detail->PledgeAllegianceAttach : '';
     $taxReturnAttach = $isEdit ? $detail->TaxReturnsAttach : '';
-    $lastQuarterlyReportAttach = $isEdit ? $detail->LastQuarterlyReportAttach : '';
-    $companyExtractAttach = $isEdit ? $detail->CompanyExtractAttach : '';
+    // $lastQuarterlyReportAttach = $isEdit ? $detail->LastQuarterlyReportAttach : '';
+    // $companyExtractAttach = $isEdit ? $detail->CompanyExtractAttach : '';
     $cvFormAttach = $isEdit ? $detail->cvFormAtt : '';
     $permitAttach = $isEdit ? $detail->MICPermitAttach : '';
     $resignAttach = $isEdit ? $detail->CompanyResignAttach : '';
@@ -613,8 +613,6 @@
                 :companyAgreementAttachLink="$companyAgreementAttach"
                 :pledgeAllegianceAttachLink="$pledgeAllegianceAttach"
                 :taxReturnAttachLink="$taxReturnAttach"
-                :lastQuarterlyReportAttachLink="$lastQuarterlyReportAttach"
-                :companyExtractAttachLink="$companyExtractAttach"
                 :cvFormAttachLink="$cvFormAttach"
                 :receiptFormAttachLink="$detail->receipt"
                 />
@@ -631,8 +629,8 @@
                 <input type="hidden" name="oldCompanyAgreement" value="{{ $companyAgreementAttach }}">
                 <input type="hidden" name="oldPledgeAllegiance" value="{{ $pledgeAllegianceAttach }}">
                 <input type="hidden" name="oldTaxReturns" value="{{ $taxReturnAttach }}">
-                <input type="hidden" name="oldLastQuarterlyReport" value="{{$lastQuarterlyReportAttach}}">
-                <input type="hidden" name="oldCompanyExtract" value="{{$companyExtractAttach}}">
+                {{-- <input type="hidden" name="oldLastQuarterlyReport" value="{{$lastQuarterlyReportAttach}}">
+                <input type="hidden" name="oldCompanyExtract" value="{{$companyExtractAttach}}"> --}}
                 <input type="hidden" name="oldCvForm" value="{{$cvFormAttach}}">
             @endif
             @if ($isOpening && $isEdit)
@@ -704,26 +702,27 @@
                         :required="$isEdit ? false : true" />
                 </x-employee.employee-form-input-fields-layout> --}}
 
-                <x-employee.employee-form-input-fields-layout>
-                    <x-employee.employee-form-input-field
-                        labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment"
-                        labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား"
-                        type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true" />
-                    <x-employee.employee-form-input-field
+                {{-- <x-employee.employee-form-input-fields-layout> --}}
+
+                    {{-- <x-employee.employee-form-input-field
                         labelEng="Last Quarterly Report"
                         labelMM="နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ"
-                        type="file" accept="application/pdf" id="last_quarter" name="LastQuarter" :required="$isEdit ? false : true" />
-                </x-employee.employee-form-input-fields-layout>
+                        type="file" accept="application/pdf" id="last_quarter" name="LastQuarter" :required="$isEdit ? false : true" /> --}}
+                {{-- </x-employee.employee-form-input-fields-layout> --}}
                 <x-employee.employee-form-input-fields-layout>
                     <x-employee.employee-form-input-field
                         labelEng="CV Form"
                         labelMM="ကိုယ်ရေးအချက်အလက်အကျဉ်း"
                         type="file" accept="application/pdf" id="cv_form" name="cv_form" :required="$isEdit ? false : true" />
 
-                    <x-employee.employee-form-input-field
+                    {{-- <x-employee.employee-form-input-field
                         labelEng="Company Extract Attachment"
                         labelMM="ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်"
-                        type="file" accept="application/pdf" id="company_extract" name="CompanyExtract" :required="$isEdit ? false : true" />
+                        type="file" accept="application/pdf" id="company_extract" name="CompanyExtract" :required="$isEdit ? false : true" /> --}}
+                    <x-employee.employee-form-input-field
+                        labelEng="Receipt"
+                        labelMM="ငွေသွင်းချလန်"
+                        type="file" accept="application/pdf" id="receipt" name="receipt" :required="$isEdit ? false : true" />
                     <a class="fw-bold" style="font-size: 14px; color: red;" target="_blank" href="{{ asset(env('CVFORM_PATH')) }}">
                         <span class="en">(Cv-form Format Example)</span>
                         <span class="mm">(ကိုယ်‌‌ရေးအချက်အလက်အကျဥ်း နမူနာ)</span>
@@ -731,10 +730,10 @@
                 </x-employee.employee-form-input-fields-layout>
 
                 <x-employee.employee-form-input-fields-layout>
-                        <x-employee.employee-form-input-field
-                        labelEng="Receipt"
-                        labelMM="ငွေသွင်းချလန်"
-                        type="file" accept="application/pdf" id="receipt" name="receipt" :required="$isEdit ? false : true" />
+                    <x-employee.employee-form-input-field
+                    labelEng="Tax returns (or) Audit reports (or) Proof of prior income tax payment"
+                    labelMM="အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား"
+                    type="file" accept="application/pdf" id="tax_returns" name="TaxReturns" :required="$isEdit ? false : true" />
                 </x-employee.employee-form-input-fields-layout>
             @endif
             @if ($isOpening)

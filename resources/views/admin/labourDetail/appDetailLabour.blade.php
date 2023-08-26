@@ -347,6 +347,26 @@
                                 ဆန့်ကျင်ဘက်သတင်းစောင့်ကြည့်လေ့လာရေး အဖွဲ့မှ စီစစ်ပြီးဖြစ်ပါကြောင်းနှင့်
                                 ပြည်ထောင်စုဝန်ကြီးရုံးသို့ စိစစ်တင်ပြခဲ့ရာ ဆက်လက်ဆောင်ရွက်ရန် မှတ်ချက်ပြုထားပါသည်။</p>
                         </div>
+                        <div class="w-full">
+                            <h6 style="font-weight: bold;">ဖိုင်တွဲများ</h6>
+                        </div>
+                        <div class="mt-4 row">
+                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                                <p><span class="">Last Quarterly Report</span><span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></p>
+                                <a href="{{ asset( $labourDetail?->LastQuarterlyReportAttach) }}"
+                                    class="btn btn-outline-green">View</a>
+                            </div>
+                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                                <p><span class="">Company Extract Attachment</span><span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></p>
+                                <a href="{{ asset( $labourDetail?->CompanyExtractAttach) }}"
+                                    class="btn btn-outline-green">View</a>
+                            </div>
+                            <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
+                                <p><span class="">Current Appointed Labour Local Attachment</span><span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span></p>
+                                <a href="{{ asset( $labourDetail?->CurrentAppointedLabourLocal) }}"
+                                    class="btn btn-outline-green">View</a>
+                            </div>
+                        </div>
                         @foreach ($custom_remarks as $custom_remark)
                         <div class="d-flex">
                             <div class="me-2 d-inline mb-auto">

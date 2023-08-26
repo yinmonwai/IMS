@@ -171,7 +171,7 @@
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form action="{{ route('applyLabour.storeAllForm', $application_type) }}">
+                <form action="{{ route('applyLabour.storeAllForm', $application_type) }}" enctype="multipart/form-data" method="POST">
                     @csrf
                     <div class="modal-body">
                         {{-- <div class="mt-2 mb-4">
@@ -203,7 +203,7 @@
                         <div class="form-check  mt-3">
                             <input class="form-check-input" type="checkbox" value="" id="politics" required>
                             <label class="form-check-label" for="politics">
-                                <span class="mm">ပါတီနိုင်ငံရေးကင်းရှင်းပါသည်။</span>
+                                <span class="mm">နိုင်ငံရေးကင်းရှင်းပါသည်။</span>
                                 <span class="en">Free from party politics.</span>
 
                             </label>
@@ -229,6 +229,45 @@
                                 <span class="en">An employment contract has been signed.</span>
                             </label>
                         </div>
+                        <hr>
+                        <div class="mt-2">
+                            <h5 style="font-weight: bold;">
+                                <span class="mm">ဖိုင်တွဲများ</span>
+                                <span class="en">Attachments</span>
+                            </h5>
+                        </div>
+                        <div class="mt-3">
+                            <label class="required" for="last_quarter">
+                                <span class="en">Last Quarterly Report </span>
+                                <span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ </span>
+                            </label>
+                            <input class="mt-2 form-control" accept="application/pdf" id="last_quarter" name="LastQuarter" type="file"
+                                required />
+                        </div>
+                        <div class="mt-3">
+                            <label class="required" for="company_letter">
+                                <span class="en">Company Extract Attachment </span>
+                                <span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ် </span>
+                            </label>
+                            <input class="mt-2 form-control" accept="application/pdf" id="company_extract" name="CompanyExtract" type="file"
+                                required />
+                        </div>
+                        <div class="mt-3">
+                            <label class="required" for="local_labour">
+                                <span class="en">Current Appointed Labours List (Local) </span>
+                                <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း </span>
+                            </label>
+                            <input class="mt-2 form-control" accept="application/pdf" id="local_labour" name="LocalLabour" type="file"
+                                required />
+                        </div>
+                        {{-- <div class="mt-3">
+                            <label class="required" for="company-letter">
+                                <span class="en">Current Appointed Labours List (Local) </span>
+                                <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း </span>
+                            </label>
+                            <input class="mt-2 form-control" id="company-letter" name="companyLetter" type="file"
+                                required />
+                        </div> --}}
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>

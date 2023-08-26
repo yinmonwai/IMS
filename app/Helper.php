@@ -5,6 +5,7 @@ use App\Models\Profile;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use PhpParser\Node\Expr\FuncCall;
 
 if (! function_exists('en2mm')) {
     function en2mm($content)
@@ -107,5 +108,13 @@ if (! function_exists('getcsv')) {
         }
 
         return $arr;
+    }
+}
+
+if(! function_exists('formatMonth')) {
+    function formatMonth($date) {
+        $months = ['01','02','03','04','05','06','07','08','09','10','11','12'];
+        $f_months = ["ဇန်နဝါရီလ","ဖေဖော်ဝါရီလ","မတ်လ","ဧပြီလ","မေလ","ဇွန်လ","ဇူလိုင်လ","ဩဂုတ်လ","စက်တင်ဘာလ","အောက်တိုဘာလ","နိုဝင်ဘာလ","ဒီဇင်ဘာလ"];
+        return str_replace($months, $f_months, (string) $date);
     }
 }

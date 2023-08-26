@@ -118,9 +118,21 @@
                 </td>
             </tr>
         @endif
+         @if ($detail->CurrentAppointedLabourLocal != '')
+            <tr>
+                <td>14</td>
+                <td>
+                    <span class="en">Current Appointed Labours List(Local)</span>
+                    <span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span>
+                </td>
+                <td> <a href="{{ asset($detail->CurrentAppointedLabourLocal) }}"
+                        class="btn btn-sm btn-info">View</a>
+                </td>
+            </tr>
+        @endif
         @if ($detail->other_attachment)
             @php
-                $index = 14
+                $index = 15
             @endphp
             @foreach ($detail->other_attachment as $other)
                 <tr>

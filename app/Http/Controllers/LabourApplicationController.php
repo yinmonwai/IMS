@@ -162,17 +162,6 @@ class LabourApplicationController extends Controller
         $file7->move($upload_path7, $name7);
         $TaxReturns = '/tax_returns_attach/'.$name7;
 
-        $file8 = $request->file('LastQuarter');
-        $upload_path8 = public_path().'/last_quarter_attach/';
-        $name8 = Str::random(40).'LastQuarterlyReportAttach'.time().'.'.$file8->getClientOriginalExtension();
-        $file8->move($upload_path8, $name8);
-        $LastQuarterlyReport = '/last_quarter_attach/'.$name8;
-
-        $file9 = $request->file('CompanyExtract');
-        $upload_path9 = public_path().'/company_extract_attach/';
-        $name9 = Str::random(40).'CompanyExtractAttach'.time().'.'.$file9->getClientOriginalExtension();
-        $file9->move($upload_path9, $name9);
-        $CompanyExtract = '/company_extract_attach/'.$name9;
         // $file9 = $request->file('list_employment');
         // $upload_path9 = public_path().'/tax_returns_attach/';
         // $name9 = Str::random(40).'listEmploymentAtt'.time().'.'.$file9->getClientOriginalExtension();
@@ -204,8 +193,6 @@ class LabourApplicationController extends Controller
         $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3).' MB';
         $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
         $TaxReturnsFileSize = number_format(File::size(public_path($TaxReturns)) / 1048576, 3).' MB';
-        $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
-        $CompanyExtractFileSize = number_format(File::size(public_path($CompanyExtract)) / 1048576, 3). 'MB';
         $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
         $receiptFileSize = number_format(File::size(public_path($receipt)) / 1048576, 3). ' MB';
         // $ListEmploymentFileSize = number_format(File::size(public_path($ListEmployment)) / 1048576, 3).' MB';
@@ -304,10 +291,6 @@ class LabourApplicationController extends Controller
             'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
             'TaxReturnsAttach' => $TaxReturns,
             'TaxReturnsFileSize' => $TaxReturnsFileSize,
-            'LastQuarterlyReportAttach' => $LastQuarterlyReport,
-            'LastQuarterlyReportFileSize' => $LastQuarterlyReportFileSize,
-            'CompanyExtractAttach' => $CompanyExtract,
-            'CompanyExtractFileSize' => $CompanyExtractFileSize,
             // 'listEmploymentAtt' => $ListEmployment,
             // 'listEmployFilesize' => $ListEmploymentFileSize,
             // 'appointedListAtt' => $appointedList,
@@ -649,32 +632,6 @@ class LabourApplicationController extends Controller
             $TaxReturns = $request->oldTaxReturns;
         }
 
-        if ($request->hasfile('LastQuarter')) {
-            $filePath8 = public_path().$labourDetailDraft->LastQuarterlyReportAttach;
-            File::delete($filePath8);
-
-            $file8 = $request->file('LastQuarter');
-            $upload_path8 = public_path().'/last_quarter_attach/';
-            $name8 = Str::random(40).'LastQuarterlyReportAttach'.time().'.'.$file8->getClientOriginalExtension();
-            $file8->move($upload_path8, $name8);
-            $LastQuarterlyReport = '/last_quarter_attach/'.$name8;
-        } else {
-            $LastQuarterlyReport = $request->oldLastQuarterlyReport;
-        }
-
-        if ($request->hasfile('CompanyExtract')) {
-            $filePath9 = public_path().$labourDetailDraft->CompanyExtractAttach;
-            File::delete($filePath9);
-
-            $file9 = $request->file('CompanyExtract');
-            $upload_path9 = public_path().'/company_extract_attach/';
-            $name9 = Str::random(40).'CompanyExtractAttach'.time().'.'.$file9->getClientOriginalExtension();
-            $file9->move($upload_path9, $name9);
-            $CompanyExtract = '/company_extract_attach/'.$name9;
-        } else {
-            $CompanyExtract = $request->oldCompanyExtract;
-        }
-
         if ($request->hasfile('cv_form')) {
             $filePath10 = public_path().$labourDetailDraft->cvFormAtt;
             File::delete($filePath10);
@@ -708,8 +665,6 @@ class LabourApplicationController extends Controller
         $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3).' MB';
         $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
         $TaxReturnsFileSize = number_format(File::size(public_path($TaxReturns)) / 1048576, 3).' MB';
-        $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
-        $CompanyExtractFileSize = number_format(File::size(public_path($CompanyExtract)) / 1048576, 3).' MB';
         $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
         $receipt_fileSize = number_format(File::size(public_path($receipt)) / 1048576, 3).' MB';
 
@@ -732,10 +687,6 @@ class LabourApplicationController extends Controller
             'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
             'TaxReturnsAttach' => $TaxReturns,
             'TaxReturnsFileSize' => $TaxReturnsFileSize,
-            'LastQuarterlyReportAttach' => $LastQuarterlyReport,
-            'LastQuarterlyReportFileSize' => $LastQuarterlyReportFileSize,
-            'CompanyExtractAttach' => $CompanyExtract,
-            'CompanyExtractFileSize' => $CompanyExtractFileSize,
             'cvFormAtt' => $cvForm,
             'cvFormFilesize' => $cvFormFileSize,
             'receipt' => $receipt,
@@ -787,12 +738,6 @@ class LabourApplicationController extends Controller
 
         $taxReturns = public_path().$labourDetailDraft->TaxReturnsAttach;
         File::delete($taxReturns);
-
-        $lastQuarter = public_path().$labourDetailDraft->LastQuarterlyReportAttach;
-        File::delete($lastQuarter);
-
-        $companyExtract = public_path().$labourDetailDraft->CompanyExtractAttach;
-        File::delete($companyExtract);
 
         $cvForm = public_path().$labourDetailDraft->cvFormAtt;
         File::delete($cvForm);
@@ -881,9 +826,42 @@ class LabourApplicationController extends Controller
             'FirstApplyDate' => now(),
             'FinalApplyDate' => now(),
         ]);
+            $att1 = null;
+            $LastQuarterFileSize=null;
+            if ($request->file('LastQuarter')) {
+                $LastQuarter = $request->file('LastQuarter');
+                $upload_path1 = public_path().'/last_quarter_attach/';
+                $name1 = Str::random(40).'LastQuarter'.time().'.'.$LastQuarter->getClientOriginalExtension();
+                $LastQuarter->move($upload_path1, $name1);
+                $att1 = '/last_quarter_attach/'.$name1;
+                $LastQuarterFileSize = number_format(File::size(public_path($att1)) / 1048576, 1).' MB';
+            }
+
+            $att2 = null;
+            $CompanyExtractFileSize=null;
+            if ($request->file('CompanyExtract')) {
+                $CompanyExtract = $request->file('CompanyExtract');
+                $upload_path2 = public_path().'/company_extract_attach/';
+                $name2 = Str::random(40).'CompanyExtract'.time().'.'.$CompanyExtract->getClientOriginalExtension();
+                $CompanyExtract->move($upload_path2, $name2);
+                $att2 = '/company_extract_attach/'.$name2;
+                $CompanyExtractFileSize = number_format(File::size(public_path($att2)) / 1048576, 2).' MB';
+            }
+
+            $att3 = null;
+            $LocalLabourFileSize=null;
+            if ($request->file('LocalLabour')) {
+                $LocalLabourAttach = $request->file('LocalLabour');
+                $upload_path3 = public_path().'/current_local_labour_appointed_attach/';
+                $name3 = Str::random(40).'LocalLabour'.time().'.'.$LocalLabourAttach->getClientOriginalExtension();
+                $LocalLabourAttach->move($upload_path3, $name3);
+                $att3 = '/current_local_labour_appointed_attach/'.$name3;
+                $LocalLabourFileSize = number_format(File::size(public_path($att3)) / 1048576, 3).' MB';
+            }
 
         foreach ($labourDetailDraft as $detail) {
             // dd($request->final);
+
             $app_detail = ApplicationDetailLabour::create([
                 'applicationHead_id' => $application_head->id,
                 'status_id' => 1,
@@ -936,10 +914,10 @@ class LabourApplicationController extends Controller
                 'PledgeAllegianceFileSize' => $detail->PledgeAllegianceFileSize,
                 'TaxReturnsAttach' => $detail->TaxReturnsAttach,
                 'TaxReturnsFileSize' => $detail->TaxReturnsFileSize,
-                'LastQuarterlyReportAttach' => $detail->LastQuarterlyReportAttach,
-                'LastQuarterlyReportFileSize' => $detail->LastQuarterlyReportFileSize,
-                'CompanyExtractAttach' => $detail->CompanyExtractAttach,
-                'CompanyExtractFileSize' => $detail->CompanyExtractFileSize,
+                'LastQuarterlyReportAttach' => $att1,
+                'LastQuarterlyReportFileSize' => $LastQuarterFileSize,
+                'CompanyExtractAttach' => $att2,
+                'CompanyExtractFileSize' => $CompanyExtractFileSize,
                 'cvFormAtt' => $detail->cvFormAtt,
                 'cvFormFilesize' => $detail->cvFormFilesize,
                 'position_detail' => $detail->position_detail,
@@ -950,7 +928,9 @@ class LabourApplicationController extends Controller
                 'stay_duration' => $detail->stay_duration,
                 'entry' => $detail->entry,
                 'receipt' => $detail->receipt,
-                'receiptFileSize' => $detail->receiptFileSize
+                'receiptFileSize' => $detail->receiptFileSize,
+                'CurrentAppointedLabourLocal' => $att3,
+                'CurrentAppointedLabourLocalFileSize' => $LocalLabourFileSize,
             ]);
 
             $educations = EducationDraft::where('labourDetailDraft_id', $detail->id)->get();

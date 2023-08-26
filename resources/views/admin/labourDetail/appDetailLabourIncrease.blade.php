@@ -214,98 +214,121 @@
                 <p class="mt-4" style="font-weight: bold;">စိစစ်တင်ပြချက်</p>
 
                 <div class="row mt-3">
-                    <table class="table table-bordered table-responsive text-center" id="TableHeader">
-                        <thead>
-                            <tr>
-                                <th>စဉ်</th>
-                                <th>ဝန်ထမ်း</th>
-                                <th>မူလအဆိုပြု</th>
-                                <th>တိုးမြှင့်ခွင့်ပြုပြီး</th>
-                                <th>ယခုတိုးမြှင့်</th>
-                                <th>စုစုပေါင်း</th>
-                                <th>ခန့်ထားပြီး</th>
-                                <th>ခန့်ရန်ကျန်</th>
-                                <th>ခန့်ထားမှုအချိုး</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>၁</td>
-                                <td>ပြည်ပ</td>
-                                <td>{{ $proposalForeign ? en2mm($proposalForeign).' ဦး' : '-' }}</td>
-                                <td>{{ $totalForeignInc ? en2mm($totalForeignInc).' ဦး' : '-' }}</td>
-                                <td>{{ $foreignIncreaseNow ? en2mm($foreignIncreaseNow).' ဦး' : '-' }}</td>
-                                <td>{{ $totalForeign ? en2mm($totalForeign).' ဦး' : '-' }}</td>
-                                <td> <a href="" id="foreignAppointed" data-bs-toggle="modal"
-                                        data-bs-target="#modal-appointed">{{ $finishLabour ? en2mm($finishLabour).' ဦး' : '-' }}</a></td>
-                                <td>{{ $totalForeign || $finishLabour ? en2mm($totalForeign - $finishLabour).' ဦး' : '-' }}</td>
-                                <td>
-                                    @php
-                                        $total = $finishLabour + $permitList;
-                                        $foreignRatio = round(($finishLabour / $total) * 100)
-                                    @endphp
-                                        {{$foreignRatio ? en2mm($foreignRatio).' %' : '-'}}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>၂</td>
-                                <td>ပြည်တွင်း</td>
-                                <td>{{ $proposalLocal ? en2mm($proposalLocal).' ဦး' : '-' }}</td>
-                                <td>{{ $totalLocalInc ? en2mm($totalLocalInc).' ဦး' : '-' }}</td>
-                                <td>{{ $localIncreaseNow ? en2mm($localIncreaseNow).' ဦး' : '-' }}</td>
-                                <td>{{ $totalLocal ? en2mm($totalLocal).' ဦး' : '-' }}</td>
-                                <td><a href="" id="localAppointed" data-bs-toggle="modal"
-                                        data-bs-target="#local-modal-appointed">{{ $permitList ? en2mm($permitList).' ဦး' : '-' }}</a></td>
-                                <td>{{ $totalLocal || $permitList ? en2mm($totalLocal - $permitList).' ဦး' : '-' }}</td>
-                                <td>
-                                    @php
-                                        $total = $finishLabour + $permitList;
-                                        $localRatio = round(($permitList / $total) * 100)
-                                    @endphp
-                                    {{$localRatio ? en2mm($localRatio).' %' : '-'}}
-                                </td>
-                            </tr>
+                    <div class="d-flex mt-4" style="width: 95%; margin-left: auto;">
+                        <p class="me-2">(က)</p>
+                        <div class="w-100">
+                            <p>အဆိုပြုချက် နှင့် ခန့်ထားပြီး ပြည်တွင်း ပြည်ပ ဝန်ထမ်း စာရင်းမှာအောက်ပါအတိုင်းဖြစ်ပါသည် - </p>
+                            <div>
+                                <table class="table table-bordered table-responsive text-center" id="TableHeader">
+                                    <thead>
+                                        <tr>
+                                            <th>စဉ်</th>
+                                            <th>ဝန်ထမ်း</th>
+                                            <th>မူလအဆိုပြု</th>
+                                            <th>တိုးမြှင့်ခွင့်ပြုပြီး</th>
+                                            <th>ယခုတိုးမြှင့်</th>
+                                            <th>စုစုပေါင်း</th>
+                                            <th>ခန့်ထားပြီး</th>
+                                            <th>ခန့်ရန်ကျန်</th>
+                                            <th>ခန့်ထားမှုအချိုး</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>၁</td>
+                                            <td>ပြည်ပ</td>
+                                            <td>{{ $proposalForeign ? en2mm($proposalForeign).' ဦး' : '-' }}</td>
+                                            <td>{{ $totalForeignInc ? en2mm($totalForeignInc).' ဦး' : '-' }}</td>
+                                            <td>{{ $foreignIncreaseNow ? en2mm($foreignIncreaseNow).' ဦး' : '-' }}</td>
+                                            <td>{{ $totalForeign ? en2mm($totalForeign).' ဦး' : '-' }}</td>
+                                            <td> <a href="" id="foreignAppointed" data-bs-toggle="modal"
+                                                    data-bs-target="#modal-appointed">{{ $finishLabour ? en2mm($finishLabour).' ဦး' : '-' }}</a></td>
+                                            <td>{{ $totalForeign || $finishLabour ? en2mm($totalForeign - $finishLabour).' ဦး' : '-' }}</td>
+                                            <td>
+                                                @php
+                                                    $total = $finishLabour + $permitList;
+                                                    $foreignRatio = round(($finishLabour / $total) * 100)
+                                                @endphp
+                                                    {{$foreignRatio ? en2mm($foreignRatio).' %' : '-'}}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>၂</td>
+                                            <td>ပြည်တွင်း</td>
+                                            <td>{{ $proposalLocal ? en2mm($proposalLocal).' ဦး' : '-' }}</td>
+                                            <td>{{ $totalLocalInc ? en2mm($totalLocalInc).' ဦး' : '-' }}</td>
+                                            <td>{{ $localIncreaseNow ? en2mm($localIncreaseNow).' ဦး' : '-' }}</td>
+                                            <td>{{ $totalLocal ? en2mm($totalLocal).' ဦး' : '-' }}</td>
+                                            <td><a href="" id="localAppointed" data-bs-toggle="modal"
+                                                    data-bs-target="#local-modal-appointed">{{ $permitList ? en2mm($permitList).' ဦး' : '-' }}</a></td>
+                                            <td>{{ $totalLocal || $permitList ? en2mm($totalLocal - $permitList).' ဦး' : '-' }}</td>
+                                            <td>
+                                                @php
+                                                    $total = $finishLabour + $permitList;
+                                                    $localRatio = round(($permitList / $total) * 100)
+                                                @endphp
+                                                {{$localRatio ? en2mm($localRatio).' %' : '-'}}
+                                            </td>
+                                        </tr>
 
-                        </tbody>
-                    </table>
-                    <x-appointed-labour-list-modal :appointedLabourOpening="$appointedLabourOpening" :applicationHead="$applicationHead" />
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <x-appointed-labour-list-modal :appointedLabourOpening="$appointedLabourOpening" :applicationHead="$applicationHead" />
 
-                    <x-local-appointed-labour-list-modal :proposalLocalAppointed="$proposalLocalAppointed" />
-                </div>
-                <br>
-                <div class="row">
-                    <div class="col-md-12">
-                        <label>တိုးမြှင့်သည့်လူဦးရေအသေးစိတ်</label>
+                        <x-local-appointed-labour-list-modal :proposalLocalAppointed="$proposalLocalAppointed" />
                     </div>
                 </div>
-                <h5></h5>
+                    {{-- <div class="row">
+                        <div class="col-md-12">
+                            <label>တိုးမြှင့်သည့်လူဦးရေအသေးစိတ်</label>
+                        </div>
+                    </div>
+                <h5></h5> --}}
                 <div class="row mt-3">
-                    <table class="table table-bordered table-responsive" id="TableHeader">
-                        <thead>
-                            <tr>
-                            <tr>
-                                <th class="mm">စဉ်</th>
-                                <th class="mm">ရာထူး</th>
-                                <th class="mm">ပြည်တွင်း / ပြည်ပ</th>
-                                <th class="mm">စုစုပေါင်း</th>
-                            </tr>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php
-                                $i = 1;
-                            @endphp
-                            @foreach ($application_head->app_detail_labour_increases as $result)
-                                <tr>
-                                    <td>{{ $i++ }}</td>
-                                    <td>{{ $result->position->PositionName }}</td>
-                                    <td>{{ $result->labourtype->name }}</td>
-                                    <td>{{ $result->quantity }}</td>
-                                </tr>
-                            @endforeach
+                    <div class="d-flex mt-2" style="width: 95%; margin-left: auto;">
+                        <p class="me-2">(ခ)</p>
+                        <div class="w-100">
+                            <p>တိုးမြှင့်သည့်လူဦးရေအသေးစိတ် </p>
+                            <div>
+                                <table class="table table-bordered table-responsive" id="TableHeader">
+                                    <thead>
+                                        <tr>
+                                        <tr>
+                                            <th class="mm">စဉ်</th>
+                                            <th class="mm">ရာထူး</th>
+                                            <th class="mm">ပြည်တွင်း / ပြည်ပ</th>
+                                            <th class="mm">စုစုပေါင်း</th>
+                                        </tr>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php
+                                            $i = 1;
+                                        @endphp
+                                        @foreach ($application_head->app_detail_labour_increases as $result)
+                                            <tr>
+                                                <td>{{ $i++ }}</td>
+                                                <td>{{ $result->position->PositionName }}</td>
+                                                <td>{{ $result->labourtype->name }}</td>
+                                                <td>{{ $result->quantity }}</td>
+                                            </tr>
+                                        @endforeach
 
-                        </tbody>
-                    </table>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="d-flex mt-2" style="width: 95%; margin-left: auto;">
+                        <span class="me-2">(ဂ)</span>
+                        <p class="me-2 d-inline">တင်ပြလာသော ဝန်ထမ်းအရေအတွက်တိုးမြှင့်ခွင့်ကို
+                            ဆန့်ကျင်ဘက်သတင်းစောင့်ကြည့်လေ့လာရေး အဖွဲ့မှ စီစစ်ပြီးဖြစ်ပါကြောင်းနှင့်
+                            ပြည်ထောင်စုဝန်ကြီးရုံးသို့ စိစစ်တင်ပြခဲ့ရာ ဆက်လက်ဆောင်ရွက်ရန် မှတ်ချက်ပြုထားပါသည်။</p>
+                    </div>
                 </div>
                 <div class="mt-4" style="width: full; margin-left: auto;">
                     @foreach ($custom_remarks as $custom_remark)
