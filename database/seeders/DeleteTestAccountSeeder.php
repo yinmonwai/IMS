@@ -20,6 +20,7 @@ use App\Models\AppointedLabourOpening;
 use App\Models\ApprovedProposalMachine;
 use App\Models\ApprovedProposalRaw;
 use App\Models\AskQuestion;
+use App\Models\Attachment;
 use App\Models\BuildingInformation;
 use App\Models\BusinessSystem;
 use App\Models\ChangeBusinessSystemHistory;
@@ -266,6 +267,13 @@ class DeleteTestAccountSeeder extends Seeder
 
         foreach ($mic_approveletter as $att) {
             del_att(public_path().$att->LetterAttach);
+            $att->delete();
+        }
+
+        $attachments = Attachment::whereIn('applicationHead_id', $apphead_ids)->get();
+
+        foreach ($attachments as $att) {
+            del_att(public_path().$att->path);
             $att->delete();
         }
 
