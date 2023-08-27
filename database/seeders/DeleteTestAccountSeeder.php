@@ -110,8 +110,7 @@ class DeleteTestAccountSeeder extends Seeder
             del_att(public_path().$attach->FilePath);
             $attach->delete();
         }
-        // $quarterly_report_ids = QuarterlyPeriodReport::whereIn('profile_id', $profile_ids)->pluck('id');
-        // QuarterlyPeriodCapitalInCash::whereIn('quarterly_report_id', $quarterly_report_ids)->delete();
+
         $profileId_models = [
             AffiliateInvestCompany::class,
             BusinessSystem::class,
