@@ -60,6 +60,7 @@ use App\Models\Profile;
 use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttatchment;
 use App\Models\ProfileRemark;
+use App\Models\ProfileRemarkHistory;
 use App\Models\ProfitTransfer;
 use App\Models\ProposalCapital;
 use App\Models\ProposalEmployee;
@@ -138,6 +139,7 @@ class DeleteTestAccountSeeder extends Seeder
             QuarterlyReportLocalEmployee::class,
             QuarterlyPeriodReport::class,
             QuarterlyReportProduct::class,
+            ProfileRemarkHistory::class,
         ];
 
         foreach ($profileId_models as $profilemodel) {
