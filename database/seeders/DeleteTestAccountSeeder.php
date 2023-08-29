@@ -96,6 +96,7 @@ use App\Models\SelectedChecklist;
 use App\Models\SendBack;
 use App\Models\SendBackHistory;
 use App\Models\Shareholder;
+use App\Models\ShareTransferHistory;
 use App\Models\SpecificProduct;
 use App\Models\TotalAnnualEquity;
 use App\Models\User;
@@ -333,6 +334,7 @@ class DeleteTestAccountSeeder extends Seeder
             ApplicationDetailInitialRaw::class,
             Invoice::class,
             NotesheetHistory::class,
+            ShareTransferHistory::class,
         ];
 
         foreach ($appheadId_models as $appheadmodel) {
