@@ -5,7 +5,11 @@ namespace Database\Seeders;
 use App\Models\ActualProduct;
 use App\Models\ActualService;
 use App\Models\AffiliateInvestCompany;
+use App\Models\AgricultureOilAndGasProduction;
 use App\Models\AmendAttachment;
+use App\Models\AmendBalanceAmt;
+use App\Models\AnnualReport;
+use App\Models\AnnualReportLoanInfo;
 use App\Models\AppDetailChangeBusinessSystem;
 use App\Models\AppDetailCommercialDate;
 use App\Models\AppDetailReinvestmentAmount;
@@ -24,14 +28,21 @@ use App\Models\Attachment;
 use App\Models\BuildingInformation;
 use App\Models\BusinessSystem;
 use App\Models\ChangeBusinessSystemHistory;
+use App\Models\ChangeLocationofInvAmendHistory;
 use App\Models\ConstructionPeriodInformation;
+use App\Models\ConstructionReceipt;
+use App\Models\CostofOperation;
 use App\Models\CustomRemark;
 use App\Models\DetailLabourIncreaseDraft;
 use App\Models\DirectorProfile;
 use App\Models\Education;
 use App\Models\EducationDraft;
+use App\Models\ElectricityProduction;
 use App\Models\ExportCountry;
+use App\Models\FinancialPosition;
+use App\Models\FiscalYearAnnualEquity;
 use App\Models\ForeignCapitalBroughtInfo;
+use App\Models\HotelTourismReceipt;
 use App\Models\InvestmentCapitalChange;
 use App\Models\InvestmentCapitalChangeHistory;
 use App\Models\InvestmentFormAmendment;
@@ -48,6 +59,7 @@ use App\Models\LabourIncreaseOpening;
 use App\Models\LabourIncreaseReason;
 use App\Models\LabourOtherAttachmentDraft;
 use App\Models\LoanInformation;
+use App\Models\Manpower;
 use App\Models\MicApproveLetter;
 use App\Models\NotesheetHistory;
 use App\Models\OtherInvestmentPlanChange;
@@ -56,12 +68,14 @@ use App\Models\OtherProposalCapital;
 use App\Models\ParentCompanyAmendment;
 use App\Models\ParentCompanyAmendmentHistory;
 use App\Models\PermitLand;
+use App\Models\PermitLandOld;
 use App\Models\Profile;
 use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttatchment;
 use App\Models\ProfileRemark;
 use App\Models\ProfileRemarkHistory;
 use App\Models\ProfitTransfer;
+use App\Models\ProposalAnnualEquity;
 use App\Models\ProposalCapital;
 use App\Models\ProposalEmployee;
 use App\Models\ProposalEmploymentPlan;
@@ -83,6 +97,7 @@ use App\Models\SendBack;
 use App\Models\SendBackHistory;
 use App\Models\Shareholder;
 use App\Models\SpecificProduct;
+use App\Models\TotalAnnualEquity;
 use App\Models\User;
 use App\Models\YearlyProduct;
 use Illuminate\Database\Seeder;
@@ -97,7 +112,7 @@ class DeleteTestAccountSeeder extends Seeder
      */
     public function run()
     {
-        $user_ids = User::whereIn('id', [1,2,3])->pluck('id');
+        $user_ids = User::whereIn('id', [1])->pluck('id');
         $profile_ids = Profile::whereIn('user_id', $user_ids)->pluck('id');
 
         function del_att($attachmentPath) {
@@ -178,6 +193,21 @@ class DeleteTestAccountSeeder extends Seeder
             ActualProduct::class,
             ActualService::class,
             DetailLabourIncreaseDraft::class,
+            AgricultureOilAndGasProduction::class,
+            AmendBalanceAmt::class,
+            AnnualReportLoanInfo::class,
+            AnnualReport::class,
+            ChangeLocationofInvAmendHistory::class,
+            ConstructionReceipt::class,
+            CostofOperation::class,
+            ElectricityProduction::class,
+            FinancialPosition::class,
+            FiscalYearAnnualEquity::class,
+            HotelTourismReceipt::class,
+            Manpower::class,
+            PermitLandOld::class,
+            ProposalAnnualEquity::class,
+            TotalAnnualEquity::class,
         ];
 
         foreach ($userId_models as $usermodel) {
