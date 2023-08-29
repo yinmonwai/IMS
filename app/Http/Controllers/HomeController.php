@@ -1068,8 +1068,13 @@ class HomeController extends Controller
         $totalForeignInc = $foreign + $labourIncreaseForeign;
         $totalForeign = $totalForeignInc + $foreignIncreaseNow + $proposalForeign;
         $totalLocal = $totalLocalInc + $localIncreaseNow + $proposalLocal;
-
-        return view('labourDetail.labourIncreaseShow', compact('application_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign'));
+        $local_foreign_quantities = ApplicationDetailLabourIncrease::where('applicationHead_id', $application_head->id)->select('position_id')
+        ->selectRaw('SUM(CASE WHEN labourType_id = 1 THEN quantity ELSE 0 END) AS foreign_quantity')
+        ->selectRaw('SUM(CASE WHEN labourType_id = 2 THEN quantity ELSE 0 END) AS local_quantity')
+        ->with('position')
+        ->groupBy('position_id')
+        ->get();
+        return view('labourDetail.labourIncreaseShow', compact('application_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'local_foreign_quantities'));
     }
 
     public function labourIncreaseSendback($id)

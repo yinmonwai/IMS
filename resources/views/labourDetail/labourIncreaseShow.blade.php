@@ -214,8 +214,10 @@
                                 <th class="mm">စဉ်</th>
                                 <th class="en">Position</th>
                                 <th class="mm">ရာထူး</th>
-                                <th class="en">Local / Foreign</th>
-                                <th class="mm">ပြည်တွင်း / ပြည်ပ</th>
+                                <th class="en">Foreign</th>
+                                <th class="mm">ပြည်ပ</th>
+                                <th class="en">Local</th>
+                                <th class="mm">ပြည်တွင်း</th>
                                 <th class="en">Total</th>
                                 <th class="mm">စုစုပေါင်း</th>
                             </tr>
@@ -225,12 +227,13 @@
                             @php
                                 $i = 1;
                             @endphp
-                            @foreach ($application_head->app_detail_labour_increases as $result)
+                            @foreach ($local_foreign_quantities as $result)
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td>{{ $result->position->PositionName }}</td>
-                                    <td>{{ $result->labourtype->name }}</td>
-                                    <td>{{ $result->quantity }}</td>
+                                    <td>{{ $result->foreign_quantity }}</td>
+                                    <td>{{ $result->local_quantity }}</td>
+                                    <td>{{ $result->foreign_quantity + $result->local_quantity }}</td>
                                 </tr>
                             @endforeach
 

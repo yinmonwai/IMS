@@ -357,6 +357,6 @@ class DeleteTestAccountSeeder extends Seeder
 
         ApplicationHead::whereIn('user_id', $user_ids)->delete();
         Profile::whereIn('user_id', $user_ids)->delete();
-        User::whereIn('id', [2,3])->delete();
+        User::whereIn('id', $user_ids)->delete();
     }
 }

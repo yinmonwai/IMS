@@ -2040,8 +2040,13 @@ class AdminController extends Controller
                 $query->whereIn('s.section_id', $section->pluck('id')->all())
                     ->orwhereNull('s.section_id');
             })->get();
-
-        return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson', 'finalYears', 'finalMonths', 'totalDays', 'formattedConstructionDate', 'finalInvYears', 'finalInvMonths', 'invDays', 'formattedInvestmentDate', 'labourDetail', 'custom_remarks'));
+        $local_foreign_quantities = ApplicationDetailLabourIncrease::where('applicationHead_id', $application_head->id)->select('position_id')
+        ->selectRaw('SUM(CASE WHEN labourType_id = 1 THEN quantity ELSE 0 END) AS foreign_quantity')
+        ->selectRaw('SUM(CASE WHEN labourType_id = 2 THEN quantity ELSE 0 END) AS local_quantity')
+        ->with('position')
+        ->groupBy('position_id')
+        ->get();
+        return view('admin.labourDetail.appDetailLabourIncrease', compact('application_head', 'admins', 'remarks', 'formId', 'checklists', 'selectedLists', 'letter_head', 'totalForeignInc', 'totalLocalInc', 'foreignIncreaseNow', 'localIncreaseNow', 'finishLabour', 'labourIncreaseForeign', 'labourIncreaseLocal', 'totalForeign', 'totalLocal', 'proposalLocal', 'proposalForeign', 'permitList', 'appointedLabourOpening', 'applicationHead', 'proposalLocalAppointed', 'receiver', 'micInfo', 'notesheet', 'adminPerson', 'finalYears', 'finalMonths', 'totalDays', 'formattedConstructionDate', 'finalInvYears', 'finalInvMonths', 'invDays', 'formattedInvestmentDate', 'labourDetail', 'custom_remarks', 'local_foreign_quantities'));
     }
 
     // applicaton detail machine form 6
