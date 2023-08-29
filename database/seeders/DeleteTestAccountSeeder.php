@@ -90,6 +90,7 @@ use App\Models\QuarterlyPeriodReport;
 use App\Models\QuarterlyReportInsurance;
 use App\Models\QuarterlyReportLocalEmployee;
 use App\Models\QuarterlyReportProduct;
+use App\Models\QuarterlyReportShareholder;
 use App\Models\Remark;
 use App\Models\RemarkAttachment;
 use App\Models\SelectedChecklist;
@@ -156,6 +157,7 @@ class DeleteTestAccountSeeder extends Seeder
             QuarterlyPeriodReport::class,
             QuarterlyReportProduct::class,
             ProfileRemarkHistory::class,
+            QuarterlyReportShareholder::class,
         ];
 
         foreach ($profileId_models as $profilemodel) {
