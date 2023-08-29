@@ -258,7 +258,7 @@ class DeleteTestAccountSeeder extends Seeder
         }
 
 
-        $apphead_ids = ApplicationHead::whereIn('user_id', $user_ids)->pluck('id');
+        $apphead_ids = ApplicationHead::whereIn('profile_id', $profile_ids)->pluck('id');
         $remark_ids = Remark::whereIn('applicationHead_id', $apphead_ids)->pluck('id');
         $remarkAtths = RemarkAttachment::whereIn('remark_id', $remark_ids)->get();
 
@@ -385,7 +385,7 @@ class DeleteTestAccountSeeder extends Seeder
             $attach->delete();
         }
 
-        ApplicationHead::whereIn('user_id', $user_ids)->delete();
+        ApplicationHead::whereIn('profile_id', $profile_ids)->delete();
         Profile::whereIn('user_id', $user_ids)->delete();
         User::whereIn('id', $user_ids)->delete();
     }
