@@ -70,6 +70,7 @@ use App\Models\ParentCompanyAmendment;
 use App\Models\ParentCompanyAmendmentHistory;
 use App\Models\PermitLand;
 use App\Models\PermitLandOld;
+use App\Models\ProductSaleRatioHistory;
 use App\Models\Profile;
 use App\Models\ProfileAdditionalAttachment;
 use App\Models\ProfileAttatchment;
@@ -213,6 +214,7 @@ class DeleteTestAccountSeeder extends Seeder
             ProposalAnnualEquity::class,
             TotalAnnualEquity::class,
             ApplicationDetailMachineAmend::class,
+            ProductSaleRatioHistory::class,
         ];
 
         foreach ($userId_models as $usermodel) {
