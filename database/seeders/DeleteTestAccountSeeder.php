@@ -18,6 +18,7 @@ use App\Models\ApplicationDetailInvoiceAmend;
 use App\Models\ApplicationDetailLabour;
 use App\Models\ApplicationDetailLabourDraft;
 use App\Models\ApplicationDetailLabourIncrease;
+use App\Models\ApplicationDetailMachineAmend;
 use App\Models\ApplicationHead;
 use App\Models\ApplicationLabourOtherAttachment;
 use App\Models\AppointedLabourOpening;
@@ -211,6 +212,7 @@ class DeleteTestAccountSeeder extends Seeder
             PermitLandOld::class,
             ProposalAnnualEquity::class,
             TotalAnnualEquity::class,
+            ApplicationDetailMachineAmend::class,
         ];
 
         foreach ($userId_models as $usermodel) {
