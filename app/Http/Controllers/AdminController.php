@@ -155,6 +155,7 @@ use App\Models\ChangeLocationofInvAmendHistory;
 use App\Models\ConstructionPeriodExtendHistory;
 use App\Models\AppDetailProductAmendIncreaseRaw;
 use App\Models\ApplicationDetailReturnAndRepair;
+use App\Models\BusinessSector;
 use App\Models\CustomRemark;
 use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
@@ -722,10 +723,17 @@ class AdminController extends Controller
         // Foreign Labour Information Report is key 1
         // dd($initial);
         if ($key == 1) {
+
+            $countries = Country::all();
+            $nationalities = Nationality::all();
+            $businessTypes = BusinessActivity::all();
+            $sectors = BusinessSector::all();
+            $regions = Region::all();
+
             $startDate = null;
             $endDate = null;
-            $search = '';
-            $data = $this->reportZeroQuery($startDate,$endDate,$search);
+            // $search = '';
+            $data = $this->reportZeroQuery($startDate,$endDate,'','','','','','');
 
             $companies = $data['companies'];
             $proposal_local_labours = $data['proposal_local_labours'];
@@ -733,7 +741,10 @@ class AdminController extends Controller
             $actual_local_labours = $data['actual_local_labours'];
             $actual_foreign_labours = $data['actual_foreign_labours'];
 
-            return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours', 'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key'));
+            return view('admin.adminForeignLabourReport', compact('companies', 'i', 'proposal_local_labours',
+                'proposal_foreign_labours', 'actual_local_labours', 'actual_foreign_labours', 'key','countries','nationalities',
+                'businessTypes','sectors','regions'
+            ));
         }
         // Resign Report is key 2
         else if ($key == 2){
@@ -863,7 +874,8 @@ class AdminController extends Controller
     public function exportReport($key, Request $request){
         if($key == 1){
             $report_no = $request->report_no;
-            if($report_no != '0'){
+            // dd($request->all());
+            if($report_no != 0){
                 list($year,$month) = explode("-", $request->year_month);
             }
 
@@ -872,12 +884,18 @@ class AdminController extends Controller
                 $startDate = $request->fromDate;
                 $endDate = $request->toDate;
                 $search = $request->search;
+
+                $country_id = $request->country_id;
+                $sector_id = $request->sector_id;
+                $nationality_id = $request->nationality_id;
+                $zone_id = $request->zone_id;
+                $businessType_id = $request->businessType_id;
+
                 $year = '';
                 $month = '';
                 $columns = $request->columns;
                 // dd($columns);
-
-                $data = $this->reportZeroQuery($startDate,$endDate,$search);
+                $data = $this->reportZeroQuery($startDate,$endDate,$country_id,$sector_id,$nationality_id,$zone_id,$businessType_id,$search);
                 return Excel::download(new AdminForeignLabourExport($year,$month,$report_no,$data,$columns),'admin-foreign-labour.xlsx');
             }
             if($report_no == 1){
@@ -888,7 +906,7 @@ class AdminController extends Controller
                     $month_abbr,
                     $report_no,
                     $data,
-                    ''
+                    '' //custom header need only on report no 0
                 ),'general.xlsx');
             }
             if($report_no == 2){
@@ -899,7 +917,7 @@ class AdminController extends Controller
                     $month_abbr,
                     $report_no,
                     $data,
-                    ''
+                    '' //custom header need only on report no 0
                 ),'natinality.xlsx');
             }
             if($report_no == 3){
@@ -910,7 +928,7 @@ class AdminController extends Controller
                     $month_abbr,
                     $report_no,
                     $data,
-                    ''
+                    '' //custom header need only on report no 0
                 ),'companies.xlsx');
             }
         }
@@ -1066,37 +1084,37 @@ class AdminController extends Controller
             ->whereMonth($columnName,'=', $month)
         ;
     }
-    public function reportZeroQuery($startDate,$endDate,$search){
-        // dd(request()->all());
+    public function reportZeroQuery($startDate,$endDate,$country_id,$sector_id,$nationality_id,$zone_id,$businessType_id,$search){
 
         $companies = DB::table('application_detail_labours')
             ->join('application_heads', 'application_heads.id', 'application_detail_labours.applicationHead_id')
             ->join('profiles', 'application_heads.profile_id', 'profiles.id')
             ->join('business_activities as ba','ba.id','=','profiles.businessActivity_id')
             ->join('permit_lands as pl','pl.profile_id','=','profiles.id')
-            ->join('countries', 'countries.id', 'country_id')
-            ->join('positions', 'positions.id', 'position_id')
             ->join('business_sectors as bs','bs.id','=','profiles.business_sector_id')
             ->join('proposal_lands as proland','proland.profile_id','profiles.id')
+            // ->join('countries', 'countries.id', 'country_id')
+            ->join('nationalities as n','n.id','=','application_detail_labours.nationality_id')
+            ->join('positions', 'positions.id', 'position_id')
             ->join('business_zones as bz','bz.id','=','proland.businessZone_id')
-            ->join('investment_form_amendments as invFormAm','invFormAm.applicationHead_id','=','application_detail_labours.applicationHead_id')
             ->join('education', 'labourDetail_id', 'application_detail_labours.id')
             ->join('education_backgrounds', 'education.education_background_id', 'education_backgrounds.id')
             // ->select('*')
             ->select(
                 'application_detail_labours.id',
                 'profiles.companyname',
-                'application_detail_labours.PermitNo',
-                'application_detail_labours.PermitDate',
+                'profiles.PermitNo',
+                'profiles.PermitDate',
                 'ba.name as businessType',
                 'pl.LandName',
                 'application_heads.ApprovedLetterNo',
                 'application_heads.ApprovedDate',
                 'bs.name as sectorName',
                 'bz.name as businessZone',
-                'invFormAm.InvestmentType',
+                'profiles.InvestmentType',
                 'labourname',
-                'countries.CountryName',
+                // 'countries.CountryName',
+                'n.NationalityName',
                 'gender',
                 'PassportNo',
                 'positions.PositionName',
@@ -1122,10 +1140,28 @@ class AdminController extends Controller
             ->when($search, function($q, $s) {
                 $q->where(function($query) use ($s) {
                     $query->where('profiles.companyname', 'like', '%' . $s . '%')
-                        ->orWhere('bs.name', 'like', '%' . $s . '%')
-                        ;
+                        // ->orWhere('bs.name', 'like', '%' . $s . '%')
+                        ->orWhere('profiles.PermitNo','like','%'.$s.'%')
+                        ->orWhere('application_detail_labours.LabourName','like','%'.$s.'%')
+                    ;
                 });
             })
+            ->when($country_id,function($q,$id){
+                $q->where('countries.id','=',$id);
+            })
+            ->when($sector_id,function($q,$id){
+                $q->where('bs.id','=',$id);
+            })
+            ->when($nationality_id,function($q,$id){
+                $q->where('n.id','=',$id);
+            })
+            ->when($zone_id,function($q,$id){
+                $q->where('bz.id','=',$id);
+            })
+            ->when($businessType_id,function($q,$id){
+                $q->where('ba.id','=',$id);
+            })
+            ->where('application_heads.status_id',1)
         ->get();
         // dd($companies);
         $proposal_local_labours = [];
@@ -1170,17 +1206,16 @@ class AdminController extends Controller
         $approvedLabour2 = $this->labourCountQuery(9,'ApprovedDate',$year,$month);
         // dd($approvedLabour2->groupBy('profile_id')->get()->count());
 
-        $approvedCompany1 = $approvedLabour1->groupBy('profile_id')->get()->count();
-        $approvedCompany2 = $approvedLabour2->groupBy('profile_id')->get()->count();
-        // dd($approvedCompany2->count());
+        $approvedCompaniesData = [...$approvedLabour1->get(),...$approvedLabour2->get()];
 
         $rejects = $this->labourCountQuery(8,'RejectDate',$year,$month);
 
         $appliedCompanies = $appliedLabour1->count();
         $appliedLabours = $appliedLabour2->count();
 
-        $approvedCompanies = $approvedCompany1 + $approvedCompany2;
+        $approvedCompanies = collect($approvedCompaniesData)->groupBy('profile_id')->count();
         $approvedLabours = $approvedLabour1->count() + $approvedLabour2->count();
+        // dd($approvedCompanies,$approvedLabours);
 
         $rejectedCompanies = $rejects->groupBy('profile_id')->get()->count();
         $rejectedLabours = $rejects->get()->count();
@@ -1304,9 +1339,15 @@ class AdminController extends Controller
             $endDate = $request->toDate;
             $search = $request->search;
 
+            $country_id = $request->country_id;
+            $sector_id = $request->sector_id;
+            $nationality_id = $request->nationality_id;
+            $zone_id = $request->zone_id;
+            $businessType_id = $request->businessType_id;
+
             // dd($request->all());
 
-            $data = $this->reportZeroQuery($startDate,$endDate,$search);
+            $data = $this->reportZeroQuery($startDate,$endDate,$country_id,$sector_id,$nationality_id,$zone_id,$businessType_id,$search);
 
             return response()->json([
                 'companies' => $data['companies'],
@@ -1378,7 +1419,7 @@ class AdminController extends Controller
                 '05' => 'မေ',
                 '06' => 'ဇွန်',
                 '07' => 'ဇူလှိုင်',
-                '08' => 'သြ‌ၐုတ်',
+                '08' => 'သြ‌ဂုတ်',
                 '09' => 'စက်တင်ဘာ',
                 '10' => 'အောက်တိုဘာ',
                 '11' => 'နိုဝင်ဘာ',

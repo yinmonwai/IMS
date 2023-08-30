@@ -88,7 +88,7 @@
                         <td>{{ $row->labourname }}</td>
                     @endif
                     @if ($header == '6')
-                        <td>{{ $row->CountryName }}</td>
+                        <td>{{ $row->NationalityName }}</td>
                     @endif
                     @if ($header == '7')
                         <td>{{ $row->gender == 0 ? 'Male' : 'Female'}}</td>

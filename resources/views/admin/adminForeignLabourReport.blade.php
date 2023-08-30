@@ -6,6 +6,7 @@
     <link href="{{ asset('backend/css/lib/weather-icons.css') }}" rel="stylesheet" />
     <link href="{{ asset('backend/css/lib/helper.css') }}" rel="stylesheet">
     <link href="{{ asset('backend/css/style.css') }}" rel="stylesheet">
+
     <div class="d-flex justify-content-between align-items-center">
         <h1 class="mb-4">Foreign Labour Information Report</h1>
     </div>
@@ -27,14 +28,63 @@
                         </select>
                     </div>
                     <div class="col-sm-10">
-                        <div class="row" id="defaultLayout">
-                            <label class="col-sm-1">From:</label>
-                            <input type="date" class="form-control w-20" id="fromDate" name="fromDate" style="border-radius:7px;"/>
-                            <label class="col-sm-1">To:</label>
-                            <input type="date" class="form-control w-20" id="toDate" name="toDate" style="border-radius:7px;"/>
-                            <input type="text" class="form-control w-20" id="searchData" name="searchData" placeholder="Search" style="border-radius:7px;margin:0px 0px 3px 2px;"/>
+                        <div class="row" id="defaultLayout" style="background-color: white;">
+                            <label class="w-5 m-2">From:</label>
+                            <input type="date" class="form-control w-15" id="fromDate" name="fromDate" style="border-radius:7px;"/>
+                            <label class="w-5 m-2">To:</label>
+                            <input type="date" class="form-control w-15" id="toDate" name="toDate" style="border-radius:7px;"/>
+
+                            <div class="w-20">
+                                <select name="country_id" id="country_id" class="form-select">
+                                    <option value="">Select Country</option>
+                                    @foreach ($countries as $country)
+                                        <option value="{{ $country->id }}">{{ $country->CountryName }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                             <div class="w-15">
-                                <button type="submit" id="search_btn" class="btn btn-primary">
+                                <select name="sector_id" id="sector_id" class="form-select">
+                                    <option value="">Select Sector</option>
+                                    @foreach ($sectors as $sector)
+                                        <option value="{{ $sector->id }}">{{ $sector->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="w-20">
+                                <select name="nationality_id" id="nationality_id" class="form-select">
+                                    <option value="">Select Nationality</option>
+                                    @foreach ($nationalities as $nationality)
+                                        <option value="{{ $nationality->id }}">{{ $nationality->NationalityName }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="w-20 m-2">
+                                <select id="region_id" class="form-select businessRegion">
+                                    <option value="">Select Region</option>
+                                    @foreach ($regions as $region)
+                                        <option value="{{ $region->id }}">{{ $region->RegionName }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="w-20 mt-2">
+                                <select id="zone_id" class="form-select businessZone" disabled>
+                                    <option value="">Select Zone</option>
+                                </select>
+                            </div>
+                            <div class="w-20 m-2">
+                                <select name="businessType_id" id="businessType_id" class="form-select">
+                                    <option value="">Select BusinessType</option>
+                                    @foreach ($businessTypes as $businessType)
+                                        <option value="{{ $businessType->id }}">{{ $businessType->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <input type="text" class="form-control w-20 mt-2" id="searchData" name="searchData" placeholder="Search(Company Name,Permit No)" style="border-radius:7px;margin:0px 0px 3px 2px;"/>
+
+                            <div class="w-15">
+                                <button type="submit" id="search_btn" class="btn btn-primary m-2">
                                     <i class="fa fa-solid fa-search"></i> Search
                                 </button>
                             </div>
@@ -92,7 +142,7 @@
             </div>
         </div>
 
-        <table class="table w-100 table-bordered text-center" id="adminForeignLabour">
+        <table class="table w-100 table-bordered text-center display" id="adminForeignLabour">
             <thead id="change_header">
                 <tr>
                     <th scope="col">No</th>
@@ -106,12 +156,12 @@
                     <th scope="col">Form of Investment</th>
 
                     <th scope="col">Labour Name</th>
-                    <th scope="col">Country</th>
+                    <th scope="col">Nationality</th>
                     <th scope="col">Gender</th>
                     <th scope="col">Passport</th>
                     <th scope="col">Position</th>
                     <th scope="col">Work Duration</th>
-                    <th scope="col">Approved Letter No. and Date</th>
+                    {{-- <th scope="col">Approved Letter No. and Date</th> --}}
 
                     <th scope="col">Education</th>
                     <th scope="col">Passport Duration</th>
@@ -150,7 +200,8 @@
                         <td>Joint Venture</td>
                     @endif
                     <td class="labour_name">{{$company->labourname}}</td>
-                    <td class="country_name">{{$company->CountryName}}</td>
+
+                    <td class="country_name">{{$company->NationalityName}}</td>
                     <td class="gender">{{$company->gender == 0 ? 'Male' : 'Female' }}</td>
                     <td class="passport">{{$company->PassportNo}}</td>
                     <td class="position">{{$company->PositionName}}</td>
@@ -159,7 +210,7 @@
                         {{$company->working_month? $company->working_month.' လ' : ''}}
                     </td>
 
-                    <td>{{ $company->ApprovedLetterNo }} / {{ $company->ApprovedDate }}</td>
+                    {{-- <td>{{ $company->ApprovedLetterNo }} / {{ $company->ApprovedDate }}</td> --}}
 
                     <td class="education">
                         {{$company->edubackground ? $company->edubackground. ', ' : ''}}
@@ -217,7 +268,6 @@
             { label: "အဆိုပြုချက်ပါစာရင်း (ပြည်ပ)", value: "18"},
             { label: "ခန့်ထားပြီးစာရင်း (ပြည်တွင်း)", value: "19"},
             { label: "ခန့်ထားပြီးစာရင်း (ပြည်ပ)", value: "20"}
-            // Add more checkbox data here
         ];
 
         const checkboxContainer = $("#checkboxContainer");
@@ -253,83 +303,95 @@
                 }
             });
             var adminForeignLabourTable = $('#adminForeignLabour').DataTable();
-        });
 
-        $(document).on('click','#search_btn',function(e){
-            let report_no = $('#foreign_report_no').val();
+            $(document).on('click','#search_btn',function(e){
 
-            let year = $('#yearSelect').val();
-            let month = $('#monthSelect').val();
-            let year_month = year + '-' + month;
-            // console.log('Report No',report_no);
-            // console.log('year_month',year_month);
+                let report_no = $('#foreign_report_no').val();
 
-            let header = '';
-            let body = '';
+                let year = $('#yearSelect').val();
+                let month = $('#monthSelect').val();
+                let year_month = year + '-' + month;
 
-            if(report_no == 0){
-                let fromDate = $('#fromDate').val();
-                let toDate = $('#toDate').val();
-                let search = $('#searchData').val();
+                let header = '';
+                let body = '';
 
-                body = '';
+                if(report_no == 0){
 
-                header = '<tr>'+
-                    '<th scope="col">No</th>'+
-                    '<th scope="col">Company Name</th>'+
-                    '<th scope="col">Permit/Endorsement No. and Date</th>'+
-                    '<th scope="col">Business Sector</th>'+
-                    '<th scope="col">Business Type</th>'+
-                    '<th scope="col">Investment location</th>'+
-                    '<th scope="col">Business Zone</th>'+
-                    '<th scope="col">Form of Investment</th>'+
+                    let fromDate = $('#fromDate').val();
+                    let toDate = $('#toDate').val();
+                    let search = $('#searchData').val();
+                    let country_id = $('#country_id').val();
+                    let sector_id = $('#sector_id').val();
+                    let nationality_id = $('#nationality_id').val();
+                    let zone_id = $('#zone_id').val();
+                    let businessType_id = $('#businessType_id').val();
 
-                    '<th scope="col">Labour Name</th>'+
-                    '<th scope="col">Country</th>'+
-                    '<th scope="col">Gender</th>'+
-                    '<th scope="col">Passport</th>'+
-                    '<th scope="col">Position</th>'+
-                    '<th scope="col">Work Duration</th>'+
-                    '<th scope="col">Approved Letter No. and Date</th>'+
-                    '<th scope="col">Education</th>'+
-                    '<th scope="col">Passport Duration</th>'+
-                    '<th scope="col">Stay Duration</th>'+
-                    '<th scope="col">Arrival Date to Myanmar</th>'+
-                    '<th scope="col">Apply Date</th>'+
-                    '<th scope="col">Proposal Appointed Local Labours</th>'+
-                    '<th scope="col">Proposal Appointed Foreign Labours</th>'+
-                    '<th scope="col">Actual Appointed Local Labours</th>'+
-                    '<th scope="col">Actual Appointed Foreign Labours</th>'+
-                '</tr>';
+                    adminForeignLabourTable.clear().destroy();
+                    $('#adminForeignLabour').empty();
 
-                $.ajax({
-                    method:'GET',
-                    url: '/foreign_labour_filter/',
-                    data:{
-                        'report_no':report_no,
-                        'year_month':year_month,
-                        'fromDate' : fromDate,
-                        'toDate' : toDate,
-                        'search': search
-                    },
-                    success: function(res){
-                        console.log('Foreign Labour',res);
-                        if(res.companies.length){
-                            $.each(res.companies, function (index, company) {
-                                let year = company.working_year ? company.working_year + 'နှစ်' :'';
-                                let month = company.working_month ? company.working_month +'လ' :'';
-                                let approveLetter = (company.ApprovedLetterNo == null && company.ApprovedDate == null) ? '-' : (company.ApprovedLetterNo + '/' + company.ApprovedDate);
-                                let education = (company.edubackground ? company.edubackground + ',' : '' )+
-                                    (company.degreeName ? company.degreeName + ',' : '') +
-                                    (company.major ? company.major + ',' : '' )+
-                                    (company.certificateNo ? company.certificateNo + ',' : '')+
-                                    (company.InstitutionName ? company.InstitutionName : '');
+                    adminForeignLabourTable = $("#adminForeignLabour").DataTable({
+                        columns : [
+                            {title: 'No'},
+                            {title: 'Company Name'},
+                            {title: 'Permit/Endorsement No. and Date'},
+                            {title: 'Business Sector'},
+                            { title : 'Business Type' },
+                            { title : 'Investment location' },
+                            { title : 'Business Zone' },
+                            { title : 'Form of Investment' },
+                            { title : 'Labour Name' },
+                            { title : 'Nationality' },
+                            { title : 'Gender' },
+                            { title : 'Passport' },
+                            { title : 'Position' },
+                            { title : 'Work Duration' },
+                            // { title : 'Approved Letter No. and Date' },
+                            { title : 'Education' },
+                            { title : 'Passport Duration' },
+                            { title : 'Stay Duration' },
+                            { title : 'Arrival Date to Myanmar' },
+                            { title : 'Apply Date' },
+                            { title : 'Proposal Appointed Local Labours' },
+                            { title : 'Proposal Appointed Foreign Labours' },
+                            { title : 'Actual Appointed Local Labours' },
+                            { title : 'Actual Appointed Foreign Labours' },
+                        ]
+                    });
 
-                                let investmentType = company.InvestmentType == 1 ? 'Wholly Myanmar Citizen Investment' :
-                                    (company.InvestmentType == 2 ? 'Wholly Foreign Owned' :
-                                    (company.InvestmentType == 3 ? 'Myanmar Citizen Investment' : 'Joint Venture'));
+                    $.ajax({
+                        method:'GET',
+                        url: '/foreign_labour_filter/',
+                        data:{
+                            'report_no': report_no,
+                            'year_month': year_month,
+                            'fromDate' : fromDate,
+                            'toDate' : toDate,
+                            'country_id': country_id,
+                            'sector_id': sector_id,
+                            'nationality_id': nationality_id,
+                            'zone_id': zone_id,
+                            'businessType_id': businessType_id,
+                            'search': search
+                        },
+                        success: function(res){
+                            adminForeignLabourTable.clear().draw();
+                            if(res.companies.length){
+                                $.each(res.companies, function (index, company) {
+                                    let year = company.working_year ? company.working_year + 'နှစ်' :'';
+                                    let month = company.working_month ? company.working_month +'လ' :'';
+                                    //tempory hide approveLetter in table
+                                    let approveLetter = (company.ApprovedLetterNo == null && company.ApprovedDate == null) ? '-' : (company.ApprovedLetterNo + '/' + company.ApprovedDate);
+                                    let education = (company.edubackground ? company.edubackground + ',' : '' )+
+                                        (company.degreeName ? company.degreeName + ',' : '') +
+                                        (company.major ? company.major + ',' : '' )+
+                                        (company.certificateNo ? company.certificateNo + ',' : '')+
+                                        (company.InstitutionName ? company.InstitutionName : '');
 
-                                body += `<tr>
+                                    let investmentType = company.InvestmentType == 1 ? 'Wholly Myanmar Citizen Investment' :
+                                        (company.InvestmentType == 2 ? 'Wholly Foreign Owned' :
+                                        (company.InvestmentType == 3 ? 'Myanmar Citizen Investment' : 'Joint Venture'));
+
+                                    body = `<tr>
                                         <td>${ ++index}</td>
                                         <td>${ company.companyname}</td>
                                         <td>${ company.PermitNo} / ${company.PermitDate}</td>
@@ -339,12 +401,12 @@
                                         <td>${ company.businessZone }</td>
                                         <td>${ investmentType }</td>
                                         <td>${ company.labourname}</td>
-                                        <td>${ company.CountryName}</td>
+                                        <td>${ company.NationalityName}</td>
                                         <td>${ company.gender == 0? 'Male' : 'Female'}</td>
                                         <td>${ company.PassportNo}</td>
                                         <td>${ company.PositionName}</td>
                                         <td> ${ year + month }</td>
-                                        <td>${ approveLetter }</td>
+
                                         <td>${ education}</td>
                                         <td>${ company.PassportExpireDate} အထိ</td>
                                         <td>${ company.StayExpireDate} အထိ</td>
@@ -353,156 +415,225 @@
                                         <td>${ res.proposal_local_labours[company.profile_id]}</td>
                                         <td>${ res.proposal_foreign_labours[company.profile_id]}</td>
                                         <td>${ res.actual_local_labours[company.profile_id]}</td>
-                                        <td>${ res.actual_foreign_labours[company.profile_id]}</td>
+                                        <td class="text-center">${ res.actual_foreign_labours[company.profile_id]}</td>
                                     </tr>`;
-                            });
-                        }else{
-                            body += `<tr><td colspan="99" class="text-center"> No Data Available </td>`;
+
+                                    adminForeignLabourTable.row.add($(body));
+                                });
+                                adminForeignLabourTable.draw();
+                            }
                         }
+                    });
+                }else if(report_no == 1){
+                    $.ajax({
+                        method:'GET',
+                        url: '/foreign_labour_filter/',
+                        data:{
+                            'year_month': year_month,
+                            'report_no':report_no
+                        },
+                        success: function(res){
+                            // console.log('Year and month',res.year,res.month);
+                            adminForeignLabourTable.clear().destroy();
+                            $('#adminForeignLabour').empty();
 
-                        $('#change_header').html(header);
-                        $('#change_body').html(body);
-                    }
-                });
-            }
-            if(report_no == 1){
-                body = '';
+                            let year = res.year;
+                            let month = res.month;
+                            let appliedLabours = res.appliedLabours ? res.appliedLabours : '-';
+                            let appliedCompanies = res.appliedCompanies ? res.appliedCompanies : '-';
+                            let approvedLabours = res.approvedLabours ? res.approvedLabours : '-';
+                            let approvedCompanies = res.approvedCompanies ? res.approvedCompanies : '-';
+                            let rejectedLabours = res.rejectedLabours ? res.rejectedLabours : '-';
+                            let rejectedCompanies = res.rejectedCompanies ? res.rejectedCompanies : '-';
 
-                $.ajax({
-                    method:'GET',
-                    url: '/foreign_labour_filter/',
-                    data:{
-                        'year_month': year_month,
-                        'report_no':report_no
-                    },
-                    success: function(res){
-                        // console.log('Year and month',res.year,res.month);
-                        let year = res.year;
-                        let month = res.month;
-                        let appliedLabours = res.appliedLabours ? res.appliedLabours : '-';
-                        let appliedCompanies = res.appliedCompanies ? res.appliedCompanies : '-';
-                        let approvedLabours = res.approvedLabours ? res.approvedLabours : '-';
-                        let approvedCompanies = res.approvedCompanies ? res.approvedCompanies : '-';
-                        let rejectedLabours = res.rejectedLabours ? res.rejectedLabours : '-';
-                        let rejectedCompanies = res.rejectedCompanies ? res.rejectedCompanies : '-';
-
-                        header ='<tr>'+
-                                    '<th colspan="7" class="text-center"> '+ year +' ခုနှစ်၊ '+ month +' လအတွက် နိုင်ငံခြားသားဝန်ထမ်းခန့်ထားမှုစာရင်း</th>'+
-                                '</tr>' +
-                                '<tr>'+
-                                    '<th colspan="2" class="text-center">လျှောက်ထားသည့်အရေအတွက်</th>'+
-                                    '<th colspan="2" class="text-center">ခွင့်ပြုသည့်အရေအတွက်</th>'+
-                                    '<th colspan="2" class="text-center">ခွင့်မပြုသည့်အရေအတွက်</th>'+
-                                '</tr>'+
-                                '<tr>'+
-                                    '<th class="text-center">ကုမ္ပဏီ</th>'+
-                                    '<th class="text-center">လူဦးရေ</th>'+
-                                    '<th class="text-center">ကုမ္ပဏီ</th>'+
-                                    '<th class="text-center">လူဦးရေ</th>'+
-                                    '<th class="text-center">ကုမ္ပဏီ</th>'+
-                                    '<th class="text-center">လူဦးရေ</th>'+
-                                '</tr>';
-
-                        body = '<tr>'+
-                                '<td>'+ appliedCompanies +'</td>'+
-                                '<td>'+ appliedLabours +'</td>'+
-                                '<td>'+ approvedCompanies +'</td>'+
-                                '<td>'+ approvedLabours +'</td>'+
-                                '<td>'+ rejectedCompanies +'</td>'+
-                                '<td class="text-center">'+ rejectedLabours +'</td>'+
-                            '</tr>'
-                            ;
-                        $('#change_header').html(header);
-                        $('#change_body').html(body);
-                    }
-                });
-            }
-            if(report_no == 2){
-                body = '';
-
-                $.ajax({
-                    method:'GET',
-                    url: '/foreign_labour_filter/',
-                    data:{
-                        'year_month': year_month,
-                        'report_no':report_no
-                    },
-                    success: function(res){
-                        let year = res.year;
-                        let month = res.month;
-                        // console.log("Nationalities and labours",res.approvedNationalityLabours);
-                        header ='<tr>'+
-                                    '<th colspan="5" class="text-center">'+ year +' ခုနှစ်၊ '+ month +' လအတွက် နိုင်ငံခြားသားဝန်ထမ်းခန့်ထားမှုစာရင်း</th>'+
-                                '</tr>'+
-                                '<tr>'+
-                                    '<th class="text-center">စဉ်</th>'+
-                                    '<th class="text-center">နိုင်ငံသား</th>'+
-                                    '<th class="text-center">အရေအတွက်</th>'+
-                                    '<th class="text-center">ရာခိုင်နှုန်း</th>'+
-                                '</tr>';
-
-                        if(res.approvedNationalityLabours.length){
-                            $.each(res.approvedNationalityLabours, function (index, data) {
-                                let percentage = 0;
-                                if(data.count){
-                                    percentage = ((data.count / res.wholeCount ) * 100).toFixed(2);
-                                }
-                                body += `<tr>
-                                    <td>${ ++index }</td>
-                                    <td>${ data.NationalityName }</td>
-                                    <td>${ data.count }</td>
-                                    <td class="text-center">${ percentage } % </td>
-                                </tr>`;
+                            adminForeignLabourTable = $("#adminForeignLabour").DataTable({
+                                columns : [
+                                    {title: 'ကုမ္ပဏီ'},
+                                    {title: 'လူဦးရေ'},
+                                    {title: 'ကုမ္ပဏီ'},
+                                    {title: 'လူဦးရေ'},
+                                    {title: 'ကုမ္ပဏီ'},
+                                    {title: 'လူဦးရေ'}
+                                ],
+                                columnDefs : [
+                                    { targets : "_all", className : "text-center" }
+                                ]
                             });
-                        }else{
-                            body += `<tr><td colspan="5" class="text-center">No Data Available</td></tr>`;
+
+                            $("#adminForeignLabour thead").prepend(`
+                                <tr><th colspan="7" class="text-center"> ${year} ခုနှစ်၊ ${month} လအတွင်း နိုင်ငံခြားသားဝန်ထမ်းခန့်ထားမှုစာရင်း</th></tr>
+                                <tr><th colspan="2" class="text-center">လျှောက်ထားသည့်အရေအတွက်</th>
+                                    <th colspan="2" class="text-center">ခွင့်ပြုသည့်အရေအတွက်</th>
+                                    <th colspan="2" class="text-center">ခွင့်မပြုသည့်အရေအတွက်</th>
+                                </tr>
+                            `);
+
+                            body = '<tr>'+
+                                    '<td>'+ appliedCompanies +'</td>'+
+                                    '<td>'+ appliedLabours +'</td>'+
+                                    '<td>'+ approvedCompanies +'</td>'+
+                                    '<td>'+ approvedLabours +'</td>'+
+                                    '<td>'+ rejectedCompanies +'</td>'+
+                                    '<td class="text-center">'+ rejectedLabours +'</td>'+
+                                '</tr>'
+                                ;
+                            adminForeignLabourTable.row.add($(body)).draw();
                         }
-                        $('#change_header').html(header);
-                        $('#change_body').html(body);
-                    }
-                });
-            }
-            if(report_no == 3){
-                body = '';
+                    });
+                }else if(report_no == 2){
+                    $.ajax({
+                        method:'GET',
+                        url: '/foreign_labour_filter/',
+                        data:{
+                            'year_month': year_month,
+                            'report_no':report_no
+                        },
+                        success: function(res){
 
-                $.ajax({
-                    method:'GET',
-                    url: '/foreign_labour_filter/',
-                    data:{
-                        'year_month': year_month,
-                        'report_no':report_no
-                    },
-                    success: function(res){
-                        // console.log('Year and month',res.year,res.month);
-                        let year = res.year;
-                        let month = res.month;
-                        header ='<tr>'+
-                                    '<th colspan="4" class="text-center">'+ year +' ခုနှစ်၊ '+ month +' လအတွင်း နိုင်ငံခြားသားဝန်ထမ်းခန့်ထားမှုစာရင်း</th>'+
-                                '</tr>'+
-                                '<tr>'+
-                                    '<th class="text-center">စဉ်</th>'+
-                                    '<th class="text-center">ကုမ္ပဏီအမည်</th>'+
-                                    '<th class="text-center">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့်ရက်စွဲ</th>'+
-                                    '<th class="text-center">ခန့်ထားသူဦးရေ</th>'+
-                                '</tr>';
+                            adminForeignLabourTable.clear().destroy();
+                            $('#adminForeignLabour').empty();
 
-                        if(res.approvedCompanyLabours.length){
-                            $.each(res.approvedCompanyLabours, function (index, data) {
-                                body += `<tr>
-                                    <td>${ ++index }</td>
-                                    <td>${ data.CompanyName}</td>
-                                    <td>${ data.PermitNo} / ${ data.PermitDate }</td>
-                                    <td class="text-center">${ data.count}</td>
-                                `;
+                            let year = res.year;
+                            let month = res.month;
+                            // console.log("Nationalities and labours",res.approvedNationalityLabours);
+                            adminForeignLabourTable = $("#adminForeignLabour").DataTable({
+                                columns : [
+                                    {title: 'စဉ်'},
+                                    {title: 'နိုင်ငံသား'},
+                                    {title: 'အရေအတွက်'},
+                                    {title: 'ရာခိုင်နှုန်း'}
+                                ],
+                                columnDefs : [
+                                    { targets : "_all", className : "text-center" }
+                                ]
                             });
-                        }else{
-                            body +=`<tr><td colspan="4" class="text-center">No Data Available</td></tr>`;
+
+                            $("#adminForeignLabour thead").prepend(`<tr><th colspan="4" class="text-center"> ${year} ခုနှစ်၊ ${month} လအတွင်း နိုင်ငံခြားသားဝန်ထမ်းခန့်ထားမှုစာရင်း</th></tr>`);
+
+                            if(res.approvedNationalityLabours.length){
+
+                                $.each(res.approvedNationalityLabours, function (index, data) {
+                                    let percentage = 0;
+                                    if(data.count){
+                                        percentage = ((data.count / res.wholeCount ) * 100).toFixed(2);
+                                    }
+                                    body = `<tr>
+                                        <td>${ ++index }</td>
+                                        <td>${ data.NationalityName }</td>
+                                        <td>${ data.count }</td>
+                                        <td class="text-center">${ percentage } % </td>
+                                    </tr>`;
+
+                                    adminForeignLabourTable.row.add($(body));
+
+                                });
+                                adminForeignLabourTable.draw();
+                            }
                         }
-                        $('#change_header').html(header);
-                        $('#change_body').html(body);
-                    }
-                });
-            }
+                    });
+                }else if(report_no == 3){
+                    $.ajax({
+                        method:'GET',
+                        url: '/foreign_labour_filter/',
+                        data:{
+                            'year_month': year_month,
+                            'report_no':report_no
+                        },
+                        success: function(res){
+                            let year = res.year;
+                            let month = res.month;
+
+                            adminForeignLabourTable.clear().destroy();
+                            $('#adminForeignLabour').empty();
+
+                            adminForeignLabourTable = $("#adminForeignLabour").DataTable({
+                                columns : [
+                                    { title : 'စဉ်' },
+                                    { title : 'ကုမ္ပဏီအမည်' },
+                                    { title : 'ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့်ရက်စွဲ' },
+                                    { title : 'ခန့်ထားသူဦးရေ' }
+                                ],
+                                columnDefs : [
+                                    { targets : "_all", className : "text-center" }
+                                ]
+                            });
+
+                            $("#adminForeignLabour thead").prepend(`<tr><th colspan="4" class="text-center"> ${year} ခုနှစ်၊ ${month} လအတွင်း နိုင်ငံခြားသားဝန်ထမ်းခန့်ထားမှုစာရင်း</th></tr>`);
+
+                            // header ='<tr>'+
+                            //             '<th colspan="4" class="text-center">'+ year +' ခုနှစ်၊ '+ month +' လအတွင်း နိုင်ငံခြားသားဝန်ထမ်းခန့်ထားမှုစာရင်း</th>'+
+                            //         '</tr>'+
+                            //         '<tr>'+
+                            //             '<th class="text-center">စဉ်</th>'+
+                            //             '<th class="text-center">ကုမ္ပဏီအမည်</th>'+
+                            //             '<th class="text-center">ခွင့်ပြုမိန့်/အတည်ပြုမိန့်အမှတ်နှင့်ရက်စွဲ</th>'+
+                            //             '<th class="text-center">ခန့်ထားသူဦးရေ</th>'+
+                            //         '</tr>';
+
+                            if(res.approvedCompanyLabours.length){
+                                $.each(res.approvedCompanyLabours, function (index, data) {
+                                    body = `<tr>
+                                        <td>${ ++index }</td>
+                                        <td>${ data.CompanyName}</td>
+                                        <td>${ data.PermitNo} / ${ data.PermitDate }</td>
+                                        <td class="text-center">${ data.count}</td>
+                                    `;
+                                    adminForeignLabourTable.row.add($(body));
+                                });
+                                adminForeignLabourTable.draw();
+                            }
+                        }
+                    });
+                }
+            });
+        });
+        $(document).on('click','#customColumnsExport',function(e){
+            // console.log('All export columns in array:',exportColumns);
+            let key = $('#export_key').val();
+            let report_no = $('#foreign_report_no').val();
+            let fromDate = $('#fromDate').val();
+            let toDate = $('#toDate').val();
+            let search = $('#searchData').val();
+            let country_id = $('#country_id').val();
+            let sector_id = $('#sector_id').val();
+            let nationality_id = $('#nationality_id').val();
+            let zone_id = $('#zone_id').val();
+            let businessType_id = $('#businessType_id').val();
+
+            let inputData = {
+                'report_no' : report_no,
+                'fromDate' : fromDate,
+                'toDate' : toDate,
+                'search' : search,
+                'columns' : exportColumns,
+                'country_id' : country_id,
+                'sector_id' : sector_id,
+                'nationality_id' : nationality_id,
+                'zone_id' : zone_id,
+                'businessType_id' : businessType_id
+            };
+            $.ajax({
+                method: 'GET',
+                url: '/export_excel/'+ key,
+                data: inputData,
+                xhrFields: {
+                    responseType: 'blob'
+                },
+                success: function (blob) {
+                    // report_no == 0
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'foreign-labour-report.xlsx';
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    $('#foreign_labour_export').modal('hide');
+                },
+            });
+
         });
         $(document).on('click','#excelReport', function(e){
             e.preventDefault();
@@ -511,43 +642,7 @@
 
             let inputData = null;
             if(report_no == 0){
-                let fromDate = $('#fromDate').val();
-                let toDate = $('#toDate').val();
-                let search = $('#searchData').val();
                 $("#foreign_labour_export").modal("show");
-
-                $(document).on('click','#customColumnsExport',function(e){
-                    // console.log('All export columns in array:',exportColumns);
-                    let inputData = {
-                        'report_no': report_no,
-                        'fromDate':fromDate,
-                        'toDate':toDate,
-                        'search':search,
-                        'columns':exportColumns
-                    };
-                    $.ajax({
-                        method: 'GET',
-                        url: '/export_excel/'+ key,
-                        data: inputData,
-                        xhrFields: {
-                            responseType: 'blob'
-                        },
-                        success: function (blob) {
-                            // report_no == 0
-                            var url = URL.createObjectURL(blob);
-                            var a = document.createElement('a');
-                            a.href = url;
-                            a.download = 'foreign-labour-report.xlsx';
-                            a.style.display = 'none';
-                            document.body.appendChild(a);
-                            a.click();
-                            URL.revokeObjectURL(url);
-                            document.body.removeChild(a);
-                            $('#foreign_labour_export').modal('hide');
-                        },
-                    });
-
-                });
             }else{
                 let year = $('#yearSelect').val();
                 let month = $('#monthSelect').val();
@@ -557,7 +652,7 @@
                     'report_no': report_no,
                 };
             }
-            // console.log("Excel Report",inputData);
+
             $.ajax({
                 method: 'GET',
                 url: '/export_excel/'+ key,
@@ -614,11 +709,50 @@
                 $('#customYearMonth').removeClass('d-none');
             }
         });
+        $(".businessRegion").change(function (e) {
+            e.preventDefault();
+            if ($(this).val() != "") {
+                var select = $(this).val();
+                var businessZone = "";
+                $.ajax({
+                    type: "get",
+                    url: route("fetchBusinessZone"),
+                    data: {
+                        select: select,
+                    },
+                    dataType: "json",
+                    success: function (response) {
+
+                        if (response.businessZone.length !== 0) {
+                            $.each(response.businessZone, function (key, item) {
+                                businessZone +=`<option value="${item.id}"> ${item.name}</option>`;
+                            });
+                            $(".businessZone").removeAttr("disabled");
+                            $(".businessZone").html(businessZone);
+                            const value = self.businessZone._value;
+                            delete self.businessZone._value;
+                            value != null && (self.businessZone.value = value);
+                        } else {
+                            businessZone =`<option value="">No Zone</option>`;
+                            $(".businessZone").html(businessZone);
+                            $(".businessZone").attr("disabled", "true");
+                        }
+                    },
+                });
+            } else {
+                businessZone = `<option value="">Select Zone</option>`;
+                $(".businessZone").html(businessZone);
+                $(".businessZone").attr("disabled", "true");
+            }
+        });
     </script>
     <style>
         .modal-body {
             overflow-y: auto; /* Add vertical scroll if needed */
             max-height: 70vh; /* Limit the maximum height of the modal body */
+        }
+        .text-center{
+            text-align: center;
         }
     </style>
 @endsection
