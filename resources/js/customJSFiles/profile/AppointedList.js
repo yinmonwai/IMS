@@ -258,7 +258,34 @@ $(document).ready(function () {
         getAppointedEmpList();
         alert(response.message);
       },
+    //   error: function (res) {
+    //     $("#errorAppointedLabour")
+    //       .html(
+    //         '<ul class="alert alert-danger alert-dismissible"></ul>',
+    //       )
+    //       .find("ul")
+    //       .append(
+    //         '<button type="button" class="btn-close" data-bs-dismiss="alert"/>',
+    //         ...$.map(
+    //           res.responseJSON.errors ?? [res.responseJSON.message],
+    //           (v) => `<li>${v}</li>`,
+    //         ),
+    //       );
+    //   },
       error: function (res) {
+        let errors = [];
+        const json = res.responseJSON;
+        if(json){
+            if(json.errors){
+                errors.push(...json.errors)
+            }else if(json.message){
+                errors.push(json.message)
+            }
+        }else if(res.status === 413){
+            // check https://http.dev/413
+            errors.push("appropriate error")
+        }
+        
         $("#errorAppointedLabour")
           .html(
             '<ul class="alert alert-danger alert-dismissible"></ul>',
