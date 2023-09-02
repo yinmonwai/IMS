@@ -74,7 +74,7 @@ Route::get('/applyLabour', [App\Http\Controllers\LabourApplicationController::cl
 Route::post('/getKeyGenerate', [App\Http\Controllers\PaymentController::class, 'getKeyGenerate'])->name('getKeyGenerate');
 Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'apiFormShow'])->name('apiFormShow');
 
-Route::prefix('profile')->name('proposal.')->group(function () {
+Route::middleware('auth')->prefix('profile')->name('proposal.')->group(function () {
     Route::resource('/', Proposal\ProfileController::class)->only(['index', 'store']);
     Route::resource('investor', Proposal\InvestorController::class)->only(['index', 'store']);
     Route::resource('business', Proposal\BusinessController::class)->only(['index', 'store']);

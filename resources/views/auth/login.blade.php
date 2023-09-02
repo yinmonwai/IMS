@@ -44,6 +44,9 @@
                             </P>
 
                             <p>
+                                <Label>
+                                    <span><input class="m-2" type="checkbox" name="remember">Remember me</span>
+                                </Label><br>
 
                                 @if (Route::has('password.request'))
                                     <a class="btn btn-link" href="{{ route('password.request') }}">

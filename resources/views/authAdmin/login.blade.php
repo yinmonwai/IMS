@@ -39,10 +39,14 @@
                                     <strong>{{ $message }}</strong>
                                 </span>
                             @enderror
-                            {{-- <p class="keeplogin"> 
-                    <input type="checkbox" name="loginkeeping" id="loginkeeping" value="loginkeeping" /> 
+                            {{-- <p class="keeplogin">
+                    <input type="checkbox" name="loginkeeping" id="loginkeeping" value="loginkeeping" />
                     <label for="loginkeeping">Keep me logged in</label>
                 </p> --}}
+                            <Label>
+                                <span><input class="m-2" type="checkbox" name="remember">Remember me</span>
+                            </Label><br>
+
                             <p class="login button">
                                 <button type="submit" class="btn btn-primary text-light"
                                     style="text-decoration: none;">Login</button>

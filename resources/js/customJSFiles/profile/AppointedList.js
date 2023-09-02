@@ -283,9 +283,9 @@ $(document).ready(function () {
             }
         }else if(res.status === 413){
             // check https://http.dev/413
-            errors.push("appropriate error")
+            errors.push("Payload Too Large")
         }
-        
+
         $("#errorAppointedLabour")
           .html(
             '<ul class="alert alert-danger alert-dismissible"></ul>',
