@@ -139,6 +139,7 @@ $(document).ready(function () {
   });
   $(document).on("click", "#edit_foreignCapital", function (e) {
     e.preventDefault();
+    $('#foreignCapital_info').modal('show');
     $("#foreignCapitalId").val($(this).val());
     $("#foreignCapitalButton").html("Update");
     var data = {

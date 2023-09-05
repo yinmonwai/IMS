@@ -146,8 +146,10 @@ $(document).ready(function () {
       },
     });
   });
-  $(document).on("click", "#edit_loan", function (e) {
+
+$(document).on("click", "#edit_loan", function (e) {
     e.preventDefault();
+    $('#loan_info').modal('show');
     $("#loanId").val($(this).val());
     $("#loanInformationButton").html("Update");
     var data = {
@@ -160,10 +162,10 @@ $(document).ready(function () {
       dataType: "json",
       success: function (res) {
         console.log(res.loanInfo);
-        $("#loanType").val(res.loanInfo.LoanType);
+        $("#loanType").val(res.loanInfo.LoanType).trigger('change');
         $("#loanInfo").val(res.loanInfo.LoanInfo);
         $("#loanOrg").val(res.loanInfo.LoanOrganization);
-        $("#loancountry").val(res.loanInfo.country_id);
+        $("#loancountry").val(res.loanInfo.country_id).trigger('change');
         $("#creditorRelation").val(res.loanInfo.creditor_relation_id);
         $("#loanTermRange").val(res.loanInfo.term_range_id);
         $("#loanInterest").val(res.loanInfo.interest);
