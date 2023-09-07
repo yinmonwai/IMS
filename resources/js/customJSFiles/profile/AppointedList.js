@@ -157,7 +157,7 @@ $(document).ready(function () {
         );
 
         $("#empApprovalLetter").val(
-          item.LocalAddress,
+          item.ApproveLetterNo,
         );
         $("#comission-approval-date").val(
           item.ApproveDate,
