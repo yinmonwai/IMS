@@ -160,6 +160,7 @@ use App\Models\CustomRemark;
 use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\ForeignCapitalBroughtExtendHistory;
+use App\Models\ProfileConditionRemark;
 
 class AdminController extends Controller
 {
@@ -1654,6 +1655,12 @@ class AdminController extends Controller
                 'remark' => $request->remark,
             ]);
 
+        ProfileConditionRemark::create([
+            'status' => 0,
+            'remark' => $request->remark,
+            'profile_id' => $id,
+        ]);
+
         $profileRemark = ProfileRemark::where('profile_id', $id);
         $remark = $profileRemark->get();
         foreach ($remark as $result) {
@@ -1677,6 +1684,12 @@ class AdminController extends Controller
                 'status' => 3,
                 'remark' => $request->remark,
             ]);
+
+        ProfileConditionRemark::create([
+            'status' => 3,
+            'remark' => $request->remark,
+            'profile_id' => $id,
+        ]);
 
         $profileRemark = ProfileRemark::where('profile_id', $id);
         $remark = $profileRemark->get();

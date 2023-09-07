@@ -164,7 +164,7 @@
             <button id="defaultOpen" class="tablinksHead companyProfile btn btn-primary active"
                 onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">Company Profile</button>
             @if (
-                $profile->status != 2 &&
+                // $profile->status != 2 &&
                 ($profile->remark != null || $profile->profile_remark()->count())
             )
                 <button id="remark_btn"
@@ -4341,26 +4341,43 @@
     </form>
     </div>
     <div id="remark" class=" mb-5 tabcontentHead">
-        @if ($profile->status != 2)
-            <div class="bordercontent">
+        {{-- @if ($profile->status != 2) --}}
+        <div class="bordercontent">
+            @if (count($profile->profile_condition_remark) > 0 && $profile->status == 2)
                 <h3 class="text-center mt-4 ">
-                    @if ($profile->remark) Director @endif Remarks
+                    Director Remarks
                 </h3>
                 <div class="container">
                     <div class="container mb-5">
-                        @if ($profile->remark)
+                        @foreach ($profile->profile_condition_remark as $condition)
                             <div class="row">
                                 <div class="col-md-6">
-                                    {{ $profile->remark }}
+                                    {{ $condition?->status == 0 ? 'SendBack' : 'Reject' }} - {{ $condition?->remark }}
                                 </div>
                             </div>
-                        @else
-                            <x-remarks :remarks="$profile->profile_remark"/>
-                        @endif
+                        @endforeach
                     </div>
                 </div>
+            @endif
+
+            <h3 class="text-center mt-4 ">
+                @if ($profile->remark) Director @endif Officer Remarks
+            </h3>
+            <div class="container">
+                <div class="container mb-5">
+                    @if ($profile->remark)
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ $profile->remark }}
+                            </div>
+                        </div>
+                    @else
+                        <x-remarks :remarks="$profile->profile_remark"/>
+                    @endif
+                </div>
             </div>
-        @endif
+        </div>
+        {{-- @endif --}}
 
         {{-- <div class="bordercontent mt-4">
             <h3 class="text-center mt-4 ">

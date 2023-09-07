@@ -113,6 +113,11 @@ class Profile extends Model
         return $this->hasMany(ProfileRemarkHistory::class, 'profile_id', 'id');
     }
 
+    public function profile_condition_remark()
+    {
+        return $this->hasMany(ProfileConditionRemark::class, 'profile_id', 'id');
+    }
+
     public function capital_brought()
     {
         return $this->hasMany(ForeignCapitalBroughtInfo::class, 'profile_id', 'id');
