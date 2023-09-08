@@ -96,10 +96,10 @@
         </fieldset>
     </div> --}}
             <div class="col-md-12 mt-3">
-                <span class="mm">ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း <span
-                        class="text-danger">(သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
+                <span class="mm required">
+                    ရင်းနှီးမြှုပ်နှံမှုသက်တမ်း <span class="text-danger">(သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                 </span>
-                <span class="en">Investment Period <span class="text-danger">(Including previous
+                <span class="en required">Investment Period <span class="text-danger">(Including previous
                         investment period)</span>
                 </span>
                 <br>
@@ -149,10 +149,10 @@
             </x-yes-no-file>
 
             <div class="col-md-12 mt-4">
-                <span class="mm">တည်ဆောက်ရေးကာလ <span
+                <span class="mm required">တည်ဆောက်ရေးကာလ <span
                         class="text-danger">(သက်တမ်းတိုးခဲ့ပါကတိုးခဲ့သည်များကိုပါထည့်သွင်းရန်)</span>
                 </span>
-                <span class="en">Construction Period <span class="text-danger">(Including previous
+                <span class="en required">Construction Period <span class="text-danger">(Including previous
                         construction extend)</span>
                 </span>
                 <br>
@@ -224,7 +224,7 @@
             </x-yes-no-file>
 
             <div class="col-md-12 mt-3">
-                <b><span class="mm">ဒါရိုက်တာစာရင်း</span><span class="en"> Director
+                <b><span class="mm required">ဒါရိုက်တာစာရင်း</span><span class="en required"> Director
                         List</span></b>
                 <br>
                 <button type="button" class="mb-2 btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}"
@@ -275,8 +275,8 @@
                 </div>
             </div>
             <div class="col-md-12 mt-3">
-                <b><span class="mm">အစုရှယ်ယာရှင်
-                    </span><span class="en">Shareholder
+                <b><span class="mm required">အစုရှယ်ယာရှင်
+                    </span><span class="en required">Shareholder
                     </span></b>
                 <br>
                 <a class="mb-2 btn btn-sm btn-success {{ $profile->status == 2 ? 'd-none' : '' }}" data-bs-toggle="modal"
