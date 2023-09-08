@@ -4344,51 +4344,83 @@
         {{-- @if ($profile->status != 2) --}}
         <div class="bordercontent">
             @if (count($profile->profile_condition_remark) > 0 && $profile->status == 2)
+                <div class="bordercontent mt-4">
+                    <h3 class="text-center mt-4 ">
+                        Director Remarks
+                    </h3>
+                    <div class="container">
+                        <div class="container mb-5">
+                            @foreach ($profile->profile_condition_remark as $remark)
+                                <hr>
+                                <div class="row mt-2">
+                                    <div class="col-md-3">
+                                        <label>Status:</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @if ($remark->status == 0)
+                                            <span class="badge bg-success">Send Back</span>
+                                        @else
+                                            <span class="badge bg-danger">Reject</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-md-3">
+                                        <label>Remark:</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ $remark->remark }}
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-10">
+                                        <small style="color: blue;">Submitted Date :
+                                            {{ Carbon\Carbon::parse($remark->created_at)->format('d M Y H:i:s') }}</small>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            @endif
+            @if ($profile->remark)
                 <h3 class="text-center mt-4 ">
                     Director Remarks
                 </h3>
                 <div class="container">
                     <div class="container mb-5">
-                        @foreach ($profile->profile_condition_remark as $condition)
-                            <div class="row">
-                                <div class="col-md-6">
-                                    {{ $condition?->status == 0 ? 'SendBack' : 'Reject' }} - {{ $condition?->remark }}
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
-
-            <h3 class="text-center mt-4 ">
-                @if ($profile->remark) Director @endif Officer Remarks
-            </h3>
-            <div class="container">
-                <div class="container mb-5">
-                    @if ($profile->remark)
                         <div class="row">
                             <div class="col-md-6">
                                 {{ $profile->remark }}
                             </div>
                         </div>
-                    @else
-                        <x-remarks :remarks="$profile->profile_remark"/>
-                    @endif
+                    </div>
                 </div>
-            </div>
+            @endif
+            @if (count($profile->profile_remark) > 0)
+                <h3 class="text-center mt-4 ">
+                    Officer Remarks
+                </h3>
+                <div class="container">
+                    <div class="container mb-5">
+                        <x-remarks :remarks="$profile->profile_remark"/>
+                    </div>
+                </div>
+            @endif
         </div>
         {{-- @endif --}}
-
-        {{-- <div class="bordercontent mt-4">
-            <h3 class="text-center mt-4 ">
-                Remarks History
-            </h3>
-            <div class="container">
-                <div class="container mb-5">
-                    <x-remarks :remarks="$profile->profile_remark_history"/>
+        @if (count($profile->profile_remark_history) > 0)
+            <div class="bordercontent mt-4">
+                <h3 class="text-center mt-4 ">
+                    Remarks History
+                </h3>
+                <div class="container">
+                    <div class="container mb-5">
+                        <x-remarks :remarks="$profile->profile_remark_history"/>
+                    </div>
                 </div>
             </div>
-        </div> --}}
+        @endif
     </div>
     {{-- form end --}}
     </div>
