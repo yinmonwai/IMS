@@ -4343,10 +4343,10 @@
     <div id="remark" class=" mb-5 tabcontentHead">
         {{-- @if ($profile->status != 2) --}}
         <div class="bordercontent">
-            @if (count($profile->profile_condition_remark) > 0 && $profile->status == 2)
+            @if ((count($profile->profile_condition_remark) > 0 && $profile->status == 2) || (count($profile->profile_condition_remark) > 0 && $profile->status == 3))
                 <div class="bordercontent mt-4">
                     <h3 class="text-center mt-4 ">
-                        Director Remarks
+                        Director History Remarks
                     </h3>
                     <div class="container">
                         <div class="container mb-5">
@@ -4385,7 +4385,7 @@
             @endif
             @if ($profile->remark)
                 <h3 class="text-center mt-4 ">
-                    Director Remarks
+                    Director Remark
                 </h3>
                 <div class="container">
                     <div class="container mb-5">
