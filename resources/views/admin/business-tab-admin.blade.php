@@ -202,7 +202,7 @@
                                             ရှယ်ယာရှင်အမည်
                                         </th>
                                         <th>
-                                            တစ်စုနှုန်းထားတစ်စုနှုန်းထား
+                                            တစ်စုနှုန်းထား
                                         </th>
                                         <th>
                                             ရှယ်ယာအချိုး
@@ -228,9 +228,9 @@
                                                     {{ $result->GovernmentName }}
                                                 @endif
                                             </td>
-                                            <td>{{ $result->qty }}</td>
-                                            <td>{{ $result->ratio }}</td>
                                             <td>{{ $result->rate }}</td>
+                                            <td>{{ $result->ratio }}</td>
+                                            <td>{{ $result->total }}</td>
                                             <td>{{ $result->currency?->type }}</td>
                                             <td><button type="button"
                                                     class="btn btn-success show_shareHolder ms-1 btn-sm me-2"
