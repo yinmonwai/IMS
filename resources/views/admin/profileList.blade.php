@@ -22,6 +22,9 @@
         <li class="nav-item">
             <a class="nav-link  @if ( request('status') === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link  @if ( request('status') === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">Total</a>
+        </li>
     </ul>
 
     <div>
@@ -31,7 +34,12 @@
                 <tr>
                     <th scope="col">No</th>
                     <th scope="col">Company Name</th>
+                    @if (request('status') === 'all')
+                        <th scope="col">Status</th>
+                    @endif
                     <th scope="col">Apply Date</th>
+                    <th scope="col">Latest Assigned</th>
+                    <th scope="col">Assigned History</th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>
@@ -40,7 +48,44 @@
                     <tr>
                         <th>{{ $loop->index + 1 }}</th>
                         <th>{{ $profile->CompanyName }}</th>
+                        @if (request('status') === 'all')
+                        <th>
+                            @if ($profile->status == 0)
+                                <span class="badge badge-dark">Send Back</span>
+                            @elseif ($profile->status == 1)
+                                @if ($profile->profile_remark->isNotEmpty())
+                                    <span class="badge badge-warning">In Process</span>
+                                @elseif ($profile->profile_condition_remark->isNotEmpty())
+                                    <span class="badge badge-info">ReSubmit</span>
+                                @else
+                                    <span class="badge badge-primary">Applied</span>
+                                @endif
+                            @elseif ($profile->status == 2)
+                                <span class="badge badge-success">Approved</span>
+                            @elseif ($profile->status == 3)
+                                <span class="badge badge-danger">Rejected</span>
+                            @endif
+                        </th>
+                        @endif
                         <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
+                        <th>
+                            @php $caseOfficerNames = []; @endphp
+                            @foreach ($profile->profile_remark as $assign)
+                                @if ($assign->caseOfficer_name)
+                                    @php $caseOfficerNames[] = $assign->caseOfficer_name->UserName; @endphp
+                                @endif
+                            @endforeach
+                            <span>{{ implode(', ', $caseOfficerNames) ?: '-' }}</span>
+                        </th>
+                        <th>
+                            @php $caseOfficerHistoryNames = []; @endphp
+                            @foreach ($profile->profile_remark_history as $assign)
+                                @if ($assign->caseOfficer_name)
+                                    @php $caseOfficerHistoryNames[] = $assign->caseOfficer_name->UserName; @endphp
+                                @endif
+                            @endforeach
+                            <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
+                        </th>
                         <th>
                             @if ( request('status') === null )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
@@ -58,6 +103,9 @@
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'resubmitted' )
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'all' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                         </th>

@@ -1466,8 +1466,14 @@ class AdminController extends Controller
             })
             ->when($status == 'approved', function ($q) {
                 $q->where('status', 2);
+            })
+            ->when($status == 'all', function ($q) {
+                $q->where(function ($query) {
+                    $query->whereIn('status', [0, 3])
+                          ->whereNotNull('remark')
+                          ->orWhereIn('status', [1,2]);
+                });
             });
-
         return view('admin.profileList', [
             'profiles' => $profiles->paginate(20),
             'status' => $status,
