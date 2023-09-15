@@ -586,8 +586,8 @@
                     <div class="col-6 parentTypeSelect">
                         <fieldset class="form-group">
                             <label class="required">
-                                <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
-                                <span class="en">Organization Type</span>
+                                <span class="mm">ပင်မအဖွဲ့အစည်း အမျိုးအစား</span>
+                                <span class="en">Principal Organization Type</span>
                             </label>
                             <select class="form-control parentType" name="parentType"
                                 {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -608,8 +608,8 @@
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label class="required">
-                                    <span class="mm">ကုမ္ပဏီအမည်</span>
-                                    <span class="en">Company Name</span>
+                                    <span class="mm">ပင်မကုမ္ပဏီအမည်</span>
+                                    <span class="en">Principal Company Name</span>
                                 </label>
                                 <input id="parentCompanyName" class="form-control" name="parentCompanyName"
                                     value="{{ $profile->ParentCompanyName }}"
@@ -619,8 +619,8 @@
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label class="required">
-                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                    <span class="en">Company Registration No</span>
+                                    <span class="mm">ပင်မကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                    <span class="en">Principal Company Registration No</span>
                                 </label>
                                 <input id="parentRegistrationNo" class="form-control" name="ParentRegistrationNo"
                                     value="{{ $profile->ParentRegistrationNo }}"
@@ -630,8 +630,8 @@
                         <div class="col-6 mt-3">
                             <fieldset class="form-group">
                                 <label class="required">
-                                    <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
-                                    <span class="en">Company Registration Date</span>
+                                    <span class="mm">ပင်မကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
+                                    <span class="en">Principal Company Registration Date</span>
                                 </label>
                                 <input id="parentCompanyRegistrationDate" type="date" class="form-control"
                                     name="parent_company_registration_date"
@@ -1389,8 +1389,8 @@
                         <div class="col-6 current_parentTypeSelect">
                             <fieldset class="form-group">
                                 <label class="required">
-                                    <span class="mm">အဖွဲ့အစည်း အမျိုးအစား</span>
-                                    <span class="en">Organization Type</span>
+                                    <span class="mm">ပင်မအဖွဲ့အစည်း အမျိုးအစား</span>
+                                    <span class="en">Principal Organization Type</span>
                                 </label>
                                 <select class="form-control current_parentType" name="current_parentType"
                                     {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -1411,8 +1411,8 @@
                             <div class="col-6 mt-3">
                                 <fieldset class="form-group">
                                     <label class="required">
-                                        <span class="mm">ကုမ္ပဏီအမည်</span>
-                                        <span class="en">Company Name</span>
+                                        <span class="mm">ပင်မကုမ္ပဏီအမည်</span>
+                                        <span class="en">Principal Company Name</span>
                                     </label>
                                     <input id="current_parentCompanyName" class="form-control" name="current_parentCompanyName"
                                         value="{{ $profile->current_ParentCompanyName }}"
@@ -1422,8 +1422,8 @@
                             <div class="col-6 mt-3">
                                 <fieldset class="form-group">
                                     <label class="required">
-                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
-                                        <span class="en">Company Registration No</span>
+                                        <span class="mm">ပင်မကုမ္ပဏီမှတ်ပုံတင်အမှတ်</span>
+                                        <span class="en">Principal Company Registration No</span>
                                     </label>
                                     <input id="current_parentRegistrationNo" class="form-control" name="current_ParentRegistrationNo"
                                         value="{{ $profile->current_ParentRegistrationNo }}"
@@ -1433,8 +1433,8 @@
                             <div class="col-6 mt-3">
                                 <fieldset class="form-group">
                                     <label class="required">
-                                        <span class="mm">ကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
-                                        <span class="en">Company Registration Date</span>
+                                        <span class="mm">ပင်မကုမ္ပဏီမှတ်ပုံတင်ထားသည့်ရက်စွဲ</span>
+                                        <span class="en">Principal Company Registration Date</span>
                                     </label>
                                     <input id="current_parentCompanyRegistrationDate" type="date" class="form-control"
                                         name="current_parent_company_registration_date"
@@ -1774,8 +1774,8 @@
             $('.parentType').change(function(e){
                 var select = $(this).val();
                 if (select == 'Company') {
-                    $('.parent_address_mm').html("ကုမ္ပဏီလိပ်စာ");
-                    $('.parent_address_en').html("Company Address");
+                    $('.parent_address_mm').html("ပင်မကုမ္ပဏီလိပ်စာ");
+                    $('.parent_address_en').html("Principal Company Address");
                 } else if (select == 'Government') {
                     $('.parent_address_mm').html("အစိုးရဌာနလိပ်စာ");
                     $('.parent_address_en').html("Government Department Address");
@@ -1797,8 +1797,8 @@
             $('.current_parentType').change(function(e){
                 var select = $(this).val();
                 if (select == 'Company') {
-                    $('.current_parent_address_mm').html("ကုမ္ပဏီလိပ်စာ");
-                    $('.current_parent_address_en').html("Company Address");
+                    $('.current_parent_address_mm').html("ပင်မကုမ္ပဏီလိပ်စာ");
+                    $('.current_parent_address_en').html("Principal Company Address");
                 } else if (select == 'Government') {
                     $('.current_parent_address_mm').html("အစိုးရဌာနလိပ်စာ");
                     $('.current_parent_address_en').html("Government Department Address");
