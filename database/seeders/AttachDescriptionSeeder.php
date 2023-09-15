@@ -179,6 +179,11 @@ class AttachDescriptionSeeder extends Seeder
                 'nameMM' => 'တည်ဆောက်၊ လုပ်ဆောင်၊ လွှဲပြောင်းခြင်းဆိုင်ရာ သဘောတူစာချုပ်',
                 'group' => '1',
                 'tag_name' => 'transfer_agreement_attach',
+            ], [
+                'name' => 'Company Extract',
+                'nameMM' => 'ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်',
+                'group' => '0',
+                'tag_name' => 'company_extract_attach',
             ],
         ];
 
