@@ -23,7 +23,7 @@
             <a class="nav-link  @if ( request('status') === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">Total</a>
+            <a class="nav-link  @if ( request('status') === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All</a>
         </li>
     </ul>
 
