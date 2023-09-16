@@ -36,10 +36,10 @@
                     <th scope="col">Company Name</th>
                     @if (request('status') === 'all')
                         <th scope="col">Status</th>
+                        <th scope="col">Latest Assigned</th>
+                        <th scope="col">Assigned History</th>
                     @endif
                     <th scope="col">Apply Date</th>
-                    <th scope="col">Latest Assigned</th>
-                    <th scope="col">Assigned History</th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>
@@ -66,8 +66,6 @@
                                 <span class="badge badge-danger">Rejected</span>
                             @endif
                         </th>
-                        @endif
-                        <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
                         <th>
                             @php $caseOfficerNames = []; @endphp
                             @foreach ($profile->profile_remark as $assign)
@@ -86,6 +84,8 @@
                             @endforeach
                             <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
                         </th>
+                        @endif
+                        <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
                         <th>
                             @if ( request('status') === null )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>

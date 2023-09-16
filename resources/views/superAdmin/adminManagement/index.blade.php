@@ -33,7 +33,7 @@
                         @if ($admin->permitType_id == 1)
                             <td>မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုကော်မရှင်</td>
                         @else
-                            <td>{{ $admin->permit_type->type }}</td>
+                            <td>{{ $admin->permit_type ? $admin->permit_type->type : '-' }}</td>
                         @endif
                         <td>
                             <a href="{{ route('adminManagementCreate', $admin->id) }}" class="btn btn-green btn-sm">Edit</a>

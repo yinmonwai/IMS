@@ -1443,7 +1443,8 @@ class AdminController extends Controller
                     $q->has('profile_remark')
                         ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
                 } else {
-                    $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                    // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                    $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', admin()->sections->first()->id));
                 }
             })
             ->when($status == 'inprocess', function ($q) use ($director) {
@@ -1453,7 +1454,8 @@ class AdminController extends Controller
                         ->has('profile_remark', '<', 4)
                         ->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
                 } else {
-                    $q->whereHas('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                    // $q->whereHas('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                    $q->whereHas('profile_remark');
                 }
             })
             ->when($status == 'sendback', function ($q) {
