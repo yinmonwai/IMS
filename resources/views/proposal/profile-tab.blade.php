@@ -1569,6 +1569,9 @@
                     </div>
                 </div>
             </div>
+            <div class="row mt-2">
+                <x-file class="col" :item="$files->pull('commission_approve_attach')" />
+            </div>
         </div>
     </div>
 </div>

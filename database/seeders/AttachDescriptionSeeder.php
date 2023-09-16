@@ -184,6 +184,11 @@ class AttachDescriptionSeeder extends Seeder
                 'nameMM' => 'ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်',
                 'group' => '0',
                 'tag_name' => 'company_extract_attach',
+            ], [
+                'name' => 'Commission Approve Letter',
+                'nameMM' => 'ကော်မရှင်ခွင့်ပြုစာ',
+                'group' => '0',
+                'tag_name' => 'commission_approve_attach',
             ],
         ];
 

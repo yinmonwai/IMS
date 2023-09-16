@@ -12,7 +12,9 @@ class InvestorController extends Controller
 
     function __construct()
     {
-        $this->desc_tag_names = [];
+        $this->desc_tag_names = [
+            'commission_approve_attach',
+        ];
     }
 
     public function index()
