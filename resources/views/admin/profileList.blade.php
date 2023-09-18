@@ -13,19 +13,25 @@
             </li>
         @endif
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process</a>
+            <a class="nav-link
+            @if ( $status == 'assign' )
+                active
+            @endif" href="{{ route('profiles.index', ['status' => 'assign']) }}">Assign</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
+            <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'sendback' ) active @endif" href="{{ route('profiles.index', ['status' => 'sendback']) }}">Sendback</a>
+            <a class="nav-link  @if ( $status === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
+            <a class="nav-link  @if ( $status === 'sendback' ) active @endif" href="{{ route('profiles.index', ['status' => 'sendback']) }}">Sendback</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( request('status') === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All</a>
+            <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link  @if ( $status === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All</a>
         </li>
     </ul>
 

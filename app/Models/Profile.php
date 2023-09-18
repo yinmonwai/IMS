@@ -221,4 +221,8 @@ class Profile extends Model
     public function getPhaseMissingAttribute() {
         return $this->is_phase_construction && $this->construction_period()->whereNull('phase')->exists();
     }
+
+    public function assign_admin(){
+        return $this->hasOne(Admin::class, 'id', 'assign_id');
+    }
 }

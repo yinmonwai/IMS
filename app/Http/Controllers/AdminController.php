@@ -1432,7 +1432,12 @@ class AdminController extends Controller
 
     public function profiles()
     {
-        $status = request('status', 'applied');
+        $status = null;
+        if (admin()->rank_id == 4 || admin()->rank_id == 5) {
+            $status = request('status', 'applied');
+        } else {
+            $status = request('status', 'assign');
+        }
         $director = admin()->can('approve');
 
         $profiles = Profile::latest()
@@ -1446,6 +1451,14 @@ class AdminController extends Controller
                     // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
                     // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', admin()->sections->first()->id));
                     $q->whereDoesntHave('profile_remark');
+                }
+            })
+            ->when($status == 'assign', function($q) use ($director) {
+                $q->where('status' , 4);
+                if ($director) {
+                    # code...
+                } else {
+                    $q->where('assign_id', admin()->id);
                 }
             })
             ->when($status == 'inprocess', function ($q) use ($director) {
@@ -1474,7 +1487,7 @@ class AdminController extends Controller
                 $q->where(function ($query) {
                     $query->whereIn('status', [0, 3])
                           ->whereNotNull('remark')
-                          ->orWhereIn('status', [1,2]);
+                          ->orWhereIn('status', [1, 2]);
                 });
             });
         return view('admin.profileList', [
