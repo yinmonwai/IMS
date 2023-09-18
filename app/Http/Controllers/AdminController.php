@@ -1444,7 +1444,8 @@ class AdminController extends Controller
                         ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
                 } else {
                     // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
-                    $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', admin()->sections->first()->id));
+                    // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', admin()->sections->first()->id));
+                    $q->whereDoesntHave('profile_remark');
                 }
             })
             ->when($status == 'inprocess', function ($q) use ($director) {

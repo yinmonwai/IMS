@@ -7,9 +7,11 @@
     <h1 class="mb-4">Company Profile</h1>
 
     <ul class="nav nav-pills mb-2">
-        <li class="nav-item">
-            <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">Applied</a>
-        </li>
+        @if (auth()->user()->rank->id==4 || auth()->user()->rank->id==5)
+            <li class="nav-item">
+                <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">Applied</a>
+            </li>
+        @endif
         <li class="nav-item">
             <a class="nav-link  @if ( request('status') === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process</a>
         </li>
