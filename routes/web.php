@@ -870,6 +870,7 @@ Route::prefix('profiles')->name('profiles.')->group(function () {
     Route::get('/', [AdminController::class, 'profiles'])->name('index');
     Route::get('/{id}', [AdminController::class, 'profile'])->name('show');
 });
+Route::get('/assignfilter', [AdminController::class, 'assignfilter'])->name('assignfilter');
 
 // AdminProfile
 Route::get('/adminProfile', function () {

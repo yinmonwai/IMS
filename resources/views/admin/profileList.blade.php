@@ -36,7 +36,19 @@
     </ul>
 
     <div>
-
+        @if ($status === 'assign' && (admin()->rank->id ==  4 || admin()->rank->id == 5))
+            <div class="mb-2 col-md-3">
+                <form method="GET" action="{{ route('assignfilter') }}" class="d-flex">
+                    @csrf
+                    <input type="hidden" name="status" value="{{ $status }}">
+                    <select name="assign_filter" id="assign_filter" class="form-select mx-2">
+                        <option value="0" @if ($a_f == 0) selected @endif>Assigned By</option>
+                        <option value="1"@if ($a_f == 1) selected @endif>Assigned To</option>
+                    </select>
+                    <button type="submit" id="assignfilter_submit" class="btn btn-primary mx-2">Filter</button>
+                </form>
+            </div>
+        @endif
         <table class="table w-100 table-bordered text-center">
             <thead class="text-center">
                 <tr>
@@ -46,6 +58,10 @@
                         <th scope="col">Status</th>
                         <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th>
+                    @endif
+                    @if (request('status') === 'assign')
+                        <th scope="col">Assigned By</th>
+                        <th scope="col">Assigned To</th>
                     @endif
                     <th scope="col">Apply Date</th>
                     <th scope="col">Action</th>
@@ -57,41 +73,45 @@
                         <th>{{ $loop->index + 1 }}</th>
                         <th>{{ $profile->CompanyName }}</th>
                         @if (request('status') === 'all')
-                        <th>
-                            @if ($profile->status == 0)
-                                <span class="badge badge-dark">Send Back</span>
-                            @elseif ($profile->status == 1)
-                                @if ($profile->profile_remark->isNotEmpty())
-                                    <span class="badge badge-warning">In Process</span>
-                                @elseif ($profile->profile_condition_remark->isNotEmpty())
-                                    <span class="badge badge-info">ReSubmit</span>
-                                @else
-                                    <span class="badge badge-primary">Applied</span>
+                            <th>
+                                @if ($profile->status == 0)
+                                    <span class="badge badge-dark">Send Back</span>
+                                @elseif ($profile->status == 1)
+                                    @if ($profile->profile_remark->isNotEmpty())
+                                        <span class="badge badge-warning">In Process</span>
+                                    @elseif ($profile->profile_condition_remark->isNotEmpty())
+                                        <span class="badge badge-info">ReSubmit</span>
+                                    @else
+                                        <span class="badge badge-primary">Applied</span>
+                                    @endif
+                                @elseif ($profile->status == 2)
+                                    <span class="badge badge-success">Approved</span>
+                                @elseif ($profile->status == 3)
+                                    <span class="badge badge-danger">Rejected</span>
                                 @endif
-                            @elseif ($profile->status == 2)
-                                <span class="badge badge-success">Approved</span>
-                            @elseif ($profile->status == 3)
-                                <span class="badge badge-danger">Rejected</span>
-                            @endif
-                        </th>
-                        <th>
-                            @php $caseOfficerNames = []; @endphp
-                            @foreach ($profile->profile_remark as $assign)
-                                @if ($assign->caseOfficer_name)
-                                    @php $caseOfficerNames[] = $assign->caseOfficer_name->UserName; @endphp
-                                @endif
-                            @endforeach
-                            <span>{{ implode(', ', $caseOfficerNames) ?: '-' }}</span>
-                        </th>
-                        <th>
-                            @php $caseOfficerHistoryNames = []; @endphp
-                            @foreach ($profile->profile_remark_history as $assign)
-                                @if ($assign->caseOfficer_name)
-                                    @php $caseOfficerHistoryNames[] = $assign->caseOfficer_name->UserName; @endphp
-                                @endif
-                            @endforeach
-                            <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
-                        </th>
+                            </th>
+                            <th>
+                                @php $caseOfficerNames = []; @endphp
+                                @foreach ($profile->profile_remark as $assign)
+                                    @if ($assign->caseOfficer_name)
+                                        @php $caseOfficerNames[] = $assign->caseOfficer_name->UserName; @endphp
+                                    @endif
+                                @endforeach
+                                <span>{{ implode(', ', $caseOfficerNames) ?: '-' }}</span>
+                            </th>
+                            <th>
+                                @php $caseOfficerHistoryNames = []; @endphp
+                                @foreach ($profile->profile_remark_history as $assign)
+                                    @if ($assign->caseOfficer_name)
+                                        @php $caseOfficerHistoryNames[] = $assign->caseOfficer_name->UserName; @endphp
+                                    @endif
+                                @endforeach
+                                <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
+                            </th>
+                        @endif
+                        @if ($status === 'assign')
+                            <th>{{ $profile->assignby_admin->UserName }}</th>
+                            <th>{{ $profile->assign_admin->UserName }}</th>
                         @endif
                         <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
                         <th>

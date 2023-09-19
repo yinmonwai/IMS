@@ -1442,7 +1442,7 @@ class AdminController extends Controller
 
         $profiles = Profile::latest()
             ->when($status == 'applied', function ($q) use ($director) {
-                $q->where('status', 1)->where('assign_id', null);
+                $q->where('status', 1)->where('assign_id', null)->where('assignby_id', null);
                 if ($director) {
                     // $q->has('profile_remark', 4) original condition
                     $q->has('profile_remark')
@@ -1490,9 +1490,27 @@ class AdminController extends Controller
                           ->orWhereIn('status', [1, 2]);
                 });
             });
+            $assignfil = null;
         return view('admin.profileList', [
             'profiles' => $profiles->paginate(20),
             'status' => $status,
+            'a_f' => $assignfil,
+        ]);
+    }
+
+    public function assignfilter(Request $request){
+        if ($request->assign_filter == 1) {
+            $profiles = Profile::where('assignby_id', admin()->id)->paginate(20);
+        } else {
+            $profiles = Profile::where('assign_id', admin()->id)->paginate(20);
+        }
+        $status = $request->status;
+        $assignfil = $request->assign_filter;
+
+        return view('admin.profileList', [
+            'profiles' => $profiles,
+            'status' => $status,
+            'a_f' => $assignfil,
         ]);
     }
 
@@ -1652,6 +1670,7 @@ class AdminController extends Controller
         $profile = Profile::where('id', $request->profileId)->first();
         $profile->update([
             'status' => 4,
+            'assignby_id' => admin()->id,
             'assign_id' => $request->assign_id,
         ]);
         return redirect()->route('profiles.index');
