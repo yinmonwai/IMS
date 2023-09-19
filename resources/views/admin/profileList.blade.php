@@ -59,7 +59,7 @@
                         <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th>
                     @endif
-                    @if (request('status') === 'assign')
+                    @if ($status === 'assign')
                         <th scope="col">Assigned By</th>
                         <th scope="col">Assigned To</th>
                     @endif
