@@ -1442,7 +1442,7 @@ class AdminController extends Controller
 
         $profiles = Profile::latest()
             ->when($status == 'applied', function ($q) use ($director) {
-                $q->where('status', 1);
+                $q->where('status', 1)->where('assign_id', null);
                 if ($director) {
                     // $q->has('profile_remark', 4) original condition
                     $q->has('profile_remark')
@@ -1579,6 +1579,9 @@ class AdminController extends Controller
         $actual_services = ActualService::where('profile_id', $request->id)->with(['currency','hs_code'])->get()->groupBy('export_type');
         $machine_types = MachineType::all();
 
+        //assignAdmins
+        $admins = Admin::where('rank_id', '>', 1)->where('rank_id', '<', 6)->where('permitType_id', Auth::user()->permitType_id)->get();
+
         View::share([
             'profile' => $profile,
             'files' => ProfileAttachDescription::all()->keyBy('tag_name'),
@@ -1640,8 +1643,18 @@ class AdminController extends Controller
             'landRents',
             'landAreas',
             'landTypes',
-            'zones'
+            'zones',
+            'admins',
         ));
+    }
+
+    public function assignProfile(Request $request){
+        $profile = Profile::where('id', $request->profileId)->first();
+        $profile->update([
+            'status' => 4,
+            'assign_id' => $request->assign_id,
+        ]);
+        return redirect()->route('profiles.index');
     }
 
     public function profileRemarkStore(Request $request)

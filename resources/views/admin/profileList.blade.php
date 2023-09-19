@@ -98,6 +98,9 @@
                             @if ( request('status') === null )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
+                            @if ( request('status') === 'assign' )
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
                             @if ( request('status') === 'inprocess' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif

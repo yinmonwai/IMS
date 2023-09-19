@@ -4320,7 +4320,7 @@
 
         @if (!admin()->can('approve') && $profile->status == 1 && !$profile->remarked(admin()))
             <button class="bg-success btn btn-green button" type="button" data-bs-toggle="modal"
-                data-bs-target="#submitModal">Submit</button>
+                data-bs-target="#assignModal">Assign</button>
         @endif
 
         @if ($profile->approvable() && admin()->can('approve'))
@@ -4427,7 +4427,39 @@
     </div>
     {{-- form end --}}
     </div>
-
+    <div id="assignModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="assignModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="assignModalLabel" class="modal-title">တာဝန်ပေးအပ်ရန်လူတစ်ဦးကို ‌ရွေးချယ်ပါ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('assignProfile') }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body ">
+                        <input type="text" hidden value="{{ $profile->id }}" name="profileId">
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <label>အရာရှိများ</label>
+                                <br />
+                                <select name="assign_id" class="form-control mt-2">
+                                    <option value="">Choose officer to assign</option>
+                                    @foreach ($admins as $admin)
+                                        <option value="{{$admin->id}}">{{$admin->UserName}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success ">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     <div id="submitModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
         aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog ">
