@@ -520,7 +520,7 @@
                                                         @forelse ($land->buildings as $building)
                                                             <tr>
                                                                 <td>{{ $building->qty }}</td>
-                                                                <td>{{ $building->unit }}</td>
+                                                                <td>{{ $building->unit == 'feet' ? 'စတုရန်းပေ' : 'စတုရန်းမီတာ' }}</td>
                                                                 <td>{{ $building->area }}</td>
                                                                 <td>{{ $building->floor }}</td>
                                                             </tr>

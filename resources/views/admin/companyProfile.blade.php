@@ -4318,7 +4318,7 @@
 
     <div class="mt-3 d-flex justify-content-left ms-4 mb-4 gap-2">
 
-        @if (!admin()->can('approve') && $profile->status == 1 && !$profile->remarked(admin()))
+        @if (!admin()->can('approve') && $profile->status == 1 && $profile->remarked(admin()) && $profile->assignby_id != admin()->id)
             <button class="bg-success btn btn-green button" type="button" data-bs-toggle="modal"
                 data-bs-target="#assignModal">Assign</button>
         @endif
@@ -4337,9 +4337,13 @@
                 Reject
             </button>
         @endif
-        @if (!admin()->can('approve') && $profile->status == 4)
+        @if (!admin()->can('approve') && $profile->status == 4 && $profile->assign_id == admin()->id)
             <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
-                data-bs-target="#submitModal">Submit</button>
+                data-bs-target="#submitModal">Save</button>
+        @endif
+        @if ($profile->status == 1 && $profile->profile_remark->isNotEmpty() && $profile->assign_id != admin()->id)
+            <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
+            data-bs-target="#submitModal">Remark</button>
         @endif
         <a class="btn btn-outline-danger" href="{{ URL::previous() }}">Back</a>
     </div>

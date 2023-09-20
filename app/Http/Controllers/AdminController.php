@@ -1686,9 +1686,11 @@ class AdminController extends Controller
             'submitted_section_id' => Auth::user()->sections[0]->id,
         ]);
         $profile = Profile::where('id', $request->profileId)->first();
-        $profile->update([
-            'status' =>1,
-        ]);
+        if ($profile->assign_id == admin()->id) {
+            $profile->update([
+                'status' =>1,
+            ]);
+        }
 
         return redirect()->route('profiles.index');
     }
