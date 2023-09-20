@@ -1461,6 +1461,9 @@ class AdminController extends Controller
                     $q->where('assign_id', admin()->id);
                 }
             })
+            ->when($status == 'submitted', function($q) {
+                $q->where('status' , 5);
+            })
             ->when($status == 'inprocess', function ($q) use ($director) {
                 $q->where('status', 1);
                 if ($director) {
@@ -1488,7 +1491,7 @@ class AdminController extends Controller
                     $query->whereIn('status', [0, 3])
                           ->whereNotNull('remark')
                           ->orWhereIn('status', [1, 2]);
-                });
+            });
             });
             $assignfil = null;
         return view('admin.profileList', [
@@ -1675,6 +1678,15 @@ class AdminController extends Controller
         ]);
         return redirect()->route('profiles.index');
     }
+
+    public function confirmState(Request $request){
+        $profile = Profile::where('id', $request->profileId)->first();       
+        $profile->update([
+            'status' => 5,
+        ]);
+        return redirect()->route('profiles.index');
+    }
+
 
     public function profileRemarkStore(Request $request)
     {

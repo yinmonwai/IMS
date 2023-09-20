@@ -980,6 +980,7 @@ Route::controller(AdminController::class)->group(function () {
     Route::post('/printAmendNotesheet/{id}', 'printAmendNotesheet')->name('printAmendNotesheet');
 
     Route::post('/assign', 'assignProfile')->name('assignProfile');
+    Route::post('/confirm', 'confirmState')->name('confirmState');
     Route::post('/profileRemarkStore', 'profileRemarkStore')->name('profileRemarkStore');
     Route::get('/companyProfileApprove/{profileId}', 'companyProfileApprove')->name('companyProfileApprove');
     Route::post('/companyProfileSendback/{profileId}', 'companyProfileSendback')->name('companyProfileSendback');

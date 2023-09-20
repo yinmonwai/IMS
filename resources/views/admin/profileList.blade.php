@@ -12,14 +12,16 @@
                 <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">Applied</a>
             </li>
         @endif
-        <li class="nav-item">
-            <a class="nav-link
-            @if ( $status == 'assign' )
-                active
-            @endif" href="{{ route('profiles.index', ['status' => 'assign']) }}">Assign</a>
-        </li>
+        @if (auth()->user()->rank->id!=6 && auth()->user()->rank->id!=7 && auth()->user()->rank->id!=8)
+            <li class="nav-item">
+                <a class="nav-link @if ( $status == 'assign' ) active @endif" href="{{ route('profiles.index', ['status' => 'assign']) }}">Assign</a>
+            </li>
+        @endif
         <li class="nav-item">
             <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted</a>
         </li>
         <li class="nav-item">
             <a class="nav-link  @if ( $status === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
@@ -59,7 +61,7 @@
                         <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th>
                     @endif
-                    @if ($status === 'assign')
+                    @if ($status === 'assign' || $status === 'inprocess')
                         <th scope="col">Assigned By</th>
                         <th scope="col">Assigned To</th>
                     @endif
@@ -109,9 +111,9 @@
                                 <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
                             </th>
                         @endif
-                        @if ($status === 'assign')
-                            <th>{{ $profile->assignby_admin->UserName }}</th>
-                            <th>{{ $profile->assign_admin->UserName }}</th>
+                        @if ($status === 'assign' || $status === 'inprocess')
+                            <th>{{ $profile->assignby_admin?->UserName }}</th>
+                            <th>{{ $profile->assign_admin?->UserName }}</th>
                         @endif
                         <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
                         <th>
@@ -123,6 +125,9 @@
                             @endif
                             @if ( request('status') === 'inprocess' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'submitted' )
+                            <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'approved' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
