@@ -4337,7 +4337,10 @@
                 Reject
             </button>
         @endif
-
+        @if (!admin()->can('approve') && $profile->status == 4)
+            <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#submitModal">Submit</button>
+        @endif
         <a class="btn btn-outline-danger" href="{{ URL::previous() }}">Back</a>
     </div>
     </div>

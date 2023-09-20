@@ -1445,8 +1445,8 @@ class AdminController extends Controller
                 $q->where('status', 1)->where('assign_id', null)->where('assignby_id', null);
                 if ($director) {
                     // $q->has('profile_remark', 4) original condition
-                    $q->has('profile_remark')
-                        ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
+                    // $q->has('profile_remark')
+                    //     ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
                 } else {
                     // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
                     // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', admin()->sections->first()->id));
@@ -1684,6 +1684,10 @@ class AdminController extends Controller
             'remark' => $request->remark,
             'submitted_by' => Auth::user()->id,
             'submitted_section_id' => Auth::user()->sections[0]->id,
+        ]);
+        $profile = Profile::where('id', $request->profileId)->first();
+        $profile->update([
+            'status' =>1,
         ]);
 
         return redirect()->route('profiles.index');
