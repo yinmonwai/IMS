@@ -1488,6 +1488,9 @@ class AdminController extends Controller
             ->when($status == 'approved', function ($q) {
                 $q->where('status', 2);
             })
+            ->when($status == 'resubmit', function ($q) {
+                $q->where('status', 7)->where('assign_id', admin()->id);
+            })
             ->when($status == 'turndown', function ($q) {
                 $q->where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
                     $q->where('admin_id', admin()->id);
@@ -1495,7 +1498,7 @@ class AdminController extends Controller
             })
             ->when($status == 'all', function ($q) {
                 $q->where(function ($query) {
-                    $query->whereIn('status', [0, 3, 6, 4])
+                    $query->whereIn('status', [0, 3, 6, 4, 5])
                           ->whereNotNull('remark')
                           ->orWhereIn('status', [1, 2]);
             });

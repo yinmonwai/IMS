@@ -4340,7 +4340,7 @@
                 Reject
             </button>
         @endif
-        @if (!admin()->can('approve') && ($profile->status == 4 || $profile->status == 6) && $profile->assign_id == admin()->id)
+        @if (!admin()->can('approve') && ($profile->status == 4 || $profile->status == 6 || $profile->status == 7) && $profile->assign_id == admin()->id)
             <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
                 data-bs-target="#submitModal">Save</button>
         @endif
@@ -4415,7 +4415,7 @@
                                     <label>Director Name:</label>
                                 </div>
                                 <div class="col-md-6">
-                                    {{ $remark->director_name ? $remark->director_name->UserName : 'director' }}
+                                    {{ $remark->director_name ? $remark->director_name->UserName : 'Director' }}
                                 </div>
                             </div>
                             <div class="row mt-2">

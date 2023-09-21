@@ -36,6 +36,9 @@
             <a class="nav-link  @if ( $status === 'turndown' ) active @endif" href="{{ route('profiles.index', ['status' => 'turndown']) }}">Turn Down</a>
         </li>
         <li class="nav-item">
+            <a class="nav-link  @if ( $status === 'resubmit' ) active @endif" href="{{ route('profiles.index', ['status' => 'resubmit']) }}">Resubmit</a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link  @if ( $status === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All</a>
         </li>
     </ul>
@@ -64,7 +67,7 @@
                         {{-- <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th> --}}
                     @endif
-                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all')
+                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit')
                         <th scope="col">Assigned By</th>
                         <th scope="col">Assigned To</th>
                     @endif
@@ -86,7 +89,7 @@
                                     <span class="badge badge-dark">Send Back</span>
                                 @elseif ($profile->status == 1 && $profile->profile_remark->isNotEmpty())
                                     <span class="badge badge-warning">In Process</span>
-                                @elseif ($profile->status == 4 && $profile->profile_condition_remark->isNotEmpty() && $profile->profile_remark->isEmpty())
+                                @elseif ($profile->status == 7 && $profile->profile_condition_remark->isNotEmpty() && $profile->profile_remark->isEmpty())
                                     <span class="badge badge-info">ReSubmit</span>
                                 @elseif ($profile->status == 4 && $profile->profile_remark->isEmpty())
                                     <span class="badge badge-info">Assign</span>
@@ -96,6 +99,8 @@
                                     <span class="badge badge-success">Approved</span>
                                 @elseif ($profile->status == 6)
                                     <span class="badge badge-secondary">Turn Down</span>
+                                @elseif ($profile->status == 5)
+                                    <span class="badge badge-pink">Submitted</span>
                                 @elseif ($profile->status == 3)
                                     <span class="badge badge-danger">Rejected</span>
                                 @endif
@@ -119,7 +124,7 @@
                                 <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
                             </th> --}}
                         @endif
-                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all')
+                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit')
                             <th>{{ $profile->assignby_admin?->UserName }}</th>
                             <th>{{ $profile->assign_admin?->UserName }}</th>
                         @endif
@@ -152,7 +157,7 @@
                             @if ( request('status') === 'turndown' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'resubmitted' )
+                            @if ( request('status') === 'resubmit' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'all' )
