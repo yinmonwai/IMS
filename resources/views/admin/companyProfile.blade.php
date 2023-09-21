@@ -4323,7 +4323,7 @@
                 data-bs-target="#assignModal">Assign</button>
         @endif
 
-        @if ($profile->approvable() && admin()->can('approve'))
+        @if ($profile->approvable() && admin()->can('approve') && $profile->status == 5)
             @if($profile->status != 2)
                 <a class="btn btn-success" href="{{ route('companyProfileApprove', $profile->id) }}"
                     onclick="return confirm('Are you sure you want to approve ?')">
@@ -4333,11 +4333,14 @@
             <button class="btn btn-warning" type="button" data-bs-toggle="modal" data-bs-target="#sendbackModal">
                 Send Back
             </button>
+            <button class="btn btn-info" type="button" data-bs-toggle="modal" data-bs-target="#turndownModal">
+                Turn Down
+            </button>
             <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#rejectModal">
                 Reject
             </button>
         @endif
-        @if (!admin()->can('approve') && $profile->status == 4 && $profile->assign_id == admin()->id)
+        @if (!admin()->can('approve') && ($profile->status == 4 || $profile->status == 6) && $profile->assign_id == admin()->id)
             <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
                 data-bs-target="#submitModal">Save</button>
         @endif
@@ -4399,15 +4402,51 @@
             @endif
             @if ($profile->remark)
                 <h3 class="text-center mt-4 ">
-                    Director Remark
+                    Director Remarks
                 </h3>
                 <div class="container">
                     <div class="container mb-5">
-                        <div class="row">
-                            <div class="col-md-6">
-                                {{ $profile->remark }}
+                        @foreach ($profile->profile_condition_remark as $remark)
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>Director Name:</label>
+                                </div>
+                                <div class="col-md-6">
+                                    {{ $remark->director_name ? $remark->director_name->UserName : 'director' }}
+                                </div>
                             </div>
-                        </div>
+                            <div class="row mt-2">
+                                <div class="col-md-3">
+                                    <label>Status:</label>
+                                </div>
+                                <div class="col-md-6">
+                                    @if ($remark->status == 1)
+                                        <span class="badge bg-success">Approve</span>
+                                    @elseif ($remark->status == 3)
+                                        <span class="badge bg-danger">Reject</span>
+                                    @elseif ($remark->status == 6)
+                                        <span class="badge bg-info">Turn Down</span>
+                                    @else
+                                        <span class="badge bg-warning">Send Back</span>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-md-3">
+                                    <label>Remark:</label>
+                                </div>
+                                <div class="col-md-6 overflow-auto">
+                                    {{ $remark->remark }}
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-10">
+                                    <small style="color: blue;">Submitted Date :
+                                        {{ Carbon\Carbon::parse($remark->created_at)->format('d M Y H:i:s') }}</small>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             @endif
@@ -4539,6 +4578,35 @@
             </div>
         </div>
     </div>
+    <div id="turndownModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="exampleModalLabel" class="modal-title"> မှတ်ချက်ရေးသွင်းရန်</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('companyProfileTurnDown', $profile->id) }}" method="post"
+                    enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-body ">
+                        <div class="row mt-2">
+                            <div class="col-md-12">
+                                <label>မှတ်ချက်</label>
+                                <br />
+                                <textarea class="form-control mt-2" name="remark" style="height: 300px;" placeholder="မှတ်ချက်ရေးပါ ...."
+                                    ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success ">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     <div id="rejectModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
         aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog ">
@@ -4579,7 +4647,7 @@
             <form action="{{ route('confirmState') }}" method="post" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-footer">
-                    <input type="text" hidden value="{{ $profile->id }}" name="profileId">                   
+                    <input type="text" hidden value="{{ $profile->id }}" name="profileId">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
                     <button type="submit" class="btn btn-success ">Yes</button>
                 </div>

@@ -1488,6 +1488,11 @@ class AdminController extends Controller
             ->when($status == 'approved', function ($q) {
                 $q->where('status', 2);
             })
+            ->when($status == 'turndown', function ($q) {
+                $q->where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
+                    $q->where('admin_id', admin()->id);
+                });
+            })
             ->when($status == 'all', function ($q) {
                 $q->where(function ($query) {
                     $query->whereIn('status', [0, 3])
@@ -1733,6 +1738,7 @@ class AdminController extends Controller
             'status' => 0,
             'remark' => $request->remark,
             'profile_id' => $id,
+            'admin_id' => admin()->id,
         ]);
 
         $profileRemark = ProfileRemark::where('profile_id', $id);
@@ -1763,6 +1769,37 @@ class AdminController extends Controller
             'status' => 3,
             'remark' => $request->remark,
             'profile_id' => $id,
+            'admin_id' => admin()->id,
+        ]);
+
+        $profileRemark = ProfileRemark::where('profile_id', $id);
+        $remark = $profileRemark->get();
+        foreach ($remark as $result) {
+            ProfileRemarkHistory::create([
+                'profile_id' => $result->profile_id,
+                'status' => $result->status,
+                'remark' => $result->remark,
+                'submitted_by' => $result->submitted_by,
+                'submitted_section_id' => $result->submitted_section_id,
+            ]);
+        }
+        $profileRemark->delete();
+
+        return redirect()->route('profiles.index');
+    }
+
+    public function companyProfileTurnDown(Request $request, $id)
+    {
+        $profile = Profile::where('id', $id)
+            ->update([
+                'status' => 6,
+            ]);
+
+        ProfileConditionRemark::create([
+            'status' => 6,
+            'remark' => $request->remark,
+            'profile_id' => $id,
+            'admin_id' => admin()->id,
         ]);
 
         $profileRemark = ProfileRemark::where('profile_id', $id);

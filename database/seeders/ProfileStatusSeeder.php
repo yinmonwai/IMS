@@ -23,6 +23,7 @@ class ProfileStatusSeeder extends Seeder
             ['id' => 4, 'status_id' => 3, 'description' => 'Reject'],
             ['id' => 5, 'status_id' => 4, 'description' => 'Assign'],
             ['id' => 6, 'status_id' => 5, 'description' => 'Submitted'],
+            ['id' => 7, 'status_id' => 6, 'description' => 'Turn Down'],
         ];
         foreach ($status as $st) {
             ProfileStatusDetail::create($st);

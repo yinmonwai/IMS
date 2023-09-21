@@ -40,7 +40,7 @@
         <div class="col-md-3">
             <label>Remark:</label>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-6 overflow-auto">
             {{ $remark->remark }}
         </div>
     </div>

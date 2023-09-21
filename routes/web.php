@@ -985,6 +985,7 @@ Route::controller(AdminController::class)->group(function () {
     Route::get('/companyProfileApprove/{profileId}', 'companyProfileApprove')->name('companyProfileApprove');
     Route::post('/companyProfileSendback/{profileId}', 'companyProfileSendback')->name('companyProfileSendback');
     Route::post('/companyProfileReject/{profileId}', 'companyProfileReject')->name('companyProfileReject');
+    Route::post('/companyProfileTurnDown/{profileId}', 'companyProfileTurnDown')->name('companyProfileTurnDown');
 
     // land admin
     Route::get('/fetchLandAdmin', 'fetchLandAdmin')->name('fetchLandAdmin');

@@ -33,6 +33,9 @@
             <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
         </li>
         <li class="nav-item">
+            <a class="nav-link  @if ( $status === 'turndown' ) active @endif" href="{{ route('profiles.index', ['status' => 'turndown']) }}">Turn Down</a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link  @if ( $status === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All</a>
         </li>
     </ul>
@@ -61,9 +64,12 @@
                         <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th>
                     @endif
-                    @if ($status === 'assign' || $status === 'inprocess')
+                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown')
                         <th scope="col">Assigned By</th>
                         <th scope="col">Assigned To</th>
+                    @endif
+                    @if ($status === 'turndown')
+                        <th scope="col">Turn Down By</th>
                     @endif
                     <th scope="col">Apply Date</th>
                     <th scope="col">Action</th>
@@ -111,9 +117,12 @@
                                 <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
                             </th>
                         @endif
-                        @if ($status === 'assign' || $status === 'inprocess')
+                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown')
                             <th>{{ $profile->assignby_admin?->UserName }}</th>
                             <th>{{ $profile->assign_admin?->UserName }}</th>
+                        @endif
+                        @if ($status === 'turndown' && $profile->profile_condition_remark->isNotEmpty())
+                            <th>{{  $profile->profile_condition_remark->first()->director_name ? $profile->profile_condition_remark->first()->director_name->UserName : 'Director' }}</th>
                         @endif
                         <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
                         <th>
@@ -136,6 +145,9 @@
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'rejected' )
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( request('status') === 'turndown' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( request('status') === 'resubmitted' )
