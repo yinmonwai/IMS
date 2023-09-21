@@ -1495,11 +1495,11 @@ class AdminController extends Controller
             })
             ->when($status == 'all', function ($q) {
                 $q->where(function ($query) {
-                    $query->whereIn('status', [0, 3])
+                    $query->whereIn('status', [0, 3, 6, 4])
                           ->whereNotNull('remark')
                           ->orWhereIn('status', [1, 2]);
             });
-            });
+        });
             $assignfil = null;
         return view('admin.profileList', [
             'profiles' => $profiles->paginate(20),

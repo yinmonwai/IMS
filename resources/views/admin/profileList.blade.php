@@ -61,10 +61,10 @@
                     <th scope="col">Company Name</th>
                     @if (request('status') === 'all')
                         <th scope="col">Status</th>
-                        <th scope="col">Latest Assigned</th>
-                        <th scope="col">Assigned History</th>
+                        {{-- <th scope="col">Latest Assigned</th>
+                        <th scope="col">Assigned History</th> --}}
                     @endif
-                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown')
+                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all')
                         <th scope="col">Assigned By</th>
                         <th scope="col">Assigned To</th>
                     @endif
@@ -84,21 +84,23 @@
                             <th>
                                 @if ($profile->status == 0)
                                     <span class="badge badge-dark">Send Back</span>
-                                @elseif ($profile->status == 1)
-                                    @if ($profile->profile_remark->isNotEmpty())
-                                        <span class="badge badge-warning">In Process</span>
-                                    @elseif ($profile->profile_condition_remark->isNotEmpty())
-                                        <span class="badge badge-info">ReSubmit</span>
-                                    @else
-                                        <span class="badge badge-primary">Applied</span>
-                                    @endif
+                                @elseif ($profile->status == 1 && $profile->profile_remark->isNotEmpty())
+                                    <span class="badge badge-warning">In Process</span>
+                                @elseif ($profile->status == 4 && $profile->profile_condition_remark->isNotEmpty() && $profile->profile_remark->isEmpty())
+                                    <span class="badge badge-info">ReSubmit</span>
+                                @elseif ($profile->status == 4 && $profile->profile_remark->isEmpty())
+                                    <span class="badge badge-info">Assign</span>
+                                @elseif ($profile->status == 1 && $profile->profile_remark->isEmpty())
+                                    <span class="badge badge-primary">Applied</span>
                                 @elseif ($profile->status == 2)
                                     <span class="badge badge-success">Approved</span>
+                                @elseif ($profile->status == 6)
+                                    <span class="badge badge-secondary">Turn Down</span>
                                 @elseif ($profile->status == 3)
                                     <span class="badge badge-danger">Rejected</span>
                                 @endif
                             </th>
-                            <th>
+                            {{-- <th>
                                 @php $caseOfficerNames = []; @endphp
                                 @foreach ($profile->profile_remark as $assign)
                                     @if ($assign->caseOfficer_name)
@@ -115,9 +117,9 @@
                                     @endif
                                 @endforeach
                                 <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
-                            </th>
+                            </th> --}}
                         @endif
-                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown')
+                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all')
                             <th>{{ $profile->assignby_admin?->UserName }}</th>
                             <th>{{ $profile->assign_admin?->UserName }}</th>
                         @endif
