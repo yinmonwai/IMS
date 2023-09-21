@@ -4351,6 +4351,8 @@
         @if ($profile->status == 1 &&  $profile->profile_remark->isNotEmpty() && $profile->assign_id == admin()->id)
             <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal"
             data-bs-target="#confirmModal">Submit</button>
+            <button class="btn btn-outline-warning" type="button" data-bs-toggle="modal"
+            data-bs-target="#sendbackModal">Send Back</button>
         @endif
         <a class="btn btn-outline-danger" href="{{ URL::previous() }}">Back</a>
     </div>

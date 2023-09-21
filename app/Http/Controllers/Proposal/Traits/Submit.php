@@ -16,7 +16,7 @@ trait Submit
 
         if (request('apply')) {
             $this->profileValidator()->validate();
-            profile()->update(['status' => 1]);
+            profile()->assign_id != null ? profile()->update(['status' => 4]) : profile()->update(['status' => 1]);
             Alert::success('Your profile/ve been submitted');
         } else {
             Alert::success('Your profile/ve been updated');
