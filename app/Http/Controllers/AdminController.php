@@ -1435,8 +1435,10 @@ class AdminController extends Controller
         $status = null;
         if (admin()->rank_id == 4 || admin()->rank_id == 5) {
             $status = request('status', 'applied');
-        } else {
+        } else if (admin()->rank_id != 4 && admin()->rank_id != 5 && admin()->rank_id != 6 && admin()->rank_id != 7 && admin()->rank_id != 8) {
             $status = request('status', 'assign');
+        } else {
+            $status = request('status', 'submitted');
         }
         $director = admin()->can('approve');
 
@@ -1680,7 +1682,7 @@ class AdminController extends Controller
     }
 
     public function confirmState(Request $request){
-        $profile = Profile::where('id', $request->profileId)->first();       
+        $profile = Profile::where('id', $request->profileId)->first();
         $profile->update([
             'status' => 5,
         ]);
