@@ -1502,7 +1502,7 @@ class AdminController extends Controller
                           ->whereNotNull('remark')
                           ->orWhereIn('status', [1, 2]);
             });
-        });
+            });
             $assignfil = null;
         return view('admin.profileList', [
             'profiles' => $profiles->paginate(20),
@@ -1737,12 +1737,23 @@ class AdminController extends Controller
                 'remark' => $request->remark,
             ]);
 
-        ProfileConditionRemark::create([
-            'status' => 0,
-            'remark' => $request->remark,
-            'profile_id' => $id,
-            'admin_id' => admin()->id,
-        ]);
+        if(admin()->rank_id == 6 || admin()->rank_id == 7 || admin()->rank_id == 8)
+        {
+            ProfileConditionRemark::create([
+                'status' => 0,
+                'remark' => $request->remark,
+                'profile_id' => $id,
+            ]);
+        }else
+        {
+            ProfileRemarkHistory::create([
+                'profile_id' =>$id,
+                'status' => 0,
+                'remark' => $request->remark,
+                'submitted_by' => admin()->id,
+                'submitted_section_id' => admin()->sections->first()->id,
+            ]);
+        }
 
         $profileRemark = ProfileRemark::where('profile_id', $id);
         $remark = $profileRemark->get();

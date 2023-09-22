@@ -18,25 +18,25 @@
             </li>
         @endif
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted</a>
-        </li>
-        <li class="nav-item">
             <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
+            <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted</a>
         </li>
         <li class="nav-item">
             <a class="nav-link  @if ( $status === 'sendback' ) active @endif" href="{{ route('profiles.index', ['status' => 'sendback']) }}">Sendback</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
+            <a class="nav-link  @if ( $status === 'resubmit' ) active @endif" href="{{ route('profiles.index', ['status' => 'resubmit']) }}">Resubmit</a>
         </li>
         <li class="nav-item">
             <a class="nav-link  @if ( $status === 'turndown' ) active @endif" href="{{ route('profiles.index', ['status' => 'turndown']) }}">Turn Down</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'resubmit' ) active @endif" href="{{ route('profiles.index', ['status' => 'resubmit']) }}">Resubmit</a>
+            <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link  @if ( $status === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
         </li>
         <li class="nav-item">
             <a class="nav-link  @if ( $status === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All</a>
