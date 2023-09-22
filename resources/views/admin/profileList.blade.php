@@ -9,37 +9,37 @@
     <ul class="nav nav-pills mb-2">
         @if (auth()->user()->rank->id==4 || auth()->user()->rank->id==5)
             <li class="nav-item">
-                <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">Applied</a>
+                <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">Applied <span class="badge badge-danger">{{$status_counts['applied']}}</span></a>
             </li>
         @endif
         @if (auth()->user()->rank->id!=6 && auth()->user()->rank->id!=7 && auth()->user()->rank->id!=8)
             <li class="nav-item">
-                <a class="nav-link @if ( $status == 'assign' ) active @endif" href="{{ route('profiles.index', ['status' => 'assign']) }}">Assign</a>
+                <a class="nav-link @if ( $status == 'assign' ) active @endif" href="{{ route('profiles.index', ['status' => 'assign']) }}">Assign <span class="badge badge-danger">{{$status_counts['assigned']}}</span></a>
             </li>
         @endif
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process</a>
+            <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process <span class="badge badge-danger">{{$status_counts['inprocess']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted</a>
+            <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted <span class="badge badge-danger">{{$status_counts['submitted']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'sendback' ) active @endif" href="{{ route('profiles.index', ['status' => 'sendback']) }}">Sendback</a>
+            <a class="nav-link  @if ( $status === 'sendback' ) active @endif" href="{{ route('profiles.index', ['status' => 'sendback']) }}">Sendback <span class="badge badge-danger">{{$status_counts['sendback']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'resubmit' ) active @endif" href="{{ route('profiles.index', ['status' => 'resubmit']) }}">Resubmit</a>
+            <a class="nav-link  @if ( $status === 'resubmit' ) active @endif" href="{{ route('profiles.index', ['status' => 'resubmit']) }}">Resubmit <span class="badge badge-danger">{{$status_counts['resubmit']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'turndown' ) active @endif" href="{{ route('profiles.index', ['status' => 'turndown']) }}">Turn Down</a>
+            <a class="nav-link  @if ( $status === 'turndown' ) active @endif" href="{{ route('profiles.index', ['status' => 'turndown']) }}">Turn Down <span class="badge badge-danger">{{$status_counts['turndown']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved</a>
+            <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('profiles.index', ['status' => 'approved']) }}">Approved <span class="badge badge-danger">{{$status_counts['approved']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected</a>
+            <a class="nav-link  @if ( $status === 'rejected' ) active @endif" href="{{ route('profiles.index', ['status' => 'rejected']) }}">Rejected <span class="badge badge-danger">{{$status_counts['reject']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All</a>
+            <a class="nav-link  @if ( $status === 'all' ) active @endif" href="{{ route('profiles.index', ['status' => 'all']) }}">All <span class="badge badge-danger">{{$status_counts['all']}}</span></a>
         </li>
     </ul>
 

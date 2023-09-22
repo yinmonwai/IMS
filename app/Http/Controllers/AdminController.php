@@ -1430,9 +1430,39 @@ class AdminController extends Controller
         return isset($months[$monthNumber]) ? $months[$monthNumber] : 'Invalid Month';
     }
 
-    public function profiles()
+    public function profiles(Request $request)
     {
-        $status = null;
+        $status = $request->status ? $request->status : null;
+        $director = admin()->can('approve');
+        $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
+        $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->count();
+        $inprocess = $director ? Profile::where('status', 1)->has('profile_remark')->has('profile_remark', '<', 4)->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1))->count() : Profile::where('status', 1)->whereHas('profile_remark')->count();
+        $submitted = Profile::where('status' , 5)->count();
+        $sendback = Profile::where('status', 0)->whereNotNull('remark')->count();
+        $resubmit = Profile::where('status', 7)->where('assign_id', admin()->id)->count();
+        $turndown = Profile::where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
+                        $q->where('admin_id', admin()->id);
+                    })->count();
+        $approved = Profile::where('status', 2)->count();
+        $reject = Profile::where('status', 3)->whereNotNull('remark')->count();
+        $all = Profile::where(function ($query) {
+                    $query->whereIn('status', [0, 3])
+                    ->whereNotNull('remark')
+                    ->orWhereIn('status', [1, 2, 6, 4, 5]);
+                })->count();
+
+        $status_counts = [
+            'applied' => $applied,
+            'assigned' => $assigned,
+            'inprocess' => $inprocess,
+            'submitted' => $submitted,
+            'sendback' => $sendback,
+            'resubmit' => $resubmit,
+            'turndown' => $turndown,
+            'approved' => $approved,
+            'reject' => $reject,
+            'all' => $all,
+        ];
         if (admin()->rank_id == 4 || admin()->rank_id == 5) {
             $status = request('status', 'applied');
         } else if (admin()->rank_id != 4 && admin()->rank_id != 5 && admin()->rank_id != 6 && admin()->rank_id != 7 && admin()->rank_id != 8) {
@@ -1440,7 +1470,7 @@ class AdminController extends Controller
         } else {
             $status = request('status', 'submitted');
         }
-        $director = admin()->can('approve');
+
 
         $profiles = Profile::latest()
             ->when($status == 'applied', function ($q) use ($director) {
@@ -1508,10 +1538,41 @@ class AdminController extends Controller
             'profiles' => $profiles->paginate(20),
             'status' => $status,
             'a_f' => $assignfil,
+            'status_counts' => $status_counts,
         ]);
     }
 
     public function assignfilter(Request $request){
+        $director = admin()->can('approve');
+        $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
+        $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->count();
+        $inprocess = $director ? Profile::where('status', 1)->has('profile_remark')->has('profile_remark', '<', 4)->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1))->count() : Profile::where('status', 1)->whereHas('profile_remark')->count();
+        $submitted = Profile::where('status' , 5)->count();
+        $sendback = Profile::where('status', 0)->whereNotNull('remark')->count();
+        $resubmit = Profile::where('status', 7)->where('assign_id', admin()->id)->count();
+        $turndown = Profile::where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
+                        $q->where('admin_id', admin()->id);
+                    })->count();
+        $approved = Profile::where('status', 2)->count();
+        $reject = Profile::where('status', 3)->whereNotNull('remark')->count();
+        $all = Profile::where(function ($query) {
+                    $query->whereIn('status', [0, 3])
+                    ->whereNotNull('remark')
+                    ->orWhereIn('status', [1, 2, 6, 4, 5]);
+                })->count();
+
+        $status_counts = [
+            'applied' => $applied,
+            'assigned' => $assigned,
+            'inprocess' => $inprocess,
+            'submitted' => $submitted,
+            'sendback' => $sendback,
+            'resubmit' => $resubmit,
+            'turndown' => $turndown,
+            'approved' => $approved,
+            'reject' => $reject,
+            'all' => $all,
+        ];
         if ($request->assign_filter == 1) {
             $profiles = Profile::where('assignby_id', admin()->id)->paginate(20);
         } else {
@@ -1524,6 +1585,7 @@ class AdminController extends Controller
             'profiles' => $profiles,
             'status' => $status,
             'a_f' => $assignfil,
+            'status_counts' => $status_counts,
         ]);
     }
 
@@ -1681,25 +1743,32 @@ class AdminController extends Controller
 
     public function assignProfile(Request $request){
         $profile = Profile::where('id', $request->profileId)->first();
+        $status = 'assign';
         $profile->update([
             'status' => 4,
             'assignby_id' => admin()->id,
             'assign_id' => $request->assign_id,
         ]);
-        return redirect()->route('profiles.index');
+        return redirect()->route('profiles.index', [
+            'status' => $status,
+        ]);
     }
 
     public function confirmState(Request $request){
+        $status = 'submitted';
         $profile = Profile::where('id', $request->profileId)->first();
         $profile->update([
             'status' => 5,
         ]);
-        return redirect()->route('profiles.index');
+        return redirect()->route('profiles.index', [
+            'status' => $status,
+        ]);
     }
 
 
     public function profileRemarkStore(Request $request)
     {
+        $status = 'inprocess';
         ProfileRemark::create([
             'profile_id' => $request->profileId,
             'status' => $request->confirm,
@@ -1714,11 +1783,14 @@ class AdminController extends Controller
             ]);
         }
 
-        return redirect()->route('profiles.index');
+        return redirect()->route('profiles.index', [
+            'status' => $status,
+        ]);
     }
 
     public function companyProfileApprove($id)
     {
+        $status = 'approved';
         $profile = Profile::where('id', $id)
             ->update([
                 'status' => 2,
@@ -1726,11 +1798,14 @@ class AdminController extends Controller
                 'remark' => null,
             ]);
 
-        return redirect()->route('profiles.index');
+        return redirect()->route('profiles.index', [
+            'status' => $status,
+        ]);
     }
 
     public function companyProfileSendback(Request $request, $id)
     {
+        $status = 'sendback';
         $profile = Profile::where('id', $id)
             ->update([
                 'status' => 0,
@@ -1768,11 +1843,14 @@ class AdminController extends Controller
         }
         $profileRemark->delete();
 
-        return redirect()->route('profiles.index');
+        return redirect()->route('profiles.index', [
+            'status'=> $status,
+        ]);
     }
 
     public function companyProfileReject(Request $request, $id)
     {
+        $status = 'rejected';
         $profile = Profile::where('id', $id)
             ->update([
                 'status' => 3,
@@ -1799,11 +1877,14 @@ class AdminController extends Controller
         }
         $profileRemark->delete();
 
-        return redirect()->route('profiles.index');
+        return redirect()->route('profiles.index', [
+            'status' => $status,
+        ]);
     }
 
     public function companyProfileTurnDown(Request $request, $id)
     {
+        $status = 'turndown';
         $profile = Profile::where('id', $id)
             ->update([
                 'status' => 6,
@@ -1829,7 +1910,9 @@ class AdminController extends Controller
         }
         $profileRemark->delete();
 
-        return redirect()->route('profiles.index');
+        return redirect()->route('profiles.index', [
+            'status' => $status,
+        ]);
     }
 
     // show appliction detail labour
