@@ -32,9 +32,9 @@
             @if ($remark->status == 1)
                 <span class="badge bg-success">Approve</span>
             @elseif ($remark->status == 0)
-                <span class="badge bg-warning">Send Back</span>
-            @else
                 <span class="badge bg-danger">Reject</span>
+            @else
+                <span class="badge bg-warning">Send Back</span>
             @endif
         </div>
     </div>

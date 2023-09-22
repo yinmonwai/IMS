@@ -4318,7 +4318,7 @@
 
     <div class="mt-3 d-flex justify-content-left ms-4 mb-4 gap-2">
         {{-- $profile->remarked(admin()) --}}
-        @if (!admin()->can('approve') && $profile->status == 1 && $profile->profile_remark->isEmpty() && $profile->assignby_id != admin()->id)
+        @if (!admin()->can('approve') && $profile->status == 1 && $profile->profile_remark->isEmpty() && $profile->assignby_id != admin()->id && (admin()->rank->id == 4 || admin()->rank->id == 5))
             <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
                 data-bs-target="#assignModal">Assign</button>
         @endif
@@ -4360,26 +4360,77 @@
     </form>
     </div>
     <div id="remark" class=" mb-5 tabcontentHead">
-        {{-- @if ($profile->status != 2) --}}
-        <div class="bordercontent">
-            @if ((count($profile->profile_condition_remark) > 0 && $profile->status == 2) || (count($profile->profile_condition_remark) > 0 && $profile->status == 3))
-                <div class="bordercontent mt-4">
+        @if (count($profile->profile_remark) > 0 || $profile->profile_condition_remark->isNotEmpty())
+            <div class="bordercontent">
+                {{-- @if ((count($profile->profile_condition_remark) > 0 && $profile->status == 2) || (count($profile->profile_condition_remark) > 0 && $profile->status == 3))
+                    <div class="bordercontent mt-4">
+                        <h3 class="text-center mt-4 ">
+                            Director History Remarks
+                        </h3>
+                        <div class="container">
+                            <div class="container mb-5">
+                                @foreach ($profile->profile_condition_remark as $remark)
+                                    <hr>
+                                    <div class="row mt-2">
+                                        <div class="col-md-3">
+                                            <label>Status:</label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            @if ($remark->status == 0)
+                                                <span class="badge bg-success">Send Back</span>
+                                            @else
+                                                <span class="badge bg-danger">Reject</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-md-3">
+                                            <label>Remark:</label>
+                                        </div>
+                                        <div class="col-md-6">
+                                            {{ $remark->remark }}
+                                        </div>
+                                    </div>
+                                    <div class="row mt-3">
+                                        <div class="col-10">
+                                            <small style="color: blue;">Submitted Date :
+                                                {{ Carbon\Carbon::parse($remark->created_at)->format('d M Y H:i:s') }}</small>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @endif --}}
+                @if ($profile->profile_condition_remark->isNotEmpty())
                     <h3 class="text-center mt-4 ">
-                        Director History Remarks
+                        Director Remarks
                     </h3>
                     <div class="container">
                         <div class="container mb-5">
                             @foreach ($profile->profile_condition_remark as $remark)
                                 <hr>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <label>Director Name:</label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ $remark->director_name ? $remark->director_name->UserName : 'Director' }}
+                                    </div>
+                                </div>
                                 <div class="row mt-2">
                                     <div class="col-md-3">
                                         <label>Status:</label>
                                     </div>
                                     <div class="col-md-6">
-                                        @if ($remark->status == 0)
-                                            <span class="badge bg-success">Send Back</span>
-                                        @else
+                                        @if ($remark->status == 1)
+                                            <span class="badge bg-success">Approve</span>
+                                        @elseif ($remark->status == 3)
                                             <span class="badge bg-danger">Reject</span>
+                                        @elseif ($remark->status == 6)
+                                            <span class="badge bg-info">Turn Down</span>
+                                        @else
+                                            <span class="badge bg-warning">Send Back</span>
                                         @endif
                                     </div>
                                 </div>
@@ -4387,7 +4438,7 @@
                                     <div class="col-md-3">
                                         <label>Remark:</label>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-md-6 overflow-auto">
                                         {{ $remark->remark }}
                                     </div>
                                 </div>
@@ -4400,69 +4451,19 @@
                             @endforeach
                         </div>
                     </div>
-                </div>
-            @endif
-            @if ($profile->remark)
-                <h3 class="text-center mt-4 ">
-                    Director Remarks
-                </h3>
-                <div class="container">
-                    <div class="container mb-5">
-                        @foreach ($profile->profile_condition_remark as $remark)
-                            <hr>
-                            <div class="row">
-                                <div class="col-md-3">
-                                    <label>Director Name:</label>
-                                </div>
-                                <div class="col-md-6">
-                                    {{ $remark->director_name ? $remark->director_name->UserName : 'Director' }}
-                                </div>
-                            </div>
-                            <div class="row mt-2">
-                                <div class="col-md-3">
-                                    <label>Status:</label>
-                                </div>
-                                <div class="col-md-6">
-                                    @if ($remark->status == 1)
-                                        <span class="badge bg-success">Approve</span>
-                                    @elseif ($remark->status == 3)
-                                        <span class="badge bg-danger">Reject</span>
-                                    @elseif ($remark->status == 6)
-                                        <span class="badge bg-info">Turn Down</span>
-                                    @else
-                                        <span class="badge bg-warning">Send Back</span>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="row mt-2">
-                                <div class="col-md-3">
-                                    <label>Remark:</label>
-                                </div>
-                                <div class="col-md-6 overflow-auto">
-                                    {{ $remark->remark }}
-                                </div>
-                            </div>
-                            <div class="row mt-3">
-                                <div class="col-10">
-                                    <small style="color: blue;">Submitted Date :
-                                        {{ Carbon\Carbon::parse($remark->created_at)->format('d M Y H:i:s') }}</small>
-                                </div>
-                            </div>
-                        @endforeach
+                @endif
+                @if (count($profile->profile_remark) > 0)
+                    <h3 class="text-center mt-4 ">
+                        Officer Remarks
+                    </h3>
+                    <div class="container">
+                        <div class="container mb-5">
+                            <x-remarks :remarks="$profile->profile_remark"/>
+                        </div>
                     </div>
-                </div>
-            @endif
-            @if (count($profile->profile_remark) > 0)
-                <h3 class="text-center mt-4 ">
-                    Officer Remarks
-                </h3>
-                <div class="container">
-                    <div class="container mb-5">
-                        <x-remarks :remarks="$profile->profile_remark"/>
-                    </div>
-                </div>
-            @endif
-        </div>
+                @endif
+            </div>
+        @endif
         {{-- @endif --}}
         @if (count($profile->profile_remark_history) > 0)
             <div class="bordercontent mt-4">

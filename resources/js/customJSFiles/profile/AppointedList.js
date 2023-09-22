@@ -258,20 +258,6 @@ $(document).ready(function () {
         getAppointedEmpList();
         alert(response.message);
       },
-    //   error: function (res) {
-    //     $("#errorAppointedLabour")
-    //       .html(
-    //         '<ul class="alert alert-danger alert-dismissible"></ul>',
-    //       )
-    //       .find("ul")
-    //       .append(
-    //         '<button type="button" class="btn-close" data-bs-dismiss="alert"/>',
-    //         ...$.map(
-    //           res.responseJSON.errors ?? [res.responseJSON.message],
-    //           (v) => `<li>${v}</li>`,
-    //         ),
-    //       );
-    //   },
       error: function (res) {
         let errors = [];
         const json = res.responseJSON;
@@ -284,6 +270,8 @@ $(document).ready(function () {
         }else if(res.status === 413){
             // check https://http.dev/413
             errors.push("Payload Too Large")
+        }else {
+            errors.push("Unknown Error")
         }
 
         $("#errorAppointedLabour")
@@ -293,10 +281,7 @@ $(document).ready(function () {
           .find("ul")
           .append(
             '<button type="button" class="btn-close" data-bs-dismiss="alert"/>',
-            ...$.map(
-              res.responseJSON.errors ?? [res.responseJSON.message],
-              (v) => `<li>${v}</li>`,
-            ),
+            ...$.map(errors, (v) => `<li>${v}</li>`),
           );
       },
       complete() {

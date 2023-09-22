@@ -1498,9 +1498,9 @@ class AdminController extends Controller
             })
             ->when($status == 'all', function ($q) {
                 $q->where(function ($query) {
-                    $query->whereIn('status', [0, 3, 6, 4, 5])
+                    $query->whereIn('status', [0, 3])
                           ->whereNotNull('remark')
-                          ->orWhereIn('status', [1, 2]);
+                          ->orWhereIn('status', [1, 2, 6, 4, 5]);
             });
             });
             $assignfil = null;
@@ -1748,7 +1748,7 @@ class AdminController extends Controller
         {
             ProfileRemarkHistory::create([
                 'profile_id' =>$id,
-                'status' => 0,
+                'status' => 2, //this is sendback status
                 'remark' => $request->remark,
                 'submitted_by' => admin()->id,
                 'submitted_section_id' => admin()->sections->first()->id,

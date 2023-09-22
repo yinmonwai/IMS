@@ -62,7 +62,7 @@
                 <tr>
                     <th scope="col">No</th>
                     <th scope="col">Company Name</th>
-                    @if (request('status') === 'all')
+                    @if ($status === 'all')
                         <th scope="col">Status</th>
                         {{-- <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th> --}}
@@ -98,7 +98,7 @@
                                 @elseif ($profile->status == 2)
                                     <span class="badge badge-success">Approved</span>
                                 @elseif ($profile->status == 6)
-                                    <span class="badge badge-secondary">Turn Down</span>
+                                    <span class="badge badge-primary">Turn Down</span>
                                 @elseif ($profile->status == 5)
                                     <span class="badge badge-pink">Submitted</span>
                                 @elseif ($profile->status == 3)
