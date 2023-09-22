@@ -57,6 +57,41 @@
                 </form>
             </div>
         @endif
+        @if ($status === 'all')
+            <div class="mb-2 col-md-8">
+                <form method="GET" action="{{ route('statusfilter') }}" class="d-flex">
+                    @csrf
+                    <input type="hidden" name="status" value="{{ $status }}">
+                    <div class="mx-3">
+                        <label for="">Status List</label>
+                        <select name="profile_status" id="profile_status" class="form-select">
+                           <option value="all" @if($fil_status == "all") selected @endif selected>All</option>
+                           <option value="sendback" @if($fil_status == "sendback") selected @endif>Send Back</option>
+                           <option value="applied" @if($fil_status == "applied") selected @endif>Applied</option>
+                           <option value="inprocess" @if($fil_status == "inprocess") selected @endif>In Process</option>
+                           <option value="approve" @if($fil_status == "approve") selected @endif>Approve</option>
+                           <option value="reject" @if($fil_status == "reject") selected @endif>Reject</option>
+                           <option value="assign" @if($fil_status == "assign") selected @endif>Assign</option>
+                           <option value="submitted" @if($fil_status == "submitted") selected @endif>Submitted</option>
+                           <option value="turndown" @if($fil_status == "turndown") selected @endif>Turn Down</option>
+                           <option value="resubmit" @if($fil_status == "resubmit") selected @endif>Resubmit</option>
+                        </select>
+                    </div>
+                    <div class="mx-3">
+                        <label for="">Start Date</label>
+                        <input type="date" class="form-select mr-2" id="startDate" name="startDate"/>
+                    </div>
+                    <div class="mx-3">
+                        <label for="">End Date</label>
+                        <input type="date" class="form-select mr-2" id="endDate" name="endDate"/>
+                    </div>
+                    <div class="mx-3">
+                        <label for=""></label>
+                        <button type="submit" id="profilefilter_submit" class="btn btn-primary">Filter</button>
+                    </div>
+                </form>
+            </div>
+        @endif
         <table class="table w-100 table-bordered text-center">
             <thead class="text-center">
                 <tr>

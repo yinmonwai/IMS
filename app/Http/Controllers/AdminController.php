@@ -1589,6 +1589,57 @@ class AdminController extends Controller
         ]);
     }
 
+    public function statusfilter(Request $request){
+        $startDate = $request->startDate; //y-m-d
+        $endDate = $request->endDate;
+        $status = $request->status;
+        $tab_status = 'all';
+        // if($status == 'all'){
+            // $profiles = Profile::where(function ($query) {
+            //     $query->whereIn('status', [0, 3])
+            //           ->whereNotNull('remark')
+            //           ->orWhereIn('status', [1, 2, 6, 4, 5]);
+            // })->paginate(20);
+        // }else if($status == 'sendback'){
+        //     $profiles = Profile::where('status', 0)
+        //                         ->whereBetween('created_at',[$startDate,$endDate])->paginate(20);
+        // }else if($status == 'applied'){
+        //     $profiles = Profile::where('status', 1)->whereDoesntHave('profile_remark')->paginate(20);
+        // }else if($status == 'inprocess'){
+        //     $profiles = Profile::where('status', 1)->wherehas('profile_remark')->paginate(20);
+        // }else if($status == 'approve'){
+        //     $profiles = Profile::where('status', 2)->paginate(20);
+        // }else if($status == 'reject'){
+        //     $profiles = Profile::where('status', 3)->paginate(20);
+        // }else if($status == 'assign'){
+        //     $profiles = Profile::where('status', 4)->paginate(20);
+        // }else if($status == 'submitted'){
+        //     $profiles = Profile::where('status', 5)->paginate(20);
+        // }else if($status == 'turndown'){
+        //     $profiles = Profile::where('status', 6)->paginate(20);
+        // }else{
+        //     $profiles = Profile::where('status', 7)->paginate(20);
+        // }
+        $profiles = Profile::query()
+            // ->when($status, function ($query, $status) {
+            //     $query->where('status', $status);
+            // })
+            ->when($startDate, function ($query, $startDate) {
+                $query->whereRaw('DATE(updated_at) >= ?', [$startDate]);
+            })
+            ->when($endDate, function ($query, $endDate) {
+                $query->where('updated_at', '<=', $endDate);
+            })
+            ->paginate(20);
+        return redirect()->route('profiles.index', [
+            'fil_status' => $status,
+            'status' => $tab_status,
+        ])->with([
+            'profiles' => $profiles,
+        ]);
+    }
+
+
     public function profile($id, Request $request)
     {
         // dd($request->status);
