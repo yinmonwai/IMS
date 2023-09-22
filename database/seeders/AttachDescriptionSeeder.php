@@ -189,6 +189,11 @@ class AttachDescriptionSeeder extends Seeder
                 'nameMM' => 'ကော်မရှင်ခွင့်ပြုစာ',
                 'group' => '0',
                 'tag_name' => 'commission_approve_attach',
+            ], [
+                'name' => 'Company Registration Attachment',
+                'nameMM' => 'ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်',
+                'group' => '0',
+                'tag_name' => 'company_registration_attach',
             ],
         ];
 
