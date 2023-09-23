@@ -1435,6 +1435,8 @@ class AdminController extends Controller
         $startDate = $request->startDate ? $request->startDate : null;
         $endDate = $request->endDate ? $request->endDate : null;
         $fil_status = $request->fil_status ? $request->fil_status : null;
+        $com_name = $request->com_name ? $request->com_name : null;
+        $assignfil = $request->a_f ? $request->a_f : null;
         $director = admin()->can('approve');
         $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
         $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->count();
@@ -1544,11 +1546,11 @@ class AdminController extends Controller
                 'cur_status' => $status,
             ]);
         }
-        $assignfil = $request->a_f ? $request->a_f : null;
         return view('admin.profileList', [
             'profiles' => $profiles,
             'status' => $status,
             'a_f' => $assignfil,
+            'com_name' => $com_name,
             'fil_status'=> $fil_status,
             'status_counts' => $status_counts,
             'startDate' => $startDate,
@@ -1557,18 +1559,20 @@ class AdminController extends Controller
     }
 
     public function assignfilter(Request $request){
-        $status = 'assign';
-        if ($request->assign_filter == 1) {
-            $profiles = Profile::where('assignby_id', admin()->id)->paginate(20);
-        } else {
-            $profiles = Profile::where('assign_id', admin()->id)->paginate(20);
-        }
+        $status = $request->status;
+        $company = $request->company;
+        $profiles = Profile::query()
+            ->when($request->assign_filter == 1, fn($query) => $query->where('assignby_id', admin()->id))
+            ->when($request->assign_filter == 2, fn($query) => $query->where('assign_id', admin()->id))
+            ->when($company, fn($query, $company) => $query->where('CompanyName', 'LIKE', '%'. $company .'%'))
+            ->get();
         $status = $request->status;
         $assignfil = $request->assign_filter;
 
         return redirect()->route('profiles.index', [
             'status' => $status,
             'a_f' => $assignfil,
+            'com_name' => $company,
         ])->with([
             'profiles' => $profiles,
         ]);
@@ -1576,9 +1580,10 @@ class AdminController extends Controller
 
     public function statusfilter(Request $request){
         $startDate = $request->startDate; //y-m-d
+        $company = $request->c_name;
         $endDate = $request->endDate;
         $status = $request->profile_status;
-        $tab_status = 'all';
+        $tab_status = $request->status;
         $profiles = Profile::query()
             ->when($status == 'all', fn ($query) => $query->where(fn($q) => $q->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5])))
             ->when($status == 'applied', fn ($query) => $query->where('status', 1)->whereDoesntHave('profile_remark'))
@@ -1590,6 +1595,7 @@ class AdminController extends Controller
             ->when($status == 'turndown', fn($query) => $query->where('status', 6))
             ->when($status == 'sendback', fn($query) => $query->where('status', 0)->whereNotNull('remark'))
             ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
+            ->when($company, fn($query, $company) => $query->where('CompanyName', 'LIKE', '%'. $company .'%'))
             ->when($startDate, fn ($query, $startDate) => $query->where('updated_at', '>=', date('Y-m-d 00:00:00', strtotime($startDate))))
             ->when($endDate, fn ($query, $endDate) => $query->where('updated_at', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
             ->get();
@@ -1598,11 +1604,33 @@ class AdminController extends Controller
             'status' => $tab_status,
             'startDate' => $startDate,
             'endDate' => $endDate,
+            'com_name' => $company,
         ])->with([
             'profiles' => $profiles,
         ]);
     }
 
+    public function profilecom_search(Request $request){
+        $com_name = $request->com_name;
+        $status = $request->status;
+        $profiles = Profile::query()
+            ->when($status == 'applied', fn ($query) => $query->where('status', 1)->whereDoesntHave('profile_remark'))
+            ->when($status == 'inprocess', fn($query) => $query->where('status', 1)->wherehas('profile_remark'))
+            ->when($status == 'approve', fn($query) => $query->where('status', 2))
+            ->when($status == 'reject', fn($query) => $query->where('status', 3)->whereNotNull('remark'))
+            ->when($status == 'submitted', fn($query) => $query->where('status', 5))
+            ->when($status == 'turndown', fn($query) => $query->where('status', 6))
+            ->when($status == 'sendback', fn($query) => $query->where('status', 0)->whereNotNull('remark'))
+            ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
+            ->when($com_name, fn($q, $com_name) => $q->where('CompanyName', 'LIKE', '%'. $com_name .'%'))
+            ->get();
+        return redirect()->route('profiles.index', [
+            'status' => $status,
+            'com_name' => $com_name,
+        ])->with([
+            'profiles' => $profiles,
+        ]);
+    }
 
     public function profile($id, Request $request)
     {

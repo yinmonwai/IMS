@@ -45,12 +45,13 @@
 
     <div>
         @if ($status === 'assign' && (admin()->rank->id ==  4 || admin()->rank->id == 5))
-            <div class="mb-2 col-md-3">
+            <div class="mb-2 col-md-6">
                 <form method="GET" action="{{ route('assignfilter') }}" class="d-flex">
                     @csrf
                     <input type="hidden" name="status" value="{{ $status }}">
+                    <input type="text" class="form-control mx-2" id="company" name="company" value="{{$com_name}}" placeholder="Company Name"/>
                     <select name="assign_filter" id="assign_filter" class="form-select mx-2">
-                        <option value="0" @if ($a_f == 0) selected @endif>Assigned By</option>
+                        <option value="2" @if ($a_f == 2) selected @endif>Assigned By</option>
                         <option value="1"@if ($a_f == 1) selected @endif>Assigned To</option>
                     </select>
                     <button type="submit" id="assignfilter_submit" class="btn btn-primary mx-2">Filter</button>
@@ -58,7 +59,7 @@
             </div>
         @endif
         @if ($status === 'all')
-            <div class="mb-2 col-md-8">
+            <div class="mb-2 col-md-12">
                 <form method="GET" action="{{ route('statusfilter') }}" class="d-flex">
                     @csrf
                     <input type="hidden" name="status" value="{{ $status }}">
@@ -78,6 +79,10 @@
                         </select>
                     </div>
                     <div class="mx-3">
+                        <label for="">Company Name</label>
+                        <input type="text" class="form-control mr-2" id="c_name" name="c_name" value="{{$com_name}}"/>
+                    </div>
+                    <div class="mx-3">
                         <label for="">Start Date</label>
                         <input type="date" class="form-select mr-2" id="startDate" name="startDate" value="{{$startDate}}"/>
                     </div>
@@ -91,6 +96,22 @@
                     </div>
                 </form>
             </div>
+        @endif
+        @if ($status != 'assign' && $status != 'all')
+        <div class="mb-2 col-md-8">
+            <form method="GET" action="{{ route('profilecom_search') }}" class="d-flex">
+                @csrf
+                <input type="hidden" name="status" value="{{ $status }}">
+                <div class="mx-3">
+                    <label for="">Company Name</label>
+                    <input type="text" class="form-control mr-2" id="com_name" name="com_name" value="{{$com_name}}"/>
+                </div>
+                <div class="mx-3">
+                    <label for="" class="invisible">Search</label>
+                    <button type="submit" id="com_search" class="btn btn-primary form-select">Search</button>
+                </div>
+            </form>
+        </div>
         @endif
         <table class="table w-100 table-bordered text-center">
             <thead class="text-center">
@@ -203,7 +224,7 @@
                 @endforeach
             </tbody>
         </table>
-        @if ($fil_status == null)
+        @if ($fil_status == null && $com_name == null && $a_f == null)
             <div class="d-flex justify-content-center mt-2">
                 <p>{{ $profiles->links() }}</p>
             </div>

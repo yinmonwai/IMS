@@ -872,6 +872,7 @@ Route::prefix('profiles')->name('profiles.')->group(function () {
 });
 Route::get('/assignfilter', [AdminController::class, 'assignfilter'])->name('assignfilter');
 Route::get('/statusfilter', [AdminController::class, 'statusfilter'])->name('statusfilter');
+Route::get('/profilecom_search', [AdminController::class, 'profilecom_search'])->name('profilecom_search');
 
 // AdminProfile
 Route::get('/adminProfile', function () {
