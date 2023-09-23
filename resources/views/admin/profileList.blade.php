@@ -86,8 +86,8 @@
                         <input type="date" class="form-select mr-2" id="endDate" name="endDate" value="{{$endDate}}"/>
                     </div>
                     <div class="mx-3">
-                        <label for=""></label>
-                        <button type="submit" id="profilefilter_submit" class="btn btn-primary">Filter</button>
+                        <label for="" class="invisible">Filter</label>
+                        <button type="submit" id="profilefilter_submit" class="btn btn-primary form-select">Filter</button>
                     </div>
                 </form>
             </div>
