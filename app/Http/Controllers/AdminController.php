@@ -1435,7 +1435,7 @@ class AdminController extends Controller
         $startDate = $request->startDate ? $request->startDate : null;
         $endDate = $request->endDate ? $request->endDate : null;
         $fil_status = $request->fil_status ? $request->fil_status : null;
-        $status = $request->status ? $request->status : null;
+        $status = $request->status ? $request->status : $request->cur_status;
         $director = admin()->can('approve');
         $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
         $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->count();
@@ -1537,6 +1537,9 @@ class AdminController extends Controller
                               ->orWhereIn('status', [1, 2, 6, 4, 5]);
                 });
             })->paginate(20);
+            $profiles->appends([
+                'cur_status' => $status,
+            ]);
         }
         $assignfil = $request->a_f ? $request->a_f : null;
         return view('admin.profileList', [
@@ -1586,7 +1589,7 @@ class AdminController extends Controller
             ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
             ->when($startDate, fn ($query, $startDate) => $query->where('updated_at', '>=', date('Y-m-d 00:00:00', strtotime($startDate))))
             ->when($endDate, fn ($query, $endDate) => $query->where('updated_at', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
-            ->paginate(20);
+            ->get();
         return redirect()->route('profiles.index', [
             'fil_status' => $status,
             'status' => $tab_status,

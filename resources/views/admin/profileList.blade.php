@@ -9,7 +9,7 @@
     <ul class="nav nav-pills mb-2">
         @if (auth()->user()->rank->id==4 || auth()->user()->rank->id==5)
             <li class="nav-item">
-                <a class="nav-link @if ( request('status') === null ) active @endif" href="{{ route('profiles.index') }}">Applied <span class="badge badge-danger">{{$status_counts['applied']}}</span></a>
+                <a class="nav-link @if ( $status === null ) active @endif" href="{{ route('profiles.index') }}">Applied <span class="badge badge-danger">{{$status_counts['applied']}}</span></a>
             </li>
         @endif
         @if (auth()->user()->rank->id!=6 && auth()->user()->rank->id!=7 && auth()->user()->rank->id!=8)
@@ -203,8 +203,10 @@
                 @endforeach
             </tbody>
         </table>
-        <div class="d-flex justify-content-center mt-2">
-            <p>{{ $profiles->links() }}</p>
-        </div>
+        @if ($fil_status == null)
+            <div class="d-flex justify-content-center mt-2">
+                <p>{{ $profiles->links() }}</p>
+            </div>
+        @endif
     </div>
 @endsection
