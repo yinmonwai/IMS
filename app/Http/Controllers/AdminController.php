@@ -1481,7 +1481,7 @@ class AdminController extends Controller
         if (session('profiles')) {
             $profiles = session('profiles');
         } else {
-            $profiles = Profile::latest()
+            $profiles = Profile::query()
             ->when($status == 'applied', function ($q) use ($director) {
                     $q->where('status', 1)->where('assign_id', null)->where('assignby_id', null);
                     if ($director) {
@@ -1541,7 +1541,7 @@ class AdminController extends Controller
                               ->whereNotNull('remark')
                               ->orWhereIn('status', [1, 2, 6, 4, 5]);
                 });
-            })->paginate(10);
+            })->orderBy('apply_date','asc')->paginate(20);
             $profiles->appends([
                 'cur_status' => $status,
             ]);
@@ -1565,6 +1565,7 @@ class AdminController extends Controller
             ->when($request->assign_filter == 1, fn($query) => $query->where('assignby_id', admin()->id))
             ->when($request->assign_filter == 2, fn($query) => $query->where('assign_id', admin()->id))
             ->when($company, fn($query, $company) => $query->where('CompanyName', 'LIKE', '%'. $company .'%'))
+            ->orderBy('apply_date','asc')
             ->get();
         $status = $request->status;
         $assignfil = $request->assign_filter;
@@ -1596,8 +1597,9 @@ class AdminController extends Controller
             ->when($status == 'sendback', fn($query) => $query->where('status', 0)->whereNotNull('remark'))
             ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
             ->when($company, fn($query, $company) => $query->where('CompanyName', 'LIKE', '%'. $company .'%'))
-            ->when($startDate, fn ($query, $startDate) => $query->where('updated_at', '>=', date('Y-m-d 00:00:00', strtotime($startDate))))
-            ->when($endDate, fn ($query, $endDate) => $query->where('updated_at', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
+            ->when($startDate, fn ($query, $startDate) => $query->where('apply_date', '>=', date('Y-m-d 00:00:00', strtotime($startDate))))
+            ->when($endDate, fn ($query, $endDate) => $query->where('apply_date', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
+            ->orderBy('apply_date','asc')
             ->get();
         return redirect()->route('profiles.index', [
             'fil_status' => $status,
@@ -1623,6 +1625,7 @@ class AdminController extends Controller
             ->when($status == 'sendback', fn($query) => $query->where('status', 0)->whereNotNull('remark'))
             ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
             ->when($com_name, fn($q, $com_name) => $q->where('CompanyName', 'LIKE', '%'. $com_name .'%'))
+            ->orderBy('apply_date','asc')
             ->get();
         return redirect()->route('profiles.index', [
             'status' => $status,
