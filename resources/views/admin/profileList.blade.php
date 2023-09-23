@@ -79,11 +79,11 @@
                     </div>
                     <div class="mx-3">
                         <label for="">Start Date</label>
-                        <input type="date" class="form-select mr-2" id="startDate" name="startDate"/>
+                        <input type="date" class="form-select mr-2" id="startDate" name="startDate" value="{{$startDate}}"/>
                     </div>
                     <div class="mx-3">
                         <label for="">End Date</label>
-                        <input type="date" class="form-select mr-2" id="endDate" name="endDate"/>
+                        <input type="date" class="form-select mr-2" id="endDate" name="endDate" value="{{$endDate}}"/>
                     </div>
                     <div class="mx-3">
                         <label for=""></label>
@@ -166,7 +166,7 @@
                         @if ($status === 'turndown' && $profile->profile_condition_remark->isNotEmpty())
                             <th>{{  $profile->profile_condition_remark->first()->director_name ? $profile->profile_condition_remark->first()->director_name->UserName : 'Director' }}</th>
                         @endif
-                        <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('d-m-Y') }} </th>
+                        <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('m-d-Y') }} </th>
                         <th>
                             @if ( request('status') === null )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>

@@ -1432,6 +1432,9 @@ class AdminController extends Controller
 
     public function profiles(Request $request)
     {
+        $startDate = $request->startDate ? $request->startDate : null;
+        $endDate = $request->endDate ? $request->endDate : null;
+        $fil_status = $request->fil_status ? $request->fil_status : null;
         $status = $request->status ? $request->status : null;
         $director = admin()->can('approve');
         $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
@@ -1470,109 +1473,85 @@ class AdminController extends Controller
         } else {
             $status = request('status', 'submitted');
         }
-
-
-        $profiles = Profile::latest()
+        if (session('profiles')) {
+            $profiles = session('profiles');
+        } else {
+            $profiles = Profile::latest()
             ->when($status == 'applied', function ($q) use ($director) {
-                $q->where('status', 1)->where('assign_id', null)->where('assignby_id', null);
-                if ($director) {
-                    // $q->has('profile_remark', 4) original condition
-                    // $q->has('profile_remark')
-                    //     ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
-                } else {
-                    // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
-                    // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', admin()->sections->first()->id));
-                    $q->whereDoesntHave('profile_remark');
-                }
-            })
-            ->when($status == 'assign', function($q) use ($director) {
-                $q->where('status' , 4);
-                if ($director) {
-                    # code...
-                } else {
-                    $q->where('assign_id', admin()->id);
-                }
-            })
-            ->when($status == 'submitted', function($q) {
-                $q->where('status' , 5);
-            })
-            ->when($status == 'inprocess', function ($q) use ($director) {
-                $q->where('status', 1);
-                if ($director) {
-                    $q->has('profile_remark')
-                        ->has('profile_remark', '<', 4)
-                        ->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
-                } else {
-                    // $q->whereHas('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
-                    $q->whereHas('profile_remark');
-                }
-            })
-            ->when($status == 'sendback', function ($q) {
-                $q->where('status', 0)
-                    ->whereNotNull('remark');
-            })
-            ->when($status == 'rejected', function ($q) {
-                $q->where('status', 3)
-                    ->whereNotNull('remark');
-            })
-            ->when($status == 'approved', function ($q) {
-                $q->where('status', 2);
-            })
-            ->when($status == 'resubmit', function ($q) {
-                $q->where('status', 7)->where('assign_id', admin()->id);
-            })
-            ->when($status == 'turndown', function ($q) {
-                $q->where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
-                    $q->where('admin_id', admin()->id);
+                    $q->where('status', 1)->where('assign_id', null)->where('assignby_id', null);
+                    if ($director) {
+                        // $q->has('profile_remark', 4) original condition
+                        // $q->has('profile_remark')
+                        //     ->orWhereHas('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
+                    } else {
+                        // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                        // $q->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', admin()->sections->first()->id));
+                        $q->whereDoesntHave('profile_remark');
+                    }
+                })
+                ->when($status == 'assign', function($q) use ($director) {
+                    $q->where('status' , 4);
+                    if ($director) {
+                        # code...
+                    } else {
+                        $q->where('assign_id', admin()->id);
+                    }
+                })
+                ->when($status == 'submitted', function($q) {
+                    $q->where('status' , 5);
+                })
+                ->when($status == 'inprocess', function ($q) use ($director) {
+                    $q->where('status', 1);
+                    if ($director) {
+                        $q->has('profile_remark')
+                            ->has('profile_remark', '<', 4)
+                            ->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
+                    } else {
+                        // $q->whereHas('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
+                        $q->whereHas('profile_remark');
+                    }
+                })
+                ->when($status == 'sendback', function ($q) {
+                    $q->where('status', 0)
+                        ->whereNotNull('remark');
+                })
+                ->when($status == 'rejected', function ($q) {
+                    $q->where('status', 3)
+                        ->whereNotNull('remark');
+                })
+                ->when($status == 'approved', function ($q) {
+                    $q->where('status', 2);
+                })
+                ->when($status == 'resubmit', function ($q) {
+                    $q->where('status', 7)->where('assign_id', admin()->id);
+                })
+                ->when($status == 'turndown', function ($q) {
+                    $q->where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
+                        $q->where('admin_id', admin()->id);
+                    });
+                })
+                ->when($status == 'all', function ($q) {
+                    $q->where(function ($query) {
+                        $query->whereIn('status', [0, 3])
+                              ->whereNotNull('remark')
+                              ->orWhereIn('status', [1, 2, 6, 4, 5]);
                 });
-            })
-            ->when($status == 'all', function ($q) {
-                $q->where(function ($query) {
-                    $query->whereIn('status', [0, 3])
-                          ->whereNotNull('remark')
-                          ->orWhereIn('status', [1, 2, 6, 4, 5]);
-            });
-            });
-            $assignfil = null;
+            })->paginate(20);
+        }
+        $assignfil = $request->a_f ? $request->a_f : null;
         return view('admin.profileList', [
-            'profiles' => $profiles->paginate(20),
+            'profiles' => $profiles,
             'status' => $status,
             'a_f' => $assignfil,
+            'fil_status'=> $fil_status,
             'status_counts' => $status_counts,
+            'startDate' => $startDate,
+            'endDate' => $endDate,
         ]);
     }
 
     public function assignfilter(Request $request){
-        $director = admin()->can('approve');
-        $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
-        $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->count();
-        $inprocess = $director ? Profile::where('status', 1)->has('profile_remark')->has('profile_remark', '<', 4)->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1))->count() : Profile::where('status', 1)->whereHas('profile_remark')->count();
-        $submitted = Profile::where('status' , 5)->count();
-        $sendback = Profile::where('status', 0)->whereNotNull('remark')->count();
-        $resubmit = Profile::where('status', 7)->where('assign_id', admin()->id)->count();
-        $turndown = Profile::where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
-                        $q->where('admin_id', admin()->id);
-                    })->count();
-        $approved = Profile::where('status', 2)->count();
-        $reject = Profile::where('status', 3)->whereNotNull('remark')->count();
-        $all = Profile::where(function ($query) {
-                    $query->whereIn('status', [0, 3])
-                    ->whereNotNull('remark')
-                    ->orWhereIn('status', [1, 2, 6, 4, 5]);
-                })->count();
-
-        $status_counts = [
-            'applied' => $applied,
-            'assigned' => $assigned,
-            'inprocess' => $inprocess,
-            'submitted' => $submitted,
-            'sendback' => $sendback,
-            'resubmit' => $resubmit,
-            'turndown' => $turndown,
-            'approved' => $approved,
-            'reject' => $reject,
-            'all' => $all,
-        ];
+        $status = 'assign';
         if ($request->assign_filter == 1) {
             $profiles = Profile::where('assignby_id', admin()->id)->paginate(20);
         } else {
@@ -1581,59 +1560,38 @@ class AdminController extends Controller
         $status = $request->status;
         $assignfil = $request->assign_filter;
 
-        return view('admin.profileList', [
-            'profiles' => $profiles,
+        return redirect()->route('profiles.index', [
             'status' => $status,
             'a_f' => $assignfil,
-            'status_counts' => $status_counts,
+        ])->with([
+            'profiles' => $profiles,
         ]);
     }
 
     public function statusfilter(Request $request){
         $startDate = $request->startDate; //y-m-d
         $endDate = $request->endDate;
-        $status = $request->status;
+        $status = $request->profile_status;
         $tab_status = 'all';
-        // if($status == 'all'){
-            // $profiles = Profile::where(function ($query) {
-            //     $query->whereIn('status', [0, 3])
-            //           ->whereNotNull('remark')
-            //           ->orWhereIn('status', [1, 2, 6, 4, 5]);
-            // })->paginate(20);
-        // }else if($status == 'sendback'){
-        //     $profiles = Profile::where('status', 0)
-        //                         ->whereBetween('created_at',[$startDate,$endDate])->paginate(20);
-        // }else if($status == 'applied'){
-        //     $profiles = Profile::where('status', 1)->whereDoesntHave('profile_remark')->paginate(20);
-        // }else if($status == 'inprocess'){
-        //     $profiles = Profile::where('status', 1)->wherehas('profile_remark')->paginate(20);
-        // }else if($status == 'approve'){
-        //     $profiles = Profile::where('status', 2)->paginate(20);
-        // }else if($status == 'reject'){
-        //     $profiles = Profile::where('status', 3)->paginate(20);
-        // }else if($status == 'assign'){
-        //     $profiles = Profile::where('status', 4)->paginate(20);
-        // }else if($status == 'submitted'){
-        //     $profiles = Profile::where('status', 5)->paginate(20);
-        // }else if($status == 'turndown'){
-        //     $profiles = Profile::where('status', 6)->paginate(20);
-        // }else{
-        //     $profiles = Profile::where('status', 7)->paginate(20);
-        // }
         $profiles = Profile::query()
-            // ->when($status, function ($query, $status) {
-            //     $query->where('status', $status);
-            // })
-            ->when($startDate, function ($query, $startDate) {
-                $query->whereRaw('DATE(updated_at) >= ?', [$startDate]);
-            })
-            ->when($endDate, function ($query, $endDate) {
-                $query->where('updated_at', '<=', $endDate);
-            })
+            ->when($status == 'all', fn ($query) => $query->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5]))
+            ->when($status == 'applied', fn ($query) => $query->where('status', 1)->whereDoesntHave('profile_remark'))
+            ->when($status == 'inprocess', fn($query) => $query->where('status', 1)->wherehas('profile_remark'))
+            ->when($status == 'approve', fn($query) => $query->where('status', 2))
+            ->when($status == 'reject', fn($query) => $query->where('status', 3)->whereNotNull('remark'))
+            ->when($status == 'assign', fn($query) => $query->where('status', 4))
+            ->when($status == 'submitted', fn($query) => $query->where('status', 5))
+            ->when($status == 'turndown', fn($query) => $query->where('status', 6))
+            ->when($status == 'sendback', fn($query) => $query->where('status', 0)->whereNotNull('remark'))
+            ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
+            ->when($startDate, fn ($query, $startDate) => $query->where('updated_at', '>=', date('Y-m-d 00:00:00', strtotime($startDate))))
+            ->when($endDate, fn ($query, $endDate) => $query->where('updated_at', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
             ->paginate(20);
         return redirect()->route('profiles.index', [
             'fil_status' => $status,
             'status' => $tab_status,
+            'startDate' => $startDate,
+            'endDate' => $endDate,
         ])->with([
             'profiles' => $profiles,
         ]);

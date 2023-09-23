@@ -871,6 +871,7 @@ Route::prefix('profiles')->name('profiles.')->group(function () {
     Route::get('/{id}', [AdminController::class, 'profile'])->name('show');
 });
 Route::get('/assignfilter', [AdminController::class, 'assignfilter'])->name('assignfilter');
+Route::get('/statusfilter', [AdminController::class, 'statusfilter'])->name('statusfilter');
 
 // AdminProfile
 Route::get('/adminProfile', function () {
