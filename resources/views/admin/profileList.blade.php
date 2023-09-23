@@ -188,7 +188,7 @@
                         @if ($status === 'turndown' && $profile->profile_condition_remark->isNotEmpty())
                             <th>{{  $profile->profile_condition_remark->first()->director_name ? $profile->profile_condition_remark->first()->director_name->UserName : 'Director' }}</th>
                         @endif
-                            <th>{{$profile->apply_date ? \Carbon\Carbon::parse($profile->apply_date)->format('m-d-Y') : \Carbon\Carbon::parse($profile->updated_at)->format('m-d-Y') }} </th>
+                            <th>{{$profile->apply_date ? \Carbon\Carbon::parse($profile->apply_date)->format('m-d-Y') : '-' }} </th>
                             <th>{{$profile->ApproveDate ? \Carbon\Carbon::parse($profile->ApproveDate)->format('m-d-Y') : '-' }} </th>
                         <th>
                             @if ( $status === 'applied' )

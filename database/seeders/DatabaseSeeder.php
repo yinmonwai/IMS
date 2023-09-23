@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             BusinessSectorSeeder::class,
             BusinessZoneSeeder::class,
             ProfileStatusSeeder::class,
+            ApplyApproveDateSeeder::class,
         ]);
     }
 }
