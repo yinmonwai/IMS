@@ -1574,7 +1574,7 @@ class AdminController extends Controller
         $status = $request->profile_status;
         $tab_status = 'all';
         $profiles = Profile::query()
-            ->when($status == 'all', fn ($query) => $query->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5]))
+            ->when($status == 'all', fn ($query) => $query->where(fn($q) => $q->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5])))
             ->when($status == 'applied', fn ($query) => $query->where('status', 1)->whereDoesntHave('profile_remark'))
             ->when($status == 'inprocess', fn($query) => $query->where('status', 1)->wherehas('profile_remark'))
             ->when($status == 'approve', fn($query) => $query->where('status', 2))
