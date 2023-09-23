@@ -1839,6 +1839,7 @@ class AdminController extends Controller
                 'status' => 2,
                 'approved_by' => Auth::user()->id,
                 'remark' => null,
+                'ApproveDate' => now(),
             ]);
 
         return redirect()->route('profiles.index', [

@@ -131,6 +131,7 @@
                         <th scope="col">Turn Down By</th>
                     @endif
                     <th scope="col">Apply Date</th>
+                    <th scope="col">Approve Date</th>
                     <th scope="col">Action</th>
                 </tr>
             </thead>
@@ -187,7 +188,8 @@
                         @if ($status === 'turndown' && $profile->profile_condition_remark->isNotEmpty())
                             <th>{{  $profile->profile_condition_remark->first()->director_name ? $profile->profile_condition_remark->first()->director_name->UserName : 'Director' }}</th>
                         @endif
-                        <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('m-d-Y') }} </th>
+                            <th>{{$profile->apply_date ? \Carbon\Carbon::parse($profile->apply_date)->format('m-d-Y') : '-' }} </th>
+                            <th>{{$profile->ApproveDate ? \Carbon\Carbon::parse($profile->ApproveDate)->format('m-d-Y') : '-' }} </th>
                         <th>
                             @if ( $status === 'applied' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
