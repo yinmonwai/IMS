@@ -9,7 +9,7 @@
     <ul class="nav nav-pills mb-2">
         @if (auth()->user()->rank->id==4 || auth()->user()->rank->id==5)
             <li class="nav-item">
-                <a class="nav-link @if ( $status === null ) active @endif" href="{{ route('profiles.index') }}">Applied <span class="badge badge-danger">{{$status_counts['applied']}}</span></a>
+                <a class="nav-link @if ( $status === 'applied' ) active @endif" href="{{ route('profiles.index', ['status' => 'applied']) }}">Applied <span class="badge badge-danger">{{$status_counts['applied']}}</span></a>
             </li>
         @endif
         @if (auth()->user()->rank->id!=6 && auth()->user()->rank->id!=7 && auth()->user()->rank->id!=8)
@@ -118,7 +118,7 @@
                     <tr>
                         <th>{{ $loop->index + 1 }}</th>
                         <th>{{ $profile->CompanyName }}</th>
-                        @if (request('status') === 'all')
+                        @if ($status === 'all')
                             <th>
                                 @if ($profile->status == 0)
                                     <span class="badge badge-dark">Send Back</span>
@@ -168,34 +168,34 @@
                         @endif
                         <th>{{ \Carbon\Carbon::parse($profile->updated_at)->format('m-d-Y') }} </th>
                         <th>
-                            @if ( request('status') === null )
+                            @if ( $status === 'applied' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'assign' )
+                            @if ( $status === 'assign' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'inprocess' )
+                            @if ( $status === 'inprocess' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'submitted' )
+                            @if ( $status === 'submitted' )
                             <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'approved' )
+                            @if ( $status === 'approved' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'sendback' )
+                            @if ( $status === 'sendback' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'rejected' )
+                            @if ( $status === 'rejected' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'turndown' )
+                            @if ( $status === 'turndown' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'resubmit' )
+                            @if ( $status === 'resubmit' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
-                            @if ( request('status') === 'all' )
+                            @if ( $status === 'all' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                         </th>

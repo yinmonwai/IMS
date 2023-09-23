@@ -1435,7 +1435,6 @@ class AdminController extends Controller
         $startDate = $request->startDate ? $request->startDate : null;
         $endDate = $request->endDate ? $request->endDate : null;
         $fil_status = $request->fil_status ? $request->fil_status : null;
-        $status = $request->status ? $request->status : $request->cur_status;
         $director = admin()->can('approve');
         $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
         $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->count();
@@ -1466,12 +1465,16 @@ class AdminController extends Controller
             'reject' => $reject,
             'all' => $all,
         ];
-        if (admin()->rank_id == 4 || admin()->rank_id == 5) {
-            $status = request('status', 'applied');
-        } else if (admin()->rank_id != 4 && admin()->rank_id != 5 && admin()->rank_id != 6 && admin()->rank_id != 7 && admin()->rank_id != 8) {
-            $status = request('status', 'assign');
+        if(empty($request->all())){
+            if (admin()->rank_id == 4 || admin()->rank_id == 5) {
+                $status = request('status', 'applied');
+            } else if (admin()->rank_id != 4 && admin()->rank_id != 5 && admin()->rank_id != 6 && admin()->rank_id != 7 && admin()->rank_id != 8) {
+                $status = request('status', 'assign');
+            } else {
+                $status = request('status', 'submitted');
+            }
         } else {
-            $status = request('status', 'submitted');
+            $status = $request->status ? $request->status : $request->cur_status;
         }
         if (session('profiles')) {
             $profiles = session('profiles');
@@ -1536,7 +1539,7 @@ class AdminController extends Controller
                               ->whereNotNull('remark')
                               ->orWhereIn('status', [1, 2, 6, 4, 5]);
                 });
-            })->paginate(20);
+            })->paginate(10);
             $profiles->appends([
                 'cur_status' => $status,
             ]);
