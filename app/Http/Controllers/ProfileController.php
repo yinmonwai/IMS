@@ -1744,7 +1744,7 @@ class ProfileController extends Controller
             'landRegion' => 'required',
             'landDistrict' => 'required',
             'landTownship' => 'required',
-            'landWard' => 'required',
+            // 'landWard' => 'required',
             'landAddress' => 'required',
             // 'landArea' => 'required',
             // 'landType' => 'required',

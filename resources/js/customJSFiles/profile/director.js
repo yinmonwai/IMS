@@ -23,8 +23,7 @@ $(document).ready(function () {
             <td>" + (item.email ?? '-') + "</td>\
             <td>" + (item.nationality?.NationalityName ?? '-') + "</td>\
             <td>" + (item.nrcandpassport ?? '-') + "</td>\
-            <td>" + (item.address ?? '-') + "</td>\
-          </tr>";
+            <td>" + (item.address ?? '-') + "</td>";
 
             if (profileStatus != 2) {
               directorData +=
