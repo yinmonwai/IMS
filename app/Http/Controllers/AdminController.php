@@ -1567,7 +1567,6 @@ class AdminController extends Controller
             ->when($company, fn($query, $company) => $query->where('CompanyName', 'LIKE', '%'. $company .'%'))
             ->orderBy('apply_date','asc')
             ->get();
-        $status = $request->status;
         $assignfil = $request->assign_filter;
 
         return redirect()->route('profiles.index', [
