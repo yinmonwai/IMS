@@ -69,6 +69,7 @@
     </div> --}}
     <div class="container my-5">
         <div class="row gap-3 profile-attach">
+            <x-file class="col" :item="$files->pull('permit_attach')" :requiredClass="'required'"/>
             @foreach ($files->where('group', 0) as $item)
                 <x-file :item="$item" />
             @endforeach

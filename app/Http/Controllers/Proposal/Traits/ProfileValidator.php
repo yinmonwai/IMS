@@ -34,8 +34,8 @@ trait ProfileValidator
             ],
             collect([
                 'permit_attach',
-                // 'investment_plan_attach',
-                'investment_plan_approved_attach',
+                'investment_plan_attach',
+                // 'investment_plan_approved_attach',
                 'employment_list_attach',
                 // 'machinery_list_attach',
                 // 'construction_list_attach',

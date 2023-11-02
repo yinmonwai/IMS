@@ -165,7 +165,7 @@
                 onclick="openCityTag(event, 'companyProfile')" style="opacity: 0.8; border-radius:0;">Company Profile</button>
             @if (
                 // $profile->status != 2 &&
-                ($profile->remark != null || $profile->profile_remark()->count())
+                ($profile->remark != null || $profile->profile_remark()->count() || $profile->profile_remark_history()->count())
             )
                 <button id="remark_btn"
                     class="tablinksHead remark btn btn-primary"
@@ -4408,7 +4408,7 @@
                     </h3>
                     <div class="container">
                         <div class="container mb-5">
-                            @foreach ($profile->profile_condition_remark as $remark)
+                            @foreach ($profile->profile_condition_remark->sortByDesc('created_at') as $remark)
                                 <hr>
                                 <div class="row">
                                     <div class="col-md-3">
@@ -4458,7 +4458,7 @@
                     </h3>
                     <div class="container">
                         <div class="container mb-5">
-                            <x-remarks :remarks="$profile->profile_remark"/>
+                            <x-remarks :remarks="$profile->profile_remark->sortByDesc('created_at')"/>
                         </div>
                     </div>
                 @endif
@@ -4472,7 +4472,7 @@
                 </h3>
                 <div class="container">
                     <div class="container mb-5">
-                        <x-remarks :remarks="$profile->profile_remark_history"/>
+                        <x-remarks :remarks="$profile->profile_remark_history->sortByDesc('created_at')"/>
                     </div>
                 </div>
             </div>

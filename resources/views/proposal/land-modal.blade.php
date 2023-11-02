@@ -434,7 +434,7 @@
                 <!-- finance error no1 -->
                 <div id="buildingTable" class="row">
                     <div class="col-md-12 mt-3">
-                        <h5><span class="mm"> အဆောက်အဦးအချက်အလက်</span><span class="en">Building
+                        <h5><span class="mm"> အဆောက်အဦးအချက်အလက် (အဆောက်အဦးတစ်ခုချင်းစီအတွက် ဖြည့်ပေးရန်) </span><span class="en">Building
                                 Information</span>
                         </h5>
                         @unless($profile->status == 2)
