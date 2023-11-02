@@ -1,6 +1,7 @@
 @props([
     'item' => null,
     'file' => null,
+    'requiredClass' => null,
 ])
 @php
     $file ??= $attach($item?->tag_name);
@@ -10,7 +11,7 @@
     $name = $item->tag_name . ($file?->id ? "[$file->id]" : '');
 @endphp
 <div {{ $attributes->class([]) }}>
-    <label for="{{ $input_id }}" class="form-label">
+    <label for="{{ $input_id }}" class="form-label {{ $requiredClass }}">
         <span class="mm">{{ $item->nameMM }}</span>
         <span class="en">{{ $item->name }}</span>
     </label>

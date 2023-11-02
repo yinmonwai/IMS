@@ -166,6 +166,10 @@
                     <br />
                     <textarea class="form-control" name="comOffAddress" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->OfficeAddress }}</textarea>
                 </fieldset>
+                <div class="row gap-2 mt-2">
+                    <x-file class="col" :item="$files->pull('company_registration_attach')" :requiredClass="'required'"/>
+                    <x-file class="col" :item="$files->pull('company_extract_attach')" :requiredClass="'required'"/>
+                </div>
             </div>
         </div>
         <div class="row mt-3">
