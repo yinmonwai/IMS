@@ -18,10 +18,10 @@
             </li>
         @endif
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process <span class="badge badge-danger">{{$status_counts['inprocess']}}</span></a>
+            <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted <span class="badge badge-danger">{{$status_counts['submitted']}}</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted <span class="badge badge-danger">{{$status_counts['submitted']}}</span></a>
+            <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process <span class="badge badge-danger">{{$status_counts['inprocess']}}</span></a>
         </li>
         <li class="nav-item">
             <a class="nav-link  @if ( $status === 'sendback' ) active @endif" href="{{ route('profiles.index', ['status' => 'sendback']) }}">Sendback <span class="badge badge-danger">{{$status_counts['sendback']}}</span></a>
