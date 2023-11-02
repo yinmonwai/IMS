@@ -303,6 +303,10 @@
                             <textarea class="form-control" name="comOffAddress" disabled>{{ $profile->OfficeAddress }}</textarea>
                         </fieldset>
                     </div>
+                    <div class="row gap-2 mt-2">
+                        <x-file class="col" :item="$files->pull('company_extract_attach')" />
+                        <x-file class="col" :item="$files->pull('company_registration_attach')" />
+                    </div>
                 </div>
 
                 <div class="row mt-3">
