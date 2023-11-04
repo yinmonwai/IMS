@@ -1438,22 +1438,22 @@ class AdminController extends Controller
         $com_name = $request->com_name ? $request->com_name : null;
         $assignfil = $request->a_f ? $request->a_f : null;
         $director = admin()->can('approve');
-        $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->count();
-        $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->count();
-        $inprocess = $director ? Profile::where('status', 1)->has('profile_remark')->has('profile_remark', '<', 4)->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1))->count() : Profile::where('status', 1)->whereHas('profile_remark')->count();
-        $submitted = Profile::where('status' , 5)->count();
-        $sendback = Profile::where('status', 0)->whereNotNull('remark')->count();
-        $resubmit = Profile::where('status', 7)->where('assign_id', admin()->id)->count();
-        $turndown = Profile::where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
+        $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')->where('formOfInvestment', admin()->permitType_id)->count();
+        $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)->where('formOfInvestment', admin()->permitType_id)->count();
+        $inprocess = $director ? Profile::where('status', 1)->has('profile_remark')->has('profile_remark', '<', 4)->where('formOfInvestment', admin()->permitType_id)->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1))->count() : Profile::where('status', 1)->where('formOfInvestment', admin()->permitType_id)->whereHas('profile_remark')->count();
+        $submitted = Profile::where('status' , 5)->where('formOfInvestment', admin()->permitType_id)->count();
+        $sendback = Profile::where('status', 0)->where('formOfInvestment', admin()->permitType_id)->whereNotNull('remark')->count();
+        $resubmit = Profile::where('status', 7)->where('formOfInvestment', admin()->permitType_id)->where('assign_id', admin()->id)->count();
+        $turndown = Profile::where('status', 6)->where('formOfInvestment', admin()->permitType_id)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
                         $q->where('admin_id', admin()->id);
                     })->count();
-        $approved = Profile::where('status', 2)->count();
-        $reject = Profile::where('status', 3)->whereNotNull('remark')->count();
+        $approved = Profile::where('status', 2)->where('formOfInvestment', admin()->permitType_id)->count();
+        $reject = Profile::where('status', 3)->where('formOfInvestment', admin()->permitType_id)->whereNotNull('remark')->count();
         $all = Profile::where(function ($query) {
                     $query->whereIn('status', [0, 3])
                     ->whereNotNull('remark')
                     ->orWhereIn('status', [1, 2, 6, 4, 5]);
-                })->count();
+                })->where('formOfInvestment', admin()->permitType_id)->count();
 
         $status_counts = [
             'applied' => $applied,
@@ -1482,8 +1482,8 @@ class AdminController extends Controller
             $profiles = session('profiles');
         } else {
             $profiles = Profile::query()
-            ->when($status == 'applied', function ($q) use ($director) {
-                    $q->where('status', 1)->where('assign_id', null)->where('assignby_id', null);
+                ->when($status == 'applied', function ($q) use ($director) {
+                    $q->where('status', 1)->where('formOfInvestment', admin()->permitType_id)->where('assign_id', null)->where('assignby_id', null);
                     if ($director) {
                         // $q->has('profile_remark', 4) original condition
                         // $q->has('profile_remark')
@@ -1495,48 +1495,48 @@ class AdminController extends Controller
                     }
                 })
                 ->when($status == 'assign', function($q) use ($director) {
-                    $q->where('status' , 4);
+                    $q->where('status' , 4)->where('formOfInvestment', admin()->permitType_id);
                     if ($director) {
                         # code...
                     } else {
-                        $q->where('assign_id', admin()->id);
+                        $q->where('formOfInvestment', admin()->permitType_id)->where('assign_id', admin()->id);
                     }
                 })
                 ->when($status == 'submitted', function($q) {
-                    $q->where('status' , 5);
+                    $q->where('formOfInvestment', admin()->permitType_id)->where('status' , 5);
                 })
                 ->when($status == 'inprocess', function ($q) use ($director) {
-                    $q->where('status', 1);
+                    $q->where('formOfInvestment', admin()->permitType_id)->where('status', 1);
                     if ($director) {
                         $q->has('profile_remark')
                             ->has('profile_remark', '<', 4)
                             ->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1));
                     } else {
                         // $q->whereHas('profile_remark', fn ($q) => $q->where('submitted_by', admin()->id));
-                        $q->whereHas('profile_remark');
+                        $q->where('formOfInvestment', admin()->permitType_id)->whereHas('profile_remark');
                     }
                 })
                 ->when($status == 'sendback', function ($q) {
-                    $q->where('status', 0)
+                    $q->where('formOfInvestment', admin()->permitType_id)->where('status', 0)
                         ->whereNotNull('remark');
                 })
                 ->when($status == 'rejected', function ($q) {
-                    $q->where('status', 3)
+                    $q->where('formOfInvestment', admin()->permitType_id)->where('status', 3)
                         ->whereNotNull('remark');
                 })
                 ->when($status == 'approved', function ($q) {
-                    $q->where('status', 2);
+                    $q->where('formOfInvestment', admin()->permitType_id)->where('status', 2);
                 })
                 ->when($status == 'resubmit', function ($q) {
-                    $q->where('status', 7)->where('assign_id', admin()->id);
+                    $q->where('formOfInvestment', admin()->permitType_id)->where('status', 7)->where('assign_id', admin()->id);
                 })
                 ->when($status == 'turndown', function ($q) {
-                    $q->where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
+                    $q->where('formOfInvestment', admin()->permitType_id)->where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
                         $q->where('admin_id', admin()->id);
                     });
                 })
                 ->when($status == 'all', function ($q) {
-                    $q->where(function ($query) {
+                    $q->where('formOfInvestment', admin()->permitType_id)->where(function ($query) {
                         $query->whereIn('status', [0, 3])
                               ->whereNotNull('remark')
                               ->orWhereIn('status', [1, 2, 6, 4, 5]);
@@ -1562,9 +1562,9 @@ class AdminController extends Controller
         $status = $request->status;
         $company = $request->company;
         $profiles = Profile::query()
-            ->when($request->assign_filter == 1, fn($query) => $query->where('assignby_id', admin()->id))
-            ->when($request->assign_filter == 2, fn($query) => $query->where('assign_id', admin()->id))
-            ->when($company, fn($query, $company) => $query->where('CompanyName', 'LIKE', '%'. $company .'%'))
+            ->when($request->assign_filter == 1, fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('assignby_id', admin()->id))
+            ->when($request->assign_filter == 2, fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('assign_id', admin()->id))
+            ->when($company, fn($query, $company) => $query->where('formOfInvestment', admin()->permitType_id)->where('CompanyName', 'LIKE', '%'. $company .'%'))
             ->orderBy('apply_date','desc')
             ->get();
         $assignfil = $request->assign_filter;
@@ -1585,19 +1585,19 @@ class AdminController extends Controller
         $status = $request->profile_status;
         $tab_status = $request->status;
         $profiles = Profile::query()
-            ->when($status == 'all', fn ($query) => $query->where(fn($q) => $q->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5])))
-            ->when($status == 'applied', fn ($query) => $query->where('status', 1)->whereDoesntHave('profile_remark'))
-            ->when($status == 'inprocess', fn($query) => $query->where('status', 1)->wherehas('profile_remark'))
-            ->when($status == 'approve', fn($query) => $query->where('status', 2))
-            ->when($status == 'reject', fn($query) => $query->where('status', 3)->whereNotNull('remark'))
-            ->when($status == 'assign', fn($query) => $query->where('status', 4))
-            ->when($status == 'submitted', fn($query) => $query->where('status', 5))
-            ->when($status == 'turndown', fn($query) => $query->where('status', 6))
-            ->when($status == 'sendback', fn($query) => $query->where('status', 0)->whereNotNull('remark'))
-            ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
-            ->when($company, fn($query, $company) => $query->where('CompanyName', 'LIKE', '%'. $company .'%'))
-            ->when($startDate, fn ($query, $startDate) => $query->where('apply_date', '>=', date('Y-m-d 00:00:00', strtotime($startDate))))
-            ->when($endDate, fn ($query, $endDate) => $query->where('apply_date', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
+            ->when($status == 'all', fn ($query) => $query->where('formOfInvestment', admin()->permitType_id)->where(fn($q) => $q->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5])))
+            ->when($status == 'applied', fn ($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 1)->whereDoesntHave('profile_remark'))
+            ->when($status == 'inprocess', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 1)->wherehas('profile_remark'))
+            ->when($status == 'approve', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 2))
+            ->when($status == 'reject', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 3)->whereNotNull('remark'))
+            ->when($status == 'assign', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 4))
+            ->when($status == 'submitted', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 5))
+            ->when($status == 'turndown', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 6))
+            ->when($status == 'sendback', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 0)->whereNotNull('remark'))
+            ->when($status == 'resubmit', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 7))
+            ->when($company, fn($query, $company) => $query->where('formOfInvestment', admin()->permitType_id)->where('CompanyName', 'LIKE', '%'. $company .'%'))
+            ->when($startDate, fn ($query, $startDate) => $query->where('formOfInvestment', admin()->permitType_id)->where('apply_date', '>=', date('Y-m-d 00:00:00', strtotime($startDate))))
+            ->when($endDate, fn ($query, $endDate) => $query->where('formOfInvestment', admin()->permitType_id)->where('apply_date', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
             ->orderBy('apply_date','desc')
             ->get();
         return redirect()->route('profiles.index', [
@@ -1615,15 +1615,15 @@ class AdminController extends Controller
         $com_name = $request->com_name;
         $status = $request->status;
         $profiles = Profile::query()
-            ->when($status == 'applied', fn ($query) => $query->where('status', 1)->whereDoesntHave('profile_remark'))
-            ->when($status == 'inprocess', fn($query) => $query->where('status', 1)->wherehas('profile_remark'))
-            ->when($status == 'approve', fn($query) => $query->where('status', 2))
-            ->when($status == 'reject', fn($query) => $query->where('status', 3)->whereNotNull('remark'))
-            ->when($status == 'submitted', fn($query) => $query->where('status', 5))
-            ->when($status == 'turndown', fn($query) => $query->where('status', 6))
-            ->when($status == 'sendback', fn($query) => $query->where('status', 0)->whereNotNull('remark'))
-            ->when($status == 'resubmit', fn($query) => $query->where('status', 7))
-            ->when($com_name, fn($q, $com_name) => $q->where('CompanyName', 'LIKE', '%'. $com_name .'%'))
+            ->when($status == 'applied', fn ($query) => $query->where('status', 1)->where('formOfInvestment', admin()->permitType_id)->whereDoesntHave('profile_remark'))
+            ->when($status == 'inprocess', fn($query) => $query->where('status', 1)->where('formOfInvestment', admin()->permitType_id)->wherehas('profile_remark'))
+            ->when($status == 'approve', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 2))
+            ->when($status == 'reject', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 3)->whereNotNull('remark'))
+            ->when($status == 'submitted', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 5))
+            ->when($status == 'turndown', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 6))
+            ->when($status == 'sendback', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 0)->whereNotNull('remark'))
+            ->when($status == 'resubmit', fn($query) => $query->where('formOfInvestment', admin()->permitType_id)->where('status', 7))
+            ->when($com_name, fn($q, $com_name) => $q->where('formOfInvestment', admin()->permitType_id)->where('CompanyName', 'LIKE', '%'. $com_name .'%'))
             ->orderBy('apply_date','desc')
             ->get();
         return redirect()->route('profiles.index', [
