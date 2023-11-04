@@ -2225,7 +2225,7 @@ class ProfileController extends Controller
             //             ->where('user_id', Auth::user()->id)
             //     ),
             // ],
-            'foreignCapitalType' => ['required', function ($attr, $value, $fail) {
+            'foreignCapitalType' => ['required', function ($attr, $value, $fail) use($request) {
                 $unique = [
                     0, // မူလ
                 ];
@@ -2233,7 +2233,9 @@ class ProfileController extends Controller
                     return;
                 }
                 $count = ForeignCapitalBroughtInfo::where('type', $value)
-                    ->where('user_id', Auth::user()->id)->count();
+                    ->where('user_id', Auth::user()->id)
+                    ->where('id','!=',$request->foreignCapitalId)
+                    ->count();
                 if ($count) {
                     $fail('Duplicate Apply Times.');
                 }
