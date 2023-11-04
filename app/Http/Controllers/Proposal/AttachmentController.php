@@ -33,6 +33,8 @@ class AttachmentController extends Controller
             'commencement_date_attach',
             'raw_list_attach',
             'balance_raw_list_attach',
+            'company_extract_attach',
+            'company_registration_attach',
 
             // these files are excluded as per business req
             'amend_machinery_list_attach',

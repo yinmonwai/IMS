@@ -21,7 +21,7 @@ class AttachDescriptionSeeder extends Seeder
             [
                 'name' => 'Permit/Endorsement/Decision(Including Previous Amendments of Permit/Endorsement)',
                 'nameMM' => 'ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် နှင့် ဆုံးဖြတ်ချက်စာရွက်စာတမ်း(ယခင် ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့် ပြင်ဆင်ခဲ့သည့် စာရွက်စာတမ်းများ ပူးတွဲဖော်ပြရန်)',
-                'group' => '1',
+                'group' => '0',
                 'tag_name' => 'permit_attach',
             ], [
                 'name' => 'Evidence for Land Ownership',
@@ -182,7 +182,7 @@ class AttachDescriptionSeeder extends Seeder
             ], [
                 'name' => 'Company Extract',
                 'nameMM' => 'ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်',
-                'group' => '1',
+                'group' => '0',
                 'tag_name' => 'company_extract_attach',
             ], [
                 'name' => 'Commission Approve Letter',
@@ -192,7 +192,7 @@ class AttachDescriptionSeeder extends Seeder
             ], [
                 'name' => 'Company Registration Attachment',
                 'nameMM' => 'ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်',
-                'group' => '1',
+                'group' => '0',
                 'tag_name' => 'company_registration_attach',
             ],
         ];

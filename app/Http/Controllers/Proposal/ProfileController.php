@@ -14,6 +14,8 @@ class ProfileController extends Controller
     {
         $this->desc_tag_names = [
             'commencement_date_attach',
+            'company_registration_attach',
+            'company_extract_attach',
         ];
     }
 
