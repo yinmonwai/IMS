@@ -146,7 +146,9 @@
                                     <span class="badge badge-dark">Send Back</span>
                                 @elseif ($profile->status == 1 && $profile->profile_remark->isNotEmpty())
                                     <span class="badge badge-warning">In Process</span>
-                                @elseif ($profile->status == 7 && $profile->profile_condition_remark->isNotEmpty() && $profile->profile_remark->isEmpty())
+                                @elseif ($profile->status == 7
+                                //  && $profile->profile_condition_remark->isNotEmpty() && $profile->profile_remark->isEmpty()
+                                )
                                     <span class="badge badge-info">ReSubmit</span>
                                 @elseif ($profile->status == 4 && $profile->profile_remark->isEmpty())
                                     <span class="badge badge-info">Assign</span>

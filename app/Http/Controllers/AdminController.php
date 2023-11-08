@@ -1472,7 +1472,7 @@ class AdminController extends Controller
         $all = Profile::where(function ($query) {
                     $query->whereIn('status', [0, 3])
                     ->whereNotNull('remark')
-                    ->orWhereIn('status', [1, 2, 6, 4, 5]);
+                    ->orWhereIn('status', [1, 2, 6, 4, 5, 7]);
                 })
                 // ->where('formOfInvestment', admin()->permitType_id)
                 ->count();
@@ -1585,7 +1585,7 @@ class AdminController extends Controller
                     ->where(function ($query) {
                         $query->whereIn('status', [0, 3])
                               ->whereNotNull('remark')
-                              ->orWhereIn('status', [1, 2, 6, 4, 5]);
+                              ->orWhereIn('status', [1, 2, 6, 4, 5, 7]);
                 });
             })->orderBy('apply_date','desc')->paginate(20);
             $profiles->appends([
