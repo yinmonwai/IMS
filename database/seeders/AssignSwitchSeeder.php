@@ -59,20 +59,20 @@ class AssignSwitchSeeder extends Seeder
 
         $submissionData = array_combine($profile_ids, $admin_ids);
 
-        // $profile_id_models = [
-        //     ProfileRemark::class,
-        //     ProfileRemarkHistory::class,
-        // ];
+        $profile_id_models = [
+            ProfileRemark::class,
+            ProfileRemarkHistory::class,
+        ];
 
         foreach ($submissionData as $profileId => $adminId) {
             Profile::where('id', $profileId)->update(['assign_id' => $adminId]);
         }
 
-        // foreach ($profile_id_models as $model) {
-        //     foreach ($submissionData as $profileId => $adminId) {
-        //         $model::where('profile_id', $profileId)->update(['submitted_by' => $adminId]);
-        //     }
-        // }
+        foreach ($profile_id_models as $model) {
+            foreach ($submissionData as $profileId => $adminId) {
+                $model::where('profile_id', $profileId)->where('submitted_by', 5)->update(['submitted_by' => $adminId]);
+            }
+        }
 
         Profile::where('assign_id', '!=', null)->where('assignby_id', null)->update(['assignby_id' => $dd_labour_id]);
     }
