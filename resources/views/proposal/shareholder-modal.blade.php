@@ -141,7 +141,7 @@
                             <label class="required"><span class="mm">ရှယ်ယာအချိုး </span><span
                                     class="en">Share Ratio
                                 </span></label>
-                            <input class="form-control shareRatio mt-2" type="number" name="shareRatio" required>
+                            <input class="form-control shareRatio mt-2" type="number" name="shareRatio" step="0.0001" required>
                         </fieldset>
                     </div>
                 </div>

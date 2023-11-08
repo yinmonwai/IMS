@@ -192,6 +192,16 @@ $(document).ready(function () {
       },
     });
   });
+
+    $('.shareRatio').on('input', function() {
+        if ($(this).val().includes('.')) {
+            const decimalPlaces = $(this).val().split('.')[1].length;
+            if (decimalPlaces > 4) {
+                $(this).val(parseFloat($(this).val()).toFixed(4));
+            }
+        }
+    });
+
   function fetchShareholder() {
     $.ajax({
       type: "get",
