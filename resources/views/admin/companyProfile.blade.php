@@ -2237,7 +2237,7 @@
 
                         <div class="row mt-3">
                             <div class="col-md-12">
-                                <h6> <b> ခွင့်ပြုမိန့်ပါငွေသားရင်းနှီးမြှုပ်နှံမှုပမာဏ</b> </h6>
+                                <h6> <b> ခွင့်ပြုမိန့်ပါ ရင်းနှီးမြှုပ်နှံမှုပမာဏ</b> </h6>
                                 <table class="table table-bordered text-center mt-3">
                                     <thead>
                                         <tr>
