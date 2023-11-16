@@ -864,6 +864,9 @@ Route::get('/resignAttach/{id}/{tbl}', [App\Http\Controllers\AdminController::cl
 // educationSearch route
 Route::post('/adminEducationSearch', [App\Http\Controllers\AdminController::class, 'adminEducationSearch'])->name('adminEducationSearch');
 
+//companyprofileregistrationSearch route
+Route::post('/adminProfileSearch', [App\Http\Controllers\AdminController::class, 'adminProfileSearch'])->name('adminProfileSearch');
+
 Route::get('/export_excel/{key}', [App\Http\Controllers\AdminController::class, 'exportReport'])->name('export-excel');
 Route::get('/foreign_labour_filter', [App\Http\Controllers\AdminController::class, 'foreign_labour_filter'])->name('foreign_labour_filter');
 Route::prefix('profiles')->name('profiles.')->group(function () {

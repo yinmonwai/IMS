@@ -118,6 +118,7 @@ use App\Models\LandLeaseContractHistory;
 use App\Models\ProfileAttachDescription;
 use RealRashid\SweetAlert\Facades\Alert;
 use App\Exports\AdminForeignLabourExport;
+use App\Exports\AdminProfileReport;
 use App\Exports\AdminResignReport;
 use App\Models\AppDetailAnnualRawBalance;
 use App\Models\AppDetailAnnualRawProduct;
@@ -675,7 +676,8 @@ class AdminController extends Controller
             $reports = [
                 '1' => 'Foreign Labour Information Report',
                 '2' => 'Resign Report',
-                '3' => 'Education Report'
+                '3' => 'Education Report',
+                '4' => 'Company Profile Registration Report'
             ];
             return view('admin.showAdminReport', compact('i', 'reports', 'id'));
         }
@@ -724,7 +726,6 @@ class AdminController extends Controller
         // Foreign Labour Information Report is key 1
         // dd($initial);
         if ($key == 1) {
-
             $countries = Country::all();
             $nationalities = Nationality::all();
             $businessTypes = BusinessActivity::all();
@@ -853,6 +854,17 @@ class AdminController extends Controller
             $endDate = '';
             return view('admin.reports.adminEducationReport',compact('startDate','endDate','key','educationLabour'));
         }
+        // Company Profile Registration Report is key 4
+        else if ($key == 4) {
+            $startDate = null;
+            $endDate = null;
+            $profiles = Profile::query()->where(function ($query) {
+                    $query->whereIn('status', [0, 3])
+                          ->whereNotNull('remark')
+                          ->orWhereIn('status', [1, 2, 6, 4, 5, 7]);
+            })->orderBy('apply_date','desc')->get();
+            return view('admin.reports.adminProfileReport',compact('profiles', 'key', 'startDate', 'endDate'));
+        }
     }
     public function adminResignSearch(Request $request){
         $key = 2;
@@ -870,6 +882,14 @@ class AdminController extends Controller
         $educationLabour = $this->educationQuery($startDate,$endDate);
         return view('admin.reports.adminEducationReport',compact('educationLabour','startDate','endDate','key'));
 
+    }
+
+    public function adminProfileSearch(Request $request){
+        $key = 4;
+        $startDate = $request->startDate;
+        $endDate = $request->endDate;
+        $profiles = $this->companyProfileRegistrationQuery($startDate, $endDate);
+        return view('admin.reports.adminProfileReport',compact('profiles','startDate','endDate','key'));
     }
 
     public function exportReport($key, Request $request){
@@ -946,6 +966,13 @@ class AdminController extends Controller
             $educationLabour = $this->educationQuery($request->start_date,$request->end_date);
             // dd($educationLabour);
             return Excel::download(new AdminEducationReport($educationLabour),'admin-education-report.xlsx');
+        }
+
+        if($key == 4){
+            $company_profile = null;
+            $company_profile = $this->companyProfileRegistrationQuery($request->start_date,$request->end_date);
+            // dd($educationLabour);
+            return Excel::download(new AdminProfileReport($company_profile), 'admin-companyprofile-registration.xlsx');
         }
     }
     // resign attachment
@@ -1073,6 +1100,23 @@ class AdminController extends Controller
                 on a.edubackground = b.edubackground
             ');
         return $educationLabour;
+    }
+
+    public function companyProfileRegistrationQuery($startDate, $endDate){
+
+        $profiles = Profile::query()->where(function ($query) {
+            $query->whereIn('status', [0, 3])
+                ->whereNotNull('remark')
+                ->orWhereIn('status', [1, 2, 6, 4, 5, 7]);
+            })
+            ->when($startDate, function($q, $date){
+                $q->where('apply_date', '>=', date('Y-m-d 00:00:00', strtotime($date)));
+            })
+            ->when($endDate, function($q, $date){
+                $q->where('apply_date', '<=', date('Y-m-d 00:00:00', strtotime($date)));
+            })->orderBy('apply_date','desc')->get();
+
+        return $profiles;
     }
     public function labourCountQuery($status_id,$columnName,$year,$month){
 
