@@ -1502,11 +1502,13 @@ class AdminController extends Controller
         $resubmit = Profile::where('status', 7)
         // ->where('formOfInvestment', admin()->permitType_id)
         ->where('assign_id', admin()->id)->count();
-        $turndown = Profile::where('status', 6)
-        // ->where('formOfInvestment', admin()->permitType_id)
-        ->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
-                        $q->where('admin_id', admin()->id);
-                    })->count();
+        if (admin()->id == 6) {
+            $turndown = Profile::where('status', 6)->count();
+        } else {
+            $turndown = Profile::where('status', 6)
+            // ->where('formOfInvestment', admin()->permitType_id)
+            ->where('assign_id', admin()->id)->count();
+        }
         $approved = Profile::where('status', 2)
         // ->where('formOfInvestment', admin()->permitType_id)
         ->count();
@@ -1617,11 +1619,15 @@ class AdminController extends Controller
                     ->where('status', 7)->where('assign_id', admin()->id);
                 })
                 ->when($status == 'turndown', function ($q) {
-                    $q
-                    // ->where('formOfInvestment', admin()->permitType_id)
-                    ->where('status', 6)->where('assign_id', admin()->id)->orWhereHas('profile_condition_remark', function($q){
-                        $q->where('admin_id', admin()->id);
-                    });
+                    if(admin()->id == 6) {
+                        $q
+                        // ->where('formOfInvestment', admin()->permitType_id)
+                        ->where('status', 6);
+                    } else {
+                        $q
+                        // ->where('formOfInvestment', admin()->permitType_id)
+                        ->where('status', 6)->where('assign_id', admin()->id);
+                    }
                 })
                 ->when($status == 'all', function ($q) {
                     $q

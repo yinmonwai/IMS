@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Proposal;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Proposal\Traits\Submit;
+use App\Models\ProfileAttatchment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -21,7 +22,9 @@ class CapitalController extends Controller
 
     public function index()
     {
-        return view('proposal.capital-tab');
+        $revised = ProfileAttatchment::where('profile_id', auth()->user()->profile->id)->where('profile_attach_description_id', 5)->count();
+
+        return view('proposal.capital-tab', compact('revised'));
     }
 
     public function save(Request $request)

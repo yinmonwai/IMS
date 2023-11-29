@@ -675,9 +675,30 @@
             </table>
         </div>
 
-        <div class="row mt-2">
+        <div class="mt-2">
             <x-file class="col" :item="$files->pull('investment_plan_attach')" />
-            <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
+                <div class="mt-2 mb-2">
+                    <p class="text-danger">
+                        <span class="en">Do you have Revised Investment Plan approved by MIC?</span>
+                        <span class="mm">နောက်ဆုံးပြင်ဆင်ထားသည့် ရင်းနှီးမြှုပ်နှံမှုပုံစံ (ကော်မရှင်ခွင့်ပြုပြီး) ရှိပါသလား။</span>
+                    </p>
+                    <div class="form-check form-check-inline ms-2">
+                        <input {{ $profile->status == 2 ? 'disabled' : '' }} {{$revised == 0 ? '' : 'checked'}} id="revised_yes" class="form-check-input" type="radio" name="revised_iplan" value="1">
+                        <label class="form-check-label" for="revised_yes">
+                            Yes
+                        </label>
+                    </div>
+                    <div class="form-check form-check-inline ms-2">
+                        <input id="revised_no" class="form-check-input" type="radio" name="revised_iplan" value="0"
+                            {{ $profile->status == 2 ? 'disabled' : '' }} {{$revised == 0 ? 'checked' : ''}}>
+                        <label class="form-check-label" for="revised_no">
+                            No
+                        </label>
+                    </div>
+                </div>
+                <div class="revised_attach">
+                    <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
+                </div>
         </div>
     </div>
 </div>
@@ -800,5 +821,13 @@
                 $('#transferDiv').addClass('d-none');
             }
         });
+
+        $('input[name="revised_iplan"]').change(function() {
+            if ($('#revised_yes').is(':checked')) {
+                $('.revised_attach').removeClass('d-none');
+            }else{
+                $('.revised_attach').addClass('d-none');
+            }
+        }).trigger('change');
     </script>
 @endpush
