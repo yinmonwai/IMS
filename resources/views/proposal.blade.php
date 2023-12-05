@@ -194,7 +194,7 @@
                 </form>
             </div>
             @push('modal')
-                @if ($profile->status === 0)
+                @if ($profile->status == 0)
                     @include('proposal.submit-modal')
                 @endif
             @endpush
