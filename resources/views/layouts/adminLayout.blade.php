@@ -2,6 +2,16 @@
 <html data-key="admin" lang="mm">
 
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TDMSRJ00WL"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-TDMSRJ00WL');
+    </script>
+
     {{-- JS File to handle language change --}}
     {{-- load eagerly --}}
     <script src="{{ mix('js/customJSFiles/engMya.js') }}"></script>
