@@ -198,7 +198,7 @@
                     </p>
                     <div id="more-attach-append-area">
                         <div class="d-flex px-1 mt-2">
-                            <input class="form-control addattach" type="file" name="addAttach[]">
+                            <input class="form-control addattach" type="file" name="addAttach[]" accept="application/pdf">
                             <input placeholder="description" class="form-control ms-2 desc" type="text"
                                 name="descAttach[]">
                         </div>
@@ -393,7 +393,7 @@
         function addMoreAttachment() {
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
         <div id='more-attach-div-${i}' class="d-flex px-1 mt-2">
-            <input required class="form-control" type="file" name='addAttach[]'  required >
+            <input required class="form-control" type="file" name='addAttach[]' accept="application/pdf" required >
             <input required placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
             <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
         </div>`);

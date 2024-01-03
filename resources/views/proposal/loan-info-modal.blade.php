@@ -137,7 +137,7 @@
                                     <label class="required"><span class="mm">ပြန်လည်ပေးဆပ်မည့်အစီအစဉ်ပါဝင်သည့်
                                             ချေးငွေစာချုပ်</span> <span class="en">Loan Agreement including
                                             Repayment schedule</span></label>
-                                    <input id="file" type="file" class="form-control" name="loanAtt">
+                                    <input id="file" type="file" class="form-control" name="loanAtt" accept="application/pdf">
                                 </fieldset>
                             </div>
                             <div id="attachView" class="col-1 mt-4">

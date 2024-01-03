@@ -191,7 +191,7 @@
                         <div class="col-md-6">
                             <label for="labour-notry-attach"><span class="en"> Labour's Photo </span><span
                                     class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
-                            <input required id="labour-notry-attach" type="file" type="file" accept="image/*"
+                            <input required id="labour-notry-attach" type="file" accept="image/*"
                                 class="form-control mt-2" name="labourPhoto_attach" required>
                         </div>
                         <div class="col-md-12 my-2">

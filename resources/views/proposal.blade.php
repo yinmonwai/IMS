@@ -387,7 +387,7 @@
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
             <div id='more-attach-div-${i}' class="d-flex px-1 mt-3">
                 <input placeholder="description" class="form-control" name='descAttach[${id}]' value="${name}"${required}>
-                <input class="ms-2 form-control" type="file" name='addAttach[${id}]'${required}>
+                <input class="ms-2 form-control" type="file" name='addAttach[${id}]'${required} accept="application/pdf">
                 ${view}
                 <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger'><i class="fas fa-trash"></i></button>
             </div>`);
