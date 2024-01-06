@@ -117,7 +117,7 @@ class DeleteTestAccountSeeder extends Seeder
      */
     public function run()
     {
-        $user_ids = User::whereIn('id', [201])->pluck('id');
+        $user_ids = User::whereIn('id', [45, 52, 151, 194, 244, 330])->pluck('id');
         $profile_ids = Profile::whereIn('user_id', $user_ids)->pluck('id');
 
         function del_att($attachmentPath) {
@@ -148,7 +148,7 @@ class DeleteTestAccountSeeder extends Seeder
             OtherProposalCapital::class,
             ProposalCapital::class,
             ForeignCapitalBroughtInfo::class,
-            LoanInformation::class,
+            // LoanInformation::class,
             ExportCountry::class,
             ApplicationDetailLabourIncrease::class,
             ProfileRemark::class,
@@ -212,6 +212,7 @@ class DeleteTestAccountSeeder extends Seeder
             HotelTourismReceipt::class,
             Manpower::class,
             PermitLandOld::class,
+            LoanInformation::class,
             ProposalAnnualEquity::class,
             TotalAnnualEquity::class,
             ApplicationDetailMachineAmend::class,
