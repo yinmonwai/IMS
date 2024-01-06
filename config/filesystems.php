@@ -30,6 +30,11 @@ return [
 
     'disks' => [
 
+        'upload' => [
+            'driver' => 'local',
+            'root' => storage_path('app/upload'),
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app'),

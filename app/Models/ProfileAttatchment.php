@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileAttatchment extends Model
 {
@@ -28,7 +29,7 @@ class ProfileAttatchment extends Model
     public static function deleteFile($path)
     {
         info('deleting '.$path);
-        File::delete(public_path($path));
+        @Storage::disk('upload')->delete($path);
     }
 
     protected $fillable = ['profile_id', 'user_id', 'profile_attach_description_id', 'attach_description_id', 'FilePath', 'FileSize'];

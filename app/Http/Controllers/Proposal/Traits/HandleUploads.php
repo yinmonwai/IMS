@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Proposal\Traits;
 
 use App\Models\ProfileAttachDescription;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 trait HandleUploads
@@ -12,11 +13,11 @@ trait HandleUploads
 
     public function storeAttachments($attach)
     {
-        $path = public_path().'/profile_attach/';
+        $path = storage_path('app/upload').'/profile_attach/';
         $name = Str::random(40).'profile_attach'.time().'.'.$attach->getClientOriginalExtension();
         $attach->move($path, $name);
         $attachPath = '/profile_attach/'.$name;
-        $fileSize = number_format(File::size(public_path($attachPath)) / 1048576, 3).' MB';
+        $fileSize = number_format(File::size($path.$name) / 1048576, 3).' MB';
 
         return (object) compact('attachPath', 'fileSize');
     }

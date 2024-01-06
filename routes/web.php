@@ -19,6 +19,7 @@ use App\Http\Controllers\UserInfoController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 /*
 |--------------------------------------------------------------------------
@@ -1246,6 +1247,9 @@ Route::post('/blacklsit/{id}/reject', [AdminController::class, 'blacklistReject'
 Route::get('/getDistrict', [ProfileController::class, 'getDistrict'])->name('getDistrict');
 Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('getTownship');
 Route::get('/getSubtownship', [ProfileController::class, 'getSubtownship'])->name('getSubtownship');
+Route::get('/file/{path}', function($path){
+    return response()->file(storage_path('app/upload').$path);
+})->middleware('auth')->name('file')->where('path', '.*');
 
 // Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
 env('DEV') && Route::prefix('dev')->group(fn () => require __DIR__.'/dev.php');
