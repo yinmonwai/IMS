@@ -159,7 +159,7 @@
                             <label class="required"><span class="mm">စုစုပေါင်းတန်ဖိုး </span><span
                                     class="en">Total
                                     Amount </span></label>
-                            <input class="form-control shareTotal mt-2" type="number" name="shareTotal" required>
+                            <input class="form-control shareTotal mt-2" type="number" name="shareTotal" required readonly>
                         </fieldset>
                     </div>
                     <div class="col-4">
@@ -324,5 +324,17 @@
                 $('#button100').prop('disabled', false);
             }
         };
+
+        $('.shareQty, .shareRate').on('input', function() {
+            var qtyValue = $('.shareQty').val();
+            var rateValue = $('.shareRate').val();
+
+            if (qtyValue !== '' && rateValue !== '') {
+                var result = parseFloat(qtyValue) * parseFloat(rateValue);
+                $('.shareTotal').val(result);
+            }
+        });
+
+
     </script>
 @endpush
