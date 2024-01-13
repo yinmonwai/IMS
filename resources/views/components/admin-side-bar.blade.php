@@ -96,7 +96,11 @@
                         </a>
                     @endif
 
-
+                    <a href="{{ route('showApplication', 10) }}"
+                        class="nav_link @if ($routeID === '10') active @endif">
+                        <i class='fas fa-user nav_icon' style='font-size: 1.2em;'></i>
+                        <span class="case_style">Users<span class="badge bg-danger" id="users_count"></span></span>
+                    </a>
                     <a href="{{ route('showApplication', 1) }}"
                         class="nav_link @if ($routeID === '1') active @endif">
                         <i class='bx bxs-inbox nav_icon'></i>
@@ -176,7 +180,7 @@
             dataType: "json",
             success: function(response){
                 console.log('New Cases Count',response);
-                console.log(response.newcase);
+                console.log(response.all_users);
                 $('#new_case_count').append(response.newcase);
                 $('#assign_count').append(response.assign);
                 $('#inbox_count').append(response.inbox);
@@ -185,6 +189,8 @@
                 $('#approve_count').append(response.approve);
                 $('#reject_count').append(response.reject);
                 $('#sendback_count').append(response.sendback);
+                $('#sendback_count').append(response.sendback);
+                $('#users_count').append(response.all_users);
         }});
     });
 </script>

@@ -17,9 +17,24 @@
     <h1 class="mb-4"> {{ $id == 5 ? 'Reject' : '' }}</h1>
     <h1 class="mb-4"> {{ $id == 6 ? 'Approve' : '' }}</h1>
     <h1 class="mb-4"> {{ $id == 7 ? 'Send Back' : '' }}</h1>
+    <h1 class="mb-4"> {{ $id == 10 ? 'Users' : '' }}</h1>
     {{-- <h1 class="mb-4"> {{$id == 8 ? 'Payment': ''}}</h1> --}}
 
+    @if (session('approve'))
+        <div class="alert alert-success alert-dismissible fade show w-100" role="alert">
+            <strong>{{session('approve')}}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            </button>
+        </div>
+    @endif
 
+    @if (session('reject'))
+        <div class="alert alert-warning alert-dismissible fade show w-100" role="alert">
+            <strong>{{session('reject')}}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+            </button>
+        </div>
+    @endif
 
     <div class="mb-5">
         @if ($id ==2)
@@ -32,21 +47,48 @@
             </div>
         @endif
         <table class="table w-100 table-bordered text-center" id="admin">
-            <thead class="text-center">
-                <tr class="bg-light">
-                    <th scope="col">No</th>
-                    <th scope="col">Reference ID</th>
-                    <th scope="col">Company Name</th>
-                    <th scope="col">First Applied Date</th>
-                    @if ($id != 0)
-                        <th scope="col" class="">Case Assign by</th>
-                    @endif
-                    <th scope="col">Subject</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Section</th>
-                    <th scope="col">Action</th>
-                </tr>
-            </thead>
+            @if ($id == 10)
+                <ul class="nav nav-pills mb-2">
+                    <li class="nav-item">
+                        <a class="nav-link  @if ( $status === 'registered' ) active @endif" href="{{ route('user_status', ['status' => 'registered']) }}">Applied <span class="badge badge-danger">{{$registered_users}}</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('user_status', ['status' => 'approved']) }}">Approved <span class="badge badge-danger">{{$approved_users}}</span></a>
+                    </li>
+                </ul>
+                <thead class="text-center">
+                    <tr class="bg-light">
+                        <th scope="col">No</th>
+                        <th scope="col">Company Name</th>
+                        <th scope="col">Company Registration No</th>
+                        <th scope="col">Permit No</th>
+                        <th scope="col">Permit Type</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Phone No</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Attachments</th>
+                        @if ($status == 'registered')
+                            <th scope="col">Action</th>
+                        @endif
+                    </tr>
+                </thead>
+            @else
+                <thead class="text-center">
+                    <tr class="bg-light">
+                        <th scope="col">No</th>
+                        <th scope="col">Reference ID</th>
+                        <th scope="col">Company Name</th>
+                        <th scope="col">First Applied Date</th>
+                        @if ($id != 0)
+                            <th scope="col" class="">Case Assign by</th>
+                        @endif
+                        <th scope="col">Subject</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Section</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+            @endif
             @if ($id == 2)
                 <tbody id="selectedAssignData">
                 </tbody>
@@ -499,6 +541,41 @@
                                 </td>
                             </tr>
                         @endforeach --}}
+                    @elseif ($id == 10)
+                        @foreach ($users as $user)
+                            <tr>
+                                <th scope="row">{{ $i++ }}</th>
+                                <td>{{ $user->company_name }}</td>
+                                <td>{{ $user->registration_no }}</td>
+                                <td>{{ $user->permit_no }}</td>
+                                <td>{{ $user->permit_type_relation->nameENG }}</td>
+                                <td>{{ $user->name }}</td>
+                                <td>{{ $user->phone }}</td>
+                                <td>{{ $user->email }}</td>
+                                <td>
+                                    @if($user->profile)
+                                        @foreach($user->profile->profile_attaches as $attachment)
+                                            @if($attachment->profile_attach_description->tag_name === 'permit_attach' || $attachment->profile_attach_description->tag_name === 'company_registration_attach')
+                                                <div class="mb-2">
+                                                    <a class="btn btn-link text-primary" href="{{ route('adminFile', $attachment->FilePath) }}">
+                                                        <i class="fas fa-file-pdf text-danger mr-2"></i>
+                                                        {{ $attachment->profile_attach_description->tag_name === 'permit_attach' ? 'Permit Attachment' : 'Company Registration Attachment' }}
+                                                    </a>
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    @endif
+                                </td>
+                                @if ($status == 'registered')
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <button type="button" class="btn btn-success approveButton" value="{{$user->id}}">Approve</button>
+                                            <button type="button" class="btn btn-danger rejectButton" value="{{$user->id}}">Reject</button>
+                                        </div>
+                                    </td>
+                                @endif
+                            </tr>
+                        @endforeach
                     @else
                         @foreach ($application_heads as $app_head)
                             <tr>
@@ -662,12 +739,84 @@
                 </tbody>
             @endif
         </table>
-    </div>
+        <!-- approve/reject Modal -->
+        <form action="{{route('approve_user')}}" method="POST">
+            @csrf
+            <div class="modal" id="approve_user_modal" tabindex="-1" role="dialog" aria-labelledby="approveUserLabel">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="approveUserLabel">Confirmation Alert!</h5>
+                            <button type="button" class="btn btn-close" aria-label="Close" id="close_button_x">
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to approve this user?
+                        </div>
+                        <input type="hidden" id="user_id" name="user_id">
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary" id="approve_yes_btn">Yes</button>
+                            <button type="button" class="btn btn-secondary" id="close_button">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <form action="{{route('reject_user')}}" method="POST">
+            @csrf
+            <div class="modal" id="reject_user_modal" tabindex="-1" role="dialog" aria-labelledby="rejectUserLabel">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="rejectUserLabel">Confirmation Alert!</h5>
+                            <button type="button" class="btn btn-close" aria-label="Close" id="reject_close_button_x">
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            Are you sure you want to reject this user?
+                        </div>
+                        <input type="hidden" id="reject_user_id" name="user_id">
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary" id="reject_yes_btn">Yes</button>
+                            <button type="button" class="btn btn-secondary" id="reject_close_button">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
 @endsection
 
 @section('scriptsAdmin')
     <script>
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
         $(document).ready(function() {
+            //approve reject modal control
+            $('.approveButton').click(function () {
+                let user_id = $(this).val();
+                $('#user_id').val(user_id);
+                $('#approve_user_modal').modal('show');
+            });
+
+            $('.rejectButton').click(function () {
+                let user_id = $(this).val();
+                $('#reject_user_id').val(user_id);
+                $('#reject_user_modal').modal('show');
+            });
+
+            $('#close_button_x, #close_button').click(function () {
+                $('#approve_user_modal').modal('hide');
+            });
+
+            $('#reject_close_button_x, #reject_close_button').click(function () {
+                $('#reject_user_modal').modal('hide');
+            });
+            //end
+
             var id = <?php echo $id; ?>;
             console.log("ID check",id);
             if(id == 2){

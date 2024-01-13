@@ -120,6 +120,8 @@ use RealRashid\SweetAlert\Facades\Alert;
 use App\Exports\AdminForeignLabourExport;
 use App\Exports\AdminProfileReport;
 use App\Exports\AdminResignReport;
+use App\Mail\ApproveMail;
+use App\Mail\RejectMail;
 use App\Models\AppDetailAnnualRawBalance;
 use App\Models\AppDetailAnnualRawProduct;
 use App\Models\ForeignCapitalBroughtInfo;
@@ -161,7 +163,10 @@ use App\Models\CustomRemark;
 use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\ForeignCapitalBroughtExtendHistory;
+use App\Models\ProfileAttatchment;
 use App\Models\ProfileConditionRemark;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
@@ -280,7 +285,7 @@ class AdminController extends Controller
         $approve = $approve !=0 ? $approve :'';
         $reject = $reject !=0 ? $reject :'';
         $sendback = $sendback !=0 ? $sendback :'';
-
+        $all_users = User::count();
         return response()->json([
             'newcase'=>$newcase,
             'assign'=>$assign,
@@ -290,6 +295,7 @@ class AdminController extends Controller
             'approve'=>$approve,
             'reject'=>$reject,
             'sendback'=>$sendback,
+            'all_users' => $all_users,
         ]);
     }
 
@@ -700,6 +706,14 @@ class AdminController extends Controller
             //     ->paginate(20);
             //dd($app_head_assign);
             return view('admin.showApplication', compact('app_head_assign', 'id'));
+        }
+        //registerd_users
+        elseif ($id == 10) {
+            $users = User::where('approve', false)->get();
+            $approved_users = User::where('approve', 1)->count();
+            $registered_users = User::where('approve', 0)->count();
+            $status = 'registered';
+            return view('admin.showApplication', compact('users', 'id', 'approved_users', 'registered_users', 'status'));
         }
     }
     public function appAssignQuery($id){
@@ -7769,4 +7783,42 @@ class AdminController extends Controller
 
         return redirect()->route('checkLabourCase');
     }
+
+    public function approve_user(Request $request){
+        $user = User::findOrFail($request->user_id);
+        $user->update([
+            'approve' => true,
+        ]);
+        Mail::to($user['email'])->cc($user['secondary_email'])->send(new ApproveMail($user));
+        return redirect()->route('showApplication', 10)->with('approve', 'User Approved Successfully!');
+    }
+
+    public function reject_user(Request $request){
+        $user = User::findOrFail($request->user_id);
+        if ($user->profile) {
+            foreach ($user->profile->profile_attaches as $attach) {
+                if (Storage::disk('upload')->exists($attach->FilePath)) {
+                    Storage::disk('upload')->delete($attach->FilePath);
+                }
+                $attach->delete();
+            }
+            $user->profile->delete();
+        }
+        Mail::to($user['email'])->cc($user['secondary_email'])->send(new RejectMail($user));
+        $user->delete();
+        return redirect()->route('showApplication', 10)->with('reject', 'User Rejected Successfully!');
+    }
+
+    public function user_status($status){
+        $id = 10;
+        $approved_users = User::where('approve', 1)->count();
+        $registered_users = User::where('approve', 0)->count();
+        if ($status == 'approved') {
+            $users = User::where('approve', true)->get();
+        } else {
+            $users = User::where('approve', false)->get();
+        }
+        return view('admin.showApplication', compact('users', 'id', 'approved_users', 'registered_users', 'status'));
+    }
+
 }
