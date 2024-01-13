@@ -75,7 +75,7 @@ Route::get('/applyLabour', [App\Http\Controllers\LabourApplicationController::cl
 Route::post('/getKeyGenerate', [App\Http\Controllers\PaymentController::class, 'getKeyGenerate'])->name('getKeyGenerate');
 Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'apiFormShow'])->name('apiFormShow');
 
-Route::middleware('auth')->prefix('profile')->name('proposal.')->group(function () {
+Route::middleware(['auth', 'approve'])->prefix('profile')->name('proposal.')->group(function () {
     Route::resource('/', Proposal\ProfileController::class)->only(['index', 'store']);
     Route::resource('investor', Proposal\InvestorController::class)->only(['index', 'store']);
     Route::resource('business', Proposal\BusinessController::class)->only(['index', 'store']);
@@ -1250,6 +1250,17 @@ Route::get('/getSubtownship', [ProfileController::class, 'getSubtownship'])->nam
 Route::get('/file/{path}', function($path){
     return response()->file(storage_path('app/upload').$path);
 })->middleware('auth')->name('file')->where('path', '.*');
+
+Route::get('/adminFile/{path}', function($path){
+    if (Auth::guard('admin')->check()) {
+        return response()->file(storage_path('app/upload').$path);
+    } else {
+        return back();
+    }
+})->name('adminFile')->where('path', '.*');
+Route::post('/approve_user', [AdminController::class, 'approve_user'])->name('approve_user');
+Route::post('/reject_user', [AdminController::class, 'reject_user'])->name('reject_user');
+Route::get('/user_status/{status}', [AdminController::class, 'user_status'])->name('user_status');
 
 // Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
 env('DEV') && Route::prefix('dev')->group(fn () => require __DIR__.'/dev.php');

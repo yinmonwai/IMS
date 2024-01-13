@@ -6,6 +6,10 @@
             background: repeating-linear-gradient(-45deg, rgb(247, 247, 247), rgb(247, 247, 247) 15px, rgb(225, 234, 235) 15px, rgb(225, 234, 235) 30px, rgb(247, 247, 247) 30px);
         }
     </style>
+    @php
+        $permit_attach = $files->pull('permit_attach');
+        $company_reg_attach = $files->pull('company_registration_attach');
+    @endphp
     {{-- <link href="{{ captcha_layout_stylesheet_url() }}" type="text/css" rel="stylesheet"> --}}
     <div class="container mt-4 g-0 overflow-hidden rounded-4" style="background: #f5f5f0">
         <h1 class="fs-4 d-flex align-items-center py-2 px-3" style="background: rgba(0, 0, 0, 0.1)">
@@ -15,7 +19,7 @@
 
                 <p class="mm text-danger text-center">တိုင်းဒေသကြီး/ပြည်နယ် ရင်းနှီးမြှုပ်နှံမှုကော်မတီများမှ အတည်ပြုမိန့်ရရှိထားပြီးဖြစ်ပါက နံပါတ်ရှေ့တွင်ပါဝင်သော အတိုကောက်စကားလုံးကိုပါဖြည့်သွင်းရန် (ဥပမာ-ရန်ကုန်တိုင်း-ရကတ)</p>
 
-        <form class="px-3 py-1" method="POST" action="{{ route('register') }}" style="font-size: 0.9rem;">
+        <form class="px-3 py-1" method="POST" action="{{ route('register') }}" style="font-size: 0.9rem;" enctype="multipart/form-data">
             @csrf
             <div class="row space-y">
                 <div class="my-2 col-lg-12 col-xl-6">
@@ -103,6 +107,45 @@
                                 @endforeach
                             </select>
                             @error('permit_type')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+
+                <div class="my-2 col-lg-12 col-xl-6">
+                    <div class="row">
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label class="form-label required">
+                                <span class="mm">ခွင့်ပြုမိန့်၊ အတည်ပြုမိန့်စာရွက်စာတမ်း</span>
+                                <span class="en">Permit/Endorsement File</span>
+                            </label>
+                        </div>
+                        <div class="col-7">
+                            <input type="file" accept="application/pdf" class="form-control"
+                            name="{{$permit_attach->tag_name}}">
+                            @error('permit_attach')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+                <div class="my-2 col-lg-12 col-xl-6">
+                    <div class="row">
+                        <div class="col-5 d-flex align-items-center justify-content-end">
+                            <label class="form-label required">
+                                <span class="mm">{{ $company_reg_attach->nameMM }}</span>
+                                <span class="en">Company Registration File</span>
+                            </label>
+                        </div>
+                        <div class="col-7">
+                            <input type="file" accept="application/pdf" class="form-control"
+                            name="{{$company_reg_attach->tag_name}}">
+                            @error('company_registration_attach')
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $message }}</strong>
                                 </span>

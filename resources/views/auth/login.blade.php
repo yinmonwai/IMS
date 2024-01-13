@@ -17,7 +17,11 @@
                                 <input id="email" type="email"
                                     class="form-control @error('email') is-invalid @enderror" name="email"
                                     value="{{ old('email') }}" required autocomplete="email" autofocus>
-
+                                @if(session('error'))
+                                    <span class="text-danger" role="alert">
+                                        <strong>{{ session('error') }}</strong>
+                                    </span>
+                                @endif
                                 @error('email')
                                     <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>

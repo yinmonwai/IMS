@@ -26,6 +26,7 @@ class User extends Authenticatable
         'email',
         'password',
         'secondary_email',
+        'approve',
     ];
 
     /**
@@ -72,5 +73,9 @@ class User extends Authenticatable
     public function rank()
     {
         return $this->belongsTo(Rank::class);
+    }
+
+    public function permit_type_relation(){
+        return $this->belongsTo(PermitEndorsementType::class, 'permit_type', 'id');
     }
 }
