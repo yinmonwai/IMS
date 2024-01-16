@@ -1247,17 +1247,21 @@ Route::post('/blacklsit/{id}/reject', [AdminController::class, 'blacklistReject'
 Route::get('/getDistrict', [ProfileController::class, 'getDistrict'])->name('getDistrict');
 Route::get('/getTownship', [ProfileController::class, 'getTownship'])->name('getTownship');
 Route::get('/getSubtownship', [ProfileController::class, 'getSubtownship'])->name('getSubtownship');
-Route::get('/file/{path}', function($path){
-    return response()->file(storage_path('app/upload').$path);
-})->middleware('auth')->name('file')->where('path', '.*');
+// Route::get('/file/{path}', function($path){
+//     return response()->file(storage_path('app/upload').$path);
+// })->middleware(['auth:admin','auth'])->name('file')->where('path', '.*');
 
-Route::get('/adminFile/{path}', function($path){
-    if (Auth::guard('admin')->check()) {
+Route::get('/file/{path}', function($path){
+    $isAdmin = auth()->guard('admin')->check();
+    $isUser = auth()->check();
+
+    if ($isAdmin || $isUser) {
         return response()->file(storage_path('app/upload').$path);
     } else {
-        return back();
+        abort(403, 'Unauthorized');
     }
-})->name('adminFile')->where('path', '.*');
+})->name('file')->where('path', '.*');
+
 Route::post('/approve_user', [AdminController::class, 'approve_user'])->name('approve_user');
 Route::post('/reject_user', [AdminController::class, 'reject_user'])->name('reject_user');
 Route::get('/user_status/{status}', [AdminController::class, 'user_status'])->name('user_status');
