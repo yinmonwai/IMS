@@ -557,7 +557,7 @@
                                         @foreach($user->profile->profile_attaches as $attachment)
                                             @if($attachment->profile_attach_description->tag_name === 'permit_attach' || $attachment->profile_attach_description->tag_name === 'company_registration_attach')
                                                 <div class="mb-2">
-                                                    <a class="btn btn-link text-primary" href="{{ route('adminFile', $attachment->FilePath) }}">
+                                                    <a class="btn btn-link text-primary" href="{{ route('file', $attachment->FilePath) }}">
                                                         <i class="fas fa-file-pdf text-danger mr-2"></i>
                                                         {{ $attachment->profile_attach_description->tag_name === 'permit_attach' ? 'Permit Attachment' : 'Company Registration Attachment' }}
                                                     </a>
