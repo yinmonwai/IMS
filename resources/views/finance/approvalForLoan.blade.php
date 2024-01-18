@@ -67,8 +67,17 @@
             from the Central Bank of Myanmar for a foreign loan:</p> --}}
                 </div>
                 <div class="">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                            <ul class="list-unstyled">
+                                @foreach ($errors->all() as $error)
+                                    <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <div class="row ps-3 py-3 bg-light">
-
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="loanRadio" id="loanApproval"
                                 value="1">

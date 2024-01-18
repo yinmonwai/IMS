@@ -49,7 +49,7 @@
                     <span style="line-height:200%;">
                         <strong>
                             <span class="mm">{{ $application_head->profile->CompanyName }} ၏ {{ $application_head->subject }}</span>
-                            <span class="en">{{ $application_head->profile->CompanyName }}'s foreign loan modification submission</span> 
+                            <span class="en">{{ $application_head->profile->CompanyName }}'s foreign loan modification submission</span>
                         </strong>
                     </span>
                 </div>
@@ -296,7 +296,7 @@
                                 <p class="mm">{{ $attach->attach_description->nameMM }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
@@ -307,7 +307,7 @@
                                 <p>{{ $attach->description }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">

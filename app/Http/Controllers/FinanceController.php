@@ -61,6 +61,9 @@ class FinanceController extends Controller
 
     public function loanApprovalStore(Request $request)
     {
+        $allFiles = $request->allFiles();
+        $other_attach_key = ['addAttach'];
+        fileValidate($allFiles, $other_attach_key);
         $profile = Profile::where('user_id', Auth::user()->id)->first();
         $subject = '';
 
@@ -1323,6 +1326,9 @@ class FinanceController extends Controller
 
      public function financeUpdate(Request $request, $id)
      {
+        $allFiles = $request->allFiles();
+        $other_attach_key = [];
+        fileValidate($allFiles, $other_attach_key);
          $application_head = ApplicationHead::find($id);
          $attaches = AmendAttachment::where('applicationHead_id', $application_head->id)->where('status_id', 0)->get();
          $addAttaches = Attachment::where('applicationHead_id', $application_head->id)->where('status_id', 0)->get();
@@ -1419,11 +1425,11 @@ class FinanceController extends Controller
 
      public function storeAttachments($attach)
      {
-         $path = public_path().'/finance_attach/';
+         $path = storage_path('app/upload').'/finance_attach/';
          $name = Str::random(40).'finance_attach'.time().'.'.$attach->getClientOriginalExtension();
          $attach->move($path, $name);
          $this->attachPath = '/finance_attach/'.$name;
-         $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
+         $this->fileSize = number_format(File::size($path.$name) / 1048576, 3).' MB';
 
          return $this;
      }
@@ -1431,11 +1437,11 @@ class FinanceController extends Controller
      //store addition attach with form name
      public function storeAdditionalAttachments($attach, $description)
      {
-         $path = public_path().$description;
+         $path = storage_path('app/upload').$description;
          $name = Str::random(40).'additional_attach'.time().'.'.$attach->getClientOriginalExtension();
          $attach->move($path, $name);
          $this->attachPath = $description.$name;
-         $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
+         $this->fileSize = number_format(File::size($path.$name) / 1048576, 3).' MB';
 
          return $this;
      }

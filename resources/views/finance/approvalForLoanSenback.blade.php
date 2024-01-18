@@ -20,6 +20,16 @@
         }
     </style>
     <div class="container" style="margin-top: 100px;">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                <ul class="list-unstyled">
+                    @foreach ($errors->all() as $error)
+                        <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <div id="NoteSheet" class="tabcontent mb-5">
 
@@ -31,8 +41,8 @@
 
                     <div class="col-md-2">
                         <p>
-                            <span class="mm">ရက်စွဲ : {{ formatDateMM(now()) }}</span> 
-                            <span class="en">Date : {{ formatDateEN(now()) }}</span> 
+                            <span class="mm">ရက်စွဲ : {{ formatDateMM(now()) }}</span>
+                            <span class="en">Date : {{ formatDateEN(now()) }}</span>
                         </p>
                     </div>
 
@@ -52,7 +62,7 @@
                     <div class="col-md-2">
                         <p>
                            <span class="mm">အကြောင်းအရာ ။</span>
-                           <span class="en">Content :</span> 
+                           <span class="en">Content :</span>
                         </p>
                     </div>
                     <div class="col-md-10">
@@ -61,7 +71,7 @@
                                <span class="mm">{{ $application_head->profile->CompanyName }} မှ
                                 {{ $application_head->subject }}</span>
                                 <span class="en">{{ $application_head->profile->CompanyName }}'s
-                                    foreign loan approval issue</span> 
+                                    foreign loan approval issue</span>
                             </strong>
                         </span>
                     </div>
@@ -72,7 +82,7 @@
                     <div class="col-md-12">
                         <label>
                            <span class="mm">ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</span>
-                           <span class="en">Information to be corrected</span> 
+                           <span class="en">Information to be corrected</span>
                         </label>
                     </div>
                 </div>
@@ -94,7 +104,7 @@
                                                 name="attach{{ $attach->id }}" accept=".pdf">
                                         </div>
                                         <div class="col-md-2">
-                                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old
+                                            <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View Old
                                                 File</a>
                                         </div>
                                     </div>
@@ -112,7 +122,7 @@
                                                 name="add_attach{{ $result->id }}" accept=".pdf">
                                         </div>
                                         <div class="col-md-2">
-                                            <a href="{{ URL::to($result->path) }}" class="btn btn-outline-green">View Old
+                                            <a href="{{ route('file', $result->path) }}" class="btn btn-outline-green">View Old
                                                 File</a>
                                         </div>
                                     </div>
