@@ -74,6 +74,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -476,6 +477,10 @@ class HomeController extends Controller
     //labour send back update
     public function labourSendBackUpdate(Request $request, $id)
     {
+        $allFiles = $request->allFiles();
+        $o_key = ['attachments' ,'edit_attachments'];
+        fileValidate($allFiles, $o_key);
+
         $labourDetail = ApplicationDetailLabour::find($id);
         // dd($labourDetail);
 
@@ -539,20 +544,20 @@ class HomeController extends Controller
                 $otherAttachment = ApplicationLabourOtherAttachment::find($attachmentId);
                 $file = $request->file("edit_attachments.$key");
                 if ($file && $file->isValid()) {
-                    $upload_path = public_path().'/other_attachment/';
+                    $upload_path = storage_path('app/upload').'/other_attachment/';
                     $name = Str::random(40)."OtherAttachment[$key]".time().'.'.$file->getClientOriginalExtension();
                     $file->move($upload_path, $name);
                     $otherFile = '/other_attachment/'.$name;
 
-                    if ($otherAttachment && file_exists(public_path($otherAttachment->attachment))) {
-                        File::delete(public_path($otherAttachment->attachment));
+                    if ($otherAttachment && file_exists(storage_path('app/upload').$otherAttachment->attachment)) {
+                        @Storage::disk('upload')->delete($otherAttachment->attachment);
                     }
 
                     $otherAttachment->update([
                         'labour_id' => $labourDetail->id,
                         'title' => $request->edit_titles[$key],
                         'attachment' => $otherFile,
-                        'attachmentSize' => number_format(File::size(public_path($otherFile)) / 1048576, 3).' MB',
+                        'attachmentSize' => number_format(File::size(storage_path('app/upload').$otherFile) / 1048576, 3).' MB',
                     ]);
                 }
             }
@@ -571,7 +576,7 @@ class HomeController extends Controller
                     continue;
                 }
                 if ($file && $file->isValid()) {
-                    $upload_path = public_path().'/other_attachment/';
+                    $upload_path = storage_path('app/upload').'/other_attachment/';
                     $name = Str::random(40)."OtherAttachment[$index]".time().'.'.$file->getClientOriginalExtension();
                     $file->move($upload_path, $name);
                     $OtherAttachment = '/other_attachment/'.$name;
@@ -580,18 +585,18 @@ class HomeController extends Controller
                         'labour_id' => $labourDetail->id,
                         'title' => $request->titles[$index],
                         'attachment' => $OtherAttachment,
-                        'attachmentSize' => number_format(File::size(public_path($OtherAttachment)) / 1048576, 3).' MB',
+                        'attachmentSize' => number_format(File::size(storage_path('app/upload').$OtherAttachment) / 1048576, 3).' MB',
                     ]);
                 }
             }
         }
 
         if ($request->hasfile('passport_attach')) {
-            $filePath1 = public_path().$labourDetail->PassportCopyAttach;
-            File::delete($filePath1);
+            $filePath1 = $labourDetail->PassportCopyAttach;
+            @Storage::disk('upload')->delete($filePath1);
 
             $file1 = $request->file('passport_attach');
-            $upload_path1 = public_path().'/apply_labour_attach/';
+            $upload_path1 = storage_path('app/upload').'/apply_labour_attach/';
             $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
             $file1->move($upload_path1, $name1);
             $passport = '/apply_labour_attach/'.$name1;
@@ -600,11 +605,11 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('certificate_attach')) {
-            $filePath2 = public_path().$labourDetail->CertificateAttach;
-            File::delete($filePath2);
+            $filePath2 = $labourDetail->CertificateAttach;
+            @Storage::disk('upload')->delete($filePath2);
 
             $file2 = $request->file('certificate_attach');
-            $upload_path2 = public_path().'/apply_labour_attach/';
+            $upload_path2 = storage_path('app/upload').'/apply_labour_attach/';
             $name2 = Str::random(40).'CertificateAttach'.time().'.'.$file2->getClientOriginalExtension();
             $file2->move($upload_path2, $name2);
             $certificate = '/apply_labour_attach/'.$name2;
@@ -613,11 +618,11 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('notry_attach')) {
-            $filePath3 = public_path().$labourDetail->NotryAttach;
-            File::delete($filePath3);
+            $filePath3 = $labourDetail->NotryAttach;
+            @Storage::disk('upload')->delete($filePath3);
 
             $file3 = $request->file('notry_attach');
-            $upload_path3 = public_path().'/apply_labour_attach/';
+            $upload_path3 = storage_path('app/upload').'/apply_labour_attach/';
             $name3 = Str::random(40).'NotryAttach'.time().'.'.$file3->getClientOriginalExtension();
             $file3->move($upload_path3, $name3);
             $notry = '/apply_labour_attach/'.$name3;
@@ -626,11 +631,11 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('labourPhoto_attach')) {
-            $filePath4 = public_path().$labourDetail->LabourPhotoAttach;
-            File::delete($filePath4);
+            $filePath4 = $labourDetail->LabourPhotoAttach;
+            @Storage::disk('upload')->delete($filePath4);
 
             $file4 = $request->file('labourPhoto_attach');
-            $upload_path4 = public_path().'/apply_labour_attach/';
+            $upload_path4 = storage_path('app/upload').'/apply_labour_attach/';
             $name4 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file4->getClientOriginalExtension();
             $file4->move($upload_path4, $name4);
             $labourPhoto = '/apply_labour_attach/'.$name4;
@@ -639,11 +644,11 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('company_agreement')) {
-            $filePath5 = public_path().$labourDetail->CompanyAgreementAttach;
-            File::delete($filePath5);
+            $filePath5 = $labourDetail->CompanyAgreementAttach;
+            @Storage::disk('upload')->delete($filePath5);
 
             $file5 = $request->file('company_agreement');
-            $upload_path5 = public_path().'/apply_labour_attach/';
+            $upload_path5 = storage_path('app/upload').'/apply_labour_attach/';
             $name5 = Str::random(40).'CompanyAgreementAttach'.time().'.'.$file5->getClientOriginalExtension();
             $file5->move($upload_path5, $name5);
             $agreement = '/apply_labour_attach/'.$name5;
@@ -652,11 +657,11 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('PledgeAllegiance')) {
-            $filePath6 = public_path().$labourDetail->PledgeAllegianceAttach;
-            File::delete($filePath6);
+            $filePath6 = $labourDetail->PledgeAllegianceAttach;
+            @Storage::disk('upload')->delete($filePath6);
 
             $file6 = $request->file('PledgeAllegiance');
-            $upload_path6 = public_path().'/pledge_of_allegiance_attach/';
+            $upload_path6 = storage_path('app/upload').'/pledge_of_allegiance_attach/';
             $name6 = Str::random(40).'PledgeAllegianceAttach'.time().'.'.$file6->getClientOriginalExtension();
             $file6->move($upload_path6, $name6);
             $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name6;
@@ -665,11 +670,11 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('TaxReturns')) {
-            $filePath7 = public_path().$labourDetail->TaxReturnsAttach;
-            File::delete($filePath7);
+            $filePath7 = $labourDetail->TaxReturnsAttach;
+            @Storage::disk('upload')->delete($filePath7);
 
             $file7 = $request->file('TaxReturns');
-            $upload_path7 = public_path().'/tax_returns_attach/';
+            $upload_path7 = storage_path('app/upload').'/tax_returns_attach/';
             $name7 = Str::random(40).'TaxReturnsAttach'.time().'.'.$file7->getClientOriginalExtension();
             $file7->move($upload_path7, $name7);
             $TaxReturns = '/tax_returns_attach/'.$name7;
@@ -677,38 +682,38 @@ class HomeController extends Controller
             $TaxReturns = $request->oldTaxReturns;
         }
 
-        if ($request->hasfile('LastQuarter')) {
-            $filePath8 = public_path().$labourDetail->LastQuarterlyReportAttach;
-            File::delete($filePath8);
+        // if ($request->hasfile('LastQuarter')) {
+        //     $filePath8 = $labourDetail->LastQuarterlyReportAttach;
+        //     @Storage::disk('upload')->delete($filePath8);
 
-            $file8 = $request->file('LastQuarter');
-            $upload_path8 = public_path().'/last_quarter_attach/';
-            $name8 = Str::random(40).'LastQuarterlyReportAttach'.time().'.'.$file8->getClientOriginalExtension();
-            $file8->move($upload_path8, $name8);
-            $LastQuarterlyReport = '/last_quarter_attach/'.$name8;
-        } else {
-            $LastQuarterlyReport = $request->oldLastQuarterlyReport;
-        }
+        //     $file8 = $request->file('LastQuarter');
+        //     $upload_path8 = storage_path('app/upload').'/last_quarter_attach/';
+        //     $name8 = Str::random(40).'LastQuarterlyReportAttach'.time().'.'.$file8->getClientOriginalExtension();
+        //     $file8->move($upload_path8, $name8);
+        //     $LastQuarterlyReport = '/last_quarter_attach/'.$name8;
+        // } else {
+        //     $LastQuarterlyReport = $request->oldLastQuarterlyReport;
+        // }
 
-        if ($request->hasfile('CompanyExtract')) {
-            $filePath9 = public_path().$labourDetail->CompanyExtractAttach;
-            File::delete($filePath9);
+        // if ($request->hasfile('CompanyExtract')) {
+        //     $filePath9 = $labourDetail->CompanyExtractAttach;
+        //     @Storage::disk('upload')->delete($filePath9);
 
-            $file9 = $request->file('CompanyExtract');
-            $upload_path9 = public_path().'/company_extract_attach/';
-            $name9 = Str::random(40).'CompanyExtractAttach'.time().'.'.$file9->getClientOriginalExtension();
-            $file9->move($upload_path9, $name9);
-            $CompanyExtract = '/company_extract_attach/'.$name9;
-        } else {
-            $CompanyExtract = $request->oldCompanyExtract;
-        }
+        //     $file9 = $request->file('CompanyExtract');
+        //     $upload_path9 = storage_path('app/upload').'/company_extract_attach/';
+        //     $name9 = Str::random(40).'CompanyExtractAttach'.time().'.'.$file9->getClientOriginalExtension();
+        //     $file9->move($upload_path9, $name9);
+        //     $CompanyExtract = '/company_extract_attach/'.$name9;
+        // } else {
+        //     $CompanyExtract = $request->oldCompanyExtract;
+        // }
 
         if ($request->hasfile('cv_form')) {
-            $filePath10 = public_path().$labourDetail->cvFormAtt;
-            File::delete($filePath10);
+            $filePath10 = $labourDetail->cvFormAtt;
+            @Storage::disk('upload')->delete($filePath10);
 
             $file10 = $request->file('cv_form');
-            $upload_path10 = public_path().'/cv_form_attach/';
+            $upload_path10 = storage_path('app/upload').'/cv_form_attach/';
             $name10 = Str::random(40).'CvFormAtt'.time().'.'.$file10->getClientOriginalExtension();
             $file10->move($upload_path10, $name10);
             $cvForm = '/cv_form_attach/'.$name10;
@@ -717,35 +722,35 @@ class HomeController extends Controller
         }
         if ($request->hasFile('receipt')) {
             // dd($request->hasFile('receipt'));
-            $receipt = public_path().$labourDetail->receipt;
-            File::delete($receipt);
+            $receipt = $labourDetail->receipt;
+            @Storage::disk('upload')->delete($receipt);
 
-            $upload_path11 = public_path().'/apply_labour_attach/';
+            $upload_path11 = storage_path('app/upload').'/receipt/';
             $file11 = $request->file('receipt');
             $name11 = Str::random(40).'Receipt'.time().'.'.$file11->getClientOriginalExtension();
             $file11->move($upload_path11, $name11);
-            $receipt = '/apply_labour_attach/'.$name11;
+            $receipt = '/receipt/'.$name11;
         } else {
             $receipt = $labourDetail->receipt;
         }
-        $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
-        $certificateSize = number_format(File::size(public_path($certificate)) / 1048576, 3).' MB';
-        $notrySize = number_format(File::size(public_path($notry)) / 1048576, 3).' MB';
-        $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
-        $agreementSize = number_format(File::size(public_path($agreement)) / 1048576, 3).' MB';
-        $PledgeAllegianceFileSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
-        $TaxReturnsFileSize = number_format(File::size(public_path($TaxReturns)) / 1048576, 3).' MB';
-        $LastQuarterlyReportFileSize = number_format(File::size(public_path($LastQuarterlyReport)) / 1048576, 3).' MB';
-        $CompanyExtractFileSize = number_format(File::size(public_path($CompanyExtract)) / 1048576, 3).' MB';
-        $cvFormFileSize = number_format(File::size(public_path($cvForm)) / 1048576, 3).' MB';
-        $receiptFileSize = number_format(File::size(public_path($receipt)) / 1048576, 3).' MB';
+        $passportSize = number_format(File::size(storage_path('app/upload').$passport) / 1048576, 3).' MB';
+        $certificateSize = number_format(File::size(storage_path('app/upload').$certificate) / 1048576, 3).' MB';
+        $notrySize = number_format(File::size(storage_path('app/upload').$notry) / 1048576, 3).' MB';
+        $labourPhotoSize = number_format(File::size(storage_path('app/upload').$labourPhoto) / 1048576, 3).' MB';
+        $agreementSize = number_format(File::size(storage_path('app/upload').$agreement) / 1048576, 3).' MB';
+        $PledgeAllegianceFileSize = number_format(File::size(storage_path('app/upload').$PledgeAllegiance) / 1048576, 3).' MB';
+        $TaxReturnsFileSize = number_format(File::size(storage_path('app/upload').$TaxReturns) / 1048576, 3).' MB';
+        // $LastQuarterlyReportFileSize = number_format(File::size(storage_path('app/upload').$LastQuarterlyReport) / 1048576, 3).' MB';
+        // $CompanyExtractFileSize = number_format(File::size(storage_path('app/upload').$CompanyExtract) / 1048576, 3).' MB';
+        $cvFormFileSize = number_format(File::size(storage_path('app/upload').$cvForm) / 1048576, 3).' MB';
+        $receiptFileSize = number_format(File::size(storage_path('app/upload').$receipt) / 1048576, 3).' MB';
 
         if ($request->hasfile('appointed_letter')) {
-            $appointed_letter = public_path().$labourDetail->MICPermitAttach;
-            File::delete($appointed_letter);
+            $appointed_letter = $labourDetail->MICPermitAttach;
+            @Storage::disk('upload')->delete($appointed_letter);
 
             $file3 = $request->file('appointed_letter');
-            $upload_path3 = public_path().'/apply_labour_attach/';
+            $upload_path3 = storage_path('app/upload').'/apply_labour_attach/';
             $name3 = Str::random(40).'AppointedAttach'.time().'.'.$file3->getClientOriginalExtension();
             $file3->move($upload_path3, $name3);
             $appointed_letter = '/apply_labour_attach/'.$name3;
@@ -754,11 +759,11 @@ class HomeController extends Controller
         }
 
         if ($request->hasfile('resigned_letter')) {
-            $resigned_letter = public_path().$labourDetail->CompanyResignAttach;
-            File::delete($resigned_letter);
+            $resigned_letter = $labourDetail->CompanyResignAttach;
+            @Storage::disk('upload')->delete($resigned_letter);
 
             $file5 = $request->file('resigned_letter');
-            $upload_path5 = public_path().'/apply_labour_attach/';
+            $upload_path5 = storage_path('app/upload').'/apply_labour_attach/';
             $name5 = Str::random(40).'CompanyResignAttach'.time().'.'.$file5->getClientOriginalExtension();
             $file5->move($upload_path5, $name5);
             $resigned_letter = '/apply_labour_attach/'.$name5;
@@ -766,8 +771,8 @@ class HomeController extends Controller
             $resigned_letter = $request->oldResign;
         }
 
-        $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
-        $resigned_letterSize = number_format(File::size(public_path($resigned_letter)) / 1048576, 3).' MB';
+        $appointed_letterSize = number_format(File::size(storage_path('app/upload').$appointed_letter) / 1048576, 3).' MB';
+        $resigned_letterSize = number_format(File::size(storage_path('app/upload').$resigned_letter) / 1048576, 3).' MB';
 
         $labourDetail->update([
             'PassportCopyAttach' => $passport,
@@ -784,14 +789,14 @@ class HomeController extends Controller
             'PledgeAllegianceFileSize' => $PledgeAllegianceFileSize,
             'TaxReturnsAttach' => $TaxReturns,
             'TaxReturnsFileSize' => $TaxReturnsFileSize,
-            'LastQuarterlyReportAttach' => $LastQuarterlyReport,
-            'LastQuarterlyReportFileSize' => $LastQuarterlyReportFileSize,
+            // 'LastQuarterlyReportAttach' => $LastQuarterlyReport,
+            // 'LastQuarterlyReportFileSize' => $LastQuarterlyReportFileSize,
             'MICPermitAttach' => $appointed_letter,
             'MICPermitFileSize' => $appointed_letterSize,
             'CompanyResignAttach' => $resigned_letter,
             'CompanyResignFileSize' => $resigned_letterSize,
-            'CompanyExtractAttach' => $CompanyExtract,
-            'CompanyExtractFileSize' => $CompanyExtractFileSize,
+            // 'CompanyExtractAttach' => $CompanyExtract,
+            // 'CompanyExtractFileSize' => $CompanyExtractFileSize,
             'cvFormAtt' => $cvForm,
             'cvFormFilesize' => $cvFormFileSize,
             'receipt' => $receipt,
@@ -811,46 +816,52 @@ class HomeController extends Controller
         //dd($id);
         $labourDetail = ApplicationDetailLabour::findOrFail($id);
 
-        $passport = public_path().$labourDetail->PassportCopyAttach;
-        File::delete($passport);
+        $passport = $labourDetail->PassportCopyAttach;
+        @Storage::disk('upload')->delete($passport);
 
-        $cerficate = public_path().$labourDetail->CertificateAttach;
-        File::delete($cerficate);
+        $cerficate = $labourDetail->CertificateAttach;
+        @Storage::disk('upload')->delete($cerficate);
 
-        $notry = public_path().$labourDetail->NotryAttach;
-        File::delete($notry);
+        $notry = $labourDetail->NotryAttach;
+        @Storage::disk('upload')->delete($notry);
 
-        $pledgeAllegiance = public_path().$labourDetail->PledgeAllegianceAttach;
-        File::delete($pledgeAllegiance);
+        $pledgeAllegiance = $labourDetail->PledgeAllegianceAttach;
+        @Storage::disk('upload')->delete($pledgeAllegiance);
 
-        $taxReturns = public_path().$labourDetail->TaxReturnsAttach;
-        File::delete($taxReturns);
+        $taxReturns = $labourDetail->TaxReturnsAttach;
+        @Storage::disk('upload')->delete($taxReturns);
 
-        $lastQuarter = public_path().$labourDetail->LastQuarterlyReportAttach;
-        File::delete($lastQuarter);
+        $lastQuarter = $labourDetail->LastQuarterlyReportAttach;
+        @Storage::disk('upload')->delete($lastQuarter);
 
-        $companyExtract = public_path().$labourDetail->CompanyExtractAttach;
-        File::delete($companyExtract);
+        $companyExtract = $labourDetail->CompanyExtractAttach;
+        @Storage::disk('upload')->delete($companyExtract);
 
-        $cvForm = public_path().$labourDetail->cvFormAtt;
-        File::delete($cvForm);
+        $cvForm = $labourDetail->cvFormAtt;
+        @Storage::disk('upload')->delete($cvForm);
 
-        $labourPhoto = public_path().$labourDetail->LabourPhotoAttach;
-        File::delete($labourPhoto);
+        $labourPhoto = $labourDetail->LabourPhotoAttach;
+        @Storage::disk('upload')->delete($labourPhoto);
 
-        $appointed_letter = public_path().$labourDetail->MICPermitAttach;
-        File::delete($appointed_letter);
+        $appointed_letter = $labourDetail->MICPermitAttach;
+        @Storage::disk('upload')->delete($appointed_letter);
 
-        $resigned_letter = public_path().$labourDetail->CompanyResignAttach;
-        File::delete($resigned_letter);
+        $resigned_letter = $labourDetail->CompanyResignAttach;
+        @Storage::disk('upload')->delete($resigned_letter);
 
-        $receipt = public_path().$labourDetail->receipt;
-        File::delete($receipt);
+        $receipt = $labourDetail->receipt;
+        @Storage::disk('upload')->delete($receipt);
+
+        $current_appointed_labour = $labourDetail->CurrentAppointedLabourLocal;
+        @Storage::disk('upload')->delete($current_appointed_labour);
+
+        $agree = $labourDetail->CompanyAgreementAttach;
+        @Storage::disk('upload')->delete($agree);
 
         if ($labourDetail->other_attachment) {
             foreach ($labourDetail->other_attachment as $other) {
-                $attachmentPath = public_path().$other->attachment;
-                File::delete($attachmentPath);
+                $attachmentPath = $other->attachment;
+                @Storage::disk('upload')->delete($attachmentPath);
             }
             $labourDetail->other_attachment()->delete();
         }

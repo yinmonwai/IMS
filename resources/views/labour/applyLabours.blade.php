@@ -97,8 +97,18 @@
         <a href="{{ route('applyNewLabours') }}"
             class="btn btn-outline-green {{ $totalProposal == $totalNow ? 'd-none' : '' }}">Create New Form</a>
     </div>
-
     <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                <ul class="list-unstyled">
+                    @foreach ($errors->all() as $error)
+                        <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <table class="table table-bordered table-sm" style="text-align:center;">
             <thead>
                 <tr>

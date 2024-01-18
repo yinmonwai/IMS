@@ -352,18 +352,18 @@
                         </div>
                         <div class="mt-4 row">
                             <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="">Last Quarterly Report</span><span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></p>
-                                <a href="{{ asset( $labourDetail?->LastQuarterlyReportAttach) }}"
+                                <p><span class="en">Last Quarterly Report</span><span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></p>
+                                <a href="{{ route('file', $labourDetail?->LastQuarterlyReportAttach) }}"
                                     class="btn btn-outline-green">View</a>
                             </div>
                             <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="">Company Extract Attachment</span><span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></p>
-                                <a href="{{ asset( $labourDetail?->CompanyExtractAttach) }}"
+                                <p><span class="en">Company Extract Attachment</span><span class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></p>
+                                <a href="{{ route('file', $labourDetail?->CompanyExtractAttach) }}"
                                     class="btn btn-outline-green">View</a>
                             </div>
                             <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
-                                <p><span class="">Current Appointed Labour Local Attachment</span><span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span></p>
-                                <a href="{{ asset( $labourDetail?->CurrentAppointedLabourLocal) }}"
+                                <p><span class="en">Current Appointed Labour Local Attachment</span><span class="mm">လက်ရှိခန့်ထားပြီးပြည်တွင်းဝန်ထမ်းစာရင်း</span></p>
+                                <a href="{{ route('file', $labourDetail?->CurrentAppointedLabourLocal) }}"
                                     class="btn btn-outline-green">View</a>
                             </div>
                         </div>
@@ -514,7 +514,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ URL::to($ra->path) }}" class="btn btn-outline-green">View</a>
+                                                <a href="{{ route('file', $ra->path) }}" class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
                                     </div>
@@ -639,6 +639,16 @@
 
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                                <ul class="list-unstyled">
+                                    @foreach ($errors->all() as $error)
+                                        <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
                         <h5>ဖိုင်တွဲများ</h5>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">

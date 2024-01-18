@@ -347,14 +347,14 @@
                             ခန့်အပ်စာ</span></label>
                 </div>
                 <div class="col-md-3">
-                    <a href="{{ asset( $applicant->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
+                    <a href="{{ route('file', $applicant->MICPermitAttach) }}" class="btn btn-sm btn-info">View</a>
                 </div>
                 <div class="col-md-3">
                     <label for=""><span class="en">Resign Letter</span><span
                             class="mm">နှုတ်ထွက်စာ</span></label>
                 </div>
                 <div class="col-md-3">
-                    <a href="{{ asset( $applicant->CompanyResignAttach) }}"
+                    <a href="{{ route('file', $applicant->CompanyResignAttach) }}"
                         class="btn btn-sm btn-info">View</a>
                 </div>
             </div>
@@ -452,7 +452,7 @@
                         မိတ္တူ</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->PassportCopyAttach) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->PassportCopyAttach) }}" class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -464,7 +464,7 @@
                         သို့မဟုတ် လက်မှတ်</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->CertificateAttach) }}" class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -476,7 +476,7 @@
                         class="mm">နိုတြီ (ဘွဲ့ သို့မဟုတ် လက်မှတ်)</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->NotryAttach) }} " class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->NotryAttach) }} " class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -488,7 +488,7 @@
                         class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->LabourPhotoAttach) }}" class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -500,7 +500,7 @@
                         class="mm">အလုပ်ခန့်ထားမှုဆိုင်ရာသဘောတူစာချုပ်(EC စာချုပ်)</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->CompanyAgreementAttach) }} " class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->CompanyAgreementAttach) }} " class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -512,7 +512,7 @@
                         class="mm">ကတိဝန်ခံချက် (အမည်မည်းစာရင်းနှင့်နိုင်ငံရေးကင်းရှင်းကြောင်း)</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->PledgeAllegianceAttach) }}" class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -524,7 +524,7 @@
                         class="mm">အခွန်ကင်းရှင်းကြောင်းအထောက်အထား (သို့) စာရင်းစစ်အစီရင်ခံစာ (သို့) ကြိုတင်ဝင်‌‌ငွေခွန် ထမ်းဆောင်ထားသည့် အထောက်အထား </span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->TaxReturnsAttach) }} " class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->TaxReturnsAttach) }} " class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -536,7 +536,7 @@
                         class="mm">နောက်ဆုံးတင်ပြခဲ့သည့် သုံးလပတ်အစီရင်ခံစာ</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->LastQuarterlyReportAttach) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->LastQuarterlyReportAttach) }}" class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -548,7 +548,7 @@
                         class="mm">ကိုယ်ရေးအချက်အလက်အကျဉ်း</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->cvFormAtt) }} " class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->cvFormAtt) }} " class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -560,7 +560,7 @@
                         class="mm">ကုမ္ပဏီ အချက်အလက် အကျဉ်းချုပ်</span></label>
                     </div>
                     <div class="col-4">
-                        <a href="{{ asset( $applicant->CompanyExtractAttach) }}" class="btn btn-sm btn-info">View</a>
+                        <a href="{{ route('file', $applicant->CompanyExtractAttach) }}" class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -572,7 +572,7 @@
                         class="mm">ငွေသွင်းချလန်</span></label>
                     </div>
                     <div class="col-4">
-                       <a href="{{ asset( $applicant->receipt) }} " class="btn btn-sm btn-info">View</a>
+                       <a href="{{ route('file', $applicant->receipt) }} " class="btn btn-sm btn-info">View</a>
                     </div>
                 </div>
             </div>
@@ -586,7 +586,7 @@
                             </div>
 
                             <div class="col-md-4 mt-4">
-                                <a href="{{ asset( $add->attachment) }}" class="btn btn-sm btn-info">View</a>
+                                <a href="{{ route('file', $add->attachment) }}" class="btn btn-sm btn-info">View</a>
                             </div>
                         </div>
                     </div>

@@ -122,6 +122,17 @@
             ထပ်မံလျှောက်ထား၍မရပါ။ **</span>
         <form id="employee-form" class="pb-5" method="POST" action="{{ $postURL }}" enctype="multipart/form-data">
             @csrf
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                    <ul class="list-unstyled">
+                        @foreach ($errors->all() as $error)
+                            <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
 
             {{-- Name and Phone Input Fields --}}
             <x-employee.employee-form-input-fields-layout>
@@ -638,17 +649,17 @@
                     <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
                         <p><span class="en">Passport Copy </span><span class="mm">နိုင်ငံကူးလက်မှတ် မိတ္တူ</span>
                         </p>
-                        <a href="{{ URL::to($passportCopyAttach) }}" class="btn btn-outline-green">View</a>
+                        <a href="{{ route('file', $passportCopyAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between"
                         style="margin-left: 200px;">
                         <p><span class="en">Labour's Photo</span><span class="mm">ဝန်ထမ်းဓာတ်ပုံ</span></p>
-                        <a href="{{ URL::to($labourPhotoAttach) }}" class="btn btn-outline-green">View</a>
+                        <a href="{{ route('file', $labourPhotoAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3 border-bottom d-flex col align-items-start justify-content-between">
                         <p><span class="en">Appointed Letter (MIC Permit)</span><span class="mm">ခန့်အပ်စာ</span>
                         </p>
-                        <a href="{{ URL::to($permitAttach) }}" class="btn btn-outline-green">View</a>
+                        <a href="{{ route('file', $permitAttach) }}" class="btn btn-outline-green">View</a>
                     </div>
                 </div>
 
@@ -767,10 +778,10 @@
                                             <input type="text" name="edit_titles[{{ $loop->index }}]" class="form-control" value="{{$other->title}}" required>
                                         </div>
                                         <div class="col-md-5" style="margin-right: 20px;">
-                                            <input type="file" name="edit_attachments[{{ $loop->index }}]" class="form-control file">
+                                            <input type="file" name="edit_attachments[{{ $loop->index }}]" class="form-control file" accept="application/pdf">
                                         </div>
                                         <div class="col-md-3">
-                                            <a href="{{ asset($other->attachment) }}" class="btn btn-outline-green">View</a>
+                                            <a href="{{ route('file', $other->attachment) }}" class="btn btn-outline-green">View</a>
                                             <button class="btn btn-danger" type="button" onclick="removePreviousAttachment(this)" data-attach-id={{$other->id}} data-labour-id={{$other->labourDraft_id ?? $other->labour_id}}>Delete</button>
                                         </div>
                                     </div>
@@ -805,7 +816,7 @@
                             <input type="text" name="titles[${i}]" class="form-control" required>
                         </div>
                         <div class="col-md-5" style="margin-right: 20px;">
-                            <input type="file" name="attachments[${i}]" class="form-control file" required>
+                            <input type="file" name="attachments[${i}]" class="form-control file" accept="application/pdf" required>
                         </div>
                         <div class="col-md-3">
                             <button type="button" onclick="removeAttachment(this)" class="btn btn-danger btn-md">Delete</button>

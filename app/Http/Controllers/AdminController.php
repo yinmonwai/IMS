@@ -3094,6 +3094,9 @@ class AdminController extends Controller
     // applicant submit
     public function applicationSend(Request $request)
     {
+        $allFiles = $request->allFiles();
+        $attach_array_key = ['addatt'];
+        fileValidate($allFiles, $attach_array_key);
         $application_head = ApplicationHead::find($request->application_head_id);
 
         $apply_times = $application_head->InvestorApplyTimes;
@@ -3270,11 +3273,11 @@ class AdminController extends Controller
                     if ($FilePath) {
                         foreach ($FilePath as $file) {
                             if ($file) {
-                                $upload_path = public_path().'/remark_attach/';
+                                $upload_path = storage_path('app/upload').'/remark_attach/';
                                 $filename = Str::random(40).'RemarkAttach'.time().'.'.$file->getClientOriginalExtension();
                                 $name = '/remark_attach/'.$filename;
                                 $file->move($upload_path, $filename);
-                                $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
+                                $fileSize = number_format(File::size($upload_path.$filename) / 1048576, 3).' MB';
 
                                 RemarkAttachment::create([
                                     'remark_id' => $remark->id,
@@ -3379,11 +3382,11 @@ class AdminController extends Controller
                     if ($FilePath) {
                         foreach ($FilePath as $file) {
                             if ($file) {
-                                $upload_path = public_path().'/remark_attach/';
+                                $upload_path = storage_path('app/upload').'/remark_attach/';
                                 $filename = Str::random(40).'RemarkAttach'.time().'.'.$file->getClientOriginalExtension();
                                 $name = '/remark_attach/'.$filename;
                                 $file->move($upload_path, $filename);
-                                $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
+                                $fileSize = number_format(File::size($upload_path.$filename) / 1048576, 3).' MB';
 
                                 RemarkAttachment::create([
                                     'remark_id' => $remark->id,
@@ -3494,11 +3497,11 @@ class AdminController extends Controller
                     if ($FilePath) {
                         foreach ($FilePath as $file) {
                             if ($file) {
-                                $upload_path = public_path().'/remark_attach/';
+                                $upload_path = storage_path('app/upload').'/remark_attach/';
                                 $filename = Str::random(40).'RemarkAttach'.time().'.'.$file->getClientOriginalExtension();
                                 $name = '/remark_attach/'.$filename;
                                 $file->move($upload_path, $filename);
-                                $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
+                                $fileSize = number_format(File::size($upload_path.$filename) / 1048576, 3).' MB';
 
                                 RemarkAttachment::create([
                                     'remark_id' => $remark->id,
