@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -150,6 +151,8 @@ class ApplicationDetailLabourIncreaseController extends Controller
     public function storeAll($id, Request $request)
     {
         //  dd($request->reason);
+        $allFiles = $request->allFiles();
+        fileValidate($allFiles,['addAttach']);
 
         $profile = Profile::where('user_id', Auth::user()->id)
             ->first();
@@ -214,19 +217,20 @@ class ApplicationDetailLabourIncreaseController extends Controller
 
         $comLetter = $request->file('companyLetter');
 
-        $upload_path1 = public_path().'/apply_labour_increase_attach/';
+        $upload_path1 = storage_path('app/upload').'/apply_labour_increase_attach/';
+
         $name1 = Str::random(40).'companyattach'.time().'.'.$comLetter->getClientOriginalExtension();
         $comLetter->move($upload_path1, $name1);
         $att1 = '/apply_labour_increase_attach/'.$name1;
-        $comLetterFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
+        $comLetterFileSize = number_format(File::size($upload_path1.$name1) / 1048576, 3).' MB';
 
         $BOD = $request->file('BODPermit');
 
-        $upload_path2 = public_path().'/apply_labour_increase_attach/';
+        $upload_path2 = storage_path('app/upload').'/apply_labour_increase_attach/';
         $name2 = Str::random(40).'bodAttach'.time().'.'.$BOD->getClientOriginalExtension();
         $BOD->move($upload_path2, $name2);
         $att2 = '/apply_labour_increase_attach/'.$name2;
-        $BODfileSize = number_format(File::size(public_path($att2)) / 1048576, 3).' MB';
+        $BODfileSize = number_format(File::size($upload_path2.$name2) / 1048576, 3).' MB';
 
 
         $att3 = null;
@@ -234,31 +238,31 @@ class ApplicationDetailLabourIncreaseController extends Controller
         if ($request->file('increasePermit')) {
             $incPermit = $request->file('increasePermit');
 
-            $upload_path3 = public_path().'/apply_labour_increase_attach/';
+            $upload_path3 = storage_path('app/upload').'/apply_labour_increase_attach/';
             $name3 = Str::random(40).'increasePermitAttach'.time().'.'.$incPermit->getClientOriginalExtension();
             $incPermit->move($upload_path3, $name3);
             $att3 = '/apply_labour_increase_attach/'.$name3;
-            $incPermitFileSize = number_format(File::size(public_path($att3)) / 1048576, 3).' MB';
+            $incPermitFileSize = number_format(File::size($upload_path3.$name3) / 1048576, 3).' MB';
         }
         $att4 = null;
         $issuedCapitalFileSize=null;
         if ($request->file('issued_capital')) {
             $issuedCapital = $request->file('issued_capital');
-            $upload_path4 = public_path().'/issued_capital_attach/';
+            $upload_path4 = storage_path('app/upload').'/issued_capital_attach/';
             $name4 = Str::random(40).'issuedCapitalAttach'.time().'.'.$incPermit->getClientOriginalExtension();
             $issuedCapital->move($upload_path4, $name4);
             $att4 = '/issued_capital_attach/'.$name4;
-            $issuedCapitalFileSize = number_format(File::size(public_path($att4)) / 1048576, 4).' MB';
+            $issuedCapitalFileSize = number_format(File::size($upload_path4.$name4) / 1048576, 4).' MB';
         }
         $att5 = null;
         $LastQuarterlyReportFileSize=null;
         if ($request->file('lastQuarterlyReport')) {
             $LastQuarterlyReportAttach = $request->file('lastQuarterlyReport');
-            $upload_path5 = public_path().'/last_quarterly_report_attach/';
+            $upload_path5 = storage_path('app/upload').'/last_quarterly_report_attach/';
             $name5 = Str::random(40).'lastQuarterlyReport'.time().'.'.$LastQuarterlyReportAttach->getClientOriginalExtension();
             $LastQuarterlyReportAttach->move($upload_path5, $name5);
             $att5 = '/last_quarterly_report_attach/'.$name5;
-            $LastQuarterlyReportFileSize = number_format(File::size(public_path($att5)) / 1048576, 5).' MB';
+            $LastQuarterlyReportFileSize = number_format(File::size($upload_path5.$name5) / 1048576, 5).' MB';
         }
 
         LabourIncreaseAttachment::create([
@@ -284,11 +288,11 @@ class ApplicationDetailLabourIncreaseController extends Controller
         if ($FilePath) {
             foreach ($FilePath as $file) {
                 if ($file) {
-                    $upload_path = public_path().'/apply_labour_increase_attach/';
+                    $upload_path = storage_path('app/upload').'/apply_labour_increase_attach/';
                     $filename = Str::random(40).'addAttatchment'.time().'.'.$file->getClientOriginalExtension();
                     $name = '/apply_labour_increase_attach/'.$filename;
                     $file->move($upload_path, $filename);
-                    $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
+                    $fileSize = number_format(File::size($upload_path.$filename) / 1048576, 3).' MB';
                     Attachment::create([
                         'applicationHead_id' => $application_head->id,
                         'path' => $name,

@@ -354,37 +354,41 @@
                 <div class="mt-4 row">
                     <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                         <p><span class="">Company Letter</span>{{-- <span class="mm">ကုမ္ပဏီ တင်ပြစာ</span> --}}</p>
-                        <a href="{{ URL::to($application_head->increase_attachment->companyLetterPath) }}"
+                            <a href="{{ route('file',['path'=> $application_head->increase_attachment->companyLetterPath]) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
                         <p><span class="">BOD Resolution</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ URL::to($application_head->increase_attachment->BODPermitPath) }}"
+                        <a href="{{ route('file',['path'=> $application_head->increase_attachment->BODPermitPath]) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IncreasePermitPath == null) d-none @endif">
                         <p><span class="">Previous MIC Increase</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ URL::to($application_head->increase_attachment->IncreasePermitPath) }}"
-                            class="btn btn-outline-green">View</a>
+                        <a href="@if ($application_head->increase_attachment->IncreasePermitPath)
+                            {{ route('file',['path'=> $application_head->increase_attachment->IncreasePermitPath]) }}
+                            @else # @endif " class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IssuedCapitalPath == null) d-none @endif">
                         <p><span class="">Issued capital Attachment</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ URL::to($application_head->increase_attachment->IssuedCapitalPath) }}"
+                        <a href="@if ($application_head->increase_attachment->IssuedCapitalPath)
+                            {{ route('file',['path' => $application_head->increase_attachment->IssuedCapitalPath]) }}
+                            @else # @endif"
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->LastQuarterlyReportAttach == null) d-none @endif">
                         <p><span class="">Last Quarterly Report</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ URL::to($application_head->increase_attachment->LastQuarterlyReportAttach) }}"
+                        <a href="{{ route('file',['path'=> $application_head->increase_attachment->LastQuarterlyReportAttach]) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
+
                     @if ($application_head->attachments)
                         @foreach ($application_head->attachments as $result)
                             <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
                                 <p><span class="">{{ $result->description }}</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                                <a href="{{ URL::to($result->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file',['path'=> $result->path]) }}" class="btn btn-outline-green">View</a>
                             </div>
                         @endforeach
                     @endif
@@ -496,7 +500,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ URL::to('/public' . $ra->path) }}"
+                                                <a href="{{ route('file',['path'=> $ra->path])}}"
                                                     class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
@@ -612,11 +616,16 @@
                     <br>
 
                     {{-- Dynamic Attachments --}}
-                    <div class="my-5 {{ $formId > 2 ? 'd-none' : '' }}">
+                    <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
                         <h5>ဖိုင်တွဲများ</h5>
+                        @if ($errors->any())
+                            @foreach ($errors->all() as $value)
+                                <div class="alert alert-danger">{{ $value }}</div>
+                            @endforeach
+                        @endif
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
-                                <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
+                                <input type="file" class="form-control" accept="application/pdf" name="addatt[]" required/>
                                 <input type="text" class="form-control ms-3" placeholder="description"
                                     name="addDesc[]">
                                 {{-- <button class="ms-2 btn btn-sm btn-danger" style="">Delete</button> --}}

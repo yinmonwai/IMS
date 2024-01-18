@@ -104,6 +104,14 @@
         {{-- Backend Modify - * Go to views/components/increaseEmployeeFormModal and submit employee increase form --}}
 
     </div>
+    {{-- @if ($errors->any())
+        <div class="alert alert-danger">
+            <div>{{ $errors }}</div>
+            @foreach ($errors->all() as $value)
+                <p>{{ $value }}</p>
+            @endforeach
+        </div>
+    @endif --}}
 
     <div id="data-table-section" class="mx-auto my-5" style="width: 80%; max-width:1200px;">
         <table class="table table-bordered table-sm" style="text-align:center;">
@@ -303,6 +311,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    <div class="alert alert-danger d-none" id="errorMessage"></div>
                     <div>
                         <label for="basic-url" class="form-label required">
                             <span class="en">Labour Increase Reason </span>
@@ -320,7 +329,7 @@
                             <span class="en">Company Letter </span>
                             <span class="mm">ကုမ္ပဏီတင်ပြစာ </span>
                         </label>
-                        <input class="mt-2 form-control" id="company-letter" name="companyLetter" type="file"
+                        <input class="mt-2 form-control" id="company-letter" name="companyLetter" type="file" accept="application/pdf"
                             required />
                     </div>
 
@@ -329,7 +338,7 @@
                             <span class="en">Board of Director Resolution </span>
                             <span class="mm">ဒါရိုက်တာဘုတ်အဖွဲ့၏ဆုံးဖြတ်ချက် </span>
                         </label>
-                        <input class="mt-2 form-control" id="bod-permit" type="file" name="BODPermit" required />
+                        <input class="mt-2 form-control" id="bod-permit" type="file" name="BODPermit" required accept="application/pdf"/>
                     </div>
 
                     {{-- <div class="mt-3">
@@ -359,7 +368,7 @@
                                 <span class="en">Previous Increase Labour Attachment </span>
                                 <span class="mm">ယခင်ဝန်ထမ်းတိုးမြှင့်ထားခြင်း ဖိုင်တွဲ </span>
                             </label>
-                            <input class="mt-2 form-control" id="increase_permit" type="file" name="increasePermit" />
+                            <input class="mt-2 form-control" id="increase_permit" type="file" name="increasePermit" accept="application/pdf" />
                         </div>
                     </div>
 
@@ -368,7 +377,7 @@
                             <span class="en">Last Quarterly Report</span>
                             <span class="mm">နောက်ဆုံးတင်ပြခဲ့သည့်သုံးလပတ်အစီရင်ခံစာ </span>
                         </label>
-                        <input required class="mt-2 form-control" id="last-quarter" type="file" name="lastQuarterlyReport" />
+                        <input required class="mt-2 form-control" id="last-quarter" type="file" name="lastQuarterlyReport" accept="application/pdf" />
                     </div>
                     <div class="mt-3">
                         <p>
@@ -389,7 +398,7 @@
                                 <span class="en">Issued capital Attachment </span>
                                 <span class="mm">မတည်ငွေရင်းတိုးမြှင့်ထားခြင်း ဖိုင်တွဲ </span>
                             </label>
-                            <input class="mt-2 form-control" id="issued_capital" type="file" name="issued_capital" />
+                            <input class="mt-2 form-control" id="issued_capital" type="file" name="issued_capital" accept="application/pdf"/>
                         </div>
                     </div>
                     <div class="mt-3">
@@ -527,6 +536,45 @@
 @section('scripts')
     <script>
         $(document).ready(function() {
+            // validation error show in modal
+            $('#increaseAtt').submit(function (event) {
+                event.preventDefault();
+
+                $.ajax({
+                    type: 'POST',
+                    url: $(this).attr('action'),
+                    data: new FormData(this),
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    success: function (data) {
+                        $('#increaseAtt').modal('hide');
+                        Swal.fire({
+                            title: 'Congrats!',
+                            text: 'You\'ve Successfully Applied. Please Wait for Approval.',
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        }).then((result) => {
+                            // Redirect to the 'home' route after the alert is closed
+                            window.location.href = "{{ route('home') }}";
+                            // if (result.isConfirmed) {
+                            // }
+                        });
+                    },
+                    error: function (xhr, status, error) {
+                        var errors = xhr.responseJSON.errors;
+                        var errorHtml = '';
+                        if (errors) {
+                            $.each(errors, function (key, value) {
+                                errorHtml += '<p>' + value + '</p>';
+                            });
+                            $('#errorMessage').removeClass('d-none');
+                            $('#errorMessage').html(errorHtml);
+                        }
+                    }
+                });
+            });
+
             $(document).on('click', '.edit-increaseLabour', function(e) {
                 e.preventDefault();
                 var incLabour_id = $(this).val();
