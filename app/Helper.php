@@ -5,6 +5,7 @@ use App\Models\Profile;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Validator;
 use PhpParser\Node\Expr\FuncCall;
 
 if (! function_exists('en2mm')) {
@@ -118,3 +119,30 @@ if(! function_exists('formatMonth')) {
         return str_replace($months, $f_months, (string) $date);
     }
 }
+
+if (! function_exists('fileValidate')) {
+    function fileValidate($attachment, $o_key) {
+        if (count($o_key) != 0) {
+            $files = collect($attachment)->except($o_key)->all();
+            if (count($files) != 0) {
+                file_validator($files);
+            }
+
+            foreach ($o_key as $key) {
+                $other_attachments = collect($attachment)->only($key)->all();
+                foreach ($other_attachments as $file) {
+                    file_validator($file);
+                }
+            }
+        } else {
+            file_validator($attachment);
+        }
+    }
+
+    function file_validator($file){
+        Validator::make($file, [
+            '*' => "file|mimes:png,jpg,pdf,jpeg",
+        ])->validate();
+    }
+}
+
