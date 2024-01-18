@@ -57,17 +57,26 @@
                 <div class="row mt-3">
                     <p class="col-6"><span class="en">Resign Attach</span><span
                             class="mm">နှုတ်ထွက်ခွင့်ပြုသည့်စာ</span></p>
-                    <input class="form-control" type="file" name="resign_attach" required />
+                    <input accept="application/pdf" class="form-control" type="file" name="resign_attach" required />
+                    @error('resign_attach')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="row mt-4">
                     <p class="col-12"><span class="en">MIC Permit Attach</span><span
                             class="mm">ကော်မရှင်မှ ခွင့်ပြုသည့် ခန့်ထားစာ</span></p>
-                    <input class="form-control" type="file" name="permit_attach" required />
+                    <input accept="application/pdf" class="form-control" type="file" name="permit_attach" required />
+                    @error('permit_attach')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="row mt-3">
                     <p class="col-6"><span class="en">Airline Ticket</span><span
                             class="mm">လေယာဉ် လက်မှတ်</span></p>
-                    <input class="form-control" type="file" name="airlineticket" required />
+                    <input accept="application/pdf" class="form-control" type="file" name="airlineticket" required />
+                    @error('airlineticket')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="mt-5 mb-3 d-flex justify-content-around">
                     <a href="{{ route('appointedLabour.index') }}" class="btn btn-outline-danger">Back</a>

@@ -13,17 +13,17 @@
         <tr>
             <td>1</td>
             <td>Resign</td>
-            <td> <a href="{{ asset($detail->SystemResignAttach) }}" class="btn btn-sm btn-info">View</a> </td>
+            <td> <a href="{{ route('file', $detail->SystemResignAttach) }}" class="btn btn-sm btn-info">View</a> </td>
         </tr>
         <tr>
             <td>2</td>
             <td>MIC Permit Letter</td>
-            <td> <a href="{{ asset($detail->MICPermitResign) }}" class="btn btn-sm btn-info">View</a> </td>
+            <td> <a href="{{ route('file', $detail->MICPermitResign) }}" class="btn btn-sm btn-info">View</a> </td>
         </tr>
         <tr>
             <td>3</td>
             <td>Airline Ticket</td>
-            <td> <a href="{{ asset($detail->AirlineTicket) }}" class="btn btn-sm btn-info">View</a>
+            <td> <a href="{{ route('file', $detail->AirlineTicket) }}" class="btn btn-sm btn-info">View</a>
             </td>
         </tr>
     </tbody>

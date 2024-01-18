@@ -270,8 +270,8 @@ class AppointedLabourOpeningController extends Controller
 
     public function resignAppointedLabour($id)
     {
-        // dd($id);
         $appointLabourOpening = AppointedLabourOpening::find($id);
+        // dd($appointLabourOpening);
         $now = Carbon::now()->toDateString();
         $to = Carbon::createFromFormat('Y-m-d', $now);
         $from = Carbon::createFromFormat('Y-m-d', $appointLabourOpening->ApproveDate);
@@ -358,7 +358,11 @@ class AppointedLabourOpeningController extends Controller
 
     public function updateAppointedLabour($id, Request $request)
     {
-        // dd($request);
+        // dd($request->allFiles());
+        $attachment = $request->allFiles();
+        $otherAttachment = [];
+        fileValidate($attachment, $otherAttachment);
+
         $appointLabourOpening = AppointedLabourOpening::find($id);
 
         $att = null;
@@ -371,30 +375,30 @@ class AppointedLabourOpeningController extends Controller
         if ($request->file('resign_attach')) {
             $resignAtt = $request->file('resign_attach');
 
-            $upload_path = public_path().'/apply_labour_attach/';
+            $upload_path =  storage_path('app/upload').'/resign_attach/';
             $name = Str::random(40).'increasePermitAttach'.time().'.'.$resignAtt->getClientOriginalExtension();
             $resignAtt->move($upload_path, $name);
-            $att = '/apply_labour_attach/'.$name;
-            $ResignFileSize = number_format(File::size(public_path($att)) / 1048576, 3).' MB';
+            $att = '/resign_attach/'.$name;
+            $ResignFileSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
         }
 
         if ($request->file('permit_attach')) {
             $MICResignAtt = $request->file('permit_attach');
 
-            $upload_path = public_path().'/apply_labour_attach/';
+            $upload_path = storage_path('app/upload') .'permit_attach';
             $name = Str::random(40).'increasePermitAttach'.time().'.'.$MICResignAtt->getClientOriginalExtension();
             $MICResignAtt->move($upload_path, $name);
-            $att1 = '/apply_labour_attach/'.$name;
-            $MICResignFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
+            $att1 = '/permit_attach/'.$name;
+            $MICResignFileSize = number_format(File::size(storage_path($upload_path.$name)) / 1048576, 3).' MB';
         }
         if ($request->file('airlineticket')) {
             $airlineAtt = $request->file('airlineticket');
 
-            $upload_path = public_path().'/airline_ticket/';
+            $upload_path = storage_path('app/upload').'/airlineticket/';
             $name = Str::random(40).'increasePermitAttach'.time().'.'.$resignAtt->getClientOriginalExtension();
             $airlineAtt->move($upload_path, $name);
-            $att2 = '/airline_ticket/'.$name;
-            $airlineTicketFileSize = number_format(File::size(public_path($att2)) / 1048576, 3).' MB';
+            $att2 = '/airlineticket/'.$name;
+            $airlineTicketFileSize = number_format(File::size(storage_path($upload_path.$name)) / 1048576, 3).' MB';
         }
 
         $appointLabourOpening->update([
