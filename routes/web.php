@@ -620,6 +620,7 @@ Route::controller(HomeController::class)->group(function () {
     // land lease contract
     Route::get('/amendContractShow/{id}', 'amendContractShow')->name('amendContractShow');
     Route::get('/amendContractSendbackShow/{id}', 'amendContractSendbackShow')->name('amendContractSendbackShow');
+    Route::post('/amendContractReapply/{id}', 'amendContractReapply')->name('amendContractReapply');
     Route::get('/amendContractRpLetter/{id}', 'amendContractRpLetter')->name('amendContractRpLetter');
 
     //investment capital amend

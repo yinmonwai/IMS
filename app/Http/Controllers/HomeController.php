@@ -2433,15 +2433,15 @@ class HomeController extends Controller
 
         foreach($inspectionAttaches as $att){
             // delete existing file
-            $file = public_path().$att->path;
-            File::delete($file);
+            $file = $att->path;
+            @Storage::disk('upload')->delete($file);
 
             $attach = $request->file('attach'.$att->id.'');
-            $upload_path = public_path().'/item_attach/';
+            $upload_path = storage_path('app/upload').'/item_attach/';
             $name = Str::random(40).'ItemAttach'.time().'.'.$attach->getClientOriginalExtension();
             $attach->move($upload_path, $name);
             $fileAttach = '/item_attach/'.$name;
-            $fileattachSize = number_format(File::size(public_path($fileAttach)) / 1048576, 3).' MB';
+            $fileattachSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
 
             $att->update([
                 'path' => $fileAttach,
@@ -2461,6 +2461,44 @@ class HomeController extends Controller
 
          return redirect()->route('home');
     }
+
+    public function amendContractReapply(Request $request, $id){
+        $allFiles = $request->allFiles();
+        $o_keys = [];
+        fileValidate($allFiles, $o_keys);
+        $application_head = ApplicationHead::find($id);
+        $contractAttaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
+
+        foreach($contractAttaches as $att){
+            $file = $att->path;
+            @Storage::disk('upload')->delete($file);
+
+            $attach = $request->file('attach'.$att->id.'');
+            $upload_path = storage_path('app/upload').'/finance_attach/';
+            $name = Str::random(40).'FinanceAttach'.time().'.'.$attach->getClientOriginalExtension();
+            $attach->move($upload_path, $name);
+            $fileAttach = '/finance_attach/'.$name;
+            $fileattachSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
+
+            $att->update([
+                'path' => $fileAttach,
+                'FileSize' => $fileattachSize,
+                'status_id' => 1,
+            ]);
+        }
+        $times = $application_head->InvestorApplyTimes;
+        $apply_times = $times + 1;
+
+        $application_head->update([
+            'status_id' => 10,
+            'InvestorApplyTimes' => $apply_times,
+            'FinalApplyDate' => now(),
+        ]);
+        Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
+        return redirect()->route('home');
+    }
+
     public function itemReApply(Request $request,$id){
         $application_head = ApplicationHead::find($id);
 

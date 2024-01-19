@@ -1257,6 +1257,9 @@ class FinanceController extends Controller
 
      public function submitAmendContract(Request $request)
      {
+        $allFiles = $request->allFiles();
+        $o_key = [];
+        fileValidate($allFiles, $o_key);
          $subject = 'အစိုးရဌာန/အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့်စာချုပ်အား ပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
          $user_id = Auth::user()->id;
          $profile = Profile::where('user_id', Auth::user()->id)->first();
@@ -1318,6 +1321,16 @@ class FinanceController extends Controller
              $att3 = $newContract->attachPath;
          }
          $this->createAttach($att3, $newContractFileSize, 56, $application_head->id);
+
+         $att4 = null;
+         $BodFileSize = null;
+         if ($request->file('bod')) {
+             $bod = $request->file('bod');
+             $bod = $this->storeAttachments($bod);
+             $BodFileSize = $bod->fileSize;
+             $att4 = $bod->attachPath;
+         }
+         $this->createAttach($att4, $BodFileSize, 21, $application_head->id);
 
          Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
 

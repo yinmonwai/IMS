@@ -51,7 +51,7 @@
 
     <div class="container ">
 
-        <form action="{{ route('inspectionUpdate', $application_head->id) }}" method="post" enctype="multipart/form-data">
+        <form action="{{ route('amendContractReapply', $application_head->id) }}" method="post" enctype="multipart/form-data">
             @csrf
             <input type="hidden" name="head_id" value="{{ $id }}">
 
@@ -60,6 +60,16 @@
                    <span class="mm">ပြန်လည်ပြင်ဆင်ရမည့်ဖိုင်များ</span>
                    <span class="en">Attachments that need to be amended</span>
                 </label>
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                        <ul class="list-unstyled">
+                            @foreach ($errors->all() as $error)
+                                <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 @foreach ($attaches as $attach)
                     <div class="row mb-2 border-bottom p-2">
                         <div class="col">
@@ -73,7 +83,7 @@
                                         accept=".pdf">
                                 </div>
                                 <div class="col-md-2">
-                                    <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old File</a>
+                                    <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View Old File</a>
                                 </div>
                             </div>
                         </div>

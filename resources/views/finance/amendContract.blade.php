@@ -101,11 +101,21 @@
                     </div>
                 </div>
                 <div class="row mt-4">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                            <ul class="list-unstyled">
+                                @foreach ($errors->all() as $error)
+                                    <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">Cover letter (Completely written application
                                 ) </span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ) </span></label>
-                        <input required type="file" class="form-control mt-1" name="coverLetter">
+                        <input required type="file" class="form-control mt-1" name="coverLetter" accept="application/pdf">
                     </div>
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">BOD Resolution </span><span
