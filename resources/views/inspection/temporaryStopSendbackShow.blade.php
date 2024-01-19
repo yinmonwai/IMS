@@ -71,6 +71,9 @@
                                 <div class="col-md-6">
                                     <input type="file" class="form-control" required name="attach{{ $attach->id }}"
                                         accept=".pdf">
+                                    @error('attach'.$attach->id)
+                                        <span class="text-danger">{{ $message }}</span>
+                                    @enderror
                                 </div>
                                 <div class="col-md-2">
                                     <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View Old File</a>

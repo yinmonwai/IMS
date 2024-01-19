@@ -104,6 +104,9 @@
                                 ) </span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ ( ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ) </span></label>
                         <input accept="application/pdf" required type="file" class="form-control mt-1" name="coverLetter">
+                        @error('coverLetter')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="col-md-6">
                         <label class="required" for="">
@@ -111,6 +114,9 @@
                             <span class="en">Plan to continue with respect to workers </span>
                         </label>
                         <input accept="application/pdf" required type="file" class="form-control mt-1" name="labourPlan">
+                        @error('labourPlan')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
                 <div class="row mt-4">
@@ -120,6 +126,9 @@
                             <span class="en">Proof of completion of tax payment / proof of tax settlement </span>
                         </label>
                         <input accept="application/pdf" required type="file" class="form-control mt-1" name="taxExemptedWork">
+                        @error('taxExemptedWork')
+                            <span class="text-danger">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
                 <div class="d-flex justify-content-end mt-4">
