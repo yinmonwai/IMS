@@ -199,7 +199,7 @@
                         <p class="en">{{ $attach->attach_description->name }}</p>
                     </div>
                     <div class="col">
-                        <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                        <a href="{{ route('file',$attach->path) }}" class="btn btn-outline-green">View</a>
                     </div>
                 </div>
             @endforeach
@@ -209,7 +209,7 @@
                         <p>{{ $addAttach->description }}</p>
                     </div>
                     <div class="col">
-                        <a href="{{ URL::to($addAttach->path) }}" class="btn btn-outline-green">View</a>
+                        <a href="@if ($addAttach->path) {{ route('file',$addAttach->path) }} @else # @endif" class="btn btn-outline-green">View</a>
                     </div>
                 </div>
             @endforeach

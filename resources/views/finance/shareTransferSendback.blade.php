@@ -48,6 +48,15 @@
 
             <div class="container mt-3">
                 <div class="row">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            @foreach ($errors->all() as $value)
+                                <p>{{ $value }}</p>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+                <div class="row">
                     <div class="col-md-10">
 
                     </div>
@@ -73,7 +82,7 @@
                     <div class="col-md-2">
                         <p>
                             <span class="mm">အကြောင်းအရာ ။</span>
-                            <span class="en">Content :</span> 
+                            <span class="en">Content :</span>
                         </p>
                     </div>
                     <div class="col-md-10">
@@ -82,7 +91,7 @@
                                <span class="mm">{{ $application_head->profile->CompanyName }} မှ
                                 {{ $application_head->subject }}</span>
                                 <span class="en">{{ $application_head->profile->CompanyName }}'s
-                                    submission to allow transfer of shares</span> 
+                                    submission to allow transfer of shares</span>
                             </strong>
                         </span>
                     </div>
@@ -93,7 +102,7 @@
                     <div class="col-md-12">
                         <label>
                             <span class="mm">ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</span>
-                            <span class="en">Information to be modified</span> 
+                            <span class="en">Information to be modified</span>
                         </label>
                     </div>
                 </div>
@@ -112,7 +121,7 @@
                                                 name="attach{{ $attach->id }}" accept=".pdf">
                                         </div>
                                         <div class="col-md-2">
-                                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old
+                                            <a href="@if ($attach->path) {{ route('file',$attach->path) }} @else # @endif" class="btn btn-outline-green">View Old
                                                 File</a>
                                         </div>
                                     </div>
@@ -129,7 +138,7 @@
                                                 name="add_attach{{ $addAttach->id }}" accept=".pdf">
                                         </div>
                                         <div class="col-md-2">
-                                            <a href="{{ URL::to($addAttach->path) }}" class="btn btn-outline-green">View
+                                            <a href="@if ($addAttach->path)  {{ route('file',$addAttach->path) }} @else # @endif" class="btn btn-outline-green">View
                                                 Old File</a>
                                         </div>
                                     </div>

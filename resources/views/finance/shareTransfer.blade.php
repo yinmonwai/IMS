@@ -21,6 +21,15 @@
     <div class="container">
         <div class="mb-5">
             <div class="row">
+               @if ($errors->any())
+                    <div class="alert alert-danger">
+                        @foreach ($errors->all() as $value)
+                            <p>{{ $value }}</p>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+            <div class="row">
                 <div class="col-6">
                     <p class="my-5 "><span class="mm">သို့</span><span class="en">To </span> <strong> <br /><br />
                             &nbsp; &nbsp; &nbsp; &nbsp;<span class="mm "> ဥက္ကဋ္ဌ</span> <span class="en">Chairman
@@ -125,17 +134,17 @@
                         <label class="required" for=""><span class="en">Cover Letter </span><span
                                 class="mm">ကုမ္ပဏီမှလျှောက်ထားသည့်စာ
                             </span></label>
-                        <input type="file" class="form-control mt-1" name="CVAttach" required>
+                        <input type="file" class="form-control mt-1" name="CVAttach" required accept="application/pdf">
                     </div>
                     <div class="col-md-4">
                         <label for="" class="required"><span class="en">Board of Directors' resolution </span><span
                                 class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
-                        <input type="file" class="form-control mt-1" name="bod" required>
+                        <input type="file" class="form-control mt-1" name="bod" required accept="application/pdf">
                     </div>
                     <div class="col-md-4">
                         <label class="required" for=""><span class="en">Company Extract </span><span
                                 class="mm">ကုမ္ပဏီအချက်အလက်အကျဉ်းချုပ် </span></label>
-                        <input type="file" class="form-control mt-1" name="extract" required>
+                        <input type="file" class="form-control mt-1" name="extract" required accept="application/pdf">
                     </div>
                 </div>
                 <div class="row mt-3">
@@ -143,7 +152,7 @@
                         <label for=""><span
                                 class="mm">ယခင်ရှယ်ယာလွှဲပြောင်းလဲခဲ့သောစာရွက်စာတမ်းများ</span><span
                                 class="en">Previous Share Transfer </span></label>
-                        <input type="file" class="form-control mt-1" name="preAmend">
+                        <input type="file" class="form-control mt-1" name="preAmend" accept="application/pdf">
                         <small style="color: red;"><span
                                 class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span
                                 class="en">If no previous form of investment amend (No need to attach a
@@ -153,19 +162,19 @@
                     <div class="col-md-4">
                         <label for="" class="required"><span class="en">Share Transfer Agreement (Draft is acceptable)
                             </span><span class="mm">အစုရှယ်ယာလွှဲပြောင်းစာချုပ် (မူကြမ်း) </span></label>
-                        <input type="file" class="form-control mt-1" name="shareTransfer" required>
+                        <input type="file" class="form-control mt-1" name="shareTransfer" required accept="application/pdf">
 
                     </div>
                     <div class="col-md-4">
                         <label for="" class="required"><span class="en">Form 8 (attached required documents) </span><span
                                 class="mm">ပုံစံ (၈) (လိုအပ်သည့်အထောက်အထားများပူးတွဲရန်) </span></label>
-                        <input type="file" class="form-control mt-1" name="form8" required>
+                        <input type="file" class="form-control mt-1" name="form8" required accept="application/pdf">
                     </div>
                     <div class="col-md-4 mt-3">
                         <label for="" class="required"><span class="en">Recommendation letter </span><span
                                 class="mm">အခွန်ကင်းရှင်းကြောင်းထောက်ခံချက်
                             </span></label>
-                        <input type="file" class="form-control mt-1" name="taxFree" required>
+                        <input type="file" class="form-control mt-1" name="taxFree" required accept="application/pdf">
                         <small class="form-text" style="color: red;">*<span class="en">Recommendation letter for the
                                 clearance of taxes(including commitment letter for capital gain tax if necessary)</span>
                             <span class="mm">အခွန်ကင်းရှင်းကြောင်းထောက်ခံချက်(လိုအပ်ပါကအခြေပစ္စည်းလွှဲပြောင်းရောင်းချ
@@ -393,8 +402,8 @@
         function addMoreAttachment() {
             moreAttachAppendArea.insertAdjacentHTML("beforeend", `
         <div id='more-attach-div-${i}' class="d-flex px-1 mt-2">
-            <input required class="form-control" type="file" name='addAttach[]' accept="application/pdf" required >
-            <input required placeholder="description" class="form-control ms-2" type="text" name='descAttach[]' required>
+            <input required class="form-control" type="file" name='addAttach[]' accept="application/pdf">
+            <input required placeholder="description" class="form-control ms-2" type="text" name='descAttach[]'>
             <button onclick='deleteAttach(${i})' class='ms-2 btn btn-outline-danger btn-sm'><i class="fas fa-trash"></i></button>
         </div>`);
             i++;

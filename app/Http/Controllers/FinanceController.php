@@ -564,6 +564,9 @@ class FinanceController extends Controller
 
      public function shareTransferStore(Request $request)
      {
+        // dd($request->allFiles());
+        fileValidate($request->allFiles(),['addAttach']);
+
          $profile = Profile::where('user_id', Auth::user()->id)
              ->first();
 
@@ -1389,7 +1392,7 @@ class FinanceController extends Controller
          }
 
          foreach ($attaches as $att) {
-             $file = public_path().$att->path;
+             $file = storage_path('app/upload').$att->path;
              File::delete($file);
 
              $attach = $request->file('attach'.$att->id);
@@ -1403,7 +1406,7 @@ class FinanceController extends Controller
              ]);
          }
          foreach ($addAttaches as $addAttach) {
-             $file = public_path().$addAttach->path;
+             $file = storage_path('app/upload').$addAttach->path;
              File::delete($file);
 
              $attach = $request->file('add_attach'.$addAttach->id);

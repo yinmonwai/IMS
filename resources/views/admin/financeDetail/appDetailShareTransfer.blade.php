@@ -174,7 +174,7 @@
                                                 data-bs-target="#shareholderInfo" data-name="{{ $result->name }}"
                                                 data-type="{{ $result->type }}"
                                                 data-nationality="{{ $result->nationality_id != null ? $result->nationality->NationalityName : 'null' }}"
-                                                data-country="{{ $result->country->CountryName }}"
+                                                data-country="{{ $result->country?->CountryName }}"
                                                 data-passport="{{ $result->passport }}"
                                                 data-company="{{ $result->CompanyName }}"
                                                 data-register="{{ $result->CompanyRegistrationNo }}"
@@ -246,7 +246,7 @@
                                 <p>{{ $attach->attach_description->nameMM }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file',$attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
@@ -257,7 +257,7 @@
                                 <p>{{ $attach->description }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="@if ($attach->path) {{ route('file',$attach->path) }} @else # @endif" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
@@ -374,8 +374,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ URL::to($ra->path) }}"
-                                                    class="btn btn-outline-green">View</a>
+                                                <a href="@if ($ra->path) {{ route('file',$ra->path) }} @else # @endif" class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
                                     </div>
@@ -540,9 +539,8 @@
                             data-bs-target="#returnModal">Return Instruction</a>
 
 
-
                         <button type="submit"
-                            class="btn btn-primary {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
+                            class="btn btn-primary {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 8 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                             style="font-weight: lighter; font-size: 15px; width: 80px;" name="submit"
                             value="submit">Submit
                         </button>
@@ -550,21 +548,21 @@
 
                         @if (Auth::user()->rank_id >= 2)
                             <a href=""
-                                class="btn btn-success ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
+                                class="btn btn-success ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 8 || $application_head->status_id == 9 || $application_head->status_id == 7 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                                 data-bs-toggle="modal" data-bs-target="#approveModal"
                                 style="font-weight: lighter; font-size: 15px;">Approve</a>
                         @endif
 
                         @if (Auth::user()->rank_id >= 2)
                             <a href=""
-                                class="btn btn-warning ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
+                                class="btn btn-warning ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 8 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                                 data-bs-toggle="modal" data-bs-target="#sendBackModal"
                                 style="font-weight: lighter; font-size: 15px;">Send Back</a>
                         @endif
 
                         @if (Auth::user()->rank_id >= 2)
                             <a href=""
-                                class="btn btn-danger ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
+                                class="btn btn-danger ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 8 || $application_head->status_id == 9 || $application_head->status_id == 7 || $application_head->status_id == 11 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                                 data-bs-toggle="modal" data-bs-target="#rejectModal"
                                 style="font-weight: lighter; font-size: 15px;">Reject</a>
                         @endif
@@ -580,9 +578,9 @@
                     {{-- hide except from inbox form --}}
                     {{-- <div class="{{($formId > 1) ? 'd-none':''}}">
 
-        <button type="submit" class="btn btn-primary {{($application_head->status_id == 1 || $application_head->status_id == 5) ? 'd-none':''}}" style="font-weight: lighter; font-size: 15px; width: 80px;" name="submit" value="submit">Submit
-        </button>
-      </div> --}}
+                        <button type="submit" class="btn btn-primary {{($application_head->status_id == 1 || $application_head->status_id == 5) ? 'd-none':''}}" style="font-weight: lighter; font-size: 15px; width: 80px;" name="submit" value="submit">Submit
+                        </button>
+                    </div> --}}
 
                 </form>
 
