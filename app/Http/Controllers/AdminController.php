@@ -3094,6 +3094,7 @@ class AdminController extends Controller
     // applicant submit
     public function applicationSend(Request $request)
     {
+        // dd($request->all());
         $allFiles = $request->allFiles();
         $attach_array_key = ['addatt'];
         fileValidate($allFiles, $attach_array_key);
@@ -7013,6 +7014,7 @@ class AdminController extends Controller
 
     public function appDetailStopEnterprise($id, $formId)
     {
+        // dd($id);
         $letter_head = '';
 
         $application_head = ApplicationHead::find($id);
@@ -7033,7 +7035,7 @@ class AdminController extends Controller
 
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();
         $micInfo = MICInformation::first();
-        // helper fun (Admin())
+
         $admins = $this->Admin($application_head);
 
         return view('admin.inspectionDetail.appDetailStopEnterprise', compact('application_head', 'admins', 'formId', 'checklists', 'selectedLists', 'letter_head', 'attaches', 'stopPeriod', 'receiver', 'micInfo'));

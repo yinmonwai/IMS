@@ -2194,6 +2194,7 @@ class HomeController extends Controller
     public function temporaryStopSendbackShow($id){
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
+
         return view('inspection.temporaryStopSendbackShow',compact('id', 'application_head', 'attaches'));
     }
 
@@ -2428,8 +2429,13 @@ class HomeController extends Controller
         return view('finance.amendContractSendbackShow',compact('application_head', 'id', 'attaches'));
     }
     public function inspectionUpdate(Request $request,$id){
+        $attachments = $request->allFiles();
+        $other_attachments = [];
+        fileValidate($attachments, $other_attachments);
+
         $application_head = ApplicationHead::find($id);
         $inspectionAttaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
+        // dd($inspectionAttaches);
 
         foreach($inspectionAttaches as $att){
             // delete existing file
@@ -2437,10 +2443,12 @@ class HomeController extends Controller
             @Storage::disk('upload')->delete($file);
 
             $attach = $request->file('attach'.$att->id.'');
-            $upload_path = storage_path('app/upload').'/item_attach/';
+            // dd($att->id);
+            $upload_path = storage_path('app/upload').'/inspection_attach/';
             $name = Str::random(40).'ItemAttach'.time().'.'.$attach->getClientOriginalExtension();
             $attach->move($upload_path, $name);
-            $fileAttach = '/item_attach/'.$name;
+            $fileAttach = '/inspection_attach/'.$name;
+            // dd($upload_path . $name);
             $fileattachSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
 
             $att->update([

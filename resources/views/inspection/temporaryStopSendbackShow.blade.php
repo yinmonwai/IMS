@@ -73,7 +73,7 @@
                                         accept=".pdf">
                                 </div>
                                 <div class="col-md-2">
-                                    <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old File</a>
+                                    <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View Old File</a>
                                 </div>
                             </div>
                         </div>

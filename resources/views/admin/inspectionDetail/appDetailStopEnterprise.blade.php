@@ -124,7 +124,7 @@
                                 <p>{{ $attach->attach_description->nameMM }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to('public/' . $attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
@@ -236,7 +236,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ URL::to($ra->path) }}" class="btn btn-outline-green">View</a>
+                                                <a href="{{ route('file', $ra->path) }}" class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
                                     </div>
@@ -571,7 +571,7 @@
                                                     </p>
                                                 </div>
                                                 <div class="col-2">
-                                                    <a href="{{ URL::to($attach->path) }}"
+                                                    <a href="{{ route('file', $attach->path) }}"
                                                         class="btn btn-outline-green">View</a>
                                                 </div>
                                             </div>

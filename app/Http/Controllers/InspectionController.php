@@ -428,6 +428,11 @@ class InspectionController extends Controller
 
     public function submitTemporaryStop(Request $request)
     {
+
+        $attachments = $request->allFiles();
+        $other_attachments = [];
+        fileValidate($attachments, $other_attachments);
+
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $subject = 'လုပ်ငန်းယာယီရပ်ဆိုင်းခွင့်ပြုပါရန် တင်ပြခြင်းကိစ္စ';
@@ -491,6 +496,7 @@ class InspectionController extends Controller
             $att3 = $taxExemptedWork->attachPath;
         }
         $this->createAttach($att3, $taxExemptedWorkFileSize, 48, $application_head->id);
+        // dd($application_head->id);
 
         Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
 
@@ -499,11 +505,12 @@ class InspectionController extends Controller
 
     public function storeAttachments($attach)
     {
-        $path = public_path().'/inspection_attach/';
+        $path = storage_path('app/upload').'/inspection_attach';
         $name = Str::random(40).'inspection_attach'.time().'.'.$attach->getClientOriginalExtension();
+        // dd($path.'/'.$name);
         $attach->move($path, $name);
         $this->attachPath = '/inspection_attach/'.$name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
+        $this->fileSize = number_format(File::size($path . '/' .$name) / 1048576, 3).' MB';
 
         return $this;
     }
