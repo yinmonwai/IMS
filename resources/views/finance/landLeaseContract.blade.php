@@ -402,28 +402,38 @@
                     </div>
                 </div>
                 <div class="row mt-4">
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                            <ul class="list-unstyled">
+                                @foreach ($errors->all() as $error)
+                                    <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">Cover letter (Completely written application
                                 ) </span><span class="mm">ကုမ္ပဏီ၏တင်ပြစာ (ပြည့်စုံစွာရေးသားဖော်ပြထားသော
                                 လျှောက်လွှာ) </span></label>
-                        <input required type="file" class="form-control mt-1" name="coverLetter">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="coverLetter">
                     </div>
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">BOD Resolution </span><span
                                 class="mm">ဒါရိုက်တာအစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
-                        <input required type="file" class="form-control mt-1" name="bod">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="bod">
                     </div>
                 </div>
                 <div class="row mt-3">
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">Old Land Contract </span><span
                                 class="mm">မူလစာချုပ် </span></label>
-                        <input required type="file" class="form-control mt-1" name="oldContract">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="oldContract">
                     </div>
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">New Land Contract </span><span
                                 class="mm">ပြင်ဆင်မည့်စာချုပ်(မူကြမ်း) </span></label>
-                        <input required type="file" class="form-control mt-1" name="newContract">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="newContract">
                     </div>
                 </div>
                 <div class="row mt-3">
@@ -431,14 +441,14 @@
                         <label class="required" for=""><span class="en"> New land contract by MIC & Ministry of Law
                             </span><span class="mm">ပြည်ထောင်စုရှေ့နေချုပ်ရုံးနှင့် MIC တို့၏ သဘောထားမှတ်ချက်နှင့်အညီ
                                 ပြင်ဆင်ထားသည့် ပြင်ဆင်မည့်စာချုပ် (အပြီးသတ်မူကြမ်း) </span></label>
-                        <input required type="file" class="form-control mt-1" name="micLandContract">
+                        <input required type="file" accept="application/pdf" class="form-control mt-1" name="micLandContract">
                     </div>
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">Application of amending contract by
                                 government </span><span class="mm">အစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းနှင့် ချုပ်ဆိုထားသည့်
                                 စာချုပ်ပြင်ဆင်ခြင်းကို သက်ဆိုင်ရာအစိုးရဌာန၊ အစိုးရအဖွဲ့အစည်းက ကော်မရှင်ထံတင်ပြသည့်
                                 လျှောက်ထားလွှာ </span></label>
-                        <input type="file" required class="form-control mt-1" name="govLandContract">
+                        <input type="file" accept="application/pdf" required class="form-control mt-1" name="govLandContract">
                     </div>
                 </div>
                 <hr>

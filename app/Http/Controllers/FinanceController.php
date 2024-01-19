@@ -407,6 +407,9 @@ class FinanceController extends Controller
 
      public function submitlandLeaseContract(Request $request)
      {
+        $allFiles = $request->allFiles();
+        $o_key = [];
+        fileValidate($allFiles, $o_key);
          $profile = Profile::where('user_id', Auth::user()->id)->first();
 
          $subject = 'မြေငှားစာချုပ်ပြင်ဆင်ခွင့်ပြုပါရန် တင်ပြလာခြင်းကိစ္စ';
@@ -545,6 +548,16 @@ class FinanceController extends Controller
              $att5 = $govLandContract->attachPath;
          }
          $this->createAttach($att5, $govLandContractFileSize, 58, $application_head->id);
+
+         $att6 = null;
+         $bodFileSize = null;
+         if ($request->file('bod')) {
+             $bod = $request->file('bod');
+             $bod = $this->storeAttachments($bod);
+             $bodFileSize = $bod->fileSize;
+             $att6 = $bod->attachPath;
+         }
+         $this->createAttach($att6, $bodFileSize, 21, $application_head->id);
 
          Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
 

@@ -602,6 +602,7 @@ Route::controller(HomeController::class)->group(function () {
     // land lease contract
     Route::get('/landContractShow/{id}', 'landContractShow')->name('landContractShow');
     Route::get('/landContractSendbackShow/{id}', 'landContractSendbackShow')->name('landContractSendbackShow');
+    Route::post('/landContractReapply/{id}', 'landContractReapply')->name('landContractReapply');
     Route::get('/landContractRpLetter/{id}', 'landContractRpLetter')->name('landContractRpLetter');
 
     // amend/increase product

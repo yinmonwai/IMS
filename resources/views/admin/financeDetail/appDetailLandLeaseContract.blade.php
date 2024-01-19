@@ -213,7 +213,7 @@
                                 <p>{{ $attach->attach_description->nameMM }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
@@ -222,7 +222,6 @@
                 {{-- form Id (outbox, inprocess, turndown, reject) not allow to show  --}}
                 <form action="{{ route('applicationSend') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-
                     <input type="hidden" name="application_head_id" value="{{ $application_head->id }}">
 
 
@@ -325,7 +324,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ URL::to($ra->path) }}" class="btn btn-outline-green">View</a>
+                                                <a href="{{ route('file', $ra->path) }}" class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
                                     </div>
@@ -457,6 +456,16 @@
 
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                                <ul class="list-unstyled">
+                                    @foreach ($errors->all() as $error)
+                                        <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
                         <h5>Attachments</h5>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
@@ -707,7 +716,7 @@
                                             </p>
                                         </div>
                                         <div class="col-2">
-                                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                            <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View</a>
                                         </div>
                                     </div>
                                 @endforeach

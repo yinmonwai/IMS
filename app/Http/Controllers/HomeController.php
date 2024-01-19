@@ -2507,6 +2507,43 @@ class HomeController extends Controller
         return redirect()->route('home');
     }
 
+    public function landContractReapply(Request $request, $id){
+        $allFiles = $request->allFiles();
+        $o_keys = [];
+        fileValidate($allFiles, $o_keys);
+        $application_head = ApplicationHead::find($id);
+        $contractAttaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
+
+        foreach($contractAttaches as $att){
+            $file = $att->path;
+            @Storage::disk('upload')->delete($file);
+
+            $attach = $request->file('attach'.$att->id.'');
+            $upload_path = storage_path('app/upload').'/finance_attach/';
+            $name = Str::random(40).'FinanceAttach'.time().'.'.$attach->getClientOriginalExtension();
+            $attach->move($upload_path, $name);
+            $fileAttach = '/finance_attach/'.$name;
+            $fileattachSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
+
+            $att->update([
+                'path' => $fileAttach,
+                'FileSize' => $fileattachSize,
+                'status_id' => 1,
+            ]);
+        }
+        $times = $application_head->InvestorApplyTimes;
+        $apply_times = $times + 1;
+
+        $application_head->update([
+            'status_id' => 10,
+            'InvestorApplyTimes' => $apply_times,
+            'FinalApplyDate' => now(),
+        ]);
+        Alert::success('Congrats', 'You\'ve Successfully Applied. Please Wait for Approval.');
+
+        return redirect()->route('home');
+    }
+
     public function itemReApply(Request $request,$id){
         $application_head = ApplicationHead::find($id);
 
@@ -2617,6 +2654,13 @@ class HomeController extends Controller
 
         return view('finance.landContractShow',compact('history','amend','amendList','attaches'));
     }
+
+    public function landContractSendbackShow($id){
+        $application_head = ApplicationHead::find($id);
+        $attaches = AmendAttachment::where('applicationHead_id', $id)->where('status_id', 0)->get();
+        return view('finance.landContractSendbackShow', compact('id', 'application_head', 'attaches'));
+    }
+
     public function finishGoodShow($id){
         $products= ApplicationDetailFinishedGood::where('applicationHead_id',$id)->where('user_id',Auth::user()->id)->get();
         $item_data = ApplyItemData::where('applicationHead_id',$id)->where('status_id',1)->first();
