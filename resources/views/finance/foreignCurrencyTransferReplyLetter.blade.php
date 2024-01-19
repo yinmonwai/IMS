@@ -182,7 +182,7 @@
                                 @if ($fundInfo->count() == 1)
                                     @foreach ($fundInfo as $result)
                                         အစုရှယ်ယာ {{ $result->ratio }}% ပိုင်ဆိုင်သော {{ $result->name }}
-                                        ({{ $result->country->CountryName }})
+                                        ({{ $result->country?->CountryName }})
                                         သို့ @if ($result->currency_id == 1)
                                             ဒေါ်လာ
                                         @else
@@ -227,7 +227,7 @@
                                     <td style="width:50px;vertical-align: top; vertical-align:top;">
                                         ({{ en2mmWord($i++) }})
                                     </td>
-                                    <td> {{ $result->name }} ({{ $result->country->CountryName }}) က ရရှိမည့် @if ($result->currency_id == 1)
+                                    <td> {{ $result->name }} ({{ $result->country?->CountryName }}) က ရရှိမည့် @if ($result->currency_id == 1)
                                             အမြတ်ငွေဒေါ်လာ {{ en2mmNumber($result->repatriateAmount) }}သန်းကို
                                         @else
                                             အမြတ်ငွေကျပ် {{ en2mmNumber($result->repatriateAmount) }}သန်း နှင့်ညီမျှသော

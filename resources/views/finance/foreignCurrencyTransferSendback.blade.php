@@ -20,6 +20,16 @@
         }
     </style>
     <div class="container" style="margin-top: 100px;">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                <ul class="list-unstyled">
+                    @foreach ($errors->all() as $error)
+                        <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
         <div id="NoteSheet" class="tabcontent mb-5">
 
@@ -95,7 +105,7 @@
                                                 name="attach{{ $attach->id }}" accept=".pdf">
                                         </div>
                                         <div class="col-md-2">
-                                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old
+                                            <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View Old
                                                 File</a>
                                         </div>
                                     </div>

@@ -42,7 +42,17 @@
         <form action="{{ route('foreignCurrencyTransferStore') }}" class="formborder" method="post"
             enctype="multipart/form-data">
             @csrf
-            <br>
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                    <ul class="list-unstyled">
+                        @foreach ($errors->all() as $error)
+                            <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+            {{-- <br> --}}
             <label for="" class="en"><b>repatriation of funds</b></label><label for=""
                 class="mm"><b>ဘဏ္ဍာငွေလွှဲပြောင်းခြင်း</b></label>
             <div class="row mt-2">
@@ -72,7 +82,7 @@
                 <div class="col-md-6">
                     <label class="required"><span class="en">Bank balance of the company </span> <span
                             class="mm">ကုမ္ပဏီ၏ဘဏ်လက်ကျန် </span> </label>
-                    <input type="text" class="form-control" name="bankBalance" required>
+                    <input type="number" class="form-control" name="bankBalance" required>
                 </div>
                 <div class="col-md-6">
                     <label class="required"><span class="en">Commercial operation date</span> <span

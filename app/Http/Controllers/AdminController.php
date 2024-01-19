@@ -7322,14 +7322,14 @@ class AdminController extends Controller
         $budgetYearStart = BudgetInformation::where('applicationHead_id', $application_head->id)->first();
         $budgetYearEnd = BudgetInformation::where('applicationHead_id', $application_head->id)
             ->orderBy('id', 'desc')->first();
-        $budgetYearStart = $budgetYearStart->budgetYear;
-        $budgetYearEnd = $budgetYearEnd->budgetYear;
+        $budgetYearStart = $budgetYearStart?->budgetYear;
+        $budgetYearEnd = $budgetYearEnd?->budgetYear;
         $fundData = FundRepatriationInformation::where('applicationHead_id', $application_head->id);
         $fundInfo = $fundData->get();
 
         $fundTotal = $fundData->select(DB::raw('SUM(repatriateAmount) as fundTotal'))
             ->groupBy('applicationHead_id')->first();
-        $fundTotal = $fundTotal->fundTotal;
+        $fundTotal = $fundTotal?->fundTotal;
 
         $foreignCurrency = ForeignCurrencyTransfer::where('applicationHead_id', $application_head->id)->first();
         $attaches = AmendAttachment::where('applicationHead_id', $id)->get();

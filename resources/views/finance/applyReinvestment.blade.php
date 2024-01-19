@@ -71,6 +71,16 @@
         <form action="{{ route('submitReinvestment') }}" enctype="multipart/form-data" method="POST">
             @csrf
             <div class="my-5 tabcontent">
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                        <ul class="list-unstyled">
+                            @foreach ($errors->all() as $error)
+                                <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                 <div class="row">
                     <div class="col-6">
                         <label class="required"><span class="en">Budget Year </span><span class="mm">အမြတ်ငွေရရှိခဲ့သည့်

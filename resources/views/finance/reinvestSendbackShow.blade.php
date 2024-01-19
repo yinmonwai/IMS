@@ -50,10 +50,19 @@
     </style>
 
     <div class="container ">
-
         <form action="{{ route('inspectionUpdate', $application_head->id) }}" method="post" enctype="multipart/form-data">
             @csrf
             <input type="hidden" name="head_id" value="{{ $id }}">
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                    <ul class="list-unstyled">
+                        @foreach ($errors->all() as $error)
+                            <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             <div class="my-5 tabcontent">
                 <label class="my-2 text-danger">
@@ -73,7 +82,7 @@
                                         accept=".pdf">
                                 </div>
                                 <div class="col-md-2">
-                                    <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old File</a>
+                                    <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View Old File</a>
                                 </div>
                             </div>
                         </div>

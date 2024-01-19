@@ -2429,10 +2429,9 @@ class HomeController extends Controller
         return view('finance.amendContractSendbackShow',compact('application_head', 'id', 'attaches'));
     }
     public function inspectionUpdate(Request $request,$id){
-        $attachments = $request->allFiles();
-        $other_attachments = [];
-        fileValidate($attachments, $other_attachments);
-
+        $allFiles = $request->allFiles();
+        $other_attach_key = [];
+        fileValidate($allFiles, $other_attach_key);
         $application_head = ApplicationHead::find($id);
         $inspectionAttaches = AmendAttachment::where('applicationHead_id',$id)->where('status_id', 0)->get();
         // dd($inspectionAttaches);
@@ -2443,13 +2442,11 @@ class HomeController extends Controller
             @Storage::disk('upload')->delete($file);
 
             $attach = $request->file('attach'.$att->id.'');
-            // dd($att->id);
-            $upload_path = storage_path('app/upload').'/inspection_attach/';
+            $upload_path = storage_path('app/upload').'/item_attach/';
             $name = Str::random(40).'ItemAttach'.time().'.'.$attach->getClientOriginalExtension();
             $attach->move($upload_path, $name);
-            $fileAttach = '/inspection_attach/'.$name;
-            // dd($upload_path . $name);
-            $fileattachSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
+            $fileAttach = '/item_attach/'.$name;
+            $fileattachSize = number_format(File::size(($upload_path.$name)) / 1048576, 3).' MB';
 
             $att->update([
                 'path' => $fileAttach,

@@ -55,7 +55,7 @@
                             <p class="en">{{ $attach->attach_description->name }}</p>
                         </div>
                         <div class="col">
-                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                            <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View</a>
                         </div>
                     </div>
                     <hr class="text-center" style="max-width: 95%;">

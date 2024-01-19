@@ -92,36 +92,36 @@
                                 <tr>
                                     <td> <span class="">မူလအဆိုပြုလွှာတွင်ဖော်ပြခဲ့သည့်နိုင်ငံခြားငွေအမျိုးအစား</span>
                                     </td>
-                                    <td>{{ $foreignCurrency->currency->description }}({{ $foreignCurrency->currency->type }})
+                                    <td>{{ $foreignCurrency?->currency->description }}({{ $foreignCurrency?->currency->type }})
                                     </td>
                                 </tr>
                                 <tr>
                                     <td> <span class="">လွှဲပြောင်းမည့်နိုင်ငံခြားငွေရရှိမှုအရင်းအမြစ်</span></td>
-                                    <td>{{ $foreignCurrency->incomeSource }}</td>
+                                    <td>{{ $foreignCurrency?->incomeSource }}</td>
                                 </tr>
                                 <tr>
                                     <td> <span class="">ကုမ္ပဏီ၏ဘဏ်လက်ကျန်</span> </td>
-                                    <td>{{ $foreignCurrency->bankBalance }}</td>
+                                    <td>{{ $foreignCurrency?->bankBalance }}</td>
                                 </tr>
                                 <tr>
                                     <td> <span class="">စီးပွားဖြစ်စတင်သည့်နေ့ရက်</span> </td>
-                                    <td>{{ $foreignCurrency->commercialDate }}</td>
+                                    <td>{{ $foreignCurrency?->commercialDate }}</td>
                                 </tr>
                                 <tr>
                                     <td><span class="">လုပ်ငန်း၏အကောင်အထည်ပေါ်မှုကာလ </span></td>
-                                    <td>{{ $foreignCurrency->operationPeriod }}</td>
+                                    <td>{{ $foreignCurrency?->operationPeriod }}</td>
                                 </tr>
                                 <tr>
                                     <td> <span class="">နိုင်ငံခြားငွေ လွဲပြောင်းမည့်အချိန်ကာလ</span> </td>
-                                    <td>{{ $foreignCurrency->repatriationPeriod }}</td>
+                                    <td>{{ $foreignCurrency?->repatriationPeriod }}</td>
                                 </tr>
                                 <tr>
                                     <td> <span class="">နိုင်ငံခြားငွေ လွဲပြောင်းမည့်အကြိမ်အရေအတွက်</span> </td>
-                                    <td>{{ $foreignCurrency->repatriationFrequency }}</td>
+                                    <td>{{ $foreignCurrency?->repatriationFrequency }}</td>
                                 </tr>
                                 <tr>
                                     <td> <span class="">BOD အစည်းအဝေးမှသဘောတူညီမှု</span> </td>
-                                    <td>{{ $foreignCurrency->bod_accept == 1 ? 'YES' : 'NO' }}</td>
+                                    <td>{{ $foreignCurrency?->bod_accept == 1 ? 'YES' : 'NO' }}</td>
                                 </tr>
 
                             </tbody>
@@ -215,7 +215,7 @@
                                 <p>{{ $attach->attach_description->nameMM }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file', $attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
@@ -332,7 +332,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ URL::to($ra->path) }}" class="btn btn-outline-green">View</a>
+                                                <a href="{{ route('file', $ra->path) }}" class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
                                     </div>
@@ -458,6 +458,16 @@
 
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 1 || $application_head->status_id == 1 ? 'd-none' : '' }}">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-triangle"></i> <!-- Font Awesome exclamation triangle icon -->
+                                <ul class="list-unstyled">
+                                    @foreach ($errors->all() as $error)
+                                        <li><i class="fas fa-caret-right"></i> {{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
                         <h5>Attachments</h5>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
@@ -1052,7 +1062,7 @@
                         {{ $budgetYearStart }} ဘဏ္ဍာနှစ်တွင်
                     @else
                         {{ $budgetYearStart }} ဘဏ္ဍာနှစ်မှ {{ $budgetYearEnd }} ဘဏ္ဍာနှစ်အထိ
-                        @endif ရရှိခဲ့သော အမြတ်ငွေများထဲမှ @if ($foreignCurrency->currency_id == 1)
+                        @endif ရရှိခဲ့သော အမြတ်ငွေများထဲမှ @if ($foreignCurrency?->currency_id == 1)
                             ဒေါ်လာ
                         @else
                             ကျပ်
@@ -1068,7 +1078,7 @@
                             @if ($fundInfo->count() == 1)
                                 @foreach ($fundInfo as $result)
                                     အစုရှယ်ယာ {{ $result->ratio }}% ပိုင်ဆိုင်သော {{ $result->name }}
-                                    ({{ $result->country->CountryName }})
+                                    ({{ $result->country?->CountryName }})
                                     သို့ @if ($result->currency_id == 1)
                                         ဒေါ်လာ
                                     @else
@@ -1112,7 +1122,7 @@
                             <tr>
                                 <td style="width:50px;vertical-align: top; vertical-align:top;">({{ en2mmWord($i++) }})
                                 </td>
-                                <td> {{ $result->name }} ({{ $result->country->CountryName }}) က ရရှိမည့် @if ($result->currency_id == 1)
+                                <td> {{ $result->name }} ({{ $result->country?->CountryName }}) က ရရှိမည့် @if ($result->currency_id == 1)
                                         အမြတ်ငွေဒေါ်လာ {{ en2mmNumber($result->repatriateAmount) }}သန်းကို
                                     @else
                                         အမြတ်ငွေကျပ် {{ en2mmNumber($result->repatriateAmount) }}သန်း နှင့်ညီမျှသော

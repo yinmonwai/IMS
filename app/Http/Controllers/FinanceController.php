@@ -239,6 +239,9 @@ class FinanceController extends Controller
 
      public function submitReinvestment(Request $request)
      {
+        $allFiles = $request->allFiles();
+        $other_attach_key = [];
+        fileValidate($allFiles, $other_attach_key);
          $profile = Profile::where('user_id', Auth::user()->id)->first();
 
          $subject = 'ပြန်လည်ရင်းနှီးမြှုပ်နှံခွင့်ပြုပါရန် တင်ပြခြင်းကိစ္စ';
@@ -940,6 +943,9 @@ class FinanceController extends Controller
 
      public function foreignCurrencyTransferStore(Request $request)
      {
+        $allFiles = $request->allFiles();
+        $other_attach_key = [];
+        fileValidate($allFiles, $other_attach_key);
          $profile = Profile::where('user_id', Auth::user()->id)->first();
 
          $subject = 'ဘဏ္ဍာငွေလွှဲပြောင်းခွင့်ပြုပါရန်တင်ပြလာခြင်းကိစ္စ';
