@@ -18,6 +18,7 @@ use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\UserInfoController;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
@@ -1258,7 +1259,11 @@ Route::get('/file/{path}', function($path){
     $isUser = auth()->check();
 
     if ($isAdmin || $isUser) {
-        return response()->file(storage_path('app/upload').$path);
+        if(File::exists(storage_path('app/upload').$path)){
+            return response()->file(storage_path('app/upload').$path);
+        } else {
+            abort(404, 'File Not Found');
+        }
     } else {
         abort(403, 'Unauthorized');
     }

@@ -418,15 +418,19 @@ class AmendmentController extends Controller
                 'checkFormOfInvest' => null,
             ]);
         } elseif ($application_head->applicationType_id == 29) {
+            fileValidate($request->allFiles(),['']);
+
             $amend = AppDetailIncreaseInvPeriod::where('applicationHead_id', $application_head->id)->where('status_id', 0)->first();
-            $amend->update([
-                'InvestmentStartDate' => $request->investmentStartDate,
-                'InvestmentEndDate' => $request->investmentEndDate,
-                'InvYear' => $request->invYear,
-                'InvMonth' => $request->invMonth,
-                'InvDay' => $request->invDay,
-                'status_id' => 1,
-            ]);
+            if($request->investmentStartDate && $request->investmentEndDate){
+                $amend->update([
+                    'InvestmentStartDate' => $request->investmentStartDate,
+                    'InvestmentEndDate' => $request->investmentEndDate,
+                    'InvYear' => $request->invYear,
+                    'InvMonth' => $request->invMonth,
+                    'InvDay' => $request->invDay,
+                    'status_id' => 1,
+                ]);
+            }
 
             // amend attaches
             $this->amendAttachUpdate($attaches, $request);
@@ -1191,6 +1195,9 @@ class AmendmentController extends Controller
             'evidence' => 'required',
             'landOwnerEvidence' => 'required',
         ]);
+
+        fileValidate($request->allFiles(),['addatt']);
+
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $subject = 'ခွင့်ပြုမိန့် သို့မဟုတ် အတည်ပြုမိန့် သက်တမ်း တိုးမြှင့်ခွင့်ပြုပါရန် လျှောက်ထားခြင်း';
@@ -1316,11 +1323,11 @@ class AmendmentController extends Controller
             if ($FilePath) {
                 foreach ($FilePath as $file) {
                     if ($file) {
-                        $upload_path = public_path().'/amendment_attach/';
+                        $upload_path = storage_path('app/upload').'/amendment_attach/';
                         $filename = Str::random(40).'AppoveLetter'.time().'.'.$file->getClientOriginalExtension();
                         $name = '/amendment_attach/'.$filename;
                         $file->move($upload_path, $filename);
-                        $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
+                        $fileSize = number_format(File::size($upload_path.$filename) / 1048576, 3).' MB';
                         AmendAttachment::create([
                             'applicationHead_id' => $application_head->id,
                             'status_id' => 1,
@@ -4371,11 +4378,11 @@ class AmendmentController extends Controller
 
     public function storeAttachments($attach)
     {
-        $path = public_path().'/amendment_attach/';
+        $path = storage_path('app/upload').'/amendment_attach/';
         $name = Str::random(40).'amendment_attach'.time().'.'.$attach->getClientOriginalExtension();
         $attach->move($path, $name);
         $this->attachPath = '/amendment_attach/'.$name;
-        $this->fileSize = number_format(File::size(public_path($this->attachPath)) / 1048576, 3).' MB';
+        $this->fileSize = number_format(File::size($path.$name) / 1048576, 3).' MB';
 
         return $this;
     }
@@ -4412,7 +4419,7 @@ class AmendmentController extends Controller
     public function amendAttachUpdate($attaches, $request)
     {
         foreach ($attaches as $att) {
-            $file = public_path().$att->path;
+            $file = storage_path('app/upload').$att->path;
             File::delete($file);
 
             $attach = $request->file('attach'.$att->id);

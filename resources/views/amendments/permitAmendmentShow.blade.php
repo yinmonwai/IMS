@@ -590,7 +590,7 @@
                             </p>
                         </div>
                         <div class="col">
-                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                            <a href="{{ route('file',$attach->path) }}" class="btn btn-outline-green">View</a>
                         </div>
                     </div>
                 @endforeach

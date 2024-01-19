@@ -1016,7 +1016,7 @@
                                 <p>{{ $attach->attach_description->nameMM }}</p>
                             </div>
                             <div class="col">
-                                <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file',$attach->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         </div>
                         <hr class="text-center" style="max-width: 95%;">
@@ -1146,7 +1146,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ URL::to($ra->path) }}"
+                                                <a href="{{ route('file',$ra->path) }}"
                                                     class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
@@ -1273,6 +1273,15 @@
                     {{-- Dynamic Attachments --}}
                     <div class="my-5 {{ $formId > 2 || $application_head->status_id == 1 ? 'd-none' : '' }}">
                         <h5>ဖိုင်တွဲများ</h5>
+                        <div class="row">
+                            @if ($errors->any())
+                            <div class="alert alert-danger">
+                                @foreach ($errors->all() as $value)
+                                    <p>{{ $value }}</p>
+                                @endforeach
+                            </div>
+                            @endif
+                        </div>
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
                                 <input type="file" class="form-control" accept="application/pdf" name="addatt[]" />
@@ -1319,7 +1328,7 @@
 
                         @if (Auth::user()->rank_id >= 2)
                             <a href=""
-                                class="btn btn-success ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 9 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
+                                class="btn btn-success ml-3 my-4 {{ $application_head->status_id == 1 || $application_head->status_id == 5 || $application_head->status_id == 7 || $application_head->status_id == 9 || ($formId == 2 && $application_head->caseOfficer_id != Auth::user()->id) ? 'd-none' : '' }}"
                                 data-bs-toggle="modal" data-bs-target="#approveModal"
                                 style="font-weight: lighter; font-size: 15px;">Approve</a>
                         @endif
@@ -1344,9 +1353,9 @@
                     {{-- hide except from inbox form --}}
                     {{-- <div class="{{($formId > 1) ? 'd-none':''}}">
 
-        <button type="submit" class="btn btn-primary {{($application_head->status_id == 1 || $application_head->status_id == 5) ? 'd-none':''}}" style="font-weight: lighter; font-size: 15px; width: 80px;" name="submit" value="submit">Submit
-        </button>
-      </div> --}}
+                        <button type="submit" class="btn btn-primary {{($application_head->status_id == 1 || $application_head->status_id == 5) ? 'd-none':''}}" style="font-weight: lighter; font-size: 15px; width: 80px;" name="submit" value="submit">Submit
+                        </button>
+                    </div> --}}
 
                 </form>
 

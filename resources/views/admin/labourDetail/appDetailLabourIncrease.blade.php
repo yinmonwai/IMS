@@ -354,33 +354,28 @@
                 <div class="mt-4 row">
                     <div class="pb-3  d-flex col align-items-start justify-content-between col-md-6">
                         <p><span class="">Company Letter</span>{{-- <span class="mm">ကုမ္ပဏီ တင်ပြစာ</span> --}}</p>
-                            <a href="{{ route('file',['path'=> $application_head->increase_attachment->companyLetterPath]) }}"
+                            <a href="{{route('file',$application_head->increase_attachment->companyLetterPath) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
                         <p><span class="">BOD Resolution</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ route('file',['path'=> $application_head->increase_attachment->BODPermitPath]) }}"
+                        <a href="{{ route('file',$application_head->increase_attachment->BODPermitPath) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IncreasePermitPath == null) d-none @endif">
                         <p><span class="">Previous MIC Increase</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="@if ($application_head->increase_attachment->IncreasePermitPath)
-                            {{ route('file',['path'=> $application_head->increase_attachment->IncreasePermitPath]) }}
-                            @else # @endif " class="btn btn-outline-green">View</a>
+                        <a href="{{route('file',$application_head->increase_attachment->IncreasePermitPath) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IssuedCapitalPath == null) d-none @endif">
                         <p><span class="">Issued capital Attachment</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="@if ($application_head->increase_attachment->IssuedCapitalPath)
-                            {{ route('file',['path' => $application_head->increase_attachment->IssuedCapitalPath]) }}
-                            @else # @endif"
-                            class="btn btn-outline-green">View</a>
+                        <a href="{{ route('file', $application_head->increase_attachment->IssuedCapitalPath) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->LastQuarterlyReportAttach == null) d-none @endif">
                         <p><span class="">Last Quarterly Report</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ route('file',['path'=> $application_head->increase_attachment->LastQuarterlyReportAttach]) }}"
+                        <a href="{{ route('file',$application_head->increase_attachment->LastQuarterlyReportAttach) }}"
                             class="btn btn-outline-green">View</a>
                     </div>
 
@@ -388,7 +383,7 @@
                         @foreach ($application_head->attachments as $result)
                             <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
                                 <p><span class="">{{ $result->description }}</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                                <a href="{{ route('file',['path'=> $result->path]) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file',$result->path) }}" class="btn btn-outline-green">View</a>
                             </div>
                         @endforeach
                     @endif
