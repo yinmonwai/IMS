@@ -100,7 +100,16 @@ class AmendmentController extends Controller
 
     public function storeInvestorAmend(Request $request)
     {
-        // dd($request);
+        $request->validate([
+            'coverLetter' => 'required',
+            'bod' => 'required',
+            'passportAtt' => 'required',
+            'companyExtract' => 'required',
+            'comReg' => 'required',
+        ]);
+
+        fileValidate($request->allFiles(),['']);
+
         $profile = Profile::where('user_id', Auth::user()->id)
             ->first();
 
@@ -377,6 +386,15 @@ class AmendmentController extends Controller
         // dd($request);
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id', $application_head->id)->where('status_id', 0)->get();
+
+        foreach($attaches as $value){
+            $attach = 'attach'.$value->id;
+            $request->validate([
+                $attach => 'required'
+            ]);
+        }
+
+        fileValidate($request->allFiles(),['']);
 
         if ($application_head->applicationType_id == 7) {
             $investorAmend = InvestorAmendment::where('applicationHead_id', $application_head->id)->first();

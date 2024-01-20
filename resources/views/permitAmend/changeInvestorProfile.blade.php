@@ -50,6 +50,16 @@
                 <span class="en">*If it is a joint venture with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.</span>
             </p>
 
+            <div class="row">
+                @if ($errors->any())
+                <div class="alert alert-danger">
+                    @foreach ($errors->all() as $value)
+                        <p>{{ $value }}</p>
+                    @endforeach
+                </div>
+                @endif
+            </div>
+
             <form action="{{ route('investor.amendment.store') }}" enctype="multipart/form-data" method="POST">
                 @csrf
 
@@ -242,7 +252,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="required" for=""><span class="en">Board of Directors' resolution </span><span
-                                class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
+                                class="mm">ဒါရိုက်တာအဖွဲ့ အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
                         <input type="file" class="form-control mt-1" name="bod" required>
                     </div>
                     <div class="col-md-6 mt-3">
