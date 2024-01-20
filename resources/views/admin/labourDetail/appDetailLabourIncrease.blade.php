@@ -365,12 +365,12 @@
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IncreasePermitPath == null) d-none @endif">
                         <p><span class="">Previous MIC Increase</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{route('file',$application_head->increase_attachment->IncreasePermitPath) }}" class="btn btn-outline-green">View</a>
+                        <a href="{{route('file', $application_head->increase_attachment->IncreasePermitPath != null ? $application_head->increase_attachment->IncreasePermitPath : '#' ) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->IssuedCapitalPath == null) d-none @endif">
                         <p><span class="">Issued capital Attachment</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                        <a href="{{ route('file', $application_head->increase_attachment->IssuedCapitalPath) }}" class="btn btn-outline-green">View</a>
+                        <a href="{{ route('file', $application_head->increase_attachment->IssuedCapitalPath != null ? $application_head->increase_attachment->IssuedCapitalPath : '#' ) }}" class="btn btn-outline-green">View</a>
                     </div>
                     <div
                         class="pb-3  d-flex col align-items-start justify-content-between  col-md-6 @if ($application_head->increase_attachment->LastQuarterlyReportAttach == null) d-none @endif">
@@ -383,7 +383,7 @@
                         @foreach ($application_head->attachments as $result)
                             <div class="pb-3  d-flex col align-items-start justify-content-between  col-md-6">
                                 <p><span class="">{{ $result->description }}</span>{{-- <span class="mm">BOD ထောက်ခံစာ</span> --}}</p>
-                                <a href="{{ route('file',$result->path) }}" class="btn btn-outline-green">View</a>
+                                <a href="{{ route('file',$result->path != null ? $result->path : '#') }}" class="btn btn-outline-green">View</a>
                             </div>
                         @endforeach
                     @endif
@@ -495,7 +495,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ route('file',['path'=> $ra->path])}}"
+                                                <a href="{{ route('file',$ra->path) }}"
                                                     class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach
@@ -506,8 +506,8 @@
                                                 {{ Carbon\Carbon::parse($r->created_at)->format('d M Y H:i:s') }}</small>
                                         </div>
                                         {{-- <div class="col {{($formId > 1) ? 'd-none':''}}">
-                    <a class="btn btn-sm rounded btn-danger button" href="" onclick="return confirm('Are you sure to delete?')">Delete</a>
-                  </div> --}}
+                                            <a class="btn btn-sm rounded btn-danger button" href="" onclick="return confirm('Are you sure to delete?')">Delete</a>
+                                        </div> --}}
                                     </div>
                                 </div>
                             @endforeach

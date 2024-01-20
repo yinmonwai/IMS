@@ -90,6 +90,15 @@
 
                 <br>
                 <div class="row">
+                    @if ($errors->any())
+                    <div class="alert alert-danger">
+                        @foreach ($errors->all() as $value)
+                            <p>{{ $value }}</p>
+                        @endforeach
+                    </div>
+                    @endif
+                </div>
+                <div class="row">
                     <div class="col-md-12">
                         <label>
                            <span class="mm">ပြန်လည်ပြင်ဆင်ရမည့်အကြောင်းအရာ</span>
@@ -115,7 +124,7 @@
                                                 name="attach{{ $attach->id }}" accept=".pdf">
                                         </div>
                                         <div class="col-md-2">
-                                            <a href="{{ URL::to($attach->path) }}" class="btn btn-outline-green">View Old
+                                            <a href="{{ route('file',$attach->path) }}" class="btn btn-outline-green">View Old
                                                 File</a>
                                         </div>
                                     </div>
@@ -132,7 +141,7 @@
                                                 name="add_attach{{ $addAttach->id }}" accept=".pdf">
                                         </div>
                                         <div class="col-md-2">
-                                            <a href="{{ URL::to($addAttach->path) }}" class="btn btn-outline-green">View
+                                            <a href="{{ route('file',$addAttach->path) }}" class="btn btn-outline-green">View
                                                 Old File</a>
                                         </div>
                                     </div>

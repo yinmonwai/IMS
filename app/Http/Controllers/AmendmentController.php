@@ -1991,6 +1991,9 @@ class AmendmentController extends Controller
             'capitalBroughtEvidence' => 'required',
             'capitalBrought' => 'required'
         ]);
+
+        fileValidate($request->allFiles(),['addAttach']);
+
         $profile = Profile::where('user_id', Auth::user()->id)->first();
 
         $foreignCapital = ForeignCapitalBroughtInfo::where('profile_id', $profile->id)->get();
@@ -2081,11 +2084,11 @@ class AmendmentController extends Controller
         if ($FilePath) {
             foreach ($FilePath as $file) {
                 if ($file) {
-                    $upload_path = public_path().'/foreign_capital_attach/';
+                    $upload_path = storage_path('app/upload').'/foreign_capital_attach/';
                     $filename = Str::random(40).'addAttatchment'.time().'.'.$file->getClientOriginalExtension();
                     $name = '/foreign_capital_attach/'.$filename;
                     $file->move($upload_path, $filename);
-                    $fileSize = number_format(File::size(public_path($name)) / 1048576, 3).' MB';
+                    $fileSize = number_format(File::size($upload_path.$filename) / 1048576, 3).' MB';
                     Attachment::create([
                         'applicationHead_id' => $application_head->id,
                         'path' => $name,
