@@ -108,8 +108,8 @@ class RegisterController extends Controller
                 'required', 'string', 'confirmed',
                 Password::min(8)->letters()->numbers()->mixedCase()->symbols(),
             ],
-            'permit_attach' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf'],
-            'company_registration_attach' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf'],
+            'permit_attach' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:15360'],
+            'company_registration_attach' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:15360'],
             'captcha' => env('CAPTCHA_ENABLED', true) ? 'required|captcha' : '',
         ]);
     }

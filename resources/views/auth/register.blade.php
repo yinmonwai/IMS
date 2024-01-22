@@ -127,7 +127,7 @@
                             <input type="file" accept="application/pdf" class="form-control"
                             name="{{$permit_attach->tag_name}}">
                             @error('permit_attach')
-                                <span class="invalid-feedback" role="alert">
+                                <span class="text-danger" role="alert">
                                     <strong>{{ $message }}</strong>
                                 </span>
                             @enderror
@@ -146,7 +146,7 @@
                             <input type="file" accept="application/pdf" class="form-control"
                             name="{{$company_reg_attach->tag_name}}">
                             @error('company_registration_attach')
-                                <span class="invalid-feedback" role="alert">
+                                <span class="text-danger" role="alert">
                                     <strong>{{ $message }}</strong>
                                 </span>
                             @enderror

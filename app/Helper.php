@@ -141,7 +141,7 @@ if (! function_exists('fileValidate')) {
 
     function file_validator($file){
         Validator::make($file, [
-            '*' => "file|mimes:png,jpg,pdf,jpeg",
+            '*' => "file|mimes:png,jpg,pdf,jpeg|max:15360",
         ])->validate();
     }
 }
