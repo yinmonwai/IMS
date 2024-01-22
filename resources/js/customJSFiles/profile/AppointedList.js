@@ -98,7 +98,7 @@ $(document).ready(function () {
         let labour_attachment = "";
         const item = response.appointedLabour;
         item.media.forEach((m) =>
-          addMoreAttachment(m.id, m.name, m.original_url)
+          addMoreAttachment(m.id, m.name, route('file', m.original_url.replace('/storage', '')))
         );
 
         $("#appointed-letter-attach").prop("required", false);
@@ -177,7 +177,7 @@ $(document).ready(function () {
                             </span><span class="mm"> MIC မှ ခန့်အပ်စာ </span></label>
                         </div>
                         <div class="col-md-3">
-                            <a href="${item.MICPermitAttach}" class="btn btn-primary " target="_blank">View</a>
+                            <a href="${route('file', item.MICPermitAttach)}" class="btn btn-primary " target="_blank">View</a>
                         </div>
                     </div>
                 </div>
@@ -188,7 +188,7 @@ $(document).ready(function () {
                             class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
                         </div>
                         <div class="col-md-3">
-                            <a href="${item.LabourPhotoAttach}" class="btn btn-primary " target="_blank">View</a>
+                            <a href="${route('file', item.LabourPhotoAttach)}" class="btn btn-primary " target="_blank">View</a>
                         </div>
                     </div>
                 </div>
@@ -200,7 +200,7 @@ $(document).ready(function () {
                             <label for=""><span class="en"> Passport Copy </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ </span></label>
                         </div>
                         <div class="col-md-3">
-                            <a href="${item.PassportCopyAttach}" class="btn btn-primary " target="_blank">View</a>
+                            <a href="${route('file', item.PassportCopyAttach)}" class="btn btn-primary " target="_blank">View</a>
                         </div>
                     </div>
                 </div>
@@ -211,7 +211,7 @@ $(document).ready(function () {
                             Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
                         </div>
                         <div class="col-md-3">
-                            <a href="${item.PledgeAllegianceAttach}" class="btn btn-primary " target="_blank">View</a>
+                            <a href="${route('file', item.PledgeAllegianceAttach)}" class="btn btn-primary " target="_blank">View</a>
                         </div>
                     </div>
                 </div>`
@@ -224,7 +224,7 @@ $(document).ready(function () {
                                 <span class="mm">အလုပ်သမားမှတ်ပုံတင်ကဒ်ပြုလုပ်ပြီးပါက</span></label>
                             </div>
                             <div class="col-md-3">
-                                <a href="${item.LabourCardAttach}" class="btn btn-primary " target="_blank">View</a>
+                                <a href="${route('file', item.LabourCardAttach)}" class="btn btn-primary " target="_blank">View</a>
                             </div>
                         </div>
                     </div>

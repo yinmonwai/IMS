@@ -62,6 +62,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -2594,12 +2595,12 @@ class ProfileController extends Controller
 
         $files = collect($request->allFiles());
         validator($files->filter(fn ($v) => !is_array($v))->toArray(), [
-            '*' => "file|max:{$upload_max_filesize}",
+            '*' => "file|mimes:png,jpg,pdf,jpeg|max:{$upload_max_filesize}",
         ], [
             'uploaded' => "The attachment :attribute exceed upload file size {$formatted}",
         ])->validate();
         validator($files->filter(fn ($v) => is_array($v))->toArray(), [
-            '*.*' => "file|max:{$upload_max_filesize}",
+            '*.*' => "file|mimes:png,jpg,pdf,jpeg|max:{$upload_max_filesize}",
         ], [
             'uploaded' => "The attachment :attribute exceed upload file size {$formatted}",
         ])->validate();
@@ -2611,22 +2612,22 @@ class ProfileController extends Controller
             $passportSize = null;
             if ($request->file('passport_attach')) {
                 $file1 = $request->file('passport_attach');
-                $upload_path1 = public_path().'/apply_labour_attach/';
+                $upload_path1 = storage_path('app/upload').'/apply_labour_attach/';
                 $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
                 $file1->move($upload_path1, $name1);
                 $passport = '/apply_labour_attach/'.$name1;
-                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
+                $passportSize = number_format(File::size($upload_path1.$name1) / 1048576, 3).' MB';
             }
             $file4 = null;
             $labourPhoto = null;
             $labourPhotoSize = null;
             if ($request->file('labourPhoto_attach')) {
                 $file4 = $request->file('labourPhoto_attach');
-                $upload_path4 = public_path().'/apply_labour_attach/';
+                $upload_path4 = storage_path('app/upload').'/apply_labour_attach/';
                 $name4 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file4->getClientOriginalExtension();
                 $file4->move($upload_path4, $name4);
                 $labourPhoto = '/apply_labour_attach/'.$name4;
-                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
+                $labourPhotoSize = number_format(File::size($upload_path4.$name4) / 1048576, 3).' MB';
             }
 
             $file7 = null;
@@ -2634,11 +2635,11 @@ class ProfileController extends Controller
             $appointed_letterSize = null;
             if ($request->file('appointed_letter')) {
                 $file7 = $request->file('appointed_letter');
-                $upload_path7 = public_path().'/apply_labour_attach/';
+                $upload_path7 = storage_path('app/upload').'/apply_labour_attach/';
                 $name7 = Str::random(40).'AppointedLetter'.time().'.'.$file7->getClientOriginalExtension();
                 $file7->move($upload_path7, $name7);
                 $appointed_letter = '/apply_labour_attach/'.$name7;
-                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
+                $appointed_letterSize = number_format(File::size($upload_path7.$name7) / 1048576, 3).' MB';
             }
 
             $file8 = null;
@@ -2646,11 +2647,11 @@ class ProfileController extends Controller
             $PledgeAllegianceSize = null;
             if ($request->file('PledgeAllegianceAttach')) {
                 $file8 = $request->file('PledgeAllegianceAttach');
-                $upload_path8 = public_path().'/pledge_of_allegiance_attach/';
+                $upload_path8 = storage_path('app/upload').'/pledge_of_allegiance_attach/';
                 $name8 = Str::random(40).'PledgeAllegiance'.time().'.'.$file8->getClientOriginalExtension();
                 $file8->move($upload_path8, $name8);
                 $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name8;
-                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
+                $PledgeAllegianceSize = number_format(File::size($upload_path8.$name8) / 1048576, 3).' MB';
             }
 
             $file9=null;
@@ -2658,11 +2659,11 @@ class ProfileController extends Controller
             $LabourCardFileSize=null;
             if($request->file('labourCardAttach')) {
                 $file9 = $request->file('labourCardAttach');
-                $upload_path9 = public_path().'/labour_card_attach/';
+                $upload_path9 = storage_path('app/upload').'/labour_card_attach/';
                 $name9 = Str::random(40).'LabourCard'.time().'.'.$file9->getClientOriginalExtension();
                 $file9->move($upload_path9, $name9);
                 $LabourCardAttach = '/labour_card_attach/'.$name9;
-                $LabourCardFileSize = number_format(File::size(public_path($LabourCardAttach)) / 1048576, 3).' MB';
+                $LabourCardFileSize = number_format(File::size($upload_path9.$name9) / 1048576, 3).' MB';
             }
 
             $profile = Profile::where('user_id', Auth::user()->id)->first();
@@ -2707,73 +2708,73 @@ class ProfileController extends Controller
             $appointedLabour = AppointedLabourOpening::find($request->labourId);
 
             if ($request->hasfile('passport_attach')) {
-                $filePath1 = public_path().$appointedLabour->PassportCopyAttach;
-                File::delete($filePath1);
+                $filePath1 = storage_path('app/upload').$appointedLabour->PassportCopyAttach;
+                @Storage::disk('upload')->delete($filePath1);
                 $file1 = $request->file('passport_attach');
-                $upload_path1 = public_path().'/apply_labour_attach/';
+                $upload_path1 = storage_path('app/upload').'/apply_labour_attach/';
                 $name1 = Str::random(40).'PassportCopyAttach'.time().'.'.$file1->getClientOriginalExtension();
                 $file1->move($upload_path1, $name1);
                 $passport = '/apply_labour_attach/'.$name1;
-                $passportSize = number_format(File::size(public_path($passport)) / 1048576, 3).' MB';
+                $passportSize = number_format(File::size($upload_path1.$name1) / 1048576, 3).' MB';
             } else {
                 $passport = $appointedLabour->PassportCopyAttach;
                 $passportSize = $appointedLabour->PassportCopyFileSize;
             }
             if ($request->hasfile('labourPhoto_attach')) {
-                $filePath5 = public_path().$appointedLabour->LabourPhotoAttach;
-                File::delete($filePath5);
+                $filePath5 =storage_path('app/upload').$appointedLabour->LabourPhotoAttach;
+                @Storage::disk('upload')->delete($filePath5);
 
                 $file5 = $request->file('labourPhoto_attach');
-                $upload_path5 = public_path().'/apply_labour_attach/';
+                $upload_path5 = storage_path('app/upload').'/apply_labour_attach/';
                 $name5 = Str::random(40).'LabourPhotoAttach'.time().'.'.$file5->getClientOriginalExtension();
                 $file5->move($upload_path5, $name5);
                 $labourPhoto = '/apply_labour_attach/'.$name5;
-                $labourPhotoSize = number_format(File::size(public_path($labourPhoto)) / 1048576, 3).' MB';
+                $labourPhotoSize = number_format(File::size($upload_path5.$name5) / 1048576, 3).' MB';
             } else {
                 $labourPhoto = $appointedLabour->LabourPhotoAttach;
                 $labourPhotoSize = $appointedLabour->LabourPhotoFileSize;
             }
 
             if ($request->hasfile('appointed_letter')) {
-                $filePath1 = public_path().$appointedLabour->MICPermitAttach;
+                $filePath1 = storage_path('app/upload').$appointedLabour->MICPermitAttach;
                 File::delete($filePath1);
 
                 $file3 = $request->file('appointed_letter');
-                $upload_path3 = public_path().'/apply_labour_attach/';
+                $upload_path3 = storage_path('app/upload').'/apply_labour_attach/';
                 $name3 = Str::random(40).'AppointedAttach'.time().'.'.$file3->getClientOriginalExtension();
                 $file3->move($upload_path3, $name3);
                 $appointed_letter = '/apply_labour_attach/'.$name3;
-                $appointed_letterSize = number_format(File::size(public_path($appointed_letter)) / 1048576, 3).' MB';
+                $appointed_letterSize = number_format(File::size($upload_path3.$name3) / 1048576, 3).' MB';
             } else {
                 $appointed_letter = $appointedLabour->MICPermitAttach;
                 $appointed_letterSize = $appointedLabour->MICPermitFileSize;
             }
 
             if ($request->hasfile('PledgeAllegianceAttach')) {
-                $filePath4 = public_path().$appointedLabour->PledgeAllegianceAttach;
+                $filePath4 = storage_path('app/upload').$appointedLabour->PledgeAllegianceAttach;
                 File::delete($filePath4);
 
                 $file4 = $request->file('PledgeAllegianceAttach');
-                $upload_path4 = public_path().'/pledge_of_allegiance_attach/';
+                $upload_path4 = storage_path('app/upload').'/pledge_of_allegiance_attach/';
                 $name4 = Str::random(40).'PledgeAllegiance'.time().'.'.$file4->getClientOriginalExtension();
                 $file4->move($upload_path4, $name4);
                 $PledgeAllegiance = '/pledge_of_allegiance_attach/'.$name4;
-                $PledgeAllegianceSize = number_format(File::size(public_path($PledgeAllegiance)) / 1048576, 3).' MB';
+                $PledgeAllegianceSize = number_format(File::size($upload_path4.$name4) / 1048576, 3).' MB';
             } else {
                 $PledgeAllegiance = $appointedLabour->PledgeAllegianceAttach;
                 $PledgeAllegianceSize = $appointedLabour->PledgeAllegianceFileSize;
             }
 
             if ($request->hasfile('labourCardAttach')) {
-                $filePath5 = public_path().$appointedLabour->LabourCardAttach;
+                $filePath5 = storage_path('app/upload').$appointedLabour->LabourCardAttach;
                 File::delete($filePath5);
 
                 $file5 = $request->file('labourCardAttach');
-                $upload_path5 = public_path().'/labour_card_attach/';
+                $upload_path5 = storage_path('app/upload').'/labour_card_attach/';
                 $name5 = Str::random(40).'LabourCard'.time().'.'.$file5->getClientOriginalExtension();
                 $file5->move($upload_path5, $name5);
                 $LabourCardAttach = '/labour_card_attach/'.$name5;
-                $LabourCardFileSize = number_format(File::size(public_path($LabourCardAttach)) / 1048576, 3).' MB';
+                $LabourCardFileSize = number_format(File::size($upload_path5.$name5) / 1048576, 3).' MB';
             } else {
                 $LabourCardAttach = $appointedLabour->LabourCardAttach;
                 $LabourCardFileSize = $appointedLabour->LabourCardFileSize;
@@ -2816,7 +2817,7 @@ class ProfileController extends Controller
 
         $descs = $request->descAttach ?? [];
         $files = $request->file('addAttach') ?? [];
-        $media = $appointedLabour->getMedia();
+        $media = $appointedLabour->getMedia('other_appointed_labour');
         foreach ($media as $m) {
             if (isset($descs[$m->id]) && ! isset($files[$m->id])) {
                 $m->name = $descs[$m->id];
@@ -2829,7 +2830,7 @@ class ProfileController extends Controller
         foreach ($files as $id => $file) {
             $appointedLabour->addMedia($file)
                 ->usingName($descs[$id])
-                ->toMediaCollection();
+                ->toMediaCollection('other_appointed_labour', 'upload');
         }
 
         return response()->json([
@@ -2854,6 +2855,14 @@ class ProfileController extends Controller
     public function deleteAppointedEmployee(Request $request)
     {
         $appointeLabour = AppointedLabourOpening::find($request->appointedLabour_id);
+        $paths = [
+            $appointeLabour->MICPermitAttach,
+            $appointeLabour->PassportCopyAttach,
+            $appointeLabour->LabourPhotoAttach,
+            $appointeLabour->PledgeAllegianceAttach,
+            $appointeLabour->LabourCardAttach,
+        ];
+        @Storage::disk('upload')->delete($paths);
         $appointeLabour->delete();
 
         return response()->json([
@@ -2864,8 +2873,9 @@ class ProfileController extends Controller
 
     public function getIndividualEmployee(Request $request)
     {
+        $appointed_labour = AppointedLabourOpening::with('media')->find($request->appointedLabour_id);
         return [
-            'appointedLabour' => AppointedLabourOpening::with('media')->find($request->appointedLabour_id),
+            'appointedLabour' => $appointed_labour,
         ];
     }
 
