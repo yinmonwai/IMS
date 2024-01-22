@@ -46,6 +46,39 @@
                   </select>
             </div>
         @endif
+        @if ($id == 10)
+            <form action="{{route('userStatusSearch')}}" method="post" enctype="multipart/form-data">
+                @csrf
+                <input type="hidden" name="status" value="{{$status}}">
+                    <div class="form-group row">
+                        <div class="col-8" class="text-right">
+                            <div class="d-flex flex-row bd-highlight mb-3">
+                                <div class="p-2 bd-highlight mt-2">
+                                    <label for="">Start Date</label>
+                                </div>
+                                <div class="p-2 bd-highlight">
+                                    <input type="date" class="form-control" id="startDate" name="startDate"
+                                    value="{{ $startDate ?? ''}}"/>
+                                </div>
+                                <div class="p-2 bd-highlight mt-2"><label for="">End Date</label></div>
+                                <div class="p-2 bd-highlight">
+                                    <input type="date" class="form-control" id="endDate" name="endDate"
+                                    value="{{ $endDate ?? ''}}"/>
+                                </div>
+                                <div class="col-md mt-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fa fa-solid fa-search"></i> Search
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {{-- <div class="col-4">
+                            <div style="display:flex;justify-content:end;" class="mt-4">
+                            </div>
+                        </div> --}}
+                    </div>
+            </form>
+        @endif
         <table class="table w-100 table-bordered text-center" id="admin">
             @if ($id == 10)
                 <ul class="nav nav-pills mb-2">
@@ -56,6 +89,7 @@
                         <a class="nav-link  @if ( $status === 'approved' ) active @endif" href="{{ route('user_status', ['status' => 'approved']) }}">Approved <span class="badge badge-danger">{{$approved_users}}</span></a>
                     </li>
                 </ul>
+
                 <thead class="text-center">
                     <tr class="bg-light">
                         <th scope="col">No</th>

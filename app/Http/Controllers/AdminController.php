@@ -7830,11 +7830,47 @@ class AdminController extends Controller
         $approved_users = User::where('approve', 1)->count();
         $registered_users = User::where('approve', 0)->count();
         if ($status == 'approved') {
-            $users = User::where('approve', true)->get();
+            $users = User::where('approve', true)->orderBy('created_at','desc')->get();
         } else {
-            $users = User::where('approve', false)->get();
+            $users = User::where('approve', false)->orderBy('created_at','desc')->get();
         }
         return view('admin.showApplication', compact('users', 'id', 'approved_users', 'registered_users', 'status'));
+    }
+
+    public function userStatusSearch(Request $request){
+        $id = 10;
+        $status = $request->status;
+        $startDate = request()->startDate;
+        $endDate = request()->endDate;
+        $users = $this->userStatusQuery($startDate, $endDate, $status);
+        $approved_users = User::where('approve', 1)->count();
+        $registered_users = User::where('approve', 0)->count();
+        return view('admin.showApplication',compact('startDate', 'endDate', 'id', 'status', 'approved_users', 'registered_users', 'users'));
+    }
+
+    public function userStatusQuery($startDate, $endDate, $status){
+        if($status == 'approved'){
+            $users = User::with('permit_type_relation')
+            ->where('approve', true)
+            ->when($startDate,
+                function($q,$date){
+                    $q->where('created_at','>=',$date);
+                })
+            ->when($endDate,
+                function($q,$date){
+                    $q->where('created_at','<=',$date);
+                })->orderBy('created_at', 'desc')->get();
+            return $users;
+        } else {
+            $users = User::with('permit_type_relation')->where('approve', false)
+            ->when($startDate, function($q,$date){
+                    $q->where('created_at','>=',$date);
+                })
+            ->when($endDate, function($q,$date){
+                    $q->where('created_at','<=',$date);
+                })->orderBy('created_at', 'desc')->get();
+            return $users;
+        }
     }
 
 }
