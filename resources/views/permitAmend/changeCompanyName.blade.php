@@ -96,13 +96,19 @@
                 <div class="col-md-6">
                     <label class="required" for=""><span class="en">Cover Letter (Reason Details) </span><span
                             class="mm">ကုမ္ပဏီတင်ပြစာ (အကြောင်းပြချက်ပြည့်စုံစွာဖြင့်တင်ပြရန်) </span></label>
-                    <input type="file" class="form-control mt-1" name="coverLetter" required>
+                    <input accept="application/pdf" type="file" class="form-control mt-1" name="coverLetter" required>
+                    @error('coverLetter')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="col-md-6">
                     <label class="required" for=""><span class="en">Company Registration Certificate </span><span
                             class="mm">ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်
                         </span></label>
-                    <input type="file" class="form-control mt-1" name="comRegAtt" required>
+                    <input accept="application/pdf" type="file" class="form-control mt-1" name="comRegAtt" required>
+                    @error('comRegAtt')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                     <small class="form-text required" style="color: red;"><span class="en">(Attach Company Registration
                             Certificate
                             which already
@@ -112,21 +118,33 @@
                 <div class="col-md-6 mt-2">
                     <label class="required" for=""><span class="en">Board of Direcotrs' resolution </span><span
                             class="mm">ဒါရိုက်တာအဖွဲ့အစည်းအဝေးဆုံးဖြတ်ချက် </span></label>
-                    <input type="file" class="form-control mt-1" name="bod" required>
+                    <input accept="application/pdf" type="file" class="form-control mt-1" name="bod" required>
+                    @error('bod')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="col-md-6 mt-2">
                     <label for=""><span class="en">MYCO Extract Form</span><span class="mm">MYCO Extract
                             Form</span></label>
-                    <input type="file" class="form-control mt-1" name="mycoExtract">
+                    <input accept="application/pdf" type="file" class="form-control mt-1" name="mycoExtract">
+                    @error('mycoExtract')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="col-md-6 mt-3">
                     <label class="required" for="">Company Extract </label>
-                    <input type="file" class="form-control mt-1" name="companyExtract" required>
+                    <input accept="application/pdf" type="file" class="form-control mt-1" name="companyExtract" required>
+                    @error('companyExtract')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                 </div>
                 <div class="col-md-6 mt-3">
                     <label for=""><span class="mm">ယခင်ကုမ္ပဏီအမည် ပြောင်းလဲခဲ့သောစာရွက်စာတမ်းများ</span><span
                             class="en">Previous Company Name Amend Attachment</span></label>
-                    <input type="file" class="form-control mt-1" name="preAmend">
+                    <input accept="application/pdf" type="file" class="form-control mt-1" name="preAmend">
+                    @error('preAmend')
+                        <span class="text-danger">{{ $message }}</span>
+                    @enderror
                     <small style="color: red;"><span
                             class="mm">တစ်ကြိမ်မှပြောင်းလဲခဲ့ခြင်းမရှိပါကထည့်ရန်မလိုပါ</span><span class="en">If
                             no previous company name amend (No need to attach a file)</span></small>

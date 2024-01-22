@@ -1146,7 +1146,7 @@
                                                 {{ $ra->description }}
                                             </div>
                                             <div class="col-md-3">
-                                                <a href="{{ route('file',$ra->path) }}"
+                                                <a href="{{ URL::to($ra->path) }}"
                                                     class="btn btn-outline-green">View</a>
                                             </div>
                                         @endforeach

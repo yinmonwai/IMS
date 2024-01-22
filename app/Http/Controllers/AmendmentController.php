@@ -383,7 +383,11 @@ class AmendmentController extends Controller
 
     public function sendbackAmendUpdate(Request $request, $id)
     {
-        // dd($request);
+        // dd($request->allFiles());
+        $attachments = $request->allFiles();
+        $other_attachments = [];
+        fileValidate($attachments, $other_attachments);
+
         $application_head = ApplicationHead::find($id);
         $attaches = AmendAttachment::where('applicationHead_id', $application_head->id)->where('status_id', 0)->get();
 
@@ -555,7 +559,11 @@ class AmendmentController extends Controller
 
     public function storeCompanyAmend(Request $request)
     {
-        // dd($request);
+        // dd($request->all());
+        $attachments = $request->allFiles();
+        $other_attachments = [];
+        fileValidate($attachments, $other_attachments);
+
         $profile = Profile::where('user_id', Auth::user()->id)
             ->first();
 
@@ -599,6 +607,7 @@ class AmendmentController extends Controller
             $comReg = $this->storeAttachments($comReg);
             $comRegisterFileSize = $comReg->fileSize;
             $att1 = $comReg->attachPath;
+            // dd($comRegisterFileSize, $att1);
         }
         $this->createAttach($att1, $comRegisterFileSize, 52, $application_head->id);
 
@@ -4430,6 +4439,7 @@ class AmendmentController extends Controller
 
     public function createAttach($path, $filesize, $desc_id, $appHead_id)
     {
+        // dd($path, $filesize, $desc_id, $appHead_id);
         if ($path != null && $filesize != null) {
             AmendAttachment::create([
                 'applicationHead_id' => $appHead_id,
