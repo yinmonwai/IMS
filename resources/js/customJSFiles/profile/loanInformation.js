@@ -40,7 +40,7 @@ $(document).ready(function () {
               loanInfoTable += `<td>-</td>`;
             } else {
               loanInfoTable +=
-                `<td><a href="${item.LoanAttah}" class="btn btn-info btn-info">View</a></td>`;
+                `<td><a href="${route('file', item.LoanAttah)}" class="btn btn-info btn-info">View</a></td>`;
             }
             if (profileStatus != 2) {
               loanInfoTable +=
@@ -175,7 +175,7 @@ $(document).on("click", "#edit_loan", function (e) {
           $("#loanYes").click();
 
           $("#attachView").html("");
-          let attachView = '<div><a href="' + res.loanInfo.LoanAttah +
+          let attachView = '<div><a href="' + route('file', res.loanInfo.LoanAttah) +
             '" class="btn btn-info btn-info">View</a></div>';
           $("#attachView").html(attachView);
         }

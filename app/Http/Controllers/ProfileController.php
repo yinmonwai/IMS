@@ -2130,14 +2130,19 @@ class ProfileController extends Controller
         if ($request->input('loanId')) {
             if ($request->loanRadio == 'option1') {
                 if (LoanInformation::find($request->input('loanId'))->LoanAttah == null) {
-                    $rules['loanAtt'] = 'required';
+                    $rules['loanAtt'] = 'required|file|mimes:jpg,png,jpeg,pdf';
                 }
             }
         } elseif ($request->loanRadio == 'option1') {
-            $rules['loanAtt'] = 'required';
+            $rules['loanAtt'] = 'required|file|mimes:jpg,png,jpeg,pdf';
         }
 
         $validator = validator($request->all(), [...$rules]);
+        $loanID = $request->loanId;
+        $loanID ? $loan_info_attach = LoanInformation::find($loanID)->LoanAttah : '';
+        if ($request->file('loanAtt')) {
+            @Storage::disk('upload')->delete($loan_info_attach);
+        }
         // dd($request);
         if ($validator->fails()) {
             return response()->json([
@@ -2164,11 +2169,11 @@ class ProfileController extends Controller
                 $data['LoanAttahFilSize'] = null;
             } elseif ($request->file('loanAtt')) {
                 $loanAttach = $request->file('loanAtt');
-                $upload_path1 = public_path().'/profile_attach/';
+                $upload_path1 = storage_path('app/upload').'/profile_attach/';
                 $name1 = Str::random(40).'profile_attach'.time().'.'.$loanAttach->getClientOriginalExtension();
                 $loanAttach->move($upload_path1, $name1);
                 $att1 = '/profile_attach/'.$name1;
-                $loanFileSize = number_format(File::size(public_path($att1)) / 1048576, 3).' MB';
+                $loanFileSize = number_format(File::size($upload_path1.$name1) / 1048576, 3).' MB';
                 $data['LoanAttah'] = $att1;
                 $data['LoanAttahFilSize'] = $loanFileSize;
             }
@@ -2203,9 +2208,9 @@ class ProfileController extends Controller
     public function deleteLoanInfo(Request $request)
     {
         $loanInfo = LoanInformation::find($request->deleteLoan);
-        $loanAtt = public_path().$loanInfo->LoanAttah;
+        $loanAtt = storage_path('app/upload').$loanInfo->LoanAttah;
 
-        File::delete($loanInfo->LoanAttah);
+        Storage::disk('upload')->delete($loanInfo->LoanAttah);
         $loanInfo->delete();
 
         return response()->json([
