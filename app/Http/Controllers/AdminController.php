@@ -167,6 +167,7 @@ use App\Models\ProfileAttatchment;
 use App\Models\ProfileConditionRemark;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class AdminController extends Controller
 {
@@ -3095,6 +3096,16 @@ class AdminController extends Controller
     public function applicationSend(Request $request)
     {
         // dd($request->all());
+        if($request->hasfile('addatt')){
+            $desc = $request->addDesc;
+            foreach($request->addatt as $index => $file){
+                $descValue =$desc[$index];
+                Validator::make(['addDesc' => $descValue],[
+                    'addDesc' => 'required'
+                ])->validate();
+            }
+        }
+
         $allFiles = $request->allFiles();
         $attach_array_key = ['addatt'];
         fileValidate($allFiles, $attach_array_key);

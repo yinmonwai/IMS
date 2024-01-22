@@ -694,6 +694,26 @@ class AmendmentController extends Controller
     public function storeParentComAmend(Request $request)
     {
         // dd($request);
+        // if share(ရှယ်ယာပြောင်းလဲမှုရှိပါသလား) value = 1, need 2 more validation
+        $rules = [
+            'CVAttach' => 'required',
+            'comReg' => 'required',
+            'bod' => 'required',
+            'companyExtract' => 'required'
+        ];
+
+        if($request->share == '1'){
+            $additional = [
+                'mycoExtract' => 'required',
+                'shareChanges' => 'required'
+            ];
+            $rules = collect([$rules,$additional])->collapse()->all();
+        }
+
+        Validator::make($request->all(),$rules)->validate();
+
+        fileValidate($request->allFiles(),['']);
+
         $profile = Profile::where('user_id', Auth::user()->id)
             ->first();
 

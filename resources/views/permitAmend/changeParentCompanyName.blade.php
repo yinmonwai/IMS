@@ -49,6 +49,15 @@
                 မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံကော်မရှင် သို့တင်ပြရမည်ဖြစ်ပါသည်။ </p></span>
             <span class="en"><p class="text-danger">*If faxing with the ministry, it must be submitted to the Myanmar Investment Commission through the relevant ministry.</p></span>
             <br>
+            <div class="row">
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        @foreach ($errors->all() as $value)
+                            <p>{{ $value }}</p>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
             <label style="font-size: 20px;"><b> <span class="en">Old Information</span> <span
                         class="mm">ယခင်အချက်အလက်</span></b> </label>
                         <br>
