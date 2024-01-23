@@ -1272,6 +1272,7 @@ Route::get('/file/{path}', function($path){
 Route::post('/approve_user', [AdminController::class, 'approve_user'])->name('approve_user');
 Route::post('/reject_user', [AdminController::class, 'reject_user'])->name('reject_user');
 Route::get('/user_status/{status}', [AdminController::class, 'user_status'])->name('user_status');
+Route::post('/userStatusSearch', [AdminController::class, 'userStatusSearch'])->name('userStatusSearch');
 
 // Route::get('/deleteProfileAtt/{id}', [ProfileController::class, 'deleteProfileAtt'])->name('deleteProfileAtt');
 env('DEV') && Route::prefix('dev')->group(fn () => require __DIR__.'/dev.php');
