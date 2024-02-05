@@ -2962,17 +2962,17 @@
                                             <td>{{ $result->ApproveLetterNo }}</td>
                                             <td>{{ formatDateMM($result->ApproveDate) }}</td>
                                             <td>{{ $result->StayExtensionTime }}</td>
-                                            <td><a href="{{ asset($result->MICPermitAttach) }}" target="_blank"
+                                            <td><a href="{{ route('file', $result->MICPermitAttach) }}" target="_blank"
                                                     class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset($result->LabourPhotoAttach) }}" target="_blank"
+                                            <td><a href="{{ route('file', $result->LabourPhotoAttach) }}" target="_blank"
                                                     class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset($result->PassportCopyAttach) }}" target="_blank"
+                                            <td><a href="{{ route('file', $result->PassportCopyAttach) }}" target="_blank"
                                                     class="btn btn-primary ">View</a></td>
-                                            <td><a href="{{ asset($result->PledgeAllegianceAttach) }}" target="_blank"
+                                            <td><a href="{{ route('file', $result->PledgeAllegianceAttach) }}" target="_blank"
                                                     class="btn btn-primary ">View</a></td>
                                             <td>
                                             @if ($result->LabourCardAttach)
-                                                <a href="{{ asset($result->LabourCardAttach) }}" target="_blank"
+                                                <a href="{{ route('file', $result->LabourCardAttach) }}" target="_blank"
                                                     class="btn btn-primary ">View</a>
                                             @else
                                                 -
@@ -2980,7 +2980,7 @@
                                             </td>
                                             <td>
                                                 @forelse ($result->media as $m)
-                                                    <a href="{{ $m->getFullUrl() }}" target="_blank"
+                                                    <a href="{{route('file', $m->getFullUrl()) }}" target="_blank"
                                                         class="btn btn-primary m-1"> {{ $m->name }} </a>
                                                 @empty
                                                     -
