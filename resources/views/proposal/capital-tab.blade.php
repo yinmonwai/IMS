@@ -697,7 +697,19 @@
                     </div>
                 </div>
                 <div class="revised_attach">
-                    <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
+                    <div class="container mt-3" hidden id="remove_alert_div">
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                          <strong id="del_msg"></strong>
+                          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+                          </button>
+                        </div>
+                    </div>
+                    <div id="invest_approved_att">
+                        <x-file class="col" :item="$files->pull('investment_plan_approved_attach')" />
+                    </div>
+                    @if ($revised != 0)
+                        <button class="btn btn-danger mt-2" id="investment_plan_del" type="button" value="{{auth()->user()->profile->id}}">Delete</button>
+                    @endif
                 </div>
         </div>
     </div>
@@ -829,5 +841,22 @@
                 $('.revised_attach').addClass('d-none');
             }
         }).trigger('change');
+
+        $('#investment_plan_del').on('click', function(){
+            let profile_id = $(this).val();
+            $.ajax({
+                method: 'DELETE',
+                url: 'invest_plan_del/' + profile_id,
+                success: function (res){
+                    $('#remove_alert_div').removeAttr('hidden');
+                    $('#del_msg').html(res.message);
+                    $('#investment_plan_del').attr('hidden', true);
+                    $('#invest_approved_att').find('a').attr('hidden', true);
+                },
+                error: function(error){
+                    console.log(error);
+                }
+            });
+        });
     </script>
 @endpush

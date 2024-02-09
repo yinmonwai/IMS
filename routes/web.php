@@ -11,6 +11,7 @@ use App\Http\Controllers\InspectionController;
 use App\Http\Controllers\LabourIncreaseOpeningController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Proposal;
+use App\Http\Controllers\Proposal\CapitalController;
 use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\RawController;
 use App\Http\Controllers\ReportingController;
@@ -87,6 +88,7 @@ Route::middleware(['auth', 'approve'])->prefix('profile')->name('proposal.')->gr
     Route::resource('raw', Proposal\RawController::class)->only(['index', 'store']);
     Route::resource('production', Proposal\ProductionController::class)->only(['index', 'store']);
     Route::resource('attachment', Proposal\AttachmentController::class)->only(['index', 'store']);
+    Route::delete('invest_plan_del/{id}', [Proposal\CapitalController::class, 'delete_attach'])->name('invest_plan_del');
 });
 
 Route::controller(ProfileController::class)->group(function () {

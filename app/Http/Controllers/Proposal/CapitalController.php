@@ -7,6 +7,7 @@ use App\Http\Controllers\Proposal\Traits\Submit;
 use App\Models\ProfileAttatchment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class CapitalController extends Controller
 {
@@ -88,5 +89,13 @@ class CapitalController extends Controller
             'intellectualMMK',      'intellectualUSD',
             'totalMMK',             'totalUSD',
         ]));
+    }
+
+    public function delete_attach($id){
+        $profile_attach = ProfileAttatchment::where('profile_id', $id)->where('profile_attach_description_id', 5)->first();
+        @Storage::disk('upload')->delete($profile_attach->FilePath);
+        $profile_attach->delete();
+
+        return response()->json(['message' => 'Attachment Deleted Successfully!']);
     }
 }
