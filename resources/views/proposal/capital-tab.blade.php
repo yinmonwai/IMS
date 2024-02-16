@@ -235,11 +235,11 @@
                             </th>
                             <th style="width: 25%">
                                 <span class="mm">မြန်မာကျပ်ငွေပမာဏ(ကျပ်သန်း) </span> <span class="en">Total
-                                    Amount in Myanmar Kyat</span>
+                                    Amount in Myanmar Kyat (In Millions)</span>
                             </th>
                             <th style="width: 25%">
                                 <span class="mm">အမေရိကန်ဒေါ်လာပမာဏ(ဒေါ်လာသန်း)</span> <span class="en">Total
-                                    USD Amount</span>
+                                    USD Amount (In Millions)</span>
                             </th>
                         </tr>
                     </thead>
