@@ -97,7 +97,7 @@
                         <th scope="col">Company Registration No</th>
                         <th scope="col">Permit No</th>
                         <th scope="col">Permit Type</th>
-                        <th scope="col">Name</th>
+                        <th scope="col">Investor Name</th>
                         <th scope="col">Phone No</th>
                         <th scope="col">Email</th>
                         <th scope="col">Attachments</th>
