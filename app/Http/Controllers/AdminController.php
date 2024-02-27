@@ -7820,7 +7820,7 @@ class AdminController extends Controller
             }
             $user->profile->delete();
         }
-        Mail::to($user['email'])->cc($user['secondary_email'])->send(new RejectMail($user));
+        Mail::to($user['email'])->cc($user['secondary_email'])->send(new RejectMail($user, $request->reject_comment));
         $user->delete();
         return redirect()->route('showApplication', 10)->with('reject', 'User Rejected Successfully!');
     }

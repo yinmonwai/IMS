@@ -808,7 +808,11 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            Are you sure you want to reject this user?
+                            <label>Are you sure you want to reject this user?</label>
+                            <div>
+                                <label class="form-label text-primary">Comment</label>
+                                <textarea name="reject_comment" id="reject_comment" class="form-control"></textarea>
+                            </div>
                         </div>
                         <input type="hidden" id="reject_user_id" name="user_id">
                         <div class="modal-footer">

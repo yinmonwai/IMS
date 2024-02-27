@@ -16,10 +16,11 @@ class RejectMail extends Mailable
      *
      * @return void
      */
-    public $data;
-    public function __construct($data)
+    public $data, $comment;
+    public function __construct($data, $comment)
     {
         $this->data = $data;
+        $this->comment = $comment;
     }
 
     /**
@@ -31,6 +32,7 @@ class RejectMail extends Mailable
     {
         $data = [
             'user' => $this->data,
+            'comment' => $this->comment,
         ];
         return $this->markdown('email.user_reject', $data);
     }
