@@ -27,6 +27,7 @@ class User extends Authenticatable
         'password',
         'secondary_email',
         'approve',
+        'approve_date',
     ];
 
     /**

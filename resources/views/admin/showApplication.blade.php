@@ -100,6 +100,8 @@
                         <th scope="col">Investor Name</th>
                         <th scope="col">Phone No</th>
                         <th scope="col">Email</th>
+                        <th scope="col">Apply Date</th>
+                        <th scope="col">Approve Date</th>
                         <th scope="col">Attachments</th>
                         @if ($status == 'registered')
                             <th scope="col">Action</th>
@@ -579,13 +581,15 @@
                         @foreach ($users as $user)
                             <tr>
                                 <th scope="row">{{ $i++ }}</th>
-                                <td>{{ $user->company_name }}</td>
+                                <td>'{{ $user->company_name }}'</td>
                                 <td>{{ $user->registration_no }}</td>
                                 <td>{{ $user->permit_no }}</td>
                                 <td>{{ $user->permit_type_relation->nameENG }}</td>
                                 <td>{{ $user->name }}</td>
                                 <td>{{ $user->phone }}</td>
                                 <td>{{ $user->email }}</td>
+                                <td>{{ \Carbon\Carbon::parse($user->created_at)->format('d/m/y') }}</td>
+                                <td>{{ $user->approve_date ? \Carbon\Carbon::parse($user->approve_date)->format('d/m/y') : '-' }}</td>
                                 <td>
                                     @if($user->profile)
                                         @foreach($user->profile->profile_attaches as $attachment)

@@ -7804,6 +7804,7 @@ class AdminController extends Controller
         $user = User::findOrFail($request->user_id);
         $user->update([
             'approve' => true,
+            'approve_date' => now(),
         ]);
         Mail::to($user['email'])->cc($user['secondary_email'])->send(new ApproveMail($user));
         return redirect()->route('showApplication', 10)->with('approve', 'User Approved Successfully!');
