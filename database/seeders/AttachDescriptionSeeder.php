@@ -194,6 +194,11 @@ class AttachDescriptionSeeder extends Seeder
                 'nameMM' => 'ကုမ္ပဏီမှတ်ပုံတင်လက်မှတ်',
                 'group' => '0',
                 'tag_name' => 'company_registration_attach',
+            ], [
+                'name' => 'Amendment of Service (if applicable)',
+                'nameMM' => 'ပြင်ဆင်ဝန်ဆောင်မှုအမျိုးအစား (ရှိပါက)',
+                'group' => '0',
+                'tag_name' => 'amend_service_list_attach',
             ],
         ];
 

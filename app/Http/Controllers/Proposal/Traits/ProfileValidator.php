@@ -67,6 +67,7 @@ trait ProfileValidator
                 // 'amend_raw_list_attach',
                 'updated_raw_list_attach',
                 'amend_production_list_attach',
+                'amend_service_list_attach',
 
             ])->mapWithKeys(fn ($v) => [$v => Rule::requiredIf($profile->{Str::remove('_attach', $v)} && $attach_required($v))]))->toArray()
         )->after(fn (Validator $v) => $v->errors()

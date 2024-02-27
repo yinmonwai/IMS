@@ -16,6 +16,7 @@ class ProductionController extends Controller
             'production_list_attach',
             'service_list_attach',
             'amend_production_list_attach',
+            'amend_service_list_attach',
         ];
     }
 

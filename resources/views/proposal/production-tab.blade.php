@@ -1058,6 +1058,11 @@
                 <span class="mm">ထုတ်ကုန်စာရင်းအားပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
             </x-yes-no-file>
 
+            <x-yes-no-file class="mt-3" name="amend_service_list">
+                <span class="en">Have you ever amended Service?</span>
+                <span class="mm">ဝန်ဆောင်မှုအမျိုးအစား ပြင်ဆင်ခဲ့ခြင်းရှိပါသလား</span>
+            </x-yes-no-file>
+
             <div class="row mt-2">
                 <x-file class="col" :item="$files->pull('production_list_attach')" />
             </div>
