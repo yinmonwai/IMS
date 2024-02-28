@@ -146,3 +146,8 @@ if (! function_exists('fileValidate')) {
     }
 }
 
+if (! function_exists('dmy')) {
+    function dmy($date){
+        return Carbon::parse($date)->format('d/m/y');
+    }
+}

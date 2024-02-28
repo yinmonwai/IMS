@@ -588,8 +588,8 @@
                                 <td>{{ $user->name }}</td>
                                 <td>{{ $user->phone }}</td>
                                 <td>{{ $user->email }}</td>
-                                <td>{{ \Carbon\Carbon::parse($user->created_at)->format('d/m/y') }}</td>
-                                <td>{{ $user->approve_date ? \Carbon\Carbon::parse($user->approve_date)->format('d/m/y') : '-' }}</td>
+                                <td>{{ dmy($user->created_at) }}</td>
+                                <td>{{ $user->approve_date ? dmy($user->approve_date) : '-' }}</td>
                                 <td>
                                     @if($user->profile)
                                         @foreach($user->profile->profile_attaches as $attachment)
@@ -620,7 +620,7 @@
                                 <th scope="row">{{ $i++ }}</th>
                                 <td>{{ $app_head->ReferenceID }}</td>
                                 <td>{{ $app_head->CompanyName }}</td>
-                                <td>{{ \Carbon\Carbon::parse($app_head->FirstApplyDate)->format('d-m-Y') }}</td>
+                                <td>{{ dmy($app_head->FirstApplyDate) }}</td>
                                 @if ($id != 0)
                                     <td>{{ $app_head->caseAssignOfficer }} - {{ $app_head->caseofficer }}</td>
                                 @endif
