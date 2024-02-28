@@ -29,7 +29,7 @@
 
         <div id="NoteSheet" class="tabcontent">
             <div class="container">
-                <div class="row">
+                {{-- <div class="row">
                     <div class="col-md-3 col-sm-2">
                         <img src="{{ asset('images/MIC-Logo.png') }}" height="170">
                     </div>
@@ -62,9 +62,9 @@
                 <input type="text" hidden id="final_M"
                     value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('m') }}" />
                 <input type="text" hidden id="final_D"
-                    value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('d') }}" />
+                    value="{{ \Carbon\Carbon::parse($application_head->FinalApplyDate)->format('d') }}" /> --}}
 
-                <div class="row mt-2">
+                {{-- <div class="row mt-2">
                     <div class="col-md-6">
                         <p>တယ်လီဖုန်း&nbsp;-{{ $micInfo->phone }}</p>
                     </div>
@@ -79,7 +79,7 @@
                     <div class="col-md-6" style="text-align: right;">
                         <p style="margin-right:50px;">ရက်စွဲ၊ <span id="ApproveDate"></span></p>
                     </div>
-                </div>
+                </div> --}}
                 <br>
                 <p>သို့</p>
                 <p style="margin-left:70px;">မန်နေဂျင်းဒါရိုက်တာ</p>
@@ -100,7 +100,7 @@
                     </div>
                 </div>
 
-                <div class="row">
+                {{-- <div class="row">
                     <div class="col-md-2">
                     </div>
                     <div class="col-md-12">
@@ -109,7 +109,7 @@
                         <p style="display:inline-block;margin-left:50px;">ကုမ္ပဏီ၏ <span class="finalApplyDate"></span>
                             ရက်စွဲပါစာ {{ $application_head->ReferenceID }}</p>
                     </div>
-                </div>
+                </div> --}}
 
                 <p style="display: inline-block;">၁။</p>
                 <p style="display: inline-block;margin-left:20px;"><span class="ms-4">ကုမ္ပဏီ၏ အချက်အလက်များမှာ
@@ -195,7 +195,7 @@
                     </tbody>
                 </table>
 
-                <div class="my-5 text-center" style="line-height:40px;">
+                {{-- <div class="my-5 text-center" style="line-height:40px;">
                     <div class="row mt-3">
                         <div class="col">
 
@@ -233,9 +233,9 @@
 
                     </div>
                 </div>
-            </div>
-            <a href="{{ route('labourIncrease.print', $application_head->id) }}" class="btn btn-primary my-5"
-                style="margin-left:60px;" target="blank">Print</a>
+            </div> --}}
+            {{-- <a href="{{ route('labourIncrease.print', $application_head->id) }}" class="btn btn-primary my-5"
+                style="margin-left:60px;" target="blank">Print</a> --}}
             <a href="{{ url()->previous() }}" class="ms-3 btn btn-outline-danger">Cancel</a>
         </div>
     </div>

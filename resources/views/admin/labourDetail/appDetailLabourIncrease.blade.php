@@ -391,7 +391,7 @@
                 </div>
 
                 {{-- form Id (outbox, inprocess, turndown, reject) not allow to show  --}}
-                <form action="{{ route('applicationSend') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('applicationSend') }}" method="POST" enctype="multipart/form-data" >
                     @csrf
                     <div class="w-full">
                         <h6 class="mb-3" style="font-weight: bold;">စိစစ်တင်ပြချက် ထပ်တိုး</h6>
@@ -620,7 +620,7 @@
                         @endif
                         <div id="dynamic-attach-area" class="mt-3 px-2">
                             <div class="d-flex">
-                                <input type="file" class="form-control" accept="application/pdf" name="addatt[]" required/>
+                                <input type="file" class="form-control" accept="application/pdf" name="addatt[]"/>
                                 <input type="text" class="form-control ms-3" placeholder="description"
                                     name="addDesc[]">
                                 {{-- <button class="ms-2 btn btn-sm btn-danger" style="">Delete</button> --}}
@@ -638,7 +638,7 @@
                         @if (($application_head->status_id == 1 || $application_head->status_id == 5) &&
                             Auth::user()->rank->IsCaseAssignmentOfficer == 1)
                             <button type="submit" class="btn btn-primary"
-                                style="font-weight: lighter; font-size: 16px; width: 120px;;" name="assign"
+                                style="font-weight: lighter; font-size: 16px; width: 120px;" name="assign"
                                 value="assign">Assign ချမည်</button>
                         @endif
 

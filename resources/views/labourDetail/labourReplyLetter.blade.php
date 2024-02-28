@@ -28,7 +28,7 @@
     <div class="container" style="margin-top: 100px;">
 
         <div id="NoteSheet" class="tabcontent mb-5">
-            <div class="container">
+            {{-- <div class="container">
                 <div class="row">
                     <div class="col-md-3 col-sm-2">
                         <img src="{{ asset('images/MIC-Logo.png') }}" height="170">
@@ -91,7 +91,7 @@
                     <div class="col-md-6" style="text-align: right;">
                         <p>ရက်စွဲ၊ <span id="ApproveDate"></span></p>
                     </div>
-                </div>
+                </div> --}}
 
                 <br>
                 <p>သို့</p>
@@ -238,7 +238,7 @@
                     </tbody>
                 </table>
 
-                <div class="my-5 text-center" style="line-height:40px;">
+                {{-- <div class="my-5 text-center" style="line-height:40px;">
                     <div class="row mt-3">
                         <div class="col">
 
@@ -279,10 +279,10 @@
                         </div>
 
                     </div>
-                </div>
+                </div> --}}
             </div>
-            <a href="{{ route('labour.print', $application_head->id) }}" class="btn btn-primary my-5"
-                style="margin-left:60px;" target="blank">Print</a>
+            {{-- <a href="{{ route('labour.print', $application_head->id) }}" class="btn btn-primary my-5"
+                style="margin-left:60px;" target="blank">Print</a> --}}
             <a href="{{ route('home') }}" class="ms-3 btn btn-outline-danger">Cancel</a>
         </div>
     </div>

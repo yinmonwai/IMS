@@ -400,7 +400,6 @@ class AdminController extends Controller
             $app_head_assign2 = $heads2->orderBy('created_at', 'desc')->get();
             // dd($app_head_assign1);
             $app_head_assign = [...$app_head_assign1,...$app_head_assign2];
-
             return compact('app_head_assign');
 
         }else{
@@ -416,7 +415,6 @@ class AdminController extends Controller
             }
 
             $app_head_assign = $heads->orderBy('created_at', 'desc')->get();
-            // dd($app_head_assign);
             return compact('app_head_assign');
         }
     }
@@ -696,8 +694,8 @@ class AdminController extends Controller
 
             // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
-                $heads1->whereIn('application_heads.section_id', $section->pluck('id')->all());
-                $heads2->whereIn('application_heads.section_id', $section->pluck('id')->all());
+                $heads1->whereIn('application_heads.section_id', $section->pluck('id'));
+                $heads2->whereIn('application_heads.section_id', $section->pluck('id'));
             }
             $app_head_assign1 = $heads1->orderBy('created_at', 'desc')->get();
             $app_head_assign2 = $heads2->orderBy('created_at', 'desc')->get();
@@ -3137,7 +3135,6 @@ class AdminController extends Controller
 
             return redirect()->back()->with('success', 'Your data has already saved.');
         }
-
         // Apply state(1), btnassign
         if ($request->assign) {
             $toAdminID = $request->ToAdminID;
