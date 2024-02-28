@@ -1489,11 +1489,22 @@ class AdminController extends Controller
 
     public function profiles(Request $request)
     {
-        $startDate = $request->startDate ? $request->startDate : null;
-        $endDate = $request->endDate ? $request->endDate : null;
-        $fil_status = $request->fil_status ? $request->fil_status : null;
-        $com_name = $request->com_name ? $request->com_name : null;
-        $assignfil = $request->a_f ? $request->a_f : null;
+        if (session('profiles')) {
+            $startDate = $request->startDate ?? null;
+            $endDate = $request->endDate ?? null;
+            $fil_status = $request->fil_status ?? null;
+            $com_name = $request->com_name ?? null;
+            $assignfil = $request->a_f ?? null;
+            $ass_admin = $request->assigned_admin ?? null;
+        } else {
+            $startDate = null;
+            $endDate = null;
+            $fil_status = null;
+            $com_name = null;
+            $assignfil = null;
+            $ass_admin = null;
+        }
+
         $director = admin()->can('approve');
         $applied = Profile::where('status', 1)->where('assign_id', null)->where('assignby_id', null)->whereDoesntHave('profile_remark')
         // ->where('formOfInvestment', admin()->permitType_id)
@@ -1655,6 +1666,7 @@ class AdminController extends Controller
                 'cur_status' => $status,
             ]);
         }
+        $admins = Admin::whereNotIn('rank_id', [1, 6, 7, 8])->whereIn('permitType_id', [1, 2])->withCount('profiles')->get();
         return view('admin.profileList', [
             'profiles' => $profiles,
             'status' => $status,
@@ -1664,6 +1676,8 @@ class AdminController extends Controller
             'status_counts' => $status_counts,
             'startDate' => $startDate,
             'endDate' => $endDate,
+            'admins' => $admins,
+            'ass_admin' => $ass_admin
         ]);
     }
 
@@ -1699,6 +1713,7 @@ class AdminController extends Controller
         $endDate = $request->endDate;
         $status = $request->profile_status;
         $tab_status = $request->status;
+        $assigned_admin = $request->assigned_admin;
         $profiles = Profile::query()
             ->when($status == 'all', fn ($query) => $query
             // ->where('formOfInvestment', admin()->permitType_id)
@@ -1739,14 +1754,17 @@ class AdminController extends Controller
             ->when($endDate, fn ($query, $endDate) => $query
             // ->where('formOfInvestment', admin()->permitType_id)
             ->where('apply_date', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
+            ->where('assign_id', $assigned_admin)
             ->orderBy('apply_date','desc')
             ->get();
+
         return redirect()->route('profiles.index', [
             'fil_status' => $status,
             'status' => $tab_status,
             'startDate' => $startDate,
             'endDate' => $endDate,
             'com_name' => $company,
+            'assigned_admin' => $assigned_admin,
         ])->with([
             'profiles' => $profiles,
         ]);

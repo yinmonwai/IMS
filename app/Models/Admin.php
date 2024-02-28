@@ -29,4 +29,9 @@ class Admin extends Authenticatable
     {
         return $this->belongsToMany(Section::class, 'admin_sections', 'admin_id', 'section_id');
     }
+
+    public function profiles()
+    {
+        return $this->hasMany(Profile::class, 'assign_id', 'id');
+    }
 }

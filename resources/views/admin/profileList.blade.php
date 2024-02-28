@@ -79,6 +79,17 @@
                         </select>
                     </div>
                     <div class="mx-3">
+                        <label for="">Assigned Admins</label>
+                        <select name="assigned_admin" id="assigned_admin" class="form-select">
+                            <option value="" selected>Choose Admin</option>
+                            @foreach ($admins as $admin)
+                                <option value="{{ $admin->id }}" @if($admin->id == $ass_admin) selected @endif>
+                                    {{ $admin->UserName }} ({{ $admin->profiles_count }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mx-3">
                         <label for="">Company Name</label>
                         <input type="text" class="form-control mr-2" id="c_name" name="c_name" value="{{$com_name}}"/>
                     </div>

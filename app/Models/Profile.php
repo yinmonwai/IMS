@@ -223,10 +223,10 @@ class Profile extends Model
     }
 
     public function assign_admin(){
-        return $this->hasOne(Admin::class, 'id', 'assign_id');
+        return $this->belongsTo(Admin::class, 'assign_id', 'id');
     }
 
     public function assignby_admin(){
-        return $this->hasOne(Admin::class, 'id', 'assignby_id');
+        return $this->belongsTo(Admin::class, 'assignby_id', 'id');
     }
 }
