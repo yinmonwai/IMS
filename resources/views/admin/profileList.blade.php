@@ -134,7 +134,7 @@
                         {{-- <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th> --}}
                     @endif
-                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit')
+                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit' || $status === 'submitted')
                         <th scope="col">Assigned By</th>
                         <th scope="col">Assigned To</th>
                     @endif
@@ -194,7 +194,7 @@
                                 <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
                             </th> --}}
                         @endif
-                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit')
+                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit' || $status === 'submitted')
                             <th>{{ $profile->assignby_admin?->UserName }}</th>
                             <th>{{ $profile->assign_admin?->UserName }}</th>
                         @endif

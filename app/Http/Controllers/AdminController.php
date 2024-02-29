@@ -1717,7 +1717,7 @@ class AdminController extends Controller
         $profiles = Profile::query()
             ->when($status == 'all', fn ($query) => $query
             // ->where('formOfInvestment', admin()->permitType_id)
-            ->where(fn($q) => $q->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5])))
+            ->where(fn($q) => $q->whereIn('status', [0, 3])->whereNotNull('remark')->orWhereIn('status', [1, 2, 6, 4, 5, 7])))
             ->when($status == 'applied', fn ($query) => $query
             // ->where('formOfInvestment', admin()->permitType_id)
             ->where('status', 1)->whereDoesntHave('profile_remark'))
@@ -1754,7 +1754,9 @@ class AdminController extends Controller
             ->when($endDate, fn ($query, $endDate) => $query
             // ->where('formOfInvestment', admin()->permitType_id)
             ->where('apply_date', '<=', date('Y-m-d 23:59:59', strtotime($endDate))))
-            ->where('assign_id', $assigned_admin)
+            ->when($assigned_admin, fn ($query, $assigned_admin) => $query
+            // ->where('formOfInvestment', admin()->permitType_id)
+            ->where('assign_id', $assigned_admin))
             ->orderBy('apply_date','desc')
             ->get();
 
