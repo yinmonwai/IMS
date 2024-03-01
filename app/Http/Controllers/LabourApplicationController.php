@@ -39,6 +39,29 @@ class LabourApplicationController extends Controller
     public function applyLabour()
     {
         $user_id = Auth::user()->id;
+        $profile = Profile::where('user_id', $user_id)->first();
+
+        $positions = Position::profile()
+        ->has('employee_local')
+        ->has('employee_inc_local')
+        ->with([
+            'employee_local',
+            'employee_inc_local',
+        ])->orderBy('id')->get();
+
+        $_positions = Position::get();
+
+        $map = function ($k) {
+            $sum = fn ($o, $k, $c) => $o->$k()->sum($c);
+            $proposal = $sum(profile()->proposal_employees(), $k, 'quantity');
+            $permitted = $sum(profile()->proposal_employees(), $k, 'PermittedList');
+            $increased = $sum(profile()->proposal_labour_inc(), $k, 'quantity');
+            $total = $proposal + $increased;
+            $balance = $total - $permitted;
+            return compact('proposal', 'permitted', 'increased');
+        };
+
+        $local = $map('local');
 
         $details = ApplicationDetailLabourDraft::where('user_id', $user_id)->get();
         $foreign = LabourIncreaseOpening::where('user_id', Auth::user()->id)
@@ -92,7 +115,109 @@ class LabourApplicationController extends Controller
 
         $application_type = 1;
 
-        return view('labour.applyLabours', compact('details', 'application_type', 'totalProposal', 'totalNow'));
+        return view('labour.applyLabours', compact('profile', 'local', '_positions', 'positions', 'details', 'application_type', 'totalProposal', 'totalNow'));
+    }
+
+    public function form_emp_create(Request $request){
+
+        $request->validate([
+            'position' => [
+                'required',
+                'exists:positions,id',
+                function ($attribute, $value, $fail) {
+                    profile()->proposal_employees()->whereIn('position_id', collect($value)->reject(request('id')))->exists()
+                    && $fail('Position already exist');
+                },
+            ],
+            'mm_pro_qty' => 'required|integer',
+            'mm_inc_qty' => 'required|integer',
+            'mm_per_list' => 'required|integer',
+        ]);
+        $positionId = $request->position;
+        $userId = auth()->user()->id;
+
+        profile()->proposal_employees()->createMany([
+            [
+                'position_id' => $positionId,
+                'labourType_id' => 2,
+                'user_id' => $userId,
+                'quantity' => $request->mm_pro_qty,
+                'PermittedList' => $request->mm_per_list,
+            ],
+            [
+                'position_id' => $positionId,
+                'labourType_id' => 1,
+                'user_id' => $userId,
+                'quantity' => 0,
+                'PermittedList' => 0,
+            ],
+        ]);
+
+        profile()->proposal_labour_inc()->createMany([
+            [
+                'position_id' => $positionId,
+                'labourType_id' => 2,
+                'user_id' => $userId,
+                'quantity' => $request->mm_inc_qty,
+                'finish' => 'yes',
+            ],
+            [
+                'position_id' => $positionId,
+                'labourType_id' => 1,
+                'user_id' => $userId,
+                'quantity' => 0,
+                'finish' => 'yes',
+            ],
+        ]);
+        Alert::success('Created Successfully');
+        return redirect()->route('applyLabour');
+    }
+
+    public function form_emp_del($id){
+        $proposalEmp = ProposalEmployee::where('user_id', Auth::user()->id)
+            ->where('position_id', $id)->delete();
+
+        $foreignInc = LabourIncreaseOpening::where('user_id', Auth::user()->id)
+            ->where('position_id', $id)->delete();
+
+        Alert::success('Deleted Successfully');
+        return redirect()->route('applyLabour');
+    }
+
+    public function form_emp_edit($id, Request $request){
+        $request->validate([
+            'position' => [
+                'required',
+                'exists:positions,id',
+                function ($attribute, $value, $fail) {
+                    profile()->proposal_employees()->whereIn('position_id', collect($value)->reject(request('id')))->exists()
+                    && $fail('Position already exist');
+                },
+            ],
+            'mm_pro_qty' => 'required|integer',
+            'mm_inc_qty' => 'required|integer',
+            'mm_per_list' => 'required|integer',
+        ]);
+
+        $positionId = $request->position;
+        $userId = auth()->user()->id;
+
+        ProposalEmployee::where('user_id', Auth::user()->id)->where('position_id', $id)->where('labourType_id', 2)->update([
+            'position_id' => $positionId,
+            'user_id' => $userId,
+            'quantity' => $request->mm_pro_qty,
+            'PermittedList' => $request->mm_per_list,
+        ]);
+
+        LabourIncreaseOpening::where('user_id', Auth::user()->id)->where('position_id', $id)->where('labourType_id', 2)->update([
+            'position_id' => $positionId,
+            'user_id' => $userId,
+            'quantity' => $request->mm_inc_qty,
+            'finish' => 'yes',
+        ]);
+
+        Alert::success('Updated Successfully');
+        return redirect()->route('applyLabour');
     }
 
     public function applyNewLabours()

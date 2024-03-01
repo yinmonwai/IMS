@@ -73,6 +73,9 @@ Route::post('/imsPaymentResponse', [App\Http\Controllers\PaymentController::clas
 
 Route::get('/applyMachineTaxException', [App\Http\Controllers\MachineController::class, 'applyMachineTaxException'])->name('applyMachineTaxException');
 Route::get('/applyLabour', [App\Http\Controllers\LabourApplicationController::class, 'applyLabour'])->name('applyLabour');
+Route::post('/form_emp_create', [App\Http\Controllers\LabourApplicationController::class, 'form_emp_create'])->name('form_emp_create');
+Route::delete('/form_emp_del/{id}', [App\Http\Controllers\LabourApplicationController::class, 'form_emp_del'])->name('form_emp_del');
+Route::patch('/form_emp_edit/{id}', [App\Http\Controllers\LabourApplicationController::class, 'form_emp_edit'])->name('form_emp_edit');
 
 Route::post('/getKeyGenerate', [App\Http\Controllers\PaymentController::class, 'getKeyGenerate'])->name('getKeyGenerate');
 Route::post('/apiFormShow', [App\Http\Controllers\PaymentController::class, 'apiFormShow'])->name('apiFormShow');

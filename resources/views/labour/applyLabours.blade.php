@@ -76,6 +76,21 @@
                     No
                 </label>
             </div>
+            <div class="mt-2 mb-4">
+                <p class="mb-1 fw-bold text-secondary">
+                    <span class="en">လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ ပြောင်းလဲထားခြင်းရှိ/မရှိ။</span>
+                    <span class="mm">လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ ပြောင်းလဲထားခြင်းရှိ/မရှိ။</span>
+                </p>
+
+                <input type="radio" id="empYes" name="emp" value="1">
+                <label for="empYes" style="margin-right: 20px;">
+                    Yes
+                </label>
+                <input checked type="radio" id="empNo" name="emp" value="0">
+                <label for="empNo">
+                    No
+                </label>
+            </div>
         </div>
 
 
@@ -155,11 +170,22 @@
                         </td>
                     </tr>
                 @endforeach
-
-
             </tbody>
         </table>
-        <div class="container">
+        <div id="emp_div">
+            <h5 class="mb-4 mt-5 text-primary">ကုမ္ပဏီတွင် လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ</h5>
+            <div class="col-md-12">
+                <button type="button"
+                    class="btn btn-sm btn-success" data-bs-toggle="modal"
+                    data-bs-target="#emp_create_modal">
+                    <i class="fa fa-plus-circle"></i>
+                    <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
+                </button>
+            </div>
+            @include('proposal.applylabour_create_modal')
+            @include('proposal.labour-table')
+        </div>
+        <div class="container mt-4">
             <a href="{{ route('applyForms') }}" class="btn btn-outline-danger">Cancel</a>
         </div>
         <br>
@@ -317,6 +343,17 @@
             $('input[name="final"]').click(function() {
                 hideApplyBo16.toggleClass('d-none', this.id === 'finalYes');
             });
+
+            $('input[name="emp"]').click(function() {
+                if ($("#empYes").is(":checked")) {
+                    $('#emp_div').removeClass('d-none');
+                    $(".hideApplyBo16").html(`<a href="" id="applyFormButton" class="btn btn-green {{ $details->count() == 0 ? 'd-none' : '' }}" data-bs-toggle="modal"
+                    data-bs-target="#applyForm">Apply</a>`);
+                } else {
+                    $(".hideApplyBo16").html("");
+                    $('#emp_div').addClass('d-none');
+                }
+            }).click();
 
         });
     </script>
