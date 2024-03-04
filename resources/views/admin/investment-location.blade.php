@@ -43,7 +43,7 @@
                 </tbody>
             </table> --}}
         <div class="row p-3 mb-4" id="permitLandDiv">
-            <label>Permit တွင်ဖြည့်စွက်မည့် မြေနေရာ အသေးစိတ်(မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)</label>
+            <label>ရင်းနှီးမြှုပ်နှံမှုပြုလုပ်သည့် အရပ်ဒေသ(မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)</label>
             <textarea name="permitLand" class="form-control mt-1" disabled>{{ $profile->permit_land?->LandName }}</textarea>
         </div>
         <label class="mb-2">အသေးစိတ်ကြည့်ရှုရန်</label>

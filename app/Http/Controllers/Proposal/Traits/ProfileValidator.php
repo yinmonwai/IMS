@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Proposal\Traits;
 
 use App\Models\ProposalCapital;
+use App\Models\SpecificProduct;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -15,6 +16,8 @@ trait ProfileValidator
         $profile = profile();
         /** @var ProposalCapital */
         $capital = $profile->capital;
+        /** @var SpecificProduct */
+        $product = SpecificProduct::where('user_id', auth()->user()->id);
 
         $proposalEmp = $profile->proposal_employees()->foreign()->sum('PermittedList');
         $appointedLabour = $profile->appointed_labour_openings()->count();
@@ -104,6 +107,10 @@ trait ProfileValidator
                 $profile->machines()->where('IsTaxExempted', 1)->sum('ImportAmount') > $profile->machines()->where('IsTaxExempted', 1)->sum('TotalPrice'),
                 'imported_exempt_machine_total',
                 'Total Imported Exempt Machines Amount must be less than or equal to Total Exempt Machines Amount'
+            )->addIf(
+                $product->count() == 0,
+                'product_count',
+                'You need to fill proposal products or services information',
             )
         );
     }
