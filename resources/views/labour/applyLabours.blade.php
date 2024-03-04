@@ -76,7 +76,7 @@
                     No
                 </label>
             </div>
-            <div class="mt-2 mb-4">
+            {{-- <div class="mt-2 mb-4">
                 <p class="mb-1 fw-bold text-secondary">
                     <span class="en">လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ ပြောင်းလဲထားခြင်းရှိ/မရှိ။</span>
                     <span class="mm">လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ ပြောင်းလဲထားခြင်းရှိ/မရှိ။</span>
@@ -90,7 +90,7 @@
                 <label for="empNo">
                     No
                 </label>
-            </div>
+            </div> --}}
         </div>
 
 
@@ -174,15 +174,15 @@
         </table>
         <div id="emp_div">
             <h5 class="mb-4 mt-5 text-primary">ကုမ္ပဏီတွင် လက်ရှိခန့်ထားပြီး ပြည်တွင်းဝန်ထမ်းဦးရေ</h5>
-            <div class="col-md-12">
+            {{-- <div class="col-md-12">
                 <button type="button"
                     class="btn btn-sm btn-success" data-bs-toggle="modal"
                     data-bs-target="#emp_create_modal">
                     <i class="fa fa-plus-circle"></i>
                     <span class="mm">အသစ်ထည့်ပါ</span><span class="en">Add</span>
                 </button>
-            </div>
-            @include('proposal.applylabour_create_modal')
+            </div> --}}
+            {{-- @include('proposal.applylabour_create_modal') --}}
             @include('proposal.labour-table')
         </div>
         <div class="container mt-4">

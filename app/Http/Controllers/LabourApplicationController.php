@@ -186,16 +186,16 @@ class LabourApplicationController extends Controller
 
     public function form_emp_edit($id, Request $request){
         $request->validate([
-            'position' => [
-                'required',
-                'exists:positions,id',
-                function ($attribute, $value, $fail) {
-                    profile()->proposal_employees()->whereIn('position_id', collect($value)->reject(request('id')))->exists()
-                    && $fail('Position already exist');
-                },
-            ],
-            'mm_pro_qty' => 'required|integer',
-            'mm_inc_qty' => 'required|integer',
+            // 'position' => [
+            //     'required',
+            //     'exists:positions,id',
+            //     function ($attribute, $value, $fail) {
+            //         profile()->proposal_employees()->whereIn('position_id', collect($value)->reject(request('id')))->exists()
+            //         && $fail('Position already exist');
+            //     },
+            // ],
+            // 'mm_pro_qty' => 'required|integer',
+            // 'mm_inc_qty' => 'required|integer',
             'mm_per_list' => 'required|integer',
         ]);
 
@@ -203,17 +203,17 @@ class LabourApplicationController extends Controller
         $userId = auth()->user()->id;
 
         ProposalEmployee::where('user_id', Auth::user()->id)->where('position_id', $id)->where('labourType_id', 2)->update([
-            'position_id' => $positionId,
+            // 'position_id' => $positionId,
             'user_id' => $userId,
-            'quantity' => $request->mm_pro_qty,
+            // 'quantity' => $request->mm_pro_qty,
             'PermittedList' => $request->mm_per_list,
         ]);
 
         LabourIncreaseOpening::where('user_id', Auth::user()->id)->where('position_id', $id)->where('labourType_id', 2)->update([
-            'position_id' => $positionId,
+            // 'position_id' => $positionId,
             'user_id' => $userId,
-            'quantity' => $request->mm_inc_qty,
-            'finish' => 'yes',
+            // 'quantity' => $request->mm_inc_qty,
+            // 'finish' => 'yes',
         ]);
 
         Alert::success('Updated Successfully');

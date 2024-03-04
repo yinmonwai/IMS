@@ -89,9 +89,9 @@
                     <tr>
                         <td>
                             <span class="d-flex flex-col justify-content-center">
-                                <button class="btn btn-danger delete_emp btn-sm m-1" type="submit" data-bs-toggle="modal" data-bs-target="#emp_del_modal"><i class="far fa-trash-alt"></i></button>
+                                {{-- <button class="btn btn-danger delete_emp btn-sm m-1" type="submit" data-bs-toggle="modal" data-bs-target="#emp_del_modal"><i class="far fa-trash-alt"></i></button> --}}
                                 <!-- Modal -->
-                                <div class="modal fade" id="emp_del_modal" tabindex="-1" role="dialog" aria-labelledby="deleteModalCenterTitle" aria-hidden="true">
+                                {{-- <div class="modal fade" id="emp_del_modal" tabindex="-1" role="dialog" aria-labelledby="deleteModalCenterTitle" aria-hidden="true">
                                     <div class="modal-dialog modal-dialog-centered" role="document">
                                         <div class="modal-content">
                                             <div class="modal-header">
@@ -112,7 +112,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                                </div> --}}
                                 <button class="btn btn-warning btn-sm m-1" type="button" data-bs-target="#emp_edit_modal" data-bs-toggle="modal" data-btn="edit"><i class="far fa-edit"></i></button>
                                 @include('proposal.applylabour_edit_modal')
                             </span>

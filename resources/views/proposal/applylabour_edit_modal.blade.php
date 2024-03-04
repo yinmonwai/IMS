@@ -15,7 +15,7 @@
                                 <span class="en">Employee Type</span>
                                 <span class="mm required">ဝန်ထမ်းအမျိုးအစား (အနီးစပ်ဆုံးရာထူးကို ရွေးချယ်ပါ) </span>
                             </label>
-                            <select class="form-select position" name="position">
+                            <select class="form-select position" name="position" disabled>
                                 <option value="">---select---</option>
                                 @foreach ($_positions as $result)
                                     <option value="{{ $result->id }}" @if ($position->id == $result->id) selected @endif>{{ $result->PositionName }}</option>
@@ -33,11 +33,11 @@
                     <div class="row g-3 mt-3">
                         <div class="col-md-4">
                             <label class="modallabel"><span class="mm">အဆိုပြုချက်ပါအရေအတွက် </span><span class="en">Quantity</span></label>
-                            <input class="form-control" type="number" name="mm_pro_qty" value="{{$position->employee_local ? $position->employee_local->quantity : 0 }}">
+                            <input class="form-control" type="number" disabled name="mm_pro_qty" value="{{$position->employee_local ? $position->employee_local->quantity : 0 }}">
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel"><span class="mm">တိုးမြှင့်အရေအတွက်</span><span class="en">Increase List</span></label>
-                            <input type="number" class="form-control" name="mm_inc_qty" value="{{ $position->employee_inc_local ? $position->employee_inc_local->quantity : 0 }}">
+                            <input type="number" disabled class="form-control" name="mm_inc_qty" value="{{ $position->employee_inc_local ? $position->employee_inc_local->quantity : 0 }}">
                         </div>
                         <div class="col-md-4">
                             <label class="modallabel"><span class="mm">ခန့်ထားပြီး</span><span class="en">Permitted List</span></label>
