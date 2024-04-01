@@ -2015,6 +2015,9 @@
                                 <x-file class="col" :item="$files->pull('commission_approve_attach')" />
                             </div>
                         </div>
+                        <div class="row mt-2">
+                            <x-file class="col" :item="$files->pull('investor_passport_copy')" />
+                        </div>
                     </div>
                 </div>
 

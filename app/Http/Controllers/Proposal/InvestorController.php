@@ -14,6 +14,7 @@ class InvestorController extends Controller
     {
         $this->desc_tag_names = [
             'commission_approve_attach',
+            'investor_passport_copy'
         ];
     }
 

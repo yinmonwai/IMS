@@ -199,6 +199,11 @@ class AttachDescriptionSeeder extends Seeder
                 'nameMM' => 'ပြင်ဆင်ဝန်ဆောင်မှုအမျိုးအစား (ရှိပါက)',
                 'group' => '0',
                 'tag_name' => 'amend_service_list_attach',
+            ], [
+                'name' => 'Investor Passport Copy',
+                'nameMM' => 'ရင်းနှီးမြှုပ်နှံသူ၏နိုင်ငံကူးလက်မှတ်မိတ္တူ',
+                'group' => '0',
+                'tag_name' => 'investor_passport_copy',
             ],
         ];
 
