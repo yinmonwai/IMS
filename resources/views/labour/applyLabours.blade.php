@@ -79,7 +79,7 @@
             <div class="mb-4">
                 <p class="mb-1 fw-bold text-secondary">
                     <span class="en">Permit Expire Date</span>
-                    <span class="mm">ပါမစ်သက်တမ်း ကုန်ဆုံးမည့်နေ့</span>
+                    <span class="mm">ရင်းနှီးမြှုပ်နှံမှုခွင့်ပြုသည့်သက်တမ်း ကုန်ဆုံးမည့်နေ့</span>
                 </p>
                 <input type="date" id="permit_expire_date" class="form-control" style="width: 12%"/>
                 <p style="color: red;" class="mt-1 mb-2" id="permit_exp_error">ခွင့်ပြုမိန့်သက်တမ်းကုန်ဆုံးရက်သည် ၇လ ထက်မနည်းရပါ။</p>
