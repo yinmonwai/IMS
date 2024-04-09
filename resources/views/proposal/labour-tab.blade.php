@@ -420,7 +420,7 @@
         $(".local").on("input", function() {
             var sum = 0;
             var error = '';
-            var local = parseInt($('#localTotal').val());
+            var local = parseInt($('#localTotal').html());
             var localArr = [];
             $('.local').each(function() {
                 sum += Number($(this).val());
@@ -428,15 +428,15 @@
                 maxTotalLocal = Math.max.apply(Math, localArr);
             });
             // console.log(maxTotalLocal);
-            if (local < maxTotalLocal) {
+            if (local < maxTotalLocal || local > maxTotalLocal) {
                 error =
-                    `<span class="text-danger ms-3">* ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်များနေပါသည် ။</span>`;
+                    `<span class="text-danger ms-3">* ၁၀နှစ်အတွင်းခန့်ထားသည့် ပြည်တွင်းလူအရေအတွက်ထက်${local < maxTotalLocal ? 'များ' : 'နဲ'}နေပါသည် ။</span>`;
                 $('.errorMsg').removeClass('d-none');
                 $('.errorMsg').addClass('alert alert-danger');
                 $('.errorMsg').html(error);
                 $('#btnSubmit').attr('disabled', 'disabled');
                 $('.btnDraft').attr('disabled', 'disabled');
-            } else if (local == maxTotalLocal || local > maxTotalLocal) {
+            } else if (local == maxTotalLocal) {
                 $('.errorMsg').addClass('d-none');
                 $('#btnSubmit').removeAttr('disabled');
                 $('.btnDraft').removeAttr('disabled');
@@ -446,7 +446,7 @@
 
         $(".foreign").on("input", function() {
             var sum = 0;
-            var foreign = parseInt($('#foreignTotal').val());
+            var foreign = parseInt($('#foreignTotal').html());
             console.log(foreign);
             var foreignArr = [];
             $('.foreign').each(function() {
