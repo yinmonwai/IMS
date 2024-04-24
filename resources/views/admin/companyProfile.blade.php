@@ -3009,7 +3009,7 @@
                         <h3 class="text-center ">ထုတ်ကုန်အချက်အလက်</span></h3>
                         <table class="table table-bordered mt-5">
                             <tr>
-                                <th>တင်ပို့သည့်နိုင်ငံများ</th>
+                                <th>တင်ပို့/ရောင်းချသည့်နိုင်ငံများ</th>
                                 <th>တင်ပို့သည့်ပုံစံ</th>
                             </tr>
                             <tr>
@@ -3548,7 +3548,7 @@
                             <h3 class="text-center ">ဝန်ဆောင်မှုအချက်အလက်</span></h3>
                             <table class="table table-bordered mt-5">
                                 <tr>
-                                    <th>တင်ပို့သည့်နိုင်ငံများ</th>
+                                    <th>တင်ပို့/ရောင်းချသည့်နိုင်ငံများ</th>
                                     <th>တင်ပို့သည့်ပုံစံ</th>
                                 </tr>
                                 <tr>
