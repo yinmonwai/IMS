@@ -163,6 +163,7 @@ use App\Models\CustomRemark;
 use App\Models\Education;
 use App\Models\OtherInvestmentPlanChangeHistory;
 use App\Models\ForeignCapitalBroughtExtendHistory;
+use App\Models\IncomeTaxFreePeriod;
 use App\Models\ProfileAttatchment;
 use App\Models\ProfileConditionRemark;
 use Illuminate\Support\Facades\Mail;
@@ -1895,6 +1896,7 @@ class AdminController extends Controller
         $actual_products = ActualProduct::where('profile_id', $request->id)->with(['currency', 'hs_code'])->get()->groupBy('export_type');
         $actual_services = ActualService::where('profile_id', $request->id)->with(['currency','hs_code'])->get()->groupBy('export_type');
         $machine_types = MachineType::all();
+        $incomeTaxFreePeriods = IncomeTaxFreePeriod::all();
 
         //assignAdmins
         $admins = Admin::where('rank_id', '>', 1)->where('rank_id', '<', 6)->where('permitType_id', Auth::user()->permitType_id)->get();
@@ -1962,6 +1964,7 @@ class AdminController extends Controller
             'landTypes',
             'zones',
             'admins',
+            'incomeTaxFreePeriods',
         ));
     }
 

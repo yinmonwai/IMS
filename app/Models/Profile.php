@@ -229,4 +229,8 @@ class Profile extends Model
     public function assignby_admin(){
         return $this->belongsTo(Admin::class, 'assignby_id', 'id');
     }
+
+    public function income_tax_free_period(){
+        return $this->belongsTo(IncomeTaxFreePeriod::class);
+    }
 }

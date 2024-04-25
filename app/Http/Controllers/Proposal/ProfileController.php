@@ -46,6 +46,7 @@ class ProfileController extends Controller
             'InvestmentType' => $request->comFormOfInvest,
             'romc' => $request->romc,
             'rofi' => $request->rofi,
+            'income_tax_free_period_id' => $request->income_tax_free_period_id,
         ]);
 
         if (! $profile->commercialChecked) {

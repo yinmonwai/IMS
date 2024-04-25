@@ -16,6 +16,7 @@ use App\Models\District;
 use App\Models\ExportType;
 use App\Models\FormOfInvestment;
 use App\Models\HsCode;
+use App\Models\IncomeTaxFreePeriod;
 use App\Models\LandType;
 use App\Models\LoanType;
 use App\Models\MachineType;
@@ -85,6 +86,7 @@ class ProfileComposer
             'ISICBtype' => BusinessTypeBySector::all(),
             'businessType' => BusinessActivity::all(),
             'businessSectors'=>BusinessSector::all(),
+            'incomeTaxFreePeriods'=>IncomeTaxFreePeriod::all(),
 
             'investDiv' => DB::table('profiles')
                 ->join('business_activities', 'business_activities.id', '=', 'profiles.businessActivity_id')

@@ -53,6 +53,20 @@
                 <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
                     name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
             </div>
+            <div class="col">
+                <label class="form-label required">
+                    <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်</span>
+                    <span class="en">Year Of Income Tax Exemption</span>
+                </label>
+                <select name="income_tax_free_period_id" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    <option value="">Select</option>
+                    @foreach ($incomeTaxFreePeriods as $income)
+                        <option value="{{ $income->id }}" {{ $income->id == $profile->income_tax_free_period_id ? 'selected' : '' }}>
+                            {{ $income->period }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
             <x-file class="col" :item="$files->pull('commencement_date_attach')" />
         </div>
         <div id="commencement_date_no" @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)])>

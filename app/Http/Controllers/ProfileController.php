@@ -26,6 +26,7 @@ use App\Models\ExportType;
 use App\Models\ForeignCapitalBroughtInfo;
 use App\Models\FormOfInvestment;
 use App\Models\HsCode;
+use App\Models\IncomeTaxFreePeriod;
 use App\Models\JointCompany;
 use App\Models\LandType;
 use App\Models\LoanInformation;
@@ -146,6 +147,7 @@ class ProfileController extends Controller
 
         $work_permit_durations = WorkPermitDuration::all();
         $machine_types = MachineType::all();
+        $incomeTaxFreePeriods = IncomeTaxFreePeriod::all();
 
         return view('proposal', compact(
             'user',
@@ -180,6 +182,7 @@ class ProfileController extends Controller
             'creditorRelations',
             'termranges',
             'businessSectors',
+            'incomeTaxFreePeriods',
         ));
     }
 
