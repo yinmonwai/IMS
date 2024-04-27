@@ -54,7 +54,7 @@
                     name="comCommercialdate" {{ $profile->status == 2 ? 'disabled' : '' }}>
             </div>
             <div class="col">
-                <label class="form-label required">
+                <label class="form-label">
                     <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်</span>
                     <span class="en">Year Of Income Tax Exemption</span>
                 </label>
