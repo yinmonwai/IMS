@@ -59,7 +59,7 @@
             <tr>
                 <th>{{ $loop->iteration }}</th>
                 <th>{{ $profile->CompanyName }}</th>
-                <th>{{$profile->apply_date ? \Carbon\Carbon::parse($profile->apply_date)->format('m-d-Y') : '-' }} </th>
+                <th>{{$profile->apply_date ? \Carbon\Carbon::parse($profile->apply_date)->format('d-m-Y') : '-' }} </th>
             </tr>
             @endforeach
         </tbody>
