@@ -216,7 +216,7 @@
                     </x-yes-no>
                 </div>
                 <div id="commencement_date_yes" @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 1)])>
-                    <div class="col">
+                    <div class="col-6">
                         <label class="form-label">
                             <span class="mm">စီးပွားဖြစ်စတင်သည့်ရက်စွဲ</span>
                             <span class="en">Commercial Date</span>
@@ -224,7 +224,14 @@
                         <input type="date" class="form-control" value="{{ $profile->CommercialDate }}"
                             name="comCommercialdate" @disabled($profile->freezed)>
                     </div>
-                    <div class="col">
+                    <x-yes-no class="col-3" name="tax_exempt_check" :yes="$profile->tax_exempt_check === 1" data-yes-target="tax_exempt_check_yes"
+                        :no="$profile->tax_exempt_check === 0" data-no-target="tax_exempt_check_no">
+                        <x-slot name="title">
+                            <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်ရှိပါသလား?</span>
+                            <span class="en">Have Year Of Income Tax Exemption? </span>
+                        </x-slot>
+                    </x-yes-no>
+                    <div id="tax_exempt_check_yes" @class(['col-3', 'd-none' => !($profile->tax_exempt_check === 1)])>
                         <label class="form-label required">
                             <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်</span>
                             <span class="en">Year Of Income Tax Exemption</span>
@@ -238,7 +245,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <x-file class="col" :item="$files->pull('commencement_date_attach')" />
+                    <x-file class="col-6" :item="$files->pull('commencement_date_attach')" />
                 </div>
                 <div id="commencement_date_no" @class(['row mt-3', 'd-none' => !($profile->commercialChecked === 0)])>
                     <div class="col-6">

@@ -47,6 +47,7 @@ class ProfileController extends Controller
             'romc' => $request->romc,
             'rofi' => $request->rofi,
             'income_tax_free_period_id' => $request->income_tax_free_period_id,
+            'tax_exempt_check' => $request->tax_exempt_check,
         ]);
 
         if (! $profile->commercialChecked) {
