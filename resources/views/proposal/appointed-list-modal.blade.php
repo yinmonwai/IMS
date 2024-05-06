@@ -6,7 +6,7 @@
                 <h5 id="exampleModalLabel" class="modal-title"><span class="mm">ခန့်ထားပြီးနိုင်ငံခြားသားဝန်ထမ်း
                     </span><span class="en">Appointed Labour
                     </span></h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close appointed_close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form id="addAppointedLabour" method="POST" enctype="multipart/form-data">
                 <div class="modal-body" style="height: 500px;overflow-y: auto;">
@@ -185,35 +185,70 @@
                         <div class="col-md-6">
                             <label for="appointed-letter-attach"><span class="en">Appointed Letter (MIC Permit)
                                 </span><span class="mm"> MIC မှ ခန့်အပ်စာ </span></label>
-                            <input required id="appointed-letter-attach" type="file" accept="application/pdf"
-                                class="form-control mt-2" name="appointed_letter" required>
+                                <div class="row">
+                                    <div class="col-md-10 mt-2">
+                                        <input required id="appointed-letter-attach" type="file" data-del-btn="del_appointed_letter_att" accept="application/pdf"
+                                               class="form-control labour_file" name="appointed_letter" required>
+                                    </div>
+                                    <div class="col-md-2 mt-2">
+                                        <button type="button" id="del_appointed_letter_att" class='btn btn-outline-danger del_att_btn w-100' data-del-input="appointed-letter-attach" style="display: none;"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
                         </div>
                         <div class="col-md-6">
                             <label for="labour-notry-attach"><span class="en"> Labour's Photo </span><span
                                     class="mm"> ဝန်ထမ်းဓာတ်ပုံ </span></label>
-                            <input required id="labour-notry-attach" type="file" accept="image/*"
-                                class="form-control mt-2" name="labourPhoto_attach" required>
+                                <div class="row">
+                                    <div class="col-md-10 mt-2">
+                                        <input required id="labour-notry-attach" type="file" data-del-btn="del_labour_photo_att" accept="image/*"
+                                            class="form-control labour_file" name="labourPhoto_attach" required>
+                                    </div>
+                                    <div class="col-md-2 mt-2">
+                                        <button type="button" id="del_labour_photo_att" class='btn btn-outline-danger del_att_btn w-100' data-del-input="labour-notry-attach" style="display: none;"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
                         </div>
                         <div class="col-md-12 my-2">
                             <label for="passportAtt"><span class="en"> Passport Copy (Including Final Arrival
                                     Date) </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ
                                     (နောက်ဆုံးရောက်ရှိသည့်နေ့ ကိုပါပူးတွဲတင်ပြရမည်) </span></label>
-                            <input required id="passportAtt" type="file" accept="application/pdf"
-                                class="form-control mt-2" name="passport_attach" required>
+                                <div class="row">
+                                    <div class="col-md-11 mt-2">
+                                        <input required id="passportAtt" type="file" data-del-btn="del_passport_att" accept="application/pdf"
+                                            class="form-control labour_file" name="passport_attach" required>
+                                    </div>
+                                    <div class="col-md-1 mt-2">
+                                        <button type="button" id="del_passport_att" class='btn btn-outline-danger del_att_btn w-100' data-del-input="passportAtt" style="display: none;"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
                         </div>
                         <div class="col-md-12">
                             <label for="pledge-allegiance-attach"><span class="en">Pledge of
                                     Allegiance</span><span class="mm">ကတိဝန်ခံချက်</span></label>
-                            <input required type="file" id="pledge-allegiance-attach" accept="application/pdf""
-                                class="form-control mt-2" name="PledgeAllegianceAttach" required>
+                                <div class="row">
+                                    <div class="col-md-11 mt-2">
+                                        <input required type="file" data-del-btn="del_pledge_att" id="pledge-allegiance-attach" accept="application/pdf"
+                                            class="form-control labour_file" name="PledgeAllegianceAttach" required>
+                                    </div>
+                                    <div class="col-md-1 mt-2">
+                                        <button type="button" id="del_pledge_att" class='btn btn-outline-danger del_att_btn w-100' data-del-input="pledge-allegiance-attach" style="display: none;"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
                         </div>
                         <div class="col-md-12 mt-2">
                             <label for="pledge-allegiance-attach"><span class="en">Labour Card</span>
                                 <span class="mm">အလုပ်သမားမှတ်ပုံတင်ကဒ်ပြုလုပ်ပြီးပါက</span></label>
-                            <input type="file" id="labour_card_attach" accept="application/pdf"
-                                class="form-control mt-2" name="labourCardAttach">
+                            <div class="row">
+                                <div class="col-md-11 mt-2">
+                                    <input type="file" data-del-btn="del_labour_card_att" id="labour_card_attach" accept="application/pdf"
+                                        class="form-control labour_file" name="labourCardAttach">
+                                </div>
+                                <div class="col-md-1 mt-2">
+                                    <button type="button" id="del_labour_card_att" class='btn btn-outline-danger del_att_btn w-100' data-del-input="labour_card_attach" style="display: none;"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
                         </div>
-                        <input id="labourId" name="labourId" class="form-control mt-2" hidden>
+                        <input id="labourId" name="labourId" class="form-control" hidden>
                         <div id="more-attach" class="mt-3">
                             <div id="more-attach-append-area">
                                 <p class="fs-5">Additional Attachments</p>
@@ -227,7 +262,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-secondary appointed_close" data-bs-dismiss="modal">Close</button>
                     <button id="empSubmit" type="submit" class="btn btn-primary" name="empSubmit">Save</button>
                 </div>
             </form>

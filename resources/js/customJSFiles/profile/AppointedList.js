@@ -1,3 +1,5 @@
+const { method } = require("lodash");
+
 $(document).ready(function () {
   const noDataHTML =
     '<td class="text-center fw-bold text-secondary" style="height: 50px; vertical-align:middle;" colspan="9">No Data Added</td>';
@@ -200,7 +202,7 @@ $(document).ready(function () {
                             <label for=""><span class="en"> Passport Copy </span><span class="mm"> နိုင်ငံကူးလက်မှတ် မိတ္တူ </span></label>
                         </div>
                         <div class="col-md-3">
-                            <a href="${route('file', item.PassportCopyAttach)}" class="btn btn-primary " target="_blank">View</a>
+                            <a href="${route('file', item.PassportCopyAttach)}" class="btn btn-primary" target="_blank">View</a>
                         </div>
                     </div>
                 </div>
@@ -217,14 +219,19 @@ $(document).ready(function () {
                 </div>`
                 if (item.LabourCardAttach){
                     labour_attachment +=
-                    `<div class="col-6 mt-3">
-                        <div class="row">
-                            <div class="col-md-9">
-                                <label for=""><span class="en">Labour Card</span>
-                                <span class="mm">အလုပ်သမားမှတ်ပုံတင်ကဒ်ပြုလုပ်ပြီးပါက</span></label>
-                            </div>
-                            <div class="col-md-3">
-                                <a href="${route('file', item.LabourCardAttach)}" class="btn btn-primary " target="_blank">View</a>
+                    `<div id="labour_card_attach_wrapper">
+                        <div class="col-6 mt-3">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <label for=""><span class="en">Labour Card</span>
+                                    <span class="mm">အလုပ်သမားမှတ်ပုံတင်ကဒ်ပြုလုပ်ပြီးပါက</span></label>
+                                </div>
+                                <div class="col-md-2">
+                                    <a href="${route('file', item.LabourCardAttach)}" class="btn btn-primary " target="_blank">View</a>
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="button" id="LabourCardAttach" class='btn btn-outline-danger del_attached w-100' value='${item.id}' data-appointed-attach="${item.LabourCardAttach}"><i class="fas fa-trash"></i></button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -257,6 +264,8 @@ $(document).ready(function () {
         $("#appointed_list").modal("hide");
         getAppointedEmpList();
         alert(response.message);
+        $('.labour_file').val(null);
+        $('.del_att_btn').hide(null);
       },
       error: function (res) {
         let errors = [];
@@ -289,4 +298,27 @@ $(document).ready(function () {
       },
     });
   });
+
+    $('.labour_file').on('input', (e) => $(`#${e.target.dataset.delBtn}`).show());
+    $('.del_att_btn').on('click', (e) => {$(`#${e.currentTarget.dataset.delInput}`).val(null); $(`#${e.currentTarget.id}`).hide();});
+    $('.appointed_close').on('click', () => {$('.labour_file').val(null); $('.del_att_btn').hide(null);});
+    $(document).on('click', '#LabourCardAttach', (e) => {
+        let id = e.currentTarget.value;
+        let file = e.currentTarget.dataset.appointedAttach;
+        let column = e.currentTarget.id;
+
+        $.ajaxSetup({
+            headers: {
+              "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            },
+        });
+
+        $.ajax({
+            method: 'DELETE',
+            url: route('delete_labourcard_attach'),
+            data: {'file' : file, 'id' : id, 'column' : column},
+            success: (res) => $('#labour_card_attach_wrapper').html(''),
+            error: (error) => console.log(error),
+        });
+    })
 });

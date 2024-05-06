@@ -181,6 +181,7 @@ Route::controller(ProfileController::class)->group(function () {
     Route::get('/getAppointedEmployee', 'getAppointedEmployee')->name('getAppointedEmployee');
     Route::delete('/deleteAppointedEmployee', 'deleteAppointedEmployee')->name('deleteAppointedEmployee');
     Route::get('/getIndividualEmployee', 'getIndividualEmployee')->name('getIndividualEmployee');
+    Route::delete('/delete_labourcard_attach', 'delete_labourcard_attach')->name('delete_labourcard_attach');
 
     //loan info
     Route::post('loanInfo', 'addLoanInfo')->name('addLoanInfo');

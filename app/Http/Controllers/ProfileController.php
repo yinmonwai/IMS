@@ -2879,6 +2879,19 @@ class ProfileController extends Controller
         ]);
     }
 
+    public function delete_labourcard_attach(Request $request){
+        @Storage::disk('upload')->delete($request->file);
+        $appointed_labour = AppointedLabourOpening::find($request->id);
+        $appointed_labour->update([
+            $request->column => null,
+            'LabourCardFileSize' => null,
+        ]);
+        return response()->json([
+            'message' => 'File Deleted Successfully',
+            'appointed_labour' => $appointed_labour,
+        ]);
+    }
+
     public function getIndividualEmployee(Request $request)
     {
         $appointed_labour = AppointedLabourOpening::with('media')->find($request->appointedLabour_id);
