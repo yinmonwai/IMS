@@ -385,11 +385,11 @@ class AppointedLabourOpeningController extends Controller
         if ($request->file('permit_attach')) {
             $MICResignAtt = $request->file('permit_attach');
 
-            $upload_path = storage_path('app/upload') .'permit_attach';
+            $upload_path = storage_path('app/upload').'/permit_attach/';
             $name = Str::random(40).'increasePermitAttach'.time().'.'.$MICResignAtt->getClientOriginalExtension();
             $MICResignAtt->move($upload_path, $name);
             $att1 = '/permit_attach/'.$name;
-            $MICResignFileSize = number_format(File::size(storage_path($upload_path.$name)) / 1048576, 3).' MB';
+            $MICResignFileSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
         }
         if ($request->file('airlineticket')) {
             $airlineAtt = $request->file('airlineticket');
@@ -398,7 +398,7 @@ class AppointedLabourOpeningController extends Controller
             $name = Str::random(40).'increasePermitAttach'.time().'.'.$resignAtt->getClientOriginalExtension();
             $airlineAtt->move($upload_path, $name);
             $att2 = '/airlineticket/'.$name;
-            $airlineTicketFileSize = number_format(File::size(storage_path($upload_path.$name)) / 1048576, 3).' MB';
+            $airlineTicketFileSize = number_format(File::size($upload_path.$name) / 1048576, 3).' MB';
         }
 
         $appointLabourOpening->update([
