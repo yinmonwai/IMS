@@ -102,6 +102,7 @@
                         <th scope="col">Email</th>
                         <th scope="col">Apply Date</th>
                         <th scope="col">Approve Date</th>
+                        <th scope="col">Approve By</th>
                         <th scope="col">Attachments</th>
                         @if ($status == 'registered')
                             <th scope="col">Action</th>
@@ -590,6 +591,7 @@
                                 <td>{{ $user->email }}</td>
                                 <td>{{ dmy($user->created_at) }}</td>
                                 <td>{{ $user->approve_date ? dmy($user->approve_date) : '-' }}</td>
+                                <td>{{ $user->approve_by ? $user->approve_by->UserName : '-' }}</td>
                                 <td>
                                     @if($user->profile)
                                         @foreach($user->profile->profile_attaches as $attachment)

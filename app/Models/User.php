@@ -28,6 +28,7 @@ class User extends Authenticatable
         'secondary_email',
         'approve',
         'approve_date',
+        'approve_by_id',
     ];
 
     /**
@@ -78,5 +79,9 @@ class User extends Authenticatable
 
     public function permit_type_relation(){
         return $this->belongsTo(PermitEndorsementType::class, 'permit_type', 'id');
+    }
+
+    public function approve_by(){
+        return $this->belongsTo(Admin::class, 'approve_by_id', 'id');
     }
 }

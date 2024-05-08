@@ -67,7 +67,7 @@
         </div>
         <div class="container">
             <div id="" class="accordion accordion-flush">
-                <div class="accordion-item my-3">
+                {{-- <div class="accordion-item my-3">
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#investment-capital">
@@ -153,7 +153,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <div class="accordion-item my-3">
                     <h2 class="accordion-header">
@@ -242,7 +242,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="accordion-item my-3">
+                {{-- <div class="accordion-item my-3">
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#investment-amendment">
@@ -328,7 +328,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
                 <div class="accordion-item my-3">
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
@@ -416,7 +416,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="accordion-item my-3">
+                {{-- <div class="accordion-item my-3">
                     <h2 class="accordion-header">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                             data-bs-target="#other_issue">
@@ -502,7 +502,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
         <br><br>

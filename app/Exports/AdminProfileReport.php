@@ -36,7 +36,7 @@ class AdminProfileReport implements FromCollection,WithHeadings,WithStyles
             $report->push([
                 ++$index,
                 $data->CompanyName,
-                $data->apply_date ? \Carbon\Carbon::parse($data->apply_date)->format('m-d-Y') : '-',
+                $data->apply_date ? \Carbon\Carbon::parse($data->apply_date)->format('d-m-Y') : '-',
             ]);
         }
         return $report;

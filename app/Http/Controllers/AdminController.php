@@ -1128,7 +1128,7 @@ class AdminController extends Controller
             })
             ->when($endDate, function($q, $date){
                 $q->where('apply_date', '<=', date('Y-m-d 00:00:00', strtotime($date)));
-            })->orderBy('apply_date','desc')->get();
+            })->orderBy('apply_date','asc')->get();
 
         return $profiles;
     }
@@ -1513,6 +1513,8 @@ class AdminController extends Controller
         $assigned = Profile::where('status' , 4)->where('assign_id', admin()->id)
         // ->where('formOfInvestment', admin()->permitType_id)
         ->count();
+        $assign_to = Profile::where('status', 4)->where('assignby_id', admin()->id)->count();
+        $total_assigned = Profile::where('status', 4)->count();
         $inprocess = $director ? Profile::where('status', 1)->has('profile_remark')->has('profile_remark', '<', 4)
         // ->where('formOfInvestment', admin()->permitType_id)
         ->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1))->count() : Profile::where('status', 1)
@@ -1527,6 +1529,7 @@ class AdminController extends Controller
         $resubmit = Profile::where('status', 7)
         // ->where('formOfInvestment', admin()->permitType_id)
         ->where('assign_id', admin()->id)->count();
+        $resubmit_total = Profile::where('status', 7)->count();
         if (admin()->id == 6) {
             $turndown = Profile::where('status', 6)->count();
         } else {
@@ -1534,6 +1537,7 @@ class AdminController extends Controller
             // ->where('formOfInvestment', admin()->permitType_id)
             ->where('assign_id', admin()->id)->count();
         }
+        $turndown_total = Profile::where('status', 6)->count();
         $approved = Profile::where('status', 2)
         // ->where('formOfInvestment', admin()->permitType_id)
         ->count();
@@ -1551,11 +1555,15 @@ class AdminController extends Controller
         $status_counts = [
             'applied' => $applied,
             'assigned' => $assigned,
+            'assign_to' => $assign_to,
+            'total_assigned' => $total_assigned,
             'inprocess' => $inprocess,
             'submitted' => $submitted,
             'sendback' => $sendback,
             'resubmit' => $resubmit,
+            'resubmit_total' => $resubmit_total,
             'turndown' => $turndown,
+            'turndown_total' => $turndown_total,
             'approved' => $approved,
             'reject' => $reject,
             'all' => $all,
@@ -1575,7 +1583,7 @@ class AdminController extends Controller
             $profiles = session('profiles');
         } else {
             $profiles = Profile::query()
-                ->when($status == 'applied', function ($q) use ($director) {
+                ->when($status == 'applied', function ($q) use ($director) { //for ad and dd only
                     $q->where('status', 1)
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('assign_id', null)->where('assignby_id', null);
@@ -1589,7 +1597,7 @@ class AdminController extends Controller
                         $q->whereDoesntHave('profile_remark');
                     }
                 })
-                ->when($status == 'assign', function($q) use ($director) {
+                ->when($status == 'assign', function($q) use ($director) { //only can seen by assigner and assigned officer
                     $q->where('status' , 4)
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ;
@@ -1601,12 +1609,12 @@ class AdminController extends Controller
                         ->where('assign_id', admin()->id);
                     }
                 })
-                ->when($status == 'submitted', function($q) {
+                ->when($status == 'submitted', function($q) { //seen by all //director ddg dg can do all actions
                     $q
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('status' , 5);
                 })
-                ->when($status == 'inprocess', function ($q) use ($director) {
+                ->when($status == 'inprocess', function ($q) use ($director) { //seen by all
                     $q
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('status', 1);
@@ -1621,29 +1629,29 @@ class AdminController extends Controller
                         ->whereHas('profile_remark');
                     }
                 })
-                ->when($status == 'sendback', function ($q) {
+                ->when($status == 'sendback', function ($q) { //seen by all
                     $q
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('status', 0)
                         ->whereNotNull('remark');
                 })
-                ->when($status == 'rejected', function ($q) {
+                ->when($status == 'rejected', function ($q) { //seen by all
                     $q
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('status', 3)
                         ->whereNotNull('remark');
                 })
-                ->when($status == 'approved', function ($q) {
+                ->when($status == 'approved', function ($q) { //seen by all
                     $q
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('status', 2);
                 })
-                ->when($status == 'resubmit', function ($q) {
+                ->when($status == 'resubmit', function ($q) { //case officer only
                     $q
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('status', 7)->where('assign_id', admin()->id);
                 })
-                ->when($status == 'turndown', function ($q) {
+                ->when($status == 'turndown', function ($q) { //case officer and the one who turned down only
                     if(admin()->id == 6) {
                         $q
                         // ->where('formOfInvestment', admin()->permitType_id)
@@ -7823,6 +7831,7 @@ class AdminController extends Controller
     public function approve_user(Request $request){
         $user = User::findOrFail($request->user_id);
         $user->update([
+            'approve_by_id' => admin()->id,
             'approve' => true,
             'approve_date' => now(),
         ]);
