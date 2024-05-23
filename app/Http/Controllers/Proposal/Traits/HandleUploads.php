@@ -29,7 +29,7 @@ trait HandleUploads
         validator(request()->allFiles(), [
             '*.*' => [
                 'file',
-                "max:{$upload_max_filesize}",
+                // "max:{$upload_max_filesize}",
                 'mimes:jpg,jpeg,png,pdf',
             ],
         ], [
