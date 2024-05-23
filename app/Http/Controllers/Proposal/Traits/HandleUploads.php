@@ -24,8 +24,8 @@ trait HandleUploads
 
     public function validateUploads()
     {
-        $upload_max_filesize = env('upload_max_filesize', 1048576 * 15);
-        $formatted = ($upload_max_filesize / 1048576).'MB';
+        $upload_max_filesize = env('upload_max_filesize', 1024 * 15);
+        $formatted = ($upload_max_filesize / 1024).'MB';
         validator(request()->allFiles(), [
             '*.*' => [
                 'file',
