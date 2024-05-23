@@ -26,16 +26,16 @@ trait HandleUploads
     {
         $upload_max_filesize = env('upload_max_filesize', 1024 * 15);
         $formatted = ($upload_max_filesize / 1024).'MB';
-        validator(request()->allFiles(), [
-            '*.*' => [
-                // 'file',
-                "max:{$upload_max_filesize}",
-                'mimes:jpg,jpeg,png,pdf',
-            ],
-        ], [
-            'mimes' => 'Only images and documents are allowed',
-            '*' => "The attachment :attribute exceed upload file size {$formatted}",
-        ])->validate();
+        // validator(request()->allFiles(), [
+        //     '*.*' => [
+        //         'file',
+        //         "max:{$upload_max_filesize}",
+        //         'mimes:jpg,jpeg,png,pdf',
+        //     ],
+        // ], [
+        //     'mimes' => 'Only images and documents are allowed',
+        //     '*' => "The attachment :attribute exceed upload file size {$formatted}",
+        // ])->validate();
     }
 
     public function handleUploads()
