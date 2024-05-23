@@ -34,7 +34,7 @@ trait HandleUploads
             ],
         ], [
             'mimes' => 'Only images and documents are allowed',
-            '*' => "The attachment :attribute exceed upload file size {$formatted}",
+            '*' => "The attachment :attribute exceeds upload file size {$formatted}",
         ])->validate();
     }
 
