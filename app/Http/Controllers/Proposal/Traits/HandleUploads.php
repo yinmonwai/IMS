@@ -28,13 +28,13 @@ trait HandleUploads
         $formatted = ($upload_max_filesize / 1024).'MB';
         validator(request()->allFiles(), [
             '*.*' => [
-                'file',
-                // "max:{$upload_max_filesize}",
+                // 'file',
+                "max:{$upload_max_filesize}",
                 'mimes:jpg,jpeg,png,pdf',
             ],
         ], [
             'mimes' => 'Only images and documents are allowed',
-            '*' => "The attachment :attribute exceeds upload file size {$formatted}",
+            '*' => "The attachment :attribute exceed upload file size {$formatted}",
         ])->validate();
     }
 
