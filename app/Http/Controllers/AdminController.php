@@ -7835,7 +7835,7 @@ class AdminController extends Controller
             'approve' => true,
             'approve_date' => now(),
         ]);
-        // Mail::to($user['email'])->cc($user['secondary_email'])->send(new ApproveMail($user));
+        Mail::to($user['email'])->cc($user['secondary_email'])->send(new ApproveMail($user));
         return redirect()->route('showApplication', 10)->with('approve', 'User Approved Successfully!');
     }
 
@@ -7850,7 +7850,7 @@ class AdminController extends Controller
             }
             $user->profile->delete();
         }
-        // Mail::to($user['email'])->cc($user['secondary_email'])->send(new RejectMail($user, $request->reject_comment));
+        Mail::to($user['email'])->cc($user['secondary_email'])->send(new RejectMail($user, $request->reject_comment));
         $user->delete();
         return redirect()->route('showApplication', 10)->with('reject', 'User Rejected Successfully!');
     }
