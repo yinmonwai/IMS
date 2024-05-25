@@ -16,6 +16,7 @@ class LocationController extends Controller
     {
         $this->desc_tag_names = [
             'land_lease_agreement_attach',
+            'land_increase_decrease_approve_attach',
             'land_evidence_attach',
         ];
     }
@@ -29,6 +30,7 @@ class LocationController extends Controller
     {
         PermitLand::where('user_id', Auth::user()->id)->update([
             'LandName' => $request->permitLand,
+            'is_whole_myanmar' => $request->is_whole_myanmar,
         ]);
     }
 }

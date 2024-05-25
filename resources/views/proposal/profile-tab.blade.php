@@ -820,7 +820,7 @@
         </div>
         <x-yes-no class="col-12" name="currentRadio" :value="$profile->hasCurrentInvestor">
             <x-slot name="title">
-                <span class="mm">လက်ရှိ ရင်းနှီးမြှုပ်နှံသူ အချက်အလက် ရှိပါသလား။</span>
+                <span class="mm">အဆိုပြုချက်ပါ ရင်းနှီးမြှုပ်နှံသူ အချက်အလက် ပြောင်းလဲထားခြင်းရှိပါသလား။</span>
                 <span class="en">Do you have Present Investor Information? </span>
             </x-slot>
         </x-yes-no>

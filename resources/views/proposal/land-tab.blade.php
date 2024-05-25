@@ -61,7 +61,25 @@
 
                 </tbody>
             </table>
-            <div id="permitLandDiv" class="row p-3">
+            <label class='text-danger form-label'>
+                <span class="mm">မြန်မာနိုင်ငံတစ်ဝန်းလုံး ဟုတ်/မဟုတ်</span>
+                <span class="en">All over Myanmar yes/no? </span>
+            </label>
+            <div class="d-flex gap-2">
+                <div class="form-check form-check-inline">
+                    <input id="whole_myn_yes_input" type="radio" class="form-check-input" name="is_whole_myanmar"
+                        value="1" @checked($profile->permit_land->is_whole_myanmar) @disabled($profile->freezed)>
+                    <label class="form-check-label text-dark" for="whole_myn_yes_input">Yes</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input id="whole_myn_no_input" type="radio" class="form-check-input" name="is_whole_myanmar"
+                        value="0" @checked(!$profile->permit_land->is_whole_myanmar) @disabled($profile->freezed)>
+                    <label class="form-check-label text-dark" for="whole_myn_no_input">
+                        No
+                    </label>
+                </div>
+            </div>
+            <div id="permitLandDiv" class="row p-3" @class(['d-none' => $profile->permit_land->is_whole_myanmar])>
                 <label>
                     <span class="mm">
                         ရင်းနှီးမြှုပ်နှံမှုပြုလုပ်သည့် အရပ်ဒေသ မြေနေရာ အသေးစိတ်(မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)
@@ -78,7 +96,7 @@
                         </small>
                     </span>
                 </label>
-                <textarea name="permitLand" class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->permit_land->LandName }}</textarea>
+                <textarea name="permitLand" id="permit_land_name" class="form-control mt-1" {{ $profile->status == 2 ? 'disabled' : '' }}>{{ $profile->permit_land->LandName }}</textarea>
                 <span class="mm">
                     <small class="text-danger">
                         ဥပမာ။ အမှတ် ၁၅၀၊ ၁၅၄၊ ၁၅၆ မြောင်းတကာစက်မှုဇုန်၊ မှော်ဘီမြို့နယ်၊
@@ -95,6 +113,7 @@
 
             <div class="row gap-2 mt-2">
                 <x-file class="col" :item="$files->pull('land_lease_agreement_attach')" />
+                <x-file class="col" :item="$files->pull('land_increase_decrease_approve_attach')" />
                 <x-file class="col" :item="$files->pull('land_evidence_attach')" />
             </div>
 
@@ -148,6 +167,14 @@
                     $('.landIndividaul').find("input").val("");
                 }
             });
+
+            $(document).on('change', 'input[type=radio][name="is_whole_myanmar"]:checked', function() {
+                const value = Boolean(+this.value);
+                $('#permitLandDiv').toggleClass('d-none', value).find('input, select, textarea').prop('disabled', freezed || value)
+                $('#permitLandDiv').find('input[type=radio]').trigger('change')
+            })
+            $('input[type=radio][name="is_whole_myanmar"]').trigger('change');
+
         });
     </script>
     <script>

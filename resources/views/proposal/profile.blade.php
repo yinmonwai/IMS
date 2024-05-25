@@ -56,13 +56,13 @@
             <x-yes-no class="col-3" name="tax_exempt_check" :yes="$profile->tax_exempt_check === 1" data-yes-target="tax_exempt_check_yes"
                 :no="$profile->tax_exempt_check === 0" data-no-target="tax_exempt_check_no">
                 <x-slot name="title">
-                    <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်ရှိပါသလား?</span>
+                    <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိထားပါသလား?</span>
                     <span class="en">Have Year Of Income Tax Exemption? </span>
                 </x-slot>
             </x-yes-no>
             <div id="tax_exempt_check_yes" @class(['col-3', 'd-none' => !($profile->tax_exempt_check === 1)])>
                 <label class="form-label required">
-                    <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်</span>
+                    <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့် ရရှိသည့် ကာလ</span>
                     <span class="en">Year Of Income Tax Exemption</span>
                 </label>
                 <select name="income_tax_free_period_id" class="form-control" {{ $profile->status == 2 ? 'disabled' : '' }}>
@@ -85,6 +85,7 @@
                 <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
                     name="CommercialDatePre" {{ $profile->status == 2 ? 'disabled' : '' }}>
             </div>
+            <x-file class="col-6" :item="$files->pull('clarification_no_commencement_attach')" />
         </div>
         <div class="row mt-3">
             <div class="col-6">

@@ -145,7 +145,7 @@ class AttachDescriptionSeeder extends Seeder
                 'tag_name' => 'employment_list_attach',
             ], [
                 'name' => 'Increased list of employment approved by MIC',
-                'nameMM' => 'တိုးမြှင့်ခွင့်ပြုထားသည့် ပြည်တွင်း/ပြည်ပဝန်ထမ်းစာရင်း',
+                'nameMM' => 'တိုးမြှင့်/ လျှော့ချ ခွင့်ပြုထားသည် ဝန်ထမ်းအင်အားစာရင်း',
                 'group' => '0',
                 'tag_name' => 'increased_employment_list_attach',
             ], [
@@ -204,6 +204,36 @@ class AttachDescriptionSeeder extends Seeder
                 'nameMM' => 'ရင်းနှီးမြှုပ်နှံသူ၏(မှတ်ပုံတင်/နိုင်ငံကူးလက်မှတ်)မိတ္တူ',
                 'group' => '0',
                 'tag_name' => 'investor_passport_copy',
+            ], [
+                'name' => 'Clarification of No Commercial Commencement Permit',
+                'nameMM' => 'စီးပွားဖြစ်စတင်ခဲ့သည့် ခွင့်ပြုစာမရှိကြောင်း ရှင်းလင်းစာ',
+                'group' => '0',
+                'tag_name' => 'clarification_no_commencement_attach',
+            ], [
+                'name' => 'Capital Increase/Decrease Letter',
+                'nameMM' => 'မတည်ငွေရင်း တိုးမြှင့်/လျှော့ချခဲ့သည့် ခွင့်ပြုစာ',
+                'group' => '0',
+                'tag_name' => 'capital_increase_decrease_attach',
+            ], [
+                'name' => 'If there is a loan, a letter of permission to borrow a loan',
+                'nameMM' => 'ချေးငွေရှိပါက ချေးငွေ ချေးယူခွင့် ခွင့်ပြုစာ',
+                'group' => '0',
+                'tag_name' => 'loan_permission_attach',
+            ], [
+                'name' => 'Letter of permission if reinvested',
+                'nameMM' => 'ပြန်လည်ရင်းနှီးမြှုပ်နှံခဲ့ပါက ခွင့်ပြုစာ',
+                'group' => '0',
+                'tag_name' => 'reinvest_permission_attach',
+            ], [
+                'name' => 'Letter of permission if transferred foreign currency',
+                'nameMM' => 'ဘဏ္ဍာငွေလွှဲပြောင်းခဲ့ပါက ခွင့်ပြုစာ',
+                'group' => '0',
+                'tag_name' => 'transferred_foreign_currency_permission_attach',
+            ], [
+                'name' => 'Land area increased/reduced, commission approval letter',
+                'nameMM' => 'မြေနေရာ တိုးမြှင့်/လျှော့ချထားပါက ကော်မရှင်ခွင့်ပြုစာ',
+                'group' => '0',
+                'tag_name' => 'land_increase_decrease_approve_attach',
             ],
         ];
 

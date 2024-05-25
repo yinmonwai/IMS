@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Proposal\Traits;
 
+use App\Models\PermitLand;
 use App\Models\ProposalCapital;
 use App\Models\SpecificProduct;
 use Illuminate\Support\Str;
@@ -16,6 +17,8 @@ trait ProfileValidator
         $profile = profile();
         /** @var ProposalCapital */
         $capital = $profile->capital;
+        /** @var PermitLand */
+        $permit_land = $profile->permit_land;
         /** @var SpecificProduct */
         $product = SpecificProduct::where('user_id', auth()->user()->id);
 
@@ -56,7 +59,8 @@ trait ProfileValidator
                 'BusinessTypeDes' => 'required',
                 'CommercialDate' => [$profile->commercialChecked ? 'required' : 'nullable', 'date'],
                 'CommercialDatePre' => [$profile->commercialChecked ? 'nullable' : 'required', 'date'],
-                'commencement_date_attach' => Rule::requiredIf($profile->commercialChecked && $attach_required('commencement_date_attach')),
+                'commencement_date_attach' => '',
+                'clarification_no_commencement_attach' => Rule::requiredIf(!$profile->commercialChecked && $attach_required('clarification_no_commencement_attach')),
             ])->merge(collect([
 
                 'investment_extension_attach',
@@ -111,6 +115,10 @@ trait ProfileValidator
                 $product->count() == 0,
                 'product_count',
                 'You need to fill proposal products or services information',
+            )->addIf(
+                !$permit_land->is_whole_myanmar && empty($permit_land->LandName),
+                'LandName',
+                'You need to fill land detail information',
             )
         );
     }

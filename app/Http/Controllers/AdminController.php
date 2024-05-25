@@ -192,7 +192,7 @@ class AdminController extends Controller
     public function notificationCount(){
         $section = collect(Auth::user()->sections);
         $admin_id = Auth::user()->id;
-
+        $all_cases = ApplicationHead::whereNotNull('status_id')->count();
         if (Auth::user()->sections->isEmpty()) {
             $newcase = ApplicationHead::where('status_id', 1)->count();
             $assign = ApplicationHead::where('status_id', 2)->count();
@@ -289,6 +289,7 @@ class AdminController extends Controller
         $sendback = $sendback !=0 ? $sendback :'';
         $all_users = User::count();
         return response()->json([
+            'all_cases' => $all_cases,
             'newcase'=>$newcase,
             'assign'=>$assign,
             'inbox'=>$inbox,
@@ -654,7 +655,7 @@ class AdminController extends Controller
         }
 
         //payment
-        elseif ($id == 8) {
+        elseif ($id == 11) {
             $heads = DB::table('application_heads')
                 ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
                 ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
@@ -667,6 +668,29 @@ class AdminController extends Controller
                 ->orWhere('application_heads.status_id', '=', 12)
                 ->where('application_heads.permitType_id', Auth::user()->permitType_id);
 
+            if (! Auth::user()->sections->isEmpty()) {
+                $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
+            }
+
+            $application_heads = $heads->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            return view('admin.showApplication', compact('application_heads', 'id'));
+        }
+        //filing history
+        elseif($id == 8){
+            $heads = DB::table('application_heads')
+            ->join('profiles', 'application_heads.profile_id', '=', 'profiles.id')
+            ->join('application_types', 'application_heads.applicationType_id', '=', 'application_types.id')
+            ->join('sections', 'application_types.section_id', '=', 'sections.id')
+            ->join('status', 'application_heads.status_id', '=', 'status.id')
+            ->leftjoin('admins as a1', 'application_heads.caseOfficer_id', '=', 'a1.id')
+            ->leftjoin('admins as a2', 'application_heads.caseAssignOfficer_id', '=', 'a2.id')
+            ->select('application_heads.*', 'profiles.CompanyName', 'sections.SectionName', 'status.name', 'a1.UserName as caseofficer', 'a2.UserName as caseAssignOfficer')
+            ->whereNotNull('application_heads.status_id')
+            ->where('application_heads.permitType_id', Auth::user()->permitType_id);
+
+            // AD, DD, SO, DSO with section
             if (! Auth::user()->sections->isEmpty()) {
                 $heads->whereIn('application_heads.section_id', $section->pluck('id')->all());
             }

@@ -42,7 +42,25 @@
                     @endforeach
                 </tbody>
             </table> --}}
-        <div class="row p-3 mb-4" id="permitLandDiv">
+        <label class='text-danger form-label'>
+            <span class="mm">မြန်မာနိုင်ငံတစ်ဝန်းလုံး ဟုတ်/မဟုတ်</span>
+            <span class="en">All over Myanmar yes/no? </span>
+        </label>
+        <div class="d-flex gap-2">
+            <div class="form-check form-check-inline">
+                <input id="whole_myn_yes_input" type="radio" class="form-check-input" name="is_whole_myanmar"
+                    value="1" @checked($profile->permit_land->is_whole_myanmar) @disabled($profile->freezed)>
+                <label class="form-check-label text-dark" for="whole_myn_yes_input">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input id="whole_myn_no_input" type="radio" class="form-check-input" name="is_whole_myanmar"
+                    value="0" @checked(!$profile->permit_land->is_whole_myanmar) @disabled($profile->freezed)>
+                <label class="form-check-label text-dark" for="whole_myn_no_input">
+                    No
+                </label>
+            </div>
+        </div>
+        <div class="row p-3 mb-6 {{ $profile->permit_land->is_whole_myanmar ? 'd-none' : ''}}" id="permitLandDiv">
             <label>ရင်းနှီးမြှုပ်နှံမှုပြုလုပ်သည့် အရပ်ဒေသ(မြန်မာဘာသာဖြင့်ထည့်သွင်းရန်)</label>
             <textarea name="permitLand" class="form-control mt-1" disabled>{{ $profile->permit_land?->LandName }}</textarea>
         </div>
@@ -542,6 +560,7 @@
         </div>
         <div class="row gap-2 mt-2">
             <x-file class="col" :item="$files->pull('land_lease_agreement_attach')" />
+            <x-file class="col" :item="$files->pull('land_increase_decrease_approve_attach')" />
             <x-file class="col" :item="$files->pull('land_evidence_attach')" />
         </div>
     </div>

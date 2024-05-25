@@ -18,6 +18,10 @@ class CapitalController extends Controller
         $this->desc_tag_names = [
             'investment_plan_attach',
             'investment_plan_approved_attach',
+            'capital_increase_decrease_attach',
+            'loan_permission_attach',
+            'reinvest_permission_attach',
+            'transferred_foreign_currency_permission_attach',
         ];
     }
 

@@ -451,6 +451,7 @@
 
                                 </tbody>
                             </table>
+                            <x-file class="col" :item="$files->pull('loan_permission_attach')" />
                         </div>
                     </div>
                 </div>
@@ -503,6 +504,7 @@
 
                                 </tbody>
                             </table>
+                            <x-file class="col mb-3" :item="$files->pull('capital_increase_decrease_attach')" />
                         </div>
                     </div>
                 </div>
@@ -613,12 +615,13 @@
 
                 </tbody>
             </table>
+            <x-file class="col mb-3" :item="$files->pull('reinvest_permission_attach')"/>
         </div>
         {{-- Tranfer Currency --}}
         <div>
             <p class="text-danger">
                 <span class="en">Have you transferred foreign currency?</span>
-                <span class="mm">နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
+                <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေ ပုဒ်မ ၅၆ အရ နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
             </p>
             <div class="form-check form-check-inline ms-2">
                 <input id="tranferYes" class="form-check-input" type="radio" name="tranferCur" value="1"
@@ -673,6 +676,7 @@
 
                 </tbody>
             </table>
+            <x-file class="col mb-3" :item="$files->pull('transferred_foreign_currency_permission_attach')"/>
         </div>
 
         <div class="mt-2">

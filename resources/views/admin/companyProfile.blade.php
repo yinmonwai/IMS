@@ -227,13 +227,13 @@
                     <x-yes-no class="col-3" name="tax_exempt_check" :yes="$profile->tax_exempt_check === 1" data-yes-target="tax_exempt_check_yes"
                         :no="$profile->tax_exempt_check === 0" data-no-target="tax_exempt_check_no">
                         <x-slot name="title">
-                            <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်ရှိပါသလား?</span>
+                            <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိထားပါသလား?</span>
                             <span class="en">Have Year Of Income Tax Exemption? </span>
                         </x-slot>
                     </x-yes-no>
                     <div id="tax_exempt_check_yes" @class(['col-3', 'd-none' => !($profile->tax_exempt_check === 1)])>
                         <label class="form-label required">
-                            <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့်ရရှိသည့်နှစ်</span>
+                            <span class="mm">ဝင်ငွေခွန်ကင်းလွတ်ခွင့် ရရှိသည့် ကာလ</span>
                             <span class="en">Year Of Income Tax Exemption</span>
                         </label>
                         <select name="income_tax_free_period_id" class="form-control" @disabled($profile->freezed)>
@@ -256,6 +256,7 @@
                         <input type="date" class="form-control" value="{{ $profile->CommercialDatePre }}"
                             name="CommercialDatePre" @disabled($profile->freezed)>
                     </div>
+                    <x-file class="col-6" :item="$files->pull('clarification_no_commencement_attach')" />
                 </div>
 
                 <div class="row mt-3">
@@ -1268,7 +1269,7 @@
                         </div>
                         <x-yes-no class="col-12" name="currentRadio" :value="$profile->hasCurrentInvestor">
                             <x-slot name="title">
-                                <span class="mm">လက်ရှိ ရင်းနှီးမြှုပ်နှံသူ အချက်အလက် ရှိပါသလား။</span>
+                                <span class="mm">အဆိုပြုချက်ပါ ရင်းနှီးမြှုပ်နှံသူ အချက်အလက် ပြောင်းလဲထားခြင်းရှိပါသလား။</span>
                                 <span class="en">Do you have Present Investor Information? </span>
                             </x-slot>
                         </x-yes-no>
@@ -2410,6 +2411,7 @@
                                                     @endforeach
                                                 </tbody>
                                             </table>
+                                            <x-file class="col" :item="$files->pull('loan_permission_attach')" />
                                         </div>
                                     </div>
                                 </div>
@@ -2464,6 +2466,7 @@
                                                     @endforeach
                                                 </tbody>
                                             </table>
+                                            <x-file class="col mb-3" :item="$files->pull('capital_increase_decrease_attach')" />
                                         </div>
                                     </div>
                                 </div>
@@ -2584,14 +2587,14 @@
                                     @endforeach
                                 </tbody>
                             </table>
-
+                            <x-file class="col mb-3" :item="$files->pull('reinvest_permission_attach')"/>
                         </div>
 
                         {{-- Tranfer Currency --}}
                         <div>
                             <p class="text-danger">
                                 <span class="en">Have you transferred foreign currency?</span>
-                                <span class="mm">နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
+                                <span class="mm">မြန်မာနိုင်ငံရင်းနှီးမြှုပ်နှံမှုဥပဒေ ပုဒ်မ ၅၆ အရ နိုင်ငံခြားငွေ လွှဲပြောင်းခဲ့ခြင်း ရှိပါသလား။</span>
                             </p>
                             <div class="form-check form-check-inline ms-2">
                                 <input id="tranferYes" class="form-check-input" type="radio" name="tranferCur"
@@ -2631,6 +2634,7 @@
                                     @endforeach
                                 </tbody>
                             </table>
+                            <x-file class="col mb-3" :item="$files->pull('transferred_foreign_currency_permission_attach')"/>
                         </div>
                         <div class="row mt-2">
                             <x-file class="col" :item="$files->pull('investment_plan_attach')" />

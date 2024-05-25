@@ -14,6 +14,7 @@ class ProfileController extends Controller
     {
         $this->desc_tag_names = [
             'commencement_date_attach',
+            'clarification_no_commencement_attach',
             'company_registration_attach',
             'company_extract_attach',
         ];
@@ -52,6 +53,8 @@ class ProfileController extends Controller
 
         if (! $profile->commercialChecked) {
             $profile->profile_attaches()->tag('commencement_date_attach')->delete();
+        } else {
+            $profile->profile_attaches()->tag('clarification_no_commencement_attach')->delete();
         }
     }
 }
