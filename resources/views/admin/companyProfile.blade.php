@@ -174,6 +174,12 @@
                     Remark
                 </button>
             @endif
+            @if (session('message'))
+                <div class="alert alert-primary mt-2 alert-dismissible" role="alert">
+                    {{session('message')}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
         </div>
         <div id="companyProfile" class=" mb-5 bordercontent tabcontentHead">
             <h3 class="text-center mt-4 ">Company Profile</span></h3>
@@ -4374,7 +4380,11 @@
         @endif
         @if (!admin()->can('approve') && ($profile->status == 4 || $profile->status == 6 || $profile->status == 7) && $profile->assign_id == admin()->id)
             <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
-                data-bs-target="#submitModal">Save</button>
+                data-bs-target="#submitModal">Save Draft</button>
+        @endif
+        @if (!admin()->can('approve') && $profile->status == 8 && $profile->assign_id == admin()->id)
+            <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
+                data-bs-target="#saveModal">Save</button>
         @endif
         @if ($profile->status == 1 && $profile->profile_remark->isNotEmpty() && $profile->assign_id != admin()->id && !admin()->can('approve'))
             <button class="btn btn-outline-success" type="button" data-bs-toggle="modal"
@@ -4492,7 +4502,7 @@
                     </h3>
                     <div class="container">
                         <div class="container mb-5">
-                            <x-remarks :remarks="$profile->profile_remark->sortByDesc('created_at')"/>
+                            <x-remarks :profile="$profile" :remarks="$profile->profile_remark->sortByDesc('created_at')"/>
                         </div>
                     </div>
                 @endif
@@ -4559,6 +4569,7 @@
                     @csrf
                     <div class="modal-body ">
                         <input type="text" hidden value="{{ $profile->id }}" name="profileId">
+                        <input type="text" hidden name="remarkId" id="remarkId">
                         <div class="form-check form-check-inline">
                             <input id="inlineRadio1" class="form-check-input" type="radio" name="confirm"
                                 value="1" checked>
@@ -4573,7 +4584,7 @@
                             <div class="col-md-12">
                                 <label>မှတ်ချက်</label>
                                 <br />
-                                <textarea class="form-control mt-2" name="remark" style="height: 300px;" placeholder="မှတ်ချက်ရေးပါ ...."
+                                <textarea class="form-control mt-2" id="remark_input_area" name="remark" style="height: 300px;" placeholder="မှတ်ချက်ရေးပါ ...."
                                     ></textarea>
                             </div>
                         </div>
@@ -4673,25 +4684,44 @@
             </div>
         </div>
     </div>
-<div id="confirmModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-    aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog ">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 id="exampleModalLabel" class="modal-title"> အထက်သို့ပေးပို့ရန် သေချာပြီလား</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <form action="{{ route('confirmState') }}" method="post" enctype="multipart/form-data">
-                @csrf
-                <div class="modal-footer">
-                    <input type="text" hidden value="{{ $profile->id }}" name="profileId">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
-                    <button type="submit" class="btn btn-success ">Yes</button>
+    <div id="confirmModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="exampleModalLabel" class="modal-title"> အထက်သို့ပေးပို့ရန် သေချာပြီလား</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-            </form>
+                <form action="{{ route('confirmState', ['status' => 'submitted']) }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-footer">
+                        <input type="text" hidden value="{{ $profile->id }}" name="profileId">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <button type="submit" class="btn btn-success ">Yes</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>
+    <div id="saveModal" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="exampleModalLabel" class="modal-title"> Are you sure you want to save this?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('confirmState', ['status' => 'save']) }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-footer">
+                        <input type="text" hidden value="{{ $profile->id }}" name="profileId">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <button type="submit" class="btn btn-success ">Yes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     {{-- share holder information show --}}
     <div id="shareholderDetail" class="modal fade" data-bs-backdrop="static" data-bs-keyboard="false"
@@ -4867,6 +4897,27 @@
 
 
     <script>
+        $('#edit_remark').on('click', function(){
+            let remark_id = $(this).val();
+            $('#remarkId').val(remark_id);
+            $.ajax({
+                method: 'GET',
+                url: route('fetch_remark'),
+                data: {'id': remark_id},
+                success: function(res){
+                    if (res.remark.status == '1') {
+                        $('input[name="confirm"][value="1"]').prop('checked', true);
+                    } else if (res.remark.status == '0') {
+                        $('input[name="confirm"][value="0"]').prop('checked', true);
+                    }
+                    $('#remark_input_area').html(res.remark.remark);
+                },
+                error: function(error){
+                    console.log(error);
+                }
+            })
+        });
+
         var PexportType = @json($product_foreign->first()?->ExportType);
         if (PexportType == 1) {
             $('#localForm').addClass('d-none')

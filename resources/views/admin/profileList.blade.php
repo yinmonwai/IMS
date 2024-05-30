@@ -21,6 +21,9 @@
             <a class="nav-link  @if ( $status === 'submitted' ) active @endif" href="{{ route('profiles.index', ['status' => 'submitted']) }}">Submitted <span class="badge badge-success">{{$status_counts['submitted'] . '/' . $status_counts['submitted']}}</span></a>
         </li>
         <li class="nav-item">
+            <a class="nav-link  @if ( $status === 'savedraft' ) active @endif" href="{{ route('profiles.index', ['status' => 'savedraft']) }}">Save Draft <span class="badge badge-danger">{{$status_counts['savedraft'] . '/' . $status_counts['savedraft']}}</span></a>
+        </li>
+        <li class="nav-item">
             <a class="nav-link  @if ( $status === 'inprocess' ) active @endif" href="{{ route('profiles.index', ['status' => 'inprocess']) }}">In process <span class="badge badge-success">{{$status_counts['inprocess'] . '/' . $status_counts['inprocess']}}</span></a>
         </li>
         <li class="nav-item">
@@ -71,6 +74,7 @@
                            <option value="all" @if($fil_status == "all") selected @endif selected>All</option>
                            <option value="sendback" @if($fil_status == "sendback") selected @endif>Send Back</option>
                            <option value="applied" @if($fil_status == "applied") selected @endif>Applied</option>
+                           <option value="savedraft" @if($fil_status == "savedraft") selected @endif>Save Draft</option>
                            <option value="inprocess" @if($fil_status == "inprocess") selected @endif>In Process</option>
                            <option value="approve" @if($fil_status == "approve") selected @endif>Approve</option>
                            <option value="reject" @if($fil_status == "reject") selected @endif>Reject</option>
@@ -136,7 +140,7 @@
                         {{-- <th scope="col">Latest Assigned</th>
                         <th scope="col">Assigned History</th> --}}
                     @endif
-                    @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit' || $status === 'submitted')
+                    @if ($status === 'assign' || $status === 'savedraft' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit' || $status === 'submitted')
                         <th scope="col">Assigned By</th>
                         <th scope="col">Assigned To</th>
                     @endif
@@ -159,6 +163,8 @@
                                     <span class="badge badge-dark">Send Back</span>
                                 @elseif ($profile->status == 1 && $profile->profile_remark->isNotEmpty())
                                     <span class="badge badge-warning">In Process</span>
+                                @elseif ($profile->status == 8 && $profile->profile_remark->isNotEmpty())
+                                    <span class="badge badge-warning">Save Draft</span>
                                 @elseif ($profile->status == 7
                                 //  && $profile->profile_condition_remark->isNotEmpty() && $profile->profile_remark->isEmpty()
                                 )
@@ -196,7 +202,7 @@
                                 <span>{{ implode(', ', $caseOfficerHistoryNames) ?: '-' }}</span>
                             </th> --}}
                         @endif
-                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit' || $status === 'submitted')
+                        @if ($status === 'assign' || $status === 'inprocess' || $status === 'turndown' || $status === 'all' || $status === 'resubmit' || $status === 'submitted' || $status === 'savedraft')
                             <th>{{ $profile->assignby_admin?->UserName }}</th>
                             <th>{{ $profile->assign_admin?->UserName }}</th>
                         @endif
@@ -210,6 +216,9 @@
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( $status === 'assign' )
+                                <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
+                            @endif
+                            @if ( $status === 'savedraft' )
                                 <a href="{{ route('profiles.show', ['id' => $profile->id]) }}" class="btn btn-success">Show</a>
                             @endif
                             @if ( $status === 'inprocess' )

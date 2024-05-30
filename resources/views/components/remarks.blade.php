@@ -49,7 +49,10 @@
     <div class="row mt-3">
         <div class="col-10">
             <small style="color: blue;">Submitted Date :
-                {{ Carbon\Carbon::parse($remark->created_at)->format('d M Y H:i:s') }}</small>
+                {{ Carbon\Carbon::parse($remark->updated_at)->format('d M Y H:i:s') }}</small>
         </div>
     </div>
+    @if ($profile->status == 8)
+        <button type="button" class="btn btn-warning mt-2" value="{{$remark->id}}" data-bs-toggle="modal" id="edit_remark" data-bs-target="#submitModal">Edit</button>
+    @endif
 @endforeach

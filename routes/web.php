@@ -1002,6 +1002,8 @@ Route::controller(AdminController::class)->group(function () {
     Route::post('/companyProfileReject/{profileId}', 'companyProfileReject')->name('companyProfileReject');
     Route::post('/companyProfileTurnDown/{profileId}', 'companyProfileTurnDown')->name('companyProfileTurnDown');
 
+    Route::get('/fetch_remark', 'fetch_remark')->name('fetch_remark');
+
     // land admin
     Route::get('/fetchLandAdmin', 'fetchLandAdmin')->name('fetchLandAdmin');
 

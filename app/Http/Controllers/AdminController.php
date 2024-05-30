@@ -1539,6 +1539,7 @@ class AdminController extends Controller
         ->count();
         $assign_to = Profile::where('status', 4)->where('assignby_id', admin()->id)->count();
         $total_assigned = Profile::where('status', 4)->count();
+        $savedraft = Profile::where('status', 8)->where('assign_id', admin()->id)->count();
         $inprocess = $director ? Profile::where('status', 1)->has('profile_remark')->has('profile_remark', '<', 4)
         // ->where('formOfInvestment', admin()->permitType_id)
         ->whereDoesntHave('profile_remark', fn ($q) => $q->where('submitted_section_id', 1))->count() : Profile::where('status', 1)
@@ -1585,6 +1586,7 @@ class AdminController extends Controller
             'submitted' => $submitted,
             'sendback' => $sendback,
             'resubmit' => $resubmit,
+            'savedraft' => $savedraft,
             'resubmit_total' => $resubmit_total,
             'turndown' => $turndown,
             'turndown_total' => $turndown_total,
@@ -1637,6 +1639,11 @@ class AdminController extends Controller
                     $q
                     // ->where('formOfInvestment', admin()->permitType_id)
                     ->where('status' , 5);
+                })
+                ->when($status == 'savedraft', function($q) { //seen by all //director ddg dg can do all actions
+                    $q->where('assign_id', admin()->id)
+                    // ->where('formOfInvestment', admin()->permitType_id)
+                    ->where('status' , 8);
                 })
                 ->when($status == 'inprocess', function ($q) use ($director) { //seen by all
                     $q
@@ -2014,37 +2021,52 @@ class AdminController extends Controller
     }
 
     public function confirmState(Request $request){
-        $status = 'submitted';
+        $status = $request->status;
         $profile = Profile::where('id', $request->profileId)->first();
         $profile->update([
-            'status' => 5,
+            'status' => $status == 'save' ? 1 : 5,
         ]);
         return redirect()->route('profiles.index', [
             'status' => $status,
         ]);
     }
 
+    public function fetch_remark(Request $request){
+        $profile_remark = ProfileRemark::where('id', $request->id)->first();
+        return response()->json(['remark' => $profile_remark]);
+    }
 
     public function profileRemarkStore(Request $request)
     {
-        $status = 'inprocess';
-        ProfileRemark::create([
-            'profile_id' => $request->profileId,
-            'status' => $request->confirm,
-            'remark' => $request->remark,
-            'submitted_by' => Auth::user()->id,
-            'submitted_section_id' => Auth::user()->sections[0]->id,
-        ]);
-        $profile = Profile::where('id', $request->profileId)->first();
-        if ($profile->assign_id == admin()->id) {
-            $profile->update([
-                'status' =>1,
+        if ($request->remarkId) {
+            ProfileRemark::where('id', $request->remarkId)->update([
+                'profile_id' => $request->profileId,
+                'status' => $request->confirm,
+                'remark' => $request->remark,
+                'submitted_by' => Auth::user()->id,
+                'submitted_section_id' => Auth::user()->sections[0]->id,
+            ]);
+            return back()->with(['message' => 'Remark Edited Successfully!']);
+        } else {
+            ProfileRemark::create([
+                'profile_id' => $request->profileId,
+                'status' => $request->confirm,
+                'remark' => $request->remark,
+                'submitted_by' => Auth::user()->id,
+                'submitted_section_id' => Auth::user()->sections[0]->id,
+            ]);
+            $status = 'savedraft';
+            $profile = Profile::where('id', $request->profileId)->first();
+            if ($profile->assign_id == admin()->id) {
+                $profile->update([
+                    'status' => 8,
+                ]);
+            }
+
+            return redirect()->route('profiles.index', [
+                'status' => $status,
             ]);
         }
-
-        return redirect()->route('profiles.index', [
-            'status' => $status,
-        ]);
     }
 
     public function companyProfileApprove($id)
