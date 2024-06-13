@@ -63,7 +63,9 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
-                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <th></th>
                                     @foreach (range(1, 10) as $year)
                                         <th colspan="5">{{ num_to_word($year) }} Year</th>
@@ -110,7 +112,9 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
-                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <th></th>
                                     @foreach (range(1, 10) as $year)
                                         <th colspan="5">{{ num_to_word($year) }} Year</th>
@@ -219,7 +223,9 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
-                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <td></td>
                                     @foreach (range(1, 10) as $year)
                                         <th colspan="5">{{ num_to_word($year) }} Year</th>
@@ -271,7 +277,9 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
-                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <td></td>
                                     @foreach (range(1, 10) as $year)
                                         <th colspan="5">{{ num_to_word($year) }} Year</th>
@@ -416,7 +424,7 @@
                             width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr" style="text-align:left;">
-                                    <th colspan="55">
+                                    <th colspan="57">
                                         <span class="en">Foreign Services (As per proposal)</span>
                                         <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်ပ)</span>
                                     </th>
@@ -425,6 +433,10 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
+                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <td></td>
                                     @foreach (range(1, 10) as $year)
                                         <th colspan="5">{{ num_to_word($year) }} Year</th>
@@ -474,7 +486,7 @@
                             width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr" style="text-align:left;">
-                                    <th colspan="55">
+                                    <th colspan="57">
                                         <span class="en">Foreign Services (Extension)</span>
                                         <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုထပ်တိုးပမာဏ(ပြည်ပ)</span>
                                     </th>
@@ -483,6 +495,10 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
+                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <td></td>
                                     @foreach (range(1, 10) as $year)
                                         <th colspan="5">{{ num_to_word($year) }} Year</th>
@@ -596,7 +612,7 @@
                             class="table-bordered display hover cell-border data-table table text-center" width="100%">
                             <thead style="vertical-align:middle; text-align:center;">
                                 <tr class="tr" style="text-align:left;">
-                                    <th colspan="55">
+                                    <th colspan="57">
                                         <span class="en">Local Services (As per proposal)</span>
                                         <span class="mm">အဆိုပြုချက်ပါဝန်ဆောင်မှုမူလပမာဏ(ပြည်တွင်း)</span>
                                     </th>
@@ -605,6 +621,10 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
+                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <td></td>
                                     <th colspan="5">First Year</th>
                                     <th colspan="5">Second Year</th>
@@ -806,6 +826,10 @@
                                     <th></th>
                                     <th width="10%"></th>
                                     <th></th>
+                                    <th></th>
+                                    @if(!$profile->status == 2)
+                                        <th></th>
+                                    @endif
                                     <td></td>
                                     <th colspan="5">First Year</th>
                                     <th colspan="5">Second Year</th>
