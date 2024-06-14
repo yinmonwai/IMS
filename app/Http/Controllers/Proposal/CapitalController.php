@@ -76,7 +76,7 @@ class CapitalController extends Controller
             'exchange_rate',
             'TotalInvestmentAmount',
             'total_currency_id',
-
+            'TotalProposalInvestmentAmount', 'total_proposal_currency_id',
             'LocalCapitalAmount',   'ForeignCapitalAmount',
             // 'local_currency_id',    'foreign_currency_id',
 

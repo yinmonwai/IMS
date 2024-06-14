@@ -119,6 +119,10 @@ trait ProfileValidator
                 !$permit_land->is_whole_myanmar && empty($permit_land->LandName),
                 'LandName',
                 'You need to fill land detail information',
+            )->addIf(
+                !$capital->TotalProposalInvestmentAmount,
+                'TotalProposalInvestmentAmount',
+                'Total Proposal Investment Amount field is required',
             )
         );
     }

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Section;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class SectionSeeder extends Seeder
 {
@@ -14,29 +15,22 @@ class SectionSeeder extends Seeder
      */
     public function run()
     {
-        Section::create([
-            'SectionName' => 'All Sections',
-            'SectinNameMM' => 'All Sections',
-        ]);
+        Schema::disableForeignKeyConstraints();
+        Section::truncate();
+        Schema::enableForeignKeyConstraints();
 
-        Section::create([
-            'SectionName' => 'Labour Section',
-            'SectinNameMM' => 'Labour Section',
-        ]);
+        $columns = ['id', 'SectionName', 'SectionNameMM'];
+        $values = [
+            [1, 'All Sections', 'All Sections'],
+            [2, 'Labour', 'Labour'],
+            [3, 'Export/Import', 'Export/Import'],
+            [4, 'Finance', 'Finance'],
+            [5, 'Inspection', 'Inspection'],
+            [6, 'OSS', 'OSS'],
+        ];
 
-        Section::create([
-            'SectionName' => 'Item Section',
-            'SectinNameMM' => 'Item Section',
-        ]);
-
-        Section::create([
-            'SectionName' => 'Finance Section',
-            'SectinNameMM' => 'Finance Section',
-        ]);
-
-        Section::create([
-            'SectionName' => 'Export/Import Section',
-            'SectinNameMM' => 'Export/Import Section',
-        ]);
+        foreach ($values as $value) {
+            Section::create(array_combine($columns, $value));
+        }
     }
 }

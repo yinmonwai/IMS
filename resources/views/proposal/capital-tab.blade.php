@@ -15,6 +15,31 @@
                 <div class="col-10">
                     <fieldset class="form-group">
                         <label class="required" for="TotalInvestmentAmount">
+                            <span class="mm">ခွင့်ပြုမိန့်အတည်ပြုမိန့်ပါ စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း) </span>
+                            <span class="en">Proposal Total Investment Amount (In Million)</span>
+                        </label>
+                        <input step="0.001" type="number" min="0" class="form-control mt-2" id="TotalProposalInvestmentAmount"
+                            name="TotalProposalInvestmentAmount" value="{{ $profile->capital->TotalProposalInvestmentAmount }}"
+                            {{ $profile->status == 2 ? 'disabled' : '' }}>
+                    </fieldset>
+                </div>
+                <div class="col-2 align-self-end">
+                    <select class="form-control mt-2" name="total_proposal_currency_id"
+                        {{ $profile->status == 2 ? 'disabled' : '' }}>
+                        @foreach ($currencies as $currency)
+                            <option value="{{ $currency->id }}"
+                                {{ $profile->capital->total_proposal_currency_id == $currency->id ? 'selected' : '' }}>
+                                {{ $currency->type }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-6 row">
+                <div class="col-10">
+                    <fieldset class="form-group">
+                        <label class="required" for="TotalInvestmentAmount">
                             <span class="mm">စုစုပေါင်းရင်းနှီးမြှုပ်နံမှုပမာဏ (သန်း) </span>
                             <span class="en">Total Investment Amount (In Million)</span>
                         </label>
