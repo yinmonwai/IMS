@@ -930,6 +930,46 @@ class AdminController extends Controller
         return view('admin.reports.adminProfileReport',compact('profiles','startDate','endDate','key'));
     }
 
+    public function adminProfileRegChartFetch(Request $request)
+    {
+        $dateType = $request->date_type;
+        $start_date = $request->start_date;
+        $end_date = $request->end_date;
+
+        switch ($dateType) {
+            case 'month':
+                $selectStatement = 'DATE_FORMAT(apply_date, "%Y-%m") as period, COUNT(*) as count';
+                break;
+            case 'year':
+                $selectStatement = 'YEAR(apply_date) as period, COUNT(*) as count';
+                break;
+            default:
+                $selectStatement = 'DATE(apply_date) as period, COUNT(*) as count';
+                break;
+        }
+
+        $profiles = Profile::query()
+            ->selectRaw($selectStatement)
+            ->where(function ($query) {
+                $query->whereIn('status', [0, 3])
+                    ->whereNotNull('remark')
+                    ->orWhereIn('status', [1, 2, 6, 4, 5, 7]);
+            })
+            ->whereNotNull('apply_date')
+            ->when($start_date, function($query, $value) {
+                $query->whereDate('apply_date', '>=', $value);
+            })
+            ->when($end_date, function($query, $value) {
+                $query->whereDate('apply_date', '<=', $value);
+            })
+            ->groupBy('period')
+            ->orderBy('period', 'asc')
+            ->get();
+
+        return response()->json(['data' => $profiles]);
+    }
+
+
     public function exportReport($key, Request $request){
         if($key == 1){
             $report_no = $request->report_no;

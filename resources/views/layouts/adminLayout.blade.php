@@ -71,6 +71,7 @@
         @yield('content')
     </div>
     {{-- Javascript script tag --}}
+    <script src="{{ mix('js/chart.umd.js') }}"></script>
     @yield('scriptsAdmin')
     <script src="{{ mix('js/customJSFiles/adminSlideBar.js') }}"></script>
     <script src="{{ mix('js/customJSFiles/engNumMya.js') }}"></script>

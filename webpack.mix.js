@@ -5,6 +5,8 @@ mix.webpackConfig({
         iife: false,
     },
 });
+
+mix.js("node_modules/chart.js/dist/chart.umd.js", "public/js");
 mix.inProduction() && mix.version();
 
 FastGlob.sync("resources/js/customJSFiles/**/*.js").forEach((path) =>
