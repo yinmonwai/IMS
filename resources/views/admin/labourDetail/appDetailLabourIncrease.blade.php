@@ -99,7 +99,7 @@
                                     <td>၃။</td>
                                     <td>အတည်ပြုအမိန့်</td>
                                     <td class="ps-4"><span
-                                              class="pe-3">-</span> {{ $application_head->profile->PermitNo }}</td>
+                                              class="pe-3">-</span> {{ en2mm($application_head->profile->PermitNo) }}</td>
                                 </tr>
 
                                 <tr class="lh-lg">
@@ -113,8 +113,8 @@
                                     <td>စုစုပေါင်းရင်းနှီးမြုပ်နှံမှု</td>
                                     <td class="ps-4">
                                         <span
-                                              class="pe-3">-</span> {{ $application_head->profile->capital->TotalInvestmentAmount }}
-                                        {{ $application_head->profile->capital->total_currency_id == 2 ? 'MMK' : 'USD' }}
+                                              class="pe-3">-</span> {{ $application_head->profile->capital->TotalProposalInvestmentAmount }}
+                                        {{-- {{ $application_head->profile->capital->total_currency_id == 2 ? 'MMK' : 'USD' }} --}}
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
@@ -145,7 +145,7 @@
                                     <td>စီးပွားဖြစ်စတင်သောနေ့</td>
                                     <td class="ps-4">
                                         <span class="pe-3">-</span>
-                                         {{ $application_head->user->profile->CommercialDate ? $application_head->user->profile->CommercialDate : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
+                                        {{ $application_head->user->profile->CommercialDate ? formatPeriodMM(DateTime::createFromFormat('Y-m-d', $application_head->user->profile->CommercialDate)->format('d-m-Y')) : 'စီးပွားဖြစ်စတင်ခြင်းမရှိသေးပါ။' }}
                                     </td>
                                 </tr>
                                 <tr class="lh-lg">
@@ -1060,7 +1060,7 @@
                             နှင့် ရက်စွဲ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->PermitNo }} <span id="PermitDate"></span></p>
+                        <p> {{ en2mm($application_head->PermitNo) }} <span id="PermitDate"></span></p>
                     </div>
 
                     <div class="col-md-3">
@@ -1099,7 +1099,11 @@
                             နှင့် ရက်စွဲ</p>
                     </div>
                     <div class="col-md-9">
-                        <p> {{ $application_head->profile->PermitNo }}/{{ today()->format('Y') }}({{ today()->format('d-m-Y') }})
+                        <p>
+                            {{ en2mm($application_head->profile->PermitNo) }}
+                            <span>
+                                {{$application_head->profile->PermitDate ? '( '.formatPeriodMM(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
+                            </span>
                         </p>
                     </div>
 

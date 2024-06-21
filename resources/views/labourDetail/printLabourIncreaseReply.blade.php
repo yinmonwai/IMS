@@ -210,9 +210,9 @@
                         <td style="width: 200px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့်
                             <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ်နှင့် ရက်စွဲ
                         </td>
-                        <td>{{ $application_head->PermitNo }}
-                            <span id="PermitDate">(
-                                {{formatDateMM($application_head->PermitDate)}} )
+                        <td>{{ en2mm($application_head->profile->PermitNo) }}
+                            <span>
+                                {{$application_head->profile->PermitDate ? '( '.formatPeriodMM(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
                             </span>
                         </td>
                     </tr>
@@ -239,7 +239,11 @@
                         <td style="width: 200px;">(ခ) ခွင့်ပြုမိန့်/အတည်ပြုမိန့်
                             <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;အမှတ်နှင့် ရက်စွဲ
                         </td>
-                        <td>{{ $application_head->profile->PermitNo }} <span id="PermitDate"></span></td>
+                        <td>{{ en2mm($application_head->profile->PermitNo) }}
+                            <span>
+                                {{$application_head->profile->PermitDate ? '( '.formatPeriodMM(DateTime::createFromFormat('Y-m-d',  $application_head->profile->PermitDate)->format('d-m-Y')).')' : ''}}
+                            </span>
+                        </td>
                     </tr>
                     <tr>
                         <td style="width: 200px;">(ဂ) ရင်းနှီးမြှုပ်နှံမှုပုံစံ</td>
